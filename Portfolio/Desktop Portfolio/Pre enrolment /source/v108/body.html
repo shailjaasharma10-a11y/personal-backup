@@ -1,0 +1,318 @@
+<nav class="bar" aria-label="Chapters">
+  <div class="wrap">
+    <a class="brand" href="#top">Pre-Enrolment Portal</a>
+    <span class="now-ch" id="nowCh" aria-live="polite"></span>
+    <button class="toc-btn" id="tocBtn" type="button" aria-expanded="false" aria-controls="chapters">Contents <span aria-hidden="true">+</span></button>
+    <ol class="chapters" id="chapters" hidden></ol>
+  </div>
+  <span class="prog" id="prog"></span>
+</nav>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="label">Bajaj Finserv Health · Vidal Health TPA · Case study</span>
+      <h1>Making employee pre-enrolment <em>easier to navigate.</em></h1>
+      <p class="lede">I redesigned how employees <b>choose health cover</b>, <b>add family members</b> and navigate the rules behind their benefits, from sign-in to review.</p>
+      <ul class="hero-q" aria-label="What the redesign puts first">
+        <li>Lock-in, first</li><li>Price beside cover</li><li>Members: 2 of 3</li>
+      </ul>
+    </div>
+    <div class="hero-stage dk-stage" id="heroStage">
+      <div class="ph dk side"><div class="sc"><img src="img/sc-118.jpg" alt="Redesign, sign-in: email or phone."></div></div>
+      <div class="ph dk main"><div class="sc cyc" id="cyc">
+        <img class="on" src="img/fg16-welcome2.jpg" alt="Redesign, welcome page: the lock-in confirmed on its own before Save and proceed." data-cap="Lock-in, first">
+        <img src="img/fg16-topup2.jpg" alt="Redesign, Base policy: coverage and premium beside the top-up slider." data-cap="Price beside cover">
+        <img src="img/fg16-members.jpg" alt="Redesign, Add Dependants: eligible relations offered, Members: 2 of 3 added." data-cap="Members: 2 of 3">
+        <img src="img/fg16-optional.jpg" alt="Redesign, optional policies, each listing its eligible relations." data-cap="Who each policy covers">
+      </div></div>
+      <div class="ph dk side"><div class="sc"><img src="img/sc-127.jpg" alt="Redesign, review: sum insured details."></div></div>
+      <p class="hero-cap" aria-live="polite"><span class="dots" id="cycDots"><i class="on"></i><i></i><i></i><i></i></span><span id="cycCap">Lock-in, first</span></p>
+    </div>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Product designer</dd></div>
+      <div><dt>Team</dt><dd>2 PMs, engineering</dd></div>
+      <div><dt>Client</dt><dd>Bajaj Finserv Health · Vidal Health TPA</dd></div>
+      <div><dt>Scope</dt><dd>Sign-in to review · 72 client companies</dd></div>
+    </dl>
+  </div>
+</header>
+
+<div class="cs-body">
+<aside class="rail" id="rail" aria-label="Case study contents"><div class="rail-h"><span>On this page</span><span id="railCount">01 / 09</span><i class="rail-prog" aria-hidden="true"><b id="railProg"></b></i></div><ol id="railList"></ol><a class="rail-top" href="#top">Back to top ↑</a></aside>
+<main>
+  <!-- 01 OVERVIEW -->
+  <section class="ch white" id="overview" data-name="Overview">
+    <div class="wrap">
+      <div class="opener">
+        <span class="mk rv"><b>01</b>Overview</span>
+        <h2 class="rv">A year of family cover, <em>decided in one sitting.</em></h2>
+        <p class="lede rv">Cover, family, optional policies and flex are chosen in one sitting. Each step is its own decision, with its own rules.</p>
+      </div>
+      <ol class="prin rv" data-sub="Five connected choices">
+        <li><i>01</i><h4>Confirm details</h4><p class="small">Whether to keep cover for parents, a choice that can’t be undone.</p></li>
+        <li><i>02</i><h4>Base policy</h4><p class="small">How much extra cover to buy, and what it will cost.</p></li>
+        <li><i>03</i><h4>Dependants</h4><p class="small">Whom to include, and how many members to add.</p></li>
+        <li><i>04</i><h4>Optional &amp; flex</h4><p class="small">Whether to add flex benefits.</p></li>
+        <li><i>05</i><h4>Review</h4><p class="small">Choices are reviewed before final submission, then confirmed.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 02 PROBLEM -->
+  <section class="ch" id="problem" data-name="The problem">
+    <div class="wrap">
+      <div class="p-hero" data-sub="Problem statement">
+        <span class="mk rv"><b>02</b>The problem</span>
+        <h2 class="p-state rv">Employees found it hard to choose health cover for their family <em>because the rules and costs behind each option were unclear.</em></h2>
+        <p class="p-sub rv">The original portal put every plan on one long page of tables, with a block of notes and a Confirm button at the end.</p>
+      </div>
+
+      <div class="act" data-sub="The original portal">
+        <div class="act-head rv">
+          <div><span class="mk sub"><b>02.1</b>The original portal</span>
+          <h3>One page of tables. <em>The rules sat in the notes.</em></h3></div>
+          <p>What the original portal asked of employees, read from the screen itself. Personal details are blurred.</p>
+        </div>
+        <div class="pfocus rv" id="pfocus">
+          <figure class="pf-fig">
+            <div class="pf-view"><div class="pf-canvas"><img src="img/old-portal.png" width="1798" height="3496" alt="The original enrolment portal: one long page of tables for each plan, a block of notes and a Confirm button. Personal details are blurred."><span class="pf-hl" aria-hidden="true"></span><button type="button" class="pf-pin" data-k="0" style="--x:52%;--y:25%" aria-label="Focus issue 1: The same wall of tables, per plan.">1</button><button type="button" class="pf-pin" data-k="1" style="--x:58%;--y:31%" aria-label="Focus issue 2: Cover and price in separate columns.">2</button><button type="button" class="pf-pin" data-k="2" style="--x:22%;--y:44%" aria-label="Focus issue 3: Family re-entered under each plan.">3</button><button type="button" class="pf-pin" data-k="3" style="--x:38%;--y:86%" aria-label="Focus issue 4: Lock-in rule buried above Confirm.">4</button></div></div>
+            <figcaption class="pf-cap"><span class="pf-now" aria-live="polite">The full portal</span><button type="button" class="pf-all" aria-pressed="true">Full portal</button></figcaption>
+          </figure>
+          <ol class="obs pf-obs" aria-label="What the page asked of employees"><li><button type="button" class="pf-ob" data-k="0" data-r="1,20.4,98,51.6" aria-pressed="false"><span class="n">01</span><b>Tables</b><p>The same wall of tables, per plan.</p><small>Led to D4</small><i class="pf-t" aria-hidden="true"></i></button></li><li><button type="button" class="pf-ob" data-k="1" data-r="1,29.4,74,12" aria-pressed="false"><span class="n">02</span><b>Price</b><p>Cover and price in separate columns.</p><small>Led to D2</small><i class="pf-t" aria-hidden="true"></i></button></li><li><button type="button" class="pf-ob" data-k="2" data-r="1,24.6,84,22" aria-pressed="false"><span class="n">03</span><b>Family</b><p>Family re-entered under each plan.</p><small>Led to D3</small><i class="pf-t" aria-hidden="true"></i></button></li><li><button type="button" class="pf-ob" data-k="3" data-r="1,75.6,98,23.4" aria-pressed="false"><span class="n">04</span><b>Lock-in</b><p>Lock-in rule buried above Confirm.</p><small>Led to D1</small><i class="pf-t" aria-hidden="true"></i></button></li></ol>
+        </div>
+      </div>
+
+      <div class="act" data-sub="Three findings">
+        <div class="act-head rv">
+          <div><span class="mk sub"><b>02.2</b>Three findings</span>
+          <h3>Rules, cost and family <em>sat apart from the choice.</em></h3></div>
+          <p>A screen-by-screen audit of the original portal, read against the PRD. No interviews or usability tests.</p>
+        </div>
+        <ol class="four f3 rv">
+          <li><span class="n">F1</span><b>Rules set apart</b><p>Lock-ins and exit rules sat in a login pop-up and a block of notes, not at the choice they governed.</p></li>
+          <li><span class="n">F2</span><b>Cost apart from cover</b><p>Each premium sat in its own table; the total appeared once, at the end.</p></li>
+          <li><span class="n">F3</span><b>The same family, twice</b><p>Parents entered under the parental plan had to be entered again under its top-up.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 WHY IT MATTERS -->
+  <section class="ch white" id="why" data-name="Why it matters">
+    <div class="wrap">
+      <div class="why">
+        <span class="mk rv"><b>03</b>Why it matters</span>
+        <h2 class="rv">Each company configures these rules, <em>so the design states them on screen.</em></h2>
+        <p class="lede rv">Five requirements from the PRD decide what an employee can choose. They work as one system, and each company sets its own.</p>
+        <ol class="four f5 rv" data-sub="What the PRD requires">
+          <li><span class="n">01</span><b>Eligible relations</b><p>Only relations a policy covers, up to self plus 3, 5 or 7.</p></li>
+          <li><span class="n">02</span><b>Top-up members</b><p>A top-up covers the base policy’s members; they can’t be added or removed there.</p></li>
+          <li><span class="n">03</span><b>Flex</b><p>Integrated flex is tied to choosing a top-up.</p></li>
+          <li><span class="n">04</span><b>Premium</b><p>A top-up, policy or flex changes it; the total stays visible.</p></li>
+          <li><span class="n">05</span><b>Review</b><p>Choices are reviewed before final submission, then confirmed.</p></li>
+        </ol>
+        <p class="why-out rv">How might we <b>show employees the rules and the cost of each choice</b> at the moment they make it? The approach: <b>bring each rule, limit and price to the choice it affects</b>, in one flow that every client company configures.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 APPROACH -->
+  <section class="ch" id="approach" data-name="Design approach">
+    <div class="wrap">
+      <div class="opener">
+        <span class="mk rv"><b>04</b>Design approach</span>
+        <h2 class="rv">From rules <em>to design decisions.</em></h2>
+        <p class="lede rv">Each finding became one decision, and each decision shaped one step of the flow.</p>
+      </div>
+      <ol class="approach a4 rv" data-sub="Four decisions">
+        <li><span class="crop"><img src="img/fg16-welcome2.jpg" alt="" loading="lazy"></span><span class="n">D1 · Rules first</span><h3>Show the lock-in rule before anyone chooses cover</h3></li>
+        <li><span class="crop"><img src="img/fg16-topup2.jpg" alt="" loading="lazy"></span><span class="n">D2 · Cost beside cover</span><h3>Show cover and premium side by side</h3></li>
+        <li><span class="crop"><img src="img/fg16-members.jpg" alt="" loading="lazy"></span><span class="n">D3 · Family limits</span><h3>Only offer family members the policy covers</h3></li>
+        <li><span class="crop"><img src="img/fg16-optional.jpg" alt="" loading="lazy"></span><span class="n">D4 · Configuration</span><h3>One flow that adapts to each company's rules</h3></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 05 PROCESS -->
+  <section class="ch white" id="process" data-name="Process">
+    <div class="wrap">
+      <div class="opener">
+        <span class="mk rv"><b>05</b>Process</span>
+        <h2 class="rv">What the evidence showed, <em>and what it required.</em></h2>
+      </div>
+      <div class="proc">
+        <div class="pstep rv" data-sub="Understand"><i>01</i><div>
+          <h4>Understand: several connected choices, each with its own rules</h4>
+          <p class="small">Employees had to choose health benefits without an easy way to understand all the rules behind their choices: confirm details, base policy, dependants, optional &amp; flex, then review.</p>
+        </div></div>
+        <div class="pstep rv" data-sub="Investigate"><i>02</i><div>
+          <h4>Investigate: auditing the original portal</h4>
+          <p class="small">A screen-by-screen audit of the original portal, read against the PRD. No interviews or usability tests.</p>
+          <table class="rules"><thead><tr><th>Finding</th><th>What was happening</th><th>Why it mattered</th></tr></thead><tbody>
+            <tr><td>F1 · Rules</td><td>The lock-in rule (leave parental cover, a top-up or flex and you can never re-join) sat in a login pop-up and in notes above Confirm.</td><td>The one choice employees can’t undo was explained away from it.</td></tr>
+            <tr><td>F2 · Cost</td><td>Each plan’s premium sat in its own table; one total appeared at the bottom, after every choice.</td><td>To judge a top-up, employees need its cover and its price together.</td></tr>
+            <tr><td>F3 · Family</td><td>Parents entered under the parental plan were entered again under its top-up.</td><td>A top-up covers the same people, so re-entering them was extra work and a chance to mismatch.</td></tr>
+          </tbody></table>
+          <div class="ev3">
+            <figure><img src="img/op16-notes.jpg" alt="Old portal notes: lock-in, exit and premium rules listed in a block above the Confirm button." loading="lazy"><figcaption class="cap">F1 · Rules in a block of notes above Confirm</figcaption></figure>
+            <figure><img src="img/op16-total.jpg" alt="Old portal: one Total Premium line at the bottom of the page." loading="lazy"><figcaption class="cap">F2 · One total, at the bottom of the page</figcaption></figure>
+            <figure><img src="img/op16-family2.jpg" alt="Original portal: the same parents entered under the parental plan and again under its super top-up." loading="lazy"><figcaption class="cap">F3 · The same parents, entered twice</figcaption></figure>
+          </div>
+        </div></div>
+        <div class="pstep rv" data-sub="Define"><i>03</i><div>
+          <h4>Define: each rule becomes something the screen must do</h4>
+          <p class="small">For every step, the policy rule, the decision it puts in front of the employee, and what the screen has to do about it.</p>
+          <table class="rules r4"><thead><tr><th>Step</th><th>Policy rule</th><th>Employee decision</th><th>Design response</th></tr></thead><tbody>
+            <tr><td>Confirm details</td><td>Leaving parental cover is permanent: you can never re-join.</td><td>Whether to keep cover for parents.</td><td>The lock-in is confirmed on its own, on the welcome page, before any cover.</td></tr>
+            <tr><td>Base policy</td><td>Choosing a top-up sum insured changes the premium.</td><td>How much extra cover to buy, and what it will cost.</td><td>Coverage and premium sit beside the top-up slider.</td></tr>
+            <tr><td>Dependants</td><td>Only covered relations, up to self plus 3, 5 or 7.</td><td>Whom to include, and how many members to add.</td><td>Only eligible relations are offered, with “Members: 2 of 3 added”.</td></tr>
+            <tr><td>Optional &amp; flex</td><td>Integrated flex comes with a top-up.</td><td>Whether to add flex benefits.</td><td>Flex shows as locked, with “Add top up to unlock flex”.</td></tr>
+          </tbody></table>
+        </div></div>
+        <div class="pstep rv" data-sub="Design"><i>04</i><div>
+          <h4>Design: make eligibility clear before adding a member</h4>
+          <p class="small">Show only eligible relationships and display the number of dependants added against the policy limit.</p>
+          <figure class="win-fig"><div class="ph dk"><div class="sc"><img src="img/fg16-members.jpg" alt="Redesign: Add Dependants, with eligible relations in the dropdown and Members: 2 of 3 added." loading="lazy"></div></div><figcaption class="cap">Final design · Dependants selection</figcaption></figure>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 SOLUTION -->
+  <section class="ch" id="solution" data-name="Final solution">
+    <div class="wrap">
+      <div class="opener">
+        <span class="mk rv"><b>06</b>Final solution</span>
+        <h2 class="rv">The redesigned flow, <em>from sign-in to review.</em></h2>
+        <p class="lede rv">Follow an employee through the design file, stage by stage. Premiums are placeholders from the design file.</p>
+      </div>
+      <div class="mstory" data-sub="Every screen">
+        <div class="ms-pin">
+          <div class="ms-phone"><div class="ph dk"><div class="sc swap">
+            <img src="img/sc-118.jpg" alt="" class="on"><img src="img/sc-119.jpg" alt=""><img src="img/sc-104.jpg" alt=""><img src="img/sc-96.jpg" alt=""><img src="img/sc-125.jpg" alt=""><img src="img/sc-98.jpg" alt=""><img src="img/sc-97.jpg" alt=""><img src="img/sc-99.jpg" alt=""><img src="img/sc-127.jpg" alt="">
+          </div></div><p class="cap">Design file · <span>Sign-in</span></p></div>
+          <div class="ms-side">
+            <div class="ms-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <ol class="ms-steps">
+              <li data-i="0"><span class="mk sub"><b>06.1</b>Sign-in</span><h3>Email or phone.</h3><p>Sign in with a one-time code: enter your work email or phone.</p><p class="src">Design file</p><div class="m-shot"><div class="ph dk"><div class="sc"><img src="img/sc-118.jpg" alt="Sign-in: email or phone." loading="lazy"></div></div></div></li>
+              <li data-i="1"><span class="mk sub"><b>06.1</b>Sign-in</span><h3>Enter the code.</h3><p>The one-time code completes sign-in.</p><p class="src">Design file</p><div class="m-shot"><div class="ph dk"><div class="sc"><img src="img/sc-119.jpg" alt="Sign-in: enter the code." loading="lazy"></div></div></div></li>
+              <li data-i="2"><span class="mk sub"><b>06.2</b>Confirm details</span><h3>The lock-in, confirmed on its own.</h3><p>Details from HR, the policy dates and the parents’ lock-in, confirmed before any cover.</p><p class="src">Design file · answers F1</p><div class="m-shot"><div class="ph dk"><div class="sc"><img src="img/sc-104.jpg" alt="Confirm details." loading="lazy"></div></div></div></li>
+              <li data-i="3"><span class="mk sub"><b>06.3</b>Base policy</span><h3>Cover, top-up and dependants.</h3><p>Sum insured, the top-up and its premium beside the cover.</p><p class="src">Design file · answers F2 and F3</p><div class="m-shot"><div class="ph dk"><div class="sc"><img src="img/sc-96.jpg" alt="Cover, top-up and dependants." loading="lazy"></div></div></div></li>
+              <li data-i="4"><span class="mk sub"><b>06.3</b>Base policy</span><h3>Choose how to pay.</h3><p>Part of the base policy stage, after cover, top-up and dependants.</p><p class="src">Design file</p><div class="m-shot"><div class="ph dk"><div class="sc"><img src="img/sc-125.jpg" alt="Choose how to pay." loading="lazy"></div></div></div></li>
+              <li data-i="5"><span class="mk sub"><b>06.4</b>Optional policies</span><h3>Each policy says who it covers.</h3><p>Parental, parent-in-law and sibling policies, each listing its eligible relations.</p><p class="src">Design file</p><div class="m-shot"><div class="ph dk"><div class="sc"><img src="img/sc-98.jpg" alt="Optional policies." loading="lazy"></div></div></div></li>
+              <li data-i="6"><span class="mk sub"><b>06.4</b>Optional policies</span><h3>Parental policy added.</h3><p>The parental policy, once added to the enrolment.</p><p class="src">Design file</p><div class="m-shot"><div class="ph dk"><div class="sc"><img src="img/sc-97.jpg" alt="Parental policy added." loading="lazy"></div></div></div></li>
+              <li data-i="7"><span class="mk sub"><b>06.5</b>Flex benefits</span><h3>Standalone flex.</h3><p>Flex on its own. Integrated flex is tied to a top-up, and shows as locked until one is chosen.</p><p class="src">Design file · answers D4</p><div class="m-shot"><div class="ph dk"><div class="sc"><img src="img/sc-99.jpg" alt="Standalone flex." loading="lazy"></div></div></div></li>
+              <li data-i="8"><span class="mk sub"><b>06.6</b>Review</span><h3>Reviewed, then confirmed.</h3><p>Choices are reviewed before final submission, then confirmed.</p><p class="src">Design file</p><div class="m-shot"><div class="ph dk"><div class="sc"><img src="img/sc-127.jpg" alt="Review: sum insured details." loading="lazy"></div></div></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="block film" data-sub="The flow in motion">
+        <div class="sub-head rv"><div><span class="mk sub"><b>06.7</b>The whole flow, in motion</span><h3>Sign-in to review, <em>as designed.</em></h3></div><p class="small">Its premiums (₹10,000 rows, a ₹14,045 total) are placeholders from the design file.</p></div>
+        <div class="film-win rv"><div class="ph dk"><div class="sc"><iframe src="img/portal-film.html" title="Pre-Enrolment Portal film: sign-in to review" loading="lazy"></iframe></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 BEFORE / AFTER -->
+  <section class="ch white" id="journey" data-name="Before and after">
+    <div class="wrap">
+      <div class="opener">
+        <span class="mk rv"><b>07</b>Before and after</span>
+        <h2 class="rv">The original portal <em>and the redesign.</em></h2>
+        <p class="lede rv">Four decisions, each shown on the original screen and the shipped one.</p>
+      </div>
+      <div class="block" id="cmp" data-sub="Compare">
+        <div class="tabs rv" role="tablist" aria-label="Before and after comparisons">
+          <button role="tab" aria-selected="true" aria-controls="p1" id="t1"><i>D1</i>Rules first</button>
+          <button role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1"><i>D2</i>Cost beside cover</button>
+          <button role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1"><i>D3</i>Family limits</button>
+          <button role="tab" aria-selected="false" aria-controls="p4" id="t4" tabindex="-1"><i>D4</i>Configuration</button>
+        </div>
+        <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+          <figure class="flip"><div class="ph dk"><div class="sc"><img class="b" src="img/op16-popup.jpg" alt="Original: the login pop-up, where the parents' lock-in is one of six bullets."><img class="a" src="img/fg16-welcome2.jpg" alt="Redesign: the welcome page, with the lock-in as its own confirmation before Save and proceed."></div></div><div class="seg" role="group" aria-label="Compare"><button type="button" class="on" aria-pressed="true" data-v="b">Before</button><button type="button" aria-pressed="false" data-v="a">After</button><i aria-hidden="true"></i></div><figcaption class="cap"><span class="cb">Before · The lock-in, bullet 3 of 6 in a login pop-up</span><span class="ca">After · The lock-in, confirmed on its own</span></figcaption></figure>
+          <div class="why"><div><span class="label">Finding F1</span><p>The lock-in rule sat in a login pop-up and in notes above Confirm.</p></div><div><span class="label">Decision</span><p>Confirm the lock-in first, on its own.</p></div><div><span class="label">Why</span><p>The rule that can’t be undone is read before it matters.</p></div></div>
+        </div>
+        <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+          <figure class="flip"><div class="ph dk"><div class="sc"><img class="b" src="img/op16-cost3.jpg" alt="Original: a sum-insured row with its premium, then a separate super top-up table with its own premiums."><img class="a" src="img/fg16-topup2.jpg" alt="Redesign: sum insured, then the top-up slider with coverage and premium beside it, then base + top-up = total coverage."></div></div><div class="seg" role="group" aria-label="Compare"><button type="button" class="on" aria-pressed="true" data-v="b">Before</button><button type="button" aria-pressed="false" data-v="a">After</button><i aria-hidden="true"></i></div><figcaption class="cap"><span class="cb">Before · Sum insured and top-up in separate tables</span><span class="ca">After · Sum insured and top-up in one panel, with the total</span></figcaption></figure>
+          <div class="why"><div><span class="label">Finding F2</span><p>Each plan’s premium sat in its own table; one total appeared at the bottom, after every choice.</p></div><div><span class="label">Decision</span><p>Cover and price in one panel.</p></div><div><span class="label">Why</span><p>Cost is seen at the moment of choice.</p></div></div>
+        </div>
+        <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+          <figure class="flip"><div class="ph dk"><div class="sc"><img class="b" src="img/op16-family2.jpg" alt="Original: the same parents entered under the parental plan and again under its super top-up."><img class="a" src="img/fg16-members.jpg" alt="Redesign: one Add Dependants list, with eligible relations offered and Members: 2 of 3 added."></div></div><div class="seg" role="group" aria-label="Compare"><button type="button" class="on" aria-pressed="true" data-v="b">Before</button><button type="button" aria-pressed="false" data-v="a">After</button><i aria-hidden="true"></i></div><figcaption class="cap"><span class="cb">Before · The same parents, entered twice</span><span class="ca">After · One dependants list, counted 2 of 3</span></figcaption></figure>
+          <div class="why"><div><span class="label">Finding F3</span><p>Parents entered under the parental plan were entered again under its top-up.</p></div><div><span class="label">Decision</span><p>One family list, covered relations only, counted against the limit.</p></div><div><span class="label">Why</span><p>No re-typing, and the limit is visible early.</p></div></div>
+        </div>
+        <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+          <figure class="flip"><div class="ph dk"><div class="sc"><img class="b" src="img/op16-elig.jpg" alt="Original: a plan-option picker, then each plan as its own block of tables."><img class="a" src="img/fg16-optional.jpg" alt="Redesign: parental, parent-in-law and sibling policies, each listing its eligible relations."></div></div><div class="seg" role="group" aria-label="Compare"><button type="button" class="on" aria-pressed="true" data-v="b">Before</button><button type="button" aria-pressed="false" data-v="a">After</button><i aria-hidden="true"></i></div><figcaption class="cap"><span class="cb">Before · Pick a plan option, then a separate block per plan</span><span class="ca">After · Each policy lists who it covers</span></figcaption></figure>
+          <div class="why"><div><span class="label">Requirement</span><p>Each company sets its own rules.</p></div><div><span class="label">Decision</span><p>One set of steps; each company’s rules are settings, stated on screen.</p></div><div><span class="label">Why</span><p>The steps stay the same; what differs is written on the card.</p></div></div>
+        </div>
+      </div>
+
+      <div class="block" data-sub="The new route">
+        <div class="sub-head rv"><div><span class="mk sub"><b>07.2</b>The new route</span><h3>Six stages, <em>from sign-in to review.</em></h3></div><p class="small">The happy path through the design file, from sign-in to a completed enrolment.</p></div>
+        <ol class="route r6 rv">
+          <li><span class="n">01</span><div class="ph dk"><div class="sc"><img src="img/sc-118-t.jpg" alt="Sign-in"></div></div><p class="wline">Sign-in</p></li>
+          <li><span class="n">02</span><div class="ph dk"><div class="sc"><img src="img/sc-104-t.jpg" alt="Confirm details"></div></div><p class="wline">Confirm details</p></li>
+          <li><span class="n">03</span><div class="ph dk"><div class="sc"><img src="img/sc-96-t.jpg" alt="Base policy"></div></div><p class="wline">Base policy</p></li>
+          <li><span class="n">04</span><div class="ph dk"><div class="sc"><img src="img/sc-98-t.jpg" alt="Optional policies"></div></div><p class="wline">Optional policies</p></li>
+          <li><span class="n">05</span><div class="ph dk"><div class="sc"><img src="img/sc-99-t.jpg" alt="Flex benefits"></div></div><p class="wline">Flex benefits</p></li>
+          <li><span class="n">06</span><div class="ph dk"><div class="sc"><img src="img/sc-127-t.jpg" alt="Review"></div></div><p class="wline">Review</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 NUMBERS -->
+  <section class="ch" id="numbers" data-name="Numbers">
+    <div class="wrap">
+      <div class="opener">
+        <span class="mk rv"><b>08</b>Numbers</span>
+        <h2 class="rv">How many employees <em>completed enrolment.</em></h2>
+        <p class="lede rv">Enrolment reports from 2 of the 72 client companies on the portal, each read on its own. Dated 30 Sep 2026.</p>
+      </div>
+      <div class="reach rv" data-sub="By company"><p class="big">72</p><p>client companies on the portal. The metrics below are from two individual client implementations, each read on its own.</p></div>
+      <div class="co2 rv">
+        <div><h4>Zepto <span>6,247 employees</span></h4><p class="pct">82.9%</p><p class="small">submitted their choices</p><dl><div><dt>5,179</dt><dd>submitted · 1,068 didn't</dd></div><div><dt>14,294</dt><dd>people covered, employees included</dd></div><div><dt>12,751</dt><dd>in submitted enrolments · 2.46 each</dd></div></dl></div>
+        <div><h4>Everest Group <span>612 employees</span></h4><p class="pct">88.9%</p><p class="small">submitted their choices</p><dl><div><dt>544</dt><dd>submitted · 68 didn't</dd></div><div><dt>65</dt><dd>of the 68 never logged in</dd></div><div><dt>3</dt><dd>logged in but didn't submit</dd></div></dl></div>
+      </div>
+      <div class="expect rv" data-sub="How to read them">
+        <h4 class="col-h">How to read them</h4>
+        <ol>
+          <li><h4>Two of 72 companies</h4><p class="small">Not platform-wide performance.</p></li>
+          <li><h4>No pre-redesign baseline</h4><p class="small">Observed, so not the redesign's impact.</p></li>
+          <li><h4>Not completed is not why</h4><p class="small">Non-submission shows enrolment wasn't completed, not why.</p></li>
+        </ol>
+        <p class="note">Counting: Zepto, one row per employee with no duplicate IDs. Everest Group, one row per member, 117 duplicate rows removed, then counted per employee.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 LEARNINGS -->
+  <section class="ch white" id="learnings" data-name="Learnings">
+    <div class="wrap">
+      <div class="opener">
+        <span class="mk rv"><b>09</b>Learnings</span>
+        <h2 class="rv">Four lessons <em>about designing insurance choices.</em></h2>
+      </div>
+      <div class="learn" data-sub="Lessons">
+        <div class="rv"><h4>A rule belongs at the decision it governs.</h4><p class="small">So the lock-in moved from a login pop-up to its own confirmation, before any cover is chosen.</p></div>
+        <div class="rv"><h4>Price is part of the choice.</h4><p class="small">So cover, top-up and premium sit in one panel, and the running total stays on screen.</p></div>
+        <div class="rv"><h4>Show limits before they’re hit.</h4><p class="small">So only covered relations are offered, with a live count against the member limit.</p></div>
+        <div class="rv"><h4>Variation is a setting, not a screen.</h4><p class="small">So one set of steps serves 72 client companies; differences, like flex needing a top-up, are configured.</p></div>
+      </div>
+      <div class="next rv" data-sub="What I'd measure next">
+        <h4 class="col-h">What I'd measure next</h4>
+        <ul><li>Step-level drop-off.</li><li>Time to complete.</li><li>Eligibility errors.</li><li>Support queries.</li></ul>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<footer class="close">
+  <div class="wrap">
+    <span class="label rv">Reflection</span>
+    <p class="q rv">Benefits aren’t hard because of too much information, <em>but because it arrives at the wrong moment.</em></p>
+    <a href="#top" class="rv">Back to top ↑</a>
+  </div>
+</footer>

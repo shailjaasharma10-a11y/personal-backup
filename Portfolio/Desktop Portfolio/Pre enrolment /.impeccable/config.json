@@ -1,0 +1,105 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-10-07T13:03:02.690Z",
+        "reason": "Claude: Inter body font taken from the user's ClearPath reference site (clearpath-template.framer.website)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "homepage/index.html"
+        ],
+        "createdAt": "2026-10-07T13:03:03.165Z",
+        "reason": "Claude: flagged containers inset text via inner .wrap gutters or absolutely positioned chips with 8px+ inset; process list is an editorial top-rule layout"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "homepage/index.html"
+        ],
+        "createdAt": "2026-10-07T13:06:17.719Z",
+        "reason": "Claude: soft butter light inside portrait/coming-soon cards on a light page; detector reads the sage hero colour as a dark page"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "homepage/index.html"
+        ],
+        "createdAt": "2026-10-07T13:09:50.006Z",
+        "reason": "Claude: #FAF5F4 is a blush tint chosen to carry the pink palette the user asked for, not a default beige"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "homepage/index.html"
+        ],
+        "createdAt": "2026-10-07T13:34:26.918Z",
+        "reason": "Claude: remaining hits are glass CTAs over the blue light; measured on the rendered page at 5.4-8:1 (white) and 6.5:1 (blue). Re-measure with screenshots after colour changes."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "source/v80/v80.css"
+        ],
+        "createdAt": "2026-10-22T16:00:20.422Z",
+        "reason": "CSS triangle arrowhead (border-left on .el-e i::after), not a card accent"
+      },
+      {
+        "rule": "layout-transition",
+        "value": "*",
+        "files": [
+          "source/v80/v80.css"
+        ],
+        "createdAt": "2026-10-22T16:00:20.625Z",
+        "reason": "Sliding tab/nav indicator (.si) is one absolutely positioned element that must match each tab's size"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "source/v81/wm.css"
+        ],
+        "createdAt": "2026-10-22T16:21:53.887Z",
+        "reason": "CSS triangle arrowhead (border-left on .el-e i::after), not a card accent"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "source/v96/page.html"
+        ],
+        "createdAt": "2026-10-26T10:52:16.039Z",
+        "reason": "Claude: false positive — sizes come from CSS custom properties in style.css (hero up to 156px, h2 up to 88px, body 17px); the scanner reads page.html without them"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "source/v97/page.html"
+        ],
+        "createdAt": "2026-10-26T11:13:53.701Z",
+        "reason": "Claude: false positive — sizes live in style.css (h1 to 104px, h2 to 62px, numbers to 260px vs 18px body); scanner reads page.html alone"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "source/v97/style.css"
+        ],
+        "createdAt": "2026-10-26T11:13:53.956Z",
+        "reason": "Claude: false positives — L204 is the animated active-tab indicator of a vertical tablist, L268 is a grey journey rail with step dots; neither is a card accent border"
+      }
+    ]
+  },
+  "buildPath": "code"
+}

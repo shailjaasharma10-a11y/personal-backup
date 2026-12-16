@@ -1,0 +1,8 @@
+{
+  "name": "Rally",
+  "description": "A sports and wellness corporate engagement platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

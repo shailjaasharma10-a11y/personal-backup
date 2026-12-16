@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="390" height="844" viewBox="0 0 390 844" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="hero" x1="0" y1="0" x2="390" y2="0">
+    <stop stop-color="#0F5DB8"/>
+    <stop offset="1" stop-color="#1874D2"/>
+  </linearGradient>
+  <linearGradient id="spark" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#6BA8FF"/>
+    <stop offset="1" stop-color="#7B61FF"/>
+  </linearGradient>
+</defs>
+
+<rect width="390" height="844" fill="#F5F6F8"/>
+<rect width="390" height="64" fill="white"/>
+<text x="24" y="40" font-size="24" font-family="Arial" fill="#222">←</text>
+<text x="62" y="39" font-size="18" font-weight="700" font-family="Arial" fill="#222">Plan Details</text>
+
+<rect y="64" width="390" height="110" fill="url(#hero)"/>
+<text x="24" y="118" font-size="28" font-weight="700" font-family="Arial" fill="white">Beginner</text>
+<text x="24" y="142" font-size="16" font-family="Arial" fill="#FFC94D">30 day plan</text>
+
+<rect x="20" y="200" width="350" height="500" rx="20" fill="white"/>
+
+<polygon points="195,245 208,270 233,283 208,296 195,321 182,296 157,283 182,270"
+ fill="url(#spark)"/>
+<circle cx="195" cy="283" r="44" stroke="#CFE2FF" stroke-width="2" stroke-dasharray="4 6"/>
+
+<text x="63" y="360" font-size="24" font-weight="700" font-family="Arial" fill="#1F2937">
+Gemini is generating your plan
+</text>
+<text x="48" y="388" font-size="14" font-family="Arial" fill="#6B7280">
+Analyzing your assessment, goals and fitness level
+</text>
+
+<rect x="40" y="420" width="310" height="8" rx="4" fill="#E5E7EB"/>
+<rect x="40" y="420" width="186" height="8" rx="4" fill="#1565D8"/>
+
+<text x="118" y="452" font-size="14" font-family="Arial" fill="#1565D8">
+Optimizing workouts...
+</text>
+
+<rect x="40" y="485" width="310" height="150" rx="16" fill="#FAFAFA" stroke="#ECECEC"/>
+
+<g font-family="Arial" font-size="16">
+<circle cx="58" cy="515" r="10" fill="#2563EB"/>
+<text x="53" y="520" fill="white" font-size="12">✓</text>
+<text x="78" y="521" fill="#1F2937">Analyzing your fitness profile</text>
+
+<circle cx="58" cy="555" r="10" fill="#2563EB"/>
+<text x="53" y="560" fill="white" font-size="12">✓</text>
+<text x="78" y="561" fill="#1F2937">Selecting the best exercises</text>
+
+<circle cx="58" cy="595" r="10" stroke="#2563EB" stroke-width="2" fill="white"/>
+<text x="78" y="601" fill="#6B7280">Personalizing your 30 day plan</text>
+
+<circle cx="58" cy="635" r="10" stroke="#D1D5DB" stroke-width="2" fill="white"/>
+<text x="78" y="641" fill="#9CA3AF">Finalizing your plan</text>
+</g>
+
+<text x="92" y="735" font-size="14" font-family="Arial" fill="#6B7280">
+✦ This may take up to 30 seconds
+</text>
+</svg>

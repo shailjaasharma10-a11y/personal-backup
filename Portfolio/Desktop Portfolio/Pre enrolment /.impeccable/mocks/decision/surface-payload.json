@@ -1,0 +1,67 @@
+{
+  "title": "Choose the case study's structure",
+  "question": "Palette and type stay as they are (cream, teal, green, Archivo). Pick how the page is composed. Lock one, steer it, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "The policy schedule",
+      "kicker": "THE ROLL",
+      "thesis": "The case study set like the insurance document it fixed: numbered clauses, a schedule, endorsements.",
+      "palette": ["#153D3D", "#FAF7F2", "#41762A", "#B6DEA6", "#DDEFD4"],
+      "materials": ["numbered clauses", "schedule tables", "endorsement stamps"],
+      "viewport": "A cover sheet: title block, a schedule of parties (role, team, client, scope) and 72 client companies as the headline figure.",
+      "risk": "Becomes a costume if the clause grammar is applied to content that isn't a rule; dense on phones.",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "cover title block", "x": 0, "y": 0, "w": 8, "h": 3, "accent": true},
+        {"label": "schedule of parties", "x": 8, "y": 0, "w": 4, "h": 3},
+        {"label": "clause 1: the rules (F1)", "x": 0, "y": 3, "w": 7, "h": 2},
+        {"label": "evidence exhibit", "x": 7, "y": 3, "w": 5, "h": 2},
+        {"label": "endorsement: design response (D1)", "x": 2, "y": 5, "w": 10, "h": 2, "accent": true},
+        {"label": "schedule of results (Zepto | Everest)", "x": 0, "y": 7, "w": 12, "h": 2},
+        {"label": "lessons as notes", "x": 0, "y": 9, "w": 12, "h": 1}
+      ]}
+    },
+    {
+      "id": "trace",
+      "label": "The evidence trace",
+      "thesis": "Three findings run as unbroken threads: portal crop, rule, decision, shipped screen.",
+      "palette": ["#153D3D", "#FAF7F2", "#41762A", "#B6DEA6", "#DDEFD4"],
+      "materials": ["drawn connector line", "real portal crops", "design-file screens"],
+      "viewport": "The problem stated once at display size; under it three labelled threads F1–F3 begin from real portal crops.",
+      "risk": "Threads must stay legible on phones; must not become a long pinned scroll.",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "problem at display size", "x": 0, "y": 0, "w": 12, "h": 2, "accent": true},
+        {"label": "F1 crop", "x": 0, "y": 2, "w": 4, "h": 2},
+        {"label": "F2 crop", "x": 4, "y": 2, "w": 4, "h": 2},
+        {"label": "F3 crop", "x": 8, "y": 2, "w": 4, "h": 2},
+        {"label": "rule → decision D1", "x": 0, "y": 4, "w": 4, "h": 2},
+        {"label": "rule → decision D2", "x": 4, "y": 4, "w": 4, "h": 2},
+        {"label": "rule → decision D3", "x": 8, "y": 4, "w": 4, "h": 2},
+        {"label": "shipped flow (threads converge)", "x": 0, "y": 6, "w": 12, "h": 3, "accent": true},
+        {"label": "numbers + lessons", "x": 0, "y": 9, "w": 12, "h": 1}
+      ]}
+    },
+    {
+      "id": "diptych",
+      "label": "The diptych",
+      "thesis": "Every section a before/after pair: the original portal facing its redesign.",
+      "palette": ["#153D3D", "#FAF7F2", "#41762A", "#B6DEA6", "#DDEFD4"],
+      "materials": ["paired plates", "shared hairline axis", "comparison slider"],
+      "viewport": "Hero split down a single axis: the original portal on one side, the redesigned flow on the other, the title across the seam.",
+      "risk": "Leans on the split column the brief warned about; numbers and lessons have no natural 'before'.",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "original portal", "x": 0, "y": 0, "w": 6, "h": 4},
+        {"label": "redesign", "x": 6, "y": 0, "w": 6, "h": 4, "accent": true},
+        {"label": "title across the seam", "x": 3, "y": 1, "w": 6, "h": 1},
+        {"label": "before: rules apart", "x": 0, "y": 4, "w": 6, "h": 2},
+        {"label": "after: rule at the choice", "x": 6, "y": 4, "w": 6, "h": 2},
+        {"label": "before: cost apart", "x": 0, "y": 6, "w": 6, "h": 2},
+        {"label": "after: price beside cover", "x": 6, "y": 6, "w": 6, "h": 2},
+        {"label": "numbers + lessons", "x": 0, "y": 8, "w": 12, "h": 2}
+      ]}
+    }
+  ],
+  "reroll": true,
+  "steer": true,
+  "buildPath": {"value": "code"}
+}

@@ -1,0 +1,1789 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`pdsTheme > should match the snapshot for CSS Chunk 1`] = `
+":where(.ag-theme-params-1) {
+	--ag-accent-color: var(--ag-inherited-accent-color, light-dark(hsl(228 83.2% 51%),hsl(210 100% 54.5%)));
+	--ag-advanced-filter-builder-button-bar-border: var(--ag-inherited-advanced-filter-builder-button-bar-border, solid var(--ag-border-width) var(--ag-border-color));
+	--ag-advanced-filter-builder-column-pill-color: var(--ag-inherited-advanced-filter-builder-column-pill-color, #a6e194);
+	--ag-advanced-filter-builder-indent-size: var(--ag-inherited-advanced-filter-builder-indent-size, calc( var(--ag-spacing)   *  2  +   var(--ag-icon-size) ));
+	--ag-advanced-filter-builder-join-pill-color: var(--ag-inherited-advanced-filter-builder-join-pill-color, #f08e8d);
+	--ag-advanced-filter-builder-option-pill-color: var(--ag-inherited-advanced-filter-builder-option-pill-color, #f3c08b);
+	--ag-advanced-filter-builder-value-pill-color: var(--ag-inherited-advanced-filter-builder-value-pill-color, #85c0e4);
+	--ag-background-color: var(--ag-inherited-background-color, light-dark(#fff,hsl(225 66.7% 1.2%)));
+	--ag-border-color: var(--ag-inherited-border-color, light-dark(hsl(240 5.3% 14.9% / 0.5),hsl(240 12.5% 96.9% / 0.45)));
+	--ag-border-radius: var(--ag-inherited-border-radius, 4px);
+	--ag-border-width: var(--ag-inherited-border-width, 1px);
+	--ag-browser-color-scheme: var(--ag-inherited-browser-color-scheme, inherit);
+	--ag-button-active-background-color: var(--ag-inherited-button-active-background-color, var(--ag-button-hover-background-color));
+	--ag-button-active-border: var(--ag-inherited-button-active-border, solid var(--ag-border-width) var(--ag-accent-color));
+	--ag-button-active-text-color: var(--ag-inherited-button-active-text-color, var(--ag-button-hover-text-color));
+	--ag-button-background-color: var(--ag-inherited-button-background-color, var(--ag-background-color));
+	--ag-button-border: var(--ag-inherited-button-border, solid var(--ag-border-width) var(--ag-border-color));
+	--ag-button-border-radius: var(--ag-inherited-button-border-radius, var(--ag-border-radius));
+	--ag-button-disabled-background-color: var(--ag-inherited-button-disabled-background-color, var(--ag-input-disabled-background-color));
+	--ag-button-disabled-border: var(--ag-inherited-button-disabled-border, var(--ag-input-disabled-border));
+	--ag-button-disabled-text-color: var(--ag-inherited-button-disabled-text-color, var(--ag-input-disabled-text-color));
+	--ag-button-font-weight: var(--ag-inherited-button-font-weight, normal);
+	--ag-button-horizontal-padding: var(--ag-inherited-button-horizontal-padding, calc( var(--ag-spacing)   *  2));
+	--ag-button-hover-background-color: var(--ag-inherited-button-hover-background-color, var(--ag-row-hover-color));
+	--ag-button-hover-border: var(--ag-inherited-button-hover-border, var(--ag-button-border));
+	--ag-button-hover-text-color: var(--ag-inherited-button-hover-text-color, var(--ag-button-text-color));
+	--ag-button-text-color: var(--ag-inherited-button-text-color, inherit);
+	--ag-button-vertical-padding: var(--ag-inherited-button-vertical-padding, var(--ag-spacing));
+	--ag-card-shadow: var(--ag-inherited-card-shadow, 0 1px 4px 1px #00000018);
+	--ag-cell-batch-edit-background-color: var(--ag-inherited-cell-batch-edit-background-color, rgba(220 181 139 / 16%));
+	--ag-cell-batch-edit-text-color: var(--ag-inherited-cell-batch-edit-text-color, #422f00);
+	--ag-cell-editing-border: var(--ag-inherited-cell-editing-border, solid var(--ag-border-width) var(--ag-accent-color));
+	--ag-cell-editing-shadow: var(--ag-inherited-cell-editing-shadow, var(--ag-card-shadow));
+	--ag-cell-font-family: var(--ag-inherited-cell-font-family, var(--ag-font-family));
+	--ag-cell-font-size: var(--ag-inherited-cell-font-size, var(--ag-data-font-size));
+	--ag-cell-font-weight: var(--ag-inherited-cell-font-weight, var(--ag-font-weight));
+	--ag-cell-horizontal-padding: var(--ag-inherited-cell-horizontal-padding, calc( var(--ag-spacing)   *  2  *   var(--ag-cell-horizontal-padding-scale) ));
+	--ag-cell-horizontal-padding-scale: var(--ag-inherited-cell-horizontal-padding-scale, 1);
+	--ag-cell-text-color: var(--ag-inherited-cell-text-color, var(--ag-text-color));
+	--ag-cell-widget-spacing: var(--ag-inherited-cell-widget-spacing, calc( var(--ag-spacing)   *  1.5));
+	--ag-chart-menu-label-color: var(--ag-inherited-chart-menu-label-color, color-mix(in srgb, transparent, var(--ag-foreground-color) 80%));
+	--ag-chart-menu-panel-width: var(--ag-inherited-chart-menu-panel-width, 260px);
+	--ag-checkbox-border-radius: var(--ag-inherited-checkbox-border-radius, 4px);
+	--ag-checkbox-border-width: var(--ag-inherited-checkbox-border-width, 1px);
+	--ag-checkbox-checked-background-color: var(--ag-inherited-checkbox-checked-background-color, light-dark(hsl(234 9.8% 60% / 0.06),hsl(240 3.7% 26.5% / 0.154)));
+	--ag-checkbox-checked-border-color: var(--ag-inherited-checkbox-checked-border-color, light-dark(hsl(234 6% 32.9% / 0.324),hsl(240 1.5% 61.8% / 0.302)));
+	--ag-checkbox-checked-hover-background-color: var(--ag-inherited-checkbox-checked-hover-background-color, light-dark(hsl(234 9.8% 60% / 0.06),hsl(240 3.7% 26.5% / 0.154)));
+	--ag-checkbox-checked-hover-border-color: var(--ag-inherited-checkbox-checked-hover-border-color, light-dark(hsl(225 66.7% 1.2%),hsl(225 100% 99%)));
+	--ag-checkbox-checked-shape-color: var(--ag-inherited-checkbox-checked-shape-color, light-dark(hsl(225 66.7% 1.2%),hsl(225 100% 99%)));
+	--ag-checkbox-checked-shape-image: var(--ag-inherited-checkbox-checked-shape-image, url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m20.22%2C7.47l-1.47-1.42-9.26%2C9.02-4.24-4.15-1.47%2C1.42%2C5.71%2C5.6%2C10.73-10.47Z%22%2F%3E%3C%2Fsvg%3E"));
+	--ag-checkbox-disabled-color: var(--ag-inherited-checkbox-disabled-color, light-dark(hsla(233,6.6%,23.9%,0.412),hsla(240,1.5%,61.8%,0.302)));
+	--ag-checkbox-indeterminate-background-color: var(--ag-inherited-checkbox-indeterminate-background-color, light-dark(hsl(234 9.8% 60% / 0.06),hsl(240 3.7% 26.5% / 0.154)));
+	--ag-checkbox-indeterminate-border-color: var(--ag-inherited-checkbox-indeterminate-border-color, light-dark(hsl(225 66.7% 1.2%),hsl(225 100% 99%)));
+	--ag-checkbox-indeterminate-shape-color: var(--ag-inherited-checkbox-indeterminate-shape-color, light-dark(hsl(225 66.7% 1.2%),hsl(225 100% 99%)));
+	--ag-checkbox-indeterminate-shape-image: var(--ag-inherited-checkbox-indeterminate-shape-image, url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m20%2C11v2H4v-2h16Z%22%2F%3E%3C%2Fsvg%3E"));
+	--ag-checkbox-unchecked-background-color: var(--ag-inherited-checkbox-unchecked-background-color, light-dark(hsl(234 9.8% 60% / 0.06),hsl(240 3.7% 26.5% / 0.154)));
+	--ag-checkbox-unchecked-border-color: var(--ag-inherited-checkbox-unchecked-border-color, light-dark(hsl(234 6% 32.9% / 0.324),hsl(240 1.5% 61.8% / 0.302)));
+	--ag-checkbox-unchecked-hover-border-color: var(--ag-inherited-checkbox-unchecked-hover-border-color, light-dark(hsl(225 66.7% 1.2%),hsl(225 100% 99%)));
+	--ag-chrome-background-color: var(--ag-inherited-chrome-background-color, color-mix(in srgb, var(--ag-background-color), var(--ag-foreground-color) 2%));
+	--ag-color-picker-color-border-radius: var(--ag-inherited-color-picker-color-border-radius, 4px);
+	--ag-color-picker-thumb-border-width: var(--ag-inherited-color-picker-thumb-border-width, 3px);
+	--ag-color-picker-thumb-size: var(--ag-inherited-color-picker-thumb-size, 18px);
+	--ag-color-picker-track-border-radius: var(--ag-inherited-color-picker-track-border-radius, 12px);
+	--ag-color-picker-track-size: var(--ag-inherited-color-picker-track-size, 12px);
+	--ag-column-border: var(--ag-inherited-column-border, solid 1px transparent);
+	--ag-column-drag-indicator-color: var(--ag-inherited-column-drag-indicator-color, var(--ag-accent-color));
+	--ag-column-drag-indicator-width: var(--ag-inherited-column-drag-indicator-width, 2px);
+	--ag-column-drop-cell-background-color: var(--ag-inherited-column-drop-cell-background-color, color-mix(in srgb, transparent, var(--ag-foreground-color) 7.000000000000001%));
+	--ag-column-drop-cell-border: var(--ag-inherited-column-drop-cell-border, solid var(--ag-border-width) color-mix(in srgb, transparent, var(--ag-foreground-color) 13%));
+	--ag-column-drop-cell-drag-handle-color: var(--ag-inherited-column-drop-cell-drag-handle-color, var(--ag-text-color));
+	--ag-column-drop-cell-text-color: var(--ag-inherited-column-drop-cell-text-color, var(--ag-text-color));
+	--ag-column-hover-color: var(--ag-inherited-column-hover-color, light-dark(hsl(240 5% 70% / 0.148),hsl(240 2% 43% / 0.228)));
+	--ag-column-panel-apply-button-background-color: var(--ag-inherited-column-panel-apply-button-background-color, var(--ag-accent-color));
+	--ag-column-panel-apply-button-color: var(--ag-inherited-column-panel-apply-button-color, var(--ag-background-color));
+	--ag-column-select-indent-size: var(--ag-inherited-column-select-indent-size, var(--ag-icon-size));
+	--ag-data-background-color: var(--ag-inherited-data-background-color, var(--ag-background-color));
+	--ag-data-font-size: var(--ag-inherited-data-font-size, var(--ag-font-size));
+	--ag-dialog-border: var(--ag-inherited-dialog-border, solid var(--ag-border-width) color-mix(in srgb, transparent, var(--ag-foreground-color) 20%));
+	--ag-dialog-shadow: var(--ag-inherited-dialog-shadow, var(--ag-popup-shadow));
+	--ag-drag-and-drop-image-background-color: var(--ag-inherited-drag-and-drop-image-background-color, var(--ag-background-color));
+	--ag-drag-and-drop-image-border: var(--ag-inherited-drag-and-drop-image-border, solid var(--ag-border-width) var(--ag-border-color));
+	--ag-drag-and-drop-image-not-allowed-border: var(--ag-inherited-drag-and-drop-image-not-allowed-border, solid var(--ag-border-width) color-mix(in srgb, var(--ag-drag-and-drop-image-background-color), var(--ag-invalid-color) 50%));
+	--ag-drag-and-drop-image-shadow: var(--ag-inherited-drag-and-drop-image-shadow, var(--ag-popup-shadow));
+	--ag-drag-handle-color: var(--ag-inherited-drag-handle-color, color-mix(in srgb, transparent, var(--ag-foreground-color) 70%));
+	--ag-dropdown-shadow: var(--ag-inherited-dropdown-shadow, var(--ag-card-shadow));
+	--ag-filter-panel-apply-button-background-color: var(--ag-inherited-filter-panel-apply-button-background-color, var(--ag-accent-color));
+	--ag-filter-panel-apply-button-color: var(--ag-inherited-filter-panel-apply-button-color, var(--ag-background-color));
+	--ag-filter-panel-card-subtle-color: var(--ag-inherited-filter-panel-card-subtle-color, color-mix(in srgb, transparent, var(--ag-text-color) 70%));
+	--ag-filter-panel-card-subtle-hover-color: var(--ag-inherited-filter-panel-card-subtle-hover-color, var(--ag-text-color));
+	--ag-filter-tool-panel-group-indent: var(--ag-inherited-filter-tool-panel-group-indent, var(--ag-spacing));
+	--ag-find-active-match-background-color: var(--ag-inherited-find-active-match-background-color, #ffa500);
+	--ag-find-active-match-color: var(--ag-inherited-find-active-match-color, var(--ag-foreground-color));
+	--ag-find-match-background-color: var(--ag-inherited-find-match-background-color, #ffff00);
+	--ag-find-match-color: var(--ag-inherited-find-match-color, var(--ag-foreground-color));
+	--ag-focus-error-shadow: var(--ag-inherited-focus-error-shadow, 0px 0px 0px 3px color-mix(in srgb, var(--ag-background-color), var(--ag-invalid-color) 50%));
+	--ag-focus-shadow: var(--ag-inherited-focus-shadow, none);
+	--ag-font-family: var(--ag-inherited-font-family, 'Porsche Next','Arial Narrow',Arial,'Heiti SC',SimHei,sans-serif);
+	--ag-font-size: var(--ag-inherited-font-size, 1rem);
+	--ag-font-weight: var(--ag-inherited-font-weight, inherit);
+	--ag-footer-row-border: var(--ag-inherited-footer-row-border, var(--ag-row-border));
+	--ag-foreground-color: var(--ag-inherited-foreground-color, light-dark(hsl(225 66.7% 1.2%),hsl(225 100% 99%)));
+	--ag-formula-token-1-background-color: var(--ag-inherited-formula-token-1-background-color, color-mix(in srgb, transparent, var(--ag-formula-token-1-color) 8%));
+	--ag-formula-token-1-border: var(--ag-inherited-formula-token-1-border, solid var(--ag-border-width) var(--ag-formula-token-1-color));
+	--ag-formula-token-1-color: var(--ag-inherited-formula-token-1-color, #3269c6);
+	--ag-formula-token-2-background-color: var(--ag-inherited-formula-token-2-background-color, color-mix(in srgb, transparent, var(--ag-formula-token-2-color) 6%));
+	--ag-formula-token-2-border: var(--ag-inherited-formula-token-2-border, solid var(--ag-border-width) var(--ag-formula-token-2-color));
+	--ag-formula-token-2-color: var(--ag-inherited-formula-token-2-color, #c0343f);
+	--ag-formula-token-3-background-color: var(--ag-inherited-formula-token-3-background-color, color-mix(in srgb, transparent, var(--ag-formula-token-3-color) 8%));
+	--ag-formula-token-3-border: var(--ag-inherited-formula-token-3-border, solid var(--ag-border-width) var(--ag-formula-token-3-color));
+	--ag-formula-token-3-color: var(--ag-inherited-formula-token-3-color, #8156b8);
+	--ag-formula-token-4-background-color: var(--ag-inherited-formula-token-4-background-color, color-mix(in srgb, transparent, var(--ag-formula-token-4-color) 6%));
+	--ag-formula-token-4-border: var(--ag-inherited-formula-token-4-border, solid var(--ag-border-width) var(--ag-formula-token-4-color));
+	--ag-formula-token-4-color: var(--ag-inherited-formula-token-4-color, #007c1f);
+	--ag-formula-token-5-background-color: var(--ag-inherited-formula-token-5-background-color, color-mix(in srgb, transparent, var(--ag-formula-token-5-color) 8%));
+	--ag-formula-token-5-border: var(--ag-inherited-formula-token-5-border, solid var(--ag-border-width) var(--ag-formula-token-5-color));
+	--ag-formula-token-5-color: var(--ag-inherited-formula-token-5-color, #b03e85);
+	--ag-formula-token-6-background-color: var(--ag-inherited-formula-token-6-background-color, color-mix(in srgb, transparent, var(--ag-formula-token-6-color) 6%));
+	--ag-formula-token-6-border: var(--ag-inherited-formula-token-6-border, solid var(--ag-border-width) var(--ag-formula-token-6-color));
+	--ag-formula-token-6-color: var(--ag-inherited-formula-token-6-color, #b74900);
+	--ag-formula-token-7-background-color: var(--ag-inherited-formula-token-7-background-color, color-mix(in srgb, transparent, var(--ag-formula-token-7-color) 8%));
+	--ag-formula-token-7-border: var(--ag-inherited-formula-token-7-border, solid var(--ag-border-width) var(--ag-formula-token-7-color));
+	--ag-formula-token-7-color: var(--ag-inherited-formula-token-7-color, #247492);
+	--ag-full-row-edit-invalid-background-color: var(--ag-inherited-full-row-edit-invalid-background-color, color-mix(in srgb, var(--ag-background-color), var(--ag-invalid-color) 25%));
+	--ag-header-background-color: var(--ag-inherited-header-background-color, light-dark(hsl(234 6% 32.9% / 0.324),hsl(240 1.5% 61.8% / 0.302)));
+	--ag-header-cell-background-transition-duration: var(--ag-inherited-header-cell-background-transition-duration, 0.2s);
+	--ag-header-cell-hover-background-color: var(--ag-inherited-header-cell-hover-background-color, transparent);
+	--ag-header-cell-moving-background-color: var(--ag-inherited-header-cell-moving-background-color, var(--ag-header-cell-hover-background-color));
+	--ag-header-column-border: var(--ag-inherited-header-column-border, none);
+	--ag-header-column-border-height: var(--ag-inherited-header-column-border-height, 100%);
+	--ag-header-column-resize-handle-color: var(--ag-inherited-header-column-resize-handle-color, var(--ag-border-color));
+	--ag-header-column-resize-handle-height: var(--ag-inherited-header-column-resize-handle-height, 30%);
+	--ag-header-column-resize-handle-width: var(--ag-inherited-header-column-resize-handle-width, 2px);
+	--ag-header-font-family: var(--ag-inherited-header-font-family, var(--ag-font-family));
+	--ag-header-font-size: var(--ag-inherited-header-font-size, .875rem);
+	--ag-header-font-weight: var(--ag-inherited-header-font-weight, 600);
+	--ag-header-height: var(--ag-inherited-header-height, calc(var(--ag-font-size) + var(--ag-spacing) * 2.9));
+	--ag-header-row-border: var(--ag-inherited-header-row-border, solid var(--ag-border-width) var(--ag-border-color));
+	--ag-header-text-color: var(--ag-inherited-header-text-color, var(--ag-text-color));
+	--ag-header-vertical-padding-scale: var(--ag-inherited-header-vertical-padding-scale, 1);
+	--ag-icon-button-active-background-color: var(--ag-inherited-icon-button-active-background-color, color-mix(in srgb, transparent, var(--ag-accent-color) 28.000000000000004%));
+	--ag-icon-button-active-color: var(--ag-inherited-icon-button-active-color, var(--ag-accent-color));
+	--ag-icon-button-active-indicator-color: var(--ag-inherited-icon-button-active-indicator-color, var(--ag-accent-color));
+	--ag-icon-button-background-color: var(--ag-inherited-icon-button-background-color, transparent);
+	--ag-icon-button-background-spread: var(--ag-inherited-icon-button-background-spread, 4px);
+	--ag-icon-button-border-radius: var(--ag-inherited-icon-button-border-radius, 1px);
+	--ag-icon-button-color: var(--ag-inherited-icon-button-color, var(--ag-icon-color));
+	--ag-icon-button-hover-background-color: var(--ag-inherited-icon-button-hover-background-color, color-mix(in srgb, transparent, var(--ag-foreground-color) 10%));
+	--ag-icon-button-hover-color: var(--ag-inherited-icon-button-hover-color, var(--ag-icon-button-color));
+	--ag-icon-color: var(--ag-inherited-icon-color, inherit);
+	--ag-icon-size: var(--ag-inherited-icon-size, 24px);
+	--ag-input-background-color: var(--ag-inherited-input-background-color, var(--ag-background-color));
+	--ag-input-border: var(--ag-inherited-input-border, solid 1px light-dark(hsl(234 6% 32.9% / 0.324),hsl(240 1.5% 61.8% / 0.302)));
+	--ag-input-border-radius: var(--ag-inherited-input-border-radius, var(--ag-border-radius));
+	--ag-input-disabled-background-color: var(--ag-inherited-input-disabled-background-color, light-dark(#fff,hsl(225 66.7% 1.2%)));
+	--ag-input-disabled-border: var(--ag-inherited-input-disabled-border, solid 1px light-dark(hsla(233,6.6%,23.9%,0.412),hsla(240,1.5%,61.8%,0.302)));
+	--ag-input-disabled-text-color: var(--ag-inherited-input-disabled-text-color, color-mix(in srgb, transparent, var(--ag-text-color) 50%));
+	--ag-input-focus-background-color: var(--ag-inherited-input-focus-background-color, var(--ag-input-background-color));
+	--ag-input-focus-border: var(--ag-inherited-input-focus-border, solid 1px light-dark(hsl(225 66.7% 1.2%),hsl(225 100% 99%)));
+	--ag-input-focus-shadow: var(--ag-inherited-input-focus-shadow, none);
+	--ag-input-focus-text-color: var(--ag-inherited-input-focus-text-color, var(--ag-input-text-color));
+	--ag-input-height: var(--ag-inherited-input-height, calc(max( var(--ag-icon-size) ,  var(--ag-font-size) )  +   var(--ag-spacing)   *  2));
+	--ag-input-icon-color: var(--ag-inherited-input-icon-color, var(--ag-input-text-color));
+	--ag-input-invalid-background-color: var(--ag-inherited-input-invalid-background-color, var(--ag-input-background-color));
+	--ag-input-invalid-border: var(--ag-inherited-input-invalid-border, solid 1px light-dark(hsl(357 78% 41% / 0.18),hsl(0 96.9% 62% / 0.18)));
+	--ag-input-invalid-text-color: var(--ag-inherited-input-invalid-text-color, var(--ag-input-text-color));
+	--ag-input-padding-start: var(--ag-inherited-input-padding-start, var(--ag-spacing));
+	--ag-input-placeholder-text-color: var(--ag-inherited-input-placeholder-text-color, color-mix(in srgb, transparent, var(--ag-input-text-color) 50%));
+	--ag-input-text-color: var(--ag-inherited-input-text-color, var(--ag-text-color));
+	--ag-invalid-color: var(--ag-inherited-invalid-color, light-dark(hsl(357 78% 41% / 0.18),hsl(0 96.9% 62% / 0.18)));
+	--ag-list-item-height: var(--ag-inherited-list-item-height, calc(max( var(--ag-icon-size) ,  var(--ag-data-font-size) )  +   var(--ag-widget-vertical-spacing) ));
+	--ag-menu-background-color: var(--ag-inherited-menu-background-color, color-mix(in srgb, var(--ag-background-color), var(--ag-foreground-color) 3%));
+	--ag-menu-border: var(--ag-inherited-menu-border, solid var(--ag-border-width) color-mix(in srgb, transparent, var(--ag-foreground-color) 20%));
+	--ag-menu-separator-color: var(--ag-inherited-menu-separator-color, var(--ag-border-color));
+	--ag-menu-shadow: var(--ag-inherited-menu-shadow, var(--ag-popup-shadow));
+	--ag-menu-text-color: var(--ag-inherited-menu-text-color, color-mix(in srgb, var(--ag-background-color), var(--ag-foreground-color) 95%));
+	--ag-modal-overlay-background-color: var(--ag-inherited-modal-overlay-background-color, light-dark(hsl(240 5% 70% / 0.148),hsl(240 2% 43% / 0.228)));
+	--ag-note-indicator-color: var(--ag-inherited-note-indicator-color, var(--ag-accent-color));
+	--ag-note-indicator-size: var(--ag-inherited-note-indicator-size, 8px);
+	--ag-note-popup-background-color: var(--ag-inherited-note-popup-background-color, var(--ag-menu-background-color));
+	--ag-note-popup-border: var(--ag-inherited-note-popup-border, var(--ag-dialog-border));
+	--ag-note-popup-input-background-color: var(--ag-inherited-note-popup-input-background-color, var(--ag-input-background-color));
+	--ag-note-popup-input-text-color: var(--ag-inherited-note-popup-input-text-color, var(--ag-input-text-color));
+	--ag-note-popup-padding: var(--ag-inherited-note-popup-padding, calc( var(--ag-spacing)   *  0.5));
+	--ag-note-popup-text-color: var(--ag-inherited-note-popup-text-color, color-mix(in srgb, transparent, var(--ag-menu-text-color) 75%));
+	--ag-odd-row-background-color: var(--ag-inherited-odd-row-background-color, light-dark(hsl(240 10% 95%),hsl(240 2% 10%)));
+	--ag-pagination-panel-height: var(--ag-inherited-pagination-panel-height, calc(max( var(--ag-row-height) , 22px)));
+	--ag-panel-background-color: var(--ag-inherited-panel-background-color, var(--ag-background-color));
+	--ag-panel-title-bar-background-color: var(--ag-inherited-panel-title-bar-background-color, var(--ag-header-background-color));
+	--ag-panel-title-bar-border: var(--ag-inherited-panel-title-bar-border, solid var(--ag-border-width) var(--ag-border-color));
+	--ag-panel-title-bar-font-family: var(--ag-inherited-panel-title-bar-font-family, var(--ag-header-font-family));
+	--ag-panel-title-bar-font-size: var(--ag-inherited-panel-title-bar-font-size, var(--ag-header-font-size));
+	--ag-panel-title-bar-font-weight: var(--ag-inherited-panel-title-bar-font-weight, var(--ag-header-font-weight));
+	--ag-panel-title-bar-height: var(--ag-inherited-panel-title-bar-height, var(--ag-header-height));
+	--ag-panel-title-bar-icon-color: var(--ag-inherited-panel-title-bar-icon-color, var(--ag-header-text-color));
+	--ag-panel-title-bar-text-color: var(--ag-inherited-panel-title-bar-text-color, var(--ag-header-text-color));
+	--ag-picker-button-background-color: var(--ag-inherited-picker-button-background-color, var(--ag-background-color));
+	--ag-picker-button-border: var(--ag-inherited-picker-button-border, solid var(--ag-border-width) var(--ag-border-color));
+	--ag-picker-button-focus-background-color: var(--ag-inherited-picker-button-focus-background-color, var(--ag-background-color));
+	--ag-picker-button-focus-border: var(--ag-inherited-picker-button-focus-border, var(--ag-input-focus-border));
+	--ag-picker-list-background-color: var(--ag-inherited-picker-list-background-color, var(--ag-background-color));
+	--ag-picker-list-border: var(--ag-inherited-picker-list-border, solid var(--ag-border-width) var(--ag-border-color));
+	--ag-pinned-column-border: var(--ag-inherited-pinned-column-border, solid var(--ag-border-width) var(--ag-border-color));
+	--ag-pinned-row-background-color: var(--ag-inherited-pinned-row-background-color, var(--ag-data-background-color));
+	--ag-pinned-row-border: var(--ag-inherited-pinned-row-border, solid var(--ag-border-width) var(--ag-border-color));
+	--ag-pinned-row-font-weight: var(--ag-inherited-pinned-row-font-weight, 600);
+	--ag-pinned-row-text-color: var(--ag-inherited-pinned-row-text-color, var(--ag-text-color));
+	--ag-pinned-source-row-background-color: var(--ag-inherited-pinned-source-row-background-color, var(--ag-data-background-color));
+	--ag-pinned-source-row-font-weight: var(--ag-inherited-pinned-source-row-font-weight, 600);
+	--ag-pinned-source-row-text-color: var(--ag-inherited-pinned-source-row-text-color, var(--ag-text-color));
+	--ag-popup-shadow: var(--ag-inherited-popup-shadow, 0 0 16px #00000026);
+	--ag-radio-checked-shape-image: var(--ag-inherited-radio-checked-shape-image, url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%226%22%2F%3E%3C%2Fsvg%3E"));
+	--ag-range-header-highlight-color: var(--ag-inherited-range-header-highlight-color, color-mix(in srgb, var(--ag-header-background-color), var(--ag-foreground-color) 8%));
+	--ag-range-selection-background-color: var(--ag-inherited-range-selection-background-color, color-mix(in srgb, transparent, var(--ag-accent-color) 20%));
+	--ag-range-selection-border-color: var(--ag-inherited-range-selection-border-color, light-dark(#1A44EA,#1A44EA));
+	--ag-range-selection-border-style: var(--ag-inherited-range-selection-border-style, solid);
+	--ag-range-selection-chart-background-color: var(--ag-inherited-range-selection-chart-background-color, #0058FF1A);
+	--ag-range-selection-chart-category-background-color: var(--ag-inherited-range-selection-chart-category-background-color, #00FF841A);
+	--ag-range-selection-highlight-color: var(--ag-inherited-range-selection-highlight-color, color-mix(in srgb, transparent, var(--ag-accent-color) 50%));
+	--ag-row-batch-edit-background-color: var(--ag-inherited-row-batch-edit-background-color, var(--ag-cell-batch-edit-background-color));
+	--ag-row-batch-edit-text-color: var(--ag-inherited-row-batch-edit-text-color, var(--ag-cell-batch-edit-text-color));
+	--ag-row-border: var(--ag-inherited-row-border, solid var(--ag-border-width) var(--ag-border-color));
+	--ag-row-drag-indicator-color: var(--ag-inherited-row-drag-indicator-color, var(--ag-range-selection-border-color));
+	--ag-row-drag-indicator-width: var(--ag-inherited-row-drag-indicator-width, 2px);
+	--ag-row-group-indent-size: var(--ag-inherited-row-group-indent-size, calc( var(--ag-cell-widget-spacing)   +   var(--ag-icon-size) ));
+	--ag-row-height: var(--ag-inherited-row-height, calc(var(--ag-font-size) + var(--ag-spacing) * 4));
+	--ag-row-hover-color: var(--ag-inherited-row-hover-color, light-dark(hsl(240 5% 70% / 0.148),hsl(240 2% 43% / 0.228)));
+	--ag-row-loading-skeleton-effect-color: var(--ag-inherited-row-loading-skeleton-effect-color, color-mix(in srgb, transparent, var(--ag-foreground-color) 15%));
+	--ag-row-numbers-selected-color: var(--ag-inherited-row-numbers-selected-color, color-mix(in srgb, transparent, var(--ag-accent-color) 50%));
+	--ag-row-vertical-padding-scale: var(--ag-inherited-row-vertical-padding-scale, 1);
+	--ag-select-cell-background-color: var(--ag-inherited-select-cell-background-color, color-mix(in srgb, transparent, var(--ag-foreground-color) 7.000000000000001%));
+	--ag-select-cell-border: var(--ag-inherited-select-cell-border, solid var(--ag-border-width) color-mix(in srgb, transparent, var(--ag-foreground-color) 13%));
+	--ag-selected-row-background-color: var(--ag-inherited-selected-row-background-color, light-dark(hsl(228 83.2% 51% / 0.18),hsl(210 100% 54.5% / 0.18)));
+	--ag-set-filter-indent-size: var(--ag-inherited-set-filter-indent-size, var(--ag-icon-size));
+	--ag-side-bar-background-color: var(--ag-inherited-side-bar-background-color, var(--ag-chrome-background-color));
+	--ag-side-bar-panel-animation-duration: var(--ag-inherited-side-bar-panel-animation-duration, 0s);
+	--ag-side-bar-panel-width: var(--ag-inherited-side-bar-panel-width, 250px);
+	--ag-side-button-background-color: var(--ag-inherited-side-button-background-color, transparent);
+	--ag-side-button-bar-background-color: var(--ag-inherited-side-button-bar-background-color, var(--ag-side-bar-background-color));
+	--ag-side-button-bar-top-padding: var(--ag-inherited-side-button-bar-top-padding, 0px);
+	--ag-side-button-border: var(--ag-inherited-side-button-border, solid 1px transparent);
+	--ag-side-button-hover-background-color: var(--ag-inherited-side-button-hover-background-color, var(--ag-side-button-background-color));
+	--ag-side-button-hover-text-color: var(--ag-inherited-side-button-hover-text-color, var(--ag-side-button-text-color));
+	--ag-side-button-left-padding: var(--ag-inherited-side-button-left-padding, var(--ag-spacing));
+	--ag-side-button-right-padding: var(--ag-inherited-side-button-right-padding, var(--ag-spacing));
+	--ag-side-button-selected-background-color: var(--ag-inherited-side-button-selected-background-color, var(--ag-background-color));
+	--ag-side-button-selected-border: var(--ag-inherited-side-button-selected-border, solid var(--ag-border-width) var(--ag-border-color));
+	--ag-side-button-selected-text-color: var(--ag-inherited-side-button-selected-text-color, var(--ag-side-button-text-color));
+	--ag-side-button-selected-underline-color: var(--ag-inherited-side-button-selected-underline-color, transparent);
+	--ag-side-button-selected-underline-transition-duration: var(--ag-inherited-side-button-selected-underline-transition-duration, 0s);
+	--ag-side-button-selected-underline-width: var(--ag-inherited-side-button-selected-underline-width, 2px);
+	--ag-side-button-text-color: var(--ag-inherited-side-button-text-color, var(--ag-text-color));
+	--ag-side-button-vertical-padding: var(--ag-inherited-side-button-vertical-padding, calc( var(--ag-spacing)   *  3));
+	--ag-side-panel-border: var(--ag-inherited-side-panel-border, solid var(--ag-border-width) var(--ag-border-color));
+	--ag-spacing: var(--ag-inherited-spacing, 10px);
+	--ag-status-bar-label-color: var(--ag-inherited-status-bar-label-color, var(--ag-foreground-color));
+	--ag-status-bar-label-font-weight: var(--ag-inherited-status-bar-label-font-weight, 500);
+	--ag-status-bar-value-color: var(--ag-inherited-status-bar-value-color, var(--ag-foreground-color));
+	--ag-status-bar-value-font-weight: var(--ag-inherited-status-bar-value-font-weight, 500);
+	--ag-subtle-text-color: var(--ag-inherited-subtle-text-color, color-mix(in srgb, transparent, var(--ag-text-color) 50%));
+	--ag-tab-background-color: var(--ag-inherited-tab-background-color, transparent);
+	--ag-tab-bar-background-color: var(--ag-inherited-tab-bar-background-color, color-mix(in srgb, transparent, var(--ag-foreground-color) 5%));
+	--ag-tab-bar-border: var(--ag-inherited-tab-bar-border, solid var(--ag-border-width) var(--ag-border-color));
+	--ag-tab-bar-horizontal-padding: var(--ag-inherited-tab-bar-horizontal-padding, 0px);
+	--ag-tab-bar-top-padding: var(--ag-inherited-tab-bar-top-padding, 0px);
+	--ag-tab-bottom-padding: var(--ag-inherited-tab-bottom-padding, var(--ag-spacing));
+	--ag-tab-horizontal-padding: var(--ag-inherited-tab-horizontal-padding, var(--ag-spacing));
+	--ag-tab-hover-background-color: var(--ag-inherited-tab-hover-background-color, var(--ag-tab-background-color));
+	--ag-tab-hover-text-color: var(--ag-inherited-tab-hover-text-color, var(--ag-text-color));
+	--ag-tab-selected-background-color: var(--ag-inherited-tab-selected-background-color, var(--ag-background-color));
+	--ag-tab-selected-border-color: var(--ag-inherited-tab-selected-border-color, var(--ag-border-color));
+	--ag-tab-selected-border-width: var(--ag-inherited-tab-selected-border-width, var(--ag-border-width));
+	--ag-tab-selected-text-color: var(--ag-inherited-tab-selected-text-color, var(--ag-text-color));
+	--ag-tab-selected-underline-color: var(--ag-inherited-tab-selected-underline-color, transparent);
+	--ag-tab-selected-underline-transition-duration: var(--ag-inherited-tab-selected-underline-transition-duration, 0s);
+	--ag-tab-selected-underline-width: var(--ag-inherited-tab-selected-underline-width, 0px);
+	--ag-tab-spacing: var(--ag-inherited-tab-spacing, 0);
+	--ag-tab-text-color: var(--ag-inherited-tab-text-color, color-mix(in srgb, transparent, var(--ag-text-color) 70%));
+	--ag-tab-top-padding: var(--ag-inherited-tab-top-padding, var(--ag-spacing));
+	--ag-text-color: var(--ag-inherited-text-color, var(--ag-foreground-color));
+	--ag-toggle-button-disabled-color: var(--ag-inherited-toggle-button-disabled-color, light-dark(hsla(233,6.6%,23.9%,0.412),hsla(240,1.5%,61.8%,0.302)));
+	--ag-toggle-button-height: var(--ag-inherited-toggle-button-height, 28px);
+	--ag-toggle-button-off-background-color: var(--ag-inherited-toggle-button-off-background-color, light-dark(hsl(234 9.8% 60% / 0.06),hsl(240 3.7% 26.5% / 0.154)));
+	--ag-toggle-button-off-border-color: var(--ag-inherited-toggle-button-off-border-color, light-dark(hsl(234 6% 32.9% / 0.324),hsl(240 1.5% 61.8% / 0.302)));
+	--ag-toggle-button-off-hover-border-color: var(--ag-inherited-toggle-button-off-hover-border-color, light-dark(hsl(225 66.7% 1.2%),hsl(225 100% 99%)));
+	--ag-toggle-button-on-background-color: var(--ag-inherited-toggle-button-on-background-color, light-dark(hsl(109 80% 95% / 0.55),hsl(157 59% 15% / 0.66)));
+	--ag-toggle-button-on-border-color: var(--ag-inherited-toggle-button-on-border-color, light-dark(hsl(115 77.5% 27.8% / 0.18),hsl(157 84.9% 41.6% / 0.18)));
+	--ag-toggle-button-on-hover-background-color: var(--ag-inherited-toggle-button-on-hover-background-color, light-dark(hsl(109 80% 95% / 0.55),hsl(157 59% 15% / 0.66)));
+	--ag-toggle-button-on-hover-border-color: var(--ag-inherited-toggle-button-on-hover-border-color, light-dark(hsl(115 77.5% 27.8%),hsl(157 84.9% 41.6%)));
+	--ag-toggle-button-switch-background-color: var(--ag-inherited-toggle-button-switch-background-color, light-dark(hsl(225 66.7% 1.2%),hsl(225 100% 99%)));
+	--ag-toggle-button-switch-inset: var(--ag-inherited-toggle-button-switch-inset, 3px);
+	--ag-toggle-button-width: var(--ag-inherited-toggle-button-width, 48px);
+	--ag-tool-panel-separator-border: var(--ag-inherited-tool-panel-separator-border, solid var(--ag-border-width) var(--ag-border-color));
+	--ag-toolbar-background-color: var(--ag-inherited-toolbar-background-color, var(--ag-header-background-color));
+	--ag-toolbar-separator-border: var(--ag-inherited-toolbar-separator-border, solid var(--ag-border-width) var(--ag-border-color));
+	--ag-toolbar-text-color: var(--ag-inherited-toolbar-text-color, var(--ag-header-text-color));
+	--ag-tooltip-background-color: var(--ag-inherited-tooltip-background-color, var(--ag-chrome-background-color));
+	--ag-tooltip-border: var(--ag-inherited-tooltip-border, solid var(--ag-border-width) var(--ag-border-color));
+	--ag-tooltip-error-background-color: var(--ag-inherited-tooltip-error-background-color, color-mix(in srgb, var(--ag-background-color), var(--ag-invalid-color) 10%));
+	--ag-tooltip-error-border: var(--ag-inherited-tooltip-error-border, solid var(--ag-border-width) color-mix(in srgb, var(--ag-background-color), var(--ag-invalid-color) 25%));
+	--ag-tooltip-error-text-color: var(--ag-inherited-tooltip-error-text-color, var(--ag-invalid-color));
+	--ag-tooltip-text-color: var(--ag-inherited-tooltip-text-color, var(--ag-text-color));
+	--ag-value-change-delta-down-color: var(--ag-inherited-value-change-delta-down-color, #e53935);
+	--ag-value-change-delta-up-color: var(--ag-inherited-value-change-delta-up-color, #43a047);
+	--ag-value-change-value-highlight-background-color: var(--ag-inherited-value-change-value-highlight-background-color, #16a08580);
+	--ag-widget-container-horizontal-padding: var(--ag-inherited-widget-container-horizontal-padding, calc( var(--ag-spacing)   *  1.5));
+	--ag-widget-container-vertical-padding: var(--ag-inherited-widget-container-vertical-padding, calc( var(--ag-spacing)   *  1.5));
+	--ag-widget-horizontal-spacing: var(--ag-inherited-widget-horizontal-spacing, calc( var(--ag-spacing)   *  1.5));
+	--ag-widget-vertical-spacing: var(--ag-inherited-widget-vertical-spacing, var(--ag-spacing));
+	--ag-wrapper-background-color: var(--ag-inherited-wrapper-background-color, var(--ag-background-color));
+	--ag-wrapper-border: var(--ag-inherited-wrapper-border, solid var(--ag-border-width) var(--ag-border-color));
+	--ag-wrapper-border-radius: var(--ag-inherited-wrapper-border-radius, 6px);
+:where([data-ag-theme-mode="light"]) & {
+	--ag-chrome-background-color: var(--ag-inherited-chrome-background-color, color-mix(in srgb, var(--ag-background-color), var(--ag-foreground-color) 2%));
+}
+:where([data-ag-theme-mode="dark"]) & {
+	--ag-advanced-filter-builder-column-pill-color: var(--ag-inherited-advanced-filter-builder-column-pill-color, #355f2d);
+	--ag-advanced-filter-builder-join-pill-color: var(--ag-inherited-advanced-filter-builder-join-pill-color, #7a3a37);
+	--ag-advanced-filter-builder-option-pill-color: var(--ag-inherited-advanced-filter-builder-option-pill-color, #5a3168);
+	--ag-advanced-filter-builder-value-pill-color: var(--ag-inherited-advanced-filter-builder-value-pill-color, #374c86);
+	--ag-card-shadow: var(--ag-inherited-card-shadow, 0 1px 4px 1px #000A);
+	--ag-cell-batch-edit-background-color: var(--ag-inherited-cell-batch-edit-background-color, rgba(220 181 139 / 16%));
+	--ag-cell-batch-edit-text-color: var(--ag-inherited-cell-batch-edit-text-color, #f3d0b3);
+	--ag-chrome-background-color: var(--ag-inherited-chrome-background-color, color-mix(in srgb, var(--ag-background-color), var(--ag-foreground-color) 5%));
+	--ag-column-panel-apply-button-color: var(--ag-inherited-column-panel-apply-button-color, var(--ag-foreground-color));
+	--ag-filter-panel-apply-button-color: var(--ag-inherited-filter-panel-apply-button-color, var(--ag-foreground-color));
+	--ag-find-active-match-color: var(--ag-inherited-find-active-match-color, var(--ag-background-color));
+	--ag-find-match-color: var(--ag-inherited-find-match-color, var(--ag-background-color));
+	--ag-formula-token-1-color: var(--ag-inherited-formula-token-1-color, #4da3e5);
+	--ag-formula-token-2-color: var(--ag-inherited-formula-token-2-color, #f55864);
+	--ag-formula-token-3-color: var(--ag-inherited-formula-token-3-color, #b688f2);
+	--ag-formula-token-4-color: var(--ag-inherited-formula-token-4-color, #24bb4a);
+	--ag-formula-token-5-color: var(--ag-inherited-formula-token-5-color, #e772ba);
+	--ag-formula-token-6-color: var(--ag-inherited-formula-token-6-color, #f69b5f);
+	--ag-formula-token-7-color: var(--ag-inherited-formula-token-7-color, #a3e6ff);
+	--ag-menu-background-color: var(--ag-inherited-menu-background-color, color-mix(in srgb, var(--ag-background-color), var(--ag-foreground-color) 10%));
+	--ag-popup-shadow: var(--ag-inherited-popup-shadow, 0 0px 20px #000A);
+	--ag-row-batch-edit-background-color: var(--ag-inherited-row-batch-edit-background-color, color-mix(in srgb, var(--ag-background-color), var(--ag-foreground-color) 10%));
+	--ag-row-batch-edit-text-color: var(--ag-inherited-row-batch-edit-text-color, var(--ag-cell-batch-edit-text-color));
+}
+:where([data-ag-theme-mode="dark-blue"]) & {
+	--ag-advanced-filter-builder-column-pill-color: var(--ag-inherited-advanced-filter-builder-column-pill-color, #355f2d);
+	--ag-advanced-filter-builder-join-pill-color: var(--ag-inherited-advanced-filter-builder-join-pill-color, #7a3a37);
+	--ag-advanced-filter-builder-option-pill-color: var(--ag-inherited-advanced-filter-builder-option-pill-color, #5a3168);
+	--ag-advanced-filter-builder-value-pill-color: var(--ag-inherited-advanced-filter-builder-value-pill-color, #374c86);
+	--ag-card-shadow: var(--ag-inherited-card-shadow, 0 1px 4px 1px #000A);
+	--ag-cell-batch-edit-background-color: var(--ag-inherited-cell-batch-edit-background-color, rgba(220 181 139 / 16%));
+	--ag-cell-batch-edit-text-color: var(--ag-inherited-cell-batch-edit-text-color, #f3d0b3);
+	--ag-chrome-background-color: var(--ag-inherited-chrome-background-color, color-mix(in srgb, var(--ag-background-color), var(--ag-foreground-color) 5%));
+	--ag-column-panel-apply-button-color: var(--ag-inherited-column-panel-apply-button-color, var(--ag-foreground-color));
+	--ag-filter-panel-apply-button-color: var(--ag-inherited-filter-panel-apply-button-color, var(--ag-foreground-color));
+	--ag-find-active-match-color: var(--ag-inherited-find-active-match-color, var(--ag-background-color));
+	--ag-find-match-color: var(--ag-inherited-find-match-color, var(--ag-background-color));
+	--ag-formula-token-1-color: var(--ag-inherited-formula-token-1-color, #4da3e5);
+	--ag-formula-token-2-color: var(--ag-inherited-formula-token-2-color, #f55864);
+	--ag-formula-token-3-color: var(--ag-inherited-formula-token-3-color, #b688f2);
+	--ag-formula-token-4-color: var(--ag-inherited-formula-token-4-color, #24bb4a);
+	--ag-formula-token-5-color: var(--ag-inherited-formula-token-5-color, #e772ba);
+	--ag-formula-token-6-color: var(--ag-inherited-formula-token-6-color, #f69b5f);
+	--ag-formula-token-7-color: var(--ag-inherited-formula-token-7-color, #a3e6ff);
+	--ag-menu-background-color: var(--ag-inherited-menu-background-color, color-mix(in srgb, var(--ag-background-color), var(--ag-foreground-color) 10%));
+	--ag-popup-shadow: var(--ag-inherited-popup-shadow, 0 0px 20px #000A);
+	--ag-row-batch-edit-background-color: var(--ag-inherited-row-batch-edit-background-color, color-mix(in srgb, var(--ag-background-color), var(--ag-foreground-color) 10%));
+	--ag-row-batch-edit-text-color: var(--ag-inherited-row-batch-edit-text-color, var(--ag-cell-batch-edit-text-color));
+}
+}
+:has(> :where(.ag-theme-params-1)):not(:where(.ag-theme-params-1)) {
+	--ag-inherited-accent-color: var(--ag-accent-color);
+	--ag-inherited-advanced-filter-builder-button-bar-border: var(--ag-advanced-filter-builder-button-bar-border);
+	--ag-inherited-advanced-filter-builder-column-pill-color: var(--ag-advanced-filter-builder-column-pill-color);
+	--ag-inherited-advanced-filter-builder-indent-size: var(--ag-advanced-filter-builder-indent-size);
+	--ag-inherited-advanced-filter-builder-join-pill-color: var(--ag-advanced-filter-builder-join-pill-color);
+	--ag-inherited-advanced-filter-builder-option-pill-color: var(--ag-advanced-filter-builder-option-pill-color);
+	--ag-inherited-advanced-filter-builder-value-pill-color: var(--ag-advanced-filter-builder-value-pill-color);
+	--ag-inherited-background-color: var(--ag-background-color);
+	--ag-inherited-border-color: var(--ag-border-color);
+	--ag-inherited-border-radius: var(--ag-border-radius);
+	--ag-inherited-border-width: var(--ag-border-width);
+	--ag-inherited-browser-color-scheme: var(--ag-browser-color-scheme);
+	--ag-inherited-button-active-background-color: var(--ag-button-active-background-color);
+	--ag-inherited-button-active-border: var(--ag-button-active-border);
+	--ag-inherited-button-active-text-color: var(--ag-button-active-text-color);
+	--ag-inherited-button-background-color: var(--ag-button-background-color);
+	--ag-inherited-button-border: var(--ag-button-border);
+	--ag-inherited-button-border-radius: var(--ag-button-border-radius);
+	--ag-inherited-button-disabled-background-color: var(--ag-button-disabled-background-color);
+	--ag-inherited-button-disabled-border: var(--ag-button-disabled-border);
+	--ag-inherited-button-disabled-text-color: var(--ag-button-disabled-text-color);
+	--ag-inherited-button-font-weight: var(--ag-button-font-weight);
+	--ag-inherited-button-horizontal-padding: var(--ag-button-horizontal-padding);
+	--ag-inherited-button-hover-background-color: var(--ag-button-hover-background-color);
+	--ag-inherited-button-hover-border: var(--ag-button-hover-border);
+	--ag-inherited-button-hover-text-color: var(--ag-button-hover-text-color);
+	--ag-inherited-button-text-color: var(--ag-button-text-color);
+	--ag-inherited-button-vertical-padding: var(--ag-button-vertical-padding);
+	--ag-inherited-card-shadow: var(--ag-card-shadow);
+	--ag-inherited-cell-batch-edit-background-color: var(--ag-cell-batch-edit-background-color);
+	--ag-inherited-cell-batch-edit-text-color: var(--ag-cell-batch-edit-text-color);
+	--ag-inherited-cell-editing-border: var(--ag-cell-editing-border);
+	--ag-inherited-cell-editing-shadow: var(--ag-cell-editing-shadow);
+	--ag-inherited-cell-font-family: var(--ag-cell-font-family);
+	--ag-inherited-cell-font-size: var(--ag-cell-font-size);
+	--ag-inherited-cell-font-weight: var(--ag-cell-font-weight);
+	--ag-inherited-cell-horizontal-padding: var(--ag-cell-horizontal-padding);
+	--ag-inherited-cell-horizontal-padding-scale: var(--ag-cell-horizontal-padding-scale);
+	--ag-inherited-cell-text-color: var(--ag-cell-text-color);
+	--ag-inherited-cell-widget-spacing: var(--ag-cell-widget-spacing);
+	--ag-inherited-chart-menu-label-color: var(--ag-chart-menu-label-color);
+	--ag-inherited-chart-menu-panel-width: var(--ag-chart-menu-panel-width);
+	--ag-inherited-checkbox-border-radius: var(--ag-checkbox-border-radius);
+	--ag-inherited-checkbox-border-width: var(--ag-checkbox-border-width);
+	--ag-inherited-checkbox-checked-background-color: var(--ag-checkbox-checked-background-color);
+	--ag-inherited-checkbox-checked-border-color: var(--ag-checkbox-checked-border-color);
+	--ag-inherited-checkbox-checked-hover-background-color: var(--ag-checkbox-checked-hover-background-color);
+	--ag-inherited-checkbox-checked-hover-border-color: var(--ag-checkbox-checked-hover-border-color);
+	--ag-inherited-checkbox-checked-shape-color: var(--ag-checkbox-checked-shape-color);
+	--ag-inherited-checkbox-checked-shape-image: var(--ag-checkbox-checked-shape-image);
+	--ag-inherited-checkbox-disabled-color: var(--ag-checkbox-disabled-color);
+	--ag-inherited-checkbox-indeterminate-background-color: var(--ag-checkbox-indeterminate-background-color);
+	--ag-inherited-checkbox-indeterminate-border-color: var(--ag-checkbox-indeterminate-border-color);
+	--ag-inherited-checkbox-indeterminate-shape-color: var(--ag-checkbox-indeterminate-shape-color);
+	--ag-inherited-checkbox-indeterminate-shape-image: var(--ag-checkbox-indeterminate-shape-image);
+	--ag-inherited-checkbox-unchecked-background-color: var(--ag-checkbox-unchecked-background-color);
+	--ag-inherited-checkbox-unchecked-border-color: var(--ag-checkbox-unchecked-border-color);
+	--ag-inherited-checkbox-unchecked-hover-border-color: var(--ag-checkbox-unchecked-hover-border-color);
+	--ag-inherited-chrome-background-color: var(--ag-chrome-background-color);
+	--ag-inherited-color-picker-color-border-radius: var(--ag-color-picker-color-border-radius);
+	--ag-inherited-color-picker-thumb-border-width: var(--ag-color-picker-thumb-border-width);
+	--ag-inherited-color-picker-thumb-size: var(--ag-color-picker-thumb-size);
+	--ag-inherited-color-picker-track-border-radius: var(--ag-color-picker-track-border-radius);
+	--ag-inherited-color-picker-track-size: var(--ag-color-picker-track-size);
+	--ag-inherited-column-border: var(--ag-column-border);
+	--ag-inherited-column-drag-indicator-color: var(--ag-column-drag-indicator-color);
+	--ag-inherited-column-drag-indicator-width: var(--ag-column-drag-indicator-width);
+	--ag-inherited-column-drop-cell-background-color: var(--ag-column-drop-cell-background-color);
+	--ag-inherited-column-drop-cell-border: var(--ag-column-drop-cell-border);
+	--ag-inherited-column-drop-cell-drag-handle-color: var(--ag-column-drop-cell-drag-handle-color);
+	--ag-inherited-column-drop-cell-text-color: var(--ag-column-drop-cell-text-color);
+	--ag-inherited-column-hover-color: var(--ag-column-hover-color);
+	--ag-inherited-column-panel-apply-button-background-color: var(--ag-column-panel-apply-button-background-color);
+	--ag-inherited-column-panel-apply-button-color: var(--ag-column-panel-apply-button-color);
+	--ag-inherited-column-select-indent-size: var(--ag-column-select-indent-size);
+	--ag-inherited-data-background-color: var(--ag-data-background-color);
+	--ag-inherited-data-font-size: var(--ag-data-font-size);
+	--ag-inherited-dialog-border: var(--ag-dialog-border);
+	--ag-inherited-dialog-shadow: var(--ag-dialog-shadow);
+	--ag-inherited-drag-and-drop-image-background-color: var(--ag-drag-and-drop-image-background-color);
+	--ag-inherited-drag-and-drop-image-border: var(--ag-drag-and-drop-image-border);
+	--ag-inherited-drag-and-drop-image-not-allowed-border: var(--ag-drag-and-drop-image-not-allowed-border);
+	--ag-inherited-drag-and-drop-image-shadow: var(--ag-drag-and-drop-image-shadow);
+	--ag-inherited-drag-handle-color: var(--ag-drag-handle-color);
+	--ag-inherited-dropdown-shadow: var(--ag-dropdown-shadow);
+	--ag-inherited-filter-panel-apply-button-background-color: var(--ag-filter-panel-apply-button-background-color);
+	--ag-inherited-filter-panel-apply-button-color: var(--ag-filter-panel-apply-button-color);
+	--ag-inherited-filter-panel-card-subtle-color: var(--ag-filter-panel-card-subtle-color);
+	--ag-inherited-filter-panel-card-subtle-hover-color: var(--ag-filter-panel-card-subtle-hover-color);
+	--ag-inherited-filter-tool-panel-group-indent: var(--ag-filter-tool-panel-group-indent);
+	--ag-inherited-find-active-match-background-color: var(--ag-find-active-match-background-color);
+	--ag-inherited-find-active-match-color: var(--ag-find-active-match-color);
+	--ag-inherited-find-match-background-color: var(--ag-find-match-background-color);
+	--ag-inherited-find-match-color: var(--ag-find-match-color);
+	--ag-inherited-focus-error-shadow: var(--ag-focus-error-shadow);
+	--ag-inherited-focus-shadow: var(--ag-focus-shadow);
+	--ag-inherited-font-family: var(--ag-font-family);
+	--ag-inherited-font-size: var(--ag-font-size);
+	--ag-inherited-font-weight: var(--ag-font-weight);
+	--ag-inherited-footer-row-border: var(--ag-footer-row-border);
+	--ag-inherited-foreground-color: var(--ag-foreground-color);
+	--ag-inherited-formula-token-1-background-color: var(--ag-formula-token-1-background-color);
+	--ag-inherited-formula-token-1-border: var(--ag-formula-token-1-border);
+	--ag-inherited-formula-token-1-color: var(--ag-formula-token-1-color);
+	--ag-inherited-formula-token-2-background-color: var(--ag-formula-token-2-background-color);
+	--ag-inherited-formula-token-2-border: var(--ag-formula-token-2-border);
+	--ag-inherited-formula-token-2-color: var(--ag-formula-token-2-color);
+	--ag-inherited-formula-token-3-background-color: var(--ag-formula-token-3-background-color);
+	--ag-inherited-formula-token-3-border: var(--ag-formula-token-3-border);
+	--ag-inherited-formula-token-3-color: var(--ag-formula-token-3-color);
+	--ag-inherited-formula-token-4-background-color: var(--ag-formula-token-4-background-color);
+	--ag-inherited-formula-token-4-border: var(--ag-formula-token-4-border);
+	--ag-inherited-formula-token-4-color: var(--ag-formula-token-4-color);
+	--ag-inherited-formula-token-5-background-color: var(--ag-formula-token-5-background-color);
+	--ag-inherited-formula-token-5-border: var(--ag-formula-token-5-border);
+	--ag-inherited-formula-token-5-color: var(--ag-formula-token-5-color);
+	--ag-inherited-formula-token-6-background-color: var(--ag-formula-token-6-background-color);
+	--ag-inherited-formula-token-6-border: var(--ag-formula-token-6-border);
+	--ag-inherited-formula-token-6-color: var(--ag-formula-token-6-color);
+	--ag-inherited-formula-token-7-background-color: var(--ag-formula-token-7-background-color);
+	--ag-inherited-formula-token-7-border: var(--ag-formula-token-7-border);
+	--ag-inherited-formula-token-7-color: var(--ag-formula-token-7-color);
+	--ag-inherited-full-row-edit-invalid-background-color: var(--ag-full-row-edit-invalid-background-color);
+	--ag-inherited-header-background-color: var(--ag-header-background-color);
+	--ag-inherited-header-cell-background-transition-duration: var(--ag-header-cell-background-transition-duration);
+	--ag-inherited-header-cell-hover-background-color: var(--ag-header-cell-hover-background-color);
+	--ag-inherited-header-cell-moving-background-color: var(--ag-header-cell-moving-background-color);
+	--ag-inherited-header-column-border: var(--ag-header-column-border);
+	--ag-inherited-header-column-border-height: var(--ag-header-column-border-height);
+	--ag-inherited-header-column-resize-handle-color: var(--ag-header-column-resize-handle-color);
+	--ag-inherited-header-column-resize-handle-height: var(--ag-header-column-resize-handle-height);
+	--ag-inherited-header-column-resize-handle-width: var(--ag-header-column-resize-handle-width);
+	--ag-inherited-header-font-family: var(--ag-header-font-family);
+	--ag-inherited-header-font-size: var(--ag-header-font-size);
+	--ag-inherited-header-font-weight: var(--ag-header-font-weight);
+	--ag-inherited-header-height: var(--ag-header-height);
+	--ag-inherited-header-row-border: var(--ag-header-row-border);
+	--ag-inherited-header-text-color: var(--ag-header-text-color);
+	--ag-inherited-header-vertical-padding-scale: var(--ag-header-vertical-padding-scale);
+	--ag-inherited-icon-button-active-background-color: var(--ag-icon-button-active-background-color);
+	--ag-inherited-icon-button-active-color: var(--ag-icon-button-active-color);
+	--ag-inherited-icon-button-active-indicator-color: var(--ag-icon-button-active-indicator-color);
+	--ag-inherited-icon-button-background-color: var(--ag-icon-button-background-color);
+	--ag-inherited-icon-button-background-spread: var(--ag-icon-button-background-spread);
+	--ag-inherited-icon-button-border-radius: var(--ag-icon-button-border-radius);
+	--ag-inherited-icon-button-color: var(--ag-icon-button-color);
+	--ag-inherited-icon-button-hover-background-color: var(--ag-icon-button-hover-background-color);
+	--ag-inherited-icon-button-hover-color: var(--ag-icon-button-hover-color);
+	--ag-inherited-icon-color: var(--ag-icon-color);
+	--ag-inherited-icon-size: var(--ag-icon-size);
+	--ag-inherited-input-background-color: var(--ag-input-background-color);
+	--ag-inherited-input-border: var(--ag-input-border);
+	--ag-inherited-input-border-radius: var(--ag-input-border-radius);
+	--ag-inherited-input-disabled-background-color: var(--ag-input-disabled-background-color);
+	--ag-inherited-input-disabled-border: var(--ag-input-disabled-border);
+	--ag-inherited-input-disabled-text-color: var(--ag-input-disabled-text-color);
+	--ag-inherited-input-focus-background-color: var(--ag-input-focus-background-color);
+	--ag-inherited-input-focus-border: var(--ag-input-focus-border);
+	--ag-inherited-input-focus-shadow: var(--ag-input-focus-shadow);
+	--ag-inherited-input-focus-text-color: var(--ag-input-focus-text-color);
+	--ag-inherited-input-height: var(--ag-input-height);
+	--ag-inherited-input-icon-color: var(--ag-input-icon-color);
+	--ag-inherited-input-invalid-background-color: var(--ag-input-invalid-background-color);
+	--ag-inherited-input-invalid-border: var(--ag-input-invalid-border);
+	--ag-inherited-input-invalid-text-color: var(--ag-input-invalid-text-color);
+	--ag-inherited-input-padding-start: var(--ag-input-padding-start);
+	--ag-inherited-input-placeholder-text-color: var(--ag-input-placeholder-text-color);
+	--ag-inherited-input-text-color: var(--ag-input-text-color);
+	--ag-inherited-invalid-color: var(--ag-invalid-color);
+	--ag-inherited-list-item-height: var(--ag-list-item-height);
+	--ag-inherited-menu-background-color: var(--ag-menu-background-color);
+	--ag-inherited-menu-border: var(--ag-menu-border);
+	--ag-inherited-menu-separator-color: var(--ag-menu-separator-color);
+	--ag-inherited-menu-shadow: var(--ag-menu-shadow);
+	--ag-inherited-menu-text-color: var(--ag-menu-text-color);
+	--ag-inherited-modal-overlay-background-color: var(--ag-modal-overlay-background-color);
+	--ag-inherited-note-indicator-color: var(--ag-note-indicator-color);
+	--ag-inherited-note-indicator-size: var(--ag-note-indicator-size);
+	--ag-inherited-note-popup-background-color: var(--ag-note-popup-background-color);
+	--ag-inherited-note-popup-border: var(--ag-note-popup-border);
+	--ag-inherited-note-popup-input-background-color: var(--ag-note-popup-input-background-color);
+	--ag-inherited-note-popup-input-text-color: var(--ag-note-popup-input-text-color);
+	--ag-inherited-note-popup-padding: var(--ag-note-popup-padding);
+	--ag-inherited-note-popup-text-color: var(--ag-note-popup-text-color);
+	--ag-inherited-odd-row-background-color: var(--ag-odd-row-background-color);
+	--ag-inherited-pagination-panel-height: var(--ag-pagination-panel-height);
+	--ag-inherited-panel-background-color: var(--ag-panel-background-color);
+	--ag-inherited-panel-title-bar-background-color: var(--ag-panel-title-bar-background-color);
+	--ag-inherited-panel-title-bar-border: var(--ag-panel-title-bar-border);
+	--ag-inherited-panel-title-bar-font-family: var(--ag-panel-title-bar-font-family);
+	--ag-inherited-panel-title-bar-font-size: var(--ag-panel-title-bar-font-size);
+	--ag-inherited-panel-title-bar-font-weight: var(--ag-panel-title-bar-font-weight);
+	--ag-inherited-panel-title-bar-height: var(--ag-panel-title-bar-height);
+	--ag-inherited-panel-title-bar-icon-color: var(--ag-panel-title-bar-icon-color);
+	--ag-inherited-panel-title-bar-text-color: var(--ag-panel-title-bar-text-color);
+	--ag-inherited-picker-button-background-color: var(--ag-picker-button-background-color);
+	--ag-inherited-picker-button-border: var(--ag-picker-button-border);
+	--ag-inherited-picker-button-focus-background-color: var(--ag-picker-button-focus-background-color);
+	--ag-inherited-picker-button-focus-border: var(--ag-picker-button-focus-border);
+	--ag-inherited-picker-list-background-color: var(--ag-picker-list-background-color);
+	--ag-inherited-picker-list-border: var(--ag-picker-list-border);
+	--ag-inherited-pinned-column-border: var(--ag-pinned-column-border);
+	--ag-inherited-pinned-row-background-color: var(--ag-pinned-row-background-color);
+	--ag-inherited-pinned-row-border: var(--ag-pinned-row-border);
+	--ag-inherited-pinned-row-font-weight: var(--ag-pinned-row-font-weight);
+	--ag-inherited-pinned-row-text-color: var(--ag-pinned-row-text-color);
+	--ag-inherited-pinned-source-row-background-color: var(--ag-pinned-source-row-background-color);
+	--ag-inherited-pinned-source-row-font-weight: var(--ag-pinned-source-row-font-weight);
+	--ag-inherited-pinned-source-row-text-color: var(--ag-pinned-source-row-text-color);
+	--ag-inherited-popup-shadow: var(--ag-popup-shadow);
+	--ag-inherited-radio-checked-shape-image: var(--ag-radio-checked-shape-image);
+	--ag-inherited-range-header-highlight-color: var(--ag-range-header-highlight-color);
+	--ag-inherited-range-selection-background-color: var(--ag-range-selection-background-color);
+	--ag-inherited-range-selection-border-color: var(--ag-range-selection-border-color);
+	--ag-inherited-range-selection-border-style: var(--ag-range-selection-border-style);
+	--ag-inherited-range-selection-chart-background-color: var(--ag-range-selection-chart-background-color);
+	--ag-inherited-range-selection-chart-category-background-color: var(--ag-range-selection-chart-category-background-color);
+	--ag-inherited-range-selection-highlight-color: var(--ag-range-selection-highlight-color);
+	--ag-inherited-row-batch-edit-background-color: var(--ag-row-batch-edit-background-color);
+	--ag-inherited-row-batch-edit-text-color: var(--ag-row-batch-edit-text-color);
+	--ag-inherited-row-border: var(--ag-row-border);
+	--ag-inherited-row-drag-indicator-color: var(--ag-row-drag-indicator-color);
+	--ag-inherited-row-drag-indicator-width: var(--ag-row-drag-indicator-width);
+	--ag-inherited-row-group-indent-size: var(--ag-row-group-indent-size);
+	--ag-inherited-row-height: var(--ag-row-height);
+	--ag-inherited-row-hover-color: var(--ag-row-hover-color);
+	--ag-inherited-row-loading-skeleton-effect-color: var(--ag-row-loading-skeleton-effect-color);
+	--ag-inherited-row-numbers-selected-color: var(--ag-row-numbers-selected-color);
+	--ag-inherited-row-vertical-padding-scale: var(--ag-row-vertical-padding-scale);
+	--ag-inherited-select-cell-background-color: var(--ag-select-cell-background-color);
+	--ag-inherited-select-cell-border: var(--ag-select-cell-border);
+	--ag-inherited-selected-row-background-color: var(--ag-selected-row-background-color);
+	--ag-inherited-set-filter-indent-size: var(--ag-set-filter-indent-size);
+	--ag-inherited-side-bar-background-color: var(--ag-side-bar-background-color);
+	--ag-inherited-side-bar-panel-animation-duration: var(--ag-side-bar-panel-animation-duration);
+	--ag-inherited-side-bar-panel-width: var(--ag-side-bar-panel-width);
+	--ag-inherited-side-button-background-color: var(--ag-side-button-background-color);
+	--ag-inherited-side-button-bar-background-color: var(--ag-side-button-bar-background-color);
+	--ag-inherited-side-button-bar-top-padding: var(--ag-side-button-bar-top-padding);
+	--ag-inherited-side-button-border: var(--ag-side-button-border);
+	--ag-inherited-side-button-hover-background-color: var(--ag-side-button-hover-background-color);
+	--ag-inherited-side-button-hover-text-color: var(--ag-side-button-hover-text-color);
+	--ag-inherited-side-button-left-padding: var(--ag-side-button-left-padding);
+	--ag-inherited-side-button-right-padding: var(--ag-side-button-right-padding);
+	--ag-inherited-side-button-selected-background-color: var(--ag-side-button-selected-background-color);
+	--ag-inherited-side-button-selected-border: var(--ag-side-button-selected-border);
+	--ag-inherited-side-button-selected-text-color: var(--ag-side-button-selected-text-color);
+	--ag-inherited-side-button-selected-underline-color: var(--ag-side-button-selected-underline-color);
+	--ag-inherited-side-button-selected-underline-transition-duration: var(--ag-side-button-selected-underline-transition-duration);
+	--ag-inherited-side-button-selected-underline-width: var(--ag-side-button-selected-underline-width);
+	--ag-inherited-side-button-text-color: var(--ag-side-button-text-color);
+	--ag-inherited-side-button-vertical-padding: var(--ag-side-button-vertical-padding);
+	--ag-inherited-side-panel-border: var(--ag-side-panel-border);
+	--ag-inherited-spacing: var(--ag-spacing);
+	--ag-inherited-status-bar-label-color: var(--ag-status-bar-label-color);
+	--ag-inherited-status-bar-label-font-weight: var(--ag-status-bar-label-font-weight);
+	--ag-inherited-status-bar-value-color: var(--ag-status-bar-value-color);
+	--ag-inherited-status-bar-value-font-weight: var(--ag-status-bar-value-font-weight);
+	--ag-inherited-subtle-text-color: var(--ag-subtle-text-color);
+	--ag-inherited-tab-background-color: var(--ag-tab-background-color);
+	--ag-inherited-tab-bar-background-color: var(--ag-tab-bar-background-color);
+	--ag-inherited-tab-bar-border: var(--ag-tab-bar-border);
+	--ag-inherited-tab-bar-horizontal-padding: var(--ag-tab-bar-horizontal-padding);
+	--ag-inherited-tab-bar-top-padding: var(--ag-tab-bar-top-padding);
+	--ag-inherited-tab-bottom-padding: var(--ag-tab-bottom-padding);
+	--ag-inherited-tab-horizontal-padding: var(--ag-tab-horizontal-padding);
+	--ag-inherited-tab-hover-background-color: var(--ag-tab-hover-background-color);
+	--ag-inherited-tab-hover-text-color: var(--ag-tab-hover-text-color);
+	--ag-inherited-tab-selected-background-color: var(--ag-tab-selected-background-color);
+	--ag-inherited-tab-selected-border-color: var(--ag-tab-selected-border-color);
+	--ag-inherited-tab-selected-border-width: var(--ag-tab-selected-border-width);
+	--ag-inherited-tab-selected-text-color: var(--ag-tab-selected-text-color);
+	--ag-inherited-tab-selected-underline-color: var(--ag-tab-selected-underline-color);
+	--ag-inherited-tab-selected-underline-transition-duration: var(--ag-tab-selected-underline-transition-duration);
+	--ag-inherited-tab-selected-underline-width: var(--ag-tab-selected-underline-width);
+	--ag-inherited-tab-spacing: var(--ag-tab-spacing);
+	--ag-inherited-tab-text-color: var(--ag-tab-text-color);
+	--ag-inherited-tab-top-padding: var(--ag-tab-top-padding);
+	--ag-inherited-text-color: var(--ag-text-color);
+	--ag-inherited-toggle-button-disabled-color: var(--ag-toggle-button-disabled-color);
+	--ag-inherited-toggle-button-height: var(--ag-toggle-button-height);
+	--ag-inherited-toggle-button-off-background-color: var(--ag-toggle-button-off-background-color);
+	--ag-inherited-toggle-button-off-border-color: var(--ag-toggle-button-off-border-color);
+	--ag-inherited-toggle-button-off-hover-border-color: var(--ag-toggle-button-off-hover-border-color);
+	--ag-inherited-toggle-button-on-background-color: var(--ag-toggle-button-on-background-color);
+	--ag-inherited-toggle-button-on-border-color: var(--ag-toggle-button-on-border-color);
+	--ag-inherited-toggle-button-on-hover-background-color: var(--ag-toggle-button-on-hover-background-color);
+	--ag-inherited-toggle-button-on-hover-border-color: var(--ag-toggle-button-on-hover-border-color);
+	--ag-inherited-toggle-button-switch-background-color: var(--ag-toggle-button-switch-background-color);
+	--ag-inherited-toggle-button-switch-inset: var(--ag-toggle-button-switch-inset);
+	--ag-inherited-toggle-button-width: var(--ag-toggle-button-width);
+	--ag-inherited-tool-panel-separator-border: var(--ag-tool-panel-separator-border);
+	--ag-inherited-toolbar-background-color: var(--ag-toolbar-background-color);
+	--ag-inherited-toolbar-separator-border: var(--ag-toolbar-separator-border);
+	--ag-inherited-toolbar-text-color: var(--ag-toolbar-text-color);
+	--ag-inherited-tooltip-background-color: var(--ag-tooltip-background-color);
+	--ag-inherited-tooltip-border: var(--ag-tooltip-border);
+	--ag-inherited-tooltip-error-background-color: var(--ag-tooltip-error-background-color);
+	--ag-inherited-tooltip-error-border: var(--ag-tooltip-error-border);
+	--ag-inherited-tooltip-error-text-color: var(--ag-tooltip-error-text-color);
+	--ag-inherited-tooltip-text-color: var(--ag-tooltip-text-color);
+	--ag-inherited-value-change-delta-down-color: var(--ag-value-change-delta-down-color);
+	--ag-inherited-value-change-delta-up-color: var(--ag-value-change-delta-up-color);
+	--ag-inherited-value-change-value-highlight-background-color: var(--ag-value-change-value-highlight-background-color);
+	--ag-inherited-widget-container-horizontal-padding: var(--ag-widget-container-horizontal-padding);
+	--ag-inherited-widget-container-vertical-padding: var(--ag-widget-container-vertical-padding);
+	--ag-inherited-widget-horizontal-spacing: var(--ag-widget-horizontal-spacing);
+	--ag-inherited-widget-vertical-spacing: var(--ag-widget-vertical-spacing);
+	--ag-inherited-wrapper-background-color: var(--ag-wrapper-background-color);
+	--ag-inherited-wrapper-border: var(--ag-wrapper-border);
+	--ag-inherited-wrapper-border-radius: var(--ag-wrapper-border-radius);
+:where([data-ag-theme-mode="light"]) & {
+	--ag-inherited-chrome-background-color: var(--ag-chrome-background-color);
+}
+:where([data-ag-theme-mode="dark"]) & {
+	--ag-inherited-advanced-filter-builder-column-pill-color: var(--ag-advanced-filter-builder-column-pill-color);
+	--ag-inherited-advanced-filter-builder-join-pill-color: var(--ag-advanced-filter-builder-join-pill-color);
+	--ag-inherited-advanced-filter-builder-option-pill-color: var(--ag-advanced-filter-builder-option-pill-color);
+	--ag-inherited-advanced-filter-builder-value-pill-color: var(--ag-advanced-filter-builder-value-pill-color);
+	--ag-inherited-card-shadow: var(--ag-card-shadow);
+	--ag-inherited-cell-batch-edit-background-color: var(--ag-cell-batch-edit-background-color);
+	--ag-inherited-cell-batch-edit-text-color: var(--ag-cell-batch-edit-text-color);
+	--ag-inherited-chrome-background-color: var(--ag-chrome-background-color);
+	--ag-inherited-column-panel-apply-button-color: var(--ag-column-panel-apply-button-color);
+	--ag-inherited-filter-panel-apply-button-color: var(--ag-filter-panel-apply-button-color);
+	--ag-inherited-find-active-match-color: var(--ag-find-active-match-color);
+	--ag-inherited-find-match-color: var(--ag-find-match-color);
+	--ag-inherited-formula-token-1-color: var(--ag-formula-token-1-color);
+	--ag-inherited-formula-token-2-color: var(--ag-formula-token-2-color);
+	--ag-inherited-formula-token-3-color: var(--ag-formula-token-3-color);
+	--ag-inherited-formula-token-4-color: var(--ag-formula-token-4-color);
+	--ag-inherited-formula-token-5-color: var(--ag-formula-token-5-color);
+	--ag-inherited-formula-token-6-color: var(--ag-formula-token-6-color);
+	--ag-inherited-formula-token-7-color: var(--ag-formula-token-7-color);
+	--ag-inherited-menu-background-color: var(--ag-menu-background-color);
+	--ag-inherited-popup-shadow: var(--ag-popup-shadow);
+	--ag-inherited-row-batch-edit-background-color: var(--ag-row-batch-edit-background-color);
+	--ag-inherited-row-batch-edit-text-color: var(--ag-row-batch-edit-text-color);
+}
+:where([data-ag-theme-mode="dark-blue"]) & {
+	--ag-inherited-advanced-filter-builder-column-pill-color: var(--ag-advanced-filter-builder-column-pill-color);
+	--ag-inherited-advanced-filter-builder-join-pill-color: var(--ag-advanced-filter-builder-join-pill-color);
+	--ag-inherited-advanced-filter-builder-option-pill-color: var(--ag-advanced-filter-builder-option-pill-color);
+	--ag-inherited-advanced-filter-builder-value-pill-color: var(--ag-advanced-filter-builder-value-pill-color);
+	--ag-inherited-card-shadow: var(--ag-card-shadow);
+	--ag-inherited-cell-batch-edit-background-color: var(--ag-cell-batch-edit-background-color);
+	--ag-inherited-cell-batch-edit-text-color: var(--ag-cell-batch-edit-text-color);
+	--ag-inherited-chrome-background-color: var(--ag-chrome-background-color);
+	--ag-inherited-column-panel-apply-button-color: var(--ag-column-panel-apply-button-color);
+	--ag-inherited-filter-panel-apply-button-color: var(--ag-filter-panel-apply-button-color);
+	--ag-inherited-find-active-match-color: var(--ag-find-active-match-color);
+	--ag-inherited-find-match-color: var(--ag-find-match-color);
+	--ag-inherited-formula-token-1-color: var(--ag-formula-token-1-color);
+	--ag-inherited-formula-token-2-color: var(--ag-formula-token-2-color);
+	--ag-inherited-formula-token-3-color: var(--ag-formula-token-3-color);
+	--ag-inherited-formula-token-4-color: var(--ag-formula-token-4-color);
+	--ag-inherited-formula-token-5-color: var(--ag-formula-token-5-color);
+	--ag-inherited-formula-token-6-color: var(--ag-formula-token-6-color);
+	--ag-inherited-formula-token-7-color: var(--ag-formula-token-7-color);
+	--ag-inherited-menu-background-color: var(--ag-menu-background-color);
+	--ag-inherited-popup-shadow: var(--ag-popup-shadow);
+	--ag-inherited-row-batch-edit-background-color: var(--ag-row-batch-edit-background-color);
+	--ag-inherited-row-batch-edit-text-color: var(--ag-row-batch-edit-text-color);
+}
+}
+"
+`;
+
+exports[`pdsTheme > should match the snapshot for CSS Class Names 1`] = `"ag-theme-buttonStyle-1 ag-theme-columnDropStyle-2 ag-theme-batchEditStyle-3 ag-theme-iconSet-4 ag-theme-tabStyle-5 ag-theme-inputStyle-6 ag-theme-columnDropStyle-2 ag-theme-part-7 ag-theme-toggleButtonStyle-8 ag-theme-checkboxStyle-9 ag-theme-inputStyles-10 ag-theme-params-1"`;
+
+exports[`pdsTheme > should match the snapshot for checkboxStyle CSS 1`] = `
+"
+    .ag-checkbox-input-wrapper,
+    .ag-radio-button-input-wrapper {
+        flex: none;
+        position: relative;
+        width: var(--ag-icon-size);
+        height: var(--ag-icon-size);
+        background-color: var(--ag-checkbox-unchecked-background-color);
+        border: solid 1px var(--ag-checkbox-unchecked-border-color);
+
+        :where(input) {
+            cursor: pointer;
+            appearance: none;
+            opacity: 0;
+            margin: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            display: block;
+            mask-position: center;
+            mask-repeat: no-repeat;
+            pointer-events: none;
+        }
+
+        &.ag-checked {
+            background-color: var(--ag-checkbox-checked-background-color);
+            border-color: var(--ag-checkbox-checked-border-color);
+
+            &::after {
+                background-color: var(--ag-checkbox-checked-shape-color);
+            }
+        }
+
+        &:focus-within,
+        &:active {
+            box-shadow: var(--ag-focus-shadow);
+        }
+
+        &.ag-disabled {
+            opacity: 1;
+            filter: unset;
+            border-color: var(--ag-checkbox-disabled-color);
+
+            &.ag-checked {
+                background-color: var(--ag-checkbox-disabled-color);
+            }
+
+            &:hover input {
+                cursor: not-allowed;
+            }
+        }
+
+        /* Hover styling for enabled items */
+        &:not(.ag-disabled):hover {
+            border-color: var(--ag-checkbox-unchecked-hover-border-color) !important;
+        }
+
+        &.ag-checked:not(.ag-disabled):hover {
+            border-color: var(--ag-checkbox-checked-hover-border-color) !important;
+            background-color: var(--ag-checkbox-checked-hover-background-color) !important;
+        }
+    }
+
+    .ag-checkbox-input-wrapper {
+        border-radius: 8px;
+
+        &.ag-checked::after {
+            mask-image: var(--ag-checkbox-checked-shape-image);
+        }
+
+        &.ag-indeterminate {
+            background-color: var(--ag-checkbox-indeterminate-background-color);
+            border-color: var(--ag-checkbox-indeterminate-border-color);
+
+            &::after {
+                background-color: var(--ag-checkbox-indeterminate-shape-color);
+                mask-image: var(--ag-checkbox-indeterminate-shape-image);
+            }
+        }
+    }
+
+    .ag-radio-button-input-wrapper {
+        border-radius: 50%;
+
+        &.ag-checked::after {
+            mask-image: var(--ag-radio-checked-shape-image);
+        }
+    }
+  "
+`;
+
+exports[`pdsTheme > should match the snapshot for mode params 1`] = `
+{
+  "$default": {
+    "accentColor": "light-dark(hsl(228 83.2% 51%),hsl(210 100% 54.5%))",
+    "advancedFilterBuilderButtonBarBorder": true,
+    "advancedFilterBuilderColumnPillColor": "#a6e194",
+    "advancedFilterBuilderIndentSize": {
+      "calc": "spacing * 2 + iconSize",
+    },
+    "advancedFilterBuilderJoinPillColor": "#f08e8d",
+    "advancedFilterBuilderOptionPillColor": "#f3c08b",
+    "advancedFilterBuilderValuePillColor": "#85c0e4",
+    "backgroundColor": "light-dark(#fff,hsl(225 66.7% 1.2%))",
+    "borderColor": "light-dark(hsl(240 5.3% 14.9% / 0.5),hsl(240 12.5% 96.9% / 0.45))",
+    "borderRadius": "4px",
+    "borderWidth": 1,
+    "browserColorScheme": "inherit",
+    "buttonActiveBackgroundColor": {
+      "ref": "buttonHoverBackgroundColor",
+    },
+    "buttonActiveBorder": {
+      "color": {
+        "ref": "accentColor",
+      },
+    },
+    "buttonActiveTextColor": {
+      "ref": "buttonHoverTextColor",
+    },
+    "buttonBackgroundColor": {
+      "ref": "backgroundColor",
+    },
+    "buttonBorder": true,
+    "buttonBorderRadius": {
+      "ref": "borderRadius",
+    },
+    "buttonDisabledBackgroundColor": {
+      "ref": "inputDisabledBackgroundColor",
+    },
+    "buttonDisabledBorder": {
+      "ref": "inputDisabledBorder",
+    },
+    "buttonDisabledTextColor": {
+      "ref": "inputDisabledTextColor",
+    },
+    "buttonFontWeight": "normal",
+    "buttonHorizontalPadding": {
+      "calc": "spacing * 2",
+    },
+    "buttonHoverBackgroundColor": {
+      "ref": "rowHoverColor",
+    },
+    "buttonHoverBorder": {
+      "ref": "buttonBorder",
+    },
+    "buttonHoverTextColor": {
+      "ref": "buttonTextColor",
+    },
+    "buttonTextColor": "inherit",
+    "buttonVerticalPadding": {
+      "ref": "spacing",
+    },
+    "cardShadow": "0 1px 4px 1px #00000018",
+    "cellBatchEditBackgroundColor": "rgba(220 181 139 / 16%)",
+    "cellBatchEditTextColor": "#422f00",
+    "cellEditingBorder": {
+      "color": {
+        "ref": "accentColor",
+      },
+    },
+    "cellEditingShadow": {
+      "ref": "cardShadow",
+    },
+    "cellFontFamily": {
+      "ref": "fontFamily",
+    },
+    "cellFontSize": {
+      "ref": "dataFontSize",
+    },
+    "cellFontWeight": {
+      "ref": "fontWeight",
+    },
+    "cellHorizontalPadding": {
+      "calc": "spacing * 2 * cellHorizontalPaddingScale",
+    },
+    "cellHorizontalPaddingScale": 1,
+    "cellTextColor": {
+      "ref": "textColor",
+    },
+    "cellWidgetSpacing": {
+      "calc": "spacing * 1.5",
+    },
+    "chartMenuLabelColor": {
+      "mix": 0.8,
+      "ref": "foregroundColor",
+    },
+    "chartMenuPanelWidth": 260,
+    "checkboxBorderRadius": "4px",
+    "checkboxBorderWidth": 1,
+    "checkboxCheckedBackgroundColor": "light-dark(hsl(234 9.8% 60% / 0.06),hsl(240 3.7% 26.5% / 0.154))",
+    "checkboxCheckedBorderColor": "light-dark(hsl(234 6% 32.9% / 0.324),hsl(240 1.5% 61.8% / 0.302))",
+    "checkboxCheckedHoverBackgroundColor": "light-dark(hsl(234 9.8% 60% / 0.06),hsl(240 3.7% 26.5% / 0.154))",
+    "checkboxCheckedHoverBorderColor": "light-dark(hsl(225 66.7% 1.2%),hsl(225 100% 99%))",
+    "checkboxCheckedShapeColor": "light-dark(hsl(225 66.7% 1.2%),hsl(225 100% 99%))",
+    "checkboxCheckedShapeImage": {
+      "svg": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m20.22,7.47l-1.47-1.42-9.26,9.02-4.24-4.15-1.47,1.42,5.71,5.6,10.73-10.47Z"/></svg>",
+    },
+    "checkboxDisabledColor": "light-dark(hsla(233,6.6%,23.9%,0.412),hsla(240,1.5%,61.8%,0.302))",
+    "checkboxIndeterminateBackgroundColor": "light-dark(hsl(234 9.8% 60% / 0.06),hsl(240 3.7% 26.5% / 0.154))",
+    "checkboxIndeterminateBorderColor": "light-dark(hsl(225 66.7% 1.2%),hsl(225 100% 99%))",
+    "checkboxIndeterminateShapeColor": "light-dark(hsl(225 66.7% 1.2%),hsl(225 100% 99%))",
+    "checkboxIndeterminateShapeImage": {
+      "svg": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m20,11v2H4v-2h16Z"/></svg>",
+    },
+    "checkboxUncheckedBackgroundColor": "light-dark(hsl(234 9.8% 60% / 0.06),hsl(240 3.7% 26.5% / 0.154))",
+    "checkboxUncheckedBorderColor": "light-dark(hsl(234 6% 32.9% / 0.324),hsl(240 1.5% 61.8% / 0.302))",
+    "checkboxUncheckedHoverBorderColor": "light-dark(hsl(225 66.7% 1.2%),hsl(225 100% 99%))",
+    "chromeBackgroundColor": {
+      "mix": 0.02,
+      "onto": "backgroundColor",
+      "ref": "foregroundColor",
+    },
+    "colorPickerColorBorderRadius": 4,
+    "colorPickerThumbBorderWidth": 3,
+    "colorPickerThumbSize": 18,
+    "colorPickerTrackBorderRadius": 12,
+    "colorPickerTrackSize": 12,
+    "columnBorder": {
+      "color": "transparent",
+      "style": "solid",
+      "width": 1,
+    },
+    "columnDragIndicatorColor": {
+      "ref": "accentColor",
+    },
+    "columnDragIndicatorWidth": 2,
+    "columnDropCellBackgroundColor": {
+      "mix": 0.07,
+      "ref": "foregroundColor",
+    },
+    "columnDropCellBorder": {
+      "color": {
+        "mix": 0.13,
+        "ref": "foregroundColor",
+      },
+    },
+    "columnDropCellDragHandleColor": {
+      "ref": "textColor",
+    },
+    "columnDropCellTextColor": {
+      "ref": "textColor",
+    },
+    "columnHoverColor": "light-dark(hsl(240 5% 70% / 0.148),hsl(240 2% 43% / 0.228))",
+    "columnPanelApplyButtonBackgroundColor": {
+      "ref": "accentColor",
+    },
+    "columnPanelApplyButtonColor": {
+      "ref": "backgroundColor",
+    },
+    "columnSelectIndentSize": {
+      "ref": "iconSize",
+    },
+    "dataBackgroundColor": {
+      "ref": "backgroundColor",
+    },
+    "dataFontSize": {
+      "ref": "fontSize",
+    },
+    "dialogBorder": {
+      "color": {
+        "mix": 0.2,
+        "ref": "foregroundColor",
+      },
+    },
+    "dialogShadow": {
+      "ref": "popupShadow",
+    },
+    "dragAndDropImageBackgroundColor": {
+      "ref": "backgroundColor",
+    },
+    "dragAndDropImageBorder": true,
+    "dragAndDropImageNotAllowedBorder": {
+      "color": {
+        "mix": 0.5,
+        "onto": "dragAndDropImageBackgroundColor",
+        "ref": "invalidColor",
+      },
+    },
+    "dragAndDropImageShadow": {
+      "ref": "popupShadow",
+    },
+    "dragHandleColor": {
+      "mix": 0.7,
+      "ref": "foregroundColor",
+    },
+    "dropdownShadow": {
+      "ref": "cardShadow",
+    },
+    "filterPanelApplyButtonBackgroundColor": {
+      "ref": "accentColor",
+    },
+    "filterPanelApplyButtonColor": {
+      "ref": "backgroundColor",
+    },
+    "filterPanelCardSubtleColor": {
+      "mix": 0.7,
+      "ref": "textColor",
+    },
+    "filterPanelCardSubtleHoverColor": {
+      "ref": "textColor",
+    },
+    "filterToolPanelGroupIndent": {
+      "ref": "spacing",
+    },
+    "findActiveMatchBackgroundColor": "#ffa500",
+    "findActiveMatchColor": {
+      "ref": "foregroundColor",
+    },
+    "findMatchBackgroundColor": "#ffff00",
+    "findMatchColor": {
+      "ref": "foregroundColor",
+    },
+    "focusErrorShadow": {
+      "color": {
+        "mix": 0.5,
+        "onto": "backgroundColor",
+        "ref": "invalidColor",
+      },
+      "spread": 3,
+    },
+    "focusShadow": "none",
+    "fontFamily": "'Porsche Next','Arial Narrow',Arial,'Heiti SC',SimHei,sans-serif",
+    "fontSize": "1rem",
+    "fontWeight": "inherit",
+    "footerRowBorder": {
+      "ref": "rowBorder",
+    },
+    "foregroundColor": "light-dark(hsl(225 66.7% 1.2%),hsl(225 100% 99%))",
+    "formulaToken1BackgroundColor": {
+      "mix": 0.08,
+      "ref": "formulaToken1Color",
+    },
+    "formulaToken1Border": {
+      "color": {
+        "ref": "formulaToken1Color",
+      },
+    },
+    "formulaToken1Color": "#3269c6",
+    "formulaToken2BackgroundColor": {
+      "mix": 0.06,
+      "ref": "formulaToken2Color",
+    },
+    "formulaToken2Border": {
+      "color": {
+        "ref": "formulaToken2Color",
+      },
+    },
+    "formulaToken2Color": "#c0343f",
+    "formulaToken3BackgroundColor": {
+      "mix": 0.08,
+      "ref": "formulaToken3Color",
+    },
+    "formulaToken3Border": {
+      "color": {
+        "ref": "formulaToken3Color",
+      },
+    },
+    "formulaToken3Color": "#8156b8",
+    "formulaToken4BackgroundColor": {
+      "mix": 0.06,
+      "ref": "formulaToken4Color",
+    },
+    "formulaToken4Border": {
+      "color": {
+        "ref": "formulaToken4Color",
+      },
+    },
+    "formulaToken4Color": "#007c1f",
+    "formulaToken5BackgroundColor": {
+      "mix": 0.08,
+      "ref": "formulaToken5Color",
+    },
+    "formulaToken5Border": {
+      "color": {
+        "ref": "formulaToken5Color",
+      },
+    },
+    "formulaToken5Color": "#b03e85",
+    "formulaToken6BackgroundColor": {
+      "mix": 0.06,
+      "ref": "formulaToken6Color",
+    },
+    "formulaToken6Border": {
+      "color": {
+        "ref": "formulaToken6Color",
+      },
+    },
+    "formulaToken6Color": "#b74900",
+    "formulaToken7BackgroundColor": {
+      "mix": 0.08,
+      "ref": "formulaToken7Color",
+    },
+    "formulaToken7Border": {
+      "color": {
+        "ref": "formulaToken7Color",
+      },
+    },
+    "formulaToken7Color": "#247492",
+    "fullRowEditInvalidBackgroundColor": {
+      "mix": 0.25,
+      "onto": "backgroundColor",
+      "ref": "invalidColor",
+    },
+    "headerBackgroundColor": "light-dark(hsl(234 6% 32.9% / 0.324),hsl(240 1.5% 61.8% / 0.302))",
+    "headerCellBackgroundTransitionDuration": "0.2s",
+    "headerCellHoverBackgroundColor": "transparent",
+    "headerCellMovingBackgroundColor": {
+      "ref": "headerCellHoverBackgroundColor",
+    },
+    "headerColumnBorder": false,
+    "headerColumnBorderHeight": "100%",
+    "headerColumnResizeHandleColor": {
+      "ref": "borderColor",
+    },
+    "headerColumnResizeHandleHeight": "30%",
+    "headerColumnResizeHandleWidth": 2,
+    "headerFontFamily": {
+      "ref": "fontFamily",
+    },
+    "headerFontSize": ".875rem",
+    "headerFontWeight": 600,
+    "headerHeight": "calc(var(--ag-font-size) + var(--ag-spacing) * 2.9)",
+    "headerRowBorder": true,
+    "headerTextColor": {
+      "ref": "textColor",
+    },
+    "headerVerticalPaddingScale": 1,
+    "iconButtonActiveBackgroundColor": {
+      "mix": 0.28,
+      "ref": "accentColor",
+    },
+    "iconButtonActiveColor": {
+      "ref": "accentColor",
+    },
+    "iconButtonActiveIndicatorColor": {
+      "ref": "accentColor",
+    },
+    "iconButtonBackgroundColor": "transparent",
+    "iconButtonBackgroundSpread": 4,
+    "iconButtonBorderRadius": 1,
+    "iconButtonColor": {
+      "ref": "iconColor",
+    },
+    "iconButtonHoverBackgroundColor": {
+      "mix": 0.1,
+      "ref": "foregroundColor",
+    },
+    "iconButtonHoverColor": {
+      "ref": "iconButtonColor",
+    },
+    "iconColor": "inherit",
+    "iconSize": 24,
+    "inputBackgroundColor": {
+      "ref": "backgroundColor",
+    },
+    "inputBorder": "solid 1px light-dark(hsl(234 6% 32.9% / 0.324),hsl(240 1.5% 61.8% / 0.302))",
+    "inputBorderRadius": {
+      "ref": "borderRadius",
+    },
+    "inputDisabledBackgroundColor": "light-dark(#fff,hsl(225 66.7% 1.2%))",
+    "inputDisabledBorder": "solid 1px light-dark(hsla(233,6.6%,23.9%,0.412),hsla(240,1.5%,61.8%,0.302))",
+    "inputDisabledTextColor": {
+      "mix": 0.5,
+      "ref": "textColor",
+    },
+    "inputFocusBackgroundColor": {
+      "ref": "inputBackgroundColor",
+    },
+    "inputFocusBorder": "solid 1px light-dark(hsl(225 66.7% 1.2%),hsl(225 100% 99%))",
+    "inputFocusShadow": "none",
+    "inputFocusTextColor": {
+      "ref": "inputTextColor",
+    },
+    "inputHeight": {
+      "calc": "max(iconSize, fontSize) + spacing * 2",
+    },
+    "inputIconColor": {
+      "ref": "inputTextColor",
+    },
+    "inputInvalidBackgroundColor": {
+      "ref": "inputBackgroundColor",
+    },
+    "inputInvalidBorder": "solid 1px light-dark(hsl(357 78% 41% / 0.18),hsl(0 96.9% 62% / 0.18))",
+    "inputInvalidTextColor": {
+      "ref": "inputTextColor",
+    },
+    "inputPaddingStart": {
+      "ref": "spacing",
+    },
+    "inputPlaceholderTextColor": {
+      "mix": 0.5,
+      "ref": "inputTextColor",
+    },
+    "inputTextColor": {
+      "ref": "textColor",
+    },
+    "invalidColor": "light-dark(hsl(357 78% 41% / 0.18),hsl(0 96.9% 62% / 0.18))",
+    "listItemHeight": {
+      "calc": "max(iconSize, dataFontSize) + widgetVerticalSpacing",
+    },
+    "menuBackgroundColor": {
+      "mix": 0.03,
+      "onto": "backgroundColor",
+      "ref": "foregroundColor",
+    },
+    "menuBorder": {
+      "color": {
+        "mix": 0.2,
+        "ref": "foregroundColor",
+      },
+    },
+    "menuSeparatorColor": {
+      "ref": "borderColor",
+    },
+    "menuShadow": {
+      "ref": "popupShadow",
+    },
+    "menuTextColor": {
+      "mix": 0.95,
+      "onto": "backgroundColor",
+      "ref": "foregroundColor",
+    },
+    "modalOverlayBackgroundColor": "light-dark(hsl(240 5% 70% / 0.148),hsl(240 2% 43% / 0.228))",
+    "noteIndicatorColor": {
+      "ref": "accentColor",
+    },
+    "noteIndicatorSize": "8px",
+    "notePopupBackgroundColor": {
+      "ref": "menuBackgroundColor",
+    },
+    "notePopupBorder": {
+      "ref": "dialogBorder",
+    },
+    "notePopupInputBackgroundColor": {
+      "ref": "inputBackgroundColor",
+    },
+    "notePopupInputTextColor": {
+      "ref": "inputTextColor",
+    },
+    "notePopupPadding": {
+      "calc": "spacing * 0.5",
+    },
+    "notePopupTextColor": {
+      "mix": 0.75,
+      "ref": "menuTextColor",
+    },
+    "oddRowBackgroundColor": "light-dark(hsl(240 10% 95%),hsl(240 2% 10%))",
+    "paginationPanelHeight": {
+      "calc": "max(rowHeight, 22px)",
+      "ref": "rowHeight",
+    },
+    "panelBackgroundColor": {
+      "ref": "backgroundColor",
+    },
+    "panelTitleBarBackgroundColor": {
+      "ref": "headerBackgroundColor",
+    },
+    "panelTitleBarBorder": true,
+    "panelTitleBarFontFamily": {
+      "ref": "headerFontFamily",
+    },
+    "panelTitleBarFontSize": {
+      "ref": "headerFontSize",
+    },
+    "panelTitleBarFontWeight": {
+      "ref": "headerFontWeight",
+    },
+    "panelTitleBarHeight": {
+      "ref": "headerHeight",
+    },
+    "panelTitleBarIconColor": {
+      "ref": "headerTextColor",
+    },
+    "panelTitleBarTextColor": {
+      "ref": "headerTextColor",
+    },
+    "pickerButtonBackgroundColor": {
+      "ref": "backgroundColor",
+    },
+    "pickerButtonBorder": true,
+    "pickerButtonFocusBackgroundColor": {
+      "ref": "backgroundColor",
+    },
+    "pickerButtonFocusBorder": {
+      "ref": "inputFocusBorder",
+    },
+    "pickerListBackgroundColor": {
+      "ref": "backgroundColor",
+    },
+    "pickerListBorder": true,
+    "pinnedColumnBorder": true,
+    "pinnedRowBackgroundColor": {
+      "ref": "dataBackgroundColor",
+    },
+    "pinnedRowBorder": true,
+    "pinnedRowFontWeight": 600,
+    "pinnedRowTextColor": {
+      "ref": "textColor",
+    },
+    "pinnedSourceRowBackgroundColor": {
+      "ref": "dataBackgroundColor",
+    },
+    "pinnedSourceRowFontWeight": 600,
+    "pinnedSourceRowTextColor": {
+      "ref": "textColor",
+    },
+    "popupShadow": "0 0 16px #00000026",
+    "radioCheckedShapeImage": {
+      "svg": "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg>",
+    },
+    "rangeHeaderHighlightColor": {
+      "mix": 0.08,
+      "onto": "headerBackgroundColor",
+      "ref": "foregroundColor",
+    },
+    "rangeSelectionBackgroundColor": {
+      "mix": 0.2,
+      "ref": "accentColor",
+    },
+    "rangeSelectionBorderColor": "light-dark(#1A44EA,#1A44EA)",
+    "rangeSelectionBorderStyle": "solid",
+    "rangeSelectionChartBackgroundColor": "#0058FF1A",
+    "rangeSelectionChartCategoryBackgroundColor": "#00FF841A",
+    "rangeSelectionHighlightColor": {
+      "mix": 0.5,
+      "ref": "accentColor",
+    },
+    "rowBatchEditBackgroundColor": {
+      "ref": "cellBatchEditBackgroundColor",
+    },
+    "rowBatchEditTextColor": {
+      "ref": "cellBatchEditTextColor",
+    },
+    "rowBorder": true,
+    "rowDragIndicatorColor": {
+      "ref": "rangeSelectionBorderColor",
+    },
+    "rowDragIndicatorWidth": 2,
+    "rowGroupIndentSize": {
+      "calc": "cellWidgetSpacing + iconSize",
+    },
+    "rowHeight": "calc(var(--ag-font-size) + var(--ag-spacing) * 4)",
+    "rowHoverColor": "light-dark(hsl(240 5% 70% / 0.148),hsl(240 2% 43% / 0.228))",
+    "rowLoadingSkeletonEffectColor": {
+      "mix": 0.15,
+      "ref": "foregroundColor",
+    },
+    "rowNumbersSelectedColor": {
+      "mix": 0.5,
+      "ref": "accentColor",
+    },
+    "rowVerticalPaddingScale": 1,
+    "selectCellBackgroundColor": {
+      "mix": 0.07,
+      "ref": "foregroundColor",
+    },
+    "selectCellBorder": {
+      "color": {
+        "mix": 0.13,
+        "ref": "foregroundColor",
+      },
+    },
+    "selectedRowBackgroundColor": "light-dark(hsl(228 83.2% 51% / 0.18),hsl(210 100% 54.5% / 0.18))",
+    "setFilterIndentSize": {
+      "ref": "iconSize",
+    },
+    "sideBarBackgroundColor": {
+      "ref": "chromeBackgroundColor",
+    },
+    "sideBarPanelAnimationDuration": 0,
+    "sideBarPanelWidth": 250,
+    "sideButtonBackgroundColor": "transparent",
+    "sideButtonBarBackgroundColor": {
+      "ref": "sideBarBackgroundColor",
+    },
+    "sideButtonBarTopPadding": 0,
+    "sideButtonBorder": "solid 1px transparent",
+    "sideButtonHoverBackgroundColor": {
+      "ref": "sideButtonBackgroundColor",
+    },
+    "sideButtonHoverTextColor": {
+      "ref": "sideButtonTextColor",
+    },
+    "sideButtonLeftPadding": {
+      "ref": "spacing",
+    },
+    "sideButtonRightPadding": {
+      "ref": "spacing",
+    },
+    "sideButtonSelectedBackgroundColor": {
+      "ref": "backgroundColor",
+    },
+    "sideButtonSelectedBorder": true,
+    "sideButtonSelectedTextColor": {
+      "ref": "sideButtonTextColor",
+    },
+    "sideButtonSelectedUnderlineColor": "transparent",
+    "sideButtonSelectedUnderlineTransitionDuration": 0,
+    "sideButtonSelectedUnderlineWidth": 2,
+    "sideButtonTextColor": {
+      "ref": "textColor",
+    },
+    "sideButtonVerticalPadding": {
+      "calc": "spacing * 3",
+    },
+    "sidePanelBorder": true,
+    "spacing": 10,
+    "statusBarLabelColor": {
+      "ref": "foregroundColor",
+    },
+    "statusBarLabelFontWeight": 500,
+    "statusBarValueColor": {
+      "ref": "foregroundColor",
+    },
+    "statusBarValueFontWeight": 500,
+    "subtleTextColor": {
+      "mix": 0.5,
+      "ref": "textColor",
+    },
+    "tabBackgroundColor": "transparent",
+    "tabBarBackgroundColor": {
+      "mix": 0.05,
+      "ref": "foregroundColor",
+    },
+    "tabBarBorder": true,
+    "tabBarHorizontalPadding": 0,
+    "tabBarTopPadding": 0,
+    "tabBottomPadding": {
+      "ref": "spacing",
+    },
+    "tabHorizontalPadding": {
+      "ref": "spacing",
+    },
+    "tabHoverBackgroundColor": {
+      "ref": "tabBackgroundColor",
+    },
+    "tabHoverTextColor": {
+      "ref": "textColor",
+    },
+    "tabSelectedBackgroundColor": {
+      "ref": "backgroundColor",
+    },
+    "tabSelectedBorderColor": {
+      "ref": "borderColor",
+    },
+    "tabSelectedBorderWidth": {
+      "ref": "borderWidth",
+    },
+    "tabSelectedTextColor": {
+      "ref": "textColor",
+    },
+    "tabSelectedUnderlineColor": "transparent",
+    "tabSelectedUnderlineTransitionDuration": 0,
+    "tabSelectedUnderlineWidth": 0,
+    "tabSpacing": "0",
+    "tabTextColor": {
+      "mix": 0.7,
+      "ref": "textColor",
+    },
+    "tabTopPadding": {
+      "ref": "spacing",
+    },
+    "textColor": {
+      "ref": "foregroundColor",
+    },
+    "toggleButtonDisabledColor": "light-dark(hsla(233,6.6%,23.9%,0.412),hsla(240,1.5%,61.8%,0.302))",
+    "toggleButtonHeight": 28,
+    "toggleButtonOffBackgroundColor": "light-dark(hsl(234 9.8% 60% / 0.06),hsl(240 3.7% 26.5% / 0.154))",
+    "toggleButtonOffBorderColor": "light-dark(hsl(234 6% 32.9% / 0.324),hsl(240 1.5% 61.8% / 0.302))",
+    "toggleButtonOffHoverBorderColor": "light-dark(hsl(225 66.7% 1.2%),hsl(225 100% 99%))",
+    "toggleButtonOnBackgroundColor": "light-dark(hsl(109 80% 95% / 0.55),hsl(157 59% 15% / 0.66))",
+    "toggleButtonOnBorderColor": "light-dark(hsl(115 77.5% 27.8% / 0.18),hsl(157 84.9% 41.6% / 0.18))",
+    "toggleButtonOnHoverBackgroundColor": "light-dark(hsl(109 80% 95% / 0.55),hsl(157 59% 15% / 0.66))",
+    "toggleButtonOnHoverBorderColor": "light-dark(hsl(115 77.5% 27.8%),hsl(157 84.9% 41.6%))",
+    "toggleButtonSwitchBackgroundColor": "light-dark(hsl(225 66.7% 1.2%),hsl(225 100% 99%))",
+    "toggleButtonSwitchInset": 3,
+    "toggleButtonWidth": 48,
+    "toolPanelSeparatorBorder": true,
+    "toolbarBackgroundColor": {
+      "ref": "headerBackgroundColor",
+    },
+    "toolbarSeparatorBorder": true,
+    "toolbarTextColor": {
+      "ref": "headerTextColor",
+    },
+    "tooltipBackgroundColor": {
+      "ref": "chromeBackgroundColor",
+    },
+    "tooltipBorder": true,
+    "tooltipErrorBackgroundColor": {
+      "mix": 0.1,
+      "onto": "backgroundColor",
+      "ref": "invalidColor",
+    },
+    "tooltipErrorBorder": {
+      "color": {
+        "mix": 0.25,
+        "onto": "backgroundColor",
+        "ref": "invalidColor",
+      },
+    },
+    "tooltipErrorTextColor": {
+      "ref": "invalidColor",
+    },
+    "tooltipTextColor": {
+      "ref": "textColor",
+    },
+    "valueChangeDeltaDownColor": "#e53935",
+    "valueChangeDeltaUpColor": "#43a047",
+    "valueChangeValueHighlightBackgroundColor": "#16a08580",
+    "widgetContainerHorizontalPadding": {
+      "calc": "spacing * 1.5",
+    },
+    "widgetContainerVerticalPadding": {
+      "calc": "spacing * 1.5",
+    },
+    "widgetHorizontalSpacing": {
+      "calc": "spacing * 1.5",
+    },
+    "widgetVerticalSpacing": {
+      "ref": "spacing",
+    },
+    "wrapperBackgroundColor": {
+      "ref": "backgroundColor",
+    },
+    "wrapperBorder": true,
+    "wrapperBorderRadius": "6px",
+  },
+  "dark": {
+    "advancedFilterBuilderColumnPillColor": "#355f2d",
+    "advancedFilterBuilderJoinPillColor": "#7a3a37",
+    "advancedFilterBuilderOptionPillColor": "#5a3168",
+    "advancedFilterBuilderValuePillColor": "#374c86",
+    "cardShadow": "0 1px 4px 1px #000A",
+    "cellBatchEditBackgroundColor": "rgba(220 181 139 / 16%)",
+    "cellBatchEditTextColor": "#f3d0b3",
+    "chromeBackgroundColor": {
+      "mix": 0.05,
+      "onto": "backgroundColor",
+      "ref": "foregroundColor",
+    },
+    "columnPanelApplyButtonColor": {
+      "ref": "foregroundColor",
+    },
+    "filterPanelApplyButtonColor": {
+      "ref": "foregroundColor",
+    },
+    "findActiveMatchColor": {
+      "ref": "backgroundColor",
+    },
+    "findMatchColor": {
+      "ref": "backgroundColor",
+    },
+    "formulaToken1Color": "#4da3e5",
+    "formulaToken2Color": "#f55864",
+    "formulaToken3Color": "#b688f2",
+    "formulaToken4Color": "#24bb4a",
+    "formulaToken5Color": "#e772ba",
+    "formulaToken6Color": "#f69b5f",
+    "formulaToken7Color": "#a3e6ff",
+    "menuBackgroundColor": {
+      "mix": 0.1,
+      "onto": "backgroundColor",
+      "ref": "foregroundColor",
+    },
+    "popupShadow": "0 0px 20px #000A",
+    "rowBatchEditBackgroundColor": {
+      "mix": 0.1,
+      "onto": "backgroundColor",
+      "ref": "foregroundColor",
+    },
+    "rowBatchEditTextColor": {
+      "ref": "cellBatchEditTextColor",
+    },
+  },
+  "dark-blue": {
+    "advancedFilterBuilderColumnPillColor": "#355f2d",
+    "advancedFilterBuilderJoinPillColor": "#7a3a37",
+    "advancedFilterBuilderOptionPillColor": "#5a3168",
+    "advancedFilterBuilderValuePillColor": "#374c86",
+    "cardShadow": "0 1px 4px 1px #000A",
+    "cellBatchEditBackgroundColor": "rgba(220 181 139 / 16%)",
+    "cellBatchEditTextColor": "#f3d0b3",
+    "chromeBackgroundColor": {
+      "mix": 0.05,
+      "onto": "backgroundColor",
+      "ref": "foregroundColor",
+    },
+    "columnPanelApplyButtonColor": {
+      "ref": "foregroundColor",
+    },
+    "filterPanelApplyButtonColor": {
+      "ref": "foregroundColor",
+    },
+    "findActiveMatchColor": {
+      "ref": "backgroundColor",
+    },
+    "findMatchColor": {
+      "ref": "backgroundColor",
+    },
+    "formulaToken1Color": "#4da3e5",
+    "formulaToken2Color": "#f55864",
+    "formulaToken3Color": "#b688f2",
+    "formulaToken4Color": "#24bb4a",
+    "formulaToken5Color": "#e772ba",
+    "formulaToken6Color": "#f69b5f",
+    "formulaToken7Color": "#a3e6ff",
+    "menuBackgroundColor": {
+      "mix": 0.1,
+      "onto": "backgroundColor",
+      "ref": "foregroundColor",
+    },
+    "popupShadow": "0 0px 20px #000A",
+    "rowBatchEditBackgroundColor": {
+      "mix": 0.1,
+      "onto": "backgroundColor",
+      "ref": "foregroundColor",
+    },
+    "rowBatchEditTextColor": {
+      "ref": "cellBatchEditTextColor",
+    },
+  },
+  "light": {
+    "chromeBackgroundColor": {
+      "mix": 0.02,
+      "onto": "backgroundColor",
+      "ref": "foregroundColor",
+    },
+  },
+}
+`;
+
+exports[`pdsTheme > should match the snapshot for pdsSvgIcons CSS 1`] = `
+".ag-icon-aggregation::before { mask-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="enable-background:new 0 0 24 24" viewBox="0 0 24 24"><path d="M17.2 19.3H5.7l6.5-7.6-6.5-7h11.5v1H7.9l5.7 6-5.7 6.6h9.3z" style="fill:%23020202"/></svg>'); };
+.ag-icon-arrows::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="enable-background:new 0 0 24 24" viewBox="0 0 24 24"><path d="m22 12-2-3h-1.4l1.7 2.5H15v1h5.3L18.6 15H20l2-3zM12 2 9 4v1.4l2.5-1.7V9h1V3.7L15 5.4V4zM12.5 20.3V15h-1v5.3L9 18.6V20l3 2 3-2v-1.4zM9 11.5H3.7L5.4 9H4l-2 3 2 3h1.4l-1.7-2.5H9z"/></svg>'); };
+.ag-icon-asc::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m5.5 9.48.642.77L11.5 5.732V20h1V5.732l5.358 4.518.642-.768-6.494-5.476L12.001 4h-.002l-.002.003z" style="fill:%23000"/></svg>'); };
+.ag-icon-cancel::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 6.706 12.706 12 18 17.294l-.706.706L12 12.706 6.706 18 6 17.294 11.294 12 6 6.706 6.706 6 12 11.294 17.294 6z" style="fill:%23000"/></svg>'); };
+.ag-icon-chart::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 21v-1H2v1zM21 5.829V3h-2.828l1.06 1.06L12 11.293l-2-2-7 7v1.414l7-7 2 2 7.94-7.94zM18 19h-1V9h1zm-4 0h-1v-5h1zm-4 0H9v-6h1zm-4 0H5v-2h1z" style="fill:%23000"/></svg>'); };
+.ag-icon-color-picker::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="enable-background:new 0 0 24 24" viewBox="0 0 24 24"><path d="M19.3 6.7c0-1.1-.9-2-2-2-.6 0-.9.2-1.4.6L13.1 8l-1.2-1.2c-.2-.2-.5-.2-.7 0s-.2.5 0 .7l1.2 1.2-7.7 7.9v2.7h2.8l7.7-7.7 1.2 1.2c.1.1.2.1.4.1s.3 0 .4-.1c.2-.2.2-.5 0-.7L16 10.9l2.6-2.6c.4-.5.7-1 .7-1.6zM7.1 18.3H5.7V17l7.4-7.5 1.4 1.4-7.4 7.4z"/></svg>'); };
+.ag-icon-columns::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 16v4H4v-4zm6 0v4h-4v-4zm6 0v4h-4v-4zM7 17H5v2.008h2zm6 0h-2v2.008h2zm6 0h-2v2.008h2zM8 10v4H4v-4zm6 0v4h-4v-4zm6 0v4h-4v-4zM7 11H5v2.008h2zm6 0h-2v2.008h2zm6 0h-2v2.008h2zM8 4v4H4V4zm6 0v4h-4V4zm6 0v4h-4V4zM7 5H5v2.008h2zm6 0h-2v2.008h2zm6 0h-2v2.008h2z" style="fill:%23000"/></svg>'); };
+.ag-icon-contracted::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.121 11.997 9.644 5.5l-.769.642L13.815 12l-4.94 5.858.768.642 5.476-6.494.006-.005V12z" style="fill:%23000"/></svg>'); };
+.ag-icon-copy::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.003 4c.549 0 .998.45.998 1v10c0 .55-.45 1-.998 1h-1.009v1h1.009C19.101 17 20 16.1 20 15V5c0-1.1-.899-2-1.997-2H12.01c-1.099 0-1.998.9-1.998 2h.999c0-.55.45-1 .999-1zm-4.005 3c.55 0 .999.45.999 1v11c0 .55-.45 1-.999 1h-7c-.55 0-1-.45-1-1V8c0-.55.45-1 1-1zm0-1h-7C5.898 6 5 6.9 5 8v11c0 1.1.899 2 1.997 2h7.001c1.098 0 1.997-.9 1.997-2V8c0-1.1-.899-2-1.997-2" style="fill:%23000"/></svg>'); };
+.ag-icon-cross::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 6.706 12.706 12 18 17.294l-.706.706L12 12.706 6.706 18 6 17.294 11.294 12 6 6.706 6.706 6 12 11.294 17.294 6z" style="fill:%23000"/></svg>'); };
+.ag-icon-csv::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="enable-background:new 0 0 24 24" viewBox="0 0 24 24"><path d="M13 2H7c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8l-6-6zm0 1.4L17.6 8H13V3.4zM6 20V4c0-.6.4-1 1-1h5v6h6v11c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1"/><path d="M7.1 17.7c0-1.6.4-2.1 1.6-2.1 1.2 0 1.4.5 1.4 1.6h-.7c0-.8-.2-1-.8-1-.7 0-.9.3-.9 1.5 0 1.4.1 1.6.9 1.6.6 0 .7-.3.8-1h.7c0 1.1-.4 1.6-1.4 1.6-1.3 0-1.6-.6-1.6-2.2zM11.2 18.5c0 .6.2.8.7.8.5 0 .7-.2.7-.6 0-.4-.2-.5-.7-.6l-.2-.1c-.7-.2-1.1-.4-1.1-1.2 0-.7.4-1.2 1.3-1.2 1 0 1.3.5 1.4 1.4h-.7c0-.6-.2-.8-.7-.8-.4 0-.7.2-.7.6 0 .4.2.5.7.6l.3.1c.7.2 1.1.5 1.1 1.2s-.4 1.2-1.4 1.2c-1 0-1.3-.4-1.4-1.3h.7zM13.5 15.6h.7l1 3.4 1-3.4h.6l-1.2 4.2h-.8l-1.3-4.2z"/></svg>'); };
+.ag-icon-cut::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="enable-background:new 0 0 24 24" viewBox="0 0 24 24"><path d="M10.2 9.2c.3-.4.5-1 .5-1.5C10.6 6.2 9.5 5 8 5S5.4 6.2 5.4 7.7s1.2 2.6 2.6 2.6c.5 0 1-.2 1.4-.4l1.8 1.9-1.9 2c-.3-.2-.8-.3-1.3-.3-1.5 0-2.6 1.2-2.6 2.6 0 1.5 1.2 2.6 2.6 2.6s2.6-1.2 2.6-2.6c0-.6-.2-1.1-.5-1.5l1.8-2L17 18h1.3l-8.1-8.8zM8 9.3c-.9 0-1.6-.7-1.6-1.6S7.1 6.1 8 6.1c.9 0 1.6.7 1.6 1.6S8.9 9.3 8 9.3zm0 8.4c-.9 0-1.6-.7-1.6-1.6 0-.9.7-1.6 1.6-1.6.9 0 1.6.7 1.6 1.6 0 .9-.7 1.6-1.6 1.6z"/><path d="m18.4 5.6-1.3-.1-4.4 4.8.7.8zM57.2 6.7c0-1.1-.9-2-2-2-.6 0-.9.2-1.4.6L51 8.1l2.8 2.8 2.7-2.7c.4-.4.7-.9.7-1.5z"/><path d="m51.1 9.5 1.4 1.4-7.4 7.4h-1.4V17l7.4-7.5m0-1.4-8.4 8.6v2.7h2.8l8.4-8.4-2.8-2.9z"/><path d="m54.8 12.4-5.3-5.3" style="fill:none;stroke:%23000;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10"/></svg>'); };
+.ag-icon-desc::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.858 13.75 12.5 18.27V4h-1v14.267L6.142 13.75l-.642.768 6.494 5.476.005.005h.002l.002-.003L18.5 14.52z"/></svg>'); };
+.ag-icon-down::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.858 13.75 12.5 18.27V4h-1v14.267L6.142 13.75l-.642.768 6.494 5.476.005.005h.002l.002-.003L18.5 14.52z"/></svg>'); };
+.ag-icon-expanded::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.875 12zl.006-.005L14.357 5.5l.768.642L10.185 12l4.939 5.858-.768.642-5.477-6.497z" style="fill:%23000"/></svg>'); };
+.ag-icon-excel::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" id="Layer_1" x="0" y="0" style="enable-background:new 0 0 24 24" version="1.1" viewBox="0 0 24 24"><style>.st0{fill:%23030104}</style><path d="M13 2H7c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8l-6-6zm0 1.4L17.6 8H13V3.4zM6 20V4c0-.6.4-1 1-1h5v6h6v11c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1"/><path d="M16.3 11.4H13v1.1h1.1v.7H13v.7h1.1v.7H13v.7h1.1v.7H13v.7h1.1v.7H13v1.1h3.3c.2 0 .3-.1.3-.3v-6.5c0-.1-.1-.3-.3-.3zm-.4 6.1h-1.4v-.7h1.4v.7zm0-1.4h-1.4v-.7h1.4v.7zm0-1.5h-1.4v-.7h1.4v.7zm0-1.4h-1.4v-.7h1.4v.7zM7.4 11.4v7.2l5.3 1v-9.2l-5.3 1zm3.4 5.4-.6-1.2s0-.1-.1-.2c0 .1 0 .1-.1.3l-.6 1.2h-1L9.5 15l-1.1-1.8h1l.5 1.1c0 .1.1.2.1.3 0-.1.1-.2.1-.3l.6-1.1h.9l-1 1.8 1.1 1.8h-.9z" class="st0"/></svg>'); };
+.ag-icon-eye::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4m0-1a3 3 0 1 0 0 6 3 3 0 0 0 0-6m0 9c-7 0-10-6-10-6s3-6 10-6 10 6 10 6-3.5 6-10 6m-8.87-6A10.64 10.64 0 0 0 12 17a10.62 10.62 0 0 0 8.86-5A10.63 10.63 0 0 0 12 7a10.63 10.63 0 0 0-8.85 5z" style="fill:%23000"/></svg>'); };
+.ag-icon-eye-slash::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m13.985 12.146.9-.9q.105.37.115.754a3 3 0 0 1-3 3 3 3 0 0 1-.754-.115l.9-.9a1.99 1.99 0 0 0 1.84-1.84m-3.983-.278-.92.92a2.97 2.97 0 0 1 .468-2.638c.77-1.026 2.065-1.397 3.227-1.058l-.908.908a1.96 1.96 0 0 0-1.009.339c-.53.362-.824.934-.858 1.529M22 12s-3.042 5.991-10 6a11.3 11.3 0 0 1-3.358-.511l.817-.817c.83.211 1.683.326 2.541.328a10.64 10.64 0 0 0 8.86-5 11 11 0 0 0-3.344-3.385l.731-.731C20.056 9.087 22 12 22 12zM2 12s3-6 10-6c1.144 0 2.273.176 3.356.513l-.795.795A10 10 0 0 0 12 7a10.63 10.63 0 0 0-8.87 5c.866 1.366 2.035 2.494 3.388 3.352l-.718.717C2.867 14.16 2 12.001 2 12M21.283 2 2 21.283l.717.717L22 2.717z" style="fill:%23000"/></svg>'); };
+.ag-icon-filter::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 4v3l5 6.428v1.573L11 16v-3.004L6.337 7h11.326L13 12.996V18l1 1v-5.572L19 7V4zm13 2H6V5h12z" style="fill:%23000"/></svg>'); };
+.ag-icon-first::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17 4-6 8 6 8h-1.26l-6-8 6-8zM8 4v16H7V4z" style="fill:%23000"/></svg>'); };
+.ag-icon-grip::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M26.67 12H5.33v2.67h21.34zM5.33 20h21.34v-2.67H5.33z"/></svg>'); };
+.ag-icon-group::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="enable-background:new 0 0 24 24" viewBox="0 0 24 24"><path d="M8.5 6.4H18v1H8.5zM8.5 8.4H18v1H8.5zM8 11H5.5V5H8v1H6.5v4H8zM8.5 14.4H18v1H8.5zM8.5 16.4H18v1H8.5zM8 19H5.5v-6H8v1H6.5v4H8z"/></svg>'); };
+.ag-icon-last::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m8.26 4 6 8-6 8H7l6-8-6-8zM17 4v16h-1V4z" style="fill:%23000"/></svg>'); };
+.ag-icon-left::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.249 17.858 5.732 12.5H20v-1H5.732l4.518-5.358-.768-.642-5.476 6.494-.006.005v.002l.004.002L9.481 18.5z" style="fill:%23000"/></svg>'); };
+.ag-icon-linked::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" id="Layer_1" x="0" y="0" style="enable-background:new 0 0 24 24" version="1.1" viewBox="0 0 24 24"><style>.st0{fill:%23020202}</style><path d="m16.5 13.4-.9-.9 1.8-1.8c1.1-1.1 1.1-3 0-4.1-1.1-1.1-3-1.1-4.1 0l-1.8 1.8-.9-.9 1.8-1.8c1.6-1.6 4.3-1.6 5.9 0 1.6 1.6 1.6 4.3 0 5.9l-1.8 1.8zM8.7 19.5c-1.1 0-2.1-.4-2.9-1.2-1.6-1.6-1.6-4.3 0-5.9l1.8-1.8.9.9-1.8 1.8c-1.1 1.1-1.1 3 0 4.1 1.1 1.1 3 1.1 4.1 0l1.8-1.8.9.9-1.8 1.8c-.9.8-2 1.2-3 1.2z" class="st0"/><path d="m8.464 14.687 6.223-6.222.919.919-6.222 6.222z" class="st0"/></svg>'); };
+.ag-icon-maximize::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 12.996V17.3l4.75-4.798.75.75L6.7 18h4.303v1H4.999v-6.005zM13.003 5v1h4.295L12.5 10.75l.75.75L18 6.701v4.295h1V5z" style="fill:%23000"/></svg>'); };
+.ag-icon-menu::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16v1H6v-1zm0-5v1H6v-1zm0-5v1H6V6z" style="fill:%23000"/></svg>'); };
+.ag-icon-menu-alt::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.5 17c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5.67-1.5 1.5-1.5M11 12c0 .83.67 1.5 1.5 1.5S14 12.83 14 12s-.67-1.5-1.5-1.5-1.5.67-1.5 1.5m0-6.5c0 .83.67 1.5 1.5 1.5S14 6.33 14 5.5 13.33 4 12.5 4 11 4.67 11 5.5" style="fill:%23000"/></svg>'); };
+.ag-icon-minimize::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 19v-4.298L5.25 19.5l-.75-.75L9.298 14H5v-1h6v6zm9-8v-1h-4.298L19.5 5.25l-.75-.75L14 9.298V5h-1v6z" style="fill:%23000"/></svg>'); };
+.ag-icon-minus::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11.5v1h16v-1z" style="fill:%23000"/></svg>'); };
+.ag-icon-next::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.121 11.997 9.644 5.5l-.769.642L13.815 12l-4.94 5.858.768.642 5.476-6.494.006-.005V12z" style="fill:%23000"/></svg>'); };
+.ag-icon-not-allowed::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18m-8 9c0-4.411 3.589-8 8-8 2.026 0 3.873.763 5.284 2.01L6.009 17.283A7.96 7.96 0 0 1 4 12m8 8a7.96 7.96 0 0 1-5.284-2.01L17.991 6.717A7.96 7.96 0 0 1 20 12c0 4.411-3.59 8-8 8" style="fill:%23000"/></svg>'); };
+.ag-icon-none::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 17.456h12v-1H8zm0-5h12v-1H8zm0-5h12v-1H8zm-4-.5a1.001 1.001 0 0 0 2 0 1.001 1.001 0 0 0-2 0m0 5a1.001 1.001 0 0 0 2 0 1.001 1.001 0 0 0-2 0m0 5a1.001 1.001 0 0 0 2 0 1.001 1.001 0 0 0-2 0" style="fill:%23000"/></svg>'); };
+.ag-icon-paste::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="enable-background:new 0 0 24 24" viewBox="0 0 24 24"><path d="M4.6 19.1h3.9v-.8H5.3V5.7h1.6v1.6h7.8V5.7h1.6V8h.3l.5.3V4.9h-2.4v-.7h-2.4c0-.9-.7-1.6-1.6-1.6s-1.4.7-1.4 1.6H6.9V5H4.6v14.1zM7.7 4.9H10v-1c0-.3.2-.5.5-.5h.6c.3 0 .5.2.5.5V5H14v1.6H7.7V4.9zm3.1 11h7.1v.8h-7.1v-.8zm-1.5-7v12.5h10.2v-9.7l-2.8-2.8H9.3zm9.4 11.7H10v-11h5.5v3.1h3.1v7.9zm0-8.6h-2.4V9.6h.2l2.1 2.1v.3zm-7.9 1.6h7.1v.8h-7.1v-.8zm0 4.7h5.5v.8h-5.5v-.8z"/></svg>'); };
+.ag-icon-pin::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 10V4h1.5c.28 0 .5-.22.5-.5s-.22-.5-.5-.5h-8c-.28 0-.5.22-.5.5s.22.5.5.5H10v6c-3 1-4 3.79-4 6h6v5c0 .28.22.5.5.5s.5-.22.5-.5v-5h6c0-2.21-1-5-4-6m-7.92 5c.2-1.31.91-3.28 3.24-4.05l.68-.23V4h3v6.72l.68.23c2.33.78 3.03 2.74 3.24 4.05z" style="fill:%23000"/></svg>'); };
+.ag-icon-pivot::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="enable-background:new 0 0 24 24" viewBox="0 0 24 24"><path d="M19.8 3.7H4.2c-.3 0-.5.2-.5.5v15.6c0 .3.2.5.5.5h15.6c.3 0 .5-.2.5-.5V4.2c0-.3-.2-.5-.5-.5zm-.5 3.7H8.6V4.7h10.7v2.7zM7.6 4.7v2.7H4.7V4.7h2.9zM4.7 8.4h2.9v10.9H4.7V8.4zm3.9 10.9V8.4h10.7v10.9H8.6z"/><path d="m15.9 10.3-2.2 1.9.6.8 1.1-1v3.6h-3l1-1.3-.7-.6-2.1 2.3v.1l2 2.2.7-.6-.9-1.1h4V12l1.3 1.1.6-.8-2.4-2z"/></svg>'); };
+.ag-icon-plus::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11.5h-7.5V4h-1v7.5H4v1h7.5V20h1v-7.5H20z" style="fill:%23000"/></svg>'); };
+.ag-icon-previous::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.875 12zl.006-.005L14.357 5.5l.768.642L10.185 12l4.939 5.858-.768.642-5.477-6.497z" style="fill:%23000"/></svg>'); };
+.ag-icon-right::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m13.75 6.142 4.518 5.358H4v1h14.268l-4.518 5.358.768.642 5.476-6.494.006-.005-.001-.002H20l-.004-.002L14.519 5.5z" style="fill:%23000"/></svg>'); };
+.ag-icon-save::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m20.497 7.513-3.4-3.84A2 2 0 0 0 15.6 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.839a2 2 0 0 0-.503-1.326M13.5 4v3H7V4zM7 20v-8h10v8zm13-1c0 .551-.449 1-1 1h-1v-8a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v8H5c-.551 0-1-.449-1-1V5c0-.551.449-1 1-1h1v3a1 1 0 0 0 1 1h6.5a1 1 0 0 0 1-1V4h1.1a1 1 0 0 1 .748.337l3.4 3.839a1 1 0 0 1 .252.663z" style="fill:%23000"/></svg>'); };
+.ag-icon-settings::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m13.18 4 .451 2.254c.93.263 1.811.733 2.55 1.453l2.157-.729 1.18 2.044-1.722 1.513a6 6 0 0 1 0 2.93l1.722 1.514-1.18 2.044-2.156-.73a5.93 5.93 0 0 1-2.55 1.453L13.18 20h-2.36l-.451-2.254a5.94 5.94 0 0 1-2.55-1.453l-2.157.729-1.18-2.044 1.722-1.513a6 6 0 0 1 0-2.93L4.482 9.022l1.18-2.044 2.156.73a5.94 5.94 0 0 1 2.55-1.454L10.82 4zM14 3h-4l-.497 2.486A6.9 6.9 0 0 0 7.59 6.575l-2.384-.807-2 3.464 1.904 1.672a7 7 0 0 0 0 2.192l-1.904 1.672 2 3.464 2.384-.806q.857.691 1.913 1.088L10 21h4l.498-2.486a6.9 6.9 0 0 0 1.912-1.089l2.384.808 2-3.464-1.903-1.673a7 7 0 0 0 0-2.192l1.903-1.672-2-3.464-2.384.806a6.9 6.9 0 0 0-1.912-1.088zm-2 7a2 2 0 1 1 0 4 2 2 0 0 1 0-4m0-1c-1.654 0-3 1.346-3 3s1.346 3 3 3 3-1.346 3-3-1.346-3-3-3" style="fill:%23000"/></svg>'); };
+.ag-icon-small-down::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="enable-background:new 0 0 24 24" viewBox="0 0 24 24"><path d="m7.8 9.7 4.2 4.6 4.2-4.6z"/></svg>'); };
+.ag-icon-small-left::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="enable-background:new 0 0 24 24" viewBox="0 0 24 24"><path d="M14.3 7.8 9.7 12l4.6 4.2z"/></svg>'); };
+.ag-icon-small-right::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="enable-background:new 0 0 24 24" viewBox="0 0 24 24"><path d="m9.7 16.2 4.6-4.2-4.6-4.2z"/></svg>'); };
+.ag-icon-small-up::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="enable-background:new 0 0 24 24" viewBox="0 0 24 24"><path d="M16.2 14.3 12 9.7l-4.2 4.6z"/></svg>'); };
+.ag-icon-tick::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m10 16.02-4.242-4.14-.758.74 5 4.88 10-9.76-.758-.74z" style="fill:%23000"/></svg>'); };
+.ag-icon-tree-closed::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.121 11.997 9.644 5.5l-.769.642L13.815 12l-4.94 5.858.768.642 5.476-6.494.006-.005V12z" style="fill:%23000"/></svg>'); };
+.ag-icon-tree-indeterminate::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11.5v1h16v-1z" style="fill:%23000"/></svg>'); };
+.ag-icon-tree-open::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12 15.125-.005-.006L5.5 9.643l.642-.768L12 13.815l5.858-4.94.642.769-6.497 5.477z"/></svg>'); };
+.ag-icon-unlinked::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" id="Layer_1" x="0" y="0" style="enable-background:new 0 0 24 24" version="1.1" viewBox="0 0 24 24"><style>.st0{fill:%23020202}</style><path d="m8.487 14.65 1.768-1.769.92.92-1.768 1.767zM18.3 5.7c-1.6-1.6-4.3-1.6-5.9 0l-1.8 1.8.9.9 1.8-1.8c1.1-1.1 3-1.1 4.1 0 1.1 1.1 1.1 3 0 4.1l-1.8 1.8.9.9 1.8-1.8c1.6-1.6 1.6-4.3 0-5.9z" class="st0"/><path d="M10.8 17.4c-1.1 1.1-3 1.1-4.1 0-1.1-1.1-1.1-3 0-4.1l1.8-1.8-.9-.9-1.8 1.8c-1.6 1.6-1.6 4.3 0 5.9.8.8 1.8 1.2 2.9 1.2 1 0 2.1-.4 3-1.2l1.8-1.8-.9-.9-1.8 1.8zM5.595 6.483l.92-.92 11.737 11.738-.919.92zM12.937 10.27l1.768-1.768.92.92-1.769 1.767z" class="st0"/></svg>'); };
+.ag-icon-up::before { mask-image: url('data:image/svg+xml;charset=UTF-8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m5.5 9.48.642.77L11.5 5.732V20h1V5.732l5.358 4.518.642-.768-6.494-5.476L12.001 4h-.002l-.002.003z" style="fill:%23000"/></svg>'); }"
+`;
+
+exports[`pdsTheme > should match the snapshot for toggleButtonStyle CSS 1`] = `
+"
+    .ag-toggle-button-input-wrapper {
+        border: 1px solid var(--ag-toggle-button-off-border-color);
+        position: relative;
+
+        /* Inner circle (switch) - default OFF state */
+        &::before {
+            height: calc(var(--ag-toggle-button-height) - 4px * 2) !important;
+            width: calc(var(--ag-toggle-button-height) - 4px * 2) !important;
+            top: calc(4px - 1px) !important;
+            left: calc(4px - 1px) !important;
+            background-color: var(--ag-toggle-button-switch-background-color);
+        }
+
+        /* ON state - inner circle becomes success color and moves to the right */
+        &.ag-checked {
+            border-color: var(--ag-toggle-button-on-border-color);
+
+            &::before {
+                background-color: light-dark(hsl(115 77.5% 27.8%),hsl(157 84.9% 41.6%));
+                left: calc(100% - var(--ag-toggle-button-height) + 6px) !important;
+            }
+        }
+
+        /* Hover state (unchecked) */
+        &:not(.ag-disabled):hover {
+            border-color: var(--ag-toggle-button-off-hover-border-color);
+        }
+
+        /* Hover state (checked) */
+        &.ag-checked:not(.ag-disabled):hover {
+            border-color: var(--ag-toggle-button-on-hover-border-color);
+            background-color: var(--ag-toggle-button-on-hover-background-color);
+        }
+
+        /* Disabled state styling */
+        &.ag-disabled {
+            opacity: 1 !important;
+            border-color: var(--ag-toggle-button-disabled-color);
+
+            &:hover input {
+                cursor: not-allowed;
+            }
+
+            &:not(.ag-checked)::before {
+                background-color: var(--ag-toggle-button-disabled-color);
+            }
+
+            &.ag-checked {
+                background-color: var(--ag-toggle-button-disabled-color);
+            }
+        }
+    }
+  "
+`;

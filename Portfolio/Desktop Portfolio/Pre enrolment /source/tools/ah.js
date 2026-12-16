@@ -1,0 +1,14 @@
+const [port,url]=process.argv.slice(2);
+fetch(`http://127.0.0.1:${port}/json`).then(r=>r.json()).then(l=>{const t=l.find(x=>x.type==='page');const ws=new WebSocket(t.webSocketDebuggerUrl);let id=0;
+const send=(m,p)=>new Promise(res=>{const i=++id;const h=e=>{const d=JSON.parse(e.data);if(d.id===i){ws.removeEventListener('message',h);res(d.result)}};ws.addEventListener('message',h);ws.send(JSON.stringify({id:i,method:m,params:p}))});
+ws.addEventListener('message',e=>{const d=JSON.parse(e.data);if(d.method==='Runtime.exceptionThrown')console.log('EXC',d.params.exceptionDetails.exception?.description?.slice(0,200))});
+const ev=async e=>(await send('Runtime.evaluate',{expression:e,returnByValue:true,awaitPromise:true})).result.value;
+const sl=ms=>new Promise(r=>setTimeout(r,ms));
+ws.onopen=async()=>{await send('Runtime.enable');await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});await send('Page.navigate',{url});await sl(4000);
+ const watch=async(sel,items,label)=>{await ev(`document.querySelector('${sel}').scrollIntoView({block:'center'})`);const seq=[];for(let i=0;i<4;i++){await sl(1400);seq.push(await ev(`[...document.querySelectorAll('${items}')].findIndex(e=>e.classList.contains('auto-hov'))`));}console.log(label,seq.join(' → '));};
+ console.log('hero front card hov:',await ev(`[...document.querySelectorAll('.ed-card')].map(c=>c.className.replace('ed-card ','')).join(' | ')`));
+ await watch('.x-stats-n','.x-stats-n > div','stats');
+ await watch('.x-ps-g','.x-ps-g > div:first-child .x-hl','problem phrases');
+ await watch('.x-ls','.x-ls > li','lessons');
+ await watch('.x-co-g','.x-co-g > .x-co','numbers');
+ process.exit()}});

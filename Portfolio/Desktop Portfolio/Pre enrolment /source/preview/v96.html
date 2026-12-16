@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Pre-Enrolment Portal</title>
+<meta name="description" content="A case study on redesigning employee health-insurance pre-enrolment: the evidence, four design decisions and the shipped flow.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&family=Newsreader:ital,opsz,wght@1,6..72,300..500&display=swap" rel="stylesheet">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+<style>
+/* ===================================================================================================
+   v96 · a new direction, built from zero. Light, airy and editorial, after Viewfolio's discipline (not its look):
+   warm white paper, deep navy ink, one deep green; light Hanken Grotesk headlines with a Newsreader italic word;
+   "Title Word" split headings with a paragraph on the right; big rounded image stages; pill controls with a round arrow.
+   =================================================================================================== */
+:root {
+  /* colour */
+  --bg: #F7F6F2; --surface: #FFFFFF; --mist: #ECEEF3; --sand: #F1ECE3;
+  --ink: #10162B; --ink-2: #3A4157; --ink-3: #61687C; --line: rgba(16, 22, 43, .12); --line-2: rgba(16, 22, 43, .22);
+  --acc: #1C7C4F; --acc-ink: #15623E; --acc-soft: #DCEFE3; --acc-rgb: 28, 124, 79;
+  /* type */
+  --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Newsreader", Georgia, serif;
+  --t-hero: clamp(56px, 10vw, 156px); --t-h2: clamp(44px, 5.6vw, 88px); --t-h3: clamp(22px, 2vw, 28px);
+  --t-lead: clamp(19px, 1.6vw, 23px); --t-body: 17px; --t-small: 14px; --t-tiny: 12.5px;
+  /* space and shape */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px;
+  --sec: clamp(96px, 11vw, 168px); --wrap: 1240px; --gut: clamp(16px, 3.2vw, 40px);
+  --r-xl: 28px; --r-lg: 18px; --r-md: 12px;
+  --e-out: cubic-bezier(.16, 1, .3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink-2); font: 400 var(--t-body)/1.6 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+h1, h2, h3, h4, p, dl, dd, ol, ul, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--acc); color: #fff; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; }
+.skip:focus { top: 12px; }
+.wrap { max-width: calc(var(--wrap) + var(--gut) * 2); margin: 0 auto; padding-inline: var(--gut); }
+
+/* ---------- shared pieces ---------- */
+.kick { font-size: var(--t-tiny); font-weight: 600; letter-spacing: .02em; color: var(--acc-ink); }
+.h2 { font-size: var(--t-h2); font-weight: 300; line-height: 1; letter-spacing: -0.045em; color: var(--ink); }
+.h2 em, .hero-t em, .foot-t em { color: var(--acc); font-weight: 300; letter-spacing: -0.03em; }
+.h3 { font-size: var(--t-h3); font-weight: 400; line-height: 1.15; letter-spacing: -0.025em; color: var(--ink); }
+.split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--s5); align-items: end; margin-bottom: clamp(48px, 6vw, 88px); }
+.split-r { max-width: 460px; justify-self: end; font-size: 16px; line-height: 1.6; color: var(--ink-3); }
+.split-r .h-lead { font-size: var(--t-lead); line-height: 1.35; letter-spacing: -0.015em; color: var(--ink); margin-bottom: 10px; }
+@media (max-width: 820px) { .split { grid-template-columns: minmax(0, 1fr); gap: var(--s3); } .split-r { justify-self: start; } }
+.sec { padding: var(--sec) 0; position: relative; }
+.sec-tight { padding-top: 0; }
+.band-mist { background: var(--mist); }
+.band-sand { background: var(--sand); }
+
+/* pills: label + round arrow; the arrow slides on hover */
+.pill { display: inline-flex; align-items: center; gap: 12px; padding: 6px 6px 6px 18px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap; transition: background-color .25s ease; }
+.pill-ar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--acc); color: #fff; overflow: hidden; }
+.pill-ar svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s var(--e-out); }
+.pill:hover .pill-ar svg { transform: translateX(3px); }
+.pill-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+.pill-ghost:hover { background: var(--surface); }
+.portal-all.pill-ghost { padding: 10px 18px; }
+.rnd { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink); transition: background-color .25s ease, color .25s ease, box-shadow .25s ease; }
+.rnd svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.rnd:hover:not(:disabled) { background: var(--ink); color: #fff; box-shadow: none; }
+.rnd-fill { background: var(--ink); color: #fff; box-shadow: none; }
+.rnd-fill:hover:not(:disabled) { background: var(--acc); }
+.rnd:disabled { opacity: .35; cursor: default; }
+
+/* reveal: one soft rise, once; nothing is hidden without JS or with reduced motion */
+html.motion .rv { opacity: 0; translate: 0 22px; transition: opacity .9s var(--e-out), translate .9s var(--e-out); transition-delay: var(--d, 0ms); }
+html.motion .rv.in { opacity: 1; translate: 0 0; }
+
+/* ---------- top bar: a brand pill and a contents pill that opens the section list ---------- */
+.bar { position: fixed; z-index: 40; top: 14px; left: var(--gut); right: var(--gut); display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+.bar > * { pointer-events: auto; }
+.bar-brand, .bar-menu { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(255, 255, 255, .8); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 0 0 1px var(--line), 0 8px 24px -16px rgba(16, 22, 43, .35); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+.bar-dot { width: 18px; height: 18px; border-radius: 50%; border: 5px solid var(--acc); }
+.bar-menu { position: relative; overflow: hidden; padding-right: 8px; font-weight: 500; }
+.bar-now { min-width: 0; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-ic { display: grid; gap: 4px; place-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); }
+.bar-ic i { display: block; width: 12px; height: 1.6px; background: #fff; border-radius: 2px; transition: transform .35s var(--e-out); }
+.bar-menu[aria-expanded=true] .bar-ic i:first-child { transform: translateY(2.8px) rotate(45deg); }
+.bar-menu[aria-expanded=true] .bar-ic i:last-child { transform: translateY(-2.8px) rotate(-45deg); }
+.bar-prog { position: absolute; left: 16px; right: 16px; bottom: 5px; height: 2px; border-radius: 2px; background: var(--line); }
+.bar-prog i { display: block; height: 100%; width: 100%; border-radius: inherit; background: var(--acc); transform-origin: left; transform: scaleX(var(--p, 0)); }
+.menu { position: fixed; z-index: 39; top: 66px; right: var(--gut); width: min(340px, calc(100vw - var(--gut) * 2)); padding: 10px; border-radius: 22px; background: rgba(255, 255, 255, .94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px rgba(16, 22, 43, .45); }
+html.motion .menu:not([hidden]) { animation: menu-in .4s var(--e-out); }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-8px) scale(.98); } }
+.menu a { display: flex; gap: 14px; align-items: baseline; padding: 10px 12px; border-radius: 12px; text-decoration: none; color: var(--ink-2); font-size: 15px; transition: background-color .2s ease, color .2s ease; }
+.menu a span { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.menu a:hover, .menu a[aria-current] { background: var(--mist); color: var(--ink); }
+.menu a[aria-current] span { color: var(--acc-ink); }
+@media (max-width: 520px) { .bar-brand { padding: 0 12px; font-size: 13px; } .bar-brand { max-width: 52vw; overflow: hidden; white-space: nowrap; } .bar-now { display: none; } .bar-menu { padding: 0 7px; } .bar-prog { left: 10px; right: 10px; } }
+
+/* ---------- hero ---------- */
+.hero { padding: calc(var(--sec) + 24px) 0 clamp(56px, 7vw, 96px); text-align: center; }
+.hero-in { display: grid; justify-items: center; }
+.hero .kick { color: var(--ink-3); font-weight: 500; }
+.hero-t { margin: 18px 0 0; font-size: var(--t-hero); font-weight: 300; line-height: .92; letter-spacing: -0.06em; color: var(--ink); text-wrap: balance; }
+.hero-lead { max-width: 40ch; margin-top: 28px; font-size: var(--t-lead); line-height: 1.45; letter-spacing: -0.01em; color: var(--ink-2); text-wrap: pretty; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 36px; }
+.chips > div { padding: 10px 18px 11px; border-radius: 999px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); text-align: left; }
+.chips dt { font-size: 11.5px; color: var(--ink-3); line-height: 1.2; }
+.chips dd { font-size: 14.5px; font-weight: 500; color: var(--ink); line-height: 1.35; }
+.stage { margin-top: clamp(48px, 6vw, 80px); }
+.stage-in { position: relative; aspect-ratio: 16 / 8.4; border-radius: var(--r-xl); overflow: hidden;
+  background: radial-gradient(60% 80% at 15% 0%, #D9EEE1 0%, transparent 60%), radial-gradient(70% 90% at 100% 100%, #DCE3F2 0%, transparent 65%), #EEF0F4; }
+.sh { position: absolute; width: 50%; border-radius: var(--r-md); box-shadow: 0 0 0 1px rgba(16, 22, 43, .08), 0 40px 70px -40px rgba(16, 22, 43, .5); transition: translate .9s var(--e-out); }
+.s1 { left: 5%; top: 12%; } .s2 { left: 25%; top: 30%; width: 54%; z-index: 2; } .s3 { right: 5%; top: 9%; width: 42%; }
+.stage figcaption, .film figcaption { margin-top: 14px; font-size: var(--t-small); color: var(--ink-3); text-align: left; }
+@media (max-width: 640px) { .stage-in { aspect-ratio: 4 / 3.6; } .s1 { width: 70%; left: 4%; top: 6%; } .s2 { width: 80%; left: 10%; top: 38%; } .s3 { display: none; } }
+
+/* ---------- reach strip: overall reach on the left, the two client implementations apart from it ---------- */
+.strip { background: var(--surface); border-block: 1px solid var(--line); color: var(--ink-3); }
+.strip-in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: 30px; }
+.strip b { font-weight: 300; color: var(--ink); letter-spacing: -0.04em; }
+.strip-reach { display: grid; grid-template-columns: auto auto; column-gap: 14px; align-items: baseline; font-size: 15px; color: var(--ink); padding-right: clamp(24px, 4vw, 64px); border-right: 1px solid var(--line-2); }
+.strip-reach b { grid-row: span 2; font-size: 64px; line-height: .9; }
+.strip-reach span { font-size: 12.5px; color: var(--ink-3); }
+.strip-cl { display: flex; flex-wrap: wrap; gap: 8px 36px; align-items: baseline; font-size: 15px; color: var(--ink-2); }
+.strip-cl .strip-k { flex-basis: 100%; font-size: 12.5px; font-weight: 600; color: var(--acc-ink); }
+.strip-cl b { font-size: 34px; margin-right: 6px; }
+.strip-cl span { color: var(--ink-3); font-size: 13px; margin-left: 4px; }
+@media (max-width: 980px) { .strip-in { grid-template-columns: minmax(0, 1fr); } .strip-reach { border-right: 0; padding-right: 0; padding-bottom: 20px; border-bottom: 1px solid var(--line-2); } .strip .pill { justify-self: start; } }
+
+/* ---------- problem ---------- */
+.statement { max-width: 22ch; margin: 0 auto; font-size: clamp(34px, 4.4vw, 64px); font-weight: 300; line-height: 1.08; letter-spacing: -0.04em; color: var(--ink); text-align: center; text-wrap: balance; }
+.statement em { color: var(--acc); }
+.causes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); margin-top: clamp(64px, 8vw, 112px); }
+.causes li { padding-top: 20px; border-top: 1px solid var(--line-2); }
+.causes span { font-size: 12.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.causes h3 { margin: 18px 0 8px; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
+.causes p { font-size: 15.5px; color: var(--ink-2); }
+.causes a, .find-to { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--acc-ink); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s var(--e-out); }
+.causes a::after, .find-to::after { content: " →"; }
+.causes a:hover, .find-to:hover { background-size: 100% 1px; }
+.hmw { margin: clamp(80px, 10vw, 136px) auto 0; max-width: 900px; text-align: center; }
+.hmw-q { margin-top: 18px; font-size: clamp(26px, 2.9vw, 42px); font-weight: 300; line-height: 1.18; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+.hmw-q em { color: var(--acc); }
+.hmw-a { max-width: 54ch; margin: 28px auto 0; font-size: 16px; color: var(--ink-3); }
+.hmw-a b { color: var(--ink); font-weight: 600; }
+@media (max-width: 820px) { .causes { grid-template-columns: minmax(0, 1fr); gap: var(--s3); } }
+
+/* ---------- original portal ---------- */
+.portal { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: clamp(24px, 3vw, 48px); padding: clamp(14px, 2vw, 24px); border-radius: var(--r-xl); background: var(--mist); }
+.portal-fr { position: relative; height: clamp(420px, 62vh, 640px); overflow: auto; border-radius: var(--r-lg); background: #fff; box-shadow: 0 0 0 1px var(--line); overscroll-behavior: contain; scrollbar-width: thin; }
+.portal-img { position: relative; }
+.portal-hl { position: absolute; border-radius: 8px; box-shadow: 0 0 0 2px var(--acc), 0 0 0 200vmax rgba(16, 22, 43, .38); opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.portal.focus .portal-hl { opacity: 1; }
+.pin { position: absolute; z-index: 2; translate: -50% -50%; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--acc); color: #fff; font-size: 13px; font-weight: 700; box-shadow: 0 0 0 3px #fff, 0 8px 18px -6px rgba(16, 22, 43, .5); }
+.portal-side { display: flex; flex-direction: column; gap: 18px; padding: clamp(4px, 1.5vw, 20px) clamp(0px, 1vw, 12px); }
+.issues { display: grid; gap: 6px; }
+.issues button { display: flex; gap: 14px; align-items: center; width: 100%; padding: 14px 16px; border-radius: 14px; text-align: left; font-size: 16px; line-height: 1.35; color: var(--ink-2); transition: background-color .25s ease, color .25s ease; }
+.issues button span { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-2); font-size: 12.5px; font-weight: 700; color: var(--ink); transition: background-color .25s ease, color .25s ease, box-shadow .25s ease; }
+.issues button:hover { background: rgba(255, 255, 255, .6); color: var(--ink); }
+.issues button[aria-pressed=true] { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+.issues button[aria-pressed=true] span { background: var(--acc); color: #fff; box-shadow: none; }
+.portal-all { align-self: start; margin-top: auto; }
+@media (max-width: 860px) { .portal { grid-template-columns: minmax(0, 1fr); } .portal-fr { height: 60vh; } }
+
+/* ---------- findings: three evidence columns, staggered ---------- */
+.finds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); align-items: start; }
+.find:nth-child(2) { margin-top: clamp(0px, 6vw, 88px); }
+.find:nth-child(3) { margin-top: clamp(0px, 3vw, 44px); }
+.zoom { display: block; width: 100%; border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 0 0 1px var(--line); background: #fff; cursor: zoom-in; }
+.zoom img { aspect-ratio: 16 / 11; object-fit: cover; object-position: 50% 30%; transition: transform .9s var(--e-out); }
+.zoom:hover img { transform: scale(1.04); }
+.find-n { margin-top: 22px; font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--acc); }
+.find h3 { margin: 4px 0 16px; font-size: 24px; font-weight: 400; line-height: 1.15; letter-spacing: -0.025em; color: var(--ink); }
+.find dl, .dec-t dl, .rule dl, .co-f { display: grid; gap: 14px; }
+.find dt, .dec-t dt, .rule dt, .co-f dt { font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+.find dd, .dec-t dd, .rule dd { font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
+@media (max-width: 900px) { .finds { grid-template-columns: minmax(0, 1fr); gap: var(--s6); } .find:nth-child(n) { margin-top: 0; } }
+
+/* ---------- process: a numbered track ---------- */
+.track { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+.track::before { content: ""; position: absolute; left: 0; right: 0; top: 46px; height: 1px; background: var(--line-2); }
+.track li { position: relative; }
+.track-n { display: block; font-size: clamp(56px, 6vw, 92px); font-weight: 300; line-height: 1; letter-spacing: -0.05em; color: var(--ink); background: var(--mist); width: max-content; padding-right: 14px; }
+.track li:hover .track-n { color: var(--acc); }
+.track-n { transition: color .3s ease; }
+.track h3 { margin: 22px 0 8px; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
+.track p { font-size: 15.5px; }
+@media (max-width: 900px) { .track { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s5); } .track::before { display: none; } .track li { padding-top: 16px; border-top: 1px solid var(--line-2); } }
+@media (max-width: 520px) { .track { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- requirements: an editorial list ---------- */
+.reqs { border-top: 1px solid var(--line-2); }
+.reqs li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: var(--s3); align-items: baseline; padding: 28px 0; border-bottom: 1px solid var(--line-2); }
+.req-n { font-family: var(--serif); font-style: italic; font-size: 26px; color: var(--acc); }
+.reqs h3 { font-size: clamp(24px, 2.6vw, 36px); font-weight: 300; line-height: 1.12; letter-spacing: -0.03em; color: var(--ink); transition: translate .5s var(--e-out); }
+.reqs p { margin-top: 8px; max-width: 58ch; font-size: 15.5px; color: var(--ink-3); }
+.reqs em { font-family: var(--sans); font-style: normal; font-size: 13px; font-weight: 500; color: var(--ink); padding: 6px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-2); white-space: nowrap; }
+.reqs li:hover h3 { translate: 6px 0; }
+@media (max-width: 720px) { .reqs li { grid-template-columns: 44px minmax(0, 1fr); } .reqs em { grid-column: 2; justify-self: start; } }
+
+/* ---------- decisions ---------- */
+.tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; margin-bottom: clamp(24px, 3vw, 40px); }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs [role=tab] { flex: none; display: grid; text-align: left; padding: 10px 18px 11px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line-2); font-size: 15px; font-weight: 500; color: var(--ink); transition: background-color .25s ease, color .25s ease, box-shadow .25s ease; }
+.tabs [role=tab] span { font-size: 12px; font-weight: 500; color: var(--ink-3); }
+.tabs [role=tab]:hover { background: rgba(255, 255, 255, .6); }
+.tabs [role=tab][aria-selected=true] { background: var(--ink); color: #fff; box-shadow: none; }
+.tabs [role=tab][aria-selected=true] span { color: rgba(255, 255, 255, .65); }
+.dec-p { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+html.motion .dec-p.swap > * { animation: swap .6s var(--e-out) both; } html.motion .dec-p.swap > *:last-child { animation-delay: .06s; }
+@keyframes swap { from { opacity: 0; transform: translateY(10px); } }
+.dec-t .kick { margin-bottom: 12px; }
+.dec-t h3 { margin-bottom: 24px; font-size: clamp(26px, 2.5vw, 36px); font-weight: 300; line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); }
+.dec-d { padding: 14px 16px; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.dec-d dt { color: var(--acc-ink) !important; } .dec-d dd { color: var(--ink) !important; font-weight: 500; }
+.sum, .logic { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 22px; font-size: 13px; color: var(--ink-3); }
+.sum span { display: grid; padding: 8px 12px; border-radius: 12px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); line-height: 1.2; }
+.sum b { font-size: 18px; font-weight: 500; color: var(--ink); }
+.sum i { font-style: normal; color: var(--ink-3); }
+.sum .sum-p { background: var(--acc-soft); box-shadow: none; }
+.logic span { display: inline-flex; gap: 8px; align-items: center; padding: 8px 12px; border-radius: 999px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); color: var(--ink); }
+.logic .logic-q { background: var(--ink); color: #fff; box-shadow: none; }
+.logic i { font-style: normal; font-weight: 700; color: var(--acc-ink); } .logic i.no { color: var(--ink-3); }
+.ab-sw { display: inline-flex; padding: 4px; margin-bottom: 14px; border-radius: 999px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.ab-sw button { padding: 7px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 500; color: var(--ink-3); transition: background-color .25s ease, color .25s ease; }
+.ab-sw button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.ab-sw button:last-child[aria-pressed=true] { background: var(--acc); }
+.ab-fr { position: relative; display: grid; border-radius: var(--r-lg); overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 40px 70px -50px rgba(16, 22, 43, .5); cursor: zoom-in; }
+.ab-fr img { grid-area: 1 / 1; width: 100%; transition: opacity .55s ease, transform .9s var(--e-out); }
+.ab-fr img:last-child { opacity: 0; }
+.ab.b .ab-fr img:first-child { opacity: 0; } .ab.b .ab-fr img:last-child { opacity: 1; }
+.ab figcaption { display: grid; margin-top: 12px; font-size: var(--t-small); color: var(--ink-3); }
+.ab figcaption span { grid-area: 1 / 1; transition: opacity .4s ease; }
+.ab figcaption span:last-child { opacity: 0; } .ab.b figcaption span:first-child { opacity: 0; } .ab.b figcaption span:last-child { opacity: 1; }
+@media (max-width: 900px) { .dec-p { grid-template-columns: minmax(0, 1fr); } }
+
+/* rules: a sideways sequence */
+.rules { margin-top: clamp(80px, 10vw, 136px); }
+.rules-h { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: end; margin-bottom: 28px; }
+.rules-h p { grid-column: 1; max-width: 60ch; font-size: 15.5px; color: var(--ink-3); }
+.rules-ar { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 8px; }
+.rules-row { display: grid; grid-auto-flow: column; grid-auto-columns: min(440px, 82vw); gap: clamp(16px, 2vw, 28px); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); padding-bottom: 12px; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); scrollbar-width: thin; }
+.rule { scroll-snap-align: start; padding: 14px 14px 22px; border-radius: 22px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.rule-fr { position: relative; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.hlb { position: absolute; border-radius: 6px; box-shadow: 0 0 0 2px var(--acc), 0 0 0 6px rgba(var(--acc-rgb), .18); }
+.rule-s { margin: 18px 8px 4px; font-size: 12.5px; font-weight: 600; color: var(--acc-ink); }
+.rule h4 { margin: 0 8px 18px; font-size: 21px; font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); }
+.rule dl { padding: 0 8px; gap: 12px; }
+.rule dd { font-size: 14.5px; }
+.rule .res { padding-top: 12px; border-top: 1px solid var(--line); } .rule .res dd { color: var(--ink); font-weight: 500; }
+@media (max-width: 600px) { .rules-ar { display: none; } }
+
+/* ---------- final experience ---------- */
+.film-fr { position: relative; aspect-ratio: 16 / 9.4; border-radius: var(--r-xl); overflow: hidden; background: var(--mist); box-shadow: 0 0 0 1px var(--line); }
+.film-fr iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.film figcaption b { color: var(--ink); font-weight: 600; margin-right: 6px; }
+.viewer { margin-top: clamp(80px, 10vw, 136px); }
+.viewer-h { display: grid; gap: 8px; margin-bottom: 24px; } .viewer-h p { max-width: 60ch; font-size: 15.5px; color: var(--ink-3); }
+.stages { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 18px; padding: 2px; }
+.stages::-webkit-scrollbar { display: none; }
+.stages button { flex: none; display: inline-flex; gap: 8px; align-items: baseline; padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); transition: background-color .25s ease, color .25s ease; }
+.stages button span { font-size: 12px; color: var(--ink-3); }
+.stages button:hover { background: var(--surface); }
+.stages button[aria-pressed=true] { background: var(--ink); color: #fff; box-shadow: none; } .stages button[aria-pressed=true] span { color: rgba(255, 255, 255, .6); }
+.viewer-g { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(220px, 1fr); gap: clamp(20px, 3vw, 48px); padding: clamp(12px, 1.6vw, 20px); border-radius: var(--r-xl); background: var(--mist); }
+.viewer-fr { height: clamp(380px, 64vh, 620px); overflow: auto; border-radius: var(--r-lg); background: #fff; box-shadow: 0 0 0 1px var(--line); overscroll-behavior: contain; scrollbar-width: thin; }
+.viewer-fr img { width: 100%; transition: opacity .35s ease; }
+.viewer-fr img.fade { opacity: 0; }
+.viewer-side { display: flex; flex-direction: column; gap: 10px; padding: clamp(4px, 1.5vw, 20px) clamp(0px, 1vw, 8px); }
+.viewer-n { font-size: 12.5px; font-weight: 600; color: var(--acc-ink); }
+.viewer-side h4 { font-size: clamp(24px, 2.2vw, 32px); font-weight: 300; line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); }
+.viewer-side p:not(.viewer-n) { font-size: 15.5px; }
+.viewer-ar { display: flex; gap: 8px; margin-top: auto; padding-top: 18px; }
+.viewer-o { font-size: 13.5px; color: var(--ink-3); }
+@media (max-width: 860px) { .viewer-g { grid-template-columns: minmax(0, 1fr); } .viewer-fr { height: 56vh; } .viewer-ar { margin-top: 8px; } }
+
+/* ---------- numbers ---------- */
+.reach { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); align-items: center; padding-bottom: clamp(40px, 5vw, 64px); border-bottom: 1px solid var(--line-2); }
+.reach-n { font-size: clamp(120px, 17vw, 240px); font-weight: 200; line-height: .8; letter-spacing: -0.07em; color: var(--ink); }
+.reach-t { max-width: 30ch; font-size: clamp(24px, 2.4vw, 34px); font-weight: 300; line-height: 1.15; letter-spacing: -0.025em; color: var(--ink); }
+.reach-t span { display: block; margin-top: 14px; font-size: 15.5px; line-height: 1.55; letter-spacing: 0; color: var(--ink-3); }
+.co-k { margin: clamp(40px, 5vw, 64px) 0 20px; }
+.cos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+.co { padding: clamp(22px, 2.6vw, 36px); border-radius: var(--r-xl); background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.co header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.co h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+.co header p { font-size: 13.5px; color: var(--ink-3); }
+.co-big { margin-top: 28px; font-size: clamp(64px, 7vw, 104px); font-weight: 200; line-height: .9; letter-spacing: -0.06em; color: var(--ink); }
+.co-l { margin-top: 6px; font-size: 15px; color: var(--ink-3); }
+.meter { height: 8px; margin: 26px 0 12px; border-radius: 8px; background: var(--mist); overflow: hidden; }
+.meter i { display: block; height: 100%; width: var(--w); border-radius: inherit; background: var(--acc); transform-origin: left; transition: transform 1.4s var(--e-out); }
+html.motion .co:not(.in) .meter i { transform: scaleX(0); }
+.co-s { font-size: 14.5px; } .co-s b, .co-f b { color: var(--ink); font-weight: 600; }
+.co-f { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); } .co-f dd { font-size: 15px; }
+.read { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px clamp(24px, 4vw, 64px); margin-top: clamp(48px, 6vw, 80px); padding-top: 28px; border-top: 1px solid var(--line-2); }
+.read ul { display: grid; gap: 8px; font-size: 16px; color: var(--ink); }
+.read li { padding-left: 20px; position: relative; } .read li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--acc); }
+.read-f { grid-column: 2; font-size: 14px; color: var(--ink-3); } .read-f b { color: var(--ink); }
+@media (max-width: 820px) { .reach { grid-template-columns: minmax(0, 1fr); } .cos, .read { grid-template-columns: minmax(0, 1fr); } .read-f { grid-column: 1; } }
+
+/* ---------- learnings and close ---------- */
+.lessons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4vw, 56px) clamp(24px, 5vw, 80px); }
+.lessons li { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 8px; }
+.lessons span { grid-row: span 2; font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1.1; color: var(--acc); }
+.lessons h3 { font-size: clamp(22px, 2.1vw, 30px); font-weight: 400; line-height: 1.15; letter-spacing: -0.025em; color: var(--ink); }
+.lessons p { margin-top: 10px; font-size: 15.5px; }
+.close { max-width: 24ch; margin: clamp(96px, 12vw, 176px) auto 0; font-size: clamp(34px, 4.4vw, 64px); font-weight: 300; line-height: 1.1; letter-spacing: -0.04em; color: var(--ink); text-align: center; text-wrap: balance; }
+.close em { color: var(--acc); }
+@media (max-width: 760px) { .lessons { grid-template-columns: minmax(0, 1fr); } }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-top: clamp(96px, 12vw, 176px); padding-top: 28px; padding-bottom: 32px; border-top: 1px solid var(--line-2); }
+.foot-t { font-size: clamp(40px, 6vw, 88px); font-weight: 300; line-height: .95; letter-spacing: -0.055em; color: var(--ink); }
+.foot-r { display: grid; justify-items: end; gap: 14px; font-size: 13.5px; color: var(--ink-3); }
+@media (max-width: 640px) { .foot-r { justify-items: start; } }
+
+/* ---------- lightbox ---------- */
+.lb { width: min(1400px, 94vw); max-height: 92vh; padding: 0; border: 0; border-radius: var(--r-lg); background: #fff; box-shadow: 0 40px 100px -30px rgba(16, 22, 43, .6); overflow: auto; }
+.lb::backdrop { background: rgba(16, 22, 43, .55); backdrop-filter: blur(4px); }
+.lb img { width: 100%; }
+.lb-x { position: sticky; top: 10px; float: right; margin: 10px 10px -54px 0; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 24px; line-height: 1; }
+
+/* ===================================================================================================
+   v96.1 · green accent; motion only where it explains something: original → redesign is a wipe with a green edge,
+   the screen viewer slides in the direction you move, figures count up once. Controls act on click or tap.
+   =================================================================================================== */
+.ab-fr img { transition: clip-path .8s var(--e-out) !important; opacity: 1 !important; }
+.ab-fr img:first-child { clip-path: inset(0 0 0 0); }
+.ab-fr img:last-child { clip-path: inset(0 0 0 100%); }
+.ab.b .ab-fr img:first-child { clip-path: inset(0 100% 0 0); }
+.ab.b .ab-fr img:last-child { clip-path: inset(0 0 0 0); }
+.ab-fr::after { content: ""; position: absolute; top: 0; bottom: 0; width: 3px; left: 100%; background: var(--acc); opacity: 0; transition: left .8s var(--e-out), opacity .3s ease .5s; pointer-events: none; }
+.ab.b .ab-fr::after { left: 0; }
+.ab.wipe .ab-fr::after { opacity: 1; transition: left .8s var(--e-out), opacity .1s ease; }
+.viewer-fr img { transition: opacity .35s ease, transform .5s var(--e-out); }
+.viewer-fr img.fade { opacity: 0; transform: translateX(calc(var(--dir, 1) * 24px)); }
+.pin { pointer-events: auto; cursor: pointer; }
+.reach-n, .co-big, .strip b { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .ab-fr img, .ab-fr::after, .viewer-fr img { transition: none !important; } }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="bar-brand" href="#overview"><span class="bar-dot" aria-hidden="true"></span>Pre-Enrolment Portal</a>
+  <button class="bar-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="bar-now" aria-live="polite">Overview</span><span class="bar-ic" aria-hidden="true"><i></i><i></i></span><span class="vh">Contents</span><span class="bar-prog" aria-hidden="true"><i></i></span></button>
+</header>
+<nav class="menu" id="menu" aria-label="Contents" hidden>
+  <ol>
+    <li><a href="#overview"><span>01</span>Overview</a></li>
+    <li><a href="#problem"><span>02</span>The problem</a></li>
+    <li><a href="#portal"><span>03</span>The original portal</a></li>
+    <li><a href="#findings"><span>04</span>Audit findings</a></li>
+    <li><a href="#process"><span>05</span>Design process</a></li>
+    <li><a href="#requirements"><span>06</span>Five requirements</a></li>
+    <li><a href="#decisions"><span>07</span>Original vs redesign</a></li>
+    <li><a href="#experience"><span>08</span>The final experience</a></li>
+    <li><a href="#metrics"><span>09</span>The numbers</a></li>
+    <li><a href="#learnings"><span>10</span>Learnings</a></li>
+  </ol>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<!-- 01 · hero -->
+<section class="hero" id="overview" data-name="Overview">
+  <div class="wrap hero-in">
+    <p class="kick rv">Case study · 4 min read</p>
+    <h1 class="hero-t rv">Pre-Enrolment <em>Portal</em></h1>
+    <p class="hero-lead rv">Making employee pre-enrolment easier to navigate. A redesign of how employees choose health cover, add family members and navigate the rules behind their benefits.</p>
+    <dl class="chips rv">
+      <div><dt>Role</dt><dd>Product designer</dd></div>
+      <div><dt>Team</dt><dd>2 PMs, engineering</dd></div>
+      <div><dt>Client</dt><dd>Bajaj Finserv Health · Vidal Health TPA</dd></div>
+      <div><dt>Scope</dt><dd>Sign-in to review · 72 client companies</dd></div>
+    </dl>
+  </div>
+  <div class="wrap">
+    <figure class="stage rv">
+      <div class="stage-in">
+        <img class="sh s1" src="img/fg16-welcome2.jpg" alt="Redesign, Confirm details: employee details and the parents’ lock-in confirmed on their own." width="1600" height="1000">
+        <img class="sh s2" src="img/fg16-topup2.jpg" alt="Redesign, Base policy: the top-up slider with coverage and premium beside it, and base plus top-up equals total coverage." width="1600" height="1000">
+        <img class="sh s3" src="img/fg16-members.jpg" alt="Redesign, Dependants: eligible relations only, with Members: 2 of 3 added." width="1600" height="1000">
+      </div>
+      <figcaption>The redesign: confirm details, base policy and dependants</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- reach strip: overall reach kept apart from the two client implementations -->
+<section class="strip" aria-label="The numbers, in short">
+  <div class="wrap strip-in">
+    <p class="strip-reach"><b>72</b> client companies on the portal<span>Overall product reach</span></p>
+    <div class="strip-cl">
+      <p class="strip-k">Two client implementations, each read on its own</p>
+      <p><b>82.9%</b> Zepto employees submitted <span>5,179 of 6,247</span></p>
+      <p><b>88.9%</b> Everest Group employees submitted <span>544 of 612</span></p>
+    </div>
+    <a class="pill pill-ghost" href="#metrics">Method and caveats<span class="pill-ar" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+  </div>
+</section>
+
+<!-- 02 · problem -->
+<section class="sec" id="problem" data-name="The problem">
+  <div class="wrap">
+    <header class="split">
+      <h2 class="h2 rv">The <em>problem</em></h2>
+      <div class="split-r rv"><p class="h-lead">A year of family cover, decided in one sitting.</p><p>What the original portal asked of employees, and the problem that follows.</p></div>
+    </header>
+    <p class="statement rv">Employees found it hard to choose health cover for their family because <em>the rules and costs</em> behind each option were unclear.</p>
+    <ol class="causes">
+      <li class="rv"><span>01</span><h3>Rules set apart</h3><p>Lock-ins and exit rules sat in a login pop-up and a block of notes, not at the choice they governed.</p><a href="#f1">Finding F1</a></li>
+      <li class="rv"><span>02</span><h3>Cost apart from cover</h3><p>Each premium sat in its own table; the total appeared once, at the end.</p><a href="#f2">Finding F2</a></li>
+      <li class="rv"><span>03</span><h3>The same family, twice</h3><p>Parents entered under the parental plan had to be entered again under its top-up.</p><a href="#f3">Finding F3</a></li>
+    </ol>
+    <div class="hmw rv">
+      <p class="kick">How might we</p>
+      <p class="hmw-q">How might we show employees the rules and the cost of each choice <em>at the moment they make it?</em></p>
+      <p class="hmw-a"><b>The approach.</b> Bring each rule, limit and price to the choice it affects, in one flow that every client company configures.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · the original portal -->
+<section class="sec sec-tight" id="portal" data-name="The original portal">
+  <div class="wrap">
+    <header class="split">
+      <h2 class="h2 rv">The original <em>portal</em></h2>
+      <div class="split-r rv"><p>One long page of tables for each plan, a block of notes and a Confirm button. Pick an issue to see where it sits. Personal and corporate details are blurred.</p></div>
+    </header>
+    <div class="portal rv">
+      <div class="portal-fr" tabindex="0" aria-label="The original portal, full page; scrollable">
+        <div class="portal-img">
+          <img src="img/old-portal.png" alt="The original enrolment portal: one long page of tables for each plan, a block of notes and a Confirm button." width="1798" height="3496" loading="lazy">
+          <span class="portal-hl" aria-hidden="true"></span>
+          <span class="pin" style="left:52%;top:25%" aria-hidden="true">1</span>
+          <span class="pin" style="left:58%;top:31%" aria-hidden="true">2</span>
+          <span class="pin" style="left:22%;top:44%" aria-hidden="true">3</span>
+          <span class="pin" style="left:38%;top:86%" aria-hidden="true">4</span>
+        </div>
+      </div>
+      <div class="portal-side">
+        <p class="kick">Observed in the original portal</p>
+        <ol class="issues">
+          <li><button type="button" data-reg="1,20.4,98,51.6" aria-pressed="false"><span>1</span>The same wall of tables, per plan</button></li>
+          <li><button type="button" data-reg="1,29.4,74,12" aria-pressed="false"><span>2</span>Cover and price in separate columns</button></li>
+          <li><button type="button" data-reg="1,24.6,84,22" aria-pressed="false"><span>3</span>Family re-entered under each plan</button></li>
+          <li><button type="button" data-reg="1,75.6,98,23.4" aria-pressed="false"><span>4</span>Lock-in rule buried above Confirm</button></li>
+        </ol>
+        <button type="button" class="pill pill-ghost portal-all">Show the full portal</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · audit findings -->
+<section class="sec" id="findings" data-name="Audit findings">
+  <div class="wrap">
+    <header class="split">
+      <h2 class="h2 rv">Audit <em>findings</em></h2>
+      <div class="split-r rv"><p class="h-lead">What the evidence showed.</p><p>A screen-by-screen audit of the original portal, read against the PRD. No interviews or usability tests.</p></div>
+    </header>
+    <div class="finds">
+      <article class="find rv" id="f1">
+        <button type="button" class="zoom" data-zoom="img/op16-notes.jpg" aria-label="Enlarge: original portal notes"><img src="img/op16-notes.jpg" alt="Original portal notes: lock-in, exit and premium rules listed in a block above the Confirm button." loading="lazy" width="1600" height="1000"></button>
+        <p class="find-n">F1</p><h3>Rules sat far from the choices</h3>
+        <dl><div><dt>What was happening</dt><dd>The lock-in rule (leave parental cover, a top-up or flex and you can never re-join) sat in a login pop-up and in notes above Confirm.</dd></div><div><dt>Why it mattered</dt><dd>The one choice employees can’t undo was explained away from it.</dd></div></dl>
+        <a class="find-to" href="#decisions" data-d="0">Led to decision D1</a>
+      </article>
+      <article class="find rv" id="f2">
+        <button type="button" class="zoom" data-zoom="img/op16-total.jpg" aria-label="Enlarge: original portal total premium"><img src="img/op16-total.jpg" alt="Original portal: one Total Premium line at the bottom of the page." loading="lazy" width="1600" height="1000"></button>
+        <p class="find-n">F2</p><h3>Cost appeared apart from cover</h3>
+        <dl><div><dt>What was happening</dt><dd>Each plan’s premium sat in its own table; one total appeared at the bottom, after every choice.</dd></div><div><dt>Why it mattered</dt><dd>To judge a top-up, employees need its cover and its price together.</dd></div></dl>
+        <a class="find-to" href="#decisions" data-d="1">Led to decision D2</a>
+      </article>
+      <article class="find rv" id="f3">
+        <button type="button" class="zoom" data-zoom="img/op16-elig.jpg" aria-label="Enlarge: original portal plan and family entry"><img src="img/op16-elig.jpg" alt="Original portal: plan type, member coverage and a family member entered under the parental plan." loading="lazy" width="1600" height="1000"></button>
+        <p class="find-n">F3</p><h3>The same family, entered twice</h3>
+        <dl><div><dt>What was happening</dt><dd>Parents entered under the parental plan were entered again under its top-up.</dd></div><div><dt>Why it mattered</dt><dd>A top-up covers the same people, so re-entering them was extra work and a chance to mismatch.</dd></div></dl>
+        <a class="find-to" href="#decisions" data-d="2">Led to decision D3</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · design process -->
+<section class="sec band-mist" id="process" data-name="Design process">
+  <div class="wrap">
+    <header class="split">
+      <h2 class="h2 rv">Design <em>process</em></h2>
+      <div class="split-r rv"><p>From the original portal to the screens: the evidence is the original portal, read screen by screen against the PRD.</p></div>
+    </header>
+    <ol class="track">
+      <li class="rv"><span class="track-n">01</span><h3>Understand</h3><p>Cover, family, optional policies and flex are chosen in one sitting: several connected choices, each with its own rules.</p></li>
+      <li class="rv"><span class="track-n">02</span><h3>Investigate</h3><p>A screen-by-screen audit of the original portal against the PRD, which produced findings F1–F3.</p></li>
+      <li class="rv"><span class="track-n">03</span><h3>Define</h3><p>Each policy rule became something the screen must do: the five requirements below.</p></li>
+      <li class="rv"><span class="track-n">04</span><h3>Design</h3><p>Bring each rule, limit and price to the choice it affects, in one flow that every client company configures.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 06 · five requirements -->
+<section class="sec" id="requirements" data-name="Five requirements">
+  <div class="wrap">
+    <header class="split">
+      <h2 class="h2 rv">Five <em>requirements</em></h2>
+      <div class="split-r rv"><p class="h-lead">From the PRD.</p><p>Each company configures these rules, so the design states them on screen rather than assuming them.</p></div>
+    </header>
+    <ol class="reqs">
+      <li class="rv"><span class="req-n">01</span><div><h3>Eligible relations and member limits</h3><p>Only relations a policy covers can be added, up to its limit: self plus 3, 5 or 7.</p></div><em>Dependants</em></li>
+      <li class="rv"><span class="req-n">02</span><div><h3>Top-up members</h3><p>A top-up covers the base policy’s members; they can’t be added or removed there.</p></div><em>Base policy</em></li>
+      <li class="rv"><span class="req-n">03</span><div><h3>Flex depends on a top-up</h3><p>Integrated flex is tied to choosing a top-up.</p></div><em>Optional &amp; flex</em></li>
+      <li class="rv"><span class="req-n">04</span><div><h3>Premium changes</h3><p>A top-up, policy or flex changes the premium, and the total stays visible.</p></div><em>Every step</em></li>
+      <li class="rv"><span class="req-n">05</span><div><h3>Review and submit</h3><p>Choices are reviewed before final submission, then confirmed.</p></div><em>Review</em></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 07 · original vs redesign -->
+<section class="sec band-sand" id="decisions" data-name="Original vs redesign">
+  <div class="wrap">
+    <header class="split">
+      <h2 class="h2 rv">Original <em>vs</em> redesign</h2>
+      <div class="split-r rv"><p class="h-lead">From rules to design decisions.</p><p>Each finding, the decision it led to and the shipped screen. Switch between the original and the redesign.</p></div>
+    </header>
+    <div class="dec rv">
+      <div class="tabs" role="tablist" aria-label="Decisions">
+        <button type="button" role="tab" id="dt0" aria-controls="dp0" aria-selected="true"><span>F1 → D1</span>Rules first</button>
+        <button type="button" role="tab" id="dt1" aria-controls="dp1" aria-selected="false" tabindex="-1"><span>F2 → D2</span>Cost beside cover</button>
+        <button type="button" role="tab" id="dt2" aria-controls="dp2" aria-selected="false" tabindex="-1"><span>F3 → D3</span>Family limits</button>
+        <button type="button" role="tab" id="dt3" aria-controls="dp3" aria-selected="false" tabindex="-1"><span>F1–F3 → D4</span>Configuration</button>
+      </div>
+
+      <div class="dec-p" role="tabpanel" id="dp0" aria-labelledby="dt0">
+        <div class="dec-t"><p class="kick">Answers F1 · Shipped</p><h3>Show the lock-in rule before anyone chooses cover</h3>
+          <dl><div><dt>Finding F1</dt><dd>The lock-in rule (leave parental cover, a top-up or flex and you can never re-join) sat in a login pop-up and in notes above Confirm.</dd></div><div class="dec-d"><dt>Decision</dt><dd>Confirm the lock-in first, on its own.</dd></div><div><dt>Why</dt><dd>The rule that can’t be undone is read before it matters.</dd></div></dl></div>
+        <figure class="ab"><div class="ab-sw" role="group" aria-label="Show"><button type="button" aria-pressed="true">Original</button><button type="button" aria-pressed="false">Redesign</button></div>
+          <div class="ab-fr"><img src="img/op16-popup.jpg" alt="Original: the login pop-up, where the parents’ lock-in is one of six bullets." loading="lazy" width="1600" height="1000"><img src="img/fg16-welcome2.jpg" alt="Redesign: the welcome page, with the lock-in as its own confirmation before Save and proceed." loading="lazy" width="1600" height="1000"></div>
+          <figcaption><span>The lock-in, bullet 3 of 6 in a login pop-up</span><span>The lock-in, confirmed on its own</span></figcaption></figure>
+      </div>
+
+      <div class="dec-p" role="tabpanel" id="dp1" aria-labelledby="dt1" hidden>
+        <div class="dec-t"><p class="kick">Answers F2 · Shipped</p><h3>Show cover and premium side by side</h3>
+          <dl><div><dt>Finding F2</dt><dd>Each plan’s premium sat in its own table; one total appeared at the bottom, after every choice.</dd></div><div class="dec-d"><dt>Decision</dt><dd>Cover and price in one panel.</dd></div><div><dt>Why</dt><dd>Cost is seen at the moment of choice.</dd></div></dl>
+          <p class="sum" aria-label="From the redesign: ₹5L base plus ₹3L top-up equals ₹8L total cover, ₹4,500 premium."><span><b>₹5L</b>base</span><i>+</i><span><b>₹3L</b>top-up</span><i>=</i><span><b>₹8L</b>cover</span><span class="sum-p"><b>₹4,500</b>top-up premium</span></p></div>
+        <figure class="ab"><div class="ab-sw" role="group" aria-label="Show"><button type="button" aria-pressed="true">Original</button><button type="button" aria-pressed="false">Redesign</button></div>
+          <div class="ab-fr"><img src="img/op16-cost3.jpg" alt="Original: a sum-insured row with its premium, then a separate super top-up table with its own premiums." loading="lazy" width="1600" height="1000"><img src="img/fg16-topup2.jpg" alt="Redesign: sum insured, then the top-up slider with coverage and premium beside it, then base + top-up = total coverage." loading="lazy" width="1600" height="1000"></div>
+          <figcaption><span>Sum insured and top-up in separate tables, each with its own premium</span><span>Sum insured and top-up in one panel, with the total</span></figcaption></figure>
+      </div>
+
+      <div class="dec-p" role="tabpanel" id="dp2" aria-labelledby="dt2" hidden>
+        <div class="dec-t"><p class="kick">Answers F3 · Shipped</p><h3>Only offer family members the policy covers</h3>
+          <dl><div><dt>Finding F3</dt><dd>Parents entered under the parental plan were entered again under its top-up.</dd></div><div class="dec-d"><dt>Decision</dt><dd>One family list, covered relations only, counted against the limit.</dd></div><div><dt>Why</dt><dd>No re-typing, and the limit is visible early.</dd></div></dl></div>
+        <figure class="ab"><div class="ab-sw" role="group" aria-label="Show"><button type="button" aria-pressed="true">Original</button><button type="button" aria-pressed="false">Redesign</button></div>
+          <div class="ab-fr"><img src="img/op16-family2.jpg" alt="Original: the same parents entered under the parental plan and again under its super top-up." loading="lazy" width="1600" height="1000"><img src="img/fg16-members.jpg" alt="Redesign: one Add Dependants list, with eligible relations offered and Members: 2 of 3 added." loading="lazy" width="1600" height="1000"></div>
+          <figcaption><span>The same parents, entered twice</span><span>One dependants list, counted 2 of 3</span></figcaption></figure>
+      </div>
+
+      <div class="dec-p" role="tabpanel" id="dp3" aria-labelledby="dt3" hidden>
+        <div class="dec-t"><p class="kick">Cross-cutting · supports F1–F3 · Shipped</p><h3>One flow that adapts to each company’s rules</h3>
+          <dl><div><dt>Requirement</dt><dd>Each company sets its own rules.</dd></div><div class="dec-d"><dt>Decision</dt><dd>One set of steps; each company’s rules are settings, stated on screen.</dd></div><div><dt>Why</dt><dd>The steps stay the same; what differs is written on the card.</dd></div></dl>
+          <p class="logic" aria-label="If a top-up is selected, integrated flex unlocks; if not, it stays locked with the message Add top up to unlock flex."><span class="logic-q">Top-up?</span><span><i>Yes</i>Flex unlocks</span><span><i class="no">No</i>“Add top up to unlock flex”</span></p></div>
+        <figure class="ab"><div class="ab-sw" role="group" aria-label="Show"><button type="button" aria-pressed="true">Original</button><button type="button" aria-pressed="false">Redesign</button></div>
+          <div class="ab-fr"><img src="img/op16-elig.jpg" alt="Original: a plan-option picker, then each plan as its own block of tables." loading="lazy" width="1600" height="1000"><img src="img/fg16-optional.jpg" alt="Redesign: parental, parent-in-law and sibling policies, each listing its eligible relations." loading="lazy" width="1600" height="1000"></div>
+          <figcaption><span>Pick a plan option, then a separate block per plan</span><span>Each policy lists who it covers</span></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="rules-h rv"><h3 class="h3">Rule → employee decision → design response</h3><p>The same decisions, in journey order: each rule, the employee decision it governs and the screen it shaped.</p>
+        <div class="rules-ar"><button type="button" class="rnd" data-dir="-1" aria-label="Previous rule"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4"/></svg></button><button type="button" class="rnd" data-dir="1" aria-label="Next rule"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div></div>
+      <ol class="rules-row" tabindex="0" aria-label="Rules in journey order; scrolls sideways">
+        <li class="rule"><figure><div class="rule-fr"><img src="img/fg16-welcome2.jpg" alt="Redesign, Confirm details step: the lock-in confirmed on its own." loading="lazy" width="1600" height="1000"><span class="hlb" style="left:6.5%;top:62.6%;width:46%;height:5.5%" aria-hidden="true"></span></div></figure>
+          <p class="rule-s">Step 1 · Confirm details</p><h4>Confirm the lock-in before any cover is chosen</h4>
+          <dl><div><dt>Employee decision</dt><dd>Whether to keep cover for parents, a choice that can’t be undone.</dd></div><div><dt>Policy rule · Original portal notes</dt><dd>Leaving parental cover is permanent: you can never re-join.</dd></div><div class="res"><dt>Design response</dt><dd>The lock-in is confirmed on its own, on the welcome page, before any cover.</dd></div></dl></li>
+        <li class="rule"><figure><div class="rule-fr"><img src="img/fg16-topup2.jpg" alt="Redesign, Base policy step: coverage and premium beside the top-up slider." loading="lazy" width="1600" height="1000"><span class="hlb" style="left:7.5%;top:37.5%;width:82%;height:24.5%" aria-hidden="true"></span></div></figure>
+          <p class="rule-s">Step 2 · Base policy</p><h4>Show cover and price together</h4>
+          <dl><div><dt>Employee decision</dt><dd>How much extra cover to buy, and what it will cost.</dd></div><div><dt>Policy rule</dt><dd>Choosing a top-up sum insured changes the premium.</dd></div><div class="res"><dt>Design response</dt><dd>Coverage and premium sit beside the top-up slider.</dd></div></dl></li>
+        <li class="rule"><figure><div class="rule-fr"><img src="img/fg16-members.jpg" alt="Redesign, Dependants step: eligible relations only, with the member count." loading="lazy" width="1600" height="1000"><span class="hlb" style="left:11%;top:40.5%;width:18.5%;height:14.5%" aria-hidden="true"></span></div></figure>
+          <p class="rule-s">Step 3 · Dependants</p><h4>Offer only the family members a policy covers</h4>
+          <dl><div><dt>Employee decision</dt><dd>Whom to include, and how many members to add.</dd></div><div><dt>Policy rule</dt><dd>Only relations the policy covers can be added, up to its limit: self plus 3, 5 or 7 dependants.</dd></div><div class="res"><dt>Design response</dt><dd>Only eligible relations are offered, and “Members: 2 of 3 added” shows the count against the limit.</dd></div></dl></li>
+        <li class="rule"><figure><div class="rule-fr"><img src="img/fg16-flexlock.jpg" alt="Redesign, Optional and flex step: integrated flex locked, with Add top up to unlock flex." loading="lazy" width="1600" height="1000"><span class="hlb" style="left:10.5%;top:13%;width:16.5%;height:3.8%" aria-hidden="true"></span></div></figure>
+          <p class="rule-s">Step 4 · Optional &amp; flex</p><h4>Say why flex is locked, and how to unlock it</h4>
+          <dl><div><dt>Employee decision</dt><dd>Whether to add flex benefits.</dd></div><div><dt>Policy rule</dt><dd>Integrated flex comes with a top-up.</dd></div><div class="res"><dt>Design response</dt><dd>Flex shows as locked, with “Add top up to unlock flex”.</dd></div></dl></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 08 · final experience -->
+<section class="sec" id="experience" data-name="The final experience">
+  <div class="wrap">
+    <header class="split">
+      <h2 class="h2 rv">The final <em>experience</em></h2>
+      <div class="split-r rv"><p class="h-lead">The redesigned enrolment flow, from sign-in to review.</p><p>Premiums shown (₹10,000 rows, a ₹14,045 total) are placeholders from the design file.</p></div>
+    </header>
+    <figure class="film rv"><div class="film-fr"><iframe src="img/portal-film.html" title="Pre-Enrolment Portal film: sign-in to review" loading="lazy"></iframe></div>
+      <figcaption><b>The whole flow, in motion</b> Sign-in to review, as designed.</figcaption></figure>
+
+    <div class="viewer rv" id="screens">
+      <div class="viewer-h"><h3 class="h3">Every screen, as designed</h3><p>The happy path through the design file, stage by stage, from sign-in to a completed enrolment.</p></div>
+      <div class="stages" role="group" aria-label="Stages"></div>
+      <div class="viewer-g">
+        <div class="viewer-fr" tabindex="0" aria-label="Screen; scrollable"><img id="vImg" src="img/sc-118.jpg" alt="" width="1200" height="853"></div>
+        <div class="viewer-side">
+          <p class="viewer-n" aria-live="polite"></p>
+          <h4 id="vT"></h4>
+          <p id="vD"></p>
+          <div class="viewer-ar"><button type="button" class="rnd" data-v="-1" aria-label="Previous screen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4"/></svg></button><button type="button" class="rnd rnd-fill" data-v="1" aria-label="Next screen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+          <a class="viewer-o" id="vO" href="img/sc-118.jpg" target="_blank" rel="noopener">Open full size<span class="vh"> (new tab)</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · the numbers -->
+<section class="sec band-mist" id="metrics" data-name="The numbers">
+  <div class="wrap">
+    <header class="split">
+      <h2 class="h2 rv">The <em>numbers</em></h2>
+      <div class="split-r rv"><p class="h-lead">How many employees completed enrolment.</p><p>Enrolment reports from 2 of the 72 client companies on the portal, each read on its own. Dated 30 Sep 2026.</p></div>
+    </header>
+    <div class="reach rv"><p class="reach-n">72</p><p class="reach-t">client companies on the portal<span>Overall product reach. The figures below are from two individual client implementations, not the whole platform.</span></p></div>
+    <p class="kick co-k rv">Two client implementations · measured</p>
+    <div class="cos">
+      <article class="co rv"><header><h3>Zepto</h3><p>6,247 employees</p></header>
+        <p class="co-big">82.9%</p><p class="co-l">submitted their choices</p>
+        <div class="meter" role="img" aria-label="5,179 of 6,247 employees submitted"><i style="--w:82.9%"></i></div>
+        <p class="co-s"><b>5,179</b> submitted · <b>1,068</b> didn’t</p>
+        <dl class="co-f"><div><dt>Family members</dt><dd><b>14,294</b> people covered, employees included</dd></div><div><dt>In submitted enrolments</dt><dd><b>12,751</b> people · 2.46 each</dd></div></dl></article>
+      <article class="co rv"><header><h3>Everest Group</h3><p>612 employees</p></header>
+        <p class="co-big">88.9%</p><p class="co-l">submitted their choices</p>
+        <div class="meter" role="img" aria-label="544 of 612 employees submitted"><i style="--w:88.9%"></i></div>
+        <p class="co-s"><b>544</b> submitted · <b>68</b> didn’t</p>
+        <dl class="co-f"><div><dt>Of the 68 who didn’t submit</dt><dd><b>65</b> never logged in · <b>3</b> logged in but didn’t submit</dd></div></dl></article>
+    </div>
+    <div class="read rv">
+      <h3 class="h3">How to read them</h3>
+      <ul><li>Two of 72 companies: not platform-wide performance.</li><li>Observed, with no pre-redesign baseline: not the redesign’s impact.</li><li>Non-submission shows enrolment wasn’t completed, not why.</li></ul>
+      <p class="read-f">Counting: Zepto, one row per employee with no duplicate IDs. Everest Group, one row per member, 117 duplicate rows removed, then counted per employee. <b>Measure next:</b> step-level drop-off, time to complete, eligibility errors, support queries.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · learnings -->
+<section class="sec" id="learnings" data-name="Learnings">
+  <div class="wrap">
+    <header class="split">
+      <h2 class="h2 rv">Final <em>thoughts</em></h2>
+      <div class="split-r rv"><p class="h-lead">Four lessons about designing insurance choices.</p></div>
+    </header>
+    <ol class="lessons">
+      <li class="rv"><span>01</span><h3>A rule belongs at the decision it governs.</h3><p>So the lock-in moved from a login pop-up to its own confirmation, before any cover is chosen.</p></li>
+      <li class="rv"><span>02</span><h3>Price is part of the choice.</h3><p>So cover, top-up and premium sit in one panel, and the running total stays on screen.</p></li>
+      <li class="rv"><span>03</span><h3>Show limits before they’re hit.</h3><p>So only covered relations are offered, with a live count against the member limit.</p></li>
+      <li class="rv"><span>04</span><h3>Variation is a setting, not a screen.</h3><p>So one set of steps serves 72 client companies; differences, like flex needing a top-up, are configured.</p></li>
+    </ol>
+    <p class="close rv">Benefits aren’t hard because of too much information, but because it arrives <em>at the wrong moment.</em></p>
+  </div>
+  <footer class="foot wrap">
+    <p class="foot-t">Pre-Enrolment <em>Portal</em></p>
+    <div class="foot-r"><p>Product designer · Bajaj Finserv Health · Vidal Health TPA</p><a class="pill" href="#overview">Back to top<span class="pill-ar" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg></span></a></div>
+  </footer>
+</section>
+</main>
+
+<dialog class="lb" aria-label="Enlarged screenshot"><button type="button" class="lb-x" aria-label="Close">×</button></dialog>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const motion = document.documentElement.classList.contains("motion");
+  /* figures count up once on arrival; the final value is already in the page */
+  const count = el => { const txt = el.textContent.trim(), m = txt.match(/^([\d,.]+)(.*)$/); if (!m) return; const end = parseFloat(m[1].replace(/,/g, "")), dec = (m[1].split(".")[1] || "").length, suf = m[2], t0 = performance.now(), D = 1200;
+    const fmt = v => v.toLocaleString("en-IN", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf;
+    const tick = t => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 4); el.textContent = k < 1 ? fmt(end * e) : txt; if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
+
+  /* reveal: siblings arrive a beat apart, once */
+  if (motion && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const el = e.target; el.classList.add("in"); io.unobserve(el); $$(".reach-n, .co-big, .strip b", el).forEach(count); } }), { rootMargin: "0px 0px -8% 0px" });
+    $$(".rv").forEach(el => { const sib = [...el.parentElement.children].filter(c => c.classList.contains("rv")); el.style.setProperty("--d", Math.min(sib.indexOf(el), 4) * 80 + "ms"); io.observe(el); });
+  } else $$(".rv").forEach(el => el.classList.add("in"));
+
+  /* bar: current section name, reading progress, contents menu */
+  const secs = $$("main section[data-name]"), now = $(".bar-now"), prog = $(".bar-prog i"), btn = $(".bar-menu"), menu = $("#menu"), links = $$("a", menu);
+  let cur = "";
+  const onScroll = () => {
+    const y = innerHeight * .35; let s = secs[0]; secs.forEach(x => { if (x.getBoundingClientRect().top < y) s = x; });
+    if (s.id !== cur) { cur = s.id; now.textContent = s.dataset.name; links.forEach(a => a.getAttribute("href") === "#" + cur ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current")); }
+    const h = document.documentElement.scrollHeight - innerHeight; prog.style.setProperty("--p", h > 0 ? Math.min(1, scrollY / h) : 0);
+  };
+  let q = 0; addEventListener("scroll", () => { if (!q) q = requestAnimationFrame(() => { q = 0; onScroll(); }); }, { passive: true }); onScroll();
+  const setMenu = open => { menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); if (open) ($("a[aria-current]", menu) || links[0]).focus(); };
+  btn.addEventListener("click", () => setMenu(menu.hidden));
+  menu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { setMenu(false); btn.focus(); } });
+  document.addEventListener("pointerdown", e => { if (!menu.hidden && !e.target.closest(".menu, .bar-menu")) setMenu(false); });
+
+  /* original portal: an issue scrolls the frame to its area and dims the rest */
+  const portal = $(".portal"), fr = $(".portal-fr"), hl = $(".portal-hl"), iss = $$(".issues button");
+  const focus = b => { iss.forEach(x => x.setAttribute("aria-pressed", String(x === b))); if (!b) { portal.classList.remove("focus"); return; }
+    const [x, y, w, h] = b.dataset.reg.split(",").map(Number); Object.assign(hl.style, { left: x + "%", top: y + "%", width: w + "%", height: h + "%" }); portal.classList.add("focus");
+    const H = $(".portal-img", fr).offsetHeight, top = H * y / 100, hh = H * h / 100; fr.scrollTo({ top: Math.max(0, top + hh / 2 - fr.clientHeight / 2), behavior: motion ? "smooth" : "auto" }); };
+  iss.forEach(b => b.addEventListener("click", () => focus(b.getAttribute("aria-pressed") === "true" ? null : b)));
+  $$(".pin", fr).forEach((p, k) => p.addEventListener("click", () => focus(iss[k])));
+  $(".portal-all").addEventListener("click", () => { focus(null); fr.scrollTo({ top: 0, behavior: motion ? "smooth" : "auto" }); });
+
+  /* decisions: tabs (arrow keys move between them), original / redesign switch in each panel */
+  const tabs = $$("#decisions [role=tab]"), panels = tabs.map(t => document.getElementById(t.getAttribute("aria-controls")));
+  const pick = (i, foc) => { tabs.forEach((t, k) => { const on = k === i; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; panels[k].hidden = !on; });
+    panels[i].classList.remove("swap"); void panels[i].offsetWidth; panels[i].classList.add("swap"); if (foc) tabs[i].focus(); const tl = tabs[i].parentElement; tl.scrollTo({ left: tabs[i].offsetLeft - 16, behavior: motion ? "smooth" : "auto" }); };
+  tabs.forEach((t, i) => { t.addEventListener("click", () => pick(i)); t.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); } }); });
+  $$(".find-to").forEach(a => a.addEventListener("click", () => pick(+a.dataset.d)));
+  $$(".ab").forEach(ab => { const bs = $$(".ab-sw button", ab), fr = $(".ab-fr", ab); let t = 0;
+    const set = i => { if (ab.classList.contains("b") === (i === 1)) return; ab.classList.toggle("b", i === 1); bs.forEach((x, k) => x.setAttribute("aria-pressed", String(k === i))); ab.classList.add("wipe"); clearTimeout(t); t = setTimeout(() => ab.classList.remove("wipe"), 700); };
+    bs.forEach((b, i) => b.addEventListener("click", () => set(i))); });
+
+  /* rules row: arrows step one card */
+  const row = $(".rules-row");
+  $$(".rules-ar .rnd").forEach(b => b.addEventListener("click", () => { const c = $(".rule", row); row.scrollBy({ left: +b.dataset.dir * (c.offsetWidth + 24), behavior: motion ? "smooth" : "auto" }); }));
+
+  /* every screen: stages, prev / next, keyboard arrows on the frame */
+  const HS = [["Sign-in", [[118, "Email or phone", "Sign in with a one-time code: enter your work email or phone."], [119, "Enter the code", "The six-digit code goes to the masked phone and email."]]],
+    ["Confirm details", [[104, "Confirm details", "Details from HR, the policy dates and the parents’ lock-in, confirmed before any cover."]]],
+    ["Base policy", [[96, "Cover, top-up and dependants", "Cover and premium beside the top-up slider, then the family, counted against the limit."], [125, "Choose how to pay", "The premium in 3, 6, 9 or 12 months, with the total alongside."]]],
+    ["Optional policies", [[98, "Optional policies", "Parental, parent-in-law and sibling policies, each listing whom it covers."], [97, "Parental policy added", "The parental policy turned on, with one shared sum insured for the parents."]]],
+    ["Flex benefits", [[99, "Standalone flex", "Critical illness cover added for a chosen member."]]],
+    ["Review", [[127, "Sum insured details", "Every member, policy, cover and premium, before submitting."]]]];
+  const SQ = HS.flatMap((g, st) => g[1].map((x, k) => ({ n: x[0], t: x[1], d: x[2], st, k, m: g[1].length })));
+  const st = $(".stages"), vImg = $("#vImg"), vfr = $(".viewer-fr"), vN = $(".viewer-n"), vT = $("#vT"), vD = $("#vD"), vO = $("#vO"), [vPrev, vNext] = $$(".viewer-ar .rnd");
+  st.innerHTML = HS.map((g, i) => `<button type="button" aria-pressed="${!i}"><span>${String(i + 1).padStart(2, "0")}</span>${g[0]}</button>`).join("");
+  const sb = $$("button", st); let vi = 0;
+  const show = i => { const dir = i >= vi ? 1 : -1; vfr.style.setProperty("--dir", dir); vi = Math.max(0, Math.min(SQ.length - 1, i)); const s = SQ[vi];
+    const set = () => { vImg.src = `img/sc-${s.n}.jpg`; vImg.alt = `Design file screen: ${s.t}`; vfr.scrollTop = 0; vImg.classList.remove("fade"); };
+    if (motion) { vImg.classList.add("fade"); setTimeout(set, 180); } else set();
+    vN.textContent = `Stage ${s.st + 1} of ${HS.length} · ${HS[s.st][0]}${s.m > 1 ? ` · screen ${s.k + 1} of ${s.m}` : ""}`; vT.textContent = s.t; vD.textContent = s.d; vO.href = `img/sc-${s.n}.jpg`;
+    sb.forEach((b, k) => b.setAttribute("aria-pressed", String(k === s.st))); vPrev.disabled = vi === 0; vNext.disabled = vi === SQ.length - 1;
+    st.scrollTo({ left: sb[s.st].offsetLeft - 16, behavior: motion ? "smooth" : "auto" }); };
+  sb.forEach((b, k) => b.addEventListener("click", () => show(SQ.findIndex(s => s.st === k))));
+  vPrev.addEventListener("click", () => show(vi - 1)); vNext.addEventListener("click", () => show(vi + 1));
+  vfr.addEventListener("keydown", e => { if (e.key === "ArrowRight") show(vi + 1); if (e.key === "ArrowLeft") show(vi - 1); });
+  SQ.forEach(s => { const im = new Image(); im.src = `img/sc-${s.n}.jpg`; });
+  show(0);
+
+  /* lightbox for evidence and comparisons */
+  const lb = $(".lb"), lbImg = document.createElement("img");
+  const open = (src, alt) => { if (!lbImg.isConnected) lb.appendChild(lbImg); lbImg.src = src; lbImg.alt = alt || ""; lb.showModal(); };
+  $$(".zoom").forEach(z => z.addEventListener("click", () => open(z.dataset.zoom, $("img", z).alt)));
+  $$(".ab-fr").forEach(f => f.addEventListener("click", () => { const ab = f.closest(".ab"), im = $$("img", f)[ab.classList.contains("b") ? 1 : 0]; open(im.src, im.alt); }));
+  $(".lb-x").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+})();
+
+</script>
+</body>
+</html>

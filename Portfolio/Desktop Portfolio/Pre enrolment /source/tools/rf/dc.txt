@@ -1,0 +1,92 @@
+H 17011
+A Delight 17px/26.35px w600 ls0.68px rgb(15, 17, 20) :: Skip to content
+A Delight 15px/23.25px w600 ls0.68px rgb(236, 237, 240) :: Home
+P Delight 17px/26.35px w400 ls0.68px rgb(236, 237, 240) :: JumpCloud
+H1 Delight 95.2px/90.44px w600 ls-1.904px rgb(236, 237, 240) :: Admin Mobile
+P Delight 22px/34.1px w400 ls0.68px rgba(255, 255, 255, 0.88) :: The first native app for a desktop-only IT platform, so admi
+H2 Delight 25.5px/39.525px w600 ls0.68px rgb(236, 237, 240) :: At a glance
+P Delight 22px/33px w400 ls0.68px rgb(236, 237, 240) :: JumpCloud’s Admin Portal only worked on a desktop. So when s
+P Delight 22px/33px w400 ls0.68px rgb(164, 167, 174) :: I took JumpCloud’s first native app from a handful of inheri
+A Delight 15px/23.25px w550 ls0.68px rgb(128, 132, 140) :: 01The old way
+A Delight 15px/23.25px w550 ls0.68px rgb(236, 237, 240) :: 04Looking back
+P Delight 28px/28px w700 ls-0.7px rgb(60, 198, 184) :: The old way
+H2 Delight 60px/61.2px w600 ls-0.6px rgb(236, 237, 240) :: The old way: Locked out? Find a laptop.
+P Delight 17px/26.35px w400 ls0.68px rgb(164, 167, 174) :: JumpCloud gives IT teams one place to manage their company’s
+H3 Delight 40px/43.2px w600 ls-0.2px rgb(236, 237, 240) :: Four tabs to start
+P Delight 14px/21.7px w500 ls0.68px rgb(128, 132, 140) :: The tasks
+BUTTON Delight 15px/23.25px w550 lsnormal rgb(236, 237, 240) :: See the test script
+BUTTON Delight 17px/26.35px w400 lsnormal rgb(236, 237, 240) :: Open full size:
+H3 Delight 40px/44px w600 ls-0.2px rgb(236, 237, 240) :: Small on purpose. Maybe a little too small.
+A Delight 17px/26.35px w550 ls0.68px rgb(236, 237, 240) :: See it on the App Store  (opens in a new tab)
+P Delight 14px/21.7px w400 ls0.68px rgb(128, 132, 140) :: Click the image to zoom. Drag or scroll to look around, and 
+A Delight 17px/26.35px w400 ls0.68px rgb(236, 237, 240) :: Next: Sam's ClubAnnual Inventory
+P Delight 15px/23.25px w400 ls0.68px rgb(128, 132, 140) :: © 2026 Drew Hansen · Denver, CO
+A Delight 15px/23.25px w400 ls0.68px rgb(164, 167, 174) :: Email
+
+2 animated; text: Skip to content
+Home
+
+JumpCloud
+
+Admin Mobile
+
+The first native app for a desktop-only IT platform, so admins can handle urgent tasks, like unlocking a locked-out user, from anywhere.
+
+At a glance
+
+JumpCloud’s Admin Portal only worked on a desktop. So when someone got locked out of their account, the person who could fix it had to find a laptop first. Customers kept asking for an app, and competitors already had one.
+
+I took JumpCloud’s first native app from a handful of inherited concepts to the App Store: login, alerts, search and one-tap unlocks, in light and dark mode on iOS and Android.
+
+My role
+Lead designer on the mobile app, from early concepts to release builds
+Team
+A PM and one React Native team building for iOS and Android, plus another designer early on
+Timeline
+About 9 months
+01
+The old way
+02
+The brief
+03
+The work
+04
+Looking back
+01
+
+The old way
+
+The old way:
+Locked out? Find a laptop.
+
+JumpCloud gives IT teams one place to manage their company’s users, devices and access. But the Admin Portal only worked on a desktop.
+
+The tasks admins dealt with most, day to day, were people locked out of their accounts and passwords that had expired. Both stop someone from working, so they need fixing fast. And admins aren’t always at their desks when it happens.
+
+02
+
+The brief
+
+The brief:
+Put the urgent stuff in their pocket.
+
+Customers were asking for a mobile app, and our competitors already had one. The brief was JumpCloud’s first native app: not the whole Admin Portal on a phone, just the most common urgent tasks, done well.
+
+Another designer started the project and sketched the first concepts, then left partway through. I picked it up from there and finished it as the only designer, working with a PM and one engineering team. The app was built in React Native, so the same team shipped iOS and Android, and everything sat on Stratus, the JumpCloud design system I also helped build.
+
+03
+
+The work
+
+The work:
+What I designed and why
+Four tabs to start
+
+The concepts I inherited split the app into four tabs: Home, Users, Devices and More. Home already led with lockouts and expired passwords. Devices could remotely lock, restart, shut down or erase a computer. More was a catch-all for policies, insights, event logs and reports.
+
+That’s a lot of portal for a phone. Before going further, we needed to know which parts admins would actually reach for.
+
+Home, led by lockouts and resets.
+Users, a long list of cards.
+Devices, for every computer in the company.
+More

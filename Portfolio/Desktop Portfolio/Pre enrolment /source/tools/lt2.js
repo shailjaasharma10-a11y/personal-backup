@@ -1,0 +1,2 @@
+const o=new Set();document.querySelectorAll('main span, main i, main em').forEach(e=>{const s=getComputedStyle(e);if(!/rgb\(2(36|55), 2(38|55), 2(43|55)\)/.test(s.backgroundColor))return;if(e.closest('.mk-win,.gx-l,.ed-fr,.x-cmp,.x-waf,.x-dots,.x-gal-fr,.x-fv-card'))return;let p=e,path=[];for(let i=0;i<4&&p;i++,p=p.parentElement)path.push(p.tagName.toLowerCase()+(p.className&&typeof p.className==='string'&&p.className?'.'+p.className.split(' ').join('.'):''));o.add(path.join(' < '))});
+const t=document.documentElement.className;return [...o].join('\n')+'\nhtml classes: '+t;

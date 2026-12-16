@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>ViewShift Tester</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, sans-serif; background: #f0f0f0; padding: 20px; }
+  h1 { font-size: 18px; margin-bottom: 16px; }
+
+  .controls {
+    background: white; border-radius: 12px; padding: 16px;
+    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+    margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  input[type=file] { font-size: 13px; }
+  select { height: 36px; border: 1px solid #ddd; border-radius: 8px; padding: 0 10px; font-size: 13px; }
+  button { height: 36px; padding: 0 20px; border-radius: 8px; border: none; background: #1A6EFF; color: white; font-size: 13px; font-weight: 600; cursor: pointer; }
+  button:disabled { background: #aaa; cursor: not-allowed; }
+
+  .error-banner {
+    background: #fff0f0; border: 2px solid red; border-radius: 10px;
+    padding: 14px 18px; margin-bottom: 16px; font-size: 14px; color: red;
+    display: none;
+  }
+  .success-banner {
+    background: #f0fff4; border: 2px solid green; border-radius: 10px;
+    padding: 14px 18px; margin-bottom: 16px; font-size: 14px; color: green;
+    display: none;
+  }
+
+  .panels { display: flex; gap: 16px; }
+  .panel { background: white; border-radius: 12px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); flex: 1; min-width: 0; }
+  .panel h2 { font-size: 12px; text-transform: uppercase; color: #999; letter-spacing: 0.05em; margin-bottom: 10px; }
+  #uploadedImg { max-width: 100%; border-radius: 6px; display: none; }
+  #noImg { color: #bbb; font-size: 13px; }
+  #mobilePreview { width: 100%; height: 700px; border: none; border-radius: 8px; background: white; display: none; }
+  #previewPlaceholder { color: #bbb; font-size: 13px; }
+
+  #rawOut { width:100%; height:120px; font-size:11px; font-family:monospace; border:1px solid #ddd; border-radius:8px; padding:8px; margin-top:12px; display:none; resize:vertical; }
+</style>
+</head>
+<body>
+
+<h1>ViewShift — Local Tester</h1>
+
+<div class="controls">
+  <input type="file" id="fileInput" accept="image/*">
+  <select id="widthSelect">
+    <option value="375">375px — iPhone SE</option>
+    <option value="390">390px — iPhone 14</option>
+    <option value="414">414px — iPhone Plus</option>
+    <option value="428">428px — iPhone Pro Max</option>
+    <option value="360">360px — Android</option>
+  </select>
+  <button id="btn" onclick="convert()">Convert to Mobile</button>
+</div>
+
+<div class="error-banner" id="errorBanner"></div>
+<div class="success-banner" id="successBanner">Done! Mobile layout generated below.</div>
+
+<div class="panels">
+  <div class="panel" style="max-width:380px;flex-shrink:0;">
+    <h2>Desktop Input</h2>
+    <p id="noImg">No image uploaded yet</p>
+    <img id="uploadedImg">
+  </div>
+  <div class="panel">
+    <h2>Mobile Preview</h2>
+    <p id="previewPlaceholder">Preview will appear here after conversion</p>
+    <iframe id="mobilePreview"></iframe>
+    <textarea id="rawOut" placeholder="Raw HTML output will appear here..."></textarea>
+  </div>
+</div>
+
+<script>
+  const API_KEY = 'REDACTED_SECRET';
+  // Try multiple models in order if one fails
+  const MODELS = ['gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-2.5-flash'];
+
+  let b64 = null, mimeType = 'image/png', imgW = 0, imgH = 0;
+
+  document.getElementById('fileInput').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    mimeType = file.type || 'image/png';
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const dataUrl = ev.target.result;
+      b64 = dataUrl.split(',')[1];
+      const img = new Image();
+      img.onload = function() {
+        imgW = img.width; imgH = img.height;
+        document.getElementById('noImg').style.display = 'none';
+        const el = document.getElementById('uploadedImg');
+        el.src = dataUrl; el.style.display = 'block';
+        showError('');
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function showError(msg) {
+    const el = document.getElementById('errorBanner');
+    if (msg) { el.textContent = msg; el.style.display = 'block'; }
+    else { el.style.display = 'none'; }
+    document.getElementById('successBanner').style.display = 'none';
+  }
+
+  async function tryModel(model, width, prompt) {
+    const res = await fetch(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + API_KEY,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [
+            { inline_data: { mime_type: mimeType, data: b64 } },
+            { text: prompt }
+          ]}],
+          generationConfig: { maxOutputTokens: 8192, temperature: 0.2 }
+        })
+      }
+    );
+    const data = await res.json();
+    if (!res.ok) throw new Error((data.error?.message || 'API error ' + res.status) + ' [' + model + ']');
+    return data.candidates[0].content.parts[0].text.trim();
+  }
+
+  async function convert() {
+    if (!b64) { showError('Please upload an image first!'); return; }
+
+    const btn = document.getElementById('btn');
+    btn.disabled = true; btn.textContent = 'Converting...';
+    showError('');
+
+    const width = parseInt(document.getElementById('widthSelect').value);
+    const prompt =
+      'You are a senior UI engineer. This desktop screen is ' + imgW + 'x' + imgH + 'px. ' +
+      'Recreate it for mobile web at ' + width + 'px viewport width. ' +
+      'Output ONLY a complete self-contained HTML file with all CSS inline. ' +
+      'No markdown, no code fences, no explanation. Start directly with <!DOCTYPE html>';
+
+    let html = null;
+    let lastError = '';
+
+    for (const model of MODELS) {
+      btn.textContent = 'Trying ' + model + '...';
+      try {
+        html = await tryModel(model, width, prompt);
+        break;
+      } catch(e) {
+        lastError = e.message;
+        console.warn('Model failed:', e.message);
+      }
+    }
+
+    if (!html) {
+      showError('All models failed. Last error: ' + lastError);
+      btn.disabled = false; btn.textContent = 'Convert to Mobile';
+      return;
+    }
+
+    // Clean up markdown fences
+    if (html.startsWith('```html')) html = html.slice(7);
+    else if (html.startsWith('```')) html = html.slice(3);
+    if (html.endsWith('```')) html = html.slice(0, -3);
+    html = html.trim();
+
+    // Show raw output
+    const rawOut = document.getElementById('rawOut');
+    rawOut.style.display = 'block';
+    rawOut.value = html.slice(0, 500) + (html.length > 500 ? '...' : '');
+
+    // Show in iframe
+    const frame = document.getElementById('mobilePreview');
+    document.getElementById('previewPlaceholder').style.display = 'none';
+    frame.style.display = 'block';
+    frame.style.width = width + 'px';
+    frame.srcdoc = html;
+
+    document.getElementById('successBanner').style.display = 'block';
+    btn.disabled = false; btn.textContent = 'Convert to Mobile';
+  }
+</script>
+</body>
+</html>

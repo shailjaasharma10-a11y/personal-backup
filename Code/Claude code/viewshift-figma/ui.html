@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #F5F5F3;
+    color: #111;
+    font-size: 13px;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header {
+    padding: 14px 16px;
+    background: white;
+    border-bottom: 1px solid #E5E5E3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .header svg { color: #1A6EFF; }
+  .header .title { font-size: 14px; font-weight: 600; }
+  .header .subtitle { font-size: 11px; color: #6B6B6B; }
+
+  .direction {
+    margin: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px;
+    background: #F8FAFF;
+    border: 1px solid #DBEAFE;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .direction .src { color: #16A34A; }
+  .direction .arrow { color: #AAAAAA; }
+  .direction .tgt { color: #1A6EFF; }
+
+  .selection {
+    margin: 0 16px 12px;
+    padding: 10px 12px;
+    background: white;
+    border: 1px solid #E5E5E3;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+  .selection .label { color: #AAAAAA; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 4px; }
+  .selection .name { font-weight: 500; color: #111; }
+  .selection .dims { color: #6B6B6B; font-size: 11px; margin-top: 2px; }
+  .selection.empty { color: #AAAAAA; text-align: center; border-style: dashed; }
+
+  .width-control { margin: 0 16px 12px; }
+  .width-control .label { color: #AAAAAA; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 6px; }
+  .width-row { display: flex; align-items: center; gap: 8px; }
+  .width-row input[type=range] {
+    flex: 1; -webkit-appearance: none; height: 4px; border-radius: 999px; outline: none;
+    background: linear-gradient(to right, #1A6EFF 50%, #E5E5E3 50%);
+  }
+  .width-row input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%;
+    background: white; border: 1.5px solid #1A6EFF; cursor: pointer;
+  }
+  .width-pill {
+    background: #EFF4FF; color: #1A6EFF; font-size: 11px; font-weight: 600;
+    padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .quick-btns { display: flex; gap: 6px; margin-top: 6px; }
+  .quick-btns button {
+    flex: 1; height: 24px; border-radius: 6px; border: 1px solid #E5E5E3;
+    background: #F5F5F3; color: #6B6B6B; font-size: 11px; cursor: pointer;
+    font-family: inherit; transition: all 0.1s;
+  }
+  .quick-btns button.active { border-color: #1A6EFF; background: #EFF4FF; color: #1A6EFF; font-weight: 600; }
+
+  .convert-btn {
+    margin: 0 16px 12px;
+    width: calc(100% - 32px);
+    height: 40px;
+    border-radius: 10px;
+    border: none;
+    background: #1A6EFF;
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.15s;
+  }
+  .convert-btn:hover { background: #1557D4; }
+  .convert-btn:active { transform: scale(0.98); }
+  .convert-btn:disabled { background: #E5E5E3; color: #AAAAAA; cursor: not-allowed; transform: none; }
+
+  .status {
+    margin: 0 16px 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    text-align: center;
+  }
+  .status.info { background: #EFF4FF; color: #1A6EFF; border: 1px solid #DBEAFE; }
+  .status.error { background: #FFF0F0; color: #FF4444; border: 1px solid #FFCCCC; }
+  .status.success { background: #F0FDF4; color: #16A34A; border: 1px solid #BBF7D0; }
+
+  .preview-container {
+    flex: 1;
+    margin: 0 16px 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: white;
+    border: 1px solid #E5E5E3;
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .preview-header .pill { background: #EFF4FF; color: #1A6EFF; padding: 2px 6px; border-radius: 999px; font-size: 10px; }
+  .preview-header .ai-pill { background: #F3E8FF; color: #7C3AED; padding: 2px 6px; border-radius: 999px; font-size: 10px; margin-left: 4px; }
+  .preview-body {
+    flex: 1;
+    border: 1px solid #E5E5E3;
+    border-radius: 0 0 10px 10px;
+    overflow: auto;
+    background: white;
+    display: flex;
+    justify-content: center;
+  }
+  .preview-body iframe { border: none; height: 100%; background: white; }
+  .preview-empty {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    height: 100%; color: #AAAAAA; font-size: 12px; gap: 8px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinner {
+    width: 14px; height: 14px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    display: inline-block;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 3L4 7l4 4"/><path d="M4 7h16"/><path d="M16 21l4-4-4-4"/><path d="M20 17H4"/>
+  </svg>
+  <div>
+    <div class="title">ViewShift</div>
+    <div class="subtitle">Desktop → Mobile converter</div>
+  </div>
+</div>
+
+<div class="direction">
+  <span class="src">🖥 Desktop</span>
+  <span class="arrow">→</span>
+  <span class="tgt">📱 Mobile</span>
+</div>
+
+<div class="selection empty" id="selectionBox">Select a frame to convert</div>
+
+<div class="width-control">
+  <div class="label">Mobile Width</div>
+  <div class="width-row">
+    <input type="range" id="widthSlider" min="320" max="428" step="1" value="375" />
+    <span class="width-pill" id="widthValue">375px</span>
+  </div>
+  <div class="quick-btns">
+    <button class="active" onclick="setWidth(375)">375</button>
+    <button onclick="setWidth(390)">390</button>
+    <button onclick="setWidth(414)">414</button>
+    <button onclick="setWidth(428)">428</button>
+  </div>
+</div>
+
+<button class="convert-btn" id="convertBtn" disabled onclick="convert()">Convert to Mobile →</button>
+
+<div class="status info" id="statusBar" style="display:none;"></div>
+
+<div class="preview-container" id="previewContainer" style="display:none;">
+  <div class="preview-header">
+    <span>AI Output</span>
+    <div>
+      <span class="pill" id="previewPill">375px</span>
+      <span class="ai-pill">⚡ AI</span>
+    </div>
+  </div>
+  <div class="preview-body" id="previewBody">
+    <div class="preview-empty"><span>✦</span><span>Mobile layout will appear here</span></div>
+  </div>
+</div>
+
+<script>
+  const GEMINI_API_KEY = 'REDACTED_SECRET';
+  const MODEL = 'gemini-2.5-flash';
+
+  let selectedNode = null;
+  let targetWidth = 375;
+  let isConverting = false;
+
+  onmessage = (event) => {
+    const msg = event.data.pluginMessage;
+    if (!msg) return;
+
+    if (msg.type === 'selection') {
+      const box = document.getElementById('selectionBox');
+      if (msg.name) {
+        selectedNode = msg;
+        box.className = 'selection';
+        box.innerHTML = '<div class="label">Selected Frame</div>' +
+          '<div class="name">' + msg.name + '</div>' +
+          '<div class="dims">' + msg.width + ' × ' + msg.height + 'px · ' + msg.nodeType + '</div>';
+        document.getElementById('convertBtn').disabled = false;
+      } else {
+        selectedNode = null;
+        box.className = 'selection empty';
+        box.innerHTML = 'Select a frame to convert';
+        document.getElementById('convertBtn').disabled = true;
+      }
+    }
+
+    if (msg.type === 'status') { showStatus(msg.message, 'info'); }
+    if (msg.type === 'error') { showStatus(msg.message, 'error'); setConverting(false); }
+    if (msg.type === 'image-ready') { callGemini(msg.bytes, msg.frameInfo); }
+  };
+
+  function setWidth(w) {
+    targetWidth = w;
+    document.getElementById('widthSlider').value = w;
+    document.getElementById('widthValue').textContent = w + 'px';
+    document.getElementById('previewPill').textContent = w + 'px';
+    document.querySelectorAll('.quick-btns button').forEach(function(btn) {
+      btn.className = parseInt(btn.textContent) === w ? 'active' : '';
+    });
+    var slider = document.getElementById('widthSlider');
+    var pct = ((slider.value - slider.min) / (slider.max - slider.min)) * 100;
+    slider.style.background = 'linear-gradient(to right, #1A6EFF ' + pct + '%, #E5E5E3 ' + pct + '%)';
+    var iframe = document.querySelector('#previewBody iframe');
+    if (iframe) iframe.style.width = w + 'px';
+  }
+
+  document.getElementById('widthSlider').addEventListener('input', function(e) {
+    setWidth(parseInt(e.target.value));
+  });
+
+  function convert() {
+    if (!selectedNode || isConverting) return;
+    setConverting(true);
+    showStatus('Exporting frame from Figma...', 'info');
+    parent.postMessage({ pluginMessage: { type: 'convert' } }, '*');
+  }
+
+  function setConverting(val) {
+    isConverting = val;
+    var btn = document.getElementById('convertBtn');
+    if (val) {
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Converting...';
+    } else {
+      btn.disabled = !selectedNode;
+      btn.innerHTML = 'Convert to Mobile →';
+    }
+  }
+
+  function showStatus(message, type) {
+    var bar = document.getElementById('statusBar');
+    bar.style.display = 'block';
+    bar.className = 'status ' + type;
+    bar.textContent = message;
+  }
+
+  function hideStatus() {
+    document.getElementById('statusBar').style.display = 'none';
+  }
+
+  async function callGemini(bytesArray, frameInfo) {
+    showStatus('Gemini is generating mobile layout...', 'info');
+
+    try {
+      var bytes = new Uint8Array(bytesArray);
+      var base64 = '';
+      var chunk = 8192;
+      for (var i = 0; i < bytes.length; i += chunk) {
+        base64 += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      base64 = btoa(base64);
+
+      var prompt = 'You are a senior UI engineer. This is a desktop web screen (' + frameInfo.width + 'x' + frameInfo.height + 'px). ' +
+        'Recreate it faithfully adapted for mobile web at ' + targetWidth + 'px viewport width.\n\n' +
+        'Rules:\n' +
+        '- Output ONLY a complete HTML file with inline CSS. No markdown, no code fences, no explanation.\n' +
+        '- Reproduce ALL visible UI: text, labels, colors, components, hierarchy, icons, spacing — nothing invented, nothing omitted.\n' +
+        '- Match the original color scheme and visual language exactly.\n' +
+        '- Use system-ui font. No external dependencies.\n' +
+        '- Single column stack, bottom nav or hamburger menu, 44px minimum touch targets, full-width CTAs.\n' +
+        '- The output must look like a real mobile screen of the same product.\n' +
+        '- Start output directly with <!DOCTYPE html>';
+
+      var response = await fetch(
+        'https://generativelanguage.googleapis.com/v1beta/models/' + MODEL + ':generateContent?key=' + GEMINI_API_KEY,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                {
+                  inline_data: {
+                    mime_type: 'image/png',
+                    data: base64
+                  }
+                },
+                { text: prompt }
+              ]
+            }],
+            generationConfig: {
+              maxOutputTokens: 8192,
+              temperature: 0.2
+            }
+          })
+        }
+      );
+
+      if (!response.ok) {
+        var errBody = await response.json().catch(function() { return {}; });
+        throw new Error(errBody.error?.message || 'API error ' + response.status);
+      }
+
+      var data = await response.json();
+      var html = data.candidates[0].content.parts[0].text.trim();
+
+      // Strip markdown code fences if present
+      if (html.startsWith('```html')) html = html.substring(7);
+      else if (html.startsWith('```')) html = html.substring(3);
+      if (html.endsWith('```')) html = html.substring(0, html.length - 3);
+      html = html.trim();
+
+      showResult(html);
+      showStatus('Done! Mobile layout generated.', 'success');
+      setTimeout(hideStatus, 3000);
+    } catch (err) {
+      showStatus('Error: ' + err.message, 'error');
+    } finally {
+      setConverting(false);
+    }
+  }
+
+  function showResult(html) {
+    var container = document.getElementById('previewContainer');
+    var body = document.getElementById('previewBody');
+    container.style.display = 'flex';
+    parent.postMessage({ pluginMessage: { type: 'resize', width: 420, height: 800 } }, '*');
+    body.innerHTML = '';
+    var iframe = document.createElement('iframe');
+    iframe.style.width = targetWidth + 'px';
+    iframe.style.height = '100%';
+    iframe.style.border = 'none';
+    iframe.style.background = 'white';
+    iframe.srcdoc = html;
+    body.appendChild(iframe);
+  }
+
+  // Init slider
+  setWidth(375);
+</script>
+
+</body>
+</html>

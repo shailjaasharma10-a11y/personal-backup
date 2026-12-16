@@ -1,0 +1,188 @@
+H 8942
+A "Nb international pro webfont" 13.1176px/19.6765px w400 lsnormal rgb(255, 255, 255) :: What we test
+A "Nb international pro webfont" 13.1176px/19.6765px w400 lsnormal rgb(24, 24, 27) :: Become a member
+H1 "Nb international pro webfont" 56.2185px/56.2185px w400 ls-1.12437px rgb(255, 255, 255) :: Your new health membership
+P "Nb international pro webfont" 14.9916px/22.4874px w400 ls-0.2px rgb(255, 255, 255) :: Members get 100+ lab tests from one blood draw. $199 per yea
+A "Nb international pro webfont" 14.9916px/20.9882px w400 lsnormal rgb(24, 24, 27) :: Become a memberLoading...
+A "Nb international pro webfont" 14.9916px/20.9882px w400 lsnormal rgb(255, 255, 255) :: See what we testLoading...
+H2 "Nb international pro webfont" 37.479px/44.9748px w400 lsnormal rgb(24, 24, 27) :: How it works
+P "Nb international pro webfont" 10.3067px/10.3067px w600 ls-0.2px rgb(17, 17, 17) :: 9:41  Mon Oct 13
+P "Nb international pro webfont" 12.1807px/15.2258px w600 ls-0.2px rgb(17, 17, 17) :: Your results are ready
+P "Nb international pro webfont" 10.3067px/12.8834px w400 ls-0.2px rgb(142, 142, 147) :: now
+P "Nb international pro webfont" 12.1807px/15.8349px w400 ls-0.2px rgb(58, 58, 60) :: 84 biomarkers analyzed, 73 in the optimal range.
+P "Nb international pro webfont" 14.0546px/14.0546px w600 ls-0.140546px rgb(17, 17, 17) :: 9:41
+P "Nb international pro webfont" 13.1176px/19.0206px w400 ls-0.2px rgb(17, 17, 17) :: My energy crashes every afternoon. Is it in my results?
+P "Nb international pro webfont" 12.1807px/14.6168px w400 ls-0.2px rgb(255, 255, 255) :: Your clinician is reviewing your results
+P "Nb international pro webfont" 13.1176px/19.0206px w400 ls-0.2px rgb(255, 255, 255) :: Your ferritin is on the low side, which can explain the dips
+BUTTON "Nb international pro webfont" 14.9916px/20.9882px w400 lsnormal rgb(24, 24, 27) :: 01A new health check
+H2 "Nb international pro webfont" 29.9832px/35.605px w400 ls-0.599664px rgb(24, 24, 27) :: Every membership starts with 100+ biomarkers
+P "Nb international pro webfont" 16.8655px/24.455px w400 ls-0.0843277px rgb(24, 24, 27) :: One full body test from a quick 10-min lab draw. Test at 2,0
+A "Nb international pro webfont" 14.9916px/22.4874px w400 lsnormal rgb(255, 255, 255) :: How is Superpower better than a standard physical?+
+P "Nb international pro webfont" 14.9916px/14.9916px w400 ls-0.2px rgb(24, 24, 27) :: sticky
+P "Nb international pro webfont" 16.8655px/25.2983px w400 ls-0.15px rgb(24, 24, 27) :: Your membership includes so much more.
+H3 "Nb international pro webfont" 44.9748px/53.9697px w400 ls-1.01193px rgb(24, 24, 27) :: What could cost $10,000is now $199
+A "Nb international pro webfont" 14.9916px/24.3613px w400 ls-0.0843277px rgb(255, 255, 255) :: Become a memberLoading...
+H2 "Nb international pro webfont" 44.9748px/53.9697px w400 ls-1.01193px rgb(24, 24, 27) :: Led by doctors with 40 years of health and longevity experti
+P "Nb international pro webfont" 13.1176px/19.6765px w400 ls-0.1px rgb(113, 113, 122) :: Clinician & Founder of The Centre for New Medicine
+P "Nb international pro webfont" 13.1176px/19.6765px w400 ls-0.2px rgb(24, 24, 27) :: Leads the largest integrative medical clinic in North Americ
+A "Nb international pro webfont" 13.1176px/18.3647px w400 lsnormal rgb(24, 24, 27) :: Learn more
+H3 "Nb international pro webfont" 29.9832px/37.479px w400 ls-0.599664px rgb(24, 24, 27) :: Meet the doctors on Superpower’s medical advisory board
+P "Nb international pro webfont" 14.9916px/22.4874px w400 ls-0.2px rgb(113, 113, 122) :: Dr. Alex J. Tatem, MD, is a fellowship-trained, board-certif
+P "Nb international pro webfont" 13.1176px/19.6765px w400 ls-0.2px rgb(255, 255, 255) :: Medical Advisory Board
+BUTTON "Nb international pro webfont" 13.1176px/19.6765px w400 lsnormal rgb(255, 255, 255) :: Dr. Leigh Erin Connealy, MD
+P "Nb international pro webfont" 14.9916px/22.4874px w400 ls-0.2px rgb(24, 24, 27) :: 4.6 out of 5
+P "Nb international pro webfont" 16.8655px/25.2983px w400 ls-0.125px rgb(113, 113, 122) :: 60% of members said Superpower identified something previous
+P "Nb international pro webfont" 16.8655px/24.3606px w400 ls-0.0839529px rgb(24, 24, 27) :: Camelia, 29
+P "Nb international pro webfont" 14.9916px/22.4874px w400 ls-0.2px rgba(24, 24, 27, 0.5) :: Doctors refused to test her fertility, so she took control o
+P "Nb international pro webfont" 13.1176px/19.6765px w400 ls-0.2px rgba(24, 24, 27, 0.5) :: 4 / 5
+P "Nb international pro webfont" 16.8655px/22.4874px w400 ls-0.0843277px rgb(255, 255, 255) :: I felt "fine"—but my bloodwork told a different story & infl
+P "Nb international pro webfont" 14.9916px/22.4874px w400 ls-0.037479px rgb(0, 0, 0) :: "Everyone deserves to understand what's happening in their b
+H2 "Nb international pro webfont" 56.2185px/60.1538px w400 ls-1.40546px rgb(0, 0, 0) :: Superpower health membership
+P "Nb international pro webfont" 18.7395px/26.2353px w400 ls-0.0936975px rgb(24, 24, 27) :: Find early signs of 1,000+ conditions - then act on a plan b
+P "Nb international pro webfont" 56.2185px/60.1538px w400 ls-1.40546px rgb(9, 9, 11) :: $199
+H3 "Nb international pro webfont" 16.8655px/21.0819px w400 ls-0.15px rgb(24, 24, 27) :: How does the Superpower membership work?
+A "Nb international pro webfont" 13.1176px/18.3647px w400 lsnormal rgb(255, 255, 255) :: 4.6 out of 5
+  
+  
+260+ reviews
+H2 "Nb international pro webfont" 56.2185px/56.2185px w400 ls-1.12437px rgb(255, 255, 255) :: Health is your superpower
+A "Nb international pro webfont" 13.1176px/18.3647px w400 lsnormal rgb(161, 161, 170) :: Terms
+H2 "Nb international pro webfont" 52.4706px/55.0941px w400 ls-1.04941px rgb(255, 255, 255) :: Get a complimentary follow-up test ($99)
+P "Nb international pro webfont" 18.7395px/24.3613px w400 ls-0.2px rgba(255, 255, 255, 0.85) :: To claim, tell us what brings you here
+A "Nb international pro webfont" 16.8655px/24.3613px w400 lsnormal rgb(24, 24, 27) :: Claim my follow-up test
+H2 "Nb international pro webfont" 29.9832px/35.9798px w400 lsnormal rgb(255, 255, 255) :: Your follow-up test is reserved
+BUTTON "Nb international pro webfont" 14.9916px/22.4874px w500 lsnormal rgb(255, 255, 255) :: Search
+A "Nb international pro webfont" 14.9916px/22.4874px w400 lsnormal rgb(26, 26, 26) :: ★★★★★Quest Diagnostics4071 Broadway, New York, NY 1003211km
+BUTTON "Nb international pro webfont" 12.1807px/18.271px w400 lsnormal rgb(113, 113, 122) :: Show all states
+A "Nb international pro webfont" 14.9916px/20.9882px w400 lsnormal rgb(113, 113, 122) :: Privacy Policy
+H3 "Nb international pro webfont" 29.9832px/35.605px w400 ls-0.599664px rgb(24, 24, 27) :: Menu
+A "Nb international pro webfont" 14.9916px/22.4874px w400 lsnormal rgb(24, 24, 27) :: Log in
+A "Nb international pro webfont" 29.9832px/35.605px w400 ls-0.599664px rgb(24, 24, 27) :: What we test
+A "Nb international pro webfont" 13.1176px/18.7395px w400 lsnormal rgb(24, 24, 27) :: vs Function Health
+A "Nb international pro webfont" 15px/21px w400 lsnormal rgb(12, 12, 12) :: Reject all cookies
+A "Nb international pro webfont" 15px/21px w400 lsnormal rgb(255, 255, 255) :: Allow all cookies
+rgba(0, 0, 0, 0.6) | rgba(0, 0, 0, 0.5) | rgb(255, 255, 255) | rgba(0, 0, 0, 0.2) | rgb(250, 250, 250) | rgb(244, 244, 245) | rgba(17, 17, 17, 0.22) | rgba(246, 246, 247, 0.86) | rgb(0, 0, 0) | rgb(17, 17, 17) | rgba(20, 18, 16, 0.42) | rgba(24, 24, 27, 0.2) | rgb(24, 24, 27) | rgb(226, 226, 226) | rgba(0, 0, 0, 0.3) | rgba(255, 255, 255, 0.25) | rgb(252, 95, 43) | rgb(255, 222, 222) | rgba(0, 0, 0, 0.55) | rgb(245, 245, 245) | rgb(221, 221, 221) | rgba(0, 0, 0, 0.7)
+31 animated; text: What we test
+Reviews
+FAQs
+For Employers
+Log in
+Become a member
+HSA/ FSA eligible
+Your new health membership
+
+Members get 100+ lab tests from one blood draw. $199 per year.
+
+Become a member
+See what we test
+Whole body check
+
+Detect 1,000+ conditions
+Accessible
+
+Starts at $199/year
+Trusted
+6M+ biomarkers analyzed
+Built by the world’s top doctors and scientists
+How it works
+It starts with an advanced health check, then so much more.
+1
+
+Build your baseline
+Your blood draw gives you a comprehensive view of your health.
+2
+
+See what matters
+Your dashboard shows what’s working, what needs attention, and where to focus.
+3
+Build your protocol
+Kin, Superpower’s AI, and your care team help you take targeted action across lifestyle, supplements and treatments
+4
+
+Track and refine
+Your dashboard and care team track progress and update what you should do next.
+
+9:41 Mon Oct 13
+
+Your results are ready
+
+now
+
+84 biomarkers analyzed, 73 in the optimal range.
+
+9:41
+
+9:41
+
+Your protocol is ready
+
+now
+
+Reviewed by your clinician. 2 actions for today.
+
+01
+A new health check
+02
+All your health data
+03
+Your action plan
+04
+AI + clinician support
+Step 1 of 4: A new health check
+Every membership starts with 100+ biomarkers
+
+One full body test from a quick 10-min lab draw. Test at 2,000+ Quest locations or at-home.
+
+How is Superpower better than a standard physical?
++
+What biomarkers do you test?
++
+What locations do you test at?
++
+
+sticky
+
+Your membership includes so much more.
+
+What could cost $10,000
+is now $199
+100+ biomarker test
+Detect early signs of 1,000+ conditions
+Health data upload
+Upload external bloodwork reports
+Biological age
+Personalized protocol
+Diet, lifestyle and supplements
+Wearable connection
+Link Apple Health, Whoop, OURA, etc.
+Advanced AI chat
+With context on your health
+24/7 access to care team
+Ask questions anytime
+Access add-on tests
+Gut, toxins, Grail Galleri cancer screen
+Access peptides
+Access best supplements
+Access prescriptions
+Become a member
+Led by doctors with 40 years of health and longevity expertise
+
+Dr Leigh Erin Connealy, MD
+
+Clinician & Founder of The Centre for New Medicine
+
+Leads the largest integrative medical clinic in North America. A pioneer in integrative oncology.
+
+Learn more
+
+Dr. Alex J. Tatem, MD
+
+Board-certified Urologist and Men's Health Specialist
+
+Internationally recognized specialist with 20+ peer-reviewed publications and award-winning research presentations.
+
+Learn more
+
+Dr Robert Lufkin
+
+UCLA Medical Professor, NYT Bestselling A

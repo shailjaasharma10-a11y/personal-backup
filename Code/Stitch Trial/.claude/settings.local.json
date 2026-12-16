@@ -1,0 +1,52 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git clone:*)",
+      "Read(//Users/shailja.sharma/Documents/Code/pm-skills/**)",
+      "Read(//Users/shailja.sharma/Documents/Code/designer-skills/**)",
+      "mcp__stitch__create_design_system",
+      "mcp__stitch__update_design_system",
+      "mcp__stitch__list_screens",
+      "mcp__stitch__list_projects",
+      "mcp__stitch__list_design_systems",
+      "Bash(python3 -c ' *)",
+      "Read(//Users/shailja.sharma/.claude/**)",
+      "Read(//Users/shailja.sharma/**)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); mcps=d.get\\('mcpServers',{}\\); [print\\(k,'->', list\\(v.keys\\(\\)\\)\\) for k,v in mcps.items\\(\\)]\")",
+      "Bash(find ~/Documents/Code/pm-skills/*/skills -type d -mindepth 1 -maxdepth 1)",
+      "Bash(find ~/Documents/Code/designer-skills/*/skills -type d -mindepth 1 -maxdepth 1)",
+      "mcp__stitch__get_project",
+      "Skill(update-config)",
+      "Skill(update-config:*)",
+      "Bash(npm show *)",
+      "Bash(curl -s -X POST http://127.0.0.1:3845/mcp -H 'Content-Type: application/json' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{}}')",
+      "Bash(curl -s -X POST http://127.0.0.1:3845/mcp -H 'Content-Type: application/json' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{},\"clientInfo\":{\"name\":\"claude\",\"version\":\"1.0\"}}}')",
+      "Bash(curl -s -X POST http://127.0.0.1:3845/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{},\"clientInfo\":{\"name\":\"claude\",\"version\":\"1.0\"}}}')",
+      "Bash(curl -s -X POST http://127.0.0.1:3845/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{}}')",
+      "Bash(curl -v -X POST http://127.0.0.1:3845/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{},\"clientInfo\":{\"name\":\"claude\",\"version\":\"1.0\"}}}')",
+      "mcp__stitch__upload_design_md",
+      "mcp__stitch__create_design_system_from_design_md",
+      "mcp__stitch__get_screen",
+      "Bash(mkdir -p \"/Users/shailja.sharma/Documents/Code/Stitch Trial/viewport-converter/backend\")",
+      "Bash(mkdir -p \"/Users/shailja.sharma/Documents/Code/Stitch Trial/viewport-converter/frontend/src/components\")",
+      "Bash(npm create *)",
+      "Bash(npm install *)",
+      "Bash(npx vite *)",
+      "Bash(python3 -c \"import ast; ast.parse\\(open\\('main.py'\\).read\\(\\)\\); print\\('syntax OK'\\)\")",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:5173)",
+      "Bash(kill %1)",
+      "Bash(timeout 5 uvicorn main:app --port 8000)",
+      "Bash(uvicorn main:app --port 8000)",
+      "Bash(curl -s http://localhost:8000/docs)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8000/)",
+      "Bash(python3 -m uvicorn main:app --port 8001)",
+      "Bash(curl -s http://localhost:8001/docs)",
+      "Bash(curl -s -X POST http://localhost:8001/detect)"
+    ],
+    "additionalDirectories": [
+      "/Users/shailja.sharma/Documents/Code/designer-skills/design-systems",
+      "/Users/shailja.sharma/.claude"
+    ]
+  }
+}

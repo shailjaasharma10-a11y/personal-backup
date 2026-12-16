@@ -1,0 +1,219 @@
+/* ===================================================================================================
+   v102 · after Google Antigravity (antigravity.google): its transitions, component layout and typography,
+   in the Pre-Enrolment portal's own colours. Same sections, order, copy, side rail and part breakdown as v101.
+   - a white room; ink #121317 and one grey #45474D for second tones (headings read as claim + continuation);
+   - Google Sans Flex at 400–500, big and quiet; labels in sentence case, never mono;
+   - rounded media stages (24–32px) on a soft grey with a green glow from the top edge;
+   - deep portal teal #153D3D for the dark stages (hero screens, the HMW statement, a lesson); portal green
+     #457628 is the only accent (buttons, active states, markers); light green #ADD396 only on teal;
+   - a particle field of short dashes around the hero title and inside the teal stages;
+   - pill buttons and chips, round arrow buttons, and a giant wordmark sign-off with lifted letters.
+   =================================================================================================== */
+:root {
+  --g-ink: #121317; --g-fg: #2B2D31; --g-mute: #45474D; --g-grey: #8C8F96;
+  --g-line: rgba(18, 19, 23, .08); --g-line-s: rgba(18, 19, 23, .14);
+  --g-soft: #F5F6F4; --g-chip: #EEF0EC; --g-chip-h: #E3E7E0;
+  --g-acc: #457628; --g-acc-d: #35601C; --g-teal: #153D3D; --g-teal-d: #0F2E2E; --g-lime: #ADD396; --g-tint: #EEF4E8;
+  --g-glow: radial-gradient(70% 55% at 50% 0%, rgba(173, 211, 150, .34) 0, rgba(173, 211, 150, 0) 72%);
+  --g-e: cubic-bezier(.22, 1, .36, 1);
+  /* v101 tokens re-pointed */
+  --p-page: #FFFFFF; --p-sheet: #FFFFFF; --p-slate: var(--g-soft);
+  --p-ink: var(--g-ink); --p-fg: var(--g-fg); --p-mute: var(--g-mute); --p-grey: var(--g-grey); --p-line: var(--g-line); --p-line-s: var(--g-line-s);
+  --p-acc: var(--g-acc); --p-acc-d: var(--g-acc-d); --p-mint: var(--g-tint); --p-lav: var(--g-tint);
+  --p-atmos: #FFFFFF;
+  --t-paper: #FFFFFF; --t-paper2: var(--g-soft); --t-ink: var(--g-ink); --t-fg: var(--g-ink); --t-fg2: var(--g-fg); --t-fg3: var(--g-mute);
+  --t-line: var(--g-line); --t-line-s: var(--g-line-s); --t-acc: var(--g-acc); --t-tint: var(--g-tint);
+  --th-rule: var(--g-tint); --th-rule-i: var(--g-acc); --th-rule-s: #D6E6CB;
+  --th-cost: var(--g-tint); --th-cost-i: var(--g-acc); --th-cost-s: #D6E6CB;
+  --th-fam:  var(--g-tint); --th-fam-i:  var(--g-acc); --th-fam-s:  #D6E6CB;
+  --th-cfg:  var(--g-tint); --th-cfg-i:  var(--g-acc); --th-cfg-s:  #D6E6CB;
+}
+html, body { background: #FFFFFF !important; }
+body { color: var(--g-fg) !important; }
+::selection { background: var(--g-lime); color: var(--g-ink); }
+
+/* ---------- type: one family, Antigravity's book weights ---------- */
+html body, html body *:not(svg):not(path):not(circle):not(#v102-none) { font-family: "Google Sans Flex", "Google Sans", ui-sans-serif, system-ui, sans-serif !important; }
+html body { font-optical-sizing: auto; }
+html body .x-hero .x-h1 { font-size: clamp(54px, 7vw, 104px) !important; font-weight: 450 !important; letter-spacing: -0.035em !important; line-height: 1.02 !important; }
+html body .x-h2 { font-size: clamp(34px, 3.5vw, 52px) !important; font-weight: 450 !important; letter-spacing: -0.025em !important; line-height: 1.06 !important; color: var(--g-ink) !important; }
+/* the heading's sub-line is its grey continuation, the way Antigravity pairs "For developers / Achieve new heights" */
+html body .x-head .x-sub { font-size: clamp(20px, 1.9vw, 26px) !important; font-weight: 450 !important; letter-spacing: -0.015em !important; line-height: 1.25 !important; color: var(--g-grey) !important; max-width: 680px; margin-top: 10px !important; }
+html body :is(.x-pbig, .x-reflect, .x-hmw2 > p:last-child, .x-lead-h) { font-size: clamp(28px, 2.95vw, 42px) !important; font-weight: 450 !important; letter-spacing: -0.022em !important; line-height: 1.14 !important; }
+html body :is(.x-hs-72, .gx-72) { font-weight: 450 !important; letter-spacing: -0.045em !important; }
+html body :is(.x-hs-big, .x-big) { font-weight: 450 !important; letter-spacing: -0.035em !important; }
+html body :is(.x-rf-txt h3, .ed-dec2 h3, .x-pf-txt h3, .x-card h3, .x-ls h3, .x-hs-co, .x-step h3, .x-p3 li a > span, .x-pf-q, .x-pf-q p) { font-weight: 450 !important; letter-spacing: -0.012em !important; }
+html body :is(.x-lead-s, .x-step-d, .el-n b, .x-p3 li b, .ed-efi-r dd, .ed-dec2-g dd, .x-rf-txt p, .x-pf-txt p, .x-ls p, .x-read li, .x-fd dd, .x-appr > p:last-child, .x-req li p) { color: var(--g-mute) !important; letter-spacing: .005em !important; }
+html body .x-appr > p:last-child { color: var(--g-ink) !important; }
+/* labels: small, medium, sentence case (Antigravity never shouts) */
+html body :is(.x-eye, .x-bl, .x-rname, .x-rn, .x-hs-k, .x-meta dt, .ed-efi-r dt, .ed-dec2-g dt, .x-rf-q b, .x-rf-ex small, .el-n small, .el-e em, .x-co-n, .x-cap, .ed-st, .ed-tag, .ed-dec2-k, .x-req li em, .x-req li > span, .x-p3 li em, .x-ls li > span, .links a, .nav-cur, .x-pf-steps .x-pf-s b, .x-rn-ix li, .x-fl-ch li, .x-pf-n, .x-pf-n b, .ed-tabs-l [role=tab] span, .x-bl em, .x-bl > span, .x-cmp-la, .x-cmp-lb, .x-cmp-fk, .x-fv-st, .x-fv-st small, .gx-t, .x-zbtn, .x-gal-o, .x-cmp-c, .x-fl-play, .x-rn-s span, .x-req li > span, .x-cmp-o b, i.y, i.n, .x-fl-ch button small):not(#g-x) {
+  text-transform: none !important; letter-spacing: .005em !important; font-size: 13px !important; font-weight: 500 !important; }
+html body :is(.x-meta dt, .x-hs-k, .ed-efi-r dt, .ed-dec2-g dt, .x-rf-ex small, .el-n small, .x-cap, .x-co-n):not(#g-x) { color: var(--g-grey) !important; }
+
+/* ---------- nav: a white pill bar, green when current ---------- */
+.nav-bar { background: rgba(255, 255, 255, .88) !important; -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); border: 1px solid var(--g-line) !important; border-radius: 999px !important; box-shadow: 0 10px 30px -18px rgba(18, 19, 23, .3) !important; }
+.links a, .nav-cur { font-size: 14px !important; font-weight: 450 !important; color: var(--g-mute) !important; border-radius: 999px !important; transition: background-color .25s var(--g-e), color .25s var(--g-e) !important; }
+.links a:hover { color: var(--g-ink) !important; background: var(--g-chip) !important; }
+html body .links a:is([aria-current], .on):not(#g-x) { background: var(--g-acc) !important; color: #fff !important; }
+.progress .fg { stroke: var(--g-acc) !important; } .progress .bg { stroke: var(--g-line-s) !important; }
+
+/* ---------- hero: centred title in a particle field, the screens on a teal stage, then the statement ---------- */
+.x-hero { background: #FFFFFF !important; position: relative; overflow: clip; padding-top: clamp(128px, 15vw, 200px) !important; padding-bottom: clamp(56px, 7vw, 104px) !important; }
+.g-field { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.x-hero > .g-field { height: min(100vh, 980px); -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.x-hero-in { position: relative; z-index: 1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; grid-template-areas: "eye eye" "h1 h1" "vis vis" "lead lead" "meta meta" !important; row-gap: clamp(28px, 3.4vw, 48px) !important; column-gap: clamp(32px, 5vw, 80px) !important; }
+.x-hero .x-eye-l { grid-area: eye; justify-self: center; background: #FFFFFF !important; border: 1px solid var(--g-line-s); border-radius: 999px !important; padding: 7px 14px 7px 10px !important; color: var(--g-ink) !important; box-shadow: 0 6px 18px -12px rgba(18, 19, 23, .3); }
+.x-hero .x-eye-l::before { width: 8px !important; height: 8px !important; border-radius: 50%; background: var(--g-acc) !important; }
+.x-hero .x-eye-l > span { color: var(--g-grey); }
+.x-hero .x-h1 { max-width: 12ch; margin-inline: auto !important; color: var(--g-ink) !important; }
+.x-hero .x-h1 .x-ind { color: var(--g-acc) !important; }
+/* the teal stage: rounded, a green glow rising from the bottom edge, a dash field inside, screens on top */
+.x-hero .x-hero-in > .x-hero-v { grid-area: vis !important; position: relative; width: 100%; min-height: clamp(380px, 46vw, 640px) !important; border-radius: clamp(20px, 2.6vw, 36px); overflow: hidden; isolation: isolate;
+  background: radial-gradient(52% 70% at 50% 112%, rgba(173, 211, 150, .55) 0, rgba(69, 118, 40, .38) 34%, rgba(21, 61, 61, 0) 70%), linear-gradient(180deg, var(--g-teal-d) 0%, var(--g-teal) 100%) !important;
+  transform-origin: 50% 0; scale: var(--g-hs, 1); }
+.x-hero-v > .g-field { z-index: 0; opacity: .9; }
+.x-hero-v .gx-stack { z-index: 1; inset: 6% 8% 0 !important; }
+.x-hero-v .gx-l img { box-shadow: 0 30px 60px -28px rgba(0, 0, 0, .6) !important; }
+.gx-t.t1, .gx-t.t2, .gx-t.t3 { background: rgba(255, 255, 255, .96) !important; color: var(--g-ink) !important; border-radius: 999px !important; border: 0 !important; box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .5) !important; }
+.gx-t::before { background: var(--g-acc) !important; border-radius: 50%; }
+.x-lead { grid-area: lead; max-width: none !important; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: clamp(32px, 6vw, 96px); align-items: end; padding-top: clamp(24px, 4vw, 64px); }
+.x-lead-h { margin: 0 !important; color: var(--g-ink) !important; max-width: 760px; }
+.x-lead-s { margin: 0 !important; font-size: 17.5px !important; line-height: 1.45 !important; max-width: 440px; }
+html.anim .x-lead-h .v-iw { color: #C4C6CB !important; transition: color .5s var(--g-e); }
+html.anim .x-lead-h .v-iw.on { color: var(--g-ink) !important; }
+.x-meta { border-top: 1px solid var(--g-line-s) !important; margin-top: clamp(16px, 2vw, 32px) !important; }
+.x-hero .x-meta > div + div { border-left: 1px solid var(--g-line) !important; }
+
+/* ---------- reach and the two clients: soft grey cards, Antigravity's product-card proportions ---------- */
+.x-hs { background: #FFFFFF !important; }
+.x-hs-g { border-top: 0 !important; gap: 12px !important; }
+.x-hs-reach { background: var(--g-teal) !important; border-radius: 28px !important; padding: clamp(24px, 2.6vw, 36px) !important; color: #fff; }
+.x-hs-reach :is(.x-hs-72, .x-hs-72 span, .x-hs-v) { color: #FFFFFF !important; }
+.x-hs-reach .x-hs-k { color: var(--g-lime) !important; }
+.x-hs-reach .x-hs-sub { color: rgba(255, 255, 255, .72) !important; }
+.x-hs-reach a { color: var(--g-lime) !important; }
+.x-hs-clients { border-left: 0 !important; padding: clamp(24px, 2.6vw, 36px) !important; background: var(--g-soft) !important; border-radius: 28px !important; }
+.x-hs-clients > .x-hs-k { padding-top: 0 !important; }
+.x-hs-c { padding: 8px 24px 0 0 !important; }
+.x-hs-c + .x-hs-c { border-left: 1px solid var(--g-line-s) !important; padding-left: 24px !important; }
+
+/* ---------- chapters: one white page; chapters part with a hairline and air ---------- */
+.x-s, .x-s.x-band, #how.x-band, #numbers.x-band { background: #FFFFFF !important; border-radius: 0 !important; box-shadow: none !important; border-top: 1px solid var(--g-line) !important; padding-top: clamp(96px, 10vw, 152px) !important; }
+/* the side rail: a grey number, the chapter as a chip, a ruled parts list with a green marker */
+.x-rn { font-size: 14px !important; font-weight: 450 !important; color: var(--g-grey) !important; }
+.x-rname { background: var(--g-chip) !important; border-radius: 999px !important; padding: 7px 14px 7px 11px !important; color: var(--g-ink) !important; }
+.x-rname::before { border-radius: 50%; background: var(--g-acc) !important; }
+.x-rix { border-left: 1px solid var(--g-line-s) !important; }
+.x-rix a { color: var(--g-grey) !important; transition: color .25s var(--g-e), translate .35s var(--g-e) !important; }
+.x-rix a:hover { color: var(--g-ink) !important; }
+.x-rix a.on { color: var(--g-ink) !important; translate: 4px 0; }
+.x-rix a::before { background: var(--g-acc) !important; border-radius: 2px; }
+.x-rix a b, .x-rix a > span:first-child { color: var(--g-grey) !important; }
+/* part labels: a round green letter, the name, the source as an outline pill */
+.x-bl { border-top: 1px solid var(--g-line) !important; color: var(--g-ink) !important; }
+.x-bl > span { background: var(--g-acc) !important; color: #fff !important; border-radius: 999px !important; min-width: 22px; height: 22px; display: inline-grid !important; place-items: center; padding: 0 7px !important; font-size: 12px !important; }
+.x-bl em, .x-bl small, .x-bl i { border-radius: 999px !important; border: 1px solid var(--g-line-s) !important; color: var(--g-mute) !important; padding: 4px 11px !important; }
+
+/* ---------- media stages: soft grey, 24px corners, a green glow from the top edge ---------- */
+.x-why, .x-prob-p, .x-panel, .x-read, .el-d, .x-fv { background: var(--g-glow), var(--g-soft) !important; border: 0 !important; box-shadow: none !important; border-radius: 28px !important; }
+.x-panel.x-white, .x-pf, .x-rf { background: #FFFFFF !important; border: 1px solid var(--g-line) !important; border-radius: 28px !important; box-shadow: 0 1px 0 rgba(18, 19, 23, .02), 0 24px 48px -36px rgba(18, 19, 23, .22) !important; }
+.x-prob-p { background: var(--g-soft) !important; }
+html.anim .x-pbig .v-iw, html.anim .x-reflect .v-iw { color: #C4C6CB !important; }
+html.anim .x-pbig .v-iw.on, html.anim .x-reflect .v-iw.on { color: var(--g-ink) !important; }
+html.anim .x-pbig .vf-em .v-iw.on, html.anim .x-pbig .v-iw.on.vf-em { color: var(--g-acc) !important; }
+/* screenshots inside stages: hairline frame and a long, soft shadow */
+:is(.x-why, .x-panel, .x-pf, .x-rf, .x-fv, .x-cmp) img:not(.gx-l img) { border-radius: 12px; }
+.ed-pins li > span:first-child, .ed-pins li:nth-child(n) > span:first-child, .x-why .pin { background: var(--g-acc) !important; color: #fff !important; border-radius: 999px !important; box-shadow: 0 0 0 4px rgba(69, 118, 40, .18) !important; }
+
+/* ---------- the problem ---------- */
+.x-p3 li a > span::before, .x-p3 li:nth-child(n) a > span::before { border-radius: 50%; background: var(--g-acc) !important; }
+.x-p3 li:nth-child(n) em { color: var(--g-acc) !important; }
+/* how might we: Antigravity's dark stage, in portal teal, with the dash field */
+.x-hmw2 { position: relative; overflow: hidden; isolation: isolate; border-radius: 32px !important; padding: clamp(64px, 8vw, 128px) clamp(24px, 5vw, 80px) !important;
+  background: radial-gradient(50% 80% at 50% 120%, rgba(173, 211, 150, .4) 0, rgba(69, 118, 40, .25) 36%, rgba(21, 61, 61, 0) 72%), linear-gradient(180deg, var(--g-teal-d), var(--g-teal)) !important; }
+.x-hmw2 > :not(.g-field) { position: relative; z-index: 1; }
+.x-hmw2 .x-eye { color: var(--g-lime) !important; }
+.x-hmw2 .x-eye::before { background: var(--g-lime) !important; }
+.x-hmw2 > p:last-child { color: #FFFFFF !important; }
+.x-appr { border-top: 1px solid var(--g-line) !important; }
+
+/* ---------- the how: chips for tabs (Antigravity's filter chips), the requirement map on a stage ---------- */
+.ed-tabs-l { background: transparent !important; gap: 8px !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; }
+.ed-tabs-l [role=tab] { border-radius: 999px !important; background: var(--g-chip) !important; color: var(--g-mute) !important; border: 0 !important; box-shadow: none !important; transition: background-color .3s var(--g-e), color .3s var(--g-e), scale .2s var(--g-e) !important; }
+.ed-tabs-l [role=tab]:hover { background: var(--g-chip-h) !important; color: var(--g-ink) !important; }
+.ed-tabs-l [role=tab][aria-selected=true] { background: var(--g-teal) !important; color: #FFFFFF !important; }
+.ed-tabs-l [role=tab][aria-selected=true] * { color: #FFFFFF !important; }
+.ed-tabs-l [role=tab][aria-selected=true] span, #finds-t0[aria-selected=true] span, #finds-t1[aria-selected=true] span, #finds-t2[aria-selected=true] span, #decs-t0[aria-selected=true] span, #decs-t1[aria-selected=true] span, #decs-t2[aria-selected=true] span, #decs-t3[aria-selected=true] span { color: var(--g-lime) !important; }
+.ed-tabs-l [role=tab]:active { scale: .97; }
+.ed-tabs-l::after, .ed-tabs-l .ed-ind { display: none !important; }
+.el-n, .el-row .el-n:nth-child(n), .el-n.el-p { background: #FFFFFF !important; border: 1px solid var(--g-line) !important; border-radius: 18px !important; box-shadow: 0 18px 36px -28px rgba(18, 19, 23, .35) !important; }
+.el-row .el-n:nth-child(n) small::before, .el-n.el-p small::before { border-radius: 50%; background: var(--g-acc) !important; }
+.el-e i, .el-drops i, .el-v i { background: var(--g-acc) !important; border-color: var(--g-acc) !important; opacity: .5; }
+.el-e em { color: var(--g-acc-d) !important; }
+.x-req li > span { color: var(--g-grey) !important; }
+.x-req li:nth-child(n) em { background: var(--g-tint) !important; color: var(--g-acc-d) !important; border-radius: 999px !important; padding: 4px 11px !important; }
+.x-req li:nth-child(5) em { background: var(--g-chip) !important; color: var(--g-mute) !important; }
+
+/* ---------- the design: steppers, arrows, decision pills ---------- */
+.x-pf-ar { width: 40px !important; height: 40px !important; border-radius: 50% !important; background: var(--g-chip) !important; color: var(--g-ink) !important; border: 0 !important; box-shadow: none !important; transition: background-color .25s var(--g-e), scale .2s var(--g-e) !important; }
+.x-pf-ar:hover { background: var(--g-chip-h) !important; }
+.x-pf-ar.x-pf-next { background: var(--g-ink) !important; color: #FFFFFF !important; }
+.x-pf-ar.x-pf-next:hover { background: var(--g-acc) !important; }
+.x-pf-ar :is(svg, path) { stroke: currentColor !important; }
+.x-pf-ar:active, .x-zbtn:active, .x-fl-play:active, .x-cmp-c:active, .x-gal-o:active { scale: .95; }
+.x-pf-steps li.on .x-pf-s span, .x-rn-ix li.on .x-rn-s i, .x-pf-steps li.on .x-pf-s i { background: var(--g-acc) !important; border-color: var(--g-acc) !important; }
+.ed-dec2-k, #decs-p0 .ed-dec2-k, #decs-p1 .ed-dec2-k, #decs-p2 .ed-dec2-k, #decs-p3 .ed-dec2-k { background: var(--g-tint) !important; color: var(--g-acc-d) !important; border-radius: 999px !important; }
+.ed-st, .ed-tag { border-radius: 999px !important; }
+.x-zbtn, .x-fl-play, .x-gal-o, .x-cmp-c { border-radius: 999px !important; background: var(--g-ink) !important; color: #FFFFFF !important; border: 0 !important; transition: background-color .25s var(--g-e), scale .2s var(--g-e) !important; }
+.x-zbtn:hover, .x-fl-play:hover, .x-gal-o:hover, .x-cmp-c:hover { background: var(--g-acc) !important; }
+.x-zbtn *, .x-fl-play *, .x-gal-o *, .x-cmp-c * { color: inherit !important; }
+
+/* ---------- numbers ---------- */
+.gx-reach { border-top: 2px solid var(--g-acc) !important; }
+.x-co3 { padding-top: 32px !important; }
+.x-read { border-radius: 28px !important; }
+
+/* ---------- learnt: four tall cards, portal colours only ---------- */
+.x-ls { gap: 14px !important; }
+.x-ls li.x-card { min-height: 380px; border-radius: 28px !important; padding: 28px !important; transition: translate .5s var(--g-e), box-shadow .5s var(--g-e) !important; }
+.x-ls li.x-card:hover { translate: 0 -6px; box-shadow: 0 30px 50px -36px rgba(18, 19, 23, .45) !important; }
+.x-ls li:nth-child(1) { background: var(--g-acc) !important; }
+.x-ls li:nth-child(2) { background: var(--g-teal) !important; } .x-ls li:nth-child(2) > span { color: var(--g-lime) !important; }
+.x-ls li:nth-child(3) { background: var(--g-soft) !important; border-color: transparent !important; } .x-ls li:nth-child(3) > span { color: var(--g-grey) !important; }
+.x-ls li:nth-child(4) { background: var(--g-tint) !important; } .x-ls li:nth-child(4) > span { color: var(--g-acc-d) !important; }
+html body .x-ls li:is(:nth-child(3), :nth-child(4)) p:not(#g-x) { color: var(--g-mute) !important; }
+html body .x-ls li:nth-child(1) p:not(#g-x) { color: rgba(255, 255, 255, .84) !important; }
+html body .x-ls li:nth-child(2) p:not(#g-x) { color: rgba(255, 255, 255, .74) !important; }
+@media (prefers-reduced-motion: reduce) { .x-ls li.x-card:hover { translate: none; } }
+.ed-foot a { color: var(--g-acc) !important; }
+
+/* ---------- the sign-off: Antigravity's giant wordmark, its last letters lifted ---------- */
+.p-mark { color: var(--g-ink) !important; -webkit-text-stroke: 0 !important; font-weight: 450 !important; letter-spacing: -0.05em !important; font-size: var(--g-fs, clamp(48px, 10vw, 168px)) !important; line-height: 1 !important; padding-top: .3em; overflow: visible !important; white-space: nowrap; margin-top: clamp(80px, 10vw, 160px) !important; }
+.p-mark > span { display: inline-block; }
+.p-mark > .g-up { translate: 0 calc(var(--g-k, 1) * var(--g-u, 0) * -1em); transition: translate .2s linear; }
+
+/* ---------- motion: Antigravity's soft arrivals (blur + rise for text, scale-in for stages) ---------- */
+html.anim .m-up { filter: blur(6px); translate: 0 20px; transition: opacity .7s var(--g-e), translate .9s var(--g-e), filter .8s var(--g-e) !important; transition-delay: calc(var(--md, 0) * 70ms) !important; }
+html.anim .m-up.m-in { filter: none; translate: none; }
+html.anim .m-clip { clip-path: none !important; opacity: 0; scale: .94; translate: 0 40px; transform-origin: 50% 0; transition: opacity .7s var(--g-e), scale 1.1s var(--g-e), translate 1.1s var(--g-e) !important; }
+html.anim .m-clip.m-in { opacity: 1; scale: 1; translate: none; }
+html.anim .m-h1 .ln > span { transition: translate 1s var(--g-e), filter 1s var(--g-e) !important; filter: blur(8px); }
+html.anim .m-h1.m-go .ln > span { filter: none; }
+html.anim .g-blur { opacity: 0; filter: blur(10px); translate: 0 18px; transition: opacity .8s var(--g-e), filter .9s var(--g-e), translate 1s var(--g-e); transition-delay: calc(var(--gw, 0) * 40ms); }
+html.anim .g-in .g-blur, html.anim .g-blur.g-in { opacity: 1; filter: none; translate: none; }
+html:not(.anim) .x-hero-v { scale: 1 !important; }
+
+@media (max-width: 900px) {
+  .x-hero-in { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: "eye" "h1" "vis" "lead" "meta" !important; }
+  .x-hero .x-h1 { text-align: center; justify-self: center; } .x-hero .x-eye-l { justify-self: center; }
+  .x-lead { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .x-hs-c + .x-hs-c { border-left: 0 !important; padding-left: 0 !important; border-top: 1px solid var(--g-line-s) !important; padding-top: 16px !important; }
+}
+@media (max-width: 600px) {
+  .x-hero .x-hero-in > .x-hero-v { min-height: 320px !important; }
+  .x-hero-v .gx-stack { inset: 8% 4% 0 !important; }
+  .x-why, .x-prob-p, .x-panel, .x-read, .el-d, .x-fv, .x-pf, .x-rf, .x-hs-reach, .x-hs-clients { border-radius: 20px !important; }
+  .x-hmw2 { border-radius: 24px !important; }
+  .x-ls li.x-card { min-height: 0; border-radius: 20px !important; }
+  .ed-tabs-l { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; }
+}

@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* Activate `dark:` utilities whenever a `.dark` ancestor is present */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-primary: #5A7247;
+  --color-brand-primary-light: #F2F5EF;
+  --color-brand-ink: #1A1D1A;
+  --color-brand-paper: #FFFFFF;
+  --color-brand-muted: #8B9485;
+  --color-brand-surface: #F9FAF9;
+  --color-brand-border: #E8ECE5;
+  /* Always-dark brand surface (nav, dark headers, splash) — does not flip */
+  --color-brand-onyx: #1A1D1A;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Poppins', system-ui, sans-serif;
+}
+
+/* Dark mode: flip the semantic tokens. brand-onyx intentionally stays dark. */
+.dark {
+  --color-brand-primary: #9DB587;
+  --color-brand-primary-light: #232B20;
+  --color-brand-ink: #F3F5F7;
+  --color-brand-paper: #1C1F24;
+  --color-brand-muted: #9BA1AA;
+  --color-brand-surface: #121418;
+  --color-brand-border: #2C313A;
+}
+
+body {
+  background-color: #F0F2F5;
+  color: var(--color-brand-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.phone-container {
+  background-color: var(--color-brand-paper);
+  border: 11px solid #0c0d0f;
+  border-radius: 46px;
+  box-shadow:
+    0 0 0 1.5px rgba(0, 0, 0, 0.55),
+    0 40px 80px -24px rgba(23, 33, 18, 0.45),
+    0 8px 24px -12px rgba(0, 0, 0, 0.35);
+}
+
+.elevation-1 { box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.04), 0px 1px 2px rgba(0, 0, 0, 0.02); }
+.elevation-2 { box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.08), 0px 2px 4px rgba(0, 0, 0, 0.04); }
+.elevation-3 { box-shadow: 0px 10px 24px rgba(0, 0, 0, 0.1), 0px 4px 8px rgba(0, 0, 0, 0.05); }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+

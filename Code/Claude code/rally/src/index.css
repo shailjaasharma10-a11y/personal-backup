@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-green: #5B6B45;
+  --color-brand-green-dark: #4A5738;
+  --color-brand-green-light: #7C8C5A;
+  --color-brand-lime: #C4D6A0;
+  --color-brand-sand: #EDE9DE;
+  --color-brand-cream: #F6F5F0;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* --- Glassmorphism --- */
+.glass {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.glass-soft {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.glass-green {
+  background: rgba(91, 107, 69, 0.12);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(91, 107, 69, 0.18);
+}
+
+.glass-dark {
+  background: rgba(74, 87, 56, 0.45);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.glass-tile {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* --- Dark mode --- */
+@custom-variant dark (&:where(.dark, .dark *));
+
+.dark {
+  --color-brand-cream: #14180F;
+  --color-brand-sand: #1E2318;
+  color-scheme: dark;
+}
+
+/* Surfaces - Enhanced glassmorphism for dark mode */
+.dark .glass,
+.dark .glass-soft {
+  background: rgba(20, 24, 15, 0.5);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-color: rgba(196, 214, 160, 0.08);
+}
+
+.dark .glass-green {
+  background: rgba(91, 107, 69, 0.15);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-color: rgba(196, 214, 160, 0.18);
+}
+
+.dark .glass-tile {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border-color: rgba(196, 214, 160, 0.12);
+}
+
+.dark .glass-dark {
+  background: rgba(26, 29, 20, 0.6);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border-color: rgba(196, 214, 160, 0.12);
+}
+
+/* Text */
+.dark .text-gray-900 { color: #ECEBE4; }
+.dark .text-gray-800 { color: #DBD9CF; }
+.dark .text-gray-700 { color: #C7C4B8; }
+.dark .text-gray-600 { color: #ABA89A; }
+.dark .text-gray-500 { color: #98957F; }
+.dark .text-gray-400 { color: #82806F; }
+.dark .text-gray-300 { color: #6B6959; }
+
+/* Neutral fills */
+.dark .bg-gray-50 { background-color: #14180F; }
+.dark .bg-gray-100 { background-color: #24291C; }
+
+/* Green gradient utilities for dark mode */
+.dark .gradient-green-hero {
+  background: linear-gradient(135deg, rgba(91, 107, 69, 0.3) 0%, rgba(74, 87, 56, 0.15) 100%);
+}
+
+/* Hairline borders */
+.dark .border-black\/5 { border-color: rgba(255, 255, 255, 0.07); }

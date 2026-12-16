@@ -1,0 +1,2 @@
+const hid=[...document.querySelectorAll('main *')].filter(e=>{const s=getComputedStyle(e);return e.innerText&&e.innerText.trim()&&parseFloat(s.opacity)<.5&&e.getBoundingClientRect().height>0&&!e.closest('[hidden],[aria-hidden=true],[role=tabpanel][hidden]')}).map(e=>e.className.toString().slice(0,30));
+return 'anim class: '+document.documentElement.classList.contains('anim')+' | faded text blocks: '+hid.length+' '+hid.slice(0,5).join(',')+' | fields: '+document.querySelectorAll('.g-field').length+' | hero scale: '+getComputedStyle(document.querySelector('.x-hero-v')).scale;
