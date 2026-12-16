@@ -1,0 +1,11 @@
+/* v115 · the Stageshow demos inside the decision tabs. The page's own type rules carry ID weight, so the demos
+   get the portal's Rubik back here (boosted). */
+.ss-stage, .ss-stage :is(h1, h2, h3, h4, h5, p, span, a, button, li, b, em, i, small, strong, dd, dt, div, label) { font-family: "Rubik", ui-sans-serif, system-ui, sans-serif; }
+.ss-stage :is(b, strong) { font-weight: 500; }
+.ss-stage p { text-wrap: wrap; }
+.pd-slot { margin: 0 0 clamp(1.4rem, 3vw, 2rem); }
+.pd-cap span { font-family: var(--d-mono); }
+.pd-replay { font-family: var(--d-sans); }
+.pd-slot { max-width: 760px; }
+.ss-stage { overflow: hidden; }
+.ss-stage :is(b, span, em) * { font-size: inherit; }

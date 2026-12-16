@@ -1,0 +1,12 @@
+const fs=require('fs');const [port,url,pre]=process.argv.slice(2);
+fetch(`http://127.0.0.1:${port}/json`).then(r=>r.json()).then(l=>{const t=l.find(x=>x.type==='page');const ws=new WebSocket(t.webSocketDebuggerUrl);let id=0;
+const send=(m,p)=>new Promise(res=>{const i=++id;const h=e=>{const d=JSON.parse(e.data);if(d.id===i){ws.removeEventListener('message',h);res(d.result)}};ws.addEventListener('message',h);ws.send(JSON.stringify({id:i,method:m,params:p}))});const W=ms=>new Promise(r=>setTimeout(r,ms));
+ws.onopen=async()=>{const ev=async e=>(await send('Runtime.evaluate',{expression:e,returnByValue:true})).result?.value;
+ await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});await send('Page.navigate',{url});await W(6000);
+ const shot=async n=>{const s=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(`${pre}-${n}.png`,Buffer.from(s.data,'base64'))};
+ await ev(`(()=>{const y=document.querySelector('#trans').getBoundingClientRect().top+scrollY-120;window.__lenis?window.__lenis.scrollTo(y,{immediate:true,force:true}):scrollTo(0,y)})()`);await W(1500);
+ await ev(`document.querySelector('#trans-t1').click()`);await W(800);await shot('ch3');
+ console.log('sliders in ch3',await ev(`document.querySelectorAll('#trans .x-cmp,#trans .ed-ba').length`),'links',await ev(`[...document.querySelectorAll('#trans .x-tr-go')].map(a=>a.getAttribute('href')).join(' ')`));
+ await ev(`document.querySelector('#trans-p1 .x-tr-go').click()`);await W(2500);
+ console.log('design tab',await ev(`document.querySelector('#decs').dataset.i`),'d2 top',await ev(`Math.round(document.querySelector('#d2').getBoundingClientRect().top)`));await shot('d2');
+ console.log('design sliders',await ev(`document.querySelectorAll('#decs .x-cmp').length`));process.exit()}});

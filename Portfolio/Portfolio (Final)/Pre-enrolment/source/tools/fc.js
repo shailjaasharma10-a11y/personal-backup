@@ -1,0 +1,18 @@
+const fs=require('fs');const [port,url,pre,mob]=process.argv.slice(2);
+fetch(`http://127.0.0.1:${port}/json`).then(r=>r.json()).then(l=>{const t=l.find(x=>x.type==='page');const ws=new WebSocket(t.webSocketDebuggerUrl);let id=0;const errs=[];
+ws.addEventListener('message',e=>{const d=JSON.parse(e.data);if(d.method==='Runtime.exceptionThrown')errs.push(d.params.exceptionDetails.exception?.description)});
+const send=(m,p)=>new Promise(res=>{const i=++id;const h=e=>{const d=JSON.parse(e.data);if(d.id===i){ws.removeEventListener('message',h);res(d.result)}};ws.addEventListener('message',h);ws.send(JSON.stringify({id:i,method:m,params:p}))});const W=ms=>new Promise(r=>setTimeout(r,ms));
+ws.onopen=async()=>{await send('Runtime.enable');const ev=async e=>(await send('Runtime.evaluate',{expression:e,returnByValue:true})).result?.value;
+ await send('Emulation.setDeviceMetricsOverride',{width:mob?390:1440,height:mob?844:900,deviceScaleFactor:1,mobile:!!mob});await send('Page.navigate',{url});await W(6000);
+ const shot=async n=>{const s=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(`${pre}-${n}.png`,Buffer.from(s.data,'base64'))};
+ const go=async(sel,off=90)=>{await ev(`(()=>{const y=document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect().top+scrollY-${off};window.__lenis?window.__lenis.scrollTo(y,{immediate:true,force:true}):scrollTo(0,y)})()`);await W(1200)};
+ const on=`[...document.querySelectorAll('.x-fc-r')].findIndex(r=>r.classList.contains('on'))`;
+ console.log('parts',await ev(`[...document.querySelectorAll('#process .x-bl')].map(b=>b.id+':'+b.textContent).join(' | ')`));
+ await go('#process');await shot('head');await go('#process-b0');console.log('fc on t0',await ev(on));await W(4000);console.log('fc on t4',await ev(on));await shot('fc');
+ await ev(`document.querySelector('.x-fc-r[data-k="2"] .x-fc-n.f').click()`);await W(5000);console.log('after click (stays 2)',await ev(on),await ev(`document.querySelector('.x-fc + .x-pp, .x-fc .x-pp')?.textContent`));await shot('fc2');
+ await go('#process-b1');const ron=`[...document.querySelectorAll('.x-rx-r')].findIndex(r=>r.classList.contains('on'))`;console.log('rx on',await ev(ron));await W(5600);console.log('rx on later',await ev(ron));await shot('rx');
+ await ev(`document.querySelector('.x-rx-r[data-k="5"] .x-rx-t').click()`);await W(700);console.log('rx click 5',await ev(ron),await ev(`document.querySelector('.x-rx-sh.on').dataset.k`));await shot('rx5');
+ await go('#process-b2');await shot('iter');
+ await go('#process-b0');await ev(`document.querySelector('.x-fc-r[data-k="2"] [data-go]').click()`);await W(2500);console.log('proto step',await ev(`document.querySelector('#tportal .p-card.on')?.textContent`));
+ console.log('process height',await ev(`Math.round(document.querySelector('#process').offsetHeight)`),'overflow',await ev(`document.documentElement.scrollWidth>innerWidth`));
+ console.log('errors',errs.length?errs.join('\n'):'none');process.exit()}});

@@ -1,0 +1,41 @@
+/* ===================================================================================================
+   v74 · motion and interaction only. Nothing here changes layout, colour or type at rest: every rule is a
+   reveal state or a transition. Rauno for motion grammar, Genie for the ink reveal.
+   =================================================================================================== */
+:root { --v-e: cubic-bezier(.22, 1, .36, 1); }
+
+/* headlines rise line by line out of a mask */
+html.anim .v-split .v-w { display: inline-block; overflow: clip; vertical-align: baseline; padding-bottom: .12em; margin-bottom: -.12em; }
+html.anim .v-split .v-w > span { display: inline-block; translate: 0 112%; transition: translate .85s var(--v-e); transition-delay: calc(var(--l, 0) * 85ms); }
+html.anim .v-split.v-go .v-w > span { translate: none; }
+
+/* section numbers roll up */
+html.anim .x-rail .x-rn .v-roll { display: inline-block; overflow: clip; vertical-align: top; }
+html.anim .x-rail .x-rn .v-roll > span { display: inline-block; translate: 0 105%; transition: translate .9s var(--v-e); }
+html.anim .x-rail .x-rn.v-go .v-roll > span { translate: none; }
+
+/* ink: words darken as the statement crosses the viewport */
+html.anim .v-inking .v-iw { color: rgba(21, 61, 61, .3); transition: color .35s ease-out; }
+html.anim .v-inking .v-iw.on { color: inherit; }
+html.anim .x-band .v-inking .v-iw { color: rgba(255, 255, 255, .35); }
+html.anim .x-band .v-inking .v-iw.on { color: inherit; }
+
+/* screenshots open from a clipped frame */
+html.anim .v-clip { clip-path: inset(7% 5% 7% 5% round 24px); transition: clip-path 1.15s var(--v-e); }
+html.anim .v-clip.v-in { clip-path: inset(0 0 0 0 round 0); }
+html.anim .v-clip.v-done { clip-path: none; transition: none; }
+
+/* hero stats: the existing dividers draw in */
+@media (min-width: 901px) {
+  html.anim .v-hs .x-hs-clients, html.anim .v-hs .x-hs-c + .x-hs-c { position: relative; border-left-color: transparent; }
+  html.anim .v-hs .x-hs-clients::before, html.anim .v-hs .x-hs-c + .x-hs-c::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 1px; background: var(--hair); transform: scaleY(0); transform-origin: 50% 0; transition: transform 1s var(--v-e) .15s; }
+  html.anim .v-hs .x-hs-c + .x-hs-c::before { transition-delay: .45s; }
+  html.anim .v-hs.v-on .x-hs-clients::before, html.anim .v-hs.v-on .x-hs-c + .x-hs-c::before { transform: none; }
+}
+
+/* reduced motion: everything in place, nothing moves */
+@media (prefers-reduced-motion: reduce) {
+  .v-split .v-w > span, .x-rail .x-rn .v-roll > span { translate: none !important; transition: none !important; }
+  .v-inking .v-iw { color: inherit !important; }
+  .v-clip { clip-path: none !important; }
+}

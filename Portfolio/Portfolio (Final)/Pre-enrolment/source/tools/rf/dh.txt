@@ -1,0 +1,123 @@
+H 8608
+P Delight 56px/72.8px w600 ls-0.56px rgb(236, 237, 240) :: Hey,I’mDrew
+A Delight 17px/26.35px w600 ls0.68px rgb(15, 17, 20) :: Skip to content
+P Delight 17px/26.35px w600 ls0.68px rgb(236, 237, 240) :: Drew Hansen
+BUTTON Delight 15px/23.25px w550 lsnormal rgb(236, 237, 240) :: Let’s work togetherLet’s chat
+A Delight 15px/23.25px w550 ls0.68px rgb(236, 237, 240) :: Email
+H1 Delight 137.6px/129.344px w600 ls-4.128px rgb(236, 237, 240) :: I sweat the details so you don’t have to.
+P Delight 22px/31.9px w400 ls0.68px rgb(164, 167, 174) :: I'm a senior product designer currently changing the digital
+A Delight 22px/31.9px w400 ls0.68px rgb(255, 58, 120) :: Ibotta (opens in a new tab)
+H2 Delight 25.5px/39.525px w600 ls0.68px rgb(236, 237, 240) :: Selected work
+A Delight 17px/26.35px w400 ls0.68px rgb(236, 237, 240) :: var e=matchMedia(`(prefers-reduced-motion: reduce)`).matches
+P Delight 14px/21.7px w600 ls0.68px rgba(255, 255, 255, 0.82) :: Sam's Club
+H3 Delight 40px/42px w650 ls-0.2px rgb(236, 237, 240) :: Annual Inventory
+P Delight 17px/26.35px w400 ls0.68px rgba(255, 255, 255, 0.9) :: A 40-year-old pen-and-paper count, replaced with a custom mo
+H2 Delight 95.2px/93.296px w600 ls-1.428px rgb(236, 237, 240) :: Experience
+P Delight 14px/21.7px w400 ls0.68px rgb(128, 132, 140) :: Jun 2026 – Present
+H3 Delight 29.12px/33.488px w600 ls-0.1456px rgb(236, 237, 240) :: Ibotta
+P Delight 17px/26.35px w400 ls0.68px rgb(164, 167, 174) :: Senior Product Designer
+P Delight 15px/24px w400 ls0.68px rgb(128, 132, 140) :: Leading the implementation of the Campaign Designer MVP, an 
+P Delight 17px/26.35px w400 ls0.68px rgba(255, 255, 255, 0.6) :: Companies I've designed for: Ibotta, Sam's Club, Tinder, The
+H3 Delight 23.36px/26.864px w600 ls-0.1168px rgb(236, 237, 240) :: Modernizing legacy products
+H3 Delight 42.24px/44.352px w600 ls-0.6336px rgb(236, 237, 240) :: How I work, in a perfect world
+P Delight 22px/31.9px w400 ls0.68px rgb(236, 237, 240) :: If you want a cerebral overthinker who’s still workshopping 
+H2 Delight 131.2px/128.576px w600 ls-1.968px rgb(236, 237, 240) :: Let’s work together.
+A Delight 17px/26.35px w550 ls0.68px rgb(15, 17, 20) :: hello@drewhansen.design
+A Delight 17px/26.35px w550 ls0.68px rgb(236, 237, 240) :: LinkedIn (opens in a new tab)
+P Delight 15px/23.25px w400 ls0.68px rgb(128, 132, 140) :: © 2026 Drew Hansen · Denver, CO
+rgb(26, 29, 34)
+0 animated; text: Skip to content
+
+Drew Hansen
+
+Let’s work together
+I sweat the details so you don’t have to.
+
+I'm a senior product designer currently changing the digital coupon game at 
+Ibotta (opens in a new tab)
+. For over a decade I've designed new products, modernized legacy ones, and everything in between.
+
+Selected work
+
+Sam's Club
+
+Annual Inventory
+
+A 40-year-old pen-and-paper count, replaced with a custom mobile app that syncs with existing inventory software.
+
+~7M
+pages of paper replaced
+$335k
+projected yearly savings
+4 weeks
+faster precounts
+304k
+manual tasks removed
+
+Tinder
+
+Let’s Meet
+
+Date ideas you can actually say yes to: a feed of nearby plans that turns matches into meetups.
+
+The North Face
+
+thenorthface.com refresh
+
+A premium brand refresh backed by a 1,200-symbol atomic design system, validated with 1,000+ users and blind perception tests.
+
+JumpCloud
+
+Admin Mobile
+
+The first native app for a desktop-only IT platform, so admins can handle urgent tasks, like unlocking a locked-out user, from anywhere.
+
+Experience
+
+Jun 2026 – Present
+
+Ibotta
+
+Senior Product Designer
+
+Leading the implementation of the Campaign Designer MVP, an internal tool customer partners use to build campaign proposals that win business with clients. Also designing revenue tools for the Ibotta Performance Network (IPN) that streamline the workflows existing clients rely on.
+
+Jan 2024 – Mar 2026
+
+Sam's Club
+
+Senior UX Designer (contract)
+
+Led the design strategy to replace a 40-year-old point-of-sale platform with a modern mobile experience built on the Blue Steel design system. Modernized Annual Inventory and created new workflows for the Tire & Battery Center.
+
+Dec 2022 – Sep 2023
+
+Tinder
+
+Senior Product Designer (contract)
+
+Native mobile experiences for Discovery and Explore, A/B-tested creative for the Explore homepage, prototyped interactions for the Sparks brand refresh, and conceptualized Let’s Meet.
+
+Aug 2021 – Nov 2022
+
+JumpCloud
+
+Senior UX Designer
+
+Co-built and scaled the Stratus Design System, led platform-wide consistency and accessibility initiatives, and designed the first native mobile app for the admin portal.
+
+Jun 2020 – Jul 2021
+
+VF Corporation
+
+Senior UX Designer
+
+Led the end-to-end redesign of thenorthface.com and maintained a white-labeled design system with swappable tokens used by The North Face, Vans and Timberland.
+
+Jan 2017 – Mar 2020
+
+Athlinks (Life Time Fitness)
+
+Senior UX Designer
+
+Owned end-to-end design for the Athlinks mobile app, website and middleware a

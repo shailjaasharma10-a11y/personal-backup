@@ -1,0 +1,8 @@
+/* v94 · v85 layout in the v92 colour theme and type (Tanvi Gera reference) */
+/* title in sentence case, as in the reference; Portal stays indigo */
+.x-h1 { text-transform: none !important; font-variation-settings: normal !important; }
+/* hero callouts: ink pills with a white label, indigo on hover */
+.gx-t { background: var(--t-ink) !important; color: #fff !important; box-shadow: 0 10px 24px -14px rgba(12, 12, 14, .5) !important; }
+.gx-t:hover, .gx-t.lit { background: var(--t-acc) !important; color: #fff !important; }
+.gx-t i, .gx-t::before { background: var(--t-acc) !important; }
+.gx-t:hover i, .gx-t.lit i { background: #fff !important; }

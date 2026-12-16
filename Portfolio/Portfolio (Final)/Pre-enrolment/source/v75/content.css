@@ -1,0 +1,18 @@
+/* v75 · content restructure: spacing and colour for existing components in their new places.
+   No new visual language: existing tokens, type and components only. */
+
+/* 02 · the three audit findings, stacked in one white panel */
+.x-finds .ed-find + .ed-find { margin-top: clamp(28px, 3vw, 44px); padding-top: clamp(28px, 3vw, 44px); border-top: 1px solid var(--hair); }
+.x-fh { margin: 0 0 16px; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; color: var(--teal); }
+.x-fh span { margin-right: 10px; font-weight: 600; color: var(--green); }
+
+/* 04 · each decision: four short answers in a two-by-two grid, then the original and the redesign */
+.x-dec .ed-dec2-g dl { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.x-dec .ed-dec2 small { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
+.x-dec + .x-bl { margin-top: clamp(40px, 5vw, 64px); }
+@media (max-width: 720px) { .x-dec .ed-dec2-g dl { grid-template-columns: 1fr !important; } }
+
+/* 06 · learnings and the closing line now sit on the evidence band */
+.x-band .x-reflect { color: #fff; }
+.x-band .ed-foot { border-color: rgba(255, 255, 255, .18); color: rgba(255, 255, 255, .7); }
+.x-band .ed-foot a { color: #fff; }

@@ -1,0 +1,715 @@
+<title>Utilisation Redesign</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:opsz,wght@14..32,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: portfolio system (paper + forest + coral, Archivo condensed caps); numbered rail per section, screens carry the story */
+:root {
+  --paper: #FAF7F2; --bg-2: #F2ECE2; --panel: #FFFFFF; --line: rgba(21,25,24,.12);
+  --forest: #153D3D; --forest-2: #1E4A4A; --mint: #B9DBA4; --coral: #C64B2F; --sun: #F2CC5B;
+  --ink: #151918; --body: #3F4B4A; --muted: #6E7877;
+  --app-ink: #1E2730; --app-body: #4A5560; --app-muted: #77818B; --app-line: #E5E9EE; --app-grey: #F3F5F7; --app-blue: #1F5FD1;
+  --ok: #2E7D4F; --ok-bg: #E3F2E8; --warn: #9A6410; --warn-bg: #FBEFD6; --stop: #B42318; --stop-bg: #FBE4E1; --info: #3A5A9A; --info-bg: #E4EAF6;
+  --display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --ease: cubic-bezier(.22,1,.36,1);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--body); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3, h4 { font-family: var(--display); color: var(--ink); margin: 0; letter-spacing: -0.03em; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1280px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 700px) { .wrap { padding-left: max(clamp(20px, 4.4vw, 64px), env(safe-area-inset-left, 0px)); padding-right: max(clamp(20px, 4.4vw, 64px), env(safe-area-inset-right, 0px)); } }
+.k { font: 600 12px/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.k::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; vertical-align: 1px; background: var(--coral); }
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- hero ---------- */
+.hero { background: var(--forest); color: #DCE8E3; position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 64px 64px; pointer-events: none; }
+.hero .wrap { position: relative; padding-block: clamp(56px, 9vw, 112px) 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 40px; align-items: end; }
+.hero .mono { color: rgba(220,232,227,.7); }
+.hero h1 { color: var(--paper); font-weight: 800; font-stretch: 86%; text-transform: uppercase; font-size: clamp(2.9rem, 7.2vw, 6.6rem); line-height: .9; letter-spacing: -0.035em; margin-top: 18px; }
+.hero h1 span { display: block; color: var(--mint); }
+.hero .lede { margin-top: 28px; font: 600 clamp(1.25rem, 2.2vw, 1.6rem)/1.3 var(--sans); color: var(--paper); max-width: 22ch; letter-spacing: -0.01em; }
+.hero .lede + p { margin-top: 12px; max-width: 46ch; color: rgba(220,232,227,.78); font-size: 16px; }
+.hero-art { position: relative; display: flex; justify-content: center; align-self: end; margin-bottom: -60px; min-height: 420px; }
+.tag { position: absolute; z-index: 2; background: var(--paper); color: var(--ink); font: 600 13px/1 var(--sans); padding: 11px 16px; border-radius: 999px; box-shadow: 0 10px 30px -10px rgba(0,0,0,.45); white-space: nowrap; }
+.tag.t1 { left: 0; top: 30px; transform: rotate(-7deg); }
+.tag.t2 { right: 0; top: 250px; transform: rotate(6deg); }
+.tag.t3 { left: 18px; top: 360px; transform: rotate(4deg); background: var(--sun); }
+.meta { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,.14); margin-top: 72px; }
+.meta div { padding: 18px 18px 26px 0; display: grid; gap: 6px; font-size: 14px; color: var(--paper); align-content: start; }
+.meta div + div { padding-left: 18px; border-left: 1px solid rgba(255,255,255,.14); }
+.meta .mono { font-size: 11px; }
+.ph { color: var(--sun); }
+
+/* ---------- scope strip ---------- */
+.scope { border-bottom: 1px solid var(--line); background: var(--paper); position: relative; z-index: 1; }
+.scope .wrap { display: grid; grid-template-columns: 1.1fr repeat(4, minmax(0, 1fr)); gap: 0; padding-block: 44px; }
+.scope .intro { padding-right: 24px; display: grid; gap: 10px; align-content: start; }
+.scope .intro p { font-size: 14px; color: var(--muted); }
+.stat { padding: 0 22px; border-left: 1px solid var(--line); display: grid; gap: 6px; align-content: start; }
+.stat b { font: 800 clamp(2.4rem, 4.4vw, 3.6rem)/1 var(--display); font-stretch: 86%; color: var(--ink); letter-spacing: -0.03em; }
+.stat span { font-size: 14px; color: var(--body); }
+
+/* ---------- sections ---------- */
+.sec { padding-block: clamp(72px, 10vw, 128px); }
+.sec.dark { background: var(--forest); color: #DCE8E3; }
+.sec.dark h2, .sec.dark h3 { color: var(--paper); }
+.sec.dark .k { color: var(--paper); }
+.sec-grid { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; }
+.rail { display: grid; gap: 10px; align-content: start; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 32px); align-self: start; }
+.rail .n { font: 300 clamp(3rem, 5vw, 4.4rem)/1 var(--display); color: var(--ink); letter-spacing: -0.04em; }
+.sec.dark .rail .n { color: var(--paper); }
+.rail .mono { color: var(--forest); font-weight: 500; }
+.sec.dark .rail .mono { color: var(--mint); }
+.head { display: grid; gap: 14px; max-width: 760px; margin-bottom: 44px; }
+.head h2 { font-weight: 700; font-stretch: 92%; font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.02; }
+.head p { font-size: 18px; color: var(--muted); max-width: 58ch; }
+.sec.dark .head p { color: rgba(220,232,227,.75); }
+.sub { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.sub i { width: 22px; height: 22px; border-radius: 50%; background: var(--forest); color: var(--paper); font: 600 11px/22px var(--sans); text-align: center; font-style: normal; }
+.tray { background: var(--bg-2); border-radius: 22px; padding: clamp(18px, 3vw, 36px); }
+
+/* old screens */
+.olds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.old { display: grid; gap: 14px; align-content: start; margin: 0; }
+.shot { position: relative; aspect-ratio: 9 / 16; max-width: 100%; border-radius: 18px; overflow: hidden; background: var(--panel); border: 1px solid var(--line); }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.shot .empty { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 6px; padding: 16px; background: repeating-linear-gradient(135deg, transparent 0 12px, rgba(21,61,61,.035) 12px 13px); }
+.shot .empty b { font: 600 13px/1.3 var(--sans); color: var(--ink); }
+.shot .empty span { font: 400 11px/1.4 var(--mono); color: var(--muted); }
+.pin { position: absolute; z-index: 2; width: 26px; height: 26px; border-radius: 50%; background: var(--coral); color: #fff; font: 700 12px/26px var(--sans); text-align: center; box-shadow: 0 0 0 4px rgba(198,75,47,.2); }
+.old h4 { font: 600 16px/1.3 var(--sans); letter-spacing: -0.01em; display: flex; gap: 10px; }
+.old h4 em { font-style: normal; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--coral); color: #fff; font: 700 11px/22px var(--sans); text-align: center; margin-top: 1px; }
+.old p { font-size: 15px; color: var(--body); }
+
+.problem { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; }
+.ps { background: #E5EFDD; border-left: 4px solid var(--forest); border-radius: 0 22px 22px 0; padding: clamp(24px, 4vw, 44px); display: grid; gap: 16px; }
+.ps p { font: 600 clamp(1.4rem, 2.6vw, 2.05rem)/1.18 var(--sans); color: var(--forest); letter-spacing: -0.02em; }
+.ps p b { color: var(--coral); font-weight: 700; }
+.hmw { display: grid; gap: 22px; align-content: center; padding: 8px 4px; }
+.hmw div { display: grid; gap: 6px; }
+.hmw p { font-size: 18px; color: var(--ink); }
+
+/* the how */
+.rules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.rule { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: grid; gap: 10px; align-content: start; }
+.rule .mono { color: var(--coral); }
+.rule h3 { font: 600 17px/1.3 var(--sans); letter-spacing: -0.01em; }
+.rule p { font-size: 14.5px; color: var(--body); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .03em; padding: 5px 8px; border-radius: 999px; background: var(--bg-2); color: var(--ink); }
+.reqs { margin-top: 36px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.req { padding: 20px 20px 0 0; display: grid; gap: 6px; align-content: start; }
+.req + .req { padding-left: 20px; border-left: 1px solid var(--line); }
+.req b { font: 800 30px/1 var(--display); font-stretch: 86%; color: var(--forest); }
+.req p { font-size: 15.5px; color: var(--ink); }
+
+/* decisions */
+.dec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding-block: 48px; border-top: 1px solid rgba(255,255,255,.12); }
+.dec:first-of-type { border-top: 0; padding-top: 0; }
+.dec.flip .copy { order: 2; }
+.copy { display: grid; gap: 16px; align-content: center; min-width: 0; }
+.copy .mono { color: var(--mint); }
+.copy h3 { font-weight: 700; font-stretch: 92%; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.05; }
+.copy p { font-size: 16.5px; color: rgba(220,232,227,.82); max-width: 50ch; }
+.from { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; font-size: 14.5px; padding: 14px 16px; border: 1px solid rgba(255,255,255,.14); border-radius: 14px; color: rgba(220,232,227,.85); }
+.from span:nth-child(odd) { font: 500 11px/1.9 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--mint); }
+.stage { background: var(--forest-2); border-radius: 24px; padding: clamp(24px, 4vw, 44px) 16px; display: flex; justify-content: center; gap: 18px; position: relative; min-width: 0; overflow: hidden; }
+.stage .tag { font-size: 12px; padding: 9px 13px; }
+
+/* ---------- phone + app UI ---------- */
+.phone { width: 270px; max-width: 100%; flex: none; background: #0E1414; border-radius: 40px; padding: 9px; box-shadow: 0 30px 60px -24px rgba(0,0,0,.55); }
+.phone.sm { width: 220px; border-radius: 34px; padding: 7px; flex-shrink: 1; }
+.scr { background: var(--panel); border-radius: 32px; overflow: hidden; height: 540px; display: flex; flex-direction: column; font: 400 11px/1.35 var(--sans); color: var(--app-body); position: relative; }
+.phone.sm .scr { height: 440px; border-radius: 27px; font-size: 10px; }
+.bar-top { display: flex; justify-content: space-between; padding: 12px 20px 6px; font: 600 11px/1 var(--sans); color: var(--app-ink); }
+.apphead { display: flex; align-items: center; gap: 8px; padding: 8px 14px 10px; font: 600 13px/1.2 var(--sans); color: var(--app-ink); }
+.apphead::before { content: "‹"; font-size: 18px; line-height: 10px; color: var(--app-muted); }
+.body { padding: 0 12px 12px; display: grid; gap: 10px; align-content: start; flex: 1; overflow: hidden; }
+.plan { background: linear-gradient(135deg, #1F5FD1, #3E7CE6); color: #fff; border-radius: 14px; padding: 12px; display: grid; gap: 8px; }
+.plan .r { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.plan b { font: 700 13px/1.2 var(--sans); }
+.plan small { font-size: 9.5px; opacity: .85; }
+.plan .vb { background: #fff; color: var(--app-blue); font: 600 10px/1 var(--sans); padding: 6px 9px; border-radius: 999px; white-space: nowrap; }
+.qa { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.qa div { display: grid; gap: 4px; justify-items: center; text-align: center; font-size: 8.5px; color: var(--app-ink); }
+.qa div::before { content: ""; width: 30px; height: 30px; border-radius: 10px; background: var(--app-grey); border: 1px solid var(--app-line); }
+.members { display: flex; gap: 6px; overflow: hidden; }
+.mem { flex: none; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--app-line); font-weight: 600; color: var(--app-ink); font-size: 10px; }
+.mem.on { background: var(--app-ink); color: #fff; border-color: var(--app-ink); }
+.lbl { font: 600 11.5px/1.2 var(--sans); color: var(--app-ink); }
+.acc { border: 1px solid var(--app-line); border-radius: 12px; overflow: hidden; }
+.acc > .h { display: flex; justify-content: space-between; padding: 9px 11px; font: 600 11px/1 var(--sans); color: var(--app-ink); background: var(--app-grey); }
+.acc > .h::after { content: "+"; color: var(--app-muted); }
+.acc.open > .h::after { content: "–"; }
+.ben { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 11px; border-top: 1px solid var(--app-line); }
+.ben::before { content: ""; width: 26px; height: 26px; border-radius: 8px; background: #E8F0FD; }
+.ben b { display: block; font: 600 10.5px/1.25 var(--sans); color: var(--app-ink); }
+.ben small { font-size: 9px; color: var(--app-muted); }
+.ben .go { color: var(--app-blue); font-weight: 600; font-size: 10px; }
+.ben.dim { opacity: .5; }
+.ben.hl { background: #FFF8E1; box-shadow: inset 3px 0 0 var(--sun); }
+.pill { font: 600 8.5px/1 var(--sans); padding: 4px 6px; border-radius: 999px; white-space: nowrap; }
+.pill.ok { background: var(--ok-bg); color: var(--ok); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.stop { background: var(--stop-bg); color: var(--stop); }
+.pill.info { background: var(--info-bg); color: var(--info); }
+.meter { height: 4px; border-radius: 2px; background: var(--app-line); overflow: hidden; margin-top: 4px; }
+.meter i { display: block; height: 100%; background: var(--app-blue); }
+.scrim { position: absolute; inset: 0; background: rgba(14,20,20,.42); display: flex; align-items: flex-end; }
+.sheet { background: #fff; width: 100%; border-radius: 18px 18px 0 0; padding: 8px 14px 14px; display: grid; gap: 9px; }
+.grab { width: 34px; height: 4px; border-radius: 2px; background: var(--app-line); justify-self: center; }
+.sheet h5, .drawer h5 { margin: 0; font: 700 13px/1.2 var(--sans); color: var(--app-ink); }
+.blk { display: grid; gap: 3px; padding-top: 8px; border-top: 1px solid var(--app-line); }
+.blk .t { font: 600 8.5px/1 var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--app-muted); }
+.blk .v { color: var(--app-ink); font-size: 10.5px; }
+.ledger { display: grid; gap: 3px; font-size: 10px; }
+.ledger div { display: flex; justify-content: space-between; }
+.ledger .tot { border-top: 1px dashed var(--app-line); padding-top: 4px; font-weight: 700; color: var(--app-ink); }
+.abtn { text-align: center; padding: 9px; border-radius: 10px; font: 600 11px/1 var(--sans); background: var(--app-blue); color: #fff; }
+.abtn.ghost { background: transparent; color: var(--app-ink); border: 1px solid var(--app-ink); }
+.abtn.off { background: var(--app-grey); color: var(--app-muted); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.banner { border-radius: 10px; padding: 9px 10px; display: grid; gap: 2px; font-size: 10px; }
+.banner b { font: 700 11px/1.2 var(--sans); }
+.banner.ok { background: var(--ok-bg); color: var(--ok); }
+.banner.warn { background: var(--warn-bg); color: var(--warn); }
+.banner.stop { background: var(--stop-bg); color: var(--stop); }
+.banner.info { background: var(--info-bg); color: var(--info); }
+.drawer { background: #fff; border-radius: 16px 16px 0 0; padding: 10px 14px 14px; display: grid; gap: 8px; width: 100%; }
+.opt { display: flex; justify-content: space-between; align-items: center; padding: 9px 10px; border: 1px solid var(--app-line); border-radius: 10px; font-weight: 600; color: var(--app-ink); }
+.opt.on { border-color: var(--app-blue); background: #EEF4FE; }
+.opt::after { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--app-line); flex: none; }
+.opt.on::after { border: 4px solid var(--app-blue); }
+.opt.na { opacity: .5; }
+.doc { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; align-items: center; padding: 8px; border: 1px solid var(--app-line); border-radius: 10px; }
+.doc::before { content: ""; width: 30px; height: 30px; border-radius: 50%; background: var(--app-grey); }
+.doc b { display: block; color: var(--app-ink); font-size: 10.5px; }
+.slots { display: flex; gap: 4px; flex-wrap: wrap; }
+.slots span { padding: 4px 6px; border: 1px solid var(--app-line); border-radius: 6px; font-size: 9px; }
+.slots span.on { border-color: var(--app-blue); color: var(--app-blue); font-weight: 600; }
+.note { color: var(--app-muted); font-size: 9.5px; }
+
+/* state explorer */
+.states { display: flex; flex-wrap: wrap; gap: 6px; }
+.states button { font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; padding: 8px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: transparent; color: rgba(220,232,227,.85); cursor: pointer; transition: background-color .25s var(--ease), color .25s; }
+.states button:hover { border-color: var(--mint); }
+.states button[aria-selected="true"] { background: var(--mint); color: var(--forest); border-color: var(--mint); }
+.rulebox { font-size: 14.5px; color: rgba(220,232,227,.85); border-left: 2px solid var(--mint); padding-left: 14px; min-height: 66px; }
+
+/* journey */
+.journey { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.jstep { display: grid; gap: 14px; justify-items: center; align-content: start; min-width: 0; }
+.jstep .phone.sm { width: 100%; max-width: 220px; }
+.jstep .cap { text-align: center; display: grid; gap: 4px; max-width: 220px; }
+.jstep .cap b { font: 800 22px/1 var(--display); font-stretch: 86%; color: var(--ink); text-transform: uppercase; letter-spacing: -0.01em; }
+.jstep .cap span { font-size: 14px; color: var(--muted); }
+.jstep .mono { color: var(--coral); }
+
+/* measure + learnt */
+.measure { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.m { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: grid; gap: 8px; align-content: start; }
+.m .mono { color: var(--coral); }
+.m h3 { font: 600 17px/1.3 var(--sans); letter-spacing: -0.01em; }
+.m p { font-size: 14.5px; color: var(--body); }
+.caveat { margin-top: 20px; font-size: 14.5px; color: var(--muted); max-width: 70ch; }
+.caveat b { color: var(--coral); font-weight: 600; }
+.lessons { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.lesson { display: grid; grid-template-columns: 70px minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; padding-block: 26px; border-bottom: 1px solid var(--line); align-items: baseline; }
+.lesson b { font: 300 34px/1 var(--display); color: var(--coral); }
+.lesson h3 { font-weight: 700; font-stretch: 92%; font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.1; }
+.lesson p { font-size: 16px; }
+
+.close { background: var(--forest); color: var(--paper); }
+.close .wrap { padding-block: clamp(64px, 9vw, 110px); display: grid; gap: 22px; }
+.close p.big { font: 800 clamp(2rem, 5.2vw, 4.4rem)/.98 var(--display); font-stretch: 86%; text-transform: uppercase; letter-spacing: -0.03em; max-width: 18ch; }
+.close p.big span { color: var(--mint); }
+.close .mono { color: rgba(220,232,227,.7); }
+
+@media (max-width: 1080px) {
+  .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scope .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 0; }
+  .scope .intro { grid-column: 1 / -1; }
+  .stat:nth-child(even) { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 900px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero-art { margin-bottom: -40px; min-height: 0; }
+  .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 64px; }
+  .meta div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .sec-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .rail { position: static; grid-auto-flow: column; justify-content: start; align-items: baseline; gap: 16px; }
+  .olds, .problem, .reqs, .measure { grid-template-columns: minmax(0, 1fr); }
+  .req + .req { padding-left: 0; border-left: 0; }
+  .dec, .dec.flip { grid-template-columns: minmax(0, 1fr); }
+  .dec.flip .copy { order: 0; }
+  .journey { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 14px; }
+  .lesson { grid-template-columns: 48px minmax(0, 1fr); }
+  .lesson p { grid-column: 2; }
+  .olds .shot { max-width: 240px; }
+}
+@media (max-width: 560px) {
+  .rules { grid-template-columns: minmax(0, 1fr); }
+  .tag.t1, .tag.t2, .tag.t3, .stage .tag { display: none; }
+  .stage .phone.sm + .phone.sm { display: none; }
+  .journey .phone.sm .scr { height: 340px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1, .hero .lede, .hero-art { animation: rise .9s var(--ease) both; }
+  .hero .lede { animation-delay: .08s; } .hero-art { animation-delay: .16s; }
+  @keyframes rise { from { transform: translateY(18px); } }
+}
+</style>
+
+<!-- ============ 01 HERO ============ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="mono">01 &nbsp;Case study · 4 min read</p>
+      <h1>Utilisation<span>My Plans</span></h1>
+      <p class="lede">Helping employees use the health benefits they already have.</p>
+      <p>A redesign of how employees find their benefits, see what's left and what's covered, and get to a booking, across many partners and plan types.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <span class="tag t1">Benefits by section</span>
+      <span class="tag t2">Member-aware</span>
+      <span class="tag t3">7 benefit states</span>
+      <div class="phone"><div class="scr">
+        <div class="bar-top"><span>9:41</span><span>●●●</span></div>
+        <div class="apphead">My Plans</div>
+        <div class="body">
+          <div class="plan"><div class="r"><b>Group OPD Plan</b><span class="vb">View balance</span></div><div class="r"><small>Policy no. 3104 •••• 82</small><small>Valid till 31 Mar 2027</small></div></div>
+          <div class="qa"><div>Plan overview</div><div>Transactions</div><div>Raise claim</div><div>Healthpay</div></div>
+          <div class="lbl">Policy benefits for Priya</div>
+          <div class="members"><span class="mem on">Priya</span><span class="mem">Rahul</span><span class="mem">Aarav</span></div>
+          <div class="acc open"><div class="h">Health</div>
+            <div class="ben"><div><b>Doctor consultation</b><small class="num">₹1,800 of ₹3,000 left</small></div><span class="go">Book</span></div>
+            <div class="ben dim"><div><b>Lab &amp; radiology</b><small>Balance used up</small></div><span class="pill warn">Pay &amp; Book</span></div>
+            <div class="ben"><div><b>Physiotherapy</b><small class="num">₹5,000 locked</small></div><span class="pill info">Unlock</span></div>
+          </div>
+          <div class="acc"><div class="h">Wellness</div></div>
+          <div class="acc"><div class="h">Fitness</div></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="meta">
+      <div><span class="mono">Role</span>Product designer</div>
+      <div><span class="mono">Team</span><span class="ph">[Add team]</span></div>
+      <div><span class="mono">Client</span>Bajaj Finserv Health · OPD benefits</div>
+      <div><span class="mono">Scope</span>My Plans · Benefits Summary · booking entry points</div>
+    </div>
+  </div>
+</header>
+
+<!-- scope strip: facts from the PRD, not outcomes -->
+<div class="scope">
+  <div class="wrap">
+    <div class="intro"><span class="k">What one page had to handle</span><p>Scope from the product requirements. Outcomes are in section 06.</p></div>
+    <div class="stat"><b class="num">5</b><span>benefit sections, placed per product</span></div>
+    <div class="stat"><b class="num">7</b><span>benefit states, each with its own rules</span></div>
+    <div class="stat"><b class="num">3</b><span>wallet types behind the balances</span></div>
+    <div class="stat"><b class="num">1</b><span>selected member, carried into every booking</span></div>
+  </div>
+</div>
+
+<!-- ============ 02 THE WHY ============ -->
+<section class="sec" id="why">
+  <div class="wrap sec-grid">
+    <div class="rail"><span class="n">02</span><span class="mono">The why</span></div>
+    <div>
+      <div class="head">
+        <h2>The benefits were there. Using them took three screens.</h2>
+        <p>The old experience had every building block, but each one answered a different question in a different place.</p>
+      </div>
+      <div class="sub"><i>A</i><span class="k">The original experience</span></div>
+      <div class="tray">
+        <div class="olds">
+          <figure class="old">
+            <div class="shot" data-img="img/old-homepage.png" data-label="Old health homepage"><span class="pin" style="left:12px;top:40%">1</span></div>
+            <h4><em>1</em>A homepage doing every job</h4>
+            <p>Bookings, doctors, labs, offers and articles together. The plan was one tile among many.</p>
+          </figure>
+          <figure class="old">
+            <div class="shot" data-img="img/old-plan-overview.png" data-label="Old Plan Overview"><span class="pin" style="right:12px;top:30%">2</span></div>
+            <h4><em>2</em>Benefits without their rules</h4>
+            <p>A list of benefit names. Limits, eligibility and conditions sat a few taps deeper.</p>
+          </figure>
+          <figure class="old">
+            <div class="shot" data-img="img/old-usage-summary.png" data-label="Old Usage Summary"><span class="pin" style="left:12px;top:55%">3</span></div>
+            <h4><em>3</em>Balances apart from coverage</h4>
+            <p>Credits and vouchers on one screen. What they covered lived in a separate Coverages tab.</p>
+          </figure>
+        </div>
+      </div>
+      <div class="problem">
+        <div class="ps">
+          <span class="mono">Problem statement</span>
+          <p>Employees couldn't easily tell <b>what they could use</b>, <b>for whom</b>, and <b>what to do</b> when a benefit wasn't available.</p>
+        </div>
+        <div class="hmw">
+          <div><span class="mono">How might we</span><p>connect what an employee is entitled to with what they can do next?</p></div>
+          <div><span class="mono">Evidence</span><p style="font-size:15px;color:var(--muted)">Drawn from the existing screens and the PRD. Research or analytics would be needed to confirm it.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 THE HOW ============ -->
+<section class="sec" id="how" style="padding-top:0">
+  <div class="wrap sec-grid">
+    <div class="rail"><span class="n">03</span><span class="mono">The how</span></div>
+    <div>
+      <div class="head">
+        <h2>The hard part was the rules behind each benefit.</h2>
+        <p>The PRD showed a benefit is never just a name and a button. Four sets of rules decide what the user sees.</p>
+      </div>
+      <div class="sub"><i>A</i><span class="k">What the PRD revealed</span></div>
+      <div class="rules">
+        <div class="rule"><span class="mono">Who</span><h3>Plans and members</h3><p>Several plans per employee, several members per plan. Benefits differ by member.</p><div class="chips"><span class="chip">Switch drawer</span><span class="chip">Primary default</span></div></div>
+        <div class="rule"><span class="mono">Where</span><h3>Sections per product</h3><p>Each client decides which benefit sits in which section, and partners rebrand the page.</p><div class="chips"><span class="chip">Health</span><span class="chip">Wellness</span><span class="chip">Fitness</span><span class="chip">Pay &amp; Book</span></div></div>
+        <div class="rule"><span class="mono">How much</span><h3>Wallets and limits</h3><p>Master, fungible or additive wallets, with fair-usage limits, co-pay and waiting periods.</p><div class="chips"><span class="chip">FUP</span><span class="chip">Co-pay</span><span class="chip">Rewards</span></div></div>
+        <div class="rule"><span class="mono">What now</span><h3>Benefit states</h3><p>Seven states, and each allows a different action, or none.</p><div class="chips"><span class="chip">Exhausted</span><span class="chip">Expired</span><span class="chip">Paused</span><span class="chip">Blocked</span><span class="chip">Locked</span></div></div>
+      </div>
+      <div class="sub" style="margin-top:40px"><i>B</i><span class="k">Design requirements</span></div>
+      <div class="reqs">
+        <div class="req"><b>R1</b><p>Always show which plan and which member you're looking at.</p></div>
+        <div class="req"><b>R2</b><p>Explain coverage at the moment of decision, not on another screen.</p></div>
+        <div class="req"><b>R3</b><p>Pair every unavailable state with its reason, and the next step if one exists.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 THE DESIGN ============ -->
+<section class="sec dark" id="design">
+  <div class="wrap sec-grid">
+    <div class="rail"><span class="n">04</span><span class="mono">The design</span></div>
+    <div>
+      <div class="head">
+        <h2>From rules to design decisions</h2>
+        <p>Five decisions, each answering a requirement.</p>
+      </div>
+
+      <div class="dec">
+        <div class="copy">
+          <span class="mono">Decision 01 · R1</span>
+          <h3>Start from the plan and the person</h3>
+          <p>The plan card leads, with policy number, expiry and View balance. The member row defaults to the primary member and relabels the page <em>Policy benefits for Priya</em>. Quick actions only appear when the plan supports them.</p>
+          <div class="from"><span>Before</span><span>A health catalogue with the plan as one tile</span><span>After</span><span>One plan, one member, their benefits</span></div>
+        </div>
+        <div class="stage">
+          <div class="phone sm"><div class="scr">
+            <div class="bar-top"><span>9:41</span><span>●●●</span></div>
+            <div class="apphead">Choose a plan</div>
+            <div class="body">
+              <div class="opt on">Group OPD Plan</div>
+              <div class="opt">Parents' Wellness Plan</div>
+              <div class="opt">Top-up Cover</div>
+              <span class="note">Shown only when you hold more than one plan.</span>
+            </div>
+          </div></div>
+          <div class="phone sm"><div class="scr">
+            <div class="bar-top"><span>9:41</span><span>●●●</span></div>
+            <div class="apphead">My Plans</div>
+            <div class="body">
+              <div class="plan"><div class="r"><b>Group OPD Plan</b><span class="vb">View balance</span></div><small>Valid till 31 Mar 2027</small></div>
+              <div class="qa"><div>Overview</div><div>Transactions</div><div>Raise claim</div><div>Healthpay</div></div>
+              <div class="lbl">Policy benefits for Priya</div>
+              <div class="members"><span class="mem on">Priya</span><span class="mem">Rahul</span><span class="mem">Aarav</span></div>
+              <div class="acc open"><div class="h">Health</div><div class="ben"><div><b>Doctor consultation</b><small>₹1,800 left</small></div></div></div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="dec flip">
+        <div class="copy">
+          <span class="mono">Decision 02 · R1</span>
+          <h3>Sections that open one at a time</h3>
+          <p>Benefits sit in Health, Wellness, Fitness, Pay &amp; Book and Additional Benefits. Health opens by default and the rest collapse, so the first screen stays short. Placement is set per product, so the pattern holds whatever a client puts where.</p>
+          <div class="from"><span>Sub-types</span><span>Benefits like online consultation open a drawer to pick instant or scheduled first</span></div>
+        </div>
+        <div class="stage">
+          <span class="tag" style="left:14px;top:22px;transform:rotate(-5deg)">Health open by default</span>
+          <div class="phone sm"><div class="scr">
+            <div class="bar-top"><span>9:41</span><span>●●●</span></div>
+            <div class="apphead">My Plans</div>
+            <div class="body">
+              <div class="acc open"><div class="h">Health</div>
+                <div class="ben"><div><b>Doctor consultation</b><small>In-clinic, tele, instant</small></div><span class="go">›</span></div>
+                <div class="ben"><div><b>Lab &amp; radiology</b><small>DIY or prescription</small></div><span class="go">›</span></div>
+                <div class="ben"><div><b>Health checkup</b><small>1 per year</small></div><span class="go">›</span></div>
+              </div>
+              <div class="acc"><div class="h">Wellness</div></div>
+              <div class="acc"><div class="h">Fitness</div></div>
+              <div class="acc"><div class="h">Pay &amp; Book</div></div>
+            </div>
+          </div></div>
+          <div class="phone sm"><div class="scr">
+            <div class="bar-top"><span>9:41</span><span>●●●</span></div>
+            <div class="apphead">My Plans</div>
+            <div class="scrim"><div class="drawer">
+              <span class="grab"></span>
+              <h5>How would you like to consult?</h5>
+              <div class="opt on">Instant tele-consult</div>
+              <div class="opt">Scheduled tele-consult</div>
+              <div class="opt">In-clinic visit</div>
+              <div class="abtn">Continue</div>
+            </div></div>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="dec">
+        <div class="copy">
+          <span class="mono">Decision 03 · R2</span>
+          <h3>One Benefits Summary instead of two screens</h3>
+          <p>Usage Summary and Coverages merge into one page with a live balance on every benefit. Tapping one opens a sheet: eligible members, balance, fair-usage limits first, then coverage and co-pay. Anything a benefit doesn't have is hidden, not left empty.</p>
+          <div class="from"><span>Utilize now</span><span>Returns to My Plans with the benefit highlighted, asking for a member first if eligibility differs</span></div>
+        </div>
+        <div class="stage">
+          <div class="phone"><div class="scr">
+            <div class="bar-top"><span>9:41</span><span>●●●</span></div>
+            <div class="apphead">Benefits Summary</div>
+            <div class="scrim"><div class="sheet">
+              <span class="grab"></span>
+              <h5>Specialist consultation</h5>
+              <div class="blk"><span class="t">Members eligible</span><span class="v">Priya, Rahul, Aarav</span></div>
+              <div class="blk"><span class="t">Balance</span><span class="v num">₹1,800 of ₹3,000 left</span><div class="meter"><i style="width:60%"></i></div></div>
+              <div class="blk"><span class="t">Fair usage</span><span class="v">Up to 2 visits a month</span></div>
+              <div class="blk"><span class="t">Covered / not covered</span><span class="v">GP and specialists · not cosmetic</span></div>
+              <div class="blk"><span class="t">Co-pay</span>
+                <div class="ledger num"><div><span>Fee</span><span>₹800</span></div><div><span>Plan pays 80%</span><span>−₹640</span></div><div class="tot"><span>You pay</span><span>₹160</span></div></div></div>
+              <div class="row2"><span class="abtn ghost">OK, got it</span><span class="abtn">Utilize now</span></div>
+            </div></div>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="dec flip">
+        <div class="copy">
+          <span class="mono">Decision 04 · R3</span>
+          <h3>Every state gets a reason and a way forward</h3>
+          <p>A greyed-out button can't say whether you hit a limit, your policy is paused, or another route exists. Each state now has its own status, message and allowed action. Try them:</p>
+          <div class="states" role="tablist" aria-label="Benefit state">
+            <button role="tab" id="st-available" data-s="available" aria-selected="false">Available</button>
+            <button role="tab" id="st-exhausted" data-s="exhausted" aria-selected="true">Exhausted</button>
+            <button role="tab" id="st-expired" data-s="expired" aria-selected="false">Expired</button>
+            <button role="tab" id="st-waiting" data-s="waiting" aria-selected="false">Waiting</button>
+            <button role="tab" id="st-paused" data-s="paused" aria-selected="false">Paused</button>
+            <button role="tab" id="st-blocked" data-s="blocked" aria-selected="false">Blocked</button>
+            <button role="tab" id="st-locked" data-s="locked" aria-selected="false">Locked</button>
+          </div>
+          <p class="rulebox" id="stRule">Row greys out. Pay &amp; Book where the service allows it; contract-bound services like health checkups stay disabled.</p>
+        </div>
+        <div class="stage">
+          <div class="phone"><div class="scr" role="tabpanel" aria-live="polite">
+            <div class="bar-top"><span>9:41</span><span>●●●</span></div>
+            <div class="apphead">My Plans</div>
+            <div class="body">
+              <div class="plan"><div class="r"><b>Group OPD Plan</b><span class="pill ok" id="stCardPill" style="background:#fff">Active</span></div><small>Policy benefits for Priya</small></div>
+              <div class="banner warn" id="stBanner"><b>Balance used up</b><span>You can still book and pay yourself.</span></div>
+              <div class="acc open"><div class="h">Health</div>
+                <div class="ben dim" id="stRow"><div><b>Lab &amp; radiology</b><small id="stAmt">₹0 of ₹2,000 left</small></div><span class="pill warn" id="stPill">Exhausted</span></div>
+                <div class="ben"><div><b>Doctor consultation</b><small>In-clinic, tele, instant</small></div><span class="go">›</span></div>
+              </div>
+              <div class="abtn ghost" id="stBtn">Pay &amp; Book</div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="dec">
+        <div class="copy">
+          <span class="mono">Decision 05 · R1 + R3</span>
+          <h3>Carry the member into the booking</h3>
+          <p>The member picked on My Plans travels into doctor and lab flows, so the booking uses the right wallet and nobody finds out late they aren't covered. Pay &amp; Book opens with the same member already selected.</p>
+          <div class="from"><span>Locked</span><span>Locked benefits show their value and how to unlock them: opt in, upload documents, or wait for the trigger</span></div>
+        </div>
+        <div class="stage">
+          <div class="phone sm"><div class="scr">
+            <div class="bar-top"><span>9:41</span><span>●●●</span></div>
+            <div class="apphead">Book a consultation</div>
+            <div class="body">
+              <div class="doc"><div><b>Patient</b><small>Priya · from My Plans</small></div></div>
+              <div class="lbl">Doctors near you</div>
+              <div class="doc"><div><b>General physician</b><small>2 km · today</small></div></div>
+              <div class="doc"><div><b>Dermatologist</b><small>4 km · tomorrow</small></div></div>
+              <div class="slots"><span>10:00</span><span class="on">11:30</span><span>14:00</span><span>16:30</span></div>
+              <div class="banner ok"><b>Covered by your plan</b><span class="num">₹1,800 left for Priya</span></div>
+              <div class="abtn">Confirm booking</div>
+            </div>
+          </div></div>
+          <div class="phone sm"><div class="scr">
+            <div class="bar-top"><span>9:41</span><span>●●●</span></div>
+            <div class="apphead">Unlock benefit</div>
+            <div class="body">
+              <div class="banner info"><b>Physiotherapy · ₹5,000</b><span>Unlocks after a hospital stay</span></div>
+              <div class="blk" style="border:0;padding:0"><span class="t">Upload</span></div>
+              <div class="opt">Discharge summary</div>
+              <div class="opt">Final hospital bill</div>
+              <div class="abtn">Submit for review</div>
+              <span class="note">Track progress on a timeline. Re-upload only if rejected.</span>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 EXPERIENCE ============ -->
+<section class="sec" id="experience">
+  <div class="wrap sec-grid">
+    <div class="rail"><span class="n">05</span><span class="mono">The experience</span></div>
+    <div>
+      <div class="head">
+        <h2>From finding a benefit to using it</h2>
+        <p>The screens work as one journey, each step answering one question.</p>
+      </div>
+      <div class="tray">
+        <div class="journey">
+          <div class="jstep">
+            <div class="phone sm"><div class="scr">
+              <div class="bar-top"><span>9:41</span><span>●●●</span></div><div class="apphead">My Plans</div>
+              <div class="body"><div class="plan"><b>Group OPD Plan</b><small>Valid till 31 Mar 2027</small></div><div class="members"><span class="mem on">Priya</span><span class="mem">Rahul</span></div>
+                <div class="acc open"><div class="h">Health</div><div class="ben hl"><div><b>Doctor consultation</b><small>₹1,800 left</small></div><span class="go">›</span></div><div class="ben"><div><b>Lab &amp; radiology</b></div></div></div></div>
+            </div></div>
+            <div class="cap"><span class="mono">01</span><b>Discover</b><span>Pick plan and member, find the benefit.</span></div>
+          </div>
+          <div class="jstep">
+            <div class="phone sm"><div class="scr">
+              <div class="bar-top"><span>9:41</span><span>●●●</span></div><div class="apphead">Benefits Summary</div>
+              <div class="body">
+                <div class="acc open"><div class="h">Health</div>
+                  <div class="ben"><div><b>Doctor consultation</b><small class="num">₹1,800 of ₹3,000</small><div class="meter"><i style="width:60%"></i></div></div></div>
+                  <div class="ben"><div><b>Lab &amp; radiology</b><small class="num">₹0 of ₹2,000</small><div class="meter"><i style="width:0"></i></div></div></div>
+                </div>
+                <div class="acc"><div class="h">Rewards</div></div></div>
+            </div></div>
+            <div class="cap"><span class="mono">02</span><b>Understand</b><span>See balance, limits and coverage.</span></div>
+          </div>
+          <div class="jstep">
+            <div class="phone sm"><div class="scr">
+              <div class="bar-top"><span>9:41</span><span>●●●</span></div><div class="apphead">Benefits Summary</div>
+              <div class="scrim"><div class="drawer"><span class="grab"></span><h5>Who is this for?</h5>
+                <div class="opt on">Priya · eligible</div><div class="opt">Rahul · eligible</div><div class="opt na">Aarav · not covered</div><div class="abtn">Utilize now</div></div></div>
+            </div></div>
+            <div class="cap"><span class="mono">03</span><b>Check</b><span>Confirm who's eligible, and the state.</span></div>
+          </div>
+          <div class="jstep">
+            <div class="phone sm"><div class="scr">
+              <div class="bar-top"><span>9:41</span><span>●●●</span></div><div class="apphead">Book a consultation</div>
+              <div class="body"><div class="doc"><div><b>Patient</b><small>Priya</small></div></div><div class="slots"><span>10:00</span><span class="on">11:30</span><span>14:00</span></div><div class="banner ok"><b>Covered by your plan</b><span>No payment needed</span></div><div class="abtn">Confirm booking</div></div>
+            </div></div>
+            <div class="cap"><span class="mono">04</span><b>Act</b><span>Book, Pay &amp; Book, unlock or claim.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 NUMBERS ============ -->
+<section class="sec" id="numbers" style="padding-top:0">
+  <div class="wrap sec-grid">
+    <div class="rail"><span class="n">06</span><span class="mono">The numbers</span></div>
+    <div>
+      <div class="head">
+        <h2>What I'd measure</h2>
+        <p>The changes above are visible in the design. Whether they helped is a question for release data.</p>
+      </div>
+      <div class="measure">
+        <div class="m"><span class="mono">Discovery</span><h3>Time to the right benefit</h3><p>From opening My Plans to tapping the benefit that gets used.</p></div>
+        <div class="m"><span class="mono">Completion</span><h3>Benefit to booking</h3><p>Share of benefit and Utilize now taps that end in a booking.</p></div>
+        <div class="m"><span class="mono">Recovery</span><h3>Pay &amp; Book and unlocks</h3><p>How many exhausted, expired or locked benefits still lead somewhere.</p></div>
+      </div>
+      <p class="caveat"><b>[Add results]</b> Replace this section with verified analytics, research or support data when available.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 LEARNT ============ -->
+<section class="sec" id="learnt" style="padding-top:0">
+  <div class="wrap sec-grid">
+    <div class="rail"><span class="n">07</span><span class="mono">What I learnt</span></div>
+    <div>
+      <div class="head"><h2>Three lessons about designing benefits</h2></div>
+      <div class="lessons">
+        <div class="lesson"><b>01</b><h3>A balance is half an answer</h3><p>People also need to know who it covers and what it excludes, at the moment they decide.</p></div>
+        <div class="lesson"><b>02</b><h3>Unavailable needs a reason</h3><p>Each blocked path should say why, and point to the next step when there is one.</p></div>
+        <div class="lesson"><b>03</b><h3>Fix the structure, let content vary</h3><p>One steady pattern lets many partner configurations still feel like one product.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="close">
+  <div class="wrap">
+    <span class="mono">The takeaway</span>
+    <p class="big">A benefits page is only the start. <span>The experience is everything until the benefit is used.</span></p>
+    <span class="mono">Utilisation · My Plans · case study</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Old screens: show the real screenshot if it exists in img/, else a labelled slot
+  document.querySelectorAll(".shot[data-img]").forEach(function (el) {
+    var img = new Image();
+    img.alt = el.dataset.label;
+    img.onload = function () { el.insertBefore(img, el.firstChild); };
+    img.onerror = function () {
+      var e = document.createElement("div");
+      e.className = "empty";
+      e.innerHTML = "<b></b><span></span>";
+      e.firstChild.textContent = el.dataset.label;
+      e.lastChild.textContent = "Add " + el.dataset.img;
+      el.insertBefore(e, el.firstChild);
+    };
+    img.src = el.dataset.img;
+  });
+
+  // Benefit state explorer: rules summarised from the PRD, copy illustrative
+  var S = {
+    available: { card: ["Active", "ok"], tone: "ok", title: "Ready to use", msg: "Covered for Priya.", amt: "₹1,400 of ₹2,000 left", pill: ["Book", "ok"], btn: ["Book test", ""], dim: false,
+      rule: "Tap opens the service page with Priya passed through." },
+    exhausted: { card: ["Active", "ok"], tone: "warn", title: "Balance used up", msg: "You can still book and pay yourself.", amt: "₹0 of ₹2,000 left", pill: ["Exhausted", "warn"], btn: ["Pay & Book", "ghost"], dim: true,
+      rule: "Row greys out. Pay & Book where the service allows it; contract-bound services like health checkups stay disabled." },
+    expired: { card: ["Expired", "warn"], tone: "warn", title: "Policy expired", msg: "Consults and lab tests can still be paid for.", amt: "Expired", pill: ["Expired", "warn"], btn: ["Pay & Book", "ghost"], dim: true,
+      rule: "Pay & Book for consults and labs only. Reimbursement claims stay open from Quick actions during the grace period." },
+    waiting: { card: ["Active", "ok"], tone: "info", title: "Waiting period", msg: "Available to you in 12 days.", amt: "Starts soon", pill: ["Waiting", "info"], btn: ["Not yet available", "off"], dim: true,
+      rule: "A message gives the days left. No booking until the period ends." },
+    paused: { card: ["Paused", "info"], tone: "info", title: "Policy paused", msg: "Upload pending documents to resume.", amt: "On hold", pill: ["Paused", "info"], btn: ["Pay & Book", "ghost"], dim: true,
+      rule: "Upload documents leads to Healthpay. Meanwhile Pay & Book is open for every member." },
+    blocked: { card: ["Blocked", "stop"], tone: "stop", title: "Policy blocked", msg: "Benefits can't be used right now.", amt: "Not usable", pill: ["Blocked", "stop"], btn: ["Unavailable", "off"], dim: true,
+      rule: "Nothing can be used and no claims raised until the status changes." },
+    locked: { card: ["Active", "ok"], tone: "info", title: "Locked benefit", msg: "Upload hospital documents to unlock ₹5,000.", amt: "₹5,000 to unlock", pill: ["Locked", "info"], btn: ["Unlock", ""], dim: false,
+      rule: "Tap opens opt-in, a document upload, or an explanation of the trigger, depending on the product." }
+  };
+  var tabs = document.querySelectorAll(".states button");
+  var $ = function (id) { return document.getElementById(id); };
+  function show(k) {
+    var s = S[k];
+    $("stCardPill").textContent = s.card[0]; $("stCardPill").className = "pill " + s.card[1];
+    var b = $("stBanner"); b.className = "banner " + s.tone; b.firstChild.textContent = s.title; b.lastChild.textContent = s.msg;
+    $("stAmt").textContent = s.amt;
+    $("stPill").textContent = s.pill[0]; $("stPill").className = "pill " + s.pill[1];
+    $("stRow").className = "ben" + (s.dim ? " dim" : "");
+    $("stBtn").textContent = s.btn[0]; $("stBtn").className = "abtn " + s.btn[1];
+    $("stRule").textContent = s.rule;
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.s === k ? "true" : "false"); });
+  }
+  tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.dataset.s); }); });
+})();
+</script>

@@ -1,0 +1,132 @@
+  /* ================= PAGE · v15 editorial (Archivo, hairlines, the prototype at the centre) ================= */
+  const pad = n => String(n).padStart(2, "0");
+  const img = (src, alt) => `<img src="${src}" alt="${esc(alt)}" loading="lazy" draggable="false">`;
+  const shot = (src, alt, cap, cls = "") => `<figure class="ed-shot ${cls}"><div class="ed-fr">${img(src, alt)}</div>${cap ? `<figcaption>${cap}</figcaption>` : ""}</figure>`;
+  const head = (n, k, h, lede = "") => `<header class="ed-h"><p class="ed-k"><span>${n}</span>${k}</p><div class="ed-h-r"><h2 data-r>${h}</h2>${lede ? `<p class="ed-lede" data-r>${lede}</p>` : ""}</div></header>`;
+  const tag = t => `<span class="ed-tag">${t}</span>`;
+
+  /* 01 overview */
+  const s1 = `<section class="ed-s ed-over" id="overview"><div class="wrap">
+      <p class="ed-k" data-h="meta"><span>01</span>Overview</p>
+      <h1 class="ed-h1" data-h="copy">Pre-Enrolment Portal</h1>
+      <div class="ed-over-g"><p class="ed-one" data-h="copy">Where employees choose health cover for their family, once a year.</p>
+        <dl class="ed-facts" data-h="copy"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Client</dt><dd>Bajaj Finserv Health</dd></div><div><dt>Scale</dt><dd>74+ companies</dd></div></dl></div>
+      <figure class="ed-hero" data-h="shot"><div class="e-parallax"><div class="ed-fr">${img("img/real-base.png", "The redesigned Base Policy step: eligible relations, sum insured, top-up slider, and base, top-up and total coverage side by side.")}</div></div></figure>
+    </div></section>`;
+
+  /* 02 the why */
+  const PINS = [[52, 25, "The same wall of tables, per plan"], [58, 31, "Cover and price in separate columns"], [22, 44, "Family re-entered under each plan"], [38, 86, "Lock-in rules buried above Confirm"]];
+  const s2 = `<section class="ed-s" id="why"><div class="wrap">
+      ${head("02", "The why", "1 in 6 didn't submit.")}
+      <div class="ed-bar" data-r role="img" aria-label="Zepto: 6,247 employees; 5,179 submitted (82.9%), 1,068 did not submit.">
+        <div class="ed-bar-h"><span>Zepto · 6,247 employees</span><b>82.9% submitted</b></div>
+        <div class="ed-bar-t"><span class="a" style="--f:${(5179 / 6247 * 100).toFixed(2)}%">5,179 submitted</span><span class="b">1,068 didn't</span></div></div>
+      <div class="ed-why-g">
+        <figure class="ed-annot" data-r><div class="ed-annot-img">${img("img/old-portal.png", "The original enrolment portal: one long page of tables for each plan, a block of notes and a Confirm button.")}${PINS.map((p, i) => `<button type="button" class="pin" data-pin="${i}" style="left:${p[0]}%;top:${p[1]}%" aria-label="Issue ${i + 1}: ${esc(p[2])}">${i + 1}</button>`).join("")}</div><figcaption>The original portal, details blurred.</figcaption></figure>
+        <div class="ed-why-r"><ol class="ed-pins">${PINS.map((p, i) => `<li data-pin="${i}" tabindex="0"><span class="pin">${i + 1}</span>${p[2]}</li>`).join("")}</ol>
+          <div class="ed-ps"><p class="ed-k">How might we</p><p>make enrolment easy to finish, and every choice easy to understand?</p></div></div>
+      </div>
+    </div></section>`;
+
+  /* 03 the how */
+  const F = [
+    ["Rules came before the choices", "img/compare-before.png", "The login pop-up of six rules.", "Show each rule at its step"],
+    ["Cover and cost lived apart", "img/old-cost.png", "Sum insured, top-up and premium in separate tables.", "Keep them together"],
+    ["Eligibility changed per company", "img/old-dup.png", "The same family re-entered under the top-up.", "Configure it, don't fork it"]];
+  const s3 = `<section class="ed-s" id="how"><div class="wrap">
+      ${head("03", "The how", "Three findings.", "From the Zepto MIS, the old portal and the PRD. No user interviews were run.")}
+      <ol class="ed-finds">${F.map((f, i) => `<li class="ed-find" id="f${i + 1}" data-r><p class="ed-fn">F${i + 1}</p><h3>${f[0]}</h3>${shot(f[1], f[2])}<p class="ed-impl">→ ${f[3]}</p></li>`).join("")}</ol>
+    </div></section>`;
+
+  /* 04 the design */
+  const D = [
+    { f: 1, h: "Conditions before choices", r: "The lock-in gets its own checkbox, before any cover is picked.",
+      v: `<div class="ed-ba">${shot("img/compare-before.png", "The original pop-up of six rules.", `${tag("Before")}Six rules at login`)}${shot("img/real-consent.png", "The shipped welcome page with the lock-in checkbox.", `${tag("After")}Lock-in, confirmed on its own`)}</div>` },
+    { f: 2, h: "Cover and cost, together", r: "Base, top-up, total and premium move as one.",
+      v: `<div class="ed-sum" aria-label="From the shipped screen: ₹5L base plus ₹3L top-up equals ₹8L total cover, ₹4,500 premium."><span><b>₹5L</b>base</span><i>+</i><span><b>₹3L</b>top-up</span><i>=</i><span class="t"><b>₹8L</b>cover</span><span class="p"><b>₹4,500</b>premium</span></div>
+        <div class="ed-ba">${shot("img/old-cost.png", "Old: cover, top-up, deductible and premium in separate tables.", `${tag("Before")}Four tables`)}${shot("img/real-topup.png", "New: coverage and premium move together with the top-up.", `${tag("After")}One panel`)}</div>` },
+    { f: 3, h: "Eligibility built in", r: "Only eligible relations, counted against the limit.",
+      v: `<div class="ed-ba">${shot("img/old-dup.png", "Old: parents listed again under the top-up.", `${tag("Before")}The same family, twice`)}${shot("img/real-members.png", "New: add dependants with Members: 2 of 3 added.", `${tag("After")}One list, 2 of 3`)}</div>` },
+    { f: 3, h: "One journey, many companies", r: "Differences are settings. Flex locks until a top-up, and says why.",
+      v: `<div class="ed-logic" aria-label="If a top-up is selected, integrated flex unlocks; if not, it stays locked with the message Add top up to unlock flex."><span class="q">Top-up?</span><span><i class="y">Yes</i>Flex unlocks</span><span><i class="n">No</i>“Add top up to unlock flex”</span></div>
+        <div class="ed-ba">${shot("img/real-flexlock.png", "Shipped: integrated flex locked until a top-up is added.", `${tag("Shipped")}Locked flex`)}${shot("img/real-optional.png", "Shipped: each optional policy lists its eligible relations.", `${tag("Shipped")}Eligibility per policy`)}</div>` }];
+  const s4 = `<section class="ed-s ed-design" id="design"><div class="wrap">
+      ${head("04", "The design", "Four decisions.")}
+      <div class="ed-swap" data-r data-mode="old" role="group" aria-label="Compare the original portal with the redesign">
+        <div class="ed-swap-tabs" role="tablist" aria-label="Portal version"><button type="button" role="tab" aria-selected="true" data-v="old">Original portal</button><button type="button" role="tab" aria-selected="false" data-v="new">Redesign</button><span class="ind" aria-hidden="true"></span></div>
+        <div class="ed-swap-stage"><div class="ed-swap-old">${img("img/old-portal.png", "The original portal: every plan as a long block of tables.")}</div><div class="ed-swap-new">${img("img/real-base.png", "The redesigned base policy step.")}</div></div></div>
+      <div class="ed-dec-wrap">
+        <aside class="ed-rail" aria-hidden="true"><p class="ed-k">Finding → decision</p>${F.map((f, i) => `<p class="ed-rail-f" data-f="${i + 1}"><b>F${i + 1}</b>${f[0]}</p>`).join("")}<span class="ed-rail-p"><i></i></span></aside>
+        <div class="ed-decs">${D.map((d, i) => `<article class="ed-dec" data-f="${d.f}" id="d${i + 1}"><div class="ed-dec-t" data-r><p class="ed-dn">${pad(i + 1)} <a href="#f${d.f}">answers F${d.f}</a></p><h3>${d.h}</h3><p class="ed-dec-one">${d.r}</p></div>
+          <div class="ed-dec-v" data-r>${d.v}</div></article>`).join("")}</div>
+      </div>
+    </div></section>`;
+
+  /* 05 the final experience: the prototype plays itself until you take over */
+  const J = [["Sign in", "img/real-login.png"], ["Confirm details", "img/j-details.jpg"], ["Base policy", "img/j-cover.jpg"], ["Dependants", "img/j-family.jpg"], ["Optional policies", "img/j-extras.jpg"], ["Flex benefits", "img/real-flex.png"], ["Review", "img/j-review.jpg"]];
+  const s5 = `<section class="ed-s ed-final" id="experience"><div class="wrap">
+      ${head("05", "The final experience", "Watch it, or take over.")}
+      <div class="ed-tour" data-r><div class="ed-tour-segs" aria-hidden="true">${[0, 1, 2, 3, 4].map(() => "<i><b></b></i>").join("")}</div>
+        <p class="ed-tour-cap" aria-live="polite">The redesigned flow, playing itself.</p><button type="button" class="ed-tour-btn" aria-pressed="false">Pause</button></div>
+      <div class="ed-proto" data-r>
+        <div class="ed-proto-app" id="tportal-wrap"><span class="ed-cursor" aria-hidden="true"></span></div>
+        <aside class="ed-sel" aria-label="Your selection, live">
+          <p class="ed-k">Your selection</p>
+          <div class="ed-sel-cov"><span>Total cover</span><b class="selCov">₹8,00,000</b></div>
+          <div class="ed-sel-row"><span>Members</span><ul class="selMem chips"></ul></div>
+          <div class="ed-sel-row"><span>Extras</span><ul class="selExt chips"></ul></div>
+          <div class="ed-sel-prem"><span>Total premium</span><b class="selPrem">₹4,500</b><small class="selPend" hidden>+ top-up rate not in the source screens</small></div>
+        </aside>
+      </div>
+      <p class="ed-src">Prices and limits from the shipped screens only; names are placeholders.</p>
+      <div class="ed-strip-h"><p class="ed-k">The shipped screens</p></div>
+      <div class="ed-strip" tabindex="0" role="region" aria-label="Shipped screens, scroll sideways">${J.map((j, i) => `<figure class="ed-scr"><div class="ed-fr">${img(j[1], j[0])}</div><figcaption><b>${pad(i + 1)} ${j[0]}</b></figcaption></figure>`).join("")}</div>
+      <div class="ed-film" data-r><div class="ed-film-k"><p class="ed-k">The whole flow, in motion</p><p class="ed-cap">Product film · example data</p></div>
+        <div class="ed-fr"><div class="film-box"><iframe src="img/portal-film.html" title="Pre-Enrolment Portal film: sign-in to review" loading="lazy"></iframe></div></div></div>
+    </div></section>`;
+
+  /* 06 the numbers: two companies, kept apart */
+  const s6 = `<section class="ed-s ed-num" id="numbers"><div class="wrap">
+      ${head("06", "The numbers", "Two companies, counted by employee.", "Observed enrolment with no baseline: not a measure of the redesign's impact.")}
+      <div class="ed-num-g">
+        <article class="ed-co" data-r><p class="ed-k">Zepto</p>
+          <p class="ed-big"><b data-count="82.9" data-fmt="pct">82.9%</b><span>of 6,247 employees submitted</span></p>
+          <div class="ed-bar-t dk"><span class="a" style="--f:${(5179 / 6247 * 100).toFixed(2)}%">5,179</span><span class="b">1,068</span></div>
+          <dl class="ed-kv"><div><dt>Members per submission</dt><dd>2.46</dd></div></dl></article>
+        <article class="ed-co" data-r><p class="ed-k">Everest Group</p>
+          <p class="ed-big"><b data-count="88.9" data-fmt="pct">88.9%</b><span>of 612 employees submitted</span></p>
+          <div class="ed-bar-t dk"><span class="a" style="--f:${(544 / 612 * 100).toFixed(2)}%">544</span><span class="b">68</span></div>
+          <dl class="ed-kv"><div><dt>Non-submitters who never logged in</dt><dd>65 of 68</dd></div></dl></article>
+      </div>
+      <p class="ed-src">Enrolment reports, 30 Sep 2026. Everest is one row per member: 117 duplicate rows removed, counted per employee.</p>
+    </div></section>`;
+
+  /* 07 what I learnt */
+  const LS = [["Policy rules", "A rule belongs at the decision it governs."], ["Benefit selection", "The price is part of the choice."], ["Dependants", "Show limits before they're hit."], ["Configurable systems", "Variation is a setting, not a screen."]];
+  const s7 = `<section class="ed-s ed-learn" id="learned"><div class="wrap">
+      ${head("07", "What I learnt", "Four lessons.")}
+      <ol class="ed-ls">${LS.map((l, i) => `<li data-r><p class="ed-k"><span>${pad(i + 1)}</span>${l[0]}</p><h3>${l[1]}</h3></li>`).join("")}</ol>
+      <p class="ed-reflect" data-r>Benefits aren't hard because of too much information, but because it arrives at the wrong moment.</p>
+      <footer class="ed-foot"><span>Pre-Enrolment Portal · case study</span><a href="#overview">Back to top</a></footer>
+    </div></section>`;
+
+  $("#page").innerHTML = s1 + s2 + s3 + s4 + s5 + s6 + s7;
+  const NAV = [["Overview", ["overview"]], ["Why", ["why"]], ["How", ["how"]], ["Design", ["design"]], ["Experience", ["experience"]], ["Numbers", ["numbers"]], ["Learnt", ["learned"]]];
+  $("#links").innerHTML = NAV.map(g => `<li><a href="#${g[1][0]}">${g[0]}</a></li>`).join("");
+
+  /* mount the prototype and mirror its state into the selection panel */
+  $("#tportal-wrap").insertAdjacentHTML("afterbegin", portalShell("tportal", ["details", "base", "family", "extra", "review"], "Interactive prototype of the redesigned enrolment flow"));
+  const selCov = $(".selCov"), selPrem = $(".selPrem"), selPend = $(".selPend"), selMem = $(".selMem"), selExt = $(".selExt");
+  function chips(ul, items) {
+    const m = MO(), have = $$("li", ul), keep = new Set(items);
+    const first = new Map(have.map(li => [li.dataset.k, li.getBoundingClientRect()]));
+    have.forEach(li => { if (!keep.has(li.dataset.k)) { if (m) m.animate(li, { opacity: [1, 0], scale: [1, .8] }, { duration: .18 }).then(() => li.remove()); else li.remove(); } });
+    items.forEach(k => { let li = have.find(x => x.dataset.k === k); if (li) { ul.appendChild(li); return; } li = document.createElement("li"); li.dataset.k = k; li.textContent = k; ul.appendChild(li); if (m) m.animate(li, { opacity: [0, 1], scale: [.8, 1] }, SNAPPY); });
+    have.forEach(li => { if (!keep.has(li.dataset.k)) ul.appendChild(li); });
+    if (m) $$("li", ul).forEach(li => { const a = first.get(li.dataset.k); if (!a) return; const b = li.getBoundingClientRect(); if (a.left !== b.left || a.top !== b.top) m.animate(li, { x: [a.left - b.left, 0], y: [a.top - b.top, 0] }, SOFT); });
+    ul.classList.toggle("empty", !items.length);
+  }
+  const portal = mountPortal($("#tportal"), ["details", "base", "family", "extra", "review"], { onChange: s => {
+    setNum(selCov, s.cover, inr, true); setNum(selPrem, s.premium, inr, true); selPend.hidden = !s.pending;
+    chips(selMem, ["Self", ...s.members]); chips(selExt, [...(s.topOn ? [`Top-up ${lac(s.top)}`] : []), ...(s.parental ? ["Parental policy"] : []), ...s.flex]);
+} });

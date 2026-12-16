@@ -1,0 +1,82 @@
+/* v116 · The numbers on a deep green band, told on scroll (boosted, see boost.py) */
+section#numbers.x-s.x-band, #numbers { --nx-bg: #12302A; --nx-ink: #F1F4EC; --nx-mute: rgba(241, 244, 236, .62); --nx-line: rgba(241, 244, 236, .14); --nx-lime: #A9D46E; background: var(--nx-bg); color: var(--nx-ink); }
+#numbers .x-head .x-h2, #numbers .x-head .x-h2 *, #numbers .x-bl, #numbers .v7-mk { color: var(--nx-ink); }
+#numbers .x-head .x-sub { color: var(--nx-mute); }
+#numbers .x-bl > span, #numbers .x-eye > span { color: var(--nx-lime); }
+#numbers .x-bl::before { background: var(--nx-line); }
+#numbers .x-bl .ed-st { color: var(--nx-mute); }
+#numbers .x-rail .x-rn, #numbers .x-rail .x-rn * { color: var(--nx-lime); }
+#numbers .x-rail .x-rname { color: var(--nx-ink); }
+#numbers .x-rix a { color: var(--nx-mute); }
+#numbers .x-rix a[aria-current], #numbers .x-rix a.on { color: var(--nx-ink); }
+#numbers .x-rix { border-left-color: var(--nx-line); }
+#numbers .cs-ind { background: var(--nx-lime); }
+
+/* the story replaces the cards; they stay for ?static and reduced motion */
+#numbers.has-nx .x-num-g, #numbers.has-nx .x-read, #numbers.has-nx .x-bl { display: none; }
+.nx { position: relative; margin: 0 0 clamp(1rem, 3vw, 2rem); }
+.nx-at { position: absolute; left: 0; width: 1px; height: 1px; }
+.nx-pin { position: relative; min-height: min(78vh, 680px); padding: clamp(1rem, 3vw, 2rem) 0 4.5rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 6vw, 5rem); }
+.nx-copy { display: grid; align-content: center; gap: 0; min-width: 0; }
+.nx-ticks { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; max-width: 18rem; margin: 0 0 2.2rem; padding: 0; list-style: none; }
+.nx-ticks li { height: 3px; border-radius: 3px; background: var(--nx-line); transition: background-color .4s var(--d-ease); }
+.nx-ticks li.done { background: rgba(169, 212, 110, .45); }
+.nx-ticks li.on { background: var(--nx-lime); }
+.nx-k { margin: 0 0 1rem; font: 500 .7rem/1.3 var(--d-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--nx-lime); }
+.nx-big { margin: 0; font: 500 clamp(4.5rem, 10vw, 9rem)/.92 var(--d-sans); letter-spacing: -.06em; color: var(--nx-ink); font-variant-numeric: tabular-nums; }
+.nx-unit { margin: .7rem 0 0; font-size: clamp(1.15rem, 1.8vw, 1.5rem); line-height: 1.3; letter-spacing: -.015em; color: var(--nx-ink); }
+.nx-line { margin: 1.1rem 0 0; max-width: 30rem; font-size: 1rem; line-height: 1.6; color: var(--nx-mute); }
+.nx-list { display: grid; gap: 0; margin: 1.4rem 0 0; padding: 0; list-style: none; max-width: 30rem; }
+.nx-list li { padding: .75rem 0; border-top: 1px solid var(--nx-line); color: var(--nx-ink); font-size: .98rem; line-height: 1.5; animation: nxIn .55s var(--d-ease) both; animation-delay: calc(var(--i) * 90ms + .15s); }
+.nx-list li:last-child { border-bottom: 1px solid var(--nx-line); }
+.swap { animation: nxIn .55s var(--d-ease) both; }
+.nx-unit.swap { animation-delay: .06s; } .nx-line.swap { animation-delay: .12s; }
+@keyframes nxIn { from { opacity: 0; transform: translateY(calc(var(--dir, 1) * 14px)); } to { opacity: 1; transform: none; } }
+
+/* the dot field */
+.nx-viz { display: grid; justify-items: center; gap: 1.1rem; min-width: 0; }
+.nx-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: clamp(6px, .9vw, 11px); width: min(100%, 46vh, 460px); aspect-ratio: 1; }
+.nx-grid i { display: block; border-radius: 50%; background: var(--nx-line); transform: scale(1); transition: background-color .5s var(--d-ease), transform .5s var(--d-ease), box-shadow .5s var(--d-ease), opacity .4s; transition-delay: calc(var(--i) * 6ms); }
+.nx-grid i.off { transform: scale(0); opacity: 0; }
+.nx-grid i.base { background: rgba(241, 244, 236, .32); }
+.nx-grid i.dim { background: rgba(241, 244, 236, .16); }
+.nx-grid i.on { background: var(--nx-lime); }
+.nx-grid i.ring { background: transparent; box-shadow: inset 0 0 0 2px rgba(241, 244, 236, .55); }
+.nx-grid i.mark { background: var(--nx-lime); transform: scale(1.25); box-shadow: 0 0 0 5px rgba(169, 212, 110, .22); }
+.nx-leg { margin: 0; font: 400 .72rem/1.4 var(--d-mono); color: var(--nx-mute); text-align: center; }
+.nx-hint { position: absolute; left: 50%; bottom: 1.4rem; margin: 0; translate: -50% 0; font: 500 .66rem/1 var(--d-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--nx-mute); opacity: calc(1 - var(--p, 0) * 6); pointer-events: none; }
+.nx-hint::after { content: ""; display: block; width: 1px; height: 22px; margin: .5rem auto 0; background: var(--nx-mute); animation: nxHint 1.6s var(--d-ease) infinite; transform-origin: 50% 0; }
+@keyframes nxHint { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+@media (max-width: 860px) {
+  .nx-pin { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; align-items: start; gap: 1.2rem; min-height: 0; padding: .5rem 0 4rem; box-sizing: border-box; }
+  .nx-viz { order: -1; }
+  .nx-grid { width: min(72vw, 30svh, 260px); gap: 5px; }
+  .nx-viz { gap: .6rem; }
+  .nx-leg { font-size: .66rem; }
+  .nx-big { font-size: clamp(3.4rem, 17vw, 5rem); }
+  .nx-ticks { margin-bottom: 1.2rem; }
+  .nx-line { font-size: .92rem; }
+  .nx-hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .nx-grid i, .swap, .nx-list li { transition: none !important; animation: none !important; } }
+
+/* v118 · autoplay ticks: each is a button whose bar fills over the beat */
+.nx-ticks { max-width: 22rem; gap: 8px; }
+.nx-ticks li { height: auto; background: none; }
+.nx-ticks button { display: block; width: 100%; padding: 10px 0; margin: 0; border: 0; background: none; cursor: pointer; }
+.nx-ticks button i { display: block; height: 3px; border-radius: 3px; background: var(--nx-line); position: relative; overflow: hidden; }
+.nx-ticks button i::after { content: ""; position: absolute; inset: 0; background: var(--nx-lime); transform: scaleX(0); transform-origin: 0 50%; }
+.nx-ticks li.done button i::after { transform: scaleX(1); opacity: .45; }
+.nx-ticks li.on button i::after { transform: scaleX(1); }
+.nx.run .nx-ticks li.on button i { animation: nxBeat 4.8s linear forwards; }
+.nx.run .nx-ticks li.on button i::after { transform: scaleX(var(--f, 0)); animation: nxFill 4.8s linear forwards; }
+.nx.run.hold .nx-ticks li.on button i, .nx.run.hold .nx-ticks li.on button i::after { animation-play-state: paused; }
+.nx-ticks button:hover i { background: rgba(241, 244, 236, .3); }
+.nx-ticks button:focus-visible { outline: 2px solid var(--nx-lime); outline-offset: 2px; border-radius: 4px; }
+@keyframes nxBeat { from { opacity: 1; } to { opacity: 1; } }
+@keyframes nxFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.nx-play { position: absolute; left: 0; bottom: 1.2rem; padding: .45rem .9rem; border-radius: 99px; border: 1px solid var(--nx-line); background: none; color: var(--nx-mute); font: 500 .74rem/1 var(--d-sans); cursor: pointer; transition: color .25s, border-color .25s; }
+.nx-play:hover { color: var(--nx-ink); border-color: rgba(241, 244, 236, .4); }
+.nx-hint { display: none; }
+.nx-ticks li, .nx-ticks li.on, .nx-ticks li.done { background: none; height: auto; }

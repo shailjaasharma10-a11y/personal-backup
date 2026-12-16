@@ -1,0 +1,76 @@
+/* ===================================================================================================
+   v117 · a visual layer over v116: calm editorial base, deliberate moments of the product's colour.
+   Teal #173C3C is the portal's own header; lime #A9D46E its highlight on dark. Boosted (see boost.py).
+   =================================================================================================== */
+:root { --v17-teal: #173C3C; --v17-teal-2: #1F4B47; --v17-lime: #A9D46E; --v17-plate: 0 1px 0 rgba(23, 25, 28, .04), 0 30px 60px -38px rgba(20, 36, 14, .38); }
+
+/* ---------- hero: the screens on a deep teal plate ---------- */
+.x-hero .x-hero-in > .x-hero-v { border-radius: 28px; overflow: hidden; border: 0;
+  background: radial-gradient(70% 60% at 70% 30%, rgba(169, 212, 110, .22), rgba(169, 212, 110, 0) 70%), radial-gradient(60% 70% at 15% 95%, rgba(124, 198, 196, .18), rgba(124, 198, 196, 0) 70%), linear-gradient(160deg, var(--v17-teal-2), var(--v17-teal) 60%, #10302F);
+  box-shadow: 0 40px 80px -48px rgba(16, 48, 47, .65); }
+.x-hero .x-hero-in > .x-hero-v::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); pointer-events: none; }
+.x-hero-v .gx-l { box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 30px 60px -28px rgba(0, 0, 0, .55); }
+.x-hero-v .gx-f { box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 40px 70px -30px rgba(0, 0, 0, .6); }
+.x-hero-v .gx-t { background: rgba(16, 48, 47, .72); color: #F1F4EC; border-color: rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.x-hero-v .gx-t::before { background: var(--v17-lime); }
+.x-hero-v .gx-t.t2 { background: var(--v17-lime); color: var(--v17-teal); border-color: transparent; }
+.x-hero-v .gx-t.t2::before { background: var(--v17-teal); }
+.x-hero .x-meta { border-top-color: var(--d-ink); }
+.x-hero .x-h1 .x-ind, .x-hero .x-h1 .x-ind * { color: var(--d-accent); }
+
+/* ---------- stats band: proportion bars, a quieter frame ---------- */
+.x-hs { background: var(--d-white); border-top: 1px solid var(--d-line); border-bottom: 1px solid var(--d-line); }
+.v17-bar { display: block; position: relative; height: 4px; margin: .7rem 0 .2rem; max-width: 220px; border-radius: 4px; background: var(--d-line); overflow: hidden; }
+.v17-bar::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--d-accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.3s var(--d-ease) .15s; }
+.v17-bar.go::after { transform: scaleX(var(--v)); }
+.x-hs-72, .x-hs-72 * { color: var(--d-ink); }
+
+/* ---------- chapter openings: a large quiet numeral at the right ---------- */
+.x-s .x-head { position: relative; }
+.x-s .x-head[data-n]::after { content: attr(data-n); position: absolute; right: 0; top: -.15em; font: 300 clamp(5rem, 11vw, 9.5rem)/1 var(--d-sans); letter-spacing: -.06em; color: rgba(69, 118, 40, .1); pointer-events: none; }
+#numbers .x-head[data-n]::after { color: rgba(169, 212, 110, .14); }
+@media (max-width: 860px) { .x-s .x-head[data-n]::after { font-size: 4.6rem; top: -.4rem; } }
+
+/* ---------- evidence frames: one radius, one soft shadow ---------- */
+.pv-view, .ed-dec2-v .x-cmp .mk-win, .x-flow .x-fv, .pd .ss-stage { border-radius: 16px; box-shadow: var(--v17-plate); }
+.pv-view { box-shadow: inset 0 0 0 1px var(--d-line), var(--v17-plate); }
+
+/* ---------- requirements diagram: tinted headers, green ties ---------- */
+#how .el-n { border-color: transparent; box-shadow: 0 0 0 1px var(--d-line), 0 14px 30px -24px rgba(20, 36, 14, .3); transition: transform .35s var(--d-ease), box-shadow .35s var(--d-ease); }
+#how .el-n:hover, #how .el-n.hot { transform: translateY(-2px); box-shadow: 0 0 0 1.5px var(--d-accent), 0 18px 34px -24px rgba(20, 36, 14, .4); }
+#how .el-n small { color: var(--d-accent); }
+#how .el-n.el-p { background: #F3F8EE; box-shadow: 0 0 0 1px rgba(69, 118, 40, .3); }
+#how .el-e i, #how .el-v i, #how .el-drops i { background: rgba(69, 118, 40, .45); }
+
+/* ---------- lessons: four cards with large numerals ---------- */
+.x-ls { gap: clamp(.8rem, 1.6vw, 1.2rem); border-top: 0; }
+.x-ls li.x-card, .x-ls li.x-card:first-child { padding: 1.4rem 1.3rem 1.5rem; border: 0; border-radius: 14px; background: var(--d-white); box-shadow: 0 0 0 1px var(--d-line); transition: transform .35s var(--d-ease), box-shadow .35s var(--d-ease); }
+.x-ls li.x-card:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(69, 118, 40, .35), 0 22px 40px -30px rgba(20, 36, 14, .4); }
+.x-ls li.x-card > span { font: 300 2.4rem/1 var(--d-sans); letter-spacing: -.04em; color: var(--d-accent); }
+.x-ls li.x-card h3 { margin-top: .6rem; }
+
+/* ---------- the closing band ---------- */
+.v17-close { position: relative; padding: clamp(5rem, 11vw, 9rem) 0; background: radial-gradient(60% 80% at 85% 10%, rgba(169, 212, 110, .16), rgba(169, 212, 110, 0) 70%), var(--v17-teal); color: #F1F4EC; }
+.v17-close .wrap { display: grid; gap: 1.6rem; max-width: 1180px; }
+.v17-close-k { margin: 0; font: 500 .7rem/1 var(--d-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--v17-lime); }
+.v17-close .x-reflect, .v17-close .x-reflect * { max-width: 20ch; margin: 0; font-size: clamp(2.2rem, 5vw, 4.4rem); line-height: 1.04; letter-spacing: -.045em; color: #F1F4EC; }
+.v17-top { justify-self: start; margin-top: 1rem; padding: .7rem 1.2rem; border-radius: 99px; background: var(--v17-lime); color: var(--v17-teal); font: 500 .86rem/1 var(--d-sans); text-decoration: none; transition: transform .3s var(--d-ease), background-color .3s; }
+.v17-top:hover { transform: translateY(-2px); background: #BDE08A; }
+.p-mark { display: none; }
+
+@media (prefers-reduced-motion: reduce) { ~.v17-bar::after, ~.x-ls li.x-card, ~#how .el-n { transition: none !important; } }
+
+/* fixes after the first look */
+.v17-gone { display: none; }
+.x-s .x-head { width: 100%; max-width: none; }
+.v17-close .x-reflect, .v17-close .x-reflect * { text-align: left; }
+.v17-close .wrap { justify-items: start; }
+.x-ls li.x-card, .x-ls li.x-card:first-child { grid-template-rows: auto auto 1fr; align-content: start; gap: .5rem; min-height: 0; }
+.x-ls li.x-card h3 { margin-top: 1.4rem; }
+#learned { padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }
+.v17-close .wrap { padding-left: var(--cl, 0px); }
+.x-ls li.x-card, .x-ls li.x-card:first-child { display: flex; flex-direction: column; justify-content: flex-start; }
+.x-ls li.x-card h3 { margin-top: 1.1rem; margin-bottom: .2rem; }
+.x-ls li.x-card > span { flex: none; height: auto; min-height: 0; margin: 0; padding: 0; }
+.x-ls li.x-card > h3 { flex: none; margin: 1.1rem 0 .2rem; }
+.x-ls li.x-card > p { flex: none; margin: 0; }

@@ -1,0 +1,54 @@
+/* v94–v95 · v85 layout in the v92 colour theme and type (Tanvi Gera reference) */
+/* title in sentence case, as in the reference; Portal stays indigo */
+.x-h1 { text-transform: none !important; font-variation-settings: normal !important; }
+/* hero callouts: ink pills with a white label, indigo on hover */
+.gx-t { background: var(--t-ink) !important; color: #fff !important; box-shadow: 0 10px 24px -14px rgba(16, 22, 43, .5) !important; }
+.gx-t:hover, .gx-t.lit { background: var(--t-acc) !important; color: #fff !important; }
+.gx-t i, .gx-t::before { background: var(--t-acc) !important; }
+.gx-t:hover i, .gx-t.lit i { background: #fff !important; }
+
+/* ===================================================================================================
+   v95 · v85's graphic approach, all light. The two ink bands become warm-grey bands that alternate with the paper
+   (v85 alternated teal with cream); v85's devices come back in the light palette: big bold section numbers,
+   screenshots outlined and set on an offset block, a fine grid behind the hero.
+   =================================================================================================== */
+:root { --tg-band2: #ECEEF3; }
+/* bands: the ink tokens point at the light ones inside them */
+.x-band { --t-on-ink: var(--t-ink); --t-on-ink2: var(--t-fg2); --t-ink-line: var(--t-line-s); --t-lime: var(--t-acc); --mint: var(--t-acc); --mint-2: var(--t-tint); --gx-line: rgba(28, 124, 79, .35);
+  background: var(--tg-band2) !important; color: var(--t-fg2) !important; }
+.x-band .x-h2, .x-band .x-rn, .x-band .x-rname, .x-band b, .x-band h3, .x-band .x-big, .x-band .vf-72, .x-band .x-req b, .x-band .gx-ps b { color: var(--t-ink) !important; }
+.x-band .x-sub, .x-band .x-note, .x-band p, .x-band .x-req p, .x-band .gx-ps p, .x-band .x-rix a { color: var(--t-fg2) !important; }
+.x-band .x-card p, .x-band .x-white p { color: inherit; }
+.x-band .x-eye, .x-band .x-rname, .x-band .x-req li > span, .x-band .x-req em, .x-band .gx-ps span, .x-band .vf-em { color: var(--t-acc) !important; }
+.x-band .x-bl { color: var(--t-ink) !important; border-top-color: var(--t-line-s) !important; }
+.x-band .x-bl > span { background: var(--t-acc) !important; color: #fff !important; }
+.x-band .ed-st { color: var(--t-fg3) !important; }
+.x-band .x-rix a.on, .x-band .x-rix a:hover { color: var(--t-ink) !important; } .x-band .x-rix a::before { background: var(--t-acc) !important; }
+.x-band .x-req, .x-band .x-req li, .x-band .gx-ps li, .x-band .vf-reach { border-color: var(--t-line-s) !important; }
+.x-band .x-card, .x-band .x-white { box-shadow: 0 0 0 1px var(--t-line), 0 18px 40px -30px rgba(16, 22, 43, .35) !important; }
+.x-band :where(a, button, [role=tab], [tabindex="0"]):focus-visible { outline-color: var(--t-acc) !important; }
+/* the requirements diagram (v85's "five requirements as one system") on the light band */
+.x-band .el-n { background: #fff !important; border-color: var(--t-line-s) !important; color: var(--t-ink) !important; }
+.x-band .el-n * { color: var(--t-ink) !important; } .x-band .el-n small { color: var(--t-acc) !important; }
+.x-band .el-n.hot { border-color: var(--t-acc) !important; background: #fff !important; box-shadow: 0 0 0 1px var(--t-acc); }
+.x-band .el-e i, .x-band .el-v i { background: var(--t-acc) !important; }
+.x-band .el-e i::after { border-left-color: var(--t-acc) !important; } .x-band .el-v i::after { border-top-color: var(--t-acc) !important; }
+.x-band .el-e em { background: var(--tg-band2) !important; color: var(--t-acc) !important; }
+html.on-dark .nav-bar { background: rgba(255, 255, 255, .82) !important; }
+
+/* v85 devices, light: big bold section numbers */
+.x-rn { font-family: var(--t-sans) !important; font-size: clamp(64px, 6.4vw, 104px) !important; font-weight: 700 !important; letter-spacing: -0.06em !important; line-height: .82 !important; color: var(--t-ink) !important; }
+.x-rn::before, .x-rn::after { content: none !important; }
+.x-rname { color: var(--t-acc) !important; font-family: var(--t-mono) !important; font-size: 11px !important; font-weight: 500 !important; text-transform: uppercase !important; letter-spacing: .06em !important; margin-top: 12px !important; }
+/* screenshots outlined, on an offset block */
+.mk-win { border-radius: 8px !important; box-shadow: 0 0 0 1px rgba(16, 22, 43, .16), 14px 14px 0 -1px rgba(28, 124, 79, .13) !important; }
+.x-white .mk-win, .x-band .mk-win { box-shadow: 0 0 0 1px rgba(16, 22, 43, .16), 12px 12px 0 -1px rgba(28, 124, 79, .13) !important; }
+/* the hero's fine grid, on the paper */
+.x-hero .x-grid-bg { display: block !important; opacity: 1 !important; background-image: linear-gradient(rgba(16, 22, 43, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(16, 22, 43, .05) 1px, transparent 1px) !important; background-size: 56px 56px !important;
+  -webkit-mask-image: radial-gradient(80% 70% at 70% 40%, #000, transparent 85%); mask-image: radial-gradient(80% 70% at 70% 40%, #000, transparent 85%); }
+.gx-l { box-shadow: 0 0 0 1px rgba(16, 22, 43, .14), 0 34px 60px -34px rgba(16, 22, 43, .45) !important; }
+.gx-f { box-shadow: 0 0 0 1px rgba(28, 124, 79, .45), 0 44px 80px -34px rgba(16, 22, 43, .5) !important; }
+.gx-l:hover, .gx-l:focus-visible, .gx-l.lit { box-shadow: 0 0 0 2px var(--t-acc), 0 44px 80px -34px rgba(16, 22, 43, .5) !important; }
+.x-band .x-bl .ed-st, .x-band .ed-st { color: var(--t-fg3) !important; background: none !important; }
+.x-band .el-cap, .x-band .el p { color: var(--t-fg3) !important; }
+.x-band figcaption { color: var(--t-fg3) !important; }

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About · Shailja Sharma</title>
+<meta name="description" content="About Shailja Sharma, senior UX and product designer: experience, tools and how to get in touch.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="About · Shailja Sharma">
+<meta name="theme-color" content="#FAF7F2" id="themeColor">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  var d = document.documentElement, t = null;
+  try { t = localStorage.getItem("theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  d.setAttribute("data-theme", t); d.style.colorScheme = t;
+  document.getElementById("themeColor").content = t === "dark" ? "#111310" : "#FAF7F2";
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("anim");
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg-still" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="mark" href="../" aria-label="Shailja Sharma, home"><span class="mark-px" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Shailja Sharma</span></a>
+    <nav class="nav-links" aria-label="Primary"><a href="../#work">Work</a><a href="../#approach">Approach</a><a href="./" class="on" aria-current="page">About</a><a href="#contact">Contact</a></nav>
+    <div class="nav-act">
+      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <g class="sun"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M5.1 18.9l1.7-1.7M17.2 6.8l1.7-1.7"/></g>
+          <path class="moon" fill="currentColor" d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><b></b><b></b></button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" aria-label="Menu" hidden>
+    <a href="../#work">Work <span>03 case studies</span></a><a href="../#approach">Approach</a><a href="./" aria-current="page">About</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="page-hero wrap" aria-labelledby="about-title">
+    <span class="k" data-up>About</span>
+    <h1 id="about-title" data-up>Hi, I'm Shailja. I design for <em>clarity.</em></h1>
+    <p class="lede" data-up>I don't rush clarity. I find the one thing a person needs to know at each step, and quietly move everything else out of the way.</p>
+  </section>
+
+  <section class="about about-page wrap" id="about" aria-label="About me">
+    <div class="portrait" data-up><span>Your photo here</span></div>
+    <div>
+      <span class="k" data-up>A little about me</span>
+      <p class="bio" data-up><span class="ph">[Two or three lines about you: where you're based, how you came to design, what you care about outside work.]</span></p>
+      <div class="facts" data-up><span>Senior UX / Product Designer</span><span>Enterprise &amp; insurance</span><span>AI-powered healthcare</span><span class="ph">[City]</span></div>
+      <div class="about-go" data-up><a class="btn" href="#" data-resume>Download résumé <i></i></a></div>
+    </div>
+  </section>
+
+  <section class="exp wrap" id="experience" aria-label="Work experience">
+    <div class="sec-head">
+      <div><span class="k" data-up>Work experience</span><h2 data-up>Where I've<br>been designing.</h2></div>
+      <p data-up>Product design across healthcare, insurance and the systems behind them.</p>
+    </div>
+    <ul class="jobs">
+      <li class="job" data-up><span class="yr ph">[20XX to Present]</span><h3><span class="ph">[Your role]</span><small>Bajaj Finserv Health</small></h3><p>Pre-Enrolment Portal for employee health insurance, the My Plans &amp; Benefits Summary, and AI-driven diabetes care.</p><span class="arr" aria-hidden="true">→</span></li>
+      <li class="job" data-up><span class="yr ph">[20XX to 20XX]</span><h3><span class="ph">[Role]</span><small class="ph">[Company]</small></h3><p class="ph">[One line on what you worked on.]</p><span class="arr" aria-hidden="true">→</span></li>
+      <li class="job" data-up><span class="yr ph">[20XX to 20XX]</span><h3><span class="ph">[Role]</span><small class="ph">[Company]</small></h3><p class="ph">[One line on what you worked on.]</p><span class="arr" aria-hidden="true">→</span></li>
+    </ul>
+  </section>
+
+  <section class="ticker" aria-label="Tool stack">
+    <div class="wrap ticker-head"><span class="k">Tool stack</span><small>What I design and build with</small></div>
+    <div class="track-x" id="tickerTrack">
+      <ul><li>Figma</li><li>FigJam</li><li>Framer</li><li>ProtoPie</li><li>Miro</li><li>Notion</li><li>Jira</li><li>Maze</li><li>Claude</li><li>Antigravity</li></ul>
+      <ul aria-hidden="true"><li>Figma</li><li>FigJam</li><li>Framer</li><li>ProtoPie</li><li>Miro</li><li>Notion</li><li>Jira</li><li>Maze</li><li>Claude</li><li>Antigravity</li></ul>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="work-title">
+    <div class="sec-head">
+      <div><span class="k" data-up>Selected work</span><h2 id="work-title" data-up>Three case<br>studies.</h2></div>
+      <p data-up>Each one goes from the problem and the evidence to the decisions and the shipped screens.</p>
+    </div>
+    <ul class="work-mini">
+      <li data-up><a href="../case-studies/pre-enrolment/"><span class="n">01</span><span><h3>Pre-Enrolment Portal</h3><p>Choosing health cover for your family, with the rules and costs shown at the moment of choice.</p></span><span class="go">Read →</span></a></li>
+      <li data-up><a href="../case-studies/utilisation/"><span class="n">02</span><span><h3>My Plans &amp; Benefits Summary</h3><p>One place to see your plan, who it covers, what's left and what to do next.</p></span><span class="go">Read →</span></a></li>
+      <li data-up><a href="https://favorable-fairy-391137.framer.app/" target="_blank" rel="noopener"><span class="n">03</span><span><h3>AI-driven Diabetes Care</h3><p>An estimated HbA1c, the five factors behind it, and daily actions to improve it.</p></span><span class="go">Read ↗<span class="sr"> (opens in a new tab)</span></span></a></li>
+    </ul>
+  </section>
+
+  <section class="contact" id="contact" aria-label="Contact">
+    <div class="wrap">
+      <span class="k" data-up>Say hello</span>
+      <h2 data-up>Let's <em>connect.</em></h2>
+      <p class="cta-sub" data-up>Open to product design roles and conversations about making complicated things simple.</p>
+      <div class="row" data-up>
+        <a class="btn" href="#" data-email>Email <i></i></a>
+        <a class="btn" href="#" data-linkedin>LinkedIn <i></i></a>
+        <a class="btn" href="#" data-resume>Résumé <i></i></a>
+      </div>
+      <div class="foot"><span class="mark"><span class="mark-px" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-name>Shailja Sharma</span></span><nav class="foot-links" aria-label="Footer"><a href="../#work">Work</a><a href="../#approach">Approach</a><a href="./">About</a><a href="#main">Back to top ↑</a></nav><span>© <span class="yr-now"></span> · Pixels of purpose</span></div>
+    </div>
+  </section>
+</main>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

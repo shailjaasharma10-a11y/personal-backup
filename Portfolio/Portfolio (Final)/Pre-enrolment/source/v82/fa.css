@@ -1,0 +1,101 @@
+/* ===================================================================================================
+   v82 · v80's layout, unchanged, in the Fun Arena look: a warm near-black page, off-white type, mint as the one
+   accent, Archivo throughout (heavy and condensed only for the title and the section numbers), mono labels.
+   Narrative sits on the dark page; the white instruments (30-second panel, steppers, flow, comparisons and
+   screenshot plates) stay light, so everything inside them reads exactly as before.
+   =================================================================================================== */
+:root {
+  --fa-bg: #161715; --fa-fg: #ECE9E2; --fa-fg2: #B5B1A8; --fa-fg3: #8D8980; --fa-line: rgba(236, 233, 226, .13);
+  --serif: var(--sans);   /* the v79 serif roles now use Archivo */
+}
+html, body { background: var(--fa-bg) !important; }
+body { color: var(--fa-fg2) !important; }
+::selection { background: var(--mint); color: #153D3D; }
+
+/* narrative areas: the palette tokens point at light-on-dark values */
+.x-s, .x-hero, .x-stats, .x-hs { --teal: #ECE9E2; --ink: #ECE9E2; --body: #B5B1A8; --muted: #8D8980; --bg: #161715; --panel: #1F201D;
+  --hair: rgba(236, 233, 226, .13); --hair-2: rgba(236, 233, 226, .26); --line: rgba(236, 233, 226, .13); --tone: #B6DEA6; --green: #B6DEA6; }
+/* light instruments: the tokens go back to the light values inside them */
+:is(.x-s, .x-hero, .x-stats, .x-hs) :is(.x30, .x-pf, .x-rf, .x-white, .x-cmp, .mk-plate, .x-pf-q, .ed-card, .pn, .x-chip) {
+  --teal: #153D3D; --ink: #153D3D; --body: #3B4544; --muted: #5F6B6A; --bg: #FAF7F2; --panel: #EEF1EE;
+  --hair: rgba(21, 61, 61, .12); --hair-2: rgba(21, 61, 61, .22); --line: rgba(21, 61, 61, .12); --tone: #5C8A7B; --green: #41762A; }
+.x-band, .x-hero { background: var(--fa-bg) !important; }
+.x-s { border-top: 1px solid var(--fa-line); }
+
+/* ---------- type ---------- */
+.x-h1 { font-family: var(--sans) !important; font-weight: 800 !important; font-variation-settings: "wdth" 62 !important; text-transform: uppercase !important; letter-spacing: -0.005em !important; line-height: .86 !important; font-size: clamp(60px, 9.4vw, 150px) !important; }
+.x-h1 .x-ind { font-style: normal !important; }
+.x-rn { font-weight: 800 !important; font-variation-settings: "wdth" 62 !important; color: var(--fa-fg) !important; letter-spacing: 0 !important; }
+.x-band .x-rn { color: var(--fa-fg) !important; }
+.x-h2 { font-weight: 400 !important; letter-spacing: -0.024em !important; color: var(--fa-fg) !important; }
+.x-h2 .cp-tone { color: var(--fa-fg3) !important; }
+.x-sub, .x-band .x-sub { color: var(--fa-fg2) !important; }
+.x-pbig, .x-reflect, .x-hmw2 > p:last-child { font-weight: 400 !important; font-style: normal !important; letter-spacing: -0.02em !important; color: var(--fa-fg) !important; }
+.x-mk { font-style: normal !important; color: var(--mint) !important; }
+.x-ls > li > span, .x-bl > span, .x-req li > span { font: 400 12px/1 var(--mono) !important; font-style: normal !important; }
+.x-ls h3 { font-weight: 400 !important; color: var(--fa-fg) !important; }
+.x-hs-co, .x-co-n { font-family: var(--sans) !important; font-weight: 500 !important; font-size: 20px !important; letter-spacing: 0 !important; }
+#numbers .x-big, .x-big { font-family: var(--sans) !important; font-weight: 800 !important; font-variation-settings: "wdth" 62 !important; letter-spacing: 0 !important; }
+.x-hs-big, .x-hs-72 { font-weight: 800 !important; font-variation-settings: "wdth" 62 !important; letter-spacing: 0 !important; }
+.x-pf-txt h3, .x-rf-txt h3, .ed-dec2 h3, .x-step h3 { font-weight: 400 !important; font-style: normal !important; }
+
+/* labels: one mono style */
+.x-eye, .x-bl, .x-rname, .x-pf-k, .x-hs-k, .x-meta dt, .x-p3 span, .ed-efi-r dt, .ed-dec2-g dt, .x-pf-th small, .x-rf-ex small, .x-fact > p:first-child, .x-hmw2 .x-eye, .x-appr .x-eye {
+  font-family: var(--mono) !important; font-weight: 400 !important; font-size: 11.5px !important; letter-spacing: .06em !important; }
+.x-eye, .x-hero .x-eye-l, .x-band .x-eye { color: var(--mint) !important; }
+.x-hero .x-eye-l span { color: var(--fa-fg) !important; }
+.x-rname, .x-band .x-rname { color: var(--fa-fg3) !important; }
+.x-bl, .x-band .x-bl { color: var(--fa-fg) !important; border-top-color: var(--fa-line) !important; }
+.x-bl > span, .x-band .x-bl > span { color: var(--mint) !important; }
+.ed-st, .x-band .x-bl .ed-st { background: none !important; box-shadow: none !important; color: var(--fa-fg3) !important; font: 400 11px/1 var(--mono) !important; letter-spacing: .06em !important; padding: 0 !important; }
+.ed-st::before { content: "("; } .ed-st::after { content: ")"; }
+
+/* ---------- details that used teal as a fill in the narrative ---------- */
+.x-rix a { color: var(--fa-fg3) !important; } .x-rix a.on, .x-rix a:hover { color: var(--fa-fg) !important; } .x-rix a::before { background: var(--mint) !important; }
+.x-why .x-issues li { color: var(--fa-fg2) !important; }
+.x-why .x-issues li.hot { color: var(--fa-fg) !important; border-top-color: var(--mint) !important; }
+.x-issues .pin { background: transparent !important; color: var(--fa-fg) !important; box-shadow: inset 0 0 0 1px var(--fa-line) !important; }
+.x-issues li.hot .pin { background: var(--mint) !important; color: #153D3D !important; box-shadow: none !important; }
+.ed-annot figcaption { color: var(--fa-fg3) !important; }
+.x-zbtn { color: var(--fa-fg) !important; background: transparent !important; box-shadow: inset 0 0 0 1px var(--fa-line) !important; }
+.mk-plate .x-zbtn, .x-white .x-zbtn { color: #153D3D !important; background: #fff !important; }
+.cn b, .cm b { box-shadow: inset 0 0 0 1px var(--fa-line) !important; }
+.cn b:last-of-type, #decs [role=tab][aria-selected=true] > span.cm b { background: var(--mint) !important; color: #153D3D !important; box-shadow: none !important; }
+.x-p3 a:hover .cn b:last-of-type, .x-p3 a:focus-visible .cn b:last-of-type { background: var(--fa-fg) !important; }
+.x-p3 b { color: var(--fa-fg) !important; }
+.x-hl { color: var(--mint) !important; }
+.x-ls > li.x-card:hover { border-top-color: var(--mint) !important; }
+.x-reflect::before, .x-prob-p > .x-eye::before, .x-pf-q::before { background: var(--mint) !important; }
+html.anim .v-inking .v-iw { color: rgba(236, 233, 226, .22) !important; }
+html.anim .v-inking .v-iw.on { color: inherit !important; }
+.ed-foot { color: var(--fa-fg3) !important; } .ed-foot a { color: var(--fa-fg) !important; }
+.x-step-d, .x-note, .x-band .x-note { color: var(--fa-fg3) !important; }
+#decs .ed-dec2 dd { color: var(--fa-fg2) !important; } #decs .ed-dec2-g dl > div:nth-child(2) dd { color: var(--fa-fg) !important; }
+.x-cmp-f .x-cmp-fk, .x-cmp-caps p { color: var(--fa-fg3) !important; }
+.x-cmp-caps .ed-tag { color: var(--fa-fg) !important; }
+.x-cmp-c { background: transparent !important; color: var(--fa-fg2) !important; box-shadow: inset 0 0 0 1px var(--fa-line) !important; }
+.x-cmp-c.on, .x-cmp-c[aria-pressed=true] { background: var(--mint) !important; color: #153D3D !important; box-shadow: none !important; }
+.ed-tabs-l [role=tab] { color: var(--fa-fg3) !important; } .ed-tabs-l [role=tab][aria-selected=true] { color: var(--fa-fg) !important; }
+.x-white .ed-tabs-l [role=tab] { color: #5F6B6A !important; } .x-white .ed-tabs-l [role=tab][aria-selected=true] { color: #153D3D !important; }
+.x-white .si-tab::after { background: #153D3D !important; } .si-tab::after { background: var(--mint); }
+
+/* the 30-second panel and the hero cards stay as light paper on the dark page */
+.x30 { box-shadow: none !important; }
+.x-chip { box-shadow: none !important; }
+
+/* ---------- nav ---------- */
+html .nav-bar, html.on-dark .nav-bar { background: rgba(22, 23, 21, .8) !important; box-shadow: 0 0 0 1px var(--fa-line) !important; }
+.links a, html.on-dark .links a { font: 400 11.5px/1 var(--mono) !important; letter-spacing: .06em !important; text-transform: uppercase; color: var(--fa-fg3) !important; }
+#links a[aria-current], html.on-dark #links a[aria-current] { color: #153D3D !important; }
+.si-nav, html.on-dark .si-nav { background: var(--mint) !important; }
+.back-home, .nav-tg, html.on-dark .nav-tg, .nav-cur, html.on-dark .nav-cur { color: var(--fa-fg) !important; }
+@media (max-width: 720px), (max-height: 500px) {
+  .nav-cur { font: 400 12px/1 var(--mono) !important; letter-spacing: .06em; text-transform: uppercase; }
+  .nav .links { background: #1F201D !important; }
+  .nav .links a, html.on-dark .nav .links a { color: var(--fa-fg2) !important; font-size: 13px !important; }
+  .nav .links a[aria-current], html.on-dark .nav .links a[aria-current] { background: rgba(236, 233, 226, .06) !important; color: var(--fa-fg) !important; }
+}
+.x-curtain { background: var(--fa-bg) !important; }
+.jt-b { background: var(--mint) !important; color: #153D3D !important; }
+:where(a, button, [role=tab], [tabindex="0"]):focus-visible { outline-color: var(--mint) !important; }
+.el-e em { background: var(--fa-bg) !important; }

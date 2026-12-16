@@ -1,0 +1,47 @@
+/* v111 · crisper page + interaction polish on v106/v110. Boosted (see boost.py). */
+
+/* tabs: the selected tab's top rule fills over the auto-advance interval, then stays full once the reader takes over */
+.ed-tabs-l button { position: relative; }
+.ed-tabs-l button[aria-selected="true"] { border-top-color: var(--d-line); }
+.ed-tabs-l button::after { display: block; content: ""; position: absolute; left: 0; right: 0; top: -2px; bottom: auto; width: auto; height: 2px; border-radius: 0; background: var(--d-accent); transform: scaleX(0); transform-origin: 0 50%; opacity: 1; }
+.ed-tabs:not(.auto-run) .ed-tabs-l button[aria-selected="true"]::after { transform: scaleX(1); transition: transform .45s var(--d-ease); animation: none; }
+.ed-tabs.auto-run .ed-tabs-l button[aria-selected="true"]::after { animation: tabFill var(--auto, 6s) linear forwards; animation-play-state: paused; }
+.ed-tabs.auto-run.vis .ed-tabs-l button[aria-selected="true"]::after { animation-play-state: running; }
+.ed-tabs-l button > span { transition: color .3s var(--d-ease); }
+.ed-tabs-l button:hover > span { color: var(--d-accent); }
+
+/* tab panels: the incoming panel rises in */
+.ed-tabs-p > [role="tabpanel"]:not([hidden]) { animation: v11In .55s var(--d-ease) both; }
+@keyframes v11In { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* part markers: the hairline draws across as the part arrives */
+.x-bl { position: relative; border-top-color: transparent; }
+.x-bl::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--d-hair); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.2s var(--d-ease); }
+.x-bl.v11-in::before { transform: scaleX(1); }
+.x-bl > span { display: inline-block; transition: color .4s var(--d-ease), transform .6s var(--d-ease); }
+.x-bl:not(.v11-in) > span { transform: translateY(6px); }
+
+/* problem cards: the rule turns green and the arrow moves on hover */
+.x-p3 a em { display: inline-block; transition: transform .35s var(--d-ease), color .3s var(--d-ease); }
+.x-p3 a:hover em, .x-p3 a:focus-visible em { transform: translateX(4px); color: var(--d-accent); }
+.x-p3 a b { transition: color .3s var(--d-ease); }
+.x-p3 a:hover b { color: var(--d-ink); }
+
+/* requirement rows and numbered rows: a quiet hover */
+.x-req li { transition: background-color .25s var(--d-ease); }
+.x-req li:hover { background: rgba(69, 118, 40, .04); }
+.x-req li:hover > span { color: var(--d-accent); }
+
+/* screenshots in the findings and decisions: a slight lift on hover */
+.ed-find .ed-shot, .ed-dec2-v .ed-shot { transition: transform .45s var(--d-ease); }
+.ed-find .ed-shot:hover, .ed-dec2-v .ed-shot:hover { transform: translateY(-3px); }
+
+/* static and reduced motion: final state */
+~html[data-static] .x-bl::before { transform: scaleX(1) !important; transition: none !important; }
+~html[data-static] .x-bl > span { transform: none !important; }
+~html[data-static] .ed-tabs-p > [role="tabpanel"] { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  ~.x-bl::before { transform: scaleX(1) !important; transition: none !important; }
+  ~.x-bl > span { transform: none !important; }
+  ~.ed-tabs-p > [role="tabpanel"] { animation: none !important; }
+}

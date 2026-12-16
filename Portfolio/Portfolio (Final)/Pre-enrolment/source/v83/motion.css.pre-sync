@@ -1,0 +1,70 @@
+/* ===================================================================================================
+   v79 · the motion system. One entrance curve (--v-e), one state-change curve (--v-s), three distances.
+   Text resolves from a soft blur; images open from a clip; the bands arrive on an arc (drawn in _motion.js);
+   numbers roll. Every rule here is a reveal state or a transition, and reduced motion removes all of it.
+   =================================================================================================== */
+:root { --v-e: cubic-bezier(.22, 1, .36, 1); --v-s: cubic-bezier(.44, 0, .56, 1); --v-near: 10px; --v-mid: 18px; --v-far: 32px; }
+
+/* body reveals: a short rise and fade, staggered among siblings by the existing --d */
+html.anim [data-r] { opacity: 0; transform: translateY(var(--v-mid)); transition: opacity .9s var(--v-e) var(--d, 0ms), transform .9s var(--v-e) var(--d, 0ms); }
+html.anim [data-r].in { opacity: 1; transform: none; }
+
+/* headlines resolve word by word out of a soft blur */
+html.anim .v-split .v-w { display: inline-block; opacity: 0; filter: blur(10px); translate: 0 .32em; transition: opacity .9s var(--v-e), filter .9s var(--v-e), translate .9s var(--v-e); transition-delay: calc(var(--w, 0) * 42ms); }
+html.anim .v-split.v-go .v-w { opacity: 1; filter: blur(0); translate: none; }
+
+/* section numbers roll up */
+html.anim .x-rail .x-rn .v-roll { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: .06em; }
+html.anim .x-rail .x-rn .v-roll > span { display: inline-block; translate: 0 105%; transition: translate 1s var(--v-e); }
+html.anim .x-rail .x-rn.v-go .v-roll > span { translate: none; }
+
+/* ink: words darken as the statement crosses the viewport */
+html.anim .v-inking .v-iw { color: rgba(21, 61, 61, .2); transition: color .4s var(--v-s); }
+html.anim .v-inking .v-iw.on { color: inherit; }
+html.anim .x-band .v-inking .v-iw { color: rgba(255, 255, 255, .3); }
+html.anim .x-band .v-inking .v-iw.on { color: inherit; }
+
+/* screenshots open from a clipped frame; the picture settles from a slight zoom at the same time */
+html.anim .v-clip { clip-path: inset(6% 4% 6% 4% round 20px); transition: clip-path 1.2s var(--v-e); }
+html.anim .v-clip.v-in { clip-path: inset(0 0 0 0 round 0); }
+html.anim .v-clip.v-done { clip-path: none; transition: none; }
+html.anim .v-clip .ed-fr > img { scale: 1.06; transition: scale 1.4s var(--v-e); }
+html.anim .v-clip.v-in .ed-fr > img { scale: 1; }
+
+/* odometer: each digit column rolls to its value, left to right (own elements, so no inherited span rules) */
+x-oc { display: inline-block; height: 1em; line-height: 1; overflow: hidden; vertical-align: top; }
+x-os { display: block; }
+x-od { display: block; height: 1em; line-height: 1; }
+x-ov.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.odo-go x-os { translate: 0 calc(var(--v) * -1em); transition: translate 1.5s var(--v-e); transition-delay: calc(var(--k, 0) * 70ms); }
+
+/* hero stats: the existing dividers draw in */
+@media (min-width: 901px) {
+  html.anim .v-hs .x-hs-clients, html.anim .v-hs .x-hs-c + .x-hs-c { position: relative; border-left-color: transparent; }
+  html.anim .v-hs .x-hs-clients::before, html.anim .v-hs .x-hs-c + .x-hs-c::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 1px; background: var(--hair); transform: scaleY(0); transform-origin: 50% 0; transition: transform 1.1s var(--v-e) .15s; }
+  html.anim .v-hs .x-hs-c + .x-hs-c::before { transition-delay: .45s; }
+  html.anim .v-hs.v-on .x-hs-clients::before, html.anim .v-hs.v-on .x-hs-c + .x-hs-c::before { transform: none; }
+}
+
+/* the audit: findings arrive in order, list and pins together */
+html.anim .cp-seq li { opacity: 0; translate: 0 var(--v-near); transition: opacity .7s var(--v-e), translate .7s var(--v-e), background-color .3s var(--v-s), color .3s var(--v-s); }
+html.anim .cp-seq.cp-in li { opacity: 1; translate: none; }
+html.anim .cp-seq.cp-in li:nth-child(2) { transition-delay: .14s, .14s, 0s, 0s; } html.anim .cp-seq.cp-in li:nth-child(3) { transition-delay: .28s, .28s, 0s, 0s; } html.anim .cp-seq.cp-in li:nth-child(4) { transition-delay: .42s, .42s, 0s, 0s; }
+html.anim .ed-annot.pins-in:not(.cp-pd) .pin:nth-of-type(2) { transition-delay: .14s; } html.anim .ed-annot.pins-in:not(.cp-pd) .pin:nth-of-type(3) { transition-delay: .28s; } html.anim .ed-annot.pins-in:not(.cp-pd) .pin:nth-of-type(4) { transition-delay: .42s; }
+
+/* stage changes in the process and the rule flow: the incoming stage comes in from the side it was asked for */
+html.anim .x-pf-p.on .x-pf-txt > *, html.anim .x-rf-p.on .x-rf-txt > * { animation: cpStage .6s var(--v-e) both; }
+html.anim .x-pf-p.on .x-pf-txt > :nth-child(2), html.anim .x-rf-p.on .x-rf-txt > :nth-child(2) { animation-delay: .05s; }
+html.anim .x-pf-p.on .x-pf-txt > :nth-child(3), html.anim .x-rf-p.on .x-rf-txt > :nth-child(3) { animation-delay: .1s; }
+html.anim .x-pf-p.on .x-pf-vis, html.anim .x-rf-p.on .x-rf-shot { animation: cpStage .7s var(--v-e) .12s both; }
+@keyframes cpStage { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 18px)); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* reduced motion: everything in place, nothing moves */
+@media (prefers-reduced-motion: reduce) {
+  .v-split .v-w, .x-rail .x-rn .v-roll > span { translate: none !important; opacity: 1 !important; filter: none !important; transition: none !important; }
+  .v-inking .v-iw { color: inherit !important; }
+  .v-clip { clip-path: none !important; } .v-clip .ed-fr > img { scale: 1 !important; }
+  x-os { transition: none !important; }
+  .cp-seq li { opacity: 1 !important; translate: none !important; }
+  .x-pf-p, .x-rf-p, .x-pf-p *, .x-rf-p * { animation: none !important; }
+}

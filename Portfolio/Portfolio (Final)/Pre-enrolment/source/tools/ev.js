@@ -1,0 +1,17 @@
+const fs=require('fs');const [port,url,out,w]=process.argv.slice(2);
+fetch(`http://127.0.0.1:${port}/json`).then(r=>r.json()).then(l=>{const t=l.find(x=>x.type==='page');const ws=new WebSocket(t.webSocketDebuggerUrl);let id=0;
+const send=(m,p)=>new Promise(res=>{const i=++id;const h=e=>{const d=JSON.parse(e.data);if(d.id===i){ws.removeEventListener('message',h);res(d.result)}};ws.addEventListener('message',h);ws.send(JSON.stringify({id:i,method:m,params:p}))});
+ws.addEventListener('message',e=>{const d=JSON.parse(e.data);if(d.method==='Runtime.exceptionThrown')console.log('EXC',d.params.exceptionDetails.exception?.description?.slice(0,200))});
+const ev=async e=>(await send('Runtime.evaluate',{expression:e,returnByValue:true,awaitPromise:true})).result.value;
+const sl=ms=>new Promise(r=>setTimeout(r,ms));const W=+(w||1440);
+ws.onopen=async()=>{await send('Runtime.enable');await send('Emulation.setDeviceMetricsOverride',{width:W,height:900,deviceScaleFactor:1,mobile:W<500});await send('Page.navigate',{url});await sl(4000);
+ const shot=async n=>{const s=await send('Page.captureScreenshot',{format:'jpeg',quality:70});fs.writeFileSync(out+n+'.jpg',Buffer.from(s.data,'base64'));};
+ const go=async sel=>{await ev(`(()=>{const e=document.querySelector('${sel}');window.scrollTo(0,e.getBoundingClientRect().top+scrollY-90)})()`);await sl(1300);};
+ await go('#process-b3'); await shot('1');
+ await go('.x-ch[data-ch="2"]'); const a=[];for(let i=0;i<3;i++){a.push(await ev(`[...document.querySelectorAll('.x-aud-l [role=tab]')].findIndex(t=>t.getAttribute('aria-selected')==='true')+':'+document.querySelectorAll('.x-aud-b.on').length+'@'+Math.round(document.querySelector('.x-aud-port').scrollTop)`));await sl(4300);} console.log('audit auto:',a.join(' → '));
+ console.log('click F3:',await ev(`(async()=>{document.querySelectorAll('.x-aud-l [role=tab]')[2].click();await new Promise(r=>setTimeout(r,800));return document.querySelectorAll('.x-aud-b.on').length+' regions, port@'+Math.round(document.querySelector('.x-aud-port').scrollTop)})()`));
+ await shot('2');
+ await go('.x-ch[data-ch="3"]'); await shot('3');
+ await go('.x-ch[data-ch="4"]'); await sl(600); console.log('path lit:',await ev(`document.querySelectorAll('.x-path-n li.lit').length+' / offset '+getComputedStyle(document.querySelector('.x-path-fg')).strokeDashoffset`)); await shot('4');
+ console.log('node→prototype:',await ev(`(async()=>{document.querySelectorAll('.x-path-n button')[2].click();await new Promise(r=>setTimeout(r,1500));return document.querySelector('#tportal .p-card.on').textContent.trim().slice(0,14)})()`));
+ process.exit()}});

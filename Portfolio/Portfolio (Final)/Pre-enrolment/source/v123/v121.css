@@ -1,0 +1,22 @@
+/* v121 · The numbers, calmer: one figure per company, one bar, one fact. No dot fields. (boosted) */
+.v20-reach, #numbers .x-waf, #numbers .x-dots { display: none; }
+#numbers .x-num-g { gap: clamp(1.2rem, 3vw, 2.4rem); }
+#numbers .x-card.x-co3, #numbers .x-card.x-co3:hover { gap: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; border-top: 1px solid rgba(241, 244, 236, .35); padding-top: 1.3rem; }
+#numbers .x-co3 header { margin-bottom: 1.6rem; }
+#numbers .x-co3-m { display: block; }
+#numbers .x-big, #numbers .x-big * { font-size: clamp(3.6rem, 6.4vw, 5.6rem); line-height: .9; }
+#numbers .x-co3-m .x-cap { margin-top: .7rem; font-size: 1rem; color: var(--nx-mute); }
+.v20-split { height: 4px; margin-top: 1.4rem; gap: 2px; border-radius: 4px; }
+#numbers .x-split { margin-top: .7rem; font-size: .9rem; }
+#numbers .x-fact { margin-top: 1.8rem; padding-top: 1.1rem; gap: .5rem; }
+#numbers .x-fact > p { font-size: .66rem; color: var(--nx-mute); }
+#numbers .x-mbar { display: grid; gap: .25rem; }
+#numbers .x-mbar span:nth-child(n), #numbers .x-mbar span:first-child, #numbers .x-mbar span:nth-child(2) { width: auto; padding: 0; border-radius: 0; background: none; color: var(--nx-mute); font-size: .95rem; line-height: 1.5; }
+#numbers .x-mbar span:nth-child(n) b { color: var(--nx-ink); font-weight: 500; }
+#numbers .x-fact .x-cap { font-size: .95rem; }
+#numbers .x-read ul { gap: clamp(1rem, 3vw, 2.4rem); }
+#numbers .x-read li { padding: .9rem 0 0; border-radius: 0; box-shadow: none; border-top: 1px solid var(--nx-line); font-size: .92rem; color: var(--nx-mute); }
+#numbers .x-read li::before { position: static; display: block; margin-bottom: .45rem; }
+#numbers .x-read .x-foot { font-size: .82rem; }
+#numbers .x-card.x-co3:nth-child(n) { border-left: 0; padding-left: 0; margin-left: 0; }
+#numbers .x-card.x-co3:nth-child(n)::before { display: none; }

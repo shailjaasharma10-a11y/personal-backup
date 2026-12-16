@@ -1,0 +1,20 @@
+/* ===================================================================================================
+   v98 · v85/v95's layout, copy and side rail, in v96's identity: warm white paper, deep navy ink, one deep green;
+   light Hanken Grotesk headlines with a Newsreader italic phrase; plain paper (no dot grid).
+   =================================================================================================== */
+html, body { background: var(--t-paper) !important; }
+body { font-family: var(--t-sans) !important; color: var(--t-fg2); }
+.x-h1, .x-h2, .x-pbig, .x-hmw2 > p:last-child, .x-reflect { font-weight: 300 !important; letter-spacing: -0.045em !important; }
+.x-h1 { font-size: clamp(56px, 9vw, 144px) !important; line-height: .94 !important; }
+.x-h2 { font-size: clamp(40px, 4.8vw, 72px) !important; line-height: 1.02 !important; }
+.vf-em, .x-h1 .x-ind, .x-mk { font-family: "Newsreader", Georgia, serif !important; font-style: italic !important; font-weight: 400 !important; letter-spacing: -0.02em !important; color: var(--t-acc) !important; }
+.x-rf-txt h3, .ed-dec2 h3, .x-step h3, .x-ls h3 { font-weight: 500 !important; letter-spacing: -0.025em !important; }
+/* labels: small sans caps, no mono brackets */
+.x-eye, .x-bl, .x-rname, .x-pf-k, .x-hs-k, .x-meta dt, .ed-efi-r dt, .ed-dec2-g dt, .x-rf-ex small, .x-fact > p:first-child, .x-cap, .ed-st, .x-req em { font-family: var(--t-sans) !important; font-weight: 600 !important; letter-spacing: .04em !important; }
+/* side rail: big light number, green section name, the part list */
+.x-rn { font-weight: 300 !important; letter-spacing: -0.06em !important; color: var(--t-ink) !important; }
+.x-rname { color: #15623E !important; }
+.x-rix a.on { color: var(--t-ink) !important; }
+/* the hero grid fades into the paper */
+.x-hero .x-grid-bg { background-image: linear-gradient(rgba(16, 22, 43, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(16, 22, 43, .045) 1px, transparent 1px) !important; }
+.x-chip.k0, .gx-t:hover, .gx-t.lit { background: var(--t-acc) !important; color: #fff !important; }

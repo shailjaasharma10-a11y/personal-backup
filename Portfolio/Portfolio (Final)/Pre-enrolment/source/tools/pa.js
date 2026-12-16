@@ -1,0 +1,15 @@
+const fs=require('fs');const [port,url,pre,mob,rm]=process.argv.slice(2);
+fetch(`http://127.0.0.1:${port}/json`).then(r=>r.json()).then(l=>{const t=l.find(x=>x.type==='page');const ws=new WebSocket(t.webSocketDebuggerUrl);let id=0;const errs=[];
+ws.addEventListener('message',e=>{const d=JSON.parse(e.data);if(d.method==='Runtime.exceptionThrown')errs.push(d.params.exceptionDetails.exception?.description)});
+const send=(m,p)=>new Promise(res=>{const i=++id;const h=e=>{const d=JSON.parse(e.data);if(d.id===i){ws.removeEventListener('message',h);res(d.result)}};ws.addEventListener('message',h);ws.send(JSON.stringify({id:i,method:m,params:p}))});const W=ms=>new Promise(r=>setTimeout(r,ms));
+ws.onopen=async()=>{await send('Runtime.enable');const ev=async e=>(await send('Runtime.evaluate',{expression:e,returnByValue:true})).result?.value;
+ if(rm)await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+ await send('Emulation.setDeviceMetricsOverride',{width:mob?390:1440,height:mob?844:900,deviceScaleFactor:1,mobile:!!mob});await send('Page.navigate',{url});await W(6000);
+ const shot=async n=>{const s=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(`${pre}-${n}.png`,Buffer.from(s.data,'base64'))};
+ await ev(`(()=>{const y=document.querySelector('#why-b0').getBoundingClientRect().top+scrollY-80;window.__lenis?window.__lenis.scrollTo(y,{immediate:true,force:true}):scrollTo(0,y)})()`);
+ const st=`(document.querySelector('#pf').style.getPropertyValue('--p')||'-')+'|'+(document.querySelector('.x-pf-p.on')?.id||'all')`;
+ console.log('buttons/links in flow',await ev(`document.querySelectorAll('#pf button, #pf a, #pf [tabindex]').length`),'class',await ev(`document.querySelector('#pf').className`));
+ const seq=[];for(let k=0;k<6;k++){seq.push(await ev(st));if(k===1)await shot('s1');if(k===3)await shot('s3');await W(3300)}console.log('sequence',seq.join(' → '));
+ console.log('visible panels',await ev(`[...document.querySelectorAll('.x-pf-p')].filter(p=>getComputedStyle(p).opacity==='1').length`),'height',await ev(`document.querySelector('#pf').offsetHeight`));
+ await shot('end');console.log('overflow',await ev(`document.documentElement.scrollWidth>innerWidth`),'anchors',await ev(`[...document.querySelectorAll('.x-rail a[data-b]')].every(a=>document.getElementById(a.dataset.b))`));
+ console.log('errors',errs.length?errs.join('\n'):'none');process.exit()}});

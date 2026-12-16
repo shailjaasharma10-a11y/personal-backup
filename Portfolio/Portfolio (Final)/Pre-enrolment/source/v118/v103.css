@@ -1,0 +1,187 @@
+/* ===================================================================================================
+   v103 · editorial light (after Drew Hansen's case-study pages and Superpower's restraint), on v102.
+   Reads only Layer A tokens (cs/tokens.css). Sections, order, copy, side rail and part breakdown are v102's.
+   Changes, each scoped to the component it touches:
+   - room: warm off-white page; flat stages; no glows, particle fields, drifting or lifting decoration;
+   - accent: the portal's primary green for active rail, tabs, markers, links and focus; teal only behind the
+     product screens in the hero;
+   - hero: title and summary beside the product visual, facts ruled underneath (Drew Hansen's opener);
+   - chapter openers: the rail's number as a large outlined numeral with the chapter name in the accent;
+   - numbers strip: ruled columns, not cards; the HMW line: a plain centred statement;
+   - lessons: ruled columns with accent numerals instead of four coloured cards;
+   - motion: crisp rises (no blur), a sliding marker in the rail, consistent hover and focus.
+   =================================================================================================== */
+:root {
+  /* v102's names now point at the shared tokens */
+  --g-ink: var(--cs-ink); --g-fg: var(--cs-fg); --g-mute: var(--cs-mute); --g-grey: var(--cs-faint);
+  --g-line: var(--cs-line); --g-line-s: var(--cs-line-strong);
+  --g-soft: var(--cs-stage); --g-chip: #EFEDE8; --g-chip-h: #E6E3DC;
+  --g-acc: var(--cs-accent); --g-acc-d: var(--cs-accent-ink); --g-teal: var(--cs-deep); --g-tint: var(--cs-accent-tint);
+  --g-glow: none; --g-e: var(--cs-ease);
+  --p-page: var(--cs-bg); --p-sheet: var(--cs-bg); --p-slate: var(--cs-stage); --t-paper: var(--cs-bg); --t-paper2: var(--cs-stage);
+}
+html, body { background: var(--cs-bg) !important; }
+html { scroll-padding-top: var(--cs-anchor-offset) !important; }
+/* one landing offset for every anchor: the page's scroll padding (parts used to add a 96px margin on top of it) */
+.x-bl, .ed-block, section[id] { scroll-margin-top: 0 !important; }
+.g-field { display: none !important; }
+
+/* ---------- focus and interaction feedback: one accent ring everywhere ---------- */
+:is(a, button, [tabindex], input, summary):focus-visible { outline: 2px solid var(--cs-accent) !important; outline-offset: 3px !important; border-radius: 6px; }
+main a:not([class]) { text-decoration-color: color-mix(in srgb, var(--cs-accent) 45%, transparent); text-underline-offset: 3px; }
+
+/* ---------- nav ---------- */
+.nav-bar { background: color-mix(in srgb, var(--cs-bg) 90%, transparent) !important; box-shadow: none !important; border-color: var(--cs-line-strong) !important; }
+
+/* ---------- hero: title and summary beside the product visual; facts ruled underneath ---------- */
+.x-hero { background: var(--cs-bg) !important; padding-top: clamp(112px, 12vw, 168px) !important; padding-bottom: clamp(48px, 6vw, 88px) !important; }
+@media (min-width: 901px) {
+  .x-hero-in { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important; grid-template-areas: "eye vis" "h1 vis" "lead vis" "meta meta" !important; grid-template-rows: auto auto 1fr auto; row-gap: var(--cs-s5) !important; column-gap: clamp(32px, 5vw, 80px) !important; align-items: start !important; }
+  .x-hero .x-eye-l { justify-self: start !important; align-self: end; }
+  .x-hero .x-h1 { text-align: left !important; justify-self: start !important; margin-inline: 0 !important; max-width: 9.5ch; }
+  .x-lead { grid-template-columns: minmax(0, 1fr) !important; row-gap: var(--cs-s4); padding-top: var(--cs-s3) !important; align-self: start; }
+  .x-hero .x-hero-in > .x-hero-v { min-height: clamp(460px, 44vw, 620px) !important; }
+}
+html body .x-hero .x-h1 { font-size: var(--cs-t-display) !important; letter-spacing: -0.035em !important; line-height: 1 !important; }
+.x-hero .x-eye-l { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; color: var(--cs-mute) !important; }
+.x-hero .x-eye-l::before { background: var(--cs-accent) !important; }
+.x-hero .x-hero-in > .x-hero-v { background: var(--cs-deep) !important; border-radius: var(--cs-r-md) !important; scale: none !important; }
+.x-hero-v .gx-stack { inset: 7% 6% 0 !important; }
+.x-hero-v .gx-l img { box-shadow: 0 24px 48px -30px rgba(0, 0, 0, .55) !important; }
+.gx-t.t1, .gx-t.t2, .gx-t.t3 { box-shadow: none !important; }
+html body .x-lead-h { font-size: clamp(24px, 2.3vw, 32px) !important; max-width: 22ch; }
+.x-lead-s { color: var(--cs-mute) !important; max-width: 46ch; }
+.x-meta { margin-top: var(--cs-s5) !important; }
+.x-meta > div { padding-top: var(--cs-s4) !important; }
+
+/* ---------- reach and the two clients: ruled columns, the 72 kept apart ---------- */
+.x-hs { background: var(--cs-bg) !important; }
+.x-hs-g { gap: 0 !important; border-top: 1px solid var(--cs-ink) !important; }
+.x-hs-reach, .x-hs-clients { background: transparent !important; border-radius: 0 !important; color: var(--cs-ink) !important; }
+.x-hs-reach { padding: var(--cs-s5) var(--cs-s5) 0 0 !important; }
+.x-hs-clients { padding: var(--cs-s5) 0 0 var(--cs-s5) !important; border-left: 1px solid var(--cs-line-strong) !important; }
+.x-hs-reach :is(.x-hs-72, .x-hs-72 span, .x-hs-v) { color: var(--cs-ink) !important; }
+.x-hs-reach .x-hs-k, .x-hs-clients .x-hs-k { color: var(--cs-mute) !important; }
+.x-hs-reach .x-hs-sub { color: var(--cs-mute) !important; }
+.x-hs-reach a { color: var(--cs-accent-ink) !important; }
+
+/* ---------- chapters: one warm page, a hairline and air between chapters ---------- */
+.x-s, .x-s.x-band, #how.x-band, #numbers.x-band { background: var(--cs-bg) !important; border-top: 1px solid var(--cs-line-strong) !important; padding-top: var(--cs-chapter-pad) !important; }
+/* (v102's label rule wraps its list in :is(), which takes its most specific argument; these rules out-rank it) */
+/* chapter opener in the rail: a large outlined numeral, the chapter name in the accent below it */
+html body .x-rail .x-rn:not(#g-x):not(#g-y) { font-size: var(--cs-t-numeral) !important; font-weight: var(--cs-w-head) !important; line-height: .9 !important; letter-spacing: -0.04em !important; color: transparent !important; -webkit-text-stroke: 1.2px var(--cs-line-strong); margin-bottom: var(--cs-s3) !important; }
+.x-rn::after { content: none !important; }
+.x-rname { background: transparent !important; padding: 0 !important; color: var(--cs-accent-ink) !important; margin-bottom: var(--cs-s5) !important; }
+.x-rname::before { display: none !important; }
+html body .x-rail .x-rname:not(#g-x):not(#g-y) { color: var(--cs-accent-ink) !important; font-size: var(--cs-t-small) !important; font-weight: var(--cs-w-strong) !important; }
+/* parts list: one marker that slides to the part being read (JS adds .cs-ind; without it each link marks itself) */
+.x-rix { position: relative; }
+.x-rix.has-ind a::before { display: none !important; }
+.cs-ind { position: absolute; left: -1px; top: 0; width: 2px; height: 0; background: var(--cs-accent); border-radius: 2px; transition: translate var(--cs-d2) var(--cs-ease), height var(--cs-d2) var(--cs-ease); pointer-events: none; }
+.x-rix a { transition: color var(--cs-d1) var(--cs-ease), translate var(--cs-d2) var(--cs-ease) !important; }
+.x-rix a.on { color: var(--cs-ink) !important; }
+.x-rix a.on > span:first-child { color: var(--cs-accent) !important; }
+/* part labels */
+.x-bl { border-top-color: var(--cs-line-strong) !important; }
+.x-bl > span { background: transparent !important; color: var(--cs-accent-ink) !important; border: 1px solid color-mix(in srgb, var(--cs-accent) 45%, transparent); }
+
+/* ---------- surfaces: flat stages for evidence, white modules for controls, no shadows or glows ---------- */
+.x-why, .x-panel, .el-d, .x-fv { background: var(--cs-stage) !important; border-radius: var(--cs-r-md) !important; box-shadow: none !important; }
+.x-panel.x-white, .x-pf, .x-rf { background: var(--cs-surface) !important; border: 1px solid var(--cs-line) !important; border-radius: var(--cs-r-md) !important; box-shadow: none !important; }
+.x-prob-p, .x-read { background: transparent !important; border-radius: 0 !important; padding-inline: 0 !important; border-top: 1px solid var(--cs-line-strong) !important; }
+.x-read { padding: var(--cs-s5) 0 0 !important; }
+.el-n, .el-row .el-n:nth-child(n), .el-n.el-p { box-shadow: none !important; border-radius: var(--cs-r-sm) !important; }
+:is(.x-why, .x-panel, .x-pf, .x-rf, .x-fv, .x-cmp) img:not(.gx-l img) { border-radius: var(--cs-r-sm); }
+html.anim .x-pbig .v-iw, html.anim .x-reflect .v-iw, html.anim .x-lead-h .v-iw { color: var(--cs-ghost) !important; }
+html.anim .x-pbig .v-iw.on, html.anim .x-reflect .v-iw.on, html.anim .x-lead-h .v-iw.on { color: var(--cs-ink) !important; }
+html.anim .x-lead-h .v-iw { color: #C9C6BE !important; }
+
+/* screenshot frames and evidence cards: a hairline instead of a shadow */
+:is(.mk-plate, .mk-win, .x-pf-q, .x-rf-ex, .x-fv-card, .ed-pins.x-issues, .x-fp-cap) { box-shadow: 0 0 0 1px var(--cs-line) !important; }
+.x-card.x-co3, .x-card.x-read { box-shadow: none !important; background: transparent !important; border-radius: 0 !important; }
+.x-num-g { background: transparent !important; box-shadow: none !important; }
+
+/* how might we: a plain centred statement between two rules (Superpower's quiet emphasis) */
+.x-hmw2 { background: transparent !important; border-radius: 0 !important; border-block: 1px solid var(--cs-line-strong); padding: clamp(56px, 7vw, 104px) var(--cs-s5) !important; overflow: visible !important; }
+.x-hmw2 .x-eye { color: var(--cs-accent-ink) !important; }
+.x-hmw2 .x-eye::before { background: var(--cs-accent) !important; }
+.x-hmw2 > p:last-child { color: var(--cs-ink) !important; max-width: 24ch !important; }
+
+/* ---------- controls: tabs and steppers use the accent for the selected state ---------- */
+.ed-tabs-l [role=tab][aria-selected=true] { background: var(--cs-accent) !important; }
+.ed-tabs-l [role=tab][aria-selected=true] span, :is(#finds-t0, #finds-t1, #finds-t2, #decs-t0, #decs-t1, #decs-t2, #decs-t3)[aria-selected=true] span { color: rgba(255, 255, 255, .78) !important; }
+.ed-tabs-l [role=tab]:not([aria-selected=true]) span, :is(#finds-t0, #finds-t1, #finds-t2, #decs-t0, #decs-t1, #decs-t2, #decs-t3):not([aria-selected=true]) span { color: var(--cs-accent-ink) !important; }
+.x-pf-ar.x-pf-next { background: var(--cs-ink) !important; }
+.x-pf-ar.x-pf-next:hover { background: var(--cs-accent) !important; }
+
+/* ---------- lessons: ruled columns with accent numerals (no coloured cards) ---------- */
+.x-ls { gap: 0 !important; border-top: 1px solid var(--cs-ink); }
+html body .x-ls li.x-card:not(#g-x) { background: transparent !important; border: 0 !important; border-radius: 0 !important; min-height: 0 !important; padding: var(--cs-s5) var(--cs-s5) var(--cs-s2) 0 !important; justify-content: flex-start !important; translate: none !important; box-shadow: none !important; }
+html body .x-ls li.x-card + li.x-card:not(#g-x) { border-left: 1px solid var(--cs-line-strong) !important; padding-left: var(--cs-s5) !important; }
+html body .x-ls li.x-card > span:not(#g-x):not(#g-y) { font-size: var(--cs-t-numeral) !important; font-weight: var(--cs-w-text) !important; letter-spacing: -0.04em !important; line-height: 1 !important; color: var(--cs-accent) !important; margin-bottom: var(--cs-s7) !important; }
+html body .x-ls li:nth-child(n) h3:not(#g-x) { color: var(--cs-ink) !important; }
+html body .x-ls li:nth-child(n) p:not(#g-x) { color: var(--cs-mute) !important; }
+.x-reflect { color: var(--cs-ink) !important; }
+
+/* ---------- sign-off: a quiet wordmark, no motion ---------- */
+.p-mark { color: var(--cs-ghost) !important; }
+.p-mark > span { translate: none !important; }
+
+/* ---------- motion: crisp and short; stages settle rather than zoom ---------- */
+html.anim .m-up { filter: none !important; translate: 0 var(--cs-rise); transition: opacity var(--cs-d2) var(--cs-ease), translate var(--cs-d3) var(--cs-ease) !important; transition-delay: calc(var(--md, 0) * 60ms) !important; }
+html.anim .m-up.m-in { translate: none; }
+html.anim .m-clip { scale: .985; translate: 0 16px; transition: opacity var(--cs-d3) var(--cs-ease), scale var(--cs-d3) var(--cs-ease), translate var(--cs-d3) var(--cs-ease) !important; }
+html.anim .m-clip.m-in { scale: 1; translate: none; }
+html.anim .m-h1 .ln > span { filter: none !important; }
+@media (hover: hover) {
+  .x-p3 li a, .x-req li { transition: background-color var(--cs-d1) var(--cs-ease) !important; }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  html body .x-ls li.x-card:nth-child(3):not(#g-x) { border-left: 0 !important; padding-left: 0 !important; }
+  html body .x-ls li.x-card:nth-child(n+3):not(#g-x) { border-top: 1px solid var(--cs-line-strong) !important; }
+}
+@media (max-width: 900px) {
+  .x-hero .x-h1, .x-hero .x-eye-l { text-align: left !important; justify-self: start !important; }
+  .x-hero .x-h1 { margin-inline: 0 !important; }
+  .x-hero-in { grid-template-areas: "eye" "h1" "lead" "vis" "meta" !important; }
+  .x-hs-clients { border-left: 0 !important; padding-left: 0 !important; border-top: 1px solid var(--cs-line-strong) !important; margin-top: var(--cs-s5); }
+  html body .x-rail .x-rn:not(#g-x):not(#g-y) { font-size: 40px !important; }
+}
+@media (max-width: 600px) {
+  html body .x-ls li.x-card + li.x-card:not(#g-x) { border-left: 0 !important; padding-left: 0 !important; border-top: 1px solid var(--cs-line-strong) !important; }
+  html body .x-ls li.x-card > span:not(#g-x):not(#g-y) { margin-bottom: var(--cs-s5) !important; }
+  .x-why, .x-panel, .el-d, .x-fv, .x-pf, .x-rf { border-radius: var(--cs-r-sm) !important; }
+}
+
+/* ===================================================================================================
+   v103.1 · hero recomposed; components flattened (one frame per artefact, no card inside a card, one stage tone)
+   =================================================================================================== */
+/* reach strip: rules sit on the content edges */
+.x-hs { padding-top: var(--cs-s5) !important; }
+.x-hs-g { border-top: 0 !important; }
+.x-hs-reach, .x-hs-clients { border-top: 1px solid var(--cs-ink) !important; }
+
+/* ---------- one frame per artefact ---------- */
+.x-panel.x-white, .x-pf, .x-rf { background: transparent !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; }
+.mk-plate { background: transparent !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+.mk-win { background: var(--cs-surface) !important; box-shadow: none !important; border: 1px solid var(--cs-line-strong) !important; border-radius: 10px !important; overflow: hidden; }
+/* inner notes and evidence crops: the flat stage tone, no border */
+.x-pf-q, .x-rf-ex, .res, .x-rf-shot { background: var(--cs-stage) !important; border: 0 !important; box-shadow: none !important; border-radius: 10px !important; }
+.x-rf-shot { padding: var(--cs-s4) !important; }
+.ed-fr { background-image: none !important; }
+/* highlights in the accent */
+.x-hlb { background: color-mix(in srgb, var(--cs-accent) 9%, transparent) !important; box-shadow: 0 0 0 2px var(--cs-accent) !important; }
+.x-cmp-o { background: color-mix(in srgb, var(--cs-accent) 9%, transparent) !important; }
+/* the requirement map: the stage hugs its diagram */
+.el-d { padding: clamp(20px, 2.6vw, 32px) !important; min-height: 0 !important; height: auto !important; }
+.el-d > :last-child { margin-bottom: 0 !important; }
+
+/* ---------- the original portal: issue list as a solid strip that sticks under the nav ---------- */
+.ed-pins.x-issues { top: 84px !important; background: var(--cs-bg) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border: 0 !important; border-bottom: 1px solid var(--cs-line-strong) !important; border-radius: 0 !important; box-shadow: none !important; padding: var(--cs-s3) 0 !important; z-index: 4; }
+.x-why { background: transparent !important; border-radius: 0 !important; padding: 0 !important; }
+
+/* v103.1: older rules tint these frames with the accent; they take the stage tone (raised to out-rank them) */
+html body :is(.x-rf-ex .res, .x-rf-p .x-rf-shot, .ed-find > div):not(#g-x):not(#g-y) { background: var(--cs-stage) !important; border: 0 !important; box-shadow: none !important; }
+html body .x-rf-ex .res:not(#g-x):not(#g-y) { background: var(--cs-surface) !important; box-shadow: inset 2px 0 0 var(--cs-accent) !important; border-radius: 0 8px 8px 0 !important; }

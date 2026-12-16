@@ -1,0 +1,6 @@
+const [port,url,w]=process.argv.slice(2);
+fetch(`http://127.0.0.1:${port}/json`).then(r=>r.json()).then(l=>{const t=l.find(x=>x.type==='page');const ws=new WebSocket(t.webSocketDebuggerUrl);let id=0;
+const send=(m,p)=>new Promise(res=>{const i=++id;const h=e=>{const d=JSON.parse(e.data);if(d.id===i){ws.removeEventListener('message',h);res(d.result)}};ws.addEventListener('message',h);ws.send(JSON.stringify({id:i,method:m,params:p}))});
+const ev=async e=>(await send('Runtime.evaluate',{expression:e,returnByValue:true})).result.value;
+ws.onopen=async()=>{await send('Emulation.setDeviceMetricsOverride',{width:+w,height:900,deviceScaleFactor:1,mobile:+w<500});await send('Page.navigate',{url});await new Promise(r=>setTimeout(r,4000));
+console.log(w,await ev(`(()=>{const out=[];document.querySelectorAll('.x-main').forEach(m=>{const mr=m.getBoundingClientRect();m.querySelectorAll('*').forEach(e=>{if(e.closest('.x-cmp-st,.ed-tabs-l,.p-cards,.chips,svg'))return;const r=e.getBoundingClientRect();if(r.width&&r.right>mr.right+2)out.push(m.parentElement.parentElement.id+':'+e.tagName+'.'+String(e.className).slice(0,24)+' +'+Math.round(r.right-mr.right))})});return out.slice(0,8).join(' | ')||'none'})()`));process.exit()}});

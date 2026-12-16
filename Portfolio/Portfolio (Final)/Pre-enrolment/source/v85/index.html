@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Pre-Enrolment Portal · Case study</title>
+<meta name="description" content="A case study on redesigning employee health-insurance pre-enrolment: the audit, the requirements, four design decisions and the shipped flow.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&family=Fraunces:ital,opsz,wght@1,9..144,300..500&family=Outfit:wght@200..500&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================================================
+   v85 · "Night Ledger". A new direction, built from zero.
+   Ink canvas, bone type, one ember accent. Very large light Outfit for statements, one italic Fraunces word
+   per heading, DM Sans for reading and controls. The product screenshots are the light in the room.
+   ===================================================================================================== */
+:root {
+  /* colour */
+  --ink: #0B0D12; --ink-2: #12151C; --ink-3: #1A1E27; --ink-4: #252A35;
+  --bone: #F3F1EA; --fog: #A9ADB9; --dusk: #868B99;
+  --ember: #FF7A45; --ember-2: #FFA27A; --ember-ink: #1A0C05;
+  --rule: rgba(243, 241, 234, .12); --rule-2: rgba(243, 241, 234, .22);
+  /* type */
+  --display: "Outfit", system-ui, sans-serif; --serif: "Fraunces", Georgia, serif; --text: "DM Sans", system-ui, sans-serif;
+  /* space: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 144 */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 144px;
+  --gut: clamp(20px, 4vw, 56px); --max: 1360px; --sec: clamp(104px, 12vw, 176px);
+  --r-s: 14px; --r-m: 22px; --r-l: 32px;
+  --e: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; }
+html { background: var(--ink); color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--ink); color: var(--fog); font: 400 17px/1.6 var(--text); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+em.it, .it { font-family: var(--serif); font-style: italic; font-weight: 300; color: var(--ember); letter-spacing: -0.01em; }
+.wrap { width: 100%; max-width: calc(var(--max) + var(--gut) * 2); margin: 0 auto; padding-inline: var(--gut); }
+[hidden] { display: none !important; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 16px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 999px; background: var(--ember); color: var(--ember-ink); font-weight: 600; text-decoration: none; }
+.skip:focus { top: 16px; }
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--ember); color: var(--ember-ink); }
+
+/* ---------- shared parts ---------- */
+.kick { display: flex; align-items: center; gap: var(--s3); font: 500 13px/1 var(--text); letter-spacing: .02em; color: var(--fog); }
+.kick b { font-weight: 500; color: var(--ember); font-variant-numeric: tabular-nums; }
+.kick::after { content: ""; flex: 0 0 48px; height: 1px; background: var(--rule-2); }
+.h2 { margin-top: var(--s5); font: 300 clamp(44px, 6.4vw, 104px)/.96 var(--display); letter-spacing: -0.035em; color: var(--bone); text-wrap: balance; }
+.h3 { font: 400 clamp(26px, 2.4vw, 36px)/1.1 var(--display); letter-spacing: -0.02em; color: var(--bone); }
+.lede { max-width: 46ch; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.6; color: var(--fog); }
+.chip { display: inline-flex; align-items: center; gap: var(--s2); height: 30px; padding: 0 var(--s3); border-radius: 999px; background: var(--ink-3); box-shadow: inset 0 0 0 1px var(--rule); font: 500 12.5px/1 var(--text); color: var(--bone); white-space: nowrap; }
+.chip.ember { background: var(--ember); color: var(--ember-ink); box-shadow: none; }
+.chip.ghost { background: transparent; box-shadow: inset 0 0 0 1px var(--rule-2); color: var(--fog); }
+/* pill button: label + round arrow */
+.btn { display: inline-flex; align-items: center; gap: var(--s4); min-height: 56px; padding: 6px 6px 6px 24px; border-radius: 999px; font: 500 15px/1 var(--text); text-decoration: none; color: var(--bone); box-shadow: inset 0 0 0 1px var(--rule-2); background: transparent; border: 0; cursor: pointer; transition: background-color .35s var(--e), color .35s var(--e), box-shadow .35s var(--e); }
+.btn .o { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ink-4); color: var(--bone); transition: transform .45s var(--e), background-color .35s var(--e); }
+.btn .o svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.btn:hover { box-shadow: inset 0 0 0 1px var(--bone); }
+.btn:hover .o { transform: rotate(-45deg); }
+.btn.solid { background: var(--ember); color: var(--ember-ink); box-shadow: none; }
+.btn.solid .o { background: var(--ember-ink); color: var(--ember); }
+.btn.solid:hover { background: var(--ember-2); }
+.btn.down:hover .o { transform: rotate(0) translateY(2px); }
+.frame { position: relative; overflow: hidden; border-radius: var(--r-m); background: #fff; box-shadow: 0 0 0 1px var(--rule), 0 40px 80px -40px rgba(0, 0, 0, .8); }
+.frame img { width: 100%; }
+.cap { margin-top: var(--s3); font-size: 13.5px; line-height: 1.5; color: var(--dusk); }
+.sec { position: relative; padding-block: var(--sec); }
+.sec + .sec { border-top: 1px solid var(--rule); }
+
+/* ---------- top bar and contents ---------- */
+.top { position: fixed; inset: 0 0 auto; z-index: 50; pointer-events: none; }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: var(--s5); }
+.pill { pointer-events: auto; display: inline-flex; align-items: center; gap: var(--s3); height: 52px; padding: 0 var(--s5); border: 0; border-radius: 999px; background: rgba(26, 30, 39, .72); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); box-shadow: inset 0 0 0 1px var(--rule); color: var(--bone); font: 500 14.5px/1 var(--text); text-decoration: none; cursor: pointer; transition: box-shadow .3s var(--e); }
+.pill:hover { box-shadow: inset 0 0 0 1px var(--rule-2); }
+.pill svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.toc-cur { display: inline-flex; gap: var(--s2); min-width: 0; }
+.toc-cur b { font-weight: 500; color: var(--ember); font-variant-numeric: tabular-nums; }
+.toc-cur span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 34vw; }
+.burger { display: grid; gap: 5px; width: 22px; } .burger i { display: block; height: 1.6px; background: currentColor; border-radius: 2px; transition: transform .35s var(--e); }
+.toc-btn[aria-expanded="true"] .burger i:first-child { transform: translateY(3.3px) rotate(45deg); }
+.toc-btn[aria-expanded="true"] .burger i:last-child { transform: translateY(-3.3px) rotate(-45deg); }
+.ring { width: 22px; height: 22px; rotate: -90deg; } .ring circle { fill: none; stroke-width: 2.4; } .ring .bg { stroke: var(--rule-2); } .ring .fg { stroke: var(--ember); stroke-dasharray: 100; stroke-dashoffset: 100; }
+.toc { position: fixed; inset: 0; z-index: 40; overflow: auto; background: rgba(11, 13, 18, .94); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); padding: 120px 0 var(--s8); }
+.toc[hidden] { display: none; }
+.toc ol { counter-reset: t; border-top: 1px solid var(--rule); }
+.toc li { border-bottom: 1px solid var(--rule); }
+.toc a { display: grid; grid-template-columns: 72px 1fr auto; align-items: baseline; gap: var(--s4); padding: clamp(14px, 1.6vw, 20px) 0; text-decoration: none; color: var(--fog); font: 300 clamp(28px, 3.6vw, 52px)/1.05 var(--display); letter-spacing: -0.03em; transition: color .3s var(--e), padding .4s var(--e); }
+.toc a small { font: 500 13px/1 var(--text); letter-spacing: 0; color: var(--dusk); font-variant-numeric: tabular-nums; }
+.toc a:hover, .toc a[aria-current] { color: var(--bone); padding-left: var(--s3); }
+.toc a[aria-current] small { color: var(--ember); }
+.toc a .go { font: 500 13px/1 var(--text); letter-spacing: 0; color: var(--dusk); }
+html.toc-open { overflow: hidden; }
+
+/* ---------- 01 hero ---------- */
+.hero { position: relative; isolation: isolate; overflow: hidden; min-height: 100svh; padding: 152px 0 var(--s8); display: flex; flex-direction: column; justify-content: flex-end; }
+.aura { position: absolute; inset: -20%; z-index: -2; filter: blur(80px); }
+.aura i { position: absolute; border-radius: 50%; opacity: .7; }
+.aura i:nth-child(1) { width: 60vw; height: 46vw; left: 2%; top: 0; background: #22307F; }
+.aura i:nth-child(2) { width: 44vw; height: 40vw; right: 6%; top: 14%; background: #6E2C12; opacity: .55; }
+.aura i:nth-child(3) { width: 50vw; height: 30vw; left: 30%; bottom: 8%; background: #2B1F5E; opacity: .5; }
+.grain { position: absolute; inset: 0; z-index: -1; opacity: .22; mix-blend-mode: overlay; pointer-events: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.hero::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; z-index: -1; background: linear-gradient(transparent, var(--ink)); }
+@media (prefers-reduced-motion: no-preference) {
+  .aura i:nth-child(1) { animation: drift1 32s ease-in-out infinite alternate; }
+  .aura i:nth-child(2) { animation: drift2 38s ease-in-out infinite alternate; }
+  .aura i:nth-child(3) { animation: drift1 44s ease-in-out infinite alternate-reverse; }
+}
+@keyframes drift1 { to { transform: translate(8vw, 6vh) scale(1.08); } }
+@keyframes drift2 { to { transform: translate(-10vw, 8vh) scale(.94); } }
+.hero-k { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s6); }
+.hero h1 { font: 200 clamp(44px, 11.4vw, 196px)/.86 var(--display); letter-spacing: -0.055em; color: var(--bone); }
+.hero h1 span { display: block; }
+.hero h1 .it { font-weight: 300; letter-spacing: -0.035em; }
+.hero-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s6) var(--s8); align-items: end; margin-top: clamp(36px, 5vw, 64px); }
+.hero-cta { display: flex; flex-wrap: wrap; gap: var(--s3); }
+.hero-l { font: 300 clamp(20px, 1.7vw, 26px)/1.4 var(--display); color: var(--bone); max-width: 30ch; justify-self: end; }
+.hero-l span { display: block; margin-top: var(--s3); font: 400 16px/1.6 var(--text); color: var(--fog); }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(48px, 6vw, 88px); border-top: 1px solid var(--rule); }
+.facts > div { padding: var(--s5) var(--s5) 0 0; }
+.facts > div + div { padding-left: var(--s5); border-left: 1px solid var(--rule); }
+.facts dt { font: 500 12.5px/1 var(--text); color: var(--dusk); }
+.facts dd { margin-top: var(--s2); color: var(--bone); font-size: 15.5px; line-height: 1.4; }
+.showcase { margin-top: clamp(64px, 8vw, 120px); }
+.showcase .frame { border-radius: var(--r-l); }
+@media (prefers-reduced-motion: no-preference) { .showcase .frame { transform: scale(var(--sc, .94)); transform-origin: 50% 0; transition: transform .2s linear; } }
+
+/* ticker */
+.ticker { overflow: hidden; border-block: 1px solid var(--rule); background: var(--ink-2); }
+.ticker-t { display: flex; width: max-content; }
+.ticker ul { display: flex; align-items: center; }
+.ticker li { display: flex; align-items: center; gap: var(--s6); padding: 22px var(--s6) 22px 0; font: 300 clamp(20px, 2vw, 28px)/1 var(--display); color: var(--bone); white-space: nowrap; }
+.ticker li b { font-weight: 400; color: var(--ember); }
+.ticker li::after { content: "✦"; font-size: 14px; color: var(--ember); }
+@media (prefers-reduced-motion: no-preference) { .ticker-t { animation: tick 46s linear infinite; } .ticker:hover .ticker-t { animation-play-state: paused; } }
+@media (prefers-reduced-motion: reduce) { .ticker-t { width: auto; } .ticker ul { flex-wrap: wrap; padding-inline: var(--gut); } .ticker ul + ul { display: none; } }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+/* ---------- 02 problem ---------- */
+.prob-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s6); align-items: end; }
+.prob-top .lede { justify-self: end; }
+.statement { margin-top: clamp(56px, 7vw, 104px); font: 300 clamp(34px, 4.6vw, 72px)/1.08 var(--display); letter-spacing: -0.03em; color: var(--bone); max-width: 22ch; text-wrap: pretty; }
+.statement .it { font-weight: 300; }
+.hmw { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: var(--s5) var(--s8); margin-top: clamp(48px, 6vw, 80px); padding-top: var(--s6); border-top: 1px solid var(--rule-2); }
+.hmw p:last-child { font: 300 italic clamp(26px, 2.8vw, 42px)/1.18 var(--serif); color: var(--bone); max-width: 30ch; }
+.hmw .kick::after { display: none; }
+.journey { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-top: var(--s7); }
+.journey .sep { width: 24px; height: 1px; background: var(--rule-2); }
+.approach { margin-top: var(--s7); padding-top: var(--s5); border-top: 1px solid var(--rule); display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: var(--s5) var(--s8); }
+.approach p:last-child { color: var(--bone); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; max-width: 52ch; }
+.approach b { font-weight: 500; color: var(--ember); }
+
+/* ---------- 03 original portal: a tall screen you can step through ---------- */
+.orig { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s6) clamp(32px, 6vw, 112px); align-items: start; }
+.orig-l { position: sticky; top: 120px; }
+.issues { margin-top: var(--s7); border-top: 1px solid var(--rule); }
+.issues button { display: grid; grid-template-columns: 40px 1fr auto; gap: var(--s3); align-items: center; width: 100%; padding: var(--s4) 0; border: 0; border-bottom: 1px solid var(--rule); background: none; color: var(--fog); font: 400 17px/1.35 var(--text); text-align: left; cursor: pointer; transition: color .3s var(--e); }
+.issues button span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--rule-2); font: 500 13px/1 var(--text); color: var(--bone); transition: background-color .3s var(--e), color .3s var(--e); }
+.issues button em { font-style: normal; font-size: 12.5px; color: var(--dusk); }
+.issues button:hover, .issues button[aria-pressed="true"] { color: var(--bone); }
+.issues button[aria-pressed="true"] span { background: var(--ember); color: var(--ember-ink); box-shadow: none; }
+.scope { height: min(82vh, 860px); }
+.scope .frame { height: 100%; }
+.scope-img { position: absolute; left: 0; top: 0; width: 100%; transition: transform .9s var(--e); }
+.scope-hl { position: absolute; border-radius: 10px; box-shadow: 0 0 0 2px var(--ember), 0 0 0 9999px rgba(11, 13, 18, .42); opacity: 0; transition: opacity .4s var(--e), left .9s var(--e), top .9s var(--e), width .9s var(--e), height .9s var(--e); pointer-events: none; }
+.scope.focus .scope-hl { opacity: 1; }
+.scope-pin { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 0; border-radius: 50%; background: var(--ink); color: var(--bone); font: 600 13px/1 var(--text); cursor: pointer; box-shadow: 0 0 0 3px rgba(255, 122, 69, .45); transition: background-color .3s var(--e); }
+.scope-pin[aria-pressed="true"] { background: var(--ember); color: var(--ember-ink); }
+.scope-reset { position: absolute; right: 14px; bottom: 14px; z-index: 2; }
+
+/* ---------- 04 findings: stacked sheets ---------- */
+.find-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s6); align-items: end; margin-bottom: clamp(48px, 6vw, 88px); }
+.find-head .lede { justify-self: end; }
+.finds { display: grid; gap: var(--s5); }
+.find { position: sticky; top: calc(104px + var(--i) * 18px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s6); padding: clamp(20px, 2.6vw, 36px); border-radius: var(--r-l); background: var(--ink-3); box-shadow: inset 0 0 0 1px var(--rule), 0 -30px 60px -40px rgba(0, 0, 0, .9); }
+.find-t { display: flex; flex-direction: column; gap: var(--s5); padding: var(--s2) 0; }
+.find-tags { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.find h3 { font: 300 clamp(30px, 3.2vw, 48px)/1.04 var(--display); letter-spacing: -0.03em; color: var(--bone); }
+.find dl { display: grid; gap: var(--s4); margin-top: auto; }
+.find dt { font: 500 12.5px/1 var(--text); color: var(--dusk); }
+.find dd { margin-top: 6px; color: var(--bone); font-size: 15.5px; line-height: 1.5; }
+.find .frame { align-self: center; }
+.led { display: inline-flex; align-items: center; gap: var(--s2); color: var(--ember); text-decoration: none; font-weight: 500; }
+.led:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- 05 process: numbered rows ---------- */
+.proc { margin-top: clamp(48px, 6vw, 88px); border-top: 1px solid var(--rule); }
+.proc li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 4fr) auto; gap: var(--s5) var(--s6); align-items: baseline; padding: clamp(24px, 3vw, 44px) 0; border-bottom: 1px solid var(--rule); }
+.proc li::before { content: ""; position: absolute; inset: -1px 0 auto; height: 1px; background: var(--ember); transform: scaleX(0); transform-origin: 0 50%; transition: transform .7s var(--e); }
+.proc li:hover::before { transform: none; }
+.proc .n { font: 200 clamp(44px, 5vw, 80px)/.8 var(--display); letter-spacing: -0.05em; color: var(--dusk); font-variant-numeric: tabular-nums; transition: color .4s var(--e); }
+.proc li:hover .n { color: var(--ember); }
+.proc h3 { font: 300 clamp(32px, 3.6vw, 56px)/1 var(--display); letter-spacing: -0.035em; color: var(--bone); }
+.proc h3 + p { margin-top: var(--s3); font-size: 14px; color: var(--dusk); }
+.proc .d { max-width: 44ch; color: var(--fog); }
+.proc .go { white-space: nowrap; }
+
+/* ---------- 06 requirements: one system, five columns ---------- */
+.req-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s6); align-items: end; }
+.req-head .lede { justify-self: end; }
+.sys { margin-top: clamp(48px, 6vw, 80px); padding: clamp(24px, 3vw, 40px); border-radius: var(--r-l); box-shadow: inset 0 0 0 1px var(--rule); background: radial-gradient(circle, rgba(243, 241, 234, .06) 1px, transparent 1.4px) 0 0 / 20px 20px; }
+.sys-row { display: grid; grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr) 88px minmax(0, 1fr); align-items: stretch; }
+.node { padding: var(--s4) var(--s5); border-radius: var(--r-s); background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--rule-2); transition: box-shadow .3s var(--e), opacity .3s var(--e), background-color .3s var(--e); }
+.node small { display: block; font: 500 12px/1 var(--text); color: var(--ember); }
+.node b { display: block; margin-top: var(--s2); font: 400 19px/1.25 var(--display); color: var(--bone); }
+.node span { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.4; color: var(--dusk); }
+.edge { position: relative; display: grid; place-items: center; }
+.edge::before { content: ""; position: absolute; left: 10px; right: 10px; top: 50%; height: 1px; background: var(--rule-2); }
+.edge::after { content: ""; position: absolute; right: 9px; top: calc(50% - 4px); border: 4px solid transparent; border-right: 0; border-left: 6px solid var(--fog); }
+.edge em { position: relative; padding: 2px 6px; background: var(--ink); font: 500 11.5px/1 var(--text); font-style: normal; color: var(--fog); translate: 0 -14px; }
+.sys-drop { display: grid; grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr) 88px minmax(0, 1fr); height: 32px; }
+.sys-drop i { justify-self: center; width: 1px; background: var(--rule-2); }
+.sys-drop i:nth-child(1) { grid-column: 1; } .sys-drop i:nth-child(2) { grid-column: 3; } .sys-drop i:nth-child(3) { grid-column: 5; }
+.node.wide { text-align: center; }
+.sys-v { height: 32px; width: 1px; margin: 0 auto; background: var(--rule-2); }
+.node.end { max-width: 420px; margin: 0 auto; text-align: center; }
+.sys.focus .node:not(.hot) { opacity: .35; }
+.node.hot { background: var(--ink-3); box-shadow: inset 0 0 0 1.5px var(--ember); }
+.reqs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: var(--s7); border-top: 1px solid var(--rule); }
+.reqs li { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s5) var(--s5) var(--s3) 0; cursor: default; transition: background-color .3s var(--e); }
+.reqs li + li { padding-left: var(--s5); border-left: 1px solid var(--rule); }
+.reqs .n { font: 200 56px/.8 var(--display); letter-spacing: -0.05em; color: var(--ember); }
+.reqs b { font: 400 20px/1.2 var(--display); letter-spacing: -0.01em; color: var(--bone); }
+.reqs p { font-size: 15px; line-height: 1.5; }
+.reqs .chip { margin-top: auto; align-self: flex-start; }
+.reqs li.hot b { color: var(--ember-2); }
+.note { margin-top: var(--s5); font-size: 14px; color: var(--dusk); }
+
+/* ---------- 07 original vs redesign ---------- */
+.dec-tabs { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-top: clamp(40px, 5vw, 64px); padding: 6px; border-radius: 999px; background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--rule); }
+.dec-tabs button { display: inline-flex; align-items: center; gap: var(--s2); height: 44px; padding: 0 var(--s5); border: 0; border-radius: 999px; background: transparent; color: var(--fog); font: 500 14.5px/1 var(--text); cursor: pointer; transition: background-color .3s var(--e), color .3s var(--e); }
+.dec-tabs button small { font-size: 12px; color: var(--dusk); }
+.dec-tabs button[aria-selected="true"] { background: var(--bone); color: var(--ink); }
+.dec-tabs button[aria-selected="true"] small { color: #5b5f6b; }
+.dec { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s6) clamp(32px, 5vw, 80px); margin-top: var(--s7); align-items: start; }
+.dec[hidden] { display: none; }
+.dec h3 { margin-top: var(--s4); font: 300 clamp(30px, 3vw, 46px)/1.05 var(--display); letter-spacing: -0.03em; color: var(--bone); }
+.dec dl { margin-top: var(--s6); border-top: 1px solid var(--rule); }
+.dec dl div { padding: var(--s4) 0; border-bottom: 1px solid var(--rule); }
+.dec dt { font: 500 12.5px/1 var(--text); color: var(--dusk); }
+.dec dd { margin-top: 6px; color: var(--bone); font-size: 15.5px; line-height: 1.5; }
+.dec .extra { margin-top: var(--s5); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); font: 400 15px/1.3 var(--text); color: var(--fog); }
+.dec .extra b { color: var(--bone); font-weight: 500; }
+.dec .extra i { font-style: normal; color: var(--dusk); }
+/* comparison: original under, redesign over, revealed from the handle to the right */
+.cmp { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r-m); background: #fff; box-shadow: 0 0 0 1px var(--rule), 0 40px 80px -40px rgba(0, 0, 0, .8); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: ew-resize; }
+.cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.cmp .after { clip-path: inset(0 0 0 var(--p, 50%)); }
+.cmp .bar { position: absolute; top: 0; bottom: 0; left: var(--p, 50%); width: 2px; margin-left: -1px; background: var(--ember); pointer-events: none; }
+.cmp .bar::after { content: ""; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: var(--ember) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 7 4 12l5 5M15 7l5 5-5 5' fill='none' stroke='%231A0C05' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>") center / 22px no-repeat; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); }
+.cmp .lb { position: absolute; top: 14px; z-index: 1; pointer-events: none; }
+.cmp .lb.l { left: 14px; } .cmp .lb.r { right: 14px; }
+.cmp input { position: absolute; inset: auto 0 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.cmp:has(input:focus-visible) { outline: 2px solid var(--ember); outline-offset: 4px; }
+.cmp-caps { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); margin-top: var(--s3); font-size: 13.5px; line-height: 1.45; color: var(--dusk); }
+.cmp-caps span:last-child { text-align: right; }
+
+/* ---------- 08 final experience ---------- */
+.film { margin-top: clamp(48px, 6vw, 80px); aspect-ratio: 16 / 9; border-radius: var(--r-l); }
+.film iframe { display: block; width: 100%; height: 100%; border: 0; }
+.rb { display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--ink-3); box-shadow: inset 0 0 0 1px var(--rule-2); color: var(--bone); cursor: pointer; transition: background-color .3s var(--e), color .3s var(--e); }
+.rb:hover:not(:disabled) { background: var(--bone); color: var(--ink); }
+.rb:disabled { opacity: .35; cursor: default; }
+.rb svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* every screen: a stage rail, one large window that pans tall screens top to bottom, a details panel, thumbnails */
+.scr { margin-top: clamp(80px, 9vw, 128px); }
+.scr-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s5); }
+.stages { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: var(--s6); border-top: 1px solid var(--rule); }
+.stages button { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: var(--s4) var(--s3) var(--s4) 0; border: 0; background: none; color: var(--dusk); font: 400 15px/1.25 var(--text); text-align: left; cursor: pointer; transition: color .3s var(--e); }
+.stages button small { font: 500 12px/1 var(--text); font-variant-numeric: tabular-nums; }
+.stages button::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--ember); transform: scaleX(var(--k, 0)); transform-origin: 0 50%; transition: transform .5s var(--e); }
+.stages button.done { color: var(--fog); } .stages button.done::before { --k: 1; background: var(--rule-2); }
+.stages button[aria-current="step"] { color: var(--bone); } .stages button[aria-current="step"] small { color: var(--ember); }
+.stages button[aria-current="step"]::before { --k: 1; background: var(--ember); }
+.stages button:hover { color: var(--bone); }
+.scr-g { display: grid; grid-template-columns: minmax(0, 8.4fr) minmax(0, 3.6fr); gap: var(--s6) clamp(28px, 4vw, 64px); margin-top: var(--s5); align-items: stretch; }
+.win { position: relative; display: flex; flex-direction: column; height: min(78vh, 780px); border-radius: var(--r-l); overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--rule), 0 60px 120px -60px rgba(0, 0, 0, .9), 0 0 120px -40px rgba(255, 122, 69, .18); }
+.win-bar { flex: none; display: flex; align-items: center; gap: var(--s4); height: 44px; padding: 0 var(--s4); background: #EEECE6; color: #5B5F6B; font: 500 12.5px/1 var(--text); }
+.win-bar .dots { display: flex; gap: 6px; } .win-bar .dots i { width: 10px; height: 10px; border-radius: 50%; background: #D3D0C8; }
+.win-bar .url { flex: 1; max-width: 420px; margin: 0 auto; height: 26px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 8px; background: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 var(--s3); }
+.win-bar .url b { font-weight: 600; color: #1A1E27; }
+.win-view { position: relative; flex: 1; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(0, 0, 0, .25) transparent; background: #fff; }
+.win-view img { width: 100%; transition: opacity .45s var(--e); }
+.win-view img.out { opacity: 0; }
+.win-hint { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; z-index: 2; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; background: rgba(11, 13, 18, .82); color: var(--bone); font: 500 12px/1 var(--text); pointer-events: none; transition: opacity .4s var(--e); }
+.win-hint.off { opacity: 0; }
+.win-prog { position: absolute; right: 8px; top: 52px; bottom: 8px; width: 3px; border-radius: 3px; background: rgba(0, 0, 0, .06); z-index: 2; pointer-events: none; }
+.win-prog i { position: absolute; left: 0; right: 0; top: 0; height: var(--h, 30%); border-radius: inherit; background: var(--ember); transform: translateY(var(--y, 0)); }
+.scr-side { display: flex; flex-direction: column; gap: var(--s5); padding-top: var(--s2); }
+.scr-k { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.scr-t { font: 300 clamp(32px, 3vw, 48px)/1.02 var(--display); letter-spacing: -0.03em; color: var(--bone); }
+.scr-d { color: var(--fog); font-size: 16.5px; line-height: 1.55; max-width: 36ch; }
+.scr-n { margin-top: auto; display: flex; align-items: baseline; gap: var(--s2); font: 200 64px/.8 var(--display); letter-spacing: -0.05em; color: var(--bone); font-variant-numeric: tabular-nums; }
+.scr-n small { font: 400 15px/1 var(--text); letter-spacing: 0; color: var(--dusk); }
+.scr-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); padding-top: var(--s5); border-top: 1px solid var(--rule); }
+.scr-ctl a { margin-left: auto; color: var(--fog); font-size: 14px; text-underline-offset: 4px; }
+.scr-ctl a:hover { color: var(--bone); }
+.play { display: inline-flex; align-items: center; gap: var(--s2); height: 52px; padding: 0 var(--s4); border: 0; border-radius: 999px; background: var(--ink-3); box-shadow: inset 0 0 0 1px var(--rule-2); color: var(--bone); font: 500 14px/1 var(--text); cursor: pointer; }
+.play svg { width: 16px; height: 16px; fill: currentColor; }
+.play .pl { display: none; } .play[aria-pressed="true"] .pl { display: block; } .play[aria-pressed="true"] .pa { display: none; }
+.thumbs { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: var(--s3); margin-top: var(--s5); }
+.thumbs button { position: relative; display: block; padding: 0; border: 0; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; background: #fff; cursor: pointer; opacity: .45; box-shadow: 0 0 0 1px var(--rule); transition: opacity .3s var(--e), box-shadow .3s var(--e), transform .4s var(--e); }
+.thumbs button img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.thumbs button:hover { opacity: .8; transform: translateY(-3px); }
+.thumbs button[aria-current="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--ember); }
+
+/* ---------- 09 metrics ---------- */
+.reach { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s6); align-items: end; margin-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(40px, 5vw, 64px); border-bottom: 1px solid var(--rule); }
+.reach-n { font: 200 clamp(120px, 20vw, 320px)/.78 var(--display); letter-spacing: -0.07em; color: var(--bone); }
+.reach-n small { display: block; margin-top: var(--s5); font: 300 clamp(22px, 2vw, 30px)/1.1 var(--display); letter-spacing: -0.02em; color: var(--fog); }
+.reach p { max-width: 38ch; }
+.clients-k { margin-top: clamp(48px, 6vw, 72px); }
+.clients { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--s5); }
+.client { padding: var(--s6) var(--s6) var(--s6) 0; }
+.client + .client { padding-left: var(--s6); border-left: 1px solid var(--rule); }
+.client-h { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); padding-bottom: var(--s4); border-bottom: 1px solid var(--rule); }
+.client-h h3 { font: 400 28px/1 var(--display); color: var(--bone); letter-spacing: -0.02em; }
+.client-h span { font-size: 14px; color: var(--dusk); }
+.rate { margin-top: var(--s6); font: 200 clamp(72px, 9vw, 140px)/.82 var(--display); letter-spacing: -0.06em; color: var(--bone); font-variant-numeric: tabular-nums; }
+.rate + p { margin-top: var(--s3); color: var(--fog); }
+.meter { position: relative; height: 6px; margin-top: var(--s5); border-radius: 999px; background: var(--ink-4); overflow: hidden; }
+.meter i { position: absolute; inset: 0 auto 0 0; width: var(--f); border-radius: inherit; background: var(--ember); transform-origin: 0 50%; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); margin-top: var(--s6); padding-top: var(--s5); border-top: 1px solid var(--rule); }
+.split b { display: block; font: 300 34px/1 var(--display); letter-spacing: -0.03em; color: var(--bone); font-variant-numeric: tabular-nums; }
+.split span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.45; }
+.dots { display: flex; flex-wrap: wrap; gap: 5px; margin-top: var(--s4); max-width: 360px; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--ember); }
+.dots i.off { background: transparent; box-shadow: inset 0 0 0 1px var(--fog); }
+.caveats { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: var(--s5) var(--s8); margin-top: var(--s7); padding-top: var(--s6); border-top: 1px solid var(--rule-2); }
+.caveats ul { display: grid; gap: var(--s3); }
+.caveats li { position: relative; padding-left: var(--s6); color: var(--bone); }
+.caveats li::before { content: ""; position: absolute; left: 0; top: .72em; width: 16px; height: 1px; background: var(--ember); }
+.caveats p { margin-top: var(--s5); font-size: 14.5px; line-height: 1.6; color: var(--dusk); max-width: 80ch; }
+.caveats p b { color: var(--fog); font-weight: 500; }
+
+/* ---------- 10 learnings ---------- */
+.lessons { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(48px, 6vw, 80px); border-top: 1px solid var(--rule); }
+.lessons li { display: grid; grid-template-columns: 64px 1fr; gap: var(--s4); padding: var(--s6) var(--s6) var(--s6) 0; border-bottom: 1px solid var(--rule); }
+.lessons li:nth-child(even) { padding-left: var(--s6); border-left: 1px solid var(--rule); }
+.lessons .n { font: 200 40px/.9 var(--display); color: var(--ember); letter-spacing: -0.04em; }
+.lessons h3 { font: 400 clamp(22px, 2vw, 28px)/1.15 var(--display); letter-spacing: -0.02em; color: var(--bone); }
+.lessons p { margin-top: var(--s3); max-width: 42ch; }
+.reflect { margin-top: clamp(96px, 12vw, 176px); font: 300 clamp(40px, 5.6vw, 92px)/1.02 var(--display); letter-spacing: -0.04em; color: var(--bone); max-width: 18ch; }
+.end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s5); margin-top: clamp(80px, 10vw, 140px); padding-top: var(--s6); border-top: 1px solid var(--rule); }
+.end p { font-size: 14px; color: var(--dusk); }
+
+/* ---------- reveal ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-rv] { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--e) var(--d, 0s), transform .9s var(--e) var(--d, 0s); }
+  html.js [data-rv].in { opacity: 1; transform: none; }
+  html.js .hero [data-hv] { opacity: 0; transform: translateY(32px); animation: up 1.1s var(--e) forwards; animation-delay: var(--d, 0s); }
+  .meter i { transform: scaleX(0); transition: transform 1.4s var(--e) .2s; } .meter.in i { transform: none; }
+}
+@keyframes up { to { opacity: 1; transform: none; } }
+
+/* ---------- tablet ---------- */
+@media (max-width: 1100px) {
+  .orig, .find, .dec { grid-template-columns: minmax(0, 1fr); }
+  .orig-l { position: static; }
+  .scope { height: 70vh; }
+  .find { top: calc(88px + var(--i) * 14px); }
+  .proc li { grid-template-columns: 72px minmax(0, 1fr) auto; }
+  .proc .d { grid-column: 2 / -1; }
+  .proc .go { grid-column: 3; grid-row: 1; }
+  .reqs { grid-template-columns: 1fr 1fr; }
+  .reqs li, .reqs li + li { padding: var(--s5) var(--s5) var(--s5) 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+  .reqs li:nth-child(even) { padding-left: var(--s5); border-left: 1px solid var(--rule); }
+  .sys-row, .sys-drop { grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr) 56px minmax(0, 1fr); }
+  .edge em { display: none; }
+  .scr-g { grid-template-columns: minmax(0, 1fr); }
+  .scr-n { margin-top: 0; }
+  .win { height: min(72vh, 720px); }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .facts > div:nth-child(n+3) { margin-top: var(--s5); border-top: 1px solid var(--rule); }
+}
+/* ---------- phone ---------- */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .top .wrap { padding-top: var(--s3); }
+  .pill { height: 46px; padding: 0 var(--s4); }
+  .toc-cur span { max-width: 38vw; }
+  .hero { padding-top: 120px; }
+  .hero-row, .prob-top, .find-head, .req-head, .reach, .hmw, .approach, .caveats { grid-template-columns: minmax(0, 1fr); }
+  .hero-l, .prob-top .lede, .find-head .lede, .req-head .lede { justify-self: start; }
+  .btn { min-height: 52px; }
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .facts > div, .facts > div + div { padding: var(--s4) 0 0; border-left: 0; }
+  .facts > div:nth-child(n+2) { margin-top: var(--s4); border-top: 1px solid var(--rule); }
+  .scope { height: 64vh; }
+  .find { position: relative; top: auto; }
+  .proc li { grid-template-columns: 56px minmax(0, 1fr); }
+  .proc .go { grid-column: 2; grid-row: auto; justify-self: start; }
+  .sys-row, .sys-drop { grid-template-columns: minmax(0, 1fr); }
+  .sys-drop { display: none; }
+  .edge { height: 28px; } .edge::before { left: 50%; right: auto; top: 4px; bottom: 4px; width: 1px; height: auto; } .edge::after { display: none; }
+  .reqs { grid-template-columns: minmax(0, 1fr); }
+  .reqs li, .reqs li + li, .reqs li:nth-child(even) { padding: var(--s5) 0; border-left: 0; }
+  .dec-tabs { display: grid; grid-template-columns: 1fr 1fr; border-radius: var(--r-m); width: 100%; }
+  .dec-tabs button { justify-content: center; border-radius: var(--r-s); padding: 0 var(--s3); font-size: 13.5px; }
+  .dec-tabs button small { display: none; }
+  .cmp-caps { grid-template-columns: minmax(0, 1fr); } .cmp-caps span:last-child { text-align: left; }
+  .stages { display: flex; overflow-x: auto; scrollbar-width: none; gap: var(--s4); }
+  .stages button { flex: none; }
+  .win { height: 64vh; border-radius: var(--r-m); }
+  .win-bar .url { display: none; }
+  .thumbs { display: flex; overflow-x: auto; scrollbar-width: none; } .thumbs button { flex: 0 0 84px; }
+  .scr-n { font-size: 48px; }
+  .clients { grid-template-columns: minmax(0, 1fr); }
+  .client, .client + .client { padding: var(--s6) 0; border-left: 0; }
+  .client + .client { border-top: 1px solid var(--rule); }
+  .lessons { grid-template-columns: minmax(0, 1fr); }
+  .lessons li, .lessons li:nth-child(even) { grid-template-columns: 48px 1fr; padding: var(--s5) 0; border-left: 0; }
+}
+</style>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><div class="wrap">
+  <a class="pill" href="../../../Homepage/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Work</a>
+  <button class="pill toc-btn" type="button" aria-expanded="false" aria-controls="toc">
+    <span class="toc-cur" aria-hidden="true"><b>01</b><span>Overview</span></span>
+    <svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle class="bg" cx="12" cy="12" r="9" pathLength="100"/><circle class="fg" cx="12" cy="12" r="9" pathLength="100"/></svg>
+    <span class="burger" aria-hidden="true"><i></i><i></i></span><span class="vh">Contents</span>
+  </button>
+</div></header>
+
+<nav class="toc" id="toc" aria-label="Contents" hidden><div class="wrap"><ol id="tocList"></ol></div></nav>
+
+<main id="main">
+
+  <!-- 01 · hero and overview -->
+  <section class="hero" id="overview" data-ch="Overview">
+    <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-k" data-hv style="--d:.05s"><span class="chip">Case study</span><span class="chip ghost">Health insurance</span><span class="chip ghost">Web app</span></div>
+      <h1 aria-label="Pre-Enrolment Portal"><span data-hv style="--d:.12s">Pre-Enrolment</span><span data-hv style="--d:.24s"><em class="it">Portal</em></span></h1>
+      <div class="hero-row">
+        <div class="hero-cta" data-hv style="--d:.4s">
+          <a class="btn solid down" href="#problem">Read the story <span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></span></a>
+          <a class="btn" href="#experience">See the final flow <span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+        </div>
+        <p class="hero-l" data-hv style="--d:.5s">Making employee pre-enrolment easier to navigate.<span>A redesign of how employees choose health cover, add family members and navigate the rules behind their benefits.</span></p>
+      </div>
+      <dl class="facts" data-hv style="--d:.6s">
+        <div><dt>Role</dt><dd>Product designer</dd></div>
+        <div><dt>Team</dt><dd>2 PMs, engineering</dd></div>
+        <div><dt>Client</dt><dd>Bajaj Finserv Health · Vidal Health TPA</dd></div>
+        <div><dt>Scope</dt><dd>Sign-in to review · 72 client companies</dd></div>
+      </dl>
+      <figure class="showcase" data-hv style="--d:.7s"><div class="frame"><img src="img/fg-hero.jpg" alt="The redesigned portal: the Base Policy step, with its step cards and eligible relations." width="1440" height="900"></div></figure>
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="The project at a glance">
+    <div class="ticker-t">
+      <ul><li><b>72</b>&nbsp;client companies on the portal</li><li>Sign-in to&nbsp;<b>review</b></li><li><b>3</b>&nbsp;audit findings</li><li><b>5</b>&nbsp;design requirements</li><li><b>4</b>&nbsp;design decisions</li><li><b>6</b>&nbsp;stages, one flow</li></ul>
+      <ul aria-hidden="true"><li><b>72</b>&nbsp;client companies on the portal</li><li>Sign-in to&nbsp;<b>review</b></li><li><b>3</b>&nbsp;audit findings</li><li><b>5</b>&nbsp;design requirements</li><li><b>4</b>&nbsp;design decisions</li><li><b>6</b>&nbsp;stages, one flow</li></ul>
+    </div>
+  </div>
+
+  <!-- 02 · the problem -->
+  <section class="sec" id="problem" data-ch="The problem"><div class="wrap">
+    <div class="prob-top">
+      <div><p class="kick" data-rv><b>(02)</b>The problem</p><h2 class="h2" data-rv>A year of family cover, decided in <em class="it">one sitting</em></h2></div>
+      <p class="lede" data-rv>Cover, family, optional policies and flex are chosen in one sitting, and each comes with its own rules.</p>
+    </div>
+    <ol class="journey" data-rv aria-label="The choices, in order"></ol>
+    <p class="statement" data-rv>Employees found it hard to choose health cover for their family because <em class="it">the rules and costs behind each option</em> were unclear.</p>
+    <div class="hmw" data-rv><p class="kick"><b>→</b>How might we</p><p>show employees the rules and the cost of each choice at the moment they make it?</p></div>
+    <div class="approach" data-rv><p class="kick"><b>→</b>The approach</p><p>Bring each <b>rule</b>, <b>limit</b> and <b>price</b> to the choice it affects, in one flow that every client company configures.</p></div>
+  </div></section>
+
+  <!-- 03 · the original portal -->
+  <section class="sec" id="original" data-ch="The original portal"><div class="wrap orig">
+    <div class="orig-l">
+      <p class="kick" data-rv><b>(03)</b>The original portal</p>
+      <h2 class="h2" data-rv>One page, <em class="it">every</em> plan</h2>
+      <p class="lede" data-rv style="margin-top:24px">The original enrolment portal: one long page of tables for each plan, a block of notes and a Confirm button. Pick an issue to see where it sits.</p>
+      <div class="issues" id="issues" data-rv></div>
+    </div>
+    <figure data-rv>
+      <div class="scope" id="scope"><div class="frame">
+        <img class="scope-img" src="img/old-portal.png" alt="The original enrolment portal: one long page of tables for each plan, a block of notes and a Confirm button." width="1798" height="3496">
+        <span class="scope-hl" aria-hidden="true"></span>
+        <button type="button" class="chip scope-reset" hidden>Reset view</button>
+      </div></div>
+      <figcaption class="cap">The original portal, observed. Personal and corporate details are blurred.</figcaption>
+    </figure>
+  </div></section>
+
+  <!-- 04 · audit findings -->
+  <section class="sec" id="findings" data-ch="Audit findings"><div class="wrap">
+    <div class="find-head">
+      <div><p class="kick" data-rv><b>(04)</b>Audit findings</p><h2 class="h2" data-rv>What the evidence <em class="it">showed</em></h2></div>
+      <p class="lede" data-rv>A screen-by-screen audit of the original portal, read against the PRD. No interviews or usability tests.</p>
+    </div>
+    <div class="finds" id="finds"></div>
+  </div></section>
+
+  <!-- 05 · design process -->
+  <section class="sec" id="process" data-ch="Design process"><div class="wrap">
+    <p class="kick" data-rv><b>(05)</b>Design process</p>
+    <h2 class="h2" data-rv>Four stages, from context <em class="it">to screen</em></h2>
+    <ol class="proc" id="proc"></ol>
+  </div></section>
+
+  <!-- 06 · requirements -->
+  <section class="sec" id="requirements" data-ch="Design requirements"><div class="wrap">
+    <div class="req-head">
+      <div><p class="kick" data-rv><b>(06)</b>Design requirements</p><h2 class="h2" data-rv>Five rules, one <em class="it">system</em></h2></div>
+      <p class="lede" data-rv>From the PRD. Each company configures these rules, so the design states them on screen rather than assuming them.</p>
+    </div>
+    <figure class="sys" id="sys" data-rv aria-label="How the requirements connect: a base policy offers covered relations up to self plus 3, 5 or 7; a top-up covers the same members; flex is tied to choosing a top-up; each changes the premium, which stays visible; everything is reviewed before submission.">
+      <div class="sys-row">
+        <div class="node" data-q="0"><small>Base policy</small><b>Covered relations only</b><span>up to self plus 3, 5 or 7</span></div>
+        <div class="edge" aria-hidden="true"><em>same members</em></div>
+        <div class="node" data-q="1"><small>Top-up</small><b>Covers the base policy’s members</b><span>can’t be added or removed there</span></div>
+        <div class="edge" aria-hidden="true"><em>unlocks</em></div>
+        <div class="node" data-q="2"><small>Flex</small><b>Tied to choosing a top-up</b><span>integrated flex</span></div>
+      </div>
+      <div class="sys-drop" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="node wide" data-q="3"><small>Premium · every step</small><b>A top-up, policy or flex changes it; the total stays visible</b></div>
+      <div class="sys-v" aria-hidden="true"></div>
+      <div class="node end" data-q="4"><small>Review and submit</small><b>Reviewed before final submission, then confirmed</b></div>
+    </figure>
+    <ol class="reqs" id="reqs"></ol>
+  </div></section>
+
+  <!-- 07 · original vs redesign -->
+  <section class="sec" id="decisions" data-ch="Original vs redesign"><div class="wrap">
+    <p class="kick" data-rv><b>(07)</b>Original versus redesign</p>
+    <h2 class="h2" data-rv>Four decisions, <em class="it">side by side</em></h2>
+    <div class="dec-tabs" role="tablist" aria-label="Design decisions" id="decTabs" data-rv></div>
+    <div id="decPanels"></div>
+  </div></section>
+
+  <!-- 08 · final experience -->
+  <section class="sec" id="experience" data-ch="Final experience"><div class="wrap">
+    <p class="kick" data-rv><b>(08)</b>Final product experience</p>
+    <h2 class="h2" data-rv>Sign-in to <em class="it">review</em></h2>
+    <p class="lede" data-rv style="margin-top:24px">The redesigned enrolment flow, as designed. Its premiums (₹10,000 rows, a ₹14,045 total) are placeholders from the design file.</p>
+    <div class="frame film" data-rv><iframe src="img/portal-film.html" title="Pre-Enrolment Portal film: sign-in to review" loading="lazy"></iframe></div>
+    <div class="scr" id="scr" role="region" aria-roledescription="carousel" aria-label="Every screen, as designed">
+      <div class="scr-top"><div><h3 class="h3" data-rv>Every screen, as designed</h3><p class="cap" data-rv>The happy path through the design file, from sign-in to review. Tall screens pan from top to bottom; hover to pause, or scroll inside the window.</p></div></div>
+      <div class="stages" id="stages" aria-label="Stages"></div>
+      <div class="scr-g">
+        <div class="win" data-rv>
+          <div class="win-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">enrolment portal · <b id="scrUrl">Sign-in</b></span><span style="width:44px"></span></div>
+          <div class="win-view" id="scrView" tabindex="0" aria-label="The screen, full length: scrollable"><img id="scrImg" src="" alt=""></div>
+          <span class="win-hint" id="scrHint" aria-hidden="true">↓ Full screen below</span>
+          <span class="win-prog" aria-hidden="true"><i id="scrProg"></i></span>
+        </div>
+        <div class="scr-side">
+          <div class="scr-k" id="scrK"></div>
+          <h4 class="scr-t" id="scrT" aria-live="polite"></h4>
+          <p class="scr-d" id="scrD"></p>
+          <p class="scr-n"><span id="scrN">01</span><small>of <span id="scrM">09</span> screens</small></p>
+          <div class="scr-ctl">
+            <button class="rb" type="button" id="scrPrev" aria-label="Previous screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+            <button class="rb" type="button" id="scrNext" aria-label="Next screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+            <button class="play" type="button" id="scrPlay" aria-pressed="false"><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Pause</span></button>
+            <a id="scrOpen" href="#" target="_blank" rel="noopener">Full size<span class="vh"> (opens in a new tab)</span> ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="thumbs" id="thumbs" aria-label="All screens"></div>
+    </div>
+  </div>
+  </section>
+
+  <!-- 09 · business metrics -->
+  <section class="sec" id="metrics" data-ch="Business metrics"><div class="wrap">
+    <p class="kick" data-rv><b>(09)</b>Business metrics</p>
+    <h2 class="h2" data-rv>How many employees <em class="it">completed</em> enrolment</h2>
+    <div class="reach" data-rv>
+      <p class="reach-n"><span data-count="72">72</span><small>client companies on the portal</small></p>
+      <p>Overall product reach. The figures below come from two individual client implementations, each read on its own: enrolment reports dated 30 Sep 2026.</p>
+    </div>
+    <p class="kick clients-k" data-rv><b>→</b>Two client implementations, read separately</p>
+    <div class="clients">
+      <article class="client" data-rv>
+        <header class="client-h"><h3>Zepto</h3><span>6,247 employees</span></header>
+        <p class="rate"><span data-count="82.9" data-dec="1">82.9</span>%</p>
+        <p>submitted their choices · 5,179 of 6,247</p>
+        <div class="meter" data-rv style="--f:82.9%" aria-hidden="true"><i></i></div>
+        <div class="split"><div><b data-count="14294">14,294</b><span>people covered, employees included</span></div><div><b data-count="12751">12,751</b><span>in submitted enrolments · 2.46 each</span></div></div>
+      </article>
+      <article class="client" data-rv style="--d:.1s">
+        <header class="client-h"><h3>Everest Group</h3><span>612 employees</span></header>
+        <p class="rate"><span data-count="88.9" data-dec="1">88.9</span>%</p>
+        <p>submitted their choices · 544 of 612</p>
+        <div class="meter" data-rv style="--f:88.9%" aria-hidden="true"><i></i></div>
+        <div class="split"><div><b>65 <small style="font-size:18px;color:var(--fog)">of 68</small></b><span>who didn’t submit never logged in</span></div><div><b>3</b><span>logged in but didn’t submit</span></div></div>
+        <div class="dots" id="dots" role="img" aria-label="Of the 68 who didn't submit, 65 never logged in and 3 logged in but didn't submit"></div>
+      </article>
+    </div>
+    <div class="caveats" data-rv>
+      <p class="kick"><b>→</b>How to read them</p>
+      <div><ul><li>Two of 72 companies: not platform-wide performance.</li><li>Observed, with no pre-redesign baseline: not the redesign’s impact.</li><li>Non-submission shows enrolment wasn’t completed, not why.</li></ul>
+        <p>Counting: Zepto, one row per employee with no duplicate IDs. Everest Group, one row per member, 117 duplicate rows removed, then counted per employee. <b>Measure next:</b> step-level drop-off, time to complete, eligibility errors, support queries.</p></div>
+    </div>
+  </div></section>
+
+  <!-- 10 · learnings -->
+  <section class="sec" id="learnings" data-ch="Learnings"><div class="wrap">
+    <p class="kick" data-rv><b>(10)</b>Learnings</p>
+    <h2 class="h2" data-rv>Four lessons about designing <em class="it">insurance choices</em></h2>
+    <ol class="lessons" id="lessons"></ol>
+    <p class="reflect" data-rv>Benefits aren’t hard because of too much information, but because it arrives at the <em class="it">wrong moment.</em></p>
+    <div class="end"><p>Pre-Enrolment Portal · case study</p><a class="btn" href="#overview">Back to top <span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></span></a></div>
+  </div></section>
+</main>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pad = n => String(n).padStart(2, "0");
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+
+  /* ---------- content (from the project record; unchanged) ---------- */
+  const JSTEPS = ["Confirm details", "Base policy", "Dependants", "Optional & flex", "Review"];
+  /* [pin x %, pin y %, issue, decision, focus [x, y, w, h] in % of the 1798 × 3496 screenshot] */
+  const PINS = [[52, 25, "The same wall of tables, per plan", 4, [1, 20.4, 98, 51.6]], [58, 31, "Cover and price in separate columns", 2, [1, 29.4, 74, 12]], [22, 44, "Family re-entered under each plan", 3, [1, 24.6, 84, 22]], [38, 86, "Lock-in rule buried above Confirm", 1, [1, 75.6, 98, 23.4]]];
+  const F = [
+    { h: "Rules sat far from the choices", e: "img/op16-notes.jpg", a: "Old portal notes: lock-in, exit and premium rules listed in a block above the Confirm button.", o: "The lock-in rule (leave parental cover, a top-up or flex and you can never re-join) sat in a login pop-up and in notes above Confirm.", m: "The one choice employees can’t undo was explained away from it.", d: 1 },
+    { h: "Cost appeared apart from cover", e: "img/op16-total.jpg", a: "Old portal: one Total Premium line at the bottom of the page.", o: "Each plan’s premium sat in its own table; one total appeared at the bottom, after every choice.", m: "To judge a top-up, employees need its cover and its price together.", d: 2 },
+    { h: "The same family, entered twice", e: "img/op16-elig.jpg", a: "Old portal: plan type, member coverage and a family member entered under the parental plan.", o: "Parents entered under the parental plan were entered again under its top-up.", m: "A top-up covers the same people, so re-entering them was extra work and a chance to mismatch.", d: 3 }];
+  const PROC = [
+    ["Understand", "The employee pre-enrolment context", "Cover, family, optional policies and flex are chosen in one sitting, and each comes with its own rules.", "#problem", "The problem"],
+    ["Investigate", "The original portal, read against the PRD", "A screen-by-screen audit of the original portal. No interviews or usability tests.", "#findings", "Audit findings"],
+    ["Define", "Requirements from the rules and the audit", "Each documented rule and finding became something the screen must do: five requirements.", "#requirements", "Requirements"],
+    ["Design", "The interface and its interactions", "Each requirement shaped a screen, from the lock-in confirmation to review.", "#decisions", "Decisions"]];
+  const REQ = [
+    ["Eligible relationships and dependant limits", "Only relations a policy covers can be added, up to its limit: self plus 3, 5 or 7.", "Dependants"],
+    ["Top-up members stay aligned with the base policy", "A top-up covers the base policy’s members; they can’t be added or removed there.", "Base policy"],
+    ["Integrated flex depends on top-up selection", "Integrated flex is tied to choosing a top-up.", "Optional & flex"],
+    ["Premium changes stay visible as choices change", "A top-up, policy or flex changes the premium, and the total stays visible.", "Every step"],
+    ["Review and submit", "Choices are reviewed before final submission, then confirmed.", "Review"]];
+  const D = [
+    { k: "Rules first", f: "F1", h: "Show the lock-in rule before anyone chooses cover", rule: "Leaving parental cover is permanent: you can never re-join. (Original portal notes)", d: "Confirm the lock-in first, on its own.", w: "The rule that can’t be undone is read before it matters.",
+      o: ["img/op16-popup.jpg", "Original: the login pop-up, where the parents' lock-in is one of six bullets.", "The lock-in, bullet 3 of 6 in a login pop-up"], n: ["img/fg16-welcome2.jpg", "Redesign: the welcome page, with the lock-in as its own confirmation before Save and proceed.", "The lock-in, confirmed on its own"] },
+    { k: "Cost beside cover", f: "F2", h: "Show cover and premium side by side", rule: "Choosing a top-up sum insured changes the premium.", d: "Cover and price in one panel.", w: "Cost is seen at the moment of choice.",
+      x: `<b>₹5L</b> base <i>+</i> <b>₹3L</b> top-up <i>=</i> <b>₹8L</b> cover · <b>₹4,500</b> top-up premium <i>(from the redesign)</i>`,
+      o: ["img/op16-cost3.jpg", "Original: a sum-insured row with its premium, then a separate super top-up table with its own premiums.", "Sum insured and top-up in separate tables, each with its own premium"], n: ["img/fg16-topup2.jpg", "Redesign: sum insured, then the top-up slider with coverage and premium beside it, then base + top-up = total coverage.", "Sum insured and top-up in one panel, with the total"] },
+    { k: "Family limits", f: "F3", h: "Only offer family members the policy covers", rule: "Only relations the policy covers can be added, up to its limit: self plus 3, 5 or 7 dependants.", d: "One family list, covered relations only, counted against the limit.", w: "No re-typing, and the limit is visible early.",
+      o: ["img/op16-family2.jpg", "Original: the same parents entered under the parental plan and again under its super top-up.", "The same parents, entered twice"], n: ["img/fg16-members.jpg", "Redesign: one Add Dependants list, with eligible relations offered and Members: 2 of 3 added.", "One dependants list, counted 2 of 3"] },
+    { k: "Configuration", f: "F1–F3", cross: 1, h: "One flow that adapts to each company's rules", rule: "Integrated flex comes with a top-up.", req: "Each company sets its own rules.", d: "One set of steps; each company’s rules are settings, stated on screen.", w: "The steps stay the same; what differs is written on the card.",
+      x: `<b>Top-up?</b> <i>Yes →</i> flex unlocks <i>· No →</i> “Add top up to unlock flex”`,
+      o: ["img/op16-elig.jpg", "Original: a plan-option picker, then each plan as its own block of tables.", "Pick a plan option, then a separate block per plan"], n: ["img/fg16-optional.jpg", "Redesign: parental, parent-in-law and sibling policies, each listing its eligible relations.", "Each policy lists who it covers"] }];
+  const HS = [["Sign-in", [[118, "Email or phone", "Sign in with a one-time code: enter your work email or phone."], [119, "Enter the code", "The six-digit code goes to the masked phone and email."]]],
+    ["Confirm details", [[104, "Confirm details", "Details from HR, the policy dates and the parents’ lock-in, confirmed before any cover."]]],
+    ["Base policy", [[96, "Cover, top-up and dependants", "Cover and premium beside the top-up slider, then the family, counted against the limit."], [125, "Choose how to pay", "The premium in 3, 6, 9 or 12 months, with the total alongside."]]],
+    ["Optional policies", [[98, "Optional policies", "Parental, parent-in-law and sibling policies, each listing whom it covers."], [97, "Parental policy added", "The parental policy turned on, with one shared sum insured for the parents."]]],
+    ["Flex benefits", [[99, "Standalone flex", "Critical illness cover added for a chosen member."]]],
+    ["Review", [[127, "Sum insured details", "Every member, policy, cover and premium, before submitting."]]]];
+  const LS = [["A rule belongs at the decision it governs.", "So the lock-in moved from a login pop-up to its own confirmation, before any cover is chosen."],
+    ["Price is part of the choice.", "So cover, top-up and premium sit in one panel, and the running total stays on screen."],
+    ["Show limits before they’re hit.", "So only covered relations are offered, with a live count against the member limit."],
+    ["Variation is a setting, not a screen.", "So one set of steps serves 72 client companies; differences, like flex needing a top-up, are configured."]];
+
+  /* ---------- render ---------- */
+  $(".journey").innerHTML = JSTEPS.map((t, i) => `${i ? '<li class="sep" aria-hidden="true"></li>' : ""}<li class="chip${i ? " ghost" : ""}">${pad(i + 1)} · ${t}</li>`).join("");
+  $("#issues").innerHTML = PINS.map((p, i) => `<button type="button" data-pin="${i}" aria-pressed="false"><span>${i + 1}</span>${esc(p[2])}<em>→ D${p[3]}</em></button>`).join("");
+  $(".scope .frame").insertAdjacentHTML("beforeend", PINS.map((p, i) => `<button type="button" class="scope-pin" data-pin="${i}" aria-pressed="false" aria-label="Issue ${i + 1}: ${esc(p[2])}" style="left:${p[0]}%;top:${p[1]}%">${i + 1}</button>`).join(""));
+  $("#finds").innerHTML = F.map((f, i) => `<article class="find" id="f${i + 1}" style="--i:${i}" data-rv>
+      <div class="find-t"><div class="find-tags"><span class="chip ember">F${i + 1}</span><span class="chip ghost">Original portal</span></div><h3>${f.h}</h3>
+        <dl><div><dt>What was happening</dt><dd>${f.o}</dd></div><div><dt>Why it mattered</dt><dd>${f.m}</dd></div><div><dt>Led to</dt><dd><a class="led" href="#decisions" data-dec="${f.d - 1}">Decision D${f.d} ${arrow.replace('<svg', '<svg width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:1.8"')}</a></dd></div></dl></div>
+      <figure class="frame"><img src="${f.e}" alt="${esc(f.a)}" width="1600" height="1000" loading="lazy"></figure></article>`).join("");
+  $("#proc").innerHTML = PROC.map((p, i) => `<li data-rv style="--d:${i * .06}s"><span class="n">${pad(i + 1)}</span><div><h3>${p[0]}</h3><p>${p[1]}</p></div><p class="d">${p[2]}</p><a class="btn go" href="${p[3]}">${p[4]} <span class="o">${arrow}</span></a></li>`).join("");
+  $("#reqs").innerHTML = REQ.map((r, i) => `<li data-q="${i}" tabindex="0" data-rv style="--d:${i * .06}s"><span class="n">${i + 1}</span><b>${r[0]}</b><p>${r[1]}</p><span class="chip ghost">${r[2]}</span></li>`).join("");
+  $("#decTabs").innerHTML = D.map((d, i) => `<button type="button" role="tab" id="dt${i}" aria-controls="dp${i}" aria-selected="${!i}" tabindex="${i ? -1 : 0}"><small>${d.f} →</small> D${i + 1} · ${d.k}</button>`).join("");
+  $("#decPanels").innerHTML = D.map((d, i) => `<div class="dec" role="tabpanel" id="dp${i}" aria-labelledby="dt${i}"${i ? " hidden" : ""}>
+      <div><span class="chip ${d.cross ? "ghost" : "ember"}">${d.cross ? "Cross-cutting · supports F1–F3" : "Answers " + d.f}</span><h3 id="d${i + 1}">${d.h}</h3>
+        <dl><div><dt>${d.cross ? "Requirement" : "Finding " + d.f}</dt><dd>${d.cross ? d.req : F[+d.f[1] - 1].o}</dd></div><div><dt>Policy rule</dt><dd>${d.rule}</dd></div><div><dt>Decision</dt><dd>${d.d}</dd></div><div><dt>Why</dt><dd>${d.w}</dd></div></dl>
+        ${d.x ? `<p class="extra">${d.x}</p>` : ""}</div>
+      <figure><div class="cmp" style="--p:50%"><img src="${d.o[0]}" alt="${esc(d.o[1])}" width="1600" height="1000" loading="lazy"><img class="after" src="${d.n[0]}" alt="${esc(d.n[1])}" width="1600" height="1000" loading="lazy">
+        <span class="chip lb l">Original</span><span class="chip ember lb r">Redesign</span><span class="bar" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare original and redesign: more of the redesign to the right"></div>
+        <figcaption class="cmp-caps"><span><b style="color:var(--fog)">Original.</b> ${d.o[2]}</span><span><b style="color:var(--fog)">Redesign.</b> ${d.n[2]}</span></figcaption></figure></div>`).join("");
+  const SQ = HS.flatMap((g, s) => g[1].map((x, k) => ({ n: x[0], t: x[1], d: x[2], s, k, m: g[1].length })));
+  $("#stages").innerHTML = HS.map((g, i) => `<button type="button" data-st="${i}"><small>${pad(i + 1)}</small>${g[0]}</button>`).join("");
+  $("#thumbs").innerHTML = SQ.map((q, i) => `<button type="button" data-i="${i}" aria-label="Screen ${i + 1}: ${esc(q.t)}"><img src="img/sc-${q.n}.jpg" alt="" loading="lazy"></button>`).join("");
+  $("#dots").innerHTML = Array.from({ length: 68 }, (_, i) => `<i${i < 65 ? "" : ' class="off"'}></i>`).join("");
+  $("#lessons").innerHTML = LS.map((l, i) => `<li data-rv style="--d:${(i % 2) * .08}s"><span class="n">${pad(i + 1)}</span><div><h3>${l[0]}</h3><p>${l[1]}</p></div></li>`).join("");
+
+  /* ---------- reveal and counters ---------- */
+  const once = (els, fn, opt) => { if (!("IntersectionObserver" in window)) { els.forEach(fn); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fn(e.target); io.unobserve(e.target); } }), opt); els.forEach(el => io.observe(el)); };
+  once($$("[data-rv]"), el => el.classList.add("in"), { rootMargin: "0px 0px -8% 0px" });
+  const fmt = (v, dec) => dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-IN");
+  once($$("[data-count]"), el => { if (reduce) return; const v = +el.dataset.count, dec = +el.dataset.dec || 0, t0 = performance.now(), T = 1400;
+    const tick = t => { const k = Math.min(1, (t - t0) / T), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(v * e, dec); if (k < 1) requestAnimationFrame(tick); else el.textContent = fmt(v, dec); }; requestAnimationFrame(tick); }, { threshold: .6 });
+
+  /* ---------- contents overlay, current chapter, reading progress ---------- */
+  const secs = $$("main [data-ch]"), btn = $(".toc-btn"), toc = $("#toc"), list = $("#tocList"), cur = $(".toc-cur"), ring = $(".ring .fg");
+  list.innerHTML = secs.map((s, i) => `<li><a href="#${s.id}"><small>${pad(i + 1)}</small>${s.dataset.ch}<span class="go">→</span></a></li>`).join("");
+  const links = $$("a", list);
+  const open = on => { toc.hidden = !on; btn.setAttribute("aria-expanded", on); document.documentElement.classList.toggle("toc-open", on); if (on) (links.find(a => a.hasAttribute("aria-current")) || links[0]).focus(); };
+  btn.addEventListener("click", () => open(toc.hidden));
+  list.addEventListener("click", e => { if (e.target.closest("a")) open(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !toc.hidden) { open(false); btn.focus(); } });
+  toc.addEventListener("keydown", e => { if (e.key !== "Tab") return; const f = [...links, btn], a = document.activeElement; if (e.shiftKey && a === links[0]) { e.preventDefault(); btn.focus(); } });
+  const setCur = i => { cur.innerHTML = `<b>${pad(i + 1)}</b><span>${secs[i].dataset.ch}</span>`; btn.querySelector(".vh").textContent = `Contents. Now reading ${pad(i + 1)}, ${secs[i].dataset.ch}`; links.forEach((a, k) => k === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); };
+  let curI = -1, q = 0;
+  const onScroll = () => { q = 0; const y = innerHeight * .35; let i = 0; secs.forEach((s, k) => { if (s.getBoundingClientRect().top <= y) i = k; }); if (i !== curI) { curI = i; setCur(i); }
+    const max = document.documentElement.scrollHeight - innerHeight; ring.style.strokeDashoffset = 100 - (max > 0 ? scrollY / max * 100 : 0);
+    const sh = $(".showcase .frame"); if (sh && !reduce) { const r = sh.getBoundingClientRect(), k = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * .9))); sh.style.setProperty("--sc", (.94 + .06 * k).toFixed(4)); } };
+  addEventListener("scroll", () => { if (!q) q = requestAnimationFrame(onScroll); }, { passive: true }); addEventListener("resize", onScroll); onScroll();
+
+  /* ---------- original portal: step to each issue ---------- */
+  const scope = $("#scope"), frame = $(".frame", scope), simg = $(".scope-img", scope), hl = $(".scope-hl", scope), reset = $(".scope-reset", scope);
+  const pinBtns = $$("[data-pin]");
+  const focusPin = i => {
+    pinBtns.forEach(b => b.setAttribute("aria-pressed", +b.dataset.pin === i));
+    if (i < 0) { scope.classList.remove("focus"); simg.style.transform = ""; reset.hidden = true; return; }
+    const r = PINS[i][4], H = simg.offsetHeight, fh = frame.offsetHeight, top = r[1] / 100 * H, h = r[3] / 100 * H;
+    const ty = Math.max(-(H - fh), Math.min(0, -(top + h / 2 - fh / 2)));
+    simg.style.transform = `translateY(${ty}px)`;
+    Object.assign(hl.style, { left: r[0] + "%", width: r[2] + "%", top: (top + ty) + "px", height: Math.min(h, fh - 8) + "px" });
+    $$(".scope-pin", scope).forEach((p, k) => p.style.top = (PINS[k][1] / 100 * H + ty) + "px");
+    scope.classList.add("focus"); reset.hidden = false; };
+  const placePins = () => { const H = simg.offsetHeight; $$(".scope-pin", scope).forEach((p, k) => p.style.top = (PINS[k][1] / 100 * H) + "px"); };
+  simg.complete ? placePins() : simg.addEventListener("load", placePins); addEventListener("resize", () => { const on = pinBtns.find(b => b.getAttribute("aria-pressed") === "true"); on ? focusPin(+on.dataset.pin) : placePins(); });
+  pinBtns.forEach(b => b.addEventListener("click", () => { const i = +b.dataset.pin; focusPin(b.getAttribute("aria-pressed") === "true" ? -1 : i); }));
+  reset.addEventListener("click", () => { focusPin(-1); placePins(); });
+
+  /* ---------- requirements: row ↔ diagram ---------- */
+  const sys = $("#sys"), nodes = $$(".node", sys), rows = $$("#reqs li");
+  const hot = i => { nodes.forEach(n => n.classList.toggle("hot", +n.dataset.q === i)); rows.forEach((r, k) => r.classList.toggle("hot", k === i)); sys.classList.toggle("focus", i !== null); };
+  [...nodes, ...rows].forEach(el => { const i = +el.dataset.q; el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hot(i); }); el.addEventListener("pointerleave", () => hot(null)); el.addEventListener("focus", () => hot(i)); el.addEventListener("blur", () => hot(null)); });
+
+  /* ---------- decisions: tabs and comparisons ---------- */
+  const tabs = $$("#decTabs [role=tab]"), panels = $$("#decPanels [role=tabpanel]");
+  const sel = (i, focus) => { tabs.forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; }); if (focus) tabs[i].focus(); };
+  tabs.forEach((t, i) => { t.addEventListener("click", () => sel(i)); t.addEventListener("keydown", e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); sel((i + k + tabs.length) % tabs.length, true); } if (e.key === "Home") { e.preventDefault(); sel(0, true); } if (e.key === "End") { e.preventDefault(); sel(tabs.length - 1, true); } }); });
+  $$("[data-dec]").forEach(a => a.addEventListener("click", () => sel(+a.dataset.dec)));
+  $$(".cmp").forEach(c => { const r = $("input", c), set = v => { c.style.setProperty("--p", v + "%"); r.value = v; };
+    r.addEventListener("input", () => set(r.value));
+    c.addEventListener("pointerdown", e => { if (e.pointerType === "touch") return; const mv = ev => { const b = c.getBoundingClientRect(); set(Math.round(Math.max(0, Math.min(100, (ev.clientX - b.left) / b.width * 100)))); }; mv(e); c.setPointerCapture(e.pointerId);
+      const up = () => { c.removeEventListener("pointermove", mv); c.removeEventListener("pointerup", up); }; c.addEventListener("pointermove", mv); c.addEventListener("pointerup", up); }); });
+
+  /* ---------- every screen: one window, stage rail, thumbnails; tall screens pan when the viewer is on screen ---------- */
+  const view = $("#scrView"), vimg = $("#scrImg"), hint = $("#scrHint"), prog = $("#scrProg"), playB = $("#scrPlay");
+  const stBtns = $$("#stages button"), thBtns = $$("#thumbs button");
+  SQ.forEach(q => { const im = new Image(); im.src = `img/sc-${q.n}.jpg`; });
+  let ci = -1, playing = !reduce, onScreen = false, hover = false, raf2 = 0, hold = 0, lastT = 0, bottomAt = 0;
+  const setPlay = on => { playing = on; playB.setAttribute("aria-pressed", String(!on)); $("span", playB).textContent = on ? "Pause" : "Play"; };
+  if (reduce) setPlay(false);
+  const progUpd = () => { const max = view.scrollHeight - view.clientHeight; const vis = view.clientHeight / view.scrollHeight;
+    prog.style.setProperty("--h", Math.min(100, vis * 100) + "%"); prog.style.setProperty("--y", (max > 0 ? view.scrollTop / max * (1 - vis) / vis * 100 : 0) + "%");
+    prog.parentElement.style.opacity = max > 4 ? 1 : 0; hint.classList.toggle("off", max <= 4 || view.scrollTop > 40); };
+  const show = (i, user) => {
+    i = (i + SQ.length) % SQ.length; if (i === ci) return; ci = i; const q = SQ[i];
+    vimg.classList.add("out");
+    setTimeout(() => { vimg.src = `img/sc-${q.n}.jpg`; vimg.alt = `Design file screen, ${HS[q.s][0]}: ${q.t}`; view.scrollTop = 0; vimg.classList.remove("out"); hold = performance.now() + 1400; bottomAt = 0; progUpd(); }, user ? 180 : 260);
+    $("#scrT").textContent = q.t; $("#scrD").textContent = q.d; $("#scrUrl").textContent = HS[q.s][0];
+    $("#scrK").innerHTML = `<span class="chip ember">Stage ${pad(q.s + 1)}</span><span class="chip ghost">${HS[q.s][0]}</span>${q.m > 1 ? `<span class="chip ghost">${q.k + 1} of ${q.m}</span>` : ""}`;
+    $("#scrN").textContent = pad(i + 1); $("#scrM").textContent = pad(SQ.length); $("#scrOpen").href = `img/sc-${q.n}.jpg`;
+    stBtns.forEach((b, k) => { b.classList.toggle("done", k < q.s); k === q.s ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"); });
+    thBtns.forEach((b, k) => k === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+    const tb = thBtns[i]; if (tb && tb.parentElement.scrollWidth > tb.parentElement.clientWidth) tb.parentElement.scrollTo({ left: tb.offsetLeft - 16, behavior: reduce ? "auto" : "smooth" });
+  };
+  /* pan: ~70 px/s down the screen, a short hold at the bottom, then the next screen */
+  const pan = t => { raf2 = requestAnimationFrame(pan); const dt = Math.min(64, t - (lastT || t)); lastT = t;
+    if (!playing || !onScreen || hover || t < hold) return;
+    const max = view.scrollHeight - view.clientHeight;
+    if (view.scrollTop < max - 1) { view.scrollTop = Math.min(max, view.scrollTop + dt * .07); progUpd(); }
+    else if (!bottomAt) bottomAt = t; };
+  /* advance after the hold at the bottom */
+  setInterval(() => { if (!playing || !onScreen || hover || !bottomAt) return; if (performance.now() - bottomAt > 2400) show(ci + 1); }, 400);
+  if (!reduce) raf2 = requestAnimationFrame(pan);
+  const stopUser = () => { if (playing) setPlay(false); };
+  view.addEventListener("wheel", stopUser, { passive: true }); view.addEventListener("touchstart", stopUser, { passive: true });
+  view.addEventListener("keydown", e => { if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"].includes(e.key)) stopUser(); });
+  view.addEventListener("scroll", progUpd, { passive: true });
+  const win = $(".win"); win.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hover = true; }); win.addEventListener("pointerleave", () => hover = false);
+  playB.addEventListener("click", () => { setPlay(!playing); if (playing) { hold = performance.now() + 400; bottomAt = 0; } });
+  $("#scrPrev").addEventListener("click", () => { stopUser(); show(ci - 1, 1); }); $("#scrNext").addEventListener("click", () => { stopUser(); show(ci + 1, 1); });
+  stBtns.forEach((b, k) => b.addEventListener("click", () => { stopUser(); show(SQ.findIndex(q => q.s === k), 1); }));
+  thBtns.forEach((b, k) => b.addEventListener("click", () => { stopUser(); show(k, 1); }));
+  $("#scr").addEventListener("keydown", e => { if (e.target.closest(".win-view")) return; if (e.key === "ArrowRight") { stopUser(); show(ci + 1, 1); } if (e.key === "ArrowLeft") { stopUser(); show(ci - 1, 1); } });
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => { onScreen = e.isIntersecting; if (onScreen) hold = Math.max(hold, performance.now() + 900); }), { threshold: .55 }).observe(win); else onScreen = true;
+  vimg.addEventListener("load", progUpd); addEventListener("resize", progUpd);
+  show(0, 1);
+})();
+</script>
+</body>
+</html>

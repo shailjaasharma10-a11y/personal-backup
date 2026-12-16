@@ -1,0 +1,2 @@
+const o=[];document.querySelectorAll('main *').forEach(e=>{const s=getComputedStyle(e);const r=e.getBoundingClientRect();if(r.width<120||r.height<40)return;if(s.backgroundColor==='rgb(238, 243, 232)'||/238, 243, 232|234, 245, 238|232, 244, 236/.test(s.backgroundImage+s.backgroundColor)){let p=e,path=[];for(let i=0;i<3&&p;i++,p=p.parentElement)path.push((p.className.toString()||p.tagName).split(' ')[0]);o.push(path.join(' < ')+' bg='+s.backgroundColor)}});
+return o.join('\n')||'none';

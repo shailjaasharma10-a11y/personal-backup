@@ -1,0 +1,614 @@
+<title>Utilisation Redesign</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky project-meta rail beside one reading column; mock benefit UI pieces act as the figures */
+:root {
+  --bg: #f3f5f2;
+  --surface: #ffffff;
+  --fg: #16201c;
+  --muted: #56645e;
+  --line: #d6ddd8;
+  --accent: #1d6b57;
+  --accent-soft: #e0eee8;
+  --warn: #9a6410;
+  --warn-soft: #f6ead4;
+  --stop: #a3352b;
+  --stop-soft: #f7e1de;
+  --info: #3a5a9a;
+  --info-soft: #e2e8f5;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111715; --surface: #18201d; --fg: #e6ece8; --muted: #9aa8a1; --line: #2c3833;
+    --accent: #6cc4a6; --accent-soft: #1d332b; --warn: #e2b064; --warn-soft: #362a16;
+    --stop: #ec8a7f; --stop-soft: #3a1f1c; --info: #9fb6ea; --info-soft: #1f2840;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111715; --surface: #18201d; --fg: #e6ece8; --muted: #9aa8a1; --line: #2c3833;
+  --accent: #6cc4a6; --accent-soft: #1d332b; --warn: #e2b064; --warn-soft: #362a16;
+  --stop: #ec8a7f; --stop-soft: #3a1f1c; --info: #9fb6ea; --info-soft: #1f2840;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--body); font-size: 1.125rem; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.12; margin: 0; letter-spacing: -0.015em; }
+p { margin: 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Hero ---------- */
+.hero { max-width: 1120px; margin: 0 auto; padding-block: 72px 56px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; border-bottom: 1px solid var(--line); }
+.hero h1 { font-size: clamp(2.3rem, 5.2vw, 4rem); font-weight: 800; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .sub { margin-top: 20px; color: var(--muted); font-size: 1.2rem; max-width: 34ch; }
+.hero .kicker { margin-bottom: 20px; }
+
+/* Specimen: a benefit row, the unit this whole project is about */
+.specimen { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: grid; gap: 14px; box-shadow: 0 18px 40px -28px rgba(20, 40, 30, 0.45); }
+.specimen-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.specimen-head strong { font-family: var(--display); font-size: 1.05rem; }
+.brow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding-block: 12px; border-top: 1px solid var(--line); }
+.brow:first-of-type { border-top: 0; }
+.brow .name { font-family: var(--display); font-weight: 500; font-size: 1rem; }
+.brow .amt { font-family: var(--mono); font-size: 0.86rem; text-align: right; }
+.brow .amt span { color: var(--muted); }
+.bar { grid-column: 1 / -1; height: 5px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; white-space: nowrap; justify-self: start; }
+.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.chip.ok { background: var(--accent-soft); color: var(--accent); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.stop { background: var(--stop-soft); color: var(--stop); }
+.chip.info { background: var(--info-soft); color: var(--info); }
+.specimen .foot { font-size: 0.8rem; color: var(--muted); font-family: var(--mono); }
+
+/* ---------- Page body ---------- */
+.page { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; padding-block: 56px 96px; }
+.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 32px); align-self: start; display: grid; gap: 22px; }
+.rail dl { margin: 0; display: grid; gap: 16px; }
+.rail dd { margin: 4px 0 0; font-family: var(--display); font-size: 0.98rem; line-height: 1.4; }
+.rail dd.todo { color: var(--warn); font-family: var(--mono); font-size: 0.8rem; }
+.toc { display: grid; gap: 2px; border-top: 1px solid var(--line); padding-top: 18px; }
+.toc a { text-decoration: none; color: var(--muted); font-family: var(--display); font-size: 0.88rem; padding: 4px 0; display: grid; grid-template-columns: 28px 1fr; }
+.toc a:hover { color: var(--fg); }
+.toc a span { font-family: var(--mono); font-size: 0.72rem; padding-top: 3px; }
+
+main { min-width: 0; display: grid; gap: 88px; }
+section { display: grid; gap: 22px; max-width: 680px; scroll-margin-top: 24px; }
+section.wide { max-width: none; }
+section.wide > .prose { max-width: 680px; display: grid; gap: 22px; }
+.sec-head { display: grid; gap: 10px; }
+.sec-head .label { color: var(--accent); }
+section h2 { font-size: clamp(1.6rem, 3vw, 2.15rem); font-weight: 700; }
+section h3 { font-size: 1.25rem; font-weight: 700; }
+.pull { font-family: var(--display); font-size: clamp(1.25rem, 2.4vw, 1.55rem); font-weight: 500; line-height: 1.35; border-left: 3px solid var(--accent); padding-left: 20px; }
+.quiet { color: var(--muted); font-style: italic; }
+.note { font-size: 0.95rem; background: var(--warn-soft); border-radius: 10px; padding: 14px 16px; display: grid; gap: 4px; }
+.note .label { color: var(--warn); }
+
+/* Observation list (section 02) */
+.obs { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.obs > div { display: grid; gap: 6px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+
+/* Challenges */
+.challenges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: none; }
+.challenge { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 10px; align-content: start; }
+.challenge h3 { font-size: 1.08rem; }
+.challenge p { font-size: 0.98rem; color: var(--muted); }
+
+/* Three questions */
+.questions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+.questions > div { padding: 20px; display: grid; gap: 8px; align-content: start; border-left: 1px solid var(--line); }
+.questions > div:first-child { border-left: 0; }
+.questions strong { font-family: var(--display); font-size: 1.15rem; }
+.questions p { font-size: 0.95rem; color: var(--muted); }
+
+/* Decisions */
+.decision { display: grid; gap: 18px; padding-top: 28px; border-top: 1px solid var(--line); }
+.decision:first-of-type { border-top: 0; padding-top: 0; }
+.decision .why { background: var(--accent-soft); border-radius: 10px; padding: 14px 16px; font-size: 1rem; }
+.decision .why b { font-family: var(--display); color: var(--accent); }
+
+/* Placeholder figure for screens to drop in */
+.figure { border: 1.5px dashed var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 16px; background: color-mix(in srgb, var(--surface) 55%, transparent); }
+.phones { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+.phone { width: 150px; max-width: 42%; aspect-ratio: 9 / 18; border: 1.5px solid var(--line); border-radius: 22px; background: var(--surface); display: grid; place-items: center; text-align: center; padding: 10px; }
+.phone span { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); }
+.figure figcaption { font-size: 0.88rem; color: var(--muted); text-align: center; }
+
+/* Usage summary mock (decision 03) */
+.usage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 10px; align-content: start; }
+.panel h4 { margin: 0; font-family: var(--display); font-size: 1rem; }
+.panel ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 0.94rem; }
+.panel li { display: grid; grid-template-columns: 18px 1fr; gap: 6px; }
+.panel li::before { content: "✓"; color: var(--accent); font-family: var(--mono); }
+.panel li.x::before { content: "✕"; color: var(--stop); }
+.panel li.clock::before { content: "◷"; color: var(--warn); }
+.ledger { display: grid; gap: 6px; font-family: var(--mono); font-size: 0.85rem; }
+.ledger div { display: flex; justify-content: space-between; gap: 12px; }
+.ledger .total { border-top: 1px solid var(--line); padding-top: 8px; font-weight: 500; color: var(--fg); }
+.ledger div span:first-child { color: var(--muted); }
+
+/* State explorer (decision 04) */
+.states { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 18px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tabs button { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.statecard { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.banner { padding: 12px 16px; font-size: 0.94rem; display: grid; gap: 2px; }
+.banner b { font-family: var(--display); }
+.banner.ok { background: var(--accent-soft); color: var(--accent); }
+.banner.warn { background: var(--warn-soft); color: var(--warn); }
+.banner.stop { background: var(--stop-soft); color: var(--stop); }
+.banner.info { background: var(--info-soft); color: var(--info); }
+.statebody { padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.statebody .name { font-family: var(--display); font-weight: 500; }
+.statebody .amt { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
+.btn { font-family: var(--display); font-weight: 700; font-size: 0.92rem; padding: 10px 18px; border-radius: 10px; border: 0; background: var(--accent); color: var(--surface); }
+.btn.alt { background: transparent; color: var(--fg); border: 1.5px solid var(--fg); }
+.btn.none { background: var(--line); color: var(--muted); }
+.states .caption { font-size: 0.84rem; color: var(--muted); font-family: var(--mono); }
+
+/* Config diagram (section 06) */
+.layers { display: grid; gap: 8px; }
+.layer { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 16px; border-radius: 12px; }
+.layer.fixed { background: var(--fg); color: var(--bg); }
+.layer.fixed .label { color: color-mix(in srgb, var(--bg) 70%, transparent); }
+.layer.vary { border: 1.5px dashed var(--accent); background: var(--accent-soft); }
+.layer.vary .label { color: var(--accent); }
+.layer p { font-size: 0.95rem; }
+
+/* Journey */
+.journey { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: step; position: relative; }
+.step { padding: 0 14px 0 0; display: grid; gap: 8px; align-content: start; position: relative; }
+.step .dot { display: flex; align-items: center; gap: 0; }
+.step .dot b { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--accent); display: grid; place-items: center; font-family: var(--mono); font-size: 0.8rem; color: var(--accent); background: var(--bg); flex: none; }
+.step .dot i { flex: 1; height: 2px; background: var(--accent); opacity: 0.35; }
+.step:last-child .dot i { display: none; }
+.step strong { font-family: var(--display); font-size: 1.1rem; }
+.step p { font-size: 0.94rem; color: var(--muted); }
+
+/* Comparison table */
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: 0.98rem; min-width: 520px; }
+th, td { text-align: left; padding: 14px 18px; vertical-align: top; border-top: 1px solid var(--line); }
+thead th { border-top: 0; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+td:last-child { color: var(--fg); }
+td:first-child { color: var(--muted); }
+td:last-child::before { content: "→ "; color: var(--accent); font-family: var(--mono); }
+
+/* Metrics */
+.metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.metric { border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 6px; align-content: start; }
+.metric strong { font-family: var(--display); }
+.metric p { font-size: 0.94rem; color: var(--muted); }
+.metric .label { color: var(--warn); }
+
+/* Takeaway */
+.takeaway { background: var(--fg); color: var(--bg); border-radius: 20px; padding: clamp(28px, 5vw, 52px); display: grid; gap: 18px; max-width: none; }
+.takeaway .label { color: color-mix(in srgb, var(--bg) 65%, transparent); }
+.takeaway p.big { font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 3.2vw, 2.3rem); line-height: 1.2; text-wrap: balance; }
+.takeaway p.small { color: color-mix(in srgb, var(--bg) 75%, transparent); }
+
+/* PRD references, rule lines, unlock timeline */
+.src { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
+.statecard .rule { border-top: 1px solid var(--line); padding: 12px 16px; font-size: 0.9rem; color: var(--muted); display: grid; gap: 4px; }
+.statecard.dim .statebody .name, .statecard.dim .statebody .amt { opacity: 0.55; }
+.sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 18px 18px 12px 12px; padding: 10px 18px 18px; display: grid; gap: 12px; }
+.sheet .grab { width: 40px; height: 4px; border-radius: 2px; background: var(--line); justify-self: center; }
+.sheet .blk { display: grid; gap: 4px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 0.93rem; }
+.sheet .blk:first-of-type { border-top: 0; padding-top: 0; }
+.sheet .order { font-family: var(--mono); font-size: 0.68rem; color: var(--accent); }
+.sheet .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+.timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.tl { display: grid; gap: 6px; align-content: start; padding-right: 12px; }
+.tl .dot { display: flex; align-items: center; }
+.tl .dot b { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); flex: none; }
+.tl .dot i { flex: 1; height: 2px; background: var(--accent); opacity: 0.35; }
+.tl:last-child .dot i { display: none; }
+.tl strong { font-family: var(--display); font-size: 1rem; }
+.tl p { font-size: 0.9rem; color: var(--muted); }
+.locks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.statetable td:last-child::before { content: none; }
+.statetable td:first-child { color: var(--fg); white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .timeline { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+  .tl .dot i { display: none; }
+  .locks { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 48px 40px; }
+  .page { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 40px 72px; }
+  .rail { position: static; }
+  .toc { display: none; }
+  .rail dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .challenges, .questions { grid-template-columns: minmax(0, 1fr); }
+  .questions > div { border-left: 0; border-top: 1px solid var(--line); }
+  .questions > div:first-child { border-top: 0; }
+  .journey { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .step .dot i { display: none; }
+  main { gap: 64px; }
+}
+@media (max-width: 600px) {
+  body { font-size: 1.05rem; }
+  .usage, .metrics { grid-template-columns: minmax(0, 1fr); }
+  .layer { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .rail dl { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar i { animation: fill 1.1s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes fill { from { width: 0; } }
+}
+</style>
+
+<header class="hero">
+  <div>
+    <p class="label kicker">Case study · Bajaj Finserv Health · Utilisation</p>
+    <h1>Making health benefits easier to understand, and <em>easier to use</em></h1>
+    <p class="sub">Redesigning My Plans and the Benefits Summary around one plan, one member and one clear next step.</p>
+  </div>
+  <div class="specimen" aria-label="Illustrative benefit rows">
+    <div class="specimen-head"><strong>Policy benefits for Priya</strong><span class="label">Illustrative</span></div>
+    <div class="brow">
+      <span class="name">Doctor consultation</span><span class="amt num">₹1,800 <span>/ ₹3,000</span></span>
+      <span class="bar"><i style="width:60%"></i></span>
+      <span class="chip ok">Available</span>
+    </div>
+    <div class="brow">
+      <span class="name">Lab &amp; radiology</span><span class="amt num">₹0 <span>/ ₹2,000</span></span>
+      <span class="bar"><i style="width:0%"></i></span>
+      <span class="chip warn">Exhausted · Pay &amp; Book</span>
+    </div>
+    <div class="brow">
+      <span class="name">Physiotherapy</span><span class="amt num">₹5,000 <span>locked</span></span>
+      <span class="bar"><i style="width:0%"></i></span>
+      <span class="chip info">Locked · Upload documents</span>
+    </div>
+    <p class="foot">A balance is one answer. The state beside it is the other.</p>
+  </div>
+</header>
+
+<div class="page">
+  <aside class="rail">
+    <dl>
+      <div><dt class="label">My role</dt><dd>UX / Product Design</dd></div>
+      <div><dt class="label">Product</dt><dd>New My Plans page, Benefits Summary</dd></div>
+      <div><dt class="label">Context</dt><dd>OPD benefits and partner products</dd></div>
+      <div><dt class="label">Platform</dt><dd>Mobile-first PWA, partner apps</dd></div>
+      <div><dt class="label">Duration</dt><dd class="todo">[Add duration]</dd></div>
+      <div><dt class="label">Scope</dt><dd>Information architecture, plan and member handling, benefit states, benefit details, unlock journey, Pay &amp; Book entry points</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Sections">
+      <a href="#problem"><span>01</span>The problem</a>
+      <a href="#audit"><span>02</span>The existing experience</a>
+      <a href="#rules"><span>03</span>Rules behind benefits</a>
+      <a href="#direction"><span>04</span>Direction</a>
+      <a href="#decisions"><span>05</span>Design decisions</a>
+      <a href="#config"><span>06</span>Many configurations</a>
+      <a href="#journey"><span>07</span>End-to-end journey</a>
+      <a href="#outcomes"><span>08</span>What changed</a>
+      <a href="#learned"><span>09</span>What I learned</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section id="problem">
+      <div class="sec-head"><span class="label">01 · The problem</span>
+        <h2>The benefits were there. Finding your way through them was the challenge.</h2></div>
+      <p>Your employer provides health benefits. Your plan might cover doctor consultations, lab tests, preventive checkups, fitness programmes and wellness services. Your family may be covered too.</p>
+      <p>But having access to a benefit and knowing how to use it are two different things. Which plan am I looking at? Which benefits does it include, and for which family member? How much is left? What happens when a benefit is exhausted, expired, locked or the policy itself is paused?</p>
+      <p>The product brief set the goal plainly: a minimal, intuitive page that makes it easier to access, understand and use health benefits, with less cognitive load.</p>
+      <p class="pull">The challenge wasn't just to display benefits. It was to connect what a user was entitled to with what they could actually do next.</p>
+    </section>
+
+    <section id="audit">
+      <div class="sec-head"><span class="label">02 · The existing experience</span>
+        <h2>Before redesigning the interface, I looked at what the experience was asking users to navigate.</h2></div>
+      <p>The existing experience had the necessary building blocks: a health homepage, Plan Overview, a Coverages tab, a Usage Summary and service-booking journeys. Each served a different purpose.</p>
+      <div class="obs">
+        <div><h3>The homepage was doing a lot of jobs.</h3>
+          <p>It brought together quick actions, bookings, doctors, lab tests, promotional offers and health content. It worked as a broad health-services destination, but the policy-specific benefits experience was not the focus of the page.</p></div>
+        <div><h3>The Plan Overview showed benefits, but not the full picture.</h3>
+          <p>It listed benefits such as Master Wellness Benefits, Preventive Health Checkup, Ambulance Booking and Wellness Visits. Users could open individual benefits, but limits and conditions sat elsewhere.</p></div>
+        <div><h3>Balances and coverage lived on separate screens.</h3>
+          <p>The Usage Summary showed credits, vouchers and available amounts. What a benefit actually covered sat in a separate Coverages tab. The requirements for the new version merge the two into one Benefits Summary.</p></div>
+      </div>
+      <p>Benefits discovery, plan information and benefit utilisation were connected tasks, spread across different parts of the experience. <span class="quiet">The opportunity was to make those relationships easier to understand.</span></p>
+      <div class="note"><span class="label">Note on evidence</span>
+        <p>These observations come from the existing screens and the product requirements. Showing that users struggled with these tasks would need usability findings, customer feedback or analytics.</p></div>
+    </section>
+
+    <section id="rules" class="wide">
+      <div class="prose">
+        <div class="sec-head"><span class="label">03 · The rules behind benefits</span>
+          <h2>The complexity wasn't in the number of benefits. It was in the rules behind them.</h2></div>
+        <p>The product requirements made the complexity concrete. Whether a benefit can be used depends on the plan, the selected member, the wallet it draws from, its balance, its lock status and the state of the policy. Partners can also rebrand the page and decide which benefits sit in which section.</p>
+        <p>Three design challenges stood out.</p>
+      </div>
+      <div class="challenges">
+        <div class="challenge"><span class="label">Challenge 01</span><h3>The right benefit for the right person</h3>
+          <p>A user may hold several plans and cover several family members. The page opens on the primary member, but switching member has to change the visible benefits and travel with the user into the service page, where the wallet is actually used.</p></div>
+        <div class="challenge"><span class="label">Challenge 02</span><h3>Understanding what a benefit actually covers</h3>
+          <p>A balance doesn't explain fair-usage limits, inclusions, exclusions, co-pay, waiting periods or who is eligible. Some benefits have no balance at all. All of it had to fit without crowding the main list.</p></div>
+        <div class="challenge"><span class="label">Challenge 03</span><h3>Knowing what to do when a benefit can't be used normally</h3>
+          <p>Exhausted, expired, waiting period, paused, blocked and locked each have different rules. Some open Pay &amp; Book, some allow a claim, some need documents, and some stop everything.</p></div>
+      </div>
+    </section>
+
+    <section id="direction" class="wide">
+      <div class="prose">
+        <div class="sec-head"><span class="label">04 · Direction</span>
+          <h2>I shifted the experience towards the user's plan.</h2></div>
+        <p>Rather than treating Utilisation as another general health-services homepage, the redesign organised the experience around one plan and its benefits. The intention was to bring three questions closer together.</p>
+      </div>
+      <div class="questions">
+        <div><span class="label">What do I have?</span><strong>My plan</strong><p>The selected plan, its card details and the benefits it includes.</p></div>
+        <div><span class="label">Who can use it?</span><strong>Members</strong><p>Who the benefits are being shown for, and who is eligible for each.</p></div>
+        <div><span class="label">What can I do next?</span><strong>Actions</strong><p>Book, Pay &amp; Book, unlock, claim, or understand why not.</p></div>
+      </div>
+      <div class="prose"><p>This direction shaped the redesign across My Plans, the Benefits Summary, the unlock journey and the booking entry points.</p></div>
+    </section>
+
+    <section id="decisions">
+      <div class="sec-head"><span class="label">05 · Design decisions</span>
+        <h2>Making the design decisions</h2></div>
+
+      <article class="decision">
+        <span class="label">Decision 01</span>
+        <h3>Put the plan, and the person, first</h3>
+        <p>My Plans opens on the plan card: policy number, expiry date and a View Balance action that leads to the Benefits Summary. Users with one plan land on it directly. Users with several get a policy switch drawer at the top, so they always know which plan they are looking at.</p>
+        <p>Below the card, the member row defaults to the primary member. Choosing another member updates every section, and the heading changes to <em>Policy benefits for {Member name}</em>. That member is then passed to the service page, so a booking draws on the right person's wallet.</p>
+        <p>Quick actions are built from what the plan includes, such as Raise Claim and View Claims only when the plan has reimbursement. Users don't see shortcuts their plan can't support.</p>
+        <p class="why"><b>Why this matters:</b> the user starts from their own policy and their own family, not from a catalogue of every health service.</p>
+        <figure class="figure">
+          <div class="phones"><div class="phone"><span>Old health homepage</span></div><div class="phone"><span>Plan switch drawer</span></div><div class="phone"><span>New My Plans</span></div></div>
+          <figcaption>Add screens: old homepage, plan switch drawer, and the new My Plans with plan card, quick actions and member row.</figcaption>
+        </figure>
+      </article>
+
+      <article class="decision">
+        <span class="label">Decision 02</span>
+        <h3>Group benefits into sections that open one at a time</h3>
+        <p>Benefits sit in sections: Health, Wellness, Fitness, Pay &amp; Book, and Additional Benefits &amp; cross-sell. Health opens by default and the rest stay collapsed as accordions, so the first screen is short.</p>
+        <p>Placement is set per product, not hard-coded. One client can ask for the preventive health checkup under Wellness instead of Health, and both My Plans and the Benefits Summary follow. Benefit text and icons come from the CMS.</p>
+        <p>Where a benefit has sub-types, such as online consultation split into instant and scheduled tele-consults, tapping it opens a small drawer to pick one before moving on.</p>
+        <p class="why"><b>The principle:</b> one consistent way to browse benefits, without assuming every plan holds the same ones in the same place.</p>
+        <figure class="figure">
+          <div class="phones"><div class="phone"><span>Old Plan Overview</span></div><div class="phone"><span>Sections, Health expanded</span></div><div class="phone"><span>Consultation type drawer</span></div></div>
+          <figcaption>Add screens: old Plan Overview, new sectioned benefits, and the sub-type selection drawer.</figcaption>
+        </figure>
+      </article>
+
+      <article class="decision">
+        <span class="label">Decision 03</span>
+        <h3>Turn Usage Summary into a Benefits Summary</h3>
+        <p>The old Usage Summary and the Coverages tab become one page, renamed Benefits Summary. It lists every benefit, including those without a balance, which get the same descriptive text they have on My Plans. Real-time balances sit against each benefit. A Rewards section, showing earned and used health coins, appears only when the product includes rewards.</p>
+        <p>Tapping a benefit opens a bottom sheet. Its order is deliberate: fair-usage limits come first, above inclusions and exclusions, because they're most likely to change a decision. Any part the benefit doesn't have, such as co-pay or a waiting period, is hidden rather than shown empty.</p>
+        <div class="usage">
+          <div class="sheet" aria-label="Illustrative benefit bottom sheet">
+            <span class="grab"></span>
+            <div class="blk"><span class="label">Benefit detail · Illustrative</span><h4 style="margin:0;font-family:var(--display)">Doctor consultation</h4></div>
+            <div class="blk"><span class="order">1 · Members eligible</span>Self, Spouse, Child 1</div>
+            <div class="blk"><span class="order">2 · Balance</span><span class="num">₹1,800 of ₹3,000 left</span></div>
+            <div class="blk"><span class="order">3 · Fair usage</span>Up to 2 consultations a month</div>
+            <div class="blk"><span class="order">4 · Inclusions / exclusions</span>GP and specialist visits. Excludes cosmetic consultations.</div>
+            <div class="cta"><span class="btn">Utilize Now</span><span class="btn alt">OK, got it</span></div>
+          </div>
+          <div class="panel">
+            <span class="label">Co-pay breakdown · Illustrative</span>
+            <h4>Specialist consultation</h4>
+            <div class="ledger num">
+              <div><span>Consultation fee</span><span>₹800</span></div>
+              <div><span>Covered by plan (80%)</span><span>−₹640</span></div>
+              <div class="total"><span>You pay</span><span>₹160</span></div>
+            </div>
+            <p style="font-size:.9rem;color:var(--muted)">Shown only when the benefit carries a co-pay.</p>
+          </div>
+        </div>
+        <p><b>Utilize Now</b> closes the loop. It takes the user back to the right section of My Plans with that benefit highlighted. If the benefit differs between members, they're asked to pick one first. If nobody on the plan is eligible, the button is disabled with an explanation.</p>
+        <p class="why"><b>The principle:</b> show the essentials at summary level, give the detail at the moment of decision, and always offer a way back to action.</p>
+      </article>
+
+      <article class="decision">
+        <span class="label">Decision 04</span>
+        <h3>Give every benefit state its own message and its own way forward</h3>
+        <p>The requirements define seven situations a benefit or policy can be in, and they don't behave alike. A paused policy still allows Pay &amp; Book for all members. A blocked one stops everything, including claims. An expired one may still allow a reimbursement claim during the grace period. A greyed-out button can't express any of that.</p>
+        <p>Each state gets a status on the card, a specific message when tapped, and only the actions its rules allow.</p>
+        <div class="states">
+          <div class="tabs" role="tablist" aria-label="Benefit state">
+            <button role="tab" id="t-available" aria-selected="true" data-s="available">Available</button>
+            <button role="tab" id="t-exhausted" aria-selected="false" data-s="exhausted">Exhausted</button>
+            <button role="tab" id="t-expired" aria-selected="false" data-s="expired">Expired</button>
+            <button role="tab" id="t-waiting" aria-selected="false" data-s="waiting">Waiting period</button>
+            <button role="tab" id="t-paused" aria-selected="false" data-s="paused">Paused</button>
+            <button role="tab" id="t-blocked" aria-selected="false" data-s="blocked">Blocked</button>
+            <button role="tab" id="t-locked" aria-selected="false" data-s="locked">Locked</button>
+          </div>
+          <div class="statecard" id="sCard" role="tabpanel" aria-live="polite">
+            <div class="banner" id="sBanner"></div>
+            <div class="statebody">
+              <div><div class="name">Lab &amp; radiology</div><div class="amt num" id="sAmt"></div></div>
+              <span class="btn" id="sBtn"></span>
+            </div>
+            <div class="rule"><span class="label">Rule</span><span id="sRule"></span></div>
+          </div>
+          <p class="caption">Banner copy is illustrative. The rules are summarised from the product requirements.</p>
+        </div>
+        <p class="why"><b>The principle:</b> don't only say something is unavailable. Explain why, and offer the right next step when one exists.</p>
+        <figure class="figure">
+          <div class="phones"><div class="phone"><span>Blocked</span></div><div class="phone"><span>Paused</span></div><div class="phone"><span>Exhausted / Expired</span></div></div>
+          <figcaption>Add screens: blocked and paused banners, plus the exhausted and expired treatments.</figcaption>
+        </figure>
+      </article>
+
+      <article class="decision">
+        <span class="label">Decision 05</span>
+        <h3>Show locked benefits, and the way to unlock them</h3>
+        <p>Some benefits exist on the plan but only open after something happens. Hiding them would hide value the user is paying for. Instead they appear in their section, marked locked, with the amount they're worth, and tapping one explains exactly how to get it.</p>
+        <div class="locks">
+          <div class="challenge"><span class="label">Opt-in</span><h3>Buy to unlock</h3><p>Tapping opens the opt-in purchase flow.</p></div>
+          <div class="challenge"><span class="label">Document upload</span><h3>Prove to unlock</h3><p>A drawer shows what to upload, for example a discharge summary and invoice after hospitalisation, and the amount it unlocks.</p></div>
+          <div class="challenge"><span class="label">Trigger-based</span><h3>Wait for the trigger</h3><p>A drawer explains the event that makes the benefit available.</p></div>
+        </div>
+        <p>For document unlocks, the journey continues after submission:</p>
+        <div class="timeline">
+          <div class="tl"><div class="dot"><b></b><i></i></div><strong>Unlock</strong><p>See the criteria, amount and required documents.</p></div>
+          <div class="tl"><div class="dot"><b></b><i></i></div><strong>Upload</strong><p>Submit from the health vault. Re-upload is blocked while a case is under review.</p></div>
+          <div class="tl"><div class="dot"><b></b><i></i></div><strong>Track</strong><p>A confirmation and a timeline of milestones. Rejected or deficient cases can upload again.</p></div>
+          <div class="tl"><div class="dot"><b></b><i></i></div><strong>Use</strong><p>The benefit moves to the top of its section, marked new and Available.</p></div>
+        </div>
+        <p>Benefits that need the same document are unlocked together under one request, so the user uploads once and the whole group is approved or rejected as one.</p>
+        <p class="why"><b>The principle:</b> a benefit you can't use yet should still tell you how to use it.</p>
+        <figure class="figure">
+          <div class="phones"><div class="phone"><span>Locked benefit</span></div><div class="phone"><span>Unlock drawer</span></div><div class="phone"><span>Request timeline</span></div><div class="phone"><span>Unlocked</span></div></div>
+          <figcaption>Add screens: the unlock journey, if it was part of your scope.</figcaption>
+        </figure>
+      </article>
+
+      <article class="decision">
+        <span class="label">Decision 06</span>
+        <h3>Carry the context into the service journey</h3>
+        <p>The member chosen on My Plans travels into service pages: doctor consultations (in-clinic, tele and instant) and lab tests (DIY or prescription-based). The same applies to Pay &amp; Book, where the member selection drawer opens with the member already chosen on the page, and for some health checkups the user can book for a dependant or add someone not on the plan.</p>
+        <p>A well-designed overview still fails if the user has to pick the member again, or finds out at checkout that the benefit doesn't apply to them.</p>
+        <p class="why"><b>The principle:</b> preserve context between discovery and action, and check eligibility at the right point in the journey.</p>
+        <figure class="figure">
+          <div class="phones"><div class="phone"><span>My Plans</span></div><div class="phone"><span>Member selection</span></div><div class="phone"><span>Consult / lab option</span></div><div class="phone"><span>Booking</span></div></div>
+          <figcaption>Add screens: My Plans → member selection → consultation or lab option → booking.</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section id="config">
+      <div class="sec-head"><span class="label">06 · Constraint</span>
+        <h2>One experience, many policy configurations</h2></div>
+      <p>The page serves many partners and products at once. Each partner can apply its own colours and logo. Whether a user sees the new page or the old one is switched per product and partner, so both had to coexist during rollout. Benefits can draw from a single master wallet, a fungible wallet with vouchers, or an additive wallet capped at a sum insured, and a master-wallet-only plan drops the Health / Wellness headers entirely.</p>
+      <p>The direction was to hold structure steady and let content vary.</p>
+      <div class="layers">
+        <div class="layer fixed"><span class="label">Stays the same</span><p>Plan card, member row, section pattern, bottom sheet order, where state and actions appear</p></div>
+        <div class="layer vary"><span class="label">Varies by config</span><p>Branding, which benefits exist and in which section, wallet type, quick actions, Pay &amp; Book eligibility, cross-sell banners, how-to videos and FAQs</p></div>
+      </div>
+      <p class="pull">The interface must communicate a system of rules without forcing users to understand the system itself.</p>
+    </section>
+
+    <section id="journey" class="wide">
+      <div class="prose">
+        <div class="sec-head"><span class="label">07 · End to end</span>
+          <h2>Following the journey end to end</h2></div>
+        <p>The redesign makes the most sense as a connected journey rather than a collection of screens. Each step answers a different question.</p>
+      </div>
+      <div class="journey">
+        <div class="step"><div class="dot"><b>1</b><i></i></div><strong>Discover</strong><p>Pick the plan and member on My Plans, and find the benefit in its section.</p></div>
+        <div class="step"><div class="dot"><b>2</b><i></i></div><strong>Understand</strong><p>Check balance, fair usage, inclusions and co-pay in the Benefits Summary.</p></div>
+        <div class="step"><div class="dot"><b>3</b><i></i></div><strong>Check eligibility</strong><p>Confirm who is covered and what state the benefit is in.</p></div>
+        <div class="step"><div class="dot"><b>4</b><i></i></div><strong>Act</strong><p>Book, Pay &amp; Book, unlock or claim, with the member carried through.</p></div>
+      </div>
+      <figure class="figure">
+        <div class="phones"><div class="phone"><span>My Plans</span></div><div class="phone"><span>Benefits Summary</span></div><div class="phone"><span>Member eligibility</span></div><div class="phone"><span>Doctor booking</span></div></div>
+        <figcaption>Add screens: one annotated journey across the four steps.</figcaption>
+      </figure>
+    </section>
+
+    <section id="outcomes" class="wide">
+      <div class="prose">
+        <div class="sec-head"><span class="label">08 · Outcomes</span>
+          <h2>What changed, and what still needs to be measured</h2></div>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Earlier experience</th><th>Redesigned direction</th></tr></thead>
+          <tbody>
+            <tr><td>Broad health homepage with multiple content types</td><td>A plan-first My Plans page with plan switching and member selection</td></tr>
+            <tr><td>Benefits listed in the Plan Overview</td><td>Configurable sections, Health open by default, sub-type drawers</td></tr>
+            <tr><td>Usage Summary and Coverages on separate screens</td><td>One Benefits Summary with balances, fair usage, coverage and co-pay together</td></tr>
+            <tr><td>Unavailable benefits shown as greyed out</td><td>Seven defined states, each with its own message and allowed actions</td></tr>
+            <tr><td>Locked benefits with no visible path</td><td>Unlock drawer, document upload and request timeline</td></tr>
+            <tr><td>Member context could drop between screens</td><td>Selected member carried into service pages and Pay &amp; Book</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p>These are observable design changes, not proof of improved usability or business performance. To establish impact, I would measure or retrieve:</p>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span class="label">To measure</span><strong>Benefit discovery</strong><p>Whether users find the right benefit more quickly.</p></div>
+        <div class="metric"><span class="label">To measure</span><strong>Journey completion</strong><p>Whether more users go from a benefit, or from Utilize Now, to a completed booking.</p></div>
+        <div class="metric"><span class="label">To measure</span><strong>Eligibility errors</strong><p>Whether member and coverage mismatches at booking decrease.</p></div>
+        <div class="metric"><span class="label">To measure</span><strong>Pay &amp; Book uptake</strong><p>How many users with exhausted or expired benefits continue through Pay &amp; Book.</p></div>
+        <div class="metric"><span class="label">To measure</span><strong>Unlock completion</strong><p>How many locked benefits get unlocked, and how often uploads are rejected.</p></div>
+        <div class="metric"><span class="label">To measure</span><strong>Support demand</strong><p>Whether questions about balances, coverage or unavailable benefits decrease.</p></div>
+      </div>
+      <div class="prose"><p class="quiet">Actual results will be added only after verifying the relevant analytics, research or release data.</p></div>
+    </section>
+
+    <section id="learned">
+      <div class="sec-head"><span class="label">09 · Reflection</span>
+        <h2>What I learned</h2></div>
+      <p>Benefits UX is not just an information-display problem. The same benefit can mean different things depending on the plan, the member, the wallet, the balance and the state of the policy.</p>
+      <p>Showing more information is not automatically the answer. The challenge is showing the right information at the moment it helps someone decide what to do. The most important consideration was the relationship between <strong>understanding a benefit and being able to use it</strong>.</p>
+      <p>A benefits experience should not stop at telling someone what their plan contains. When a benefit can't be used, it should still say why and what the user can do next.</p>
+    </section>
+
+    <section class="takeaway">
+      <span class="label">The takeaway</span>
+      <p class="big">A benefits page is only the beginning of the journey. The real experience is everything that happens between discovering a benefit and successfully using it.</p>
+      <p class="small">That was the problem this redesign set out to address.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  var S = {
+    available: { tone: "ok", title: "Available", msg: "Covered for the selected member.", amt: "₹1,400 of ₹2,000 left", btn: "Book test", kind: "", dim: false,
+      rule: "Tapping opens the service page with the selected member passed through." },
+    exhausted: { tone: "warn", title: "Balance exhausted", msg: "You've used this benefit's limit. You can still book and pay yourself.", amt: "₹0 of ₹2,000 left", btn: "Pay & Book", kind: "alt", dim: true,
+      rule: "Card is greyed out. Pay & Book only where the service allows it. Contract-bound services such as the health checkup stay disabled with an Exhausted status." },
+    expired: { tone: "warn", title: "Policy expired", msg: "This plan has ended. You can still book and pay for consultations and lab tests.", amt: "Expired", btn: "Pay & Book", kind: "alt", dim: true,
+      rule: "Card shows Expired. Pay & Book for consultations and labs; wallet-limited benefits like diet or fitness are disabled. Reimbursement claims stay open from Quick Actions during the grace period." },
+    waiting: { tone: "info", title: "Waiting period", msg: "This benefit will be available to you in 12 days.", amt: "Starts soon", btn: "Not yet available", kind: "none", dim: true,
+      rule: "On tap, a message gives the days remaining. No booking until the period ends." },
+    paused: { tone: "info", title: "Policy paused", msg: "Upload the pending documents to resume your benefits. Meanwhile you can Pay & Book for any member.", amt: "On hold", btn: "Pay & Book", kind: "alt", dim: true,
+      rule: "Card shows Paused. Upload Documents goes to Healthpay in My Transactions. Pay & Book is allowed for all members." },
+    blocked: { tone: "stop", title: "Policy blocked", msg: "Benefits on this policy can't be used right now.", amt: "Not usable", btn: "Unavailable", kind: "none", dim: true,
+      rule: "Card shows Blocked. No benefit can be used and no reimbursement or pre-auth claim can be raised until the status changes." },
+    locked: { tone: "info", title: "Locked benefit", msg: "Upload your hospital discharge summary and invoice to unlock ₹5,000.", amt: "₹5,000 to unlock", btn: "Unlock", kind: "", dim: false,
+      rule: "Depending on the product, tapping opens the opt-in purchase flow, a document upload drawer, or an explanation of the trigger." }
+  };
+  var tabs = document.querySelectorAll(".tabs button");
+  var card = document.getElementById("sCard"), banner = document.getElementById("sBanner"), amt = document.getElementById("sAmt"), btn = document.getElementById("sBtn"), rule = document.getElementById("sRule");
+  function show(k) {
+    var s = S[k];
+    banner.className = "banner " + s.tone;
+    banner.innerHTML = "<b></b><span></span>";
+    banner.firstChild.textContent = s.title;
+    banner.lastChild.textContent = s.msg;
+    amt.textContent = s.amt;
+    btn.textContent = s.btn;
+    btn.className = "btn " + s.kind;
+    rule.textContent = s.rule;
+    card.className = "statecard" + (s.dim ? " dim" : "");
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.s === k ? "true" : "false"); });
+  }
+  tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.dataset.s); }); });
+  show("available");
+})();
+</script>

@@ -1,0 +1,90 @@
+/* ===================================================================================================
+   v89 · after Viewfolio's discipline, in the project's own palette. Headlines are large and light (300) with one
+   phrase in the accent italic; a section's headline sits left with its introduction to the right; screenshots
+   get room and generous radius on clean surfaces; tinted panels give way to the page itself and fine rules;
+   figures are light and large; the closing line is a centred statement. Motion is kept to the media and the
+   moments that carry meaning, not every paragraph.
+   =================================================================================================== */
+:root { --vf-r: 18px; --vf-line: rgba(21, 61, 61, .12); --vf-e: cubic-bezier(.22, 1, .36, 1); }
+
+/* ---------- type ---------- */
+.x-h2 { font-weight: 300 !important; font-size: clamp(38px, 4.4vw, 64px) !important; line-height: 1.04 !important; letter-spacing: -0.035em !important; font-variation-settings: "wdth" 100 !important; text-wrap: balance; }
+.vf-em { font-style: italic; font-weight: 300; color: var(--green); }
+.x-band .vf-em { color: var(--mint); }
+.x-sub { font-size: 17px !important; line-height: 1.6 !important; }
+.x-pf-txt h3, .x-rf-txt h3, .ed-dec2 h3, .x-step h3, .x-ls h3 { font-weight: 400 !important; letter-spacing: -0.02em !important; }
+
+/* a section's headline held to a readable measure, its introduction beneath it */
+.x-head .x-h2 { max-width: 17ch; }
+.x-head .x-sub { max-width: 52ch; }
+
+/* ---------- hero: a light, large title; the project facts as a labelled row ---------- */
+.x-h1 { font-weight: 300 !important; text-transform: none !important; font-variation-settings: "wdth" 100 !important; letter-spacing: -0.045em !important; line-height: .95 !important; font-size: clamp(60px, 8.4vw, 132px) !important; }
+.x-h1 .x-ind { font-style: italic; }
+.x-lead-h { font-weight: 400 !important; }
+.x-meta { border-top: 0 !important; gap: 10px !important; }
+.x-meta > div, .x-meta > div + div { padding: 12px 16px !important; border: 1px solid rgba(255, 255, 255, .16) !important; border-radius: 14px; }
+.x-meta dt { color: rgba(255, 255, 255, .6) !important; font-weight: 400 !important; letter-spacing: .02em !important; text-transform: none !important; font-size: 12.5px !important; }
+.x-meta dd { font-size: 15.5px !important; }
+.x-grid-bg { opacity: .5; }
+.x-hero .ed-card { transition: translate .5s var(--vf-e), box-shadow .5s var(--vf-e) !important; }
+.x-hero .ed-card:hover, .x-hero .ed-card:focus-visible { translate: 0 -8px; }
+.x-chip { box-shadow: 0 6px 16px -10px rgba(0, 0, 0, .4) !important; }
+
+/* ---------- the stats: one compact strip, light figures ---------- */
+.x-hs-big, .x-hs-72 .x-hs-v { font-weight: 300 !important; font-variation-settings: "wdth" 100 !important; letter-spacing: -0.045em !important; }
+.x-hs-mid { font-weight: 300 !important; letter-spacing: -0.03em !important; }
+.x-hs-co { font-weight: 500 !important; }
+
+/* ---------- surfaces: the page and fine rules, not tinted panels ---------- */
+.x-panel:not(.x-white) { background: transparent !important; padding: 0 !important; border-radius: 0 !important; }
+.x-white { border-radius: var(--vf-r) !important; box-shadow: 0 0 0 1px var(--vf-line) !important; }
+.x-band .x-white { box-shadow: none !important; }
+.mk-plate { background: transparent !important; padding: 0 !important; border-radius: var(--vf-r) !important; }
+.mk-win { border-radius: var(--vf-r) !important; box-shadow: 0 0 0 1px var(--vf-line), 0 30px 60px -40px rgba(21, 61, 61, .35) !important; }
+.x-band .mk-win { box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .45) !important; }
+.x-card { border-radius: var(--vf-r) !important; box-shadow: 0 0 0 1px var(--vf-line) !important; }
+.x-band .x-card { box-shadow: none !important; }
+/* screenshots that open larger answer the pointer with a slight zoom inside their frame */
+.ed-shot.x-zm .ed-fr img, .ed-annot .ed-annot-img img { transition: scale .7s var(--vf-e); }
+@media (hover: hover) { .ed-shot.x-zm:hover .ed-fr img { scale: 1.025; } }
+
+/* the original portal's findings: a ruled row, not four white cards */
+@media (min-width: 721px) and (min-height: 501px) { .x-why .x-issues { background: var(--bg) !important; } }
+.x-issues li { background: transparent !important; border-radius: 0 !important; border-top: 2px solid var(--vf-line) !important; padding: 12px 2px !important; transition: border-color .3s ease, color .3s ease !important; }
+.x-issues li:hover { border-top-color: var(--hair-2) !important; }
+.x-issues li.hot { background: transparent !important; color: var(--teal) !important; border-top-color: var(--teal) !important; transform: none !important; }
+.x-issues li.hot .pin { background: var(--teal) !important; color: #fff !important; }
+
+/* ---------- the problem: the statement itself, large and light, on the page ---------- */
+.x-prob-p { background: none !important; padding: clamp(8px, 1vw, 16px) 0 0 !important; border-radius: 0 !important; overflow: visible !important; }
+.x-prob-p::before { display: none !important; }
+.x-prob-p .x-pbig { font-weight: 300 !important; max-width: 28ch !important; font-size: clamp(30px, 3.4vw, 52px) !important; line-height: 1.12 !important; letter-spacing: -0.03em !important; }
+.x-mk { font-weight: 400 !important; font-style: italic; color: var(--green) !important; }
+.x-hmw2 > p:last-child { font-weight: 300 !important; font-size: clamp(26px, 2.6vw, 38px) !important; letter-spacing: -0.025em !important; }
+
+/* ---------- the process and the requirements ---------- */
+.gx-ps span { font-weight: 200 !important; font-variation-settings: "wdth" 100 !important; }
+.gx-ps li { transition: border-color .3s ease; }
+.gx-ps li:hover { border-top-color: var(--mint); }
+.x-req li { transition: background-color .3s ease; }
+.x-req li:hover { background: rgba(255, 255, 255, .04); }
+.x-req b { font-weight: 500 !important; }
+
+/* ---------- the numbers: the reach first, then the two datasets ---------- */
+.vf-reach { display: flex; align-items: flex-end; gap: clamp(18px, 2.6vw, 36px); margin: 0 0 30px; padding: 0 0 28px; border-bottom: 1px solid rgba(255, 255, 255, .16); }
+.vf-72 { margin: 0; font: 200 clamp(96px, 10vw, 160px)/.8 var(--sans); letter-spacing: -0.05em; color: #fff; }
+.vf-reach p:last-child { margin: 8px 0 0; max-width: 46ch; font-size: 18px; line-height: 1.5; color: rgba(255, 255, 255, .86); }
+@media (max-width: 640px) { .vf-reach { flex-direction: column; align-items: flex-start; } }
+.x-big { font-weight: 300 !important; font-variation-settings: "wdth" 100 !important; letter-spacing: -0.045em !important; }
+
+/* ---------- the close: lessons as ruled rows, the reflection centred ---------- */
+.x-ls > li.x-card { background: transparent !important; box-shadow: none !important; border-radius: 0 !important; border-top: 1px solid var(--hair-2) !important; padding: 22px 0 6px !important; }
+.x-ls > li.x-card:hover, .x-ls > li.auto-hov { transform: none !important; box-shadow: none !important; background: transparent !important; border-top-color: var(--teal) !important; }
+.x-ls > li > span { font: 300 30px/1 var(--sans) !important; letter-spacing: -0.03em; color: var(--green) !important; }
+.x-reflect, .tg-col .x-reflect { max-width: 26ch !important; margin-left: auto !important; margin-right: auto !important; text-align: center !important; font-weight: 300 !important; font-size: clamp(32px, 3.6vw, 54px) !important; line-height: 1.14 !important; letter-spacing: -0.03em !important; }
+
+/* ---------- motion: media and meaning, not every paragraph ---------- */
+html.anim .x-head [data-r], html.anim .x-sub[data-r], html.anim .x-note, html.anim .x-step[data-r] { opacity: 1 !important; transform: none !important; }
+html.anim .v-split .v-w > span { translate: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .ed-shot.x-zm .ed-fr img, .x-hero .ed-card, .x-issues li, .gx-ps li, .x-req li { transition: none !important; } }

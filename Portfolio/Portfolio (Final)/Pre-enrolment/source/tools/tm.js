@@ -1,0 +1,12 @@
+const fs=require('fs');const [port,url,pre]=process.argv.slice(2);
+fetch(`http://127.0.0.1:${port}/json`).then(r=>r.json()).then(l=>{const t=l.find(x=>x.type==='page');const ws=new WebSocket(t.webSocketDebuggerUrl);let id=0;
+const send=(m,p)=>new Promise(res=>{const i=++id;const h=e=>{const d=JSON.parse(e.data);if(d.id===i){ws.removeEventListener('message',h);res(d.result)}};ws.addEventListener('message',h);ws.send(JSON.stringify({id:i,method:m,params:p}))});const W=ms=>new Promise(r=>setTimeout(r,ms));
+ws.onopen=async()=>{const ev=async e=>(await send('Runtime.evaluate',{expression:e,returnByValue:true})).result?.value;
+ await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});await send('Page.navigate',{url});await W(6000);
+ const shot=async n=>{const s=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(`${pre}-${n}.png`,Buffer.from(s.data,'base64'))};
+ await ev(`(()=>{const y=document.querySelector('#how-b0').getBoundingClientRect().top+scrollY-80;window.__lenis?window.__lenis.scrollTo(y,{immediate:true,force:true}):scrollTo(0,y)})()`);
+ const st=`[document.querySelector('#finds').dataset.i,document.querySelector('#finds').className,document.querySelector('#finds .ed-tabs-pp')?.textContent].join('|')`;
+ await W(3000);console.log('t3',await ev(st));await shot('play');await W(4000);console.log('t7',await ev(st));
+ await ev(`document.querySelector('#finds-t2').click()`);await W(500);console.log('click',await ev(st));await shot('paused');await W(12000);console.log('after12',await ev(st));
+ await ev(`document.querySelector('#finds .ed-tabs-pp').click()`);await W(7000);console.log('play',await ev(st));
+ console.log('pp count',await ev(`document.querySelectorAll('.ed-tabs-pp').length`));process.exit()}});

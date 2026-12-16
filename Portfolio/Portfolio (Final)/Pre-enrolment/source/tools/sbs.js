@@ -1,0 +1,9 @@
+const fs=require('fs');const [port,url,out]=process.argv.slice(2);
+fetch(`http://127.0.0.1:${port}/json`).then(r=>r.json()).then(l=>{const t=l.find(x=>x.type==='page');const ws=new WebSocket(t.webSocketDebuggerUrl);let id=0;
+const send=(m,p)=>new Promise(res=>{const i=++id;const h=e=>{const d=JSON.parse(e.data);if(d.id===i){ws.removeEventListener('message',h);res(d.result)}};ws.addEventListener('message',h);ws.send(JSON.stringify({id:i,method:m,params:p}))});
+const ev=async e=>(await send('Runtime.evaluate',{expression:e,returnByValue:true,awaitPromise:true})).result.value;
+const sl=ms=>new Promise(r=>setTimeout(r,ms));
+ws.onopen=async()=>{await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});await send('Page.navigate',{url});await sl(4000);
+ for(let d=1;d<4;d++){await ev(`(()=>{document.getElementById('decs').__open('decs-p${d}');const b=document.querySelector('#decs-p${d} .ed-ba');window.scrollTo(0,b.getBoundingClientRect().top+scrollY-140)})()`);await sl(1500);
+  const s=await send('Page.captureScreenshot',{format:'jpeg',quality:70});fs.writeFileSync(`${out}${d}.jpg`,Buffer.from(s.data,'base64'));}
+ process.exit()}});

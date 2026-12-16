@@ -1,0 +1,37 @@
+/* v124 · the dots lead: a large waffle beside the rate, full lime, filling in order; the key under the rate (boosted) */
+#numbers .x-co3-m { grid-template-columns: minmax(0, 1fr) clamp(170px, 17vw, 236px); grid-template-areas: "big waf" "cap waf" "key waf"; column-gap: clamp(1.2rem, 3vw, 2.4rem); align-items: start; }
+#numbers .x-co3-m .x-cap { margin: .55rem 0 1.4rem; }
+#numbers .x-waf { width: 100%; gap: clamp(4px, .5vw, 6px); opacity: 1; align-self: center; }
+#numbers .x-waf i { background: rgba(241, 244, 236, .13); }
+#numbers .x-waf i.on { background: var(--nx-lime); box-shadow: 0 0 0 0 rgba(169, 212, 110, 0); }
+.v23-key { grid-template-columns: repeat(2, auto); justify-content: start; column-gap: 1.8rem; row-gap: .5rem; }
+.v23-key .v23-note { grid-column: 1 / -1; }
+.v23-key dd { font-size: 1.5rem; }
+.v23-key dt i { width: 10px; height: 10px; }
+.v23-key dt i.on { background: var(--nx-lime); }
+
+/* the 68 and the family bars, stronger */
+#numbers .x-dots { grid-template-columns: repeat(17, 1fr); gap: 6px; max-width: 380px; margin: .4rem 0 .3rem; }
+#numbers .x-dots i { box-shadow: inset 0 0 0 1.5px rgba(241, 244, 236, .45); }
+#numbers .x-dots i.on { background: var(--nx-lime); }
+#numbers .x-mbar span:nth-child(n) { padding-bottom: .8rem; }
+#numbers .x-mbar span:nth-child(n)::after { height: 8px; border-radius: 8px; background: var(--nx-lime); }
+#numbers .x-mbar span:nth-child(2)::after { background: rgba(169, 212, 110, .4); }
+
+/* dots fill in order as the figure arrives */
+.x-co3.v24-wait .x-waf i.on, .x-co3.v24-wait .x-dots i.on { background: rgba(241, 244, 236, .13); }
+.x-co3 .x-waf i, .x-co3 .x-dots i { transition: background-color .35s var(--d-ease), transform .35s var(--d-ease); transition-delay: calc(var(--k, 0) * 9ms); }
+.x-co3.v24-go .x-waf i.on, .x-co3.v24-go .x-dots i.on { background: var(--nx-lime); }
+.x-co3 .x-mbar span::after { transform-origin: 0 50%; transition: scale 1.1s var(--d-ease) .3s; }
+.x-co3.v24-wait .x-mbar span::after { scale: 0 1; }
+.x-co3.v24-go .x-mbar span::after { scale: 1 1; }
+
+@media (max-width: 480px) {
+  #numbers .x-co3-m { grid-template-columns: minmax(0, 1fr); grid-template-areas: "big" "cap" "waf" "key"; }
+  #numbers .x-waf { width: min(100%, 240px); margin-bottom: 1.2rem; }
+}
+/* the rate takes the full width; the large dots sit under it with the key beside them */
+#numbers .x-co3-m { grid-template-columns: clamp(180px, 16vw, 230px) minmax(0, 1fr); grid-template-areas: "big big" "cap cap" "waf key"; align-items: center; }
+#numbers .x-co3-m .x-cap { margin: .55rem 0 1.6rem; }
+.v23-key { grid-template-columns: minmax(0, 1fr); row-gap: 1rem; align-self: center; }
+@media (max-width: 480px) { #numbers .x-co3-m { grid-template-columns: minmax(0, 1fr); grid-template-areas: "big" "cap" "waf" "key"; } .v23-key { grid-template-columns: repeat(2, auto); } }

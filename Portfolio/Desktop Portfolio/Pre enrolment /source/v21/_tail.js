@@ -1,0 +1,169 @@
+  /* ================= BEHAVIOUR · v16: the page demonstrates itself; any touch hands over control ================= */
+  const M = MO(), calm = !!M;
+  /* motion tokens (mirrored in ed.css): fast micro-interactions, standard component changes, section reveals */
+  const MT = { fast: .18, std: .26, sec: .5, ease: [.22, 1, .36, 1], stagger: .05 };
+  const once = (el, fn, opts = {}) => { if (!el) return; if (!("IntersectionObserver" in window)) return fn(); const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); fn(); } }), opts); io.observe(el); };
+  /* run tick every ms while el is on screen; hovering or focusing pauses it; stop() ends it for good */
+  function loop(el, tick, ms, opt = {}) {
+    let vis = false, t = null, stopped = !calm, hold = false;
+    const go = () => { clearInterval(t); t = null; if (vis && !stopped && !hold && !document.hidden) t = setInterval(tick, ms); };
+    if (el && "IntersectionObserver" in window) new IntersectionObserver(([e]) => { vis = e.isIntersecting; go(); }, { threshold: opt.th ?? .4 }).observe(el);
+    if (opt.hold) { const on = () => { hold = true; go(); }, off = () => { hold = false; go(); }; el.addEventListener("mouseenter", on); el.addEventListener("mouseleave", off); el.addEventListener("focusin", on); el.addEventListener("focusout", off); }
+    document.addEventListener("visibilitychange", go);
+    return { stop() { stopped = true; go(); } };
+  }
+
+  /* reveal: fade + short rise, staggered among siblings */
+  $$("[data-r]").forEach(el => { const sib = [...el.parentElement.children].filter(c => c.hasAttribute("data-r")); el.style.setProperty("--d", Math.min(sib.indexOf(el), 3) * 70 + "ms"); once(el, () => el.classList.add("in"), { rootMargin: "0px 0px -8% 0px" }); });
+
+  /* hero: label → headline lines rise out of a mask → copy → the product unmasks; done in about a second */
+  if (calm) {
+    M.animate($("[data-h=meta]"), { opacity: [0, 1] }, { duration: MT.std });
+    M.animate($$("[data-h=line]"), { y: ["105%", "0%"] }, { duration: MT.sec, ease: MT.ease, delay: M.stagger(MT.stagger * 1.5, { startDelay: .05 }) });
+    M.animate($$("[data-h=copy]"), { opacity: [0, 1], y: [10, 0] }, { duration: MT.std * 1.4, ease: MT.ease, delay: M.stagger(MT.stagger, { startDelay: .3 }) });
+    setTimeout(() => $("[data-h=shot]")?.classList.add("in"), 380);
+    M.scroll(M.animate($(".e-parallax"), { y: [0, -24] }, { ease: "linear" }), { target: $("#overview"), offset: ["start start", "end start"] });
+  }
+  /* every section draws its top hairline as it arrives: one continuous thread down the page */
+  $$(".ed-s").forEach(sec => once(sec, () => sec.classList.add("seen"), { rootMargin: "0px 0px -15% 0px" }));
+  /* the rail: its index follows the block being read; the problem statement highlights its key phrases on arrival */
+  $$(".ed-rail2").forEach(r => { const links = $$("a[data-b]", r); if (!links.length) return; const set = id => links.forEach(a => { const on = a.dataset.b === id; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(e.target.id); }), { rootMargin: "-35% 0px -60% 0px" }); links.forEach(a => { const b = $("#" + a.dataset.b); if (b) io.observe(b); }); set(links[0].dataset.b); });
+  $$(".ed-problem").forEach(p => once(p, () => p.classList.add("in"), { threshold: .4 }));
+  $$(".ed-proto").forEach(p => once(p, () => p.classList.add("in"), { threshold: .15 }));
+  $$(".ed-efi .ed-find").forEach(f => once(f, () => f.classList.add("in"), { threshold: .35 }));
+  /* diagrams assemble part by part */
+  $$(".ed-asm").forEach(d => { [...d.children].forEach((c, i) => c.style.setProperty("--i", i)); once(d, () => d.classList.add("in"), { threshold: .6 }); });
+
+  /* 02 evidence: pins cycle through the issues while in view; hovering one takes over */
+  (function () {
+    const fig = $(".ed-annot"); if (!fig) return; const pins = $$(".ed-annot .pin"), items = $$(".ed-pins li"); let k = -1;
+    const set = i => { pins.forEach((p, j) => p.classList.toggle("hot", j === i)); items.forEach((l, j) => l.classList.toggle("hot", j === i)); fig.classList.toggle("focus", i !== null); };
+    [...pins, ...items].forEach(el => { const i = +el.dataset.pin; el.addEventListener("mouseenter", () => set(i)); el.addEventListener("focus", () => set(i)); el.addEventListener("click", () => set(i)); });
+    once(fig, () => fig.classList.add("pins-in"), { threshold: .2 });
+    loop($(".ed-why-g"), () => { k = (k + 1) % pins.length; set(k); }, 1600, { hold: true, th: .25 });
+  })();
+
+  /* a two-state stage that flips by itself while seen; a click or arrow key makes it the reader's */
+  function flipper(box, tabs, set, ms) {
+    const l = loop(box, () => set(1 - +(box.dataset.i ?? 0), true), ms, { th: .5 });
+    tabs.forEach((t, i) => { t.addEventListener("click", () => { l.stop(); set(i, true); });
+      t.addEventListener("keydown", e => { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; e.preventDefault(); l.stop(); set(1 - i, true); tabs[1 - i].focus(); }); });
+  }
+  /* 04 old ↔ new */
+  (function () {
+    const box = $(".ed-swap"); if (!box) return; const tabs = $$("[role=tab]", box), V = ["old", "new"];
+    const set = i => { box.dataset.i = i; box.dataset.mode = V[i]; tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === i)); t.tabIndex = k === i ? 0 : -1; }); };
+    set(calm ? 0 : 1); flipper(box, tabs, set, 3200);
+  })();
+  /* 04 each decision: before ↔ after on one stage */
+  $$(".ed-ba").forEach((ba, n) => {
+    const figs = $$(".ed-shot", ba); if (figs.length !== 2) return; ba.classList.add("js");
+    const labels = figs.map(f => ($(".ed-tag", f)?.textContent || "").trim()), caps = figs.map((f, i) => $("figcaption", f).textContent.slice(labels[i].length).trim());
+    const uniq = labels[0] !== labels[1], names = uniq ? labels.map(l => l[0] + l.slice(1).toLowerCase()) : caps;
+    const stage = document.createElement("div"); stage.className = "ed-ba-stage"; figs.forEach(f => stage.appendChild(f));
+    const seg = document.createElement("div"); seg.className = "ed-seg"; seg.setAttribute("role", "tablist"); seg.setAttribute("aria-label", "Compare screens");
+    seg.innerHTML = names.map((t, i) => `<button type="button" role="tab" id="ba${n}t${i}" aria-controls="ba${n}p${i}">${esc(t)}</button>`).join("") + '<span class="ind" aria-hidden="true"></span>';
+    const cap = document.createElement("p"); cap.className = "ed-ba-cap";
+    figs.forEach((f, i) => { f.id = `ba${n}p${i}`; f.setAttribute("role", "tabpanel"); f.setAttribute("aria-labelledby", `ba${n}t${i}`); });
+    ba.append(seg, stage, cap); const tabs = $$("button", seg); let cur = -1;
+    const fit = () => { if (cur >= 0) stage.style.height = figs[cur].offsetHeight + "px"; }; if ("ResizeObserver" in window) new ResizeObserver(fit).observe(ba); figs.forEach(f => $("img", f).addEventListener("load", fit));
+    const set = (i, wipe) => { if (i === cur) return; cur = i; ba.dataset.i = i; seg.dataset.i = i; tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+      figs.forEach((f, k) => { f.classList.toggle("on", k === i); f.classList.toggle("wipe", k === i && !!wipe); f.setAttribute("aria-hidden", String(k !== i)); }); fit();
+      cap.innerHTML = (uniq ? `<span class="ed-tag">${esc(labels[i])}</span>` : "") + esc(uniq ? caps[i] : $("img", figs[i]).alt); };
+    set(0); flipper(ba, tabs, set, 3400);
+  });
+
+  /* 04 sticky stage: decisions scroll on the left; the matching product visual takes the stage on the right */
+  (function () {
+    const wrap = $(".ed-dec-wrap"), stage = $(".ed-stage-in"), decs = $$(".ed-dec"), thread = $(".ed-thread i"); if (!stage) return;
+    const vs = decs.map(d => $(".ed-dec-v", d)), mq = matchMedia("(min-width: 1001px)"); let cur = 0;
+    const set = i => { const dir = i > cur ? 1 : -1; cur = i; decs.forEach((d, k) => d.classList.toggle("cur", k === i));
+      vs.forEach((v, k) => { v.classList.toggle("on", k === i); v.classList.toggle("from-up", k === i && dir < 0); v.setAttribute("aria-hidden", String(wrap.classList.contains("staged") && k !== i)); });
+      if (thread) thread.style.transform = `scaleY(${(i + 1) / decs.length})`; };
+    const place = () => { if (mq.matches) { vs.forEach(v => stage.appendChild(v)); wrap.classList.add("staged"); } else { vs.forEach((v, i) => decs[i].appendChild(v)); wrap.classList.remove("staged"); } set(cur); };
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(decs.indexOf(e.target)); }), { rootMargin: "-42% 0px -52% 0px" });
+    decs.forEach(d => io.observe(d)); mq.addEventListener("change", place); place();
+    once(wrap, () => wrap.classList.add("in"), { threshold: .1 });
+  })();
+  $$(".ed-dn a").forEach(a => a.addEventListener("click", () => { const f = $(a.getAttribute("href")); if (!f) return; setTimeout(() => { f.classList.remove("flash"); void f.offsetWidth; f.classList.add("flash"); }, 500); }));
+
+  /* 05 the tour: a cursor walks the real prototype; any pointer or key inside hands it to the reader */
+  (function () {
+    const app = $("#tportal"), wrap = $("#tportal-wrap"), cur = $(".ed-cursor"), cap = $(".ed-tour-cap"), btn = $(".ed-tour-btn"), segs = $$(".ed-tour-segs i");
+    if (!app || typeof portal === "undefined") return;
+    let run = 0, playing = false, paused = !calm, taken = false, visible = false, driving = false;
+    const q = s => { const l = $$(s, app); return l[l.length - 1]; };
+    const sleep = (ms, t) => new Promise((res, rej) => setTimeout(() => t === run ? res() : rej("stop"), ms));
+    const say = (t, i) => { cap.textContent = t; segs.forEach((s, k) => { s.classList.toggle("done", k < i); s.classList.toggle("on", k === i); }); };
+    async function point(sel, t) { const el = typeof sel === "string" ? q(sel) : sel; if (!el) return null; const a = wrap.getBoundingClientRect(), b = el.getBoundingClientRect();
+      const x = b.left - a.left + Math.min(b.width / 2, 60), y = b.top - a.top + b.height / 2; cur.classList.add("on");
+      if (M) await M.animate(cur, { x, y }, { duration: .75, ease: [.22, 1, .36, 1] }); else cur.style.transform = `translate(${x}px, ${y}px)`; await sleep(120, t); return el; }
+    const press = el => { driving = true; cur.classList.remove("press"); void cur.offsetWidth; cur.classList.add("press"); el.click(); driving = false; };
+    async function tap(sel, t, after = 700) { const el = await point(sel, t); if (el) press(el); await sleep(after, t); }
+    async function slide(t, vals) { const r = await point(`#tportal-top`, t); if (!r) return; for (const v of vals) { driving = true; r.value = v; r.dispatchEvent(new Event("input")); driving = false; await sleep(850, t); } }
+    async function tour(t) {
+      portal.reset(); await sleep(900, t);
+      for (;;) {
+        say("Details arrive pre-filled; the lock-in is confirmed before any choice.", 0); await sleep(1600, t);
+        await tap(".p-more", t, 1400); await tap(".p-check", t, 900); await tap(".p-next", t, 1100);
+        say("Top-up off, then on: cover and premium move together.", 1); await sleep(700, t);
+        await tap("#tportal-ton", t, 1500); await tap("#tportal-ton", t, 1500); await point("#tportal .sTot", t); await sleep(900, t); await tap(".p-next", t, 1100);
+        say("Only eligible relations, counted against the limit.", 2); await sleep(500, t);
+        await tap(".p-addbtn", t, 800); await tap('.p-menu button[data-rel="Father"]', t, 1200);
+        say("At 3 of 3, adding stops, and says why.", 2); await point(".p-limit", t); await sleep(1800, t);
+        await tap('.p-m[data-rel="Father"] .p-del', t, 900); await tap(".p-next", t, 1100);
+        say("Flex is open because a top-up was chosen. Prices are from the shipped screens.", 3); await sleep(500, t);
+        await tap("#tportal-pf-room", t, 900); await tap("#tportal-pp-par", t, 1000); await tap(".p-next", t, 1200);
+        say("Every member, policy and premium in one breakdown.", 4); await point(".p-tbl tfoot", t); await sleep(2600, t);
+        await tap(".p-next", t, 2200);
+        say("And again, from the start.", 5); cur.classList.remove("on"); await sleep(900, t); portal.reset(); await sleep(1200, t);
+      }
+    }
+    const sync = () => { const want = !paused && !taken && visible; if (want && !playing) { playing = true; const t = ++run; tour(t).catch(() => {}); }
+      if (!want && playing) { playing = false; run++; cur.classList.remove("on"); }
+      btn.textContent = taken ? "Replay tour" : paused ? "Play tour" : "Pause"; btn.setAttribute("aria-pressed", String(paused || taken)); };
+    const take = () => { if (driving) return; if (taken) return; taken = true; sync(); say("You're in control. Replay the tour any time.", -1); };
+    ["pointerdown", "keydown"].forEach(ev => app.addEventListener(ev, take, true)); app.addEventListener("focusin", () => { if (!driving && playing) take(); });
+    const restart = () => { taken = false; paused = false; if (playing) { playing = false; run++; } sync(); };
+    $(".ed-go-tour")?.addEventListener("click", () => { restart(); app.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); });
+    $(".ed-go-self")?.addEventListener("click", () => { take(); app.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); setTimeout(() => $("button:not([disabled]), input, select", $(".p-body", app))?.focus({ preventScroll: true }), 400); });
+    $$(".ed-jr button").forEach(b => b.addEventListener("click", () => { take(); app.__go(+b.dataset.go); }));
+    btn.addEventListener("click", () => { if (taken) { taken = false; paused = false; } else paused = !paused; sync(); if (paused) say("Paused. Press play, or use it directly.", -1); });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: .35 }).observe(app);
+    document.addEventListener("visibilitychange", () => { visible = !document.hidden && visible; sync(); });
+    if (!calm) { paused = true; say("Press play for a guided tour, or use it directly.", -1); } sync();
+  })();
+
+  /* shipped screens: advance one card at a time while seen; drag, hover or focus to hold */
+  (function () {
+    const s = $(".ed-strip"); if (!s) return; let x0 = 0, l0 = 0, down = false, moved = false;
+    s.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; down = true; moved = false; x0 = e.clientX; l0 = s.scrollLeft; s.classList.add("drag"); });
+    addEventListener("pointermove", e => { if (!down) return; const dx = e.clientX - x0; if (Math.abs(dx) > 3) moved = true; s.scrollLeft = l0 - dx; });
+    addEventListener("pointerup", () => { down = false; s.classList.remove("drag"); });
+    s.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+    const step = () => { const w = $(".ed-scr", s).offsetWidth + 18; s.scrollTo({ left: s.scrollLeft + w >= s.scrollWidth - s.clientWidth + 4 ? 0 : s.scrollLeft + w, behavior: "smooth" }); };
+    const l = loop(s, step, 2600, { hold: true, th: .5 }); s.addEventListener("pointerdown", () => l.stop());
+  })();
+
+  /* transitions: screens unmask once; the numbers band opens out */
+  if (calm) {
+    $$(".ed-finds .ed-fr, .ed-film .ed-fr, .ed-annot-img, .ed-swap-stage, .ed-scr .ed-fr").forEach(el => { el.classList.add("tx-mask"); once(el, () => el.classList.add("in"), { rootMargin: "0px 0px -10% 0px" }); });
+    const res = $("#numbers");
+    M.scroll(p => { const k = Math.min(1, Math.max(0, p)), e = 1 - Math.pow(1 - k, 3), side = (1 - e) * Math.min(48, innerWidth * .04), r = (1 - e) * 28;
+      res.style.clipPath = `inset(0 ${side}px 0 ${side}px round ${r}px ${r}px 0 0)`; }, { target: res, offset: ["start end", "start 30%"] });
+  }
+
+  /* bars fill and numbers count once */
+  $$(".ed-bar-t").forEach(b => once(b, () => b.classList.add("in"), { threshold: .5 }));
+  $$("[data-count]").forEach(el => once(el, () => { const v = +el.dataset.count, f = el.dataset.fmt; if (!calm) { el.textContent = fmtMetric(v, f); return; }
+    const t0 = performance.now(), D = 1200; const tick = t => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); el.textContent = fmtMetric(v * e, f); if (k < 1) requestAnimationFrame(tick); else el.textContent = fmtMetric(v, f); }; requestAnimationFrame(tick); }, { threshold: .6 }));
+
+  /* nav: active section, dark-band contrast, and a hairline reading progress */
+  const prog = document.createElement("div"); prog.className = "ed-progress"; prog.setAttribute("aria-hidden", "true"); document.body.appendChild(prog);
+  const secs = NAV.flatMap(g => g[1]).map(id => $("#" + id)).filter(Boolean), links = $$("#links a"); let lastG = -1;
+  const onScroll = () => { const y = scrollY + innerHeight * .35; let id = "overview"; secs.forEach(s => { if (s.offsetTop <= y) id = s.id; });
+    const gi = NAV.findIndex(g => g[1].includes(id)); if (gi !== lastG) { lastG = gi; links.forEach((a, k) => k === gi ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); const cur = links[gi], ul = cur && cur.closest("ul"); if (ul && ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: cur.offsetLeft - 40, behavior: "smooth" }); }
+    document.documentElement.classList.toggle("on-dark", id === "numbers");
+    prog.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))})`; };
+  addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true }); onScroll();

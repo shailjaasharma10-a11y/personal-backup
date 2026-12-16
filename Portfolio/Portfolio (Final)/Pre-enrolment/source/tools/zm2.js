@@ -1,0 +1,15 @@
+const fs=require('fs');const [port,url,pre]=process.argv.slice(2);
+fetch(`http://127.0.0.1:${port}/json`).then(r=>r.json()).then(l=>{const t=l.find(x=>x.type==='page');const ws=new WebSocket(t.webSocketDebuggerUrl);let id=0;const errs=[];
+ws.addEventListener('message',e=>{const d=JSON.parse(e.data);if(d.method==='Runtime.exceptionThrown')errs.push(d.params.exceptionDetails.exception?.description)});
+const send=(m,p)=>new Promise(res=>{const i=++id;const h=e=>{const d=JSON.parse(e.data);if(d.id===i){ws.removeEventListener('message',h);res(d.result)}};ws.addEventListener('message',h);ws.send(JSON.stringify({id:i,method:m,params:p}))});const W=ms=>new Promise(r=>setTimeout(r,ms));
+ws.onopen=async()=>{await send('Runtime.enable');const ev=async e=>(await send('Runtime.evaluate',{expression:e,returnByValue:true})).result?.value;
+ await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});await send('Page.navigate',{url});await W(6000);
+ const shot=async n=>{const s=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(`${pre}-${n}.png`,Buffer.from(s.data,'base64'))};
+ await ev(`(()=>{const y=document.querySelector('#why-b0').getBoundingClientRect().top+scrollY-80;window.__lenis?window.__lenis.scrollTo(y,{immediate:true,force:true}):scrollTo(0,y)})()`);await W(1500);await shot('rest');
+ const st=`JSON.stringify({zoom:document.querySelector('.ed-annot').classList.contains('zoomed'),t:document.querySelector('.ed-annot-img img').style.transform,o:document.querySelector('.ed-annot-img img').style.transformOrigin,op:[...document.querySelectorAll('.ed-annot .pin')].map(p=>getComputedStyle(p).opacity).join(',')})`;
+ const c=JSON.parse(await ev(`(()=>{const r=document.querySelector('.ed-annot .pin[data-pin="2"]').getBoundingClientRect();return JSON.stringify([r.x+r.width/2,r.y+r.height/2])})()`));
+ await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:c[0],y:c[1]});await W(800);console.log('hover pin 3',await ev(st));await shot('pin3');
+ await ev(`(()=>{const y=document.querySelector('.x-issues').getBoundingClientRect().top+scrollY-500;window.__lenis?window.__lenis.scrollTo(y,{immediate:true,force:true}):scrollTo(0,y)})()`);await W(900);const c2=JSON.parse(await ev(`(()=>{const r=document.querySelector('.ed-pins li[data-pin="3"]').getBoundingClientRect();return JSON.stringify([r.x+40,r.y+r.height/2])})()`));
+ await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:c2[0],y:c2[1]});await W(900);console.log('hover item 4',await ev(st));await shot('item4');
+ await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:20,y:880});await W(700);console.log('leave',await ev(st));
+ console.log('errors',errs.length?errs.join('\n'):'none');process.exit()}});

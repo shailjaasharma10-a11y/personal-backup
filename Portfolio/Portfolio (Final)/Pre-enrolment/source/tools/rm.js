@@ -1,0 +1,16 @@
+const [port,url]=process.argv.slice(2);
+fetch(`http://127.0.0.1:${port}/json`).then(r=>r.json()).then(l=>{const t=l.find(x=>x.type==='page');const ws=new WebSocket(t.webSocketDebuggerUrl);let id=0;
+const send=(m,p)=>new Promise(res=>{const i=++id;const h=e=>{const d=JSON.parse(e.data);if(d.id===i){ws.removeEventListener('message',h);res(d.result)}};ws.addEventListener('message',h);ws.send(JSON.stringify({id:i,method:m,params:p}))});
+ws.addEventListener('message',e=>{const d=JSON.parse(e.data);if(d.method==='Runtime.exceptionThrown')console.log('EXC',d.params.exceptionDetails.exception?.description?.slice(0,200))});
+const ev=async e=>(await send('Runtime.evaluate',{expression:e,returnByValue:true,awaitPromise:true})).result.value;
+ws.onopen=async()=>{await send('Runtime.enable');await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+ await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ await send('Page.navigate',{url});await new Promise(r=>setTimeout(r,5000));
+ console.log('anim class:',await ev(`document.documentElement.classList.contains('anim')`));
+ console.log('hidden [data-r]:',await ev(`[...document.querySelectorAll('[data-r]')].filter(e=>getComputedStyle(e).opacity<0.5).length`));
+ console.log('swap mode after view:',await ev(`document.querySelector('.ed-swap').scrollIntoView();new Promise(r=>setTimeout(()=>r(document.querySelector('.ed-swap').dataset.mode),1500))`));
+ console.log('bar width:',await ev(`document.querySelector('.ed-bar-t .a').getBoundingClientRect().width`));
+ console.log('tab order sample:',await ev(`(async()=>{const out=[];document.body.focus();for(let i=0;i<60;i++){}; const f=[...document.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select,[tabindex="0"]')].filter(e=>e.offsetParent!==null&&e.tabIndex>=0);return f.length+' focusable; e.g. '+f.slice(0,4).map(e=>e.tagName+'.'+(e.className||'')).join(', ')})()`));
+ console.log('unnamed buttons:',await ev(`[...document.querySelectorAll('button')].filter(b=>!(b.textContent.trim()||b.getAttribute('aria-label'))).length`));
+ console.log('imgs w/o alt:',await ev(`[...document.images].filter(i=>!i.hasAttribute('alt')).length`));
+ process.exit()}});

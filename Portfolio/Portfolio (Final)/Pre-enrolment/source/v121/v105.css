@@ -1,0 +1,116 @@
+/* ===================================================================================================
+   v105 · a white page with v85's dark-teal hero. The teal room, grid, pills and layered screens live only
+   inside .x-hero (its tokens are scoped there, so every hero rule reads the dark values). Below the hero the
+   page is white; the portal's button green #457628 is the accent; v85's type carries through (Archivo display,
+   IBM Plex Mono labels). Sections, copy, side rail, parts and the six-item nav are v104's.
+   =================================================================================================== */
+:root {
+  --cs-bg: #FFFFFF; --cs-surface: #FFFFFF; --cs-stage: #F4F5F3;
+  --cs-ink: #121614; --cs-fg: #2A2F2D; --cs-mute: #5C6361; --cs-faint: #969C99;
+  --cs-line: rgba(18, 22, 20, .09); --cs-line-strong: rgba(18, 22, 20, .16); --cs-ghost: #EEF0EE;
+  --cs-accent: #457628; --cs-accent-ink: #35601C; --cs-accent-tint: #EEF4E8; --cs-btn: #457628; --cs-lime: #ADD396;
+  --cs-display: "Archivo", "Google Sans Flex", ui-sans-serif, system-ui, sans-serif;
+  --cs-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --cs-grid: linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 56px 56px, linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 56px 56px;
+  --g-chip: #F0F2EF; --g-chip-h: #E6E9E5;
+}
+html, body { background: #FFFFFF !important; }
+body { color: var(--cs-fg) !important; }
+.x-s, .x-s.x-band, #how.x-band, #numbers.x-band, .x-hs { background: #FFFFFF !important; }
+
+/* ---------- the hero is the one dark room: its own tokens, grid and light ---------- */
+.x-hero {
+  --cs-bg: #0F2B2A; --cs-ink: #FFFFFF; --cs-fg: rgba(255, 255, 255, .86); --cs-mute: rgba(255, 255, 255, .68); --cs-faint: rgba(255, 255, 255, .42);
+  --cs-line: rgba(255, 255, 255, .09); --cs-line-strong: rgba(255, 255, 255, .17); --cs-accent: #ADD396; --cs-accent-ink: #ADD396;
+  background: radial-gradient(90% 70% at 85% 10%, rgba(173, 211, 150, .12), transparent 60%), var(--cs-grid), linear-gradient(160deg, #0D2A29 0%, #153D3D 55%, #1A4535 100%) !important;
+  color: var(--cs-fg) !important; }
+
+/* ---------- type (v85): condensed display for the title and numerals, bold editorial headings, mono labels ---------- */
+html body :is(.x-h1, .x-h1 *, .x-rn, .x-ls li > span, .x-hs-72, .x-hs-72 *, .gx-72):not(#g-x):not(#g-y) { font-family: var(--cs-display) !important; }
+html body .x-hero .x-h1:not(#g-x):not(#g-y) { font-size: clamp(64px, 9.4vw, 146px) !important; font-weight: 800 !important; font-variation-settings: "wdth" 62; text-transform: uppercase; letter-spacing: -0.005em !important; line-height: .86 !important; color: #FFFFFF !important; max-width: none !important; }
+html body .x-hero .x-h1 *:not(#g-x):not(#g-y) { font-weight: 800 !important; font-variation-settings: "wdth" 62 !important; text-transform: uppercase !important; }
+html body .x-hero .x-h1 .ln:not(#g-x) { display: block !important; white-space: nowrap; }
+html body .x-hero .x-h1 .x-ind:not(#g-x), html body .x-hero .x-h1 .x-ind *:not(#g-x) { color: #ADD396 !important; }
+html body :is(.x-h2, .x-pbig, .x-reflect, .x-hmw2 > p:last-child, .x-h2 *, .x-pbig *, .x-reflect *):not(#g-x):not(#g-y) { font-family: var(--cs-display) !important; font-weight: 700 !important; letter-spacing: -0.02em !important; }
+html body .x-h2:not(#g-x) { font-size: clamp(36px, 4vw, 60px) !important; line-height: 1.02 !important; color: var(--cs-ink) !important; }
+html body :is(.x-eye, .x-bl, .x-meta dt, .x-hs-k, .links a, .nav-cur, .gx-t, .x-rname, .ed-efi-r dt, .ed-dec2-g dt, .x-rf-ex small, .x-cap, .x-co-n, .ed-st, .ed-tag, .x-req li em, .x-p3 li em):not(#g-x):not(#g-y) {
+  font-family: var(--cs-mono) !important; font-size: 11.5px !important; font-weight: 400 !important; letter-spacing: .06em !important; text-transform: uppercase !important; }
+html body .x-bl > span:not(#g-x):not(#g-y) { font-family: var(--cs-mono) !important; background: var(--cs-accent) !important; color: #FFFFFF !important; border: 0 !important; }
+
+/* ---------- nav: v85's pale pill; the current chapter in the portal's light green ---------- */
+html body .nav-bar:not(#g-x) { background: rgba(226, 236, 231, .92) !important; color: #24403F !important; border: 1px solid rgba(21, 61, 61, .12) !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 10px 30px -16px rgba(0, 0, 0, .35) !important; }
+html body :is(.links a, .nav-cur, .back-home):not(#g-x) { color: #24403F !important; }
+.links a:hover { background: rgba(21, 61, 61, .08) !important; }
+html body .links a:is([aria-current], .on):not(#g-x):not(#g-y) { background: #ADD396 !important; color: #0F2B2A !important; }
+html body .back-home svg:not(#g-x) { stroke: #24403F !important; }
+.nav-tg i { background: #24403F !important; }
+.progress .fg { stroke: var(--cs-btn) !important; }
+
+/* ---------- rail: v85's big condensed number, in the portal green ---------- */
+html body .x-rail .x-rn:not(#g-x):not(#g-y) { font-weight: 800 !important; font-variation-settings: "wdth" 62; letter-spacing: 0 !important; color: var(--cs-accent) !important; -webkit-text-stroke: 0 !important; line-height: .85 !important; }
+html body .x-rail .x-rname:not(#g-x):not(#g-y) { color: var(--cs-mute) !important; font-family: var(--cs-mono) !important; font-size: 11.5px !important; }
+/* numerals elsewhere follow the display face */
+html body .x-hs-72:not(#g-x), html body .gx-72:not(#g-x) { font-weight: 800 !important; font-variation-settings: "wdth" 62; letter-spacing: -0.01em !important; }
+html body .x-ls li.x-card > span:not(#g-x):not(#g-y) { font-weight: 800 !important; font-variation-settings: "wdth" 62; letter-spacing: 0 !important; }
+.p-mark { font-family: var(--cs-display) !important; font-weight: 800 !important; font-variation-settings: "wdth" 62; text-transform: uppercase; }
+.p-mark > span { font-family: var(--cs-display) !important; }
+
+/* ---------- hero: title left, layered real screens right, pills around them ---------- */
+.x-hero { padding-top: clamp(120px, 13vw, 176px) !important; padding-bottom: clamp(56px, 7vw, 104px) !important; }
+.x-hero .x-grid-bg { display: none !important; }
+@media (min-width: 901px) {
+  .x-hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; grid-template-areas: "eye vis" "h1 vis" "lead vis" "meta meta" !important; grid-template-rows: auto auto 1fr auto !important; row-gap: var(--cs-s6) !important; column-gap: clamp(24px, 4vw, 64px) !important; align-items: start !important; }
+  .x-hero .x-hero-in > .x-hero-v { min-height: clamp(460px, 44vw, 640px) !important; align-self: center; }
+  .x-lead { align-self: end !important; padding-top: var(--cs-s5) !important; }
+}
+.x-hero .x-eye-l { color: var(--cs-accent) !important; background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+.x-hero .x-eye-l::before { display: none !important; }
+.x-hero .x-eye-l > span { color: #FFFFFF !important; margin-right: 10px; }
+.x-lead { display: block !important; grid-template-columns: none !important; max-width: 520px !important; }
+html body .x-hero .x-lead .x-lead-h:not(#g-x):not(#g-y) { font-family: var(--cs-display) !important; font-size: clamp(22px, 2vw, 28px) !important; font-weight: 600 !important; line-height: 1.22 !important; letter-spacing: -0.015em !important; color: #FFFFFF !important; margin-bottom: var(--cs-s3) !important; max-width: 26ch; }
+html.anim .x-lead-h .v-iw { color: rgba(255, 255, 255, .32) !important; } html.anim .x-lead-h .v-iw.on { color: #FFFFFF !important; }
+.x-lead-s { color: var(--cs-mute) !important; font-size: 16.5px !important; max-width: 44ch; }
+/* the screens: v85's layered, slightly rotated stack (gx.css), on the page itself rather than a panel */
+.x-hero .x-hero-in > .x-hero-v { background: transparent !important; border-radius: 0 !important; overflow: visible !important; padding: 0 !important; height: auto !important; scale: none !important; }
+.x-hero-v .gx-stack { position: absolute !important; inset: 0 !important; display: block !important; }
+.x-hero-v .gx-l { border-radius: 12px !important; outline: 0 !important; box-shadow: 0 0 0 1px rgba(173, 211, 150, .35), 0 40px 70px -30px rgba(0, 0, 0, .7) !important; }
+.x-hero-v .gx-f { box-shadow: 0 0 0 1px rgba(173, 211, 150, .55), 0 50px 90px -30px rgba(0, 0, 0, .8) !important; }
+.x-hero-v .gx-l:hover, .x-hero-v .gx-l.lit, .x-hero-v .gx-l:focus-visible { box-shadow: 0 0 0 2px var(--cs-accent), 0 50px 90px -30px rgba(0, 0, 0, .8) !important; }
+/* pills: light with teal text; "Price beside cover" in the accent */
+.x-hero-v .gx-t { font-size: 12px !important; letter-spacing: .02em !important; text-transform: none !important; padding: 8px 14px 8px 11px !important; border-radius: 999px !important; border: 0 !important;
+  background: #EEF4EA !important; color: #153D3D !important; box-shadow: 0 12px 28px -14px rgba(0, 0, 0, .6) !important; filter: none !important; }
+.x-hero-v .gx-t.t2 { background: var(--cs-accent) !important; color: #0F2B2A !important; }
+.x-hero-v .gx-t::before { background: var(--cs-btn) !important; width: 6px !important; height: 6px !important; }
+.x-hero-v .gx-t.t2::before { background: #153D3D !important; }
+.x-hero-v .gx-t:hover, .x-hero-v .gx-t.lit { background: #FFFFFF !important; color: #0F2B2A !important; }
+@keyframes g-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+html.anim .x-hero-v .gx-in .gx-t { animation: g-bob 6s ease-in-out 1.6s infinite; }
+html.anim .x-hero-v .gx-in .gx-t.t2 { animation-delay: 2.4s; } html.anim .x-hero-v .gx-in .gx-t.t3 { animation-delay: 3.2s; }
+.x-hero .x-meta { border-top: 1px solid var(--cs-line-strong) !important; margin-top: var(--cs-s5) !important; }
+.x-hero .x-meta > div + div { border-left: 1px solid var(--cs-line) !important; }
+.x-meta dt { color: var(--cs-accent) !important; } .x-meta dd { color: #FFFFFF !important; }
+
+
+html body .x-hero-v .gx-t:not(#g-x):not(#g-y) { text-transform: none !important; letter-spacing: 0 !important; font-size: 12.5px !important; }
+.x-hero-v .gx-t.t2 { bottom: 9% !important; }
+html.anim body .x-hero .x-lead-h .v-iw:not(#g-x) { color: #FFFFFF !important; }
+html body .x-hero .x-lead .x-lead-h:not(#g-x):not(#g-y) { min-height: 3.66em; }
+@media (min-width: 901px) { .x-hero .x-hero-in > .x-hero-v { align-self: start !important; margin-top: var(--cs-s5); } .x-lead { align-self: start !important; } }
+@media (max-width: 900px) {
+  .x-hero-in { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: "eye" "h1" "vis" "lead" "meta" !important; }
+  .x-hero .x-hero-in > .x-hero-v { min-height: clamp(300px, 62vw, 480px) !important; margin-block: var(--cs-s5); }
+  .x-hero-v .gx-stack { inset: 0 5% !important; }
+}
+@media (max-width: 600px) {
+  .x-hero-v .gx-t { font-size: 10.5px !important; padding: 6px 10px 6px 8px !important; }
+  html body .x-hero .x-lead .x-lead-h:not(#g-x):not(#g-y) { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .x-hero-v .gx-t { animation: none !important; } }
+/* readable secondary grey on white (was 2.8:1) */
+:root { --cs-faint: #6F7672; --g-grey: #6F7672; }
+/* the hero's own aliases (aliases declared on :root resolve there, so the hero restates them) */
+.x-hero { --g-grey: rgba(255, 255, 255, .5); --g-mute: rgba(255, 255, 255, .68); --g-ink: #FFFFFF; --g-line: rgba(255, 255, 255, .09); --g-line-s: rgba(255, 255, 255, .17); --p-mute: rgba(255, 255, 255, .68); --p-ink: #FFFFFF; }
+html body .x-hero .x-meta dt:not(#g-x):not(#g-y) { color: #ADD396 !important; }
+html body .x-hero .x-meta dd:not(#g-x):not(#g-y) { color: #FFFFFF !important; }
+html body .x-hero .x-lead-s:not(#g-x) { color: rgba(255, 255, 255, .72) !important; }
+html body .x-hero .x-eye-l:not(#g-x):not(#g-y) { color: #ADD396 !important; }

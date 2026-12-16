@@ -1,0 +1,1 @@
+const a=getComputedStyle(document.querySelector('#numbers .x-rn')),b=getComputedStyle(document.querySelector('#numbers .x-rname')),c=getComputedStyle(document.querySelector('.x-ls li > span'));return 'rn '+a.fontSize+' | rname '+b.fontSize+' '+b.color+' | lesson numeral '+c.fontSize+' '+c.color;
