@@ -1,0 +1,11 @@
+{
+  "name": "ViewShift — Desktop to Mobile",
+  "id": "viewshift-d2m-converter",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "networkAccess": {
+    "allowedDomains": ["https://generativelanguage.googleapis.com"]
+  }
+}

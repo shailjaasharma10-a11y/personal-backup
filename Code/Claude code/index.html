@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hand Tracking Drawing App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --glass-bg:     rgba(8, 8, 10, 0.72);
+      --glass-border: rgba(255,255,255,0.08);
+      --glass-shine:  rgba(255,255,255,0.04);
+      --accent:       #00dcff;
+      --accent-dim:   rgba(0,220,255,0.15);
+      --radius-lg:    28px;
+      --radius-md:    16px;
+      --radius-sm:    10px;
+    }
+
+    body {
+      background: #080a0f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Vignette overlay on top of bg image */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: url('bg1.png') center center / 100% auto no-repeat;
+      opacity: 0.55;
+      z-index: 0;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 40%, transparent 30%, rgba(8,10,15,0.7) 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #pixelBg { display: none; }
+
+    /* ── App wrapper ── */
+    #app {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* ── Title above the box ── */
+    #appTitle {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.28);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #appTitle::before,
+    #appTitle::after {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18));
+    }
+    #appTitle::after { transform: scaleX(-1); }
+
+    /* ── Main viewport box ── */
+    #container {
+      position: relative;
+      width: 920px;
+      height: 560px;
+      border-radius: 32px;
+      overflow: hidden;
+      /* Layered border: inner white hairline + outer glow */
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.13),
+        0 0 0 3px rgba(255,255,255,0.04),
+        0 32px 80px rgba(0,0,0,0.75),
+        0 8px 24px rgba(0,0,0,0.5);
+    }
+
+    /* Thin top-edge shimmer — gives the glass depth */
+    #container::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 32px;
+      border-top: 1px solid rgba(255,255,255,0.22);
+      border-left: 1px solid rgba(255,255,255,0.08);
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    #webcam {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    #faceCanvas, #drawingCanvas, #skeletonCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+    }
+
+    #threeCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: auto;
+    }
+
+    /* ── HUD top-left ── */
+    #hud {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    #modeLabel {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px 5px 9px;
+      border-radius: 100px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      backdrop-filter: blur(16px) saturate(1.4);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      border: 1px solid var(--glass-border);
+      transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+    }
+    /* Dot indicator */
+    #modeLabel::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transition: background 0.25s, box-shadow 0.25s;
+    }
+
+    #modeLabel.idle {
+      background: rgba(12,12,16,0.7);
+      color: rgba(255,255,255,0.3);
+    }
+    #modeLabel.idle::before {
+      background: rgba(255,255,255,0.2);
+    }
+
+    #modeLabel.drawing {
+      background: rgba(220,40,40,0.75);
+      color: #fff;
+      border-color: rgba(255,80,80,0.3);
+      box-shadow: 0 0 20px rgba(220,40,40,0.45), inset 0 1px 0 rgba(255,180,180,0.2);
+    }
+    #modeLabel.drawing::before {
+      background: #fff;
+      box-shadow: 0 0 6px #fff;
+    }
+
+    #weightDisplay {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: rgba(0,220,255,0.55);
+      padding-left: 4px;
+      display: none;
+    }
+    #weightDisplay.visible { display: block; }
+
+    /* ── Colour name HUD top-right ── */
+    #colorNameHud {
+      position: absolute;
+      top: 16px; right: 16px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: rgba(8,8,12,0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 100px;
+      padding: 5px 12px;
+      z-index: 10;
+      pointer-events: none;
+      transition: color 0.35s ease;
+    }
+
+    /* ── Status line ── */
+    #status {
+      position: absolute;
+      bottom: 14px; left: 0; right: 0;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.28);
+      pointer-events: none;
+      letter-spacing: 0.06em;
+      z-index: 10;
+    }
+
+    /* ══════════════════════════════════════
+       Controls panel
+    ══════════════════════════════════════ */
+    #panel {
+      margin-top: 16px;
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    /* Glass card base */
+    .card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-top-color: rgba(255,255,255,0.12);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(24px) saturate(1.6);
+      -webkit-backdrop-filter: blur(24px) saturate(1.6);
+      box-shadow:
+        0 2px 0 var(--glass-shine) inset,
+        0 16px 48px rgba(0,0,0,0.55);
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.22);
+      white-space: nowrap;
+    }
+
+    /* ── Divider between label and controls ── */
+    .card-divider {
+      width: 1px;
+      align-self: stretch;
+      background: var(--glass-border);
+      margin: 0 2px;
+    }
+
+    /* ── Colour swatches ── */
+    #swatches {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 7px;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1),
+                  border-color 0.18s,
+                  box-shadow 0.18s;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .swatch::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .swatch:hover { transform: scale(1.22) translateY(-1px); }
+    .swatch.active {
+      border-color: rgba(255,255,255,0.9);
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.12), 0 4px 12px rgba(0,0,0,0.4);
+      transform: scale(1.18) translateY(-1px);
+    }
+
+    /* Custom picker button */
+    #colorTrigger {
+      position: relative;
+      width: 20px; height: 20px;
+      border-radius: 7px;
+      cursor: pointer;
+      border: 1.5px solid rgba(255,255,255,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.18s, transform 0.18s;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: rgba(255,255,255,0.04);
+    }
+    #colorTrigger:hover { border-color: rgba(255,255,255,0.45); transform: scale(1.12); }
+    #colorTrigger input[type="color"] {
+      position: absolute; inset: 0; opacity: 0;
+      cursor: pointer; width: 100%; height: 100%;
+    }
+    #colorTrigger .plus {
+      font-size: 13px;
+      line-height: 1;
+      color: rgba(255,255,255,0.35);
+      pointer-events: none;
+    }
+
+    /* ── Size card ── */
+    #sizeCard { min-width: 220px; }
+    #sizeTrackWrap { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    #sizeLabelRow  { display: flex; justify-content: space-between; align-items: center; }
+
+    #sizeValueBadge {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(0,220,255,0.18);
+      border-radius: 6px;
+      padding: 2px 7px;
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Preview dot */
+    #sizeDot {
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    #sizeDotCircle {
+      border-radius: 50%;
+      background: rgba(255,255,255,0.8);
+      box-shadow: 0 0 8px rgba(0,220,255,0.35);
+      transition: width 0.12s, height 0.12s, box-shadow 0.12s;
+    }
+
+    /* Slider */
+    #sizeSlider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 2px;
+      outline: none;
+      cursor: pointer;
+      background: linear-gradient(90deg,
+        rgba(0,220,255,0.6) var(--pct,20%),
+        rgba(255,255,255,0.08) var(--pct,20%));
+    }
+    #sizeSlider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      cursor: pointer;
+      box-shadow: 0 0 0 3px rgba(0,220,255,0.25), 0 2px 8px rgba(0,0,0,0.45);
+      transition: box-shadow 0.15s, transform 0.15s;
+    }
+    #sizeSlider::-webkit-slider-thumb:hover {
+      box-shadow: 0 0 0 5px rgba(0,220,255,0.18), 0 2px 8px rgba(0,0,0,0.45);
+      transform: scale(1.1);
+    }
+
+    /* ── Hint row ── */
+    #hint {
+      margin-top: 14px;
+      font-size: 10px;
+      color: rgba(255,255,255,0.18);
+      letter-spacing: 0.07em;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    #hint kbd {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 9px;
+      font-family: 'Inter', monospace;
+      font-weight: 500;
+      color: rgba(255,255,255,0.4);
+    }
+    #hint .sep { color: rgba(255,255,255,0.1); }
+  </style>
+</head>
+<body>
+
+<canvas id="pixelBg"></canvas>
+
+<div id="app">
+  <div id="container">
+    <video id="webcam" autoplay muted playsinline></video>
+    <canvas id="faceCanvas"></canvas>
+    <canvas id="drawingCanvas"></canvas>
+    <canvas id="threeCanvas"></canvas>
+    <canvas id="skeletonCanvas"></canvas>
+    <div id="hud">
+      <div id="modeLabel" class="idle">Idle</div>
+      <div id="weightDisplay">⬤ — px</div>
+    </div>
+    <div id="colorNameHud">● Red</div>
+    <div id="status">Initializing camera…</div>
+  </div>
+
+  <div id="panel">
+    <div class="card" id="colorCard">
+      <span class="card-label">Color</span>
+      <div id="swatches">
+        <div class="swatch active" data-color="#ff4444" style="background:#ff4444"></div>
+        <div class="swatch" data-color="#ff9f1c" style="background:#ff9f1c"></div>
+        <div class="swatch" data-color="#ffe94e" style="background:#ffe94e"></div>
+        <div class="swatch" data-color="#39ff14" style="background:#39ff14"></div>
+        <div class="swatch" data-color="#00dcff" style="background:#00dcff"></div>
+        <div class="swatch" data-color="#a855f7" style="background:#a855f7"></div>
+        <div class="swatch" data-color="#ffffff" style="background:#ffffff"></div>
+        <div id="colorTrigger" title="Custom color">
+          <span class="plus">+</span>
+          <input type="color" id="colorPicker" value="#ff4444" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="sizeCard">
+      <div id="sizeDot">
+        <div id="sizeDotCircle" style="width:6px;height:6px"></div>
+      </div>
+      <div id="sizeTrackWrap">
+        <div id="sizeLabelRow">
+          <span class="card-label">Max size</span>
+          <span id="sizeValueBadge">6 px</span>
+        </div>
+        <input type="range" id="sizeSlider" min="2" max="30" value="6" />
+      </div>
+    </div>
+  </div>
+
+  <div id="hint">
+    <kbd>D</kbd> toggle drawing
+    <span class="sep">|</span>
+    <kbd>Del</kbd> clear &amp; shatter
+    <span class="sep">|</span>
+    open palm 1 s = clear
+  </div>
+</div>
+
+<!-- MediaPipe CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+<!-- Three.js CDN (r128 — has examples/js OrbitControls) -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+//  Pixel landscape background (unchanged)
+// ═══════════════════════════════════════════════════════════════
+(function () {
+  const bg  = document.getElementById('pixelBg');
+  const ctx = bg.getContext('2d');
+  const PX  = 4;
+  const clouds = [
+    { x: 0.18, y: 0.10, w: 18, h: 8 },
+    { x: 0.42, y: 0.07, w: 28, h: 14 },
+    { x: 0.70, y: 0.12, w: 22, h: 10 },
+    { x: 0.85, y: 0.08, w: 14, h: 7  },
+  ];
+  let cloudOff = 0;
+
+  function px(x, y, color) { ctx.fillStyle = color; ctx.fillRect(x*PX, y*PX, PX, PX); }
+
+  function drawScene() {
+    const W = bg.width, H = bg.height;
+    const COLS = Math.floor(W/PX), ROWS = Math.floor(H/PX);
+    ctx.clearRect(0, 0, W, H);
+
+    for (let r = 0; r < ROWS * 0.55; r++) {
+      const t = r / (ROWS * 0.55);
+      ctx.fillStyle = `rgb(${Math.round(90+(168-90)*t)},${Math.round(184+(228-184)*t)},${Math.round(245+(250-245)*t)})`;
+      ctx.fillRect(0, r*PX, W, PX);
+    }
+
+    const groundRow = Math.floor(ROWS * 0.56);
+    const mtns = [{px:0.22,py:0.28,hw:0.14},{px:0.38,py:0.22,hw:0.17},{px:0.55,py:0.25,hw:0.14},{px:0.68,py:0.29,hw:0.11}];
+    for (const m of mtns) {
+      const pc=Math.floor(m.px*COLS), pr=Math.floor(m.py*ROWS), hw=Math.floor(m.hw*COLS);
+      for (let r=pr; r<=groundRow; r++) {
+        const spread=Math.floor(hw*(r-pr)/(groundRow-pr));
+        for (let c=pc-spread; c<=pc+spread; c++) {
+          const t=(r-pr)/(groundRow-pr);
+          px(c,r,t<0.15?`rgb(220,235,245)`:t<0.25?`rgb(185,210,230)`:`rgb(${Math.round(110+30*t)},${Math.round(148+22*t)},${Math.round(178+12*t)})`);
+        }
+      }
+    }
+
+    const forestRow = Math.floor(ROWS * 0.52);
+    for (let c=0; c<COLS; c++) {
+      const seed=Math.sin(c*0.31)*0.5+Math.sin(c*0.07)*0.5;
+      const h=Math.floor(3+(seed*0.5+0.5)*5), top=forestRow-h;
+      for (let r=top; r<=groundRow; r++) {
+        const t=(r-top)/(h+(groundRow-forestRow));
+        px(c,r,t<0.4?`rgb(${30+Math.round(t*30)},${80+Math.round(t*40)},${30+Math.round(t*20)})`:`rgb(${40+Math.round(t*20)},${100+Math.round(t*30)},${35+Math.round(t*10)})`);
+      }
+    }
+
+    for (let r=groundRow; r<ROWS*0.75; r++) {
+      const t=(r-groundRow)/(ROWS*0.75-groundRow);
+      ctx.fillStyle=`rgb(${Math.round(60+t*20)},${Math.round(185-t*50)},${Math.round(40+t*15)})`;
+      ctx.fillRect(0,r*PX,W,PX);
+    }
+    for (let r=Math.floor(ROWS*0.75); r<ROWS; r++) {
+      const t=(r-ROWS*0.75)/(ROWS*0.25);
+      ctx.fillStyle=`rgb(${Math.round(160+t*30)},${Math.round(120+t*20)},${Math.round(70+t*15)})`;
+      ctx.fillRect(0,r*PX,W,PX);
+    }
+
+    const cOff=Math.floor(cloudOff)%COLS;
+    for (const cl of clouds) {
+      const baseC=(Math.floor(cl.x*COLS)+cOff)%COLS, baseR=Math.floor(cl.y*ROWS);
+      const shapes=[
+        {dc:0,dr:0,rw:cl.w,rh:cl.h*0.6},
+        {dc:-cl.w*0.25,dr:-cl.h*0.35,rw:cl.w*0.55,rh:cl.h*0.5},
+        {dc:cl.w*0.22,dr:-cl.h*0.28,rw:cl.w*0.45,rh:cl.h*0.45},
+      ];
+      for (const s of shapes) {
+        for (let dr=-s.rh; dr<=s.rh; dr++) for (let dc=-s.rw; dc<=s.rw; dc++) {
+          if ((dc/s.rw)**2+(dr/s.rh)**2>1) continue;
+          const cc=(baseC+Math.floor(s.dc+dc)+COLS*4)%COLS, rr=baseR+Math.floor(s.dr+dr);
+          if (rr<0||rr>=ROWS) continue;
+          px(cc,rr,dr<-s.rh*0.3?'#ffffff':'#d0e8f8');
+        }
+      }
+    }
+  }
+
+  function resize() { bg.width=window.innerWidth; bg.height=window.innerHeight; drawScene(); }
+  let last=0;
+  function animate(ts) { requestAnimationFrame(animate); if(ts-last<120)return; last=ts; cloudOff+=0.15; drawScene(); }
+  window.addEventListener('resize', resize);
+  resize();
+  requestAnimationFrame(animate);
+})();
+
+// ═══════════════════════════════════════════════════════════════
+//  Element refs
+// ═══════════════════════════════════════════════════════════════
+const video          = document.getElementById('webcam');
+const drawCanvas     = document.getElementById('drawingCanvas');
+const skelCanvas     = document.getElementById('skeletonCanvas');
+const faceCanvas     = document.getElementById('faceCanvas');
+const threeCanvas    = document.getElementById('threeCanvas');
+const drawCtx        = drawCanvas.getContext('2d');
+const skelCtx        = skelCanvas.getContext('2d');
+const faceCtx        = faceCanvas.getContext('2d');
+const modeLabel      = document.getElementById('modeLabel');
+const statusEl       = document.getElementById('status');
+const colorPicker    = document.getElementById('colorPicker');
+const sizeSlider     = document.getElementById('sizeSlider');
+const sizeValueBadge = document.getElementById('sizeValueBadge');
+const sizeDotCircle  = document.getElementById('sizeDotCircle');
+const weightDisplay  = document.getElementById('weightDisplay');
+const colorNameHud   = document.getElementById('colorNameHud');
+
+// ═══════════════════════════════════════════════════════════════
+//  Canvas dimensions
+// ═══════════════════════════════════════════════════════════════
+const W = 920, H = 560;
+drawCanvas.width = skelCanvas.width = faceCanvas.width = W;
+drawCanvas.height = skelCanvas.height = faceCanvas.height = H;
+// threeCanvas sized by renderer.setSize below
+
+// ═══════════════════════════════════════════════════════════════
+//  Three.js setup
+// ═══════════════════════════════════════════════════════════════
+const scene       = new THREE.Scene();
+const threeCamera = new THREE.PerspectiveCamera(50, W / H, 0.1, 200);
+threeCamera.position.set(0, 0, 6);
+
+const renderer = new THREE.WebGLRenderer({ canvas: threeCanvas, alpha: true, antialias: true });
+renderer.setSize(W, H);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setClearColor(0x000000, 0);
+
+const controls = new THREE.OrbitControls(threeCamera, threeCanvas);
+controls.enableDamping   = true;
+controls.dampingFactor   = 0.05;
+controls.autoRotate      = false;
+controls.autoRotateSpeed = 0;
+controls.enableZoom      = false;
+controls.enablePan       = false;
+
+// Lights
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
+scene.add(ambientLight);
+
+const fingerLight = new THREE.PointLight(0xffffff, 3.5, 18);
+fingerLight.position.set(0, 0, 3);
+scene.add(fingerLight);
+
+const orbitLight = new THREE.PointLight(0xff6600, 2.2, 24);
+scene.add(orbitLight);
+let orbitAngle = 0;
+
+// World-space helpers (based on fixed camera at z=6, fov=50)
+const WORLD_HALF_H = Math.tan(25 * Math.PI / 180) * 6;   // ≈ 2.80
+const WORLD_HALF_W = WORLD_HALF_H * (W / H);               // ≈ 4.60
+
+function canvasToWorld(cx, cy, z = 0) {
+  return new THREE.Vector3(
+    (cx / W - 0.5) * WORLD_HALF_W * 2,
+    -(cy / H - 0.5) * WORLD_HALF_H * 2,
+    z
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  3D stroke state
+// ═══════════════════════════════════════════════════════════════
+const strokes3D     = [];   // finished stroke objects
+const particles     = [];   // shatter particles
+let currentPts      = [];   // world-space Vector3 being collected
+let currentWeights  = [];   // liveWeight per collected point
+let currentColor    = '#ff4444';
+
+// ── Shockwave ───────────────────────────────────────────────────
+let shockActive    = false;
+let shockStartTime = 0;
+const SHOCK_MS     = 600;
+
+function triggerShockwave() {
+  if (strokes3D.length === 0) return;
+  shockActive    = true;
+  shockStartTime = performance.now();
+  for (const s of strokes3D) {
+    if (!s.mesh) continue;
+    s.shockOrigin = s.mesh.position.clone();
+    const dir = s.mesh.position.clone();
+    if (dir.length() < 0.3) dir.set(Math.random()-0.5, Math.random()-0.5, 0);
+    s.shockDir = dir.normalize();
+  }
+}
+
+function updateShockwave(now) {
+  const t    = Math.min((now - shockStartTime) / SHOCK_MS, 1);
+  const wave = Math.sin(t * Math.PI) * 3.5;
+  for (const s of strokes3D) {
+    if (!s.mesh || !s.shockOrigin) continue;
+    s.mesh.position.copy(s.shockOrigin).addScaledVector(s.shockDir, wave);
+  }
+  if (t >= 1) {
+    shockActive = false;
+    for (const s of strokes3D) {
+      if (s.mesh && s.shockOrigin) s.mesh.position.copy(s.shockOrigin);
+    }
+  }
+}
+
+// ── Shatter / delete ─────────────────────────────────────────────
+function triggerShatter() {
+  for (const s of strokes3D) {
+    if (!s.mesh) continue;
+    const n = 6 + Math.floor(Math.random() * 8);
+    for (let i = 0; i < n; i++) {
+      const geo  = new THREE.SphereGeometry(0.035 + Math.random() * 0.055, 4, 4);
+      const mat  = new THREE.MeshStandardMaterial({
+        color: s.color, emissive: s.color, emissiveIntensity: 0.45,
+        transparent: true, opacity: 1,
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.copy(s.mesh.position);
+      mesh.position.x += (Math.random() - 0.5) * 2.5;
+      mesh.position.y += (Math.random() - 0.5) * 2.5;
+      mesh.position.z += (Math.random() - 0.5) * 0.4;
+      const vel = new THREE.Vector3(
+        (Math.random()-0.5) * 0.14,
+        (Math.random()-0.5) * 0.14 + 0.02,
+        (Math.random()-0.5) * 0.08
+      );
+      scene.add(mesh);
+      particles.push({ mesh, mat, vel, life: 1 });
+    }
+    scene.remove(s.mesh);
+    s.mesh.geometry.dispose();
+    s.mesh.material.dispose();
+  }
+  strokes3D.length = 0;
+}
+
+function updateParticles() {
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.life -= 0.018;
+    if (p.life <= 0) {
+      scene.remove(p.mesh);
+      p.mesh.geometry.dispose();
+      p.mat.dispose();
+      particles.splice(i, 1);
+      continue;
+    }
+    p.mesh.position.add(p.vel);
+    p.vel.y -= 0.0009;
+    p.mat.opacity = Math.max(0, p.life);
+  }
+}
+
+// ── Build 3D tube stroke ──────────────────────────────────────────
+const BEHAVIORS = ['rotate', 'pulse', 'drift', 'wobble'];
+
+function buildStroke3D(pts, weights, color) {
+  if (pts.length < 3) return;
+
+  const avgW     = weights.reduce((a, b) => a + b, 0) / weights.length;
+  const tubeR    = Math.max(0.02, avgW * 0.008);
+  const segs     = Math.min(Math.max(pts.length * 2, 30), 200);
+  const curve    = new THREE.CatmullRomCurve3(pts);
+  const geometry = new THREE.TubeGeometry(curve, segs, tubeR, 8, false);
+  const col      = new THREE.Color(color);
+  const material = new THREE.MeshStandardMaterial({
+    color: col, metalness: 0.35, roughness: 0.35,
+    emissive: col, emissiveIntensity: 0.1,
+  });
+
+  const mesh = new THREE.Mesh(geometry, material);
+  // Random tilt so strokes angle in 3D space
+  mesh.rotation.x = (Math.random() - 0.5) * 0.55;
+  mesh.rotation.y = (Math.random() - 0.5) * 0.4;
+  scene.add(mesh);
+
+  const behavior = BEHAVIORS[Math.floor(Math.random() * BEHAVIORS.length)];
+
+  const s = {
+    mesh, geometry, material, color: col, behavior,
+    rotAxis:    new THREE.Vector3(Math.random()-0.5, Math.random()-0.5, Math.random()-0.5).normalize(),
+    rotSpeed:   (0.003 + Math.random()*0.007) * (Math.random()<0.5 ? 1 : -1),
+    pulsePhase: Math.random() * Math.PI * 2,
+    pulseSpeed: 0.7 + Math.random() * 1.3,
+    driftDir:   new THREE.Vector3(
+      (Math.random()-0.5)*0.0009, (Math.random()-0.5)*0.0009, (Math.random()-0.5)*0.0004
+    ),
+    wobbleAmp:  0.025 + Math.random() * 0.035,
+    wobbleFreq: 0.8   + Math.random() * 1.6,
+    wobbleOrig: null,
+    shockOrigin: null, shockDir: null,
+  };
+
+  if (behavior === 'wobble') {
+    const pos = geometry.attributes.position;
+    s.wobbleOrig = new Float32Array(pos.array);
+  }
+
+  strokes3D.push(s);
+}
+
+// ── Per-stroke behavior update ────────────────────────────────────
+function updateBehavior(s, now) {
+  if (!s.mesh) return;
+  switch (s.behavior) {
+    case 'rotate':
+      s.mesh.rotateOnAxis(s.rotAxis, s.rotSpeed);
+      break;
+    case 'pulse': {
+      const sc = 1 + 0.12 * Math.sin(now * 0.001 * s.pulseSpeed + s.pulsePhase);
+      s.mesh.scale.setScalar(sc);
+      break;
+    }
+    case 'drift':
+      if (!shockActive) {
+        s.mesh.position.add(s.driftDir);
+        if (s.mesh.position.length() > 8) s.mesh.position.multiplyScalar(0.5);
+      }
+      break;
+    case 'wobble':
+      if (s.wobbleOrig) {
+        const pos  = s.geometry.attributes.position;
+        const arr  = pos.array;
+        const orig = s.wobbleOrig;
+        const t    = now * 0.0015 * s.wobbleFreq;
+        for (let i = 0; i < pos.count; i++) {
+          const ph   = i * 0.3 + t;
+          arr[i*3]   = orig[i*3]   + Math.sin(ph)       * s.wobbleAmp;
+          arr[i*3+1] = orig[i*3+1] + Math.cos(ph * 1.2) * s.wobbleAmp;
+          arr[i*3+2] = orig[i*3+2] + Math.sin(ph * 0.8) * s.wobbleAmp * 0.5;
+        }
+        pos.needsUpdate = true;
+        s.geometry.computeVertexNormals();
+      }
+      break;
+  }
+}
+
+// ── Finalize current stroke into a 3D tube ────────────────────────
+function finalizeStroke() {
+  if (currentPts.length >= 3) {
+    buildStroke3D([...currentPts], [...currentWeights], currentColor);
+  }
+  drawCtx.clearRect(0, 0, W, H);
+  currentPts     = [];
+  currentWeights = [];
+  smoothTip      = null;
+  strokeBuf      = [];
+  prevVelTip     = null;
+  prevPoint      = null;
+  liveWeight     = brushSize;
+  weightDisplay.classList.remove('visible');
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  Drawing state
+// ═══════════════════════════════════════════════════════════════
+let isDrawing  = false;
+let prevPoint  = null;
+let smoothTip  = null;
+let strokeBuf  = [];
+const SMOOTH   = 0.4;
+const BUF_MAX  = 4;
+let brushColor = '#ff4444';
+let brushSize  = 6;
+
+const MAX_VEL  = 28;
+let liveWeight = 6;
+let prevVelTip = null;
+
+// ── Open-palm clear ───────────────────────────────────────────────
+let palmHeldSince  = null;
+let lastPalmCenter = null;
+const PALM_STILL_PX = 22;
+const PALM_HOLD_MS  = 1000;
+
+// ═══════════════════════════════════════════════════════════════
+//  Colour palette
+// ═══════════════════════════════════════════════════════════════
+const PALETTE = [
+  { hex: '#ff4444', name: 'Red'    },
+  { hex: '#ff9f1c', name: 'Orange' },
+  { hex: '#ffe94e', name: 'Yellow' },
+  { hex: '#39ff14', name: 'Green'  },
+  { hex: '#00dcff', name: 'Cyan'   },
+  { hex: '#3b82f6', name: 'Blue'   },
+  { hex: '#a855f7', name: 'Purple' },
+  { hex: '#ff6eb4', name: 'Pink'   },
+  { hex: '#ffffff', name: 'White'  },
+];
+let paletteIdx   = 0;
+let mouthWasOpen = false;
+
+colorNameHud.style.color = PALETTE[0].hex;
+
+function cyclePalette() {
+  paletteIdx = (paletteIdx + 1) % PALETTE.length;
+  const entry = PALETTE[paletteIdx];
+  brushColor  = entry.hex;
+  colorPicker.value = brushColor;
+  swatches.forEach(s => s.classList.toggle('active', s.dataset.color === brushColor));
+  colorNameHud.textContent = '● ' + entry.name;
+  colorNameHud.style.color = entry.hex;
+  triggerShockwave();   // ← shockwave on every mouth-open colour cycle
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  Controls
+// ═══════════════════════════════════════════════════════════════
+const swatches = document.querySelectorAll('.swatch');
+
+swatches.forEach(sw => {
+  sw.addEventListener('click', () => {
+    swatches.forEach(s => s.classList.remove('active'));
+    sw.classList.add('active');
+    brushColor = sw.dataset.color;
+    colorPicker.value = brushColor;
+  });
+});
+
+colorPicker.addEventListener('input', e => {
+  brushColor = e.target.value;
+  swatches.forEach(s => s.classList.remove('active'));
+  document.getElementById('colorTrigger').style.background = brushColor;
+});
+
+function updateSize(val) {
+  brushSize = parseInt(val);
+  sizeValueBadge.textContent = brushSize + ' px';
+  const d   = Math.round(2 + (brushSize / 30) * 26);
+  sizeDotCircle.style.width  = d + 'px';
+  sizeDotCircle.style.height = d + 'px';
+  const pct = ((brushSize - 2) / 28 * 100).toFixed(1);
+  sizeSlider.style.setProperty('--pct', pct + '%');
+}
+sizeSlider.addEventListener('input', e => updateSize(e.target.value));
+updateSize(sizeSlider.value);
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'd' || e.key === 'D') toggleDrawing();
+  if (e.key === 'Delete' || e.key === 'Backspace') clearDrawing();
+});
+
+function toggleDrawing() {
+  if (isDrawing) {
+    finalizeStroke();   // complete the current 3D tube
+    isDrawing = false;
+  } else {
+    currentPts     = [];
+    currentWeights = [];
+    currentColor   = brushColor;   // snapshot colour at stroke start
+    isDrawing      = true;
+  }
+  prevPoint = null;
+  modeLabel.textContent = isDrawing ? 'Drawing' : 'Idle';
+  modeLabel.className   = isDrawing ? 'drawing' : 'idle';
+}
+
+function clearDrawing() {
+  drawCtx.clearRect(0, 0, W, H);
+  currentPts     = [];
+  currentWeights = [];
+  prevPoint      = null;
+  triggerShatter();   // dramatic shatter effect
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  Hand skeleton + stroke collection
+// ═══════════════════════════════════════════════════════════════
+const CONNECTIONS = [
+  [0,1],[0,5],[0,17],[5,9],[9,13],[13,17],
+  [1,2],[2,3],[3,4],
+  [5,6],[6,7],[7,8],
+  [9,10],[10,11],[11,12],
+  [13,14],[14,15],[15,16],
+  [17,18],[18,19],[19,20]
+];
+
+function drawSkeleton(landmarks) {
+  skelCtx.clearRect(0, 0, W, H);
+  if (!landmarks) return;
+
+  const pts = landmarks.map(lm => ({ x: (1 - lm.x) * W, y: lm.y * H }));
+
+  // Always update finger light so it follows the fingertip
+  fingerLight.position.copy(canvasToWorld(pts[8].x, pts[8].y, 1.5));
+
+  // Bones
+  skelCtx.strokeStyle = 'rgba(0,220,255,0.7)';
+  skelCtx.lineWidth   = 2;
+  skelCtx.lineCap     = 'round';
+  for (const [a, b] of CONNECTIONS) {
+    skelCtx.beginPath();
+    skelCtx.moveTo(pts[a].x, pts[a].y);
+    skelCtx.lineTo(pts[b].x, pts[b].y);
+    skelCtx.stroke();
+  }
+
+  // Dots
+  for (let i = 0; i < pts.length; i++) {
+    const isTip = (i === 8);
+    const r = isTip ? 8 : 4;
+    skelCtx.beginPath();
+    skelCtx.arc(pts[i].x, pts[i].y, r, 0, Math.PI * 2);
+    skelCtx.fillStyle   = isTip ? (isDrawing ? '#ff4444' : '#ffffff') : '#00dcff';
+    skelCtx.shadowColor = isTip ? (isDrawing ? '#ff4444' : '#00dcff') : '#00dcff';
+    skelCtx.shadowBlur  = isTip ? 14 : 7;
+    skelCtx.fill();
+    skelCtx.shadowBlur  = 0;
+  }
+
+  // ── Open palm → clear canvas after 1 s ──────────────────────
+  const fingerTips = [8, 12, 16, 20];
+  const fingerPIPs = [6, 10, 14, 18];
+  const openPalm   = fingerTips.every((tip, i) => landmarks[tip].y < landmarks[fingerPIPs[i]].y);
+
+  if (openPalm) {
+    const cx = (pts[0].x + pts[5].x + pts[9].x + pts[13].x + pts[17].x) / 5;
+    const cy = (pts[0].y + pts[5].y + pts[9].y + pts[13].y + pts[17].y) / 5;
+    if (lastPalmCenter) {
+      const moved = Math.hypot(cx - lastPalmCenter.x, cy - lastPalmCenter.y);
+      if (moved < PALM_STILL_PX) {
+        if (!palmHeldSince) palmHeldSince = Date.now();
+        const progress = Math.min((Date.now() - palmHeldSince) / PALM_HOLD_MS, 1);
+        const ringR    = 32;
+        skelCtx.beginPath();
+        skelCtx.arc(cx, cy, ringR, -Math.PI/2, -Math.PI/2 + Math.PI*2*progress);
+        skelCtx.strokeStyle = progress >= 1 ? '#ff4444' : '#ffffff';
+        skelCtx.lineWidth   = 3;
+        skelCtx.shadowColor = progress >= 1 ? '#ff4444' : '#00dcff';
+        skelCtx.shadowBlur  = 10;
+        skelCtx.stroke();
+        skelCtx.shadowBlur  = 0;
+        if (progress >= 1) { clearDrawing(); palmHeldSince = null; }
+      } else { palmHeldSince = null; }
+    }
+    lastPalmCenter = { x: cx, y: cy };
+  } else { palmHeldSince = null; lastPalmCenter = null; }
+
+  // ── Stroke: EMA smooth + velocity weight + 2D preview + 3D collect ──
+  if (isDrawing) {
+    const raw = pts[8];
+
+    // EMA smoothing
+    if (!smoothTip) { smoothTip = { x: raw.x, y: raw.y }; }
+    else {
+      smoothTip.x = SMOOTH * raw.x + (1 - SMOOTH) * smoothTip.x;
+      smoothTip.y = SMOOTH * raw.y + (1 - SMOOTH) * smoothTip.y;
+    }
+
+    // Velocity → weight (brushSize = max cap)
+    if (prevVelTip) {
+      const vel = Math.hypot(smoothTip.x - prevVelTip.x, smoothTip.y - prevVelTip.y);
+      const t   = Math.min(vel / MAX_VEL, 1);
+      const minW = Math.max(1, brushSize * 0.12);
+      liveWeight += (minW + (brushSize - minW) * (1 - t) - liveWeight) * 0.22;
+    }
+    prevVelTip = { x: smoothTip.x, y: smoothTip.y };
+    weightDisplay.classList.add('visible');
+    weightDisplay.textContent = '⬤  ' + liveWeight.toFixed(1) + ' px';
+
+    // Collect world-space point for 3D tube (min distance filter)
+    const wp = canvasToWorld(smoothTip.x, smoothTip.y, 0);
+    if (currentPts.length === 0 || wp.distanceTo(currentPts[currentPts.length-1]) > 0.022) {
+      currentPts.push(wp);
+      currentWeights.push(liveWeight);
+    }
+
+    // 2D preview line (thin, semi-transparent — disappears when stroke finalizes)
+    strokeBuf.push({ x: smoothTip.x, y: smoothTip.y });
+    if (strokeBuf.length > BUF_MAX) strokeBuf.shift();
+
+    if (strokeBuf.length >= 2) {
+      const p0   = strokeBuf[strokeBuf.length - 2];
+      const p1   = strokeBuf[strokeBuf.length - 1];
+      const mid0 = { x: (p0.x + p1.x) / 2, y: (p0.y + p1.y) / 2 };
+      if (prevPoint) {
+        drawCtx.strokeStyle = brushColor;
+        drawCtx.lineWidth   = liveWeight;
+        drawCtx.lineCap     = 'round';
+        drawCtx.lineJoin    = 'round';
+        drawCtx.globalAlpha = 0.45;   // semi-transparent preview
+        drawCtx.beginPath();
+        drawCtx.moveTo(prevPoint.x, prevPoint.y);
+        drawCtx.quadraticCurveTo(p0.x, p0.y, mid0.x, mid0.y);
+        drawCtx.stroke();
+        drawCtx.globalAlpha = 1;
+      }
+      prevPoint = mid0;
+    }
+  } else {
+    prevPoint  = null;
+    smoothTip  = null;
+    strokeBuf  = [];
+    prevVelTip = null;
+    liveWeight = brushSize;
+    weightDisplay.classList.remove('visible');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  Face overlay — constellation style
+// ═══════════════════════════════════════════════════════════════
+function drawFaceMesh(landmarks) {
+  faceCtx.clearRect(0, 0, W, H);
+  if (!landmarks) { mouthWasOpen = false; return; }
+
+  // ── Mouth open detection only — no face overlay drawn ──
+  const isOpen = Math.abs(landmarks[14].y - landmarks[13].y) > 0.022;
+  if (isOpen && !mouthWasOpen) cyclePalette();
+  mouthWasOpen = isOpen;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  MediaPipe Hands
+// ═══════════════════════════════════════════════════════════════
+const hands = new Hands({ locateFile: f => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}` });
+hands.setOptions({ maxNumHands: 1, modelComplexity: 1, minDetectionConfidence: 0.7, minTrackingConfidence: 0.6 });
+
+hands.onResults(results => {
+  statusEl.textContent = '';
+  const lm = results.multiHandLandmarks?.[0] ?? null;
+  drawSkeleton(lm);
+  if (!lm) {
+    // Hand left frame — finalize current segment as a tube, keep drawing mode ON
+    if (isDrawing && currentPts.length >= 3) {
+      buildStroke3D([...currentPts], [...currentWeights], currentColor);
+    }
+    drawCtx.clearRect(0, 0, W, H);
+    currentPts     = [];
+    currentWeights = [];
+    prevPoint      = null;
+    prevVelTip     = null;
+    liveWeight     = brushSize;
+    smoothTip      = null;
+    strokeBuf      = [];
+    weightDisplay.classList.remove('visible');
+    palmHeldSince  = null;
+    lastPalmCenter = null;
+    // isDrawing intentionally preserved
+  }
+});
+
+// ═══════════════════════════════════════════════════════════════
+//  MediaPipe Face Mesh
+// ═══════════════════════════════════════════════════════════════
+const faceMesh = new FaceMesh({ locateFile: f => `https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${f}` });
+faceMesh.setOptions({ maxNumFaces: 1, refineLandmarks: true, minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
+faceMesh.onResults(results => drawFaceMesh(results.multiFaceLandmarks?.[0] ?? null));
+
+// ═══════════════════════════════════════════════════════════════
+//  Camera — feeds both models each frame
+// ═══════════════════════════════════════════════════════════════
+(async () => {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { width: W, height: H, facingMode: 'user' } });
+    video.srcObject = stream;
+    statusEl.textContent = 'Camera ready — raise your hand!';
+    const cam = new Camera(video, {
+      onFrame: async () => { await hands.send({ image: video }); await faceMesh.send({ image: video }); },
+      width: W, height: H
+    });
+    cam.start();
+    video.addEventListener('playing', () => { statusEl.textContent = ''; }, { once: true });
+  } catch (err) {
+    statusEl.textContent = `Camera error: ${err.message}`;
+    console.error(err);
+  }
+})();
+
+// ═══════════════════════════════════════════════════════════════
+//  Three.js animation loop
+// ═══════════════════════════════════════════════════════════════
+function animate3D(now) {
+  requestAnimationFrame(animate3D);
+
+  // Orbiting accent light
+  orbitAngle += 0.007;
+  orbitLight.position.set(
+    Math.cos(orbitAngle) * 5,
+    Math.sin(orbitAngle * 0.6) * 2.5,
+    Math.sin(orbitAngle) * 4
+  );
+
+  // Per-stroke behaviors
+  for (const s of strokes3D) updateBehavior(s, now);
+
+  // Shockwave
+  if (shockActive) updateShockwave(now);
+
+  // Shatter particles
+  updateParticles();
+
+  controls.update();
+  renderer.render(scene, threeCamera);
+}
+requestAnimationFrame(animate3D);
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<img
+  src="http://localhost:3001/icons/arrow-right.872716b.svg"
+  width="24"
+  height="24"
+  loading="lazy"
+  alt=""
+/>

@@ -1,0 +1,26 @@
+{
+  "extends": "@vue/tsconfig/tsconfig.dom.json",
+  "include": ["env.d.ts", "projects/vue-wrapper/src"],
+  "exclude": [
+    "projects/vue-wrapper/src/emotion/index.ts",
+    "projects/vue-wrapper/src/partials/index.ts",
+    "projects/vue-wrapper/src/testing/index.ts",
+    "projects/vue-wrapper/src/jsdom-polyfill/index.ts"
+  ],
+  "compilerOptions": {
+    "rootDir": "projects/vue-wrapper/src",
+    "outDir": "dist/vue-wrapper",
+    "declaration": true,
+    "declarationDir": "dist/vue-wrapper/esm",
+    "paths": {
+      "@/*": ["./projects/vue-wrapper/src/public-api.ts"]
+    },
+    "types": ["node"],
+    "noEmit": false
+  },
+  "references": [
+    {
+      "path": "./tsconfig.config.json"
+    }
+  ]
+}

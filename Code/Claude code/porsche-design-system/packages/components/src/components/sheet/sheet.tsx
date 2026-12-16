@@ -1,0 +1,147 @@
+import { Component, Element, Event, type EventEmitter, h, type JSX, Prop } from '@stencil/core';
+import type { PropTypes, SelectedAriaAttributes } from '../../types';
+import {
+  AllowedTypes,
+  attachComponentCss,
+  createTopLayerController,
+  getSlotTextContent,
+  hasNamedSlot,
+  hasPropValueChanged,
+  onCancelDialog,
+  onClickDialog,
+  parseAndGetAriaAttributes,
+  setScrollLock,
+  showDialog,
+  type TopLayerController,
+  validateProps,
+  warnIfAriaAndHeadingPropsAreUndefined,
+} from '../../utils';
+import { onTransitionEnd } from '../../utils/dialog/dialog';
+import { DialogBase } from '../common/dialog-base/dialog-base';
+import { getComponentCss } from './sheet-styles';
+import {
+  SHEET_ARIA_ATTRIBUTES,
+  SHEET_BACKGROUNDS,
+  type SheetAriaAttribute,
+  type SheetBackground,
+  type SheetMotionHiddenEndEventDetail,
+  type SheetMotionVisibleEndEventDetail,
+} from './sheet-utils';
+
+const propTypes: PropTypes<typeof Sheet> = {
+  open: AllowedTypes.boolean,
+  dismissButton: AllowedTypes.boolean,
+  disableBackdropClick: AllowedTypes.boolean,
+  background: AllowedTypes.oneOf<SheetBackground>(SHEET_BACKGROUNDS),
+  aria: AllowedTypes.aria<SheetAriaAttribute>(SHEET_ARIA_ATTRIBUTES),
+};
+
+/**
+ * @slot {"name": "header", "description": "Renders a header section above the content area." }
+ * @slot {"name": "", "description": "Default slot for the main content." }
+ *
+ * @controlled {"props": ["open"], "event": "dismiss"}
+ */
+@Component({
+  tag: 'p-sheet',
+  shadow: true,
+})
+export class Sheet {
+  @Element() public host!: HTMLElement;
+
+  /** Controls whether the sheet panel slides in from the bottom and is visible to the user. */
+  @Prop() public open: boolean = false;
+
+  /** Shows a dismiss button in the sheet header so users can manually close it. */
+  @Prop() public dismissButton?: boolean = true;
+
+  /**When enabled, clicking the backdrop will not close the sheet. */
+  @Prop() public disableBackdropClick?: boolean = false;
+
+  /** Sets the background color of the sheet panel (`canvas` or `surface`). */
+  @Prop() public background?: SheetBackground = 'canvas';
+
+  /** Sets ARIA attributes on the sheet dialog element for improved accessibility when the default `aria-label` is insufficient. */
+  @Prop() public aria?: SelectedAriaAttributes<SheetAriaAttribute>;
+
+  /** Emitted when the user dismisses the sheet via the close button, backdrop click, or Escape key. */
+  @Event({ bubbles: false }) public dismiss?: EventEmitter<void>;
+
+  /** Emitted after the sheet's open transition has fully completed and the panel is visible. */
+  @Event({ bubbles: false }) public motionVisibleEnd?: EventEmitter<SheetMotionVisibleEndEventDetail>;
+
+  /** Emitted after the sheet's close transition has fully completed and the panel is hidden. */
+  @Event({ bubbles: false }) public motionHiddenEnd?: EventEmitter<SheetMotionHiddenEndEventDetail>;
+
+  private dialog: HTMLDialogElement;
+  private scroller: HTMLDivElement;
+  private hasHeader: boolean;
+  private topLayer: TopLayerController = createTopLayerController({
+    getElement: () => this.dialog,
+    isShown: () => !!this.dialog?.open,
+    show: () => showDialog(this.dialog, this.scroller),
+    hide: () => this.dialog?.close(),
+  });
+
+  public componentShouldUpdate(newVal: unknown, oldVal: unknown): boolean {
+    return hasPropValueChanged(newVal, oldVal);
+  }
+
+  public componentWillRender(): void {
+    setScrollLock(this.open);
+  }
+
+  public componentDidRender(): void {
+    if (this.open) {
+      this.topLayer.requestShow();
+    } else {
+      this.topLayer.requestHide();
+    }
+  }
+
+  public disconnectedCallback(): void {
+    setScrollLock(false);
+    this.topLayer.cancel();
+  }
+
+  public render(): JSX.Element {
+    validateProps(this, propTypes);
+
+    this.hasHeader = hasNamedSlot(this.host, 'header');
+
+    if (this.open) {
+      warnIfAriaAndHeadingPropsAreUndefined(this.host, this.hasHeader, this.aria);
+    }
+
+    attachComponentCss(this.host, getComponentCss, this.open, this.background, this.dismissButton);
+
+    return (
+      <DialogBase
+        host={this.host}
+        inert={!this.open}
+        dialogRef={(el) => (this.dialog = el)}
+        scrollerRef={(el) => (this.scroller = el)}
+        dismissable={this.dismissButton ?? undefined}
+        onCancel={(e) => onCancelDialog(e, this.dismissDialog, !this.dismissButton)}
+        onClick={(e) => onClickDialog(e, this.dismissDialog, this.disableBackdropClick)}
+        onTransitionEnd={(e) => onTransitionEnd(e, this.open, this.motionVisibleEnd, this.motionHiddenEnd)}
+        onDismiss={this.dismissButton ? this.dismissDialog : undefined}
+        containerClass="sheet"
+        header={this.hasHeader ? <slot name="header" /> : undefined}
+        ariaAttributes={parseAndGetAriaAttributes({
+          'aria-modal': true,
+          ...(this.hasHeader && {
+            'aria-label': hasNamedSlot(this.host, 'header') && getSlotTextContent(this.host, 'header'),
+          }),
+          ...parseAndGetAriaAttributes(this.aria),
+        })}
+      >
+        <slot />
+      </DialogBase>
+    );
+  }
+
+  private dismissDialog = (): void => {
+    this.dismiss.emit();
+  };
+}

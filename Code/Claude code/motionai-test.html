@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotionAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+        body {
+            background-color: #f9fafb;
+        }
+        .blush-100 {
+            background-color: #f8e8e8;
+            border-color: #f8e8e8;
+        }
+        .blush-200 {
+            background-color: #f0d8d8;
+            border-color: #f0d8d8;
+        }
+        .phone-frame {
+            width: 360px;
+            height: 800px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .app-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 56px;
+            padding: 0 16px;
+            background: white;
+            border-bottom: 1px solid #f3f4f6;
+            flex-shrink: 0;
+            z-index: 10;
+        }
+        .app-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .app-icon {
+            width: 32px;
+            height: 32px;
+            background-color: #dbeafe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #60a5fa;
+            font-size: 18px;
+        }
+        .app-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #6b7280;
+            letter-spacing: -0.5px;
+        }
+        .app-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .notification-icon {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            color: #6b7280;
+        }
+        .profile-pic {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid #f0d8d8;
+            overflow: hidden;
+            cursor: pointer;
+            background-color: #f0d8d8;
+        }
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        main {
+            flex: 1;
+            overflow-y: auto;
+            background: white;
+            padding-bottom: 80px;
+        }
+        .content {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .hero-card {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #f8e8e8;
+            background: white;
+        }
+        .hero-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #93c5fd 0%, #60a5fa 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        .hero-emoji {
+            font-size: 48px;
+            margin-bottom: 8px;
+        }
+        .hero-text {
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .hero-content {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .status-badge {
+            background-color: #dcfce7;
+            color: #4ade80;
+            text-transform: uppercase;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            padding: 0 8px;
+            height: 20px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: fit-content;
+        }
+        .hero-title {
+            font-size: 24px;
+            line-height: 31px;
+            font-weight: 700;
+            color: #6b7280;
+        }
+        .hero-description {
+            font-size: 14px;
+            line-height: 21px;
+            color: #9ca3af;
+            font-weight: 400;
+        }
+        .primary-btn {
+            margin-top: 8px;
+            width: 100%;
+            height: 40px;
+            background-color: #60a5fa;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .primary-btn:hover {
+            background-color: #3b82f6;
+        }
+        .primary-btn:active {
+            background-color: #1d4ed8;
+        }
+        .section-title {
+            font-size: 20px;
+            line-height: 28px;
+            font-weight: 600;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+        }
+        .step {
+            display: flex;
+            padding: 12px 0;
+            min-height: 72px;
+            align-items: center;
+            position: relative;
+        }
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #dbeafe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #60a5fa;
+            font-weight: 600;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .step-content {
+            margin-left: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex: 1;
+        }
+        .step-title {
+            font-size: 14px;
+            line-height: 21px;
+            font-weight: 600;
+            color: #6b7280;
+        }
+        .step-desc {
+            font-size: 12px;
+            line-height: 18px;
+            color: #9ca3af;
+            margin-top: 2px;
+        }
+        .step-divider {
+            position: absolute;
+            bottom: 0;
+            left: 52px;
+            right: 0;
+            height: 1px;
+            background-color: #f3f4f6;
+        }
+        .step:last-child .step-divider {
+            display: none;
+        }
+        nav {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 72px;
+            background: white;
+            border-top: 1px solid #f3f4f6;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 8px;
+            z-index: 20;
+        }
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            min-width: 64px;
+            height: 44px;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            background: none;
+            transition: background-color 0.2s;
+        }
+        .nav-btn.active .nav-icon {
+            background-color: #dbeafe;
+            color: #60a5fa;
+        }
+        .nav-btn.active .nav-label {
+            color: #60a5fa;
+        }
+        .nav-btn:not(.active):hover .nav-icon {
+            background-color: #f8e8e8;
+        }
+        .nav-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            transition: background-color 0.2s;
+        }
+        .nav-label {
+            font-size: 10px;
+            line-height: 14px;
+            font-weight: 600;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        svg {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div style="display: flex; width: 100%; height: 100vh; align-items: center; justify-content: center;">
+        <div class="phone-frame">
+            <!-- App Bar -->
+            <header class="app-bar">
+                <div class="app-bar-left">
+                    <div class="app-icon">💪</div>
+                    <span class="app-title">MotionAI</span>
+                </div>
+                <div class="app-bar-right">
+                    <svg class="notification-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+                    <div class="profile-pic">
+                        <img src="https://i.pravatar.cc/100?img=33" alt="Profile">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main>
+                <div class="content">
+                    <!-- Hero Card -->
+                    <div class="hero-card">
+                        <div class="hero-image">
+                            <div>
+                                <div class="hero-emoji">💪</div>
+                                <div class="hero-text">AI Performance Tracking</div>
+                            </div>
+                        </div>
+                        <div class="hero-content">
+                            <div class="status-badge">System Ready</div>
+                            <h2 class="hero-title">Precision Performance Assessment</h2>
+                            <p class="hero-description">Unlock your personalized training plan driven by real-time AI form tracking and advanced analytics.</p>
+                            <button class="primary-btn">Continue Assessment</button>
+                        </div>
+                    </div>
+
+                    <!-- How It Works Section -->
+                    <div>
+                        <h3 class="section-title">How It Works</h3>
+                        <div class="steps-container">
+                            <div class="step">
+                                <div class="step-circle">01</div>
+                                <div class="step-content">
+                                    <div class="step-title">Assessment</div>
+                                    <div class="step-desc">Answer lifestyle and goal preferences</div>
+                                </div>
+                                <div class="step-divider"></div>
+                            </div>
+                            <div class="step">
+                                <div class="step-circle">02</div>
+                                <div class="step-content">
+                                    <div class="step-title">Personalized Plan</div>
+                                    <div class="step-desc">AI generates a 30-day routine</div>
+                                </div>
+                                <div class="step-divider"></div>
+                            </div>
+                            <div class="step">
+                                <div class="step-circle">03</div>
+                                <div class="step-content">
+                                    <div class="step-title">Start Training</div>
+                                    <div class="step-desc">Live AI tracking for real-time form feedback</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Bottom Navigation -->
+            <nav>
+                <button class="nav-btn active">
+                    <div class="nav-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zM14 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" /></svg>
+                    </div>
+                    <span class="nav-label">Plans</span>
+                </button>
+                <button class="nav-btn">
+                    <div class="nav-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    </div>
+                    <span class="nav-label">Exercise</span>
+                </button>
+                <button class="nav-btn">
+                    <div class="nav-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                    </div>
+                    <span class="nav-label">Stats</span>
+                </button>
+            </nav>
+        </div>
+    </div>
+</body>
+</html>

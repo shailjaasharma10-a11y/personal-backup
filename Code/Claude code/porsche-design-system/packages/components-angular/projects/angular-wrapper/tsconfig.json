@@ -1,0 +1,7 @@
+{
+  "extends": "@porsche-design-system/shared/tsconfig.json",
+  "compilerOptions": {
+    "experimentalDecorators": true
+  },
+  "include": ["./src/partials/index.ts", "./src/emotion/index.ts", "./src/testing/index.ts"]
+}

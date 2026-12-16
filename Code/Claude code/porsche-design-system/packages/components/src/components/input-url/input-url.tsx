@@ -1,0 +1,259 @@
+import { AttachInternals, Component, Element, Event, type EventEmitter, h, type JSX, Prop, Watch } from '@stencil/core';
+import type { BreakpointCustomizable, PropTypes, ValidatorFunction } from '../../types';
+import {
+  AllowedTypes,
+  attachComponentCss,
+  FORM_STATES,
+  getPrefixedTagNames,
+  hasPropValueChanged,
+  implicitSubmit,
+  syncFormState,
+  validateProps,
+} from '../../utils';
+import { InputBase } from '../common/input-base/input-base';
+import { getComponentCss } from './input-url-styles';
+import type {
+  InputUrlBlurEventDetail,
+  InputUrlChangeEventDetail,
+  InputUrlInputEventDetail,
+  InputUrlState,
+} from './input-url-utils';
+
+const propTypes: PropTypes<typeof InputUrl> = {
+  label: AllowedTypes.string,
+  description: AllowedTypes.string,
+  placeholder: AllowedTypes.string,
+  name: AllowedTypes.string,
+  value: AllowedTypes.oneOf<ValidatorFunction>([AllowedTypes.string, AllowedTypes.null]),
+  required: AllowedTypes.boolean,
+  loading: AllowedTypes.boolean,
+  disabled: AllowedTypes.boolean,
+  pattern: AllowedTypes.string,
+  maxLength: AllowedTypes.number,
+  minLength: AllowedTypes.number,
+  form: AllowedTypes.string,
+  autoComplete: AllowedTypes.string,
+  state: AllowedTypes.oneOf<InputUrlState>(FORM_STATES),
+  message: AllowedTypes.string,
+  hideLabel: AllowedTypes.breakpoint('boolean'),
+  indicator: AllowedTypes.boolean,
+  readOnly: AllowedTypes.boolean,
+  compact: AllowedTypes.boolean,
+};
+
+/**
+ * @slot {"name": "label", "description": "Shows a label. Only [phrasing content](https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed."}
+ * @slot {"name": "label-after", "description": "Places additional content after the label text (for content that should not be part of the label, e.g. external links or `p-popover`)."}
+ * @slot {"name": "description", "description": "Shows a description. Only [phrasing content](https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed."}
+ * @slot {"name": "message", "description": "Shows a state message. Only [phrasing content](https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed."}
+ * @slot {"name": "start", "description": "Shows content at the start of the input (e.g. unit prefix)."}
+ * @slot {"name": "end", "description": "Shows content at the end of the input (e.g. toggle button, unit suffix)."}
+ */
+@Component({
+  tag: 'p-input-url',
+  shadow: { delegatesFocus: true },
+  formAssociated: true,
+})
+export class InputUrl {
+  @Element() public host!: HTMLElement;
+
+  /** Sets the visible label text displayed above the input field. */
+  @Prop() public label?: string = '';
+
+  /** Sets a supplementary description displayed below the label to provide additional context. */
+  @Prop() public description?: string = '';
+
+  /** Reduces the input height and padding for a more compact layout. */
+  @Prop() public compact?: boolean = false;
+
+  /** Sets the name submitted with the form data to identify this field's value on the server. */
+  @Prop({ reflect: true }) public name: string;
+  // The "name" property is reflected as an attribute to ensure compatibility with native form submission.
+  // In the React wrapper, all props are synced as properties on the element ref, so reflecting "name" as an attribute ensures it is properly handled in the form submission process.
+
+  /** Sets the current URL value. Must be an absolute URL (e.g. `https://porsche.com`) to pass browser validation. */
+  @Prop({ mutable: true }) public value?: string | null = '';
+
+  /** Provides the browser with a URL autofill hint (e.g. `autocomplete='url'`). */
+  @Prop() public autoComplete?: string;
+
+  /** Makes the field read-only — the value is displayed but cannot be edited. The value is still submitted with the form. */
+  @Prop() public readOnly?: boolean = false;
+
+  /** Associates the field with a form element by its ID when the field is not nested directly inside it. */
+  @Prop({ reflect: true }) public form?: string; // The ElementInternals API automatically detects the form attribute
+
+  /** Sets the maximum number of characters the user can enter. */
+  @Prop() public maxLength?: number;
+
+  /** Sets the minimum number of characters required for the field to be considered valid. */
+  @Prop() public minLength?: number;
+
+  /** Sets placeholder text shown inside the field when it is empty, such as an example URL. */
+  @Prop() public placeholder?: string = '';
+
+  /** Disables the field, preventing all input. The value is not submitted with the form. */
+  @Prop({ mutable: true }) public disabled?: boolean = false;
+
+  /** Marks the field as required — form submission is blocked while this field is empty. */
+  @Prop() public required?: boolean = false;
+
+  /** @experimental Disables the field and displays a loading spinner to indicate an ongoing operation. */
+  @Prop() public loading?: boolean = false;
+
+  /** Sets the validation state, controlling the visual appearance and style of the feedback message (`none`, `success`, `error`). */
+  @Prop() public state?: InputUrlState = 'none';
+
+  /** Shows a URL/link icon at the start of the field as a visual indicator. */
+  @Prop() public indicator?: boolean = false;
+
+  /** Sets the validation feedback message displayed below the field when `state` is `success` or `error`. */
+  @Prop() public message?: string = '';
+
+  /** Hides the visible label while keeping it accessible to screen readers. Supports responsive breakpoint values. */
+  @Prop() public hideLabel?: BreakpointCustomizable<boolean> = false;
+
+  /** Sets a regular expression the entered value must match to be valid. Overrides the browser's default URL validation. */
+  @Prop() public pattern?: string;
+
+  /** Emitted when the input loses focus after its value was changed. */
+  @Event({ bubbles: true }) public change: EventEmitter<InputUrlChangeEventDetail>;
+
+  /** Emitted when the input loses focus, regardless of whether the value changed. */
+  @Event({ bubbles: false }) public blur: EventEmitter<InputUrlBlurEventDetail>;
+
+  /** Emitted on every value change as the user types. */
+  @Event({ bubbles: true }) public input: EventEmitter<InputUrlInputEventDetail>;
+
+  @AttachInternals() private internals: ElementInternals;
+
+  private initialLoading: boolean = false;
+  private inputElement: HTMLInputElement;
+  private defaultValue: string | null;
+
+  // Native input.value is always a string; coerce number/null/undefined to mirror native behavior.
+  private get parsedValue(): string {
+    return String(this.value ?? '');
+  }
+
+  @Watch('value')
+  public onValueChange(): void {
+    if (this.inputElement && this.inputElement.value !== this.parsedValue) {
+      this.inputElement.value = this.parsedValue;
+    }
+  }
+
+  public connectedCallback(): void {
+    this.initialLoading = this.loading;
+  }
+
+  public componentWillLoad(): void {
+    this.defaultValue = this.value; // preserve original type so reset can restore the consumer's exact input
+    this.initialLoading = this.loading;
+  }
+
+  public componentWillUpdate(): void {
+    if (this.loading) {
+      this.initialLoading = true;
+    }
+  }
+
+  public formResetCallback(): void {
+    this.value = this.defaultValue; // triggers value watcher
+  }
+
+  public formDisabledCallback(disabled: boolean): void {
+    // Called when a parent fieldset is disabled or enabled
+    this.disabled = disabled;
+  }
+
+  public formStateRestoreCallback(state: string | null): void {
+    this.value = state;
+  }
+
+  public componentShouldUpdate(newVal: unknown, oldVal: unknown): boolean {
+    return hasPropValueChanged(newVal, oldVal);
+  }
+
+  public componentDidRender(): void {
+    syncFormState(this.internals, this.inputElement, {
+      disabled: this.disabled,
+      readOnly: this.readOnly,
+      value: this.parsedValue,
+    });
+  }
+
+  public render(): JSX.Element {
+    validateProps(this, propTypes);
+
+    attachComponentCss(
+      this.host,
+      getComponentCss,
+      this.disabled,
+      this.loading,
+      this.hideLabel,
+      this.state,
+      this.compact,
+      this.readOnly
+    );
+
+    const PrefixedTagNames = getPrefixedTagNames(this.host);
+
+    return (
+      <InputBase
+        host={this.host}
+        label={this.label}
+        description={this.description}
+        id="input-url"
+        refElement={(el: HTMLInputElement) => (this.inputElement = el)}
+        onInput={this.onInput}
+        onChange={this.onChange}
+        onBlur={this.onBlur}
+        onKeyDown={this.onKeyDown}
+        name={this.name}
+        form={this.form}
+        type="url"
+        required={this.required}
+        placeholder={this.placeholder}
+        maxLength={this.maxLength}
+        minLength={this.minLength}
+        value={this.parsedValue}
+        readOnly={this.readOnly}
+        autoComplete={this.autoComplete}
+        disabled={this.disabled}
+        state={this.state}
+        message={this.message}
+        loading={this.loading}
+        pattern={this.pattern}
+        initialLoading={this.initialLoading}
+        {...(this.indicator && {
+          start: <PrefixedTagNames.pIcon aria-hidden="true" name="linked" color="contrast-low" />,
+        })}
+      />
+    );
+  }
+
+  private onKeyDown = (e: KeyboardEvent): void => {
+    implicitSubmit(e, this.internals, this.host);
+  };
+
+  private onChange = (e: Event): void => {
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    this.change.emit(e);
+  };
+
+  private onBlur = (e: Event): void => {
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    this.blur.emit(e);
+  };
+
+  private onInput = (e: InputEvent): void => {
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    const target = e.target as HTMLInputElement;
+    this.value = target.value; // triggers value watcher
+    this.input.emit(e);
+  };
+}

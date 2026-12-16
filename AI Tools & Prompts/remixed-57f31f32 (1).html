@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1Health</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400&family=DM+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100vw;height:100vh;overflow:hidden;background:#050810;display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif}
+:root{--mint:#a8edca;--sky:#b8d8f8;--lilac:#d4bfff;--bg:#080c14;--g:rgba(255,255,255,0.05);--gb:rgba(255,255,255,0.10);--gbh:rgba(255,255,255,0.13);--t:rgba(255,255,255,0.92);--tm:rgba(255,255,255,0.60);--td:rgba(255,255,255,0.35);--red:#ff6b6b;--ora:#ffaa5a;--grn:#6beda0;--yel:#ffe066}
+
+.phone{width:393px;height:852px;background:var(--bg);border-radius:54px;border:1px solid rgba(255,255,255,0.13);box-shadow:0 0 0 8px #111,0 0 0 10px rgba(255,255,255,0.06),0 60px 120px rgba(0,0,0,0.9);position:relative;overflow:hidden;flex-shrink:0}
+.di{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:126px;height:36px;background:#000;border-radius:20px;z-index:200}
+.hi{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:134px;height:5px;background:rgba(255,255,255,0.22);border-radius:3px;z-index:200}
+.orbs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:0.14}
+.o1{width:300px;height:300px;background:var(--mint);top:-80px;right:-60px;animation:da 9s ease-in-out infinite}
+.o2{width:260px;height:260px;background:var(--lilac);bottom:180px;left:-80px;animation:db 11s ease-in-out infinite}
+.o3{width:200px;height:200px;background:var(--sky);bottom:60px;right:-40px;animation:dc 13s ease-in-out infinite}
+@keyframes da{0%,100%{transform:translate(0,0)}50%{transform:translate(-20px,30px)}}
+@keyframes db{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-20px)}}
+@keyframes dc{0%,100%{transform:translate(0,0)}50%{transform:translate(-15px,-25px)}}
+
+.screen{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column}
+.off{display:none!important}
+
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bup{from{opacity:0;transform:translateY(8px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:0.8}50%{transform:scale(1.4);opacity:1}}
+@keyframes scan{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+@keyframes gf{to{stroke-dashoffset:54}}
+@keyframes bf{from{width:0%}}
+@keyframes mkp{0%,100%{transform:scale(1);opacity:0.3}50%{transform:scale(1.6);opacity:0}}
+@keyframes tbd{0%,60%,100%{transform:translateY(0);background:rgba(255,255,255,0.25)}30%{transform:translateY(-5px);background:rgba(168,237,202,0.7)}}
+@keyframes wb{0%,100%{transform:scaleY(0.35);opacity:0.4}50%{transform:scaleY(1);opacity:1}}
+@keyframes callIn{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
+@keyframes callOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(100%)}}
+@keyframes ringExpand{0%{transform:scale(1);opacity:0.5}100%{transform:scale(2.2);opacity:0}}
+@keyframes ringExpand2{0%{transform:scale(1);opacity:0.3}100%{transform:scale(2.8);opacity:0}}
+@keyframes hangPulse{0%,100%{box-shadow:0 6px 24px rgba(255,80,80,0.5)}50%{box-shadow:0 6px 40px rgba(255,80,80,0.9)}}
+@keyframes morph{0%,100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}33%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%}66%{border-radius:50% 40% 60% 30%/40% 50% 60% 50%}}
+@keyframes expand{0%{width:78px;height:78px;border-radius:60% 40% 30% 70%/60% 30% 70% 40%;opacity:1}60%{width:290px;height:52px;border-radius:26px;opacity:1}100%{width:290px;height:52px;border-radius:26px;opacity:0}}
+@keyframes checkPop{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes progressFill{from{width:0%}to{width:100%}}
+
+/* STATUS */
+.sb{display:flex;justify-content:space-between;align-items:center;padding:16px 24px 0;flex-shrink:0;position:relative;z-index:2}
+.sbt{font-size:15px;font-weight:400;color:var(--t)}
+.sbr{display:flex;gap:6px;align-items:center}
+.bars{display:flex;gap:2px;align-items:flex-end}
+.bars span{width:3px;background:rgba(255,255,255,0.6);border-radius:1px}
+.bars span:nth-child(1){height:5px}.bars span:nth-child(2){height:8px}.bars span:nth-child(3){height:11px}.bars span:nth-child(4){height:14px}
+.bat{width:22px;height:11px;border:1.5px solid rgba(255,255,255,0.4);border-radius:3px;position:relative}
+.bat::before{content:'';position:absolute;right:-5px;top:50%;transform:translateY(-50%);width:3px;height:5px;background:rgba(255,255,255,0.4);border-radius:0 1px 1px 0}
+.bat::after{content:'';position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:70%;background:rgba(255,255,255,0.6);border-radius:1px}
+.tb{display:flex;justify-content:space-between;align-items:center;padding:10px 24px 0;flex-shrink:0;position:relative;z-index:2}
+.logo{font-family:'Sora',sans-serif;font-weight:200;font-size:18px;letter-spacing:0.12em;color:var(--t)}
+.logo em{font-style:normal;background:linear-gradient(135deg,var(--mint),var(--sky));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:300}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,rgba(168,237,202,0.2),rgba(184,216,248,0.2));border:1px solid var(--gbh);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:300;color:var(--t)}
+
+/* SPLASH */
+#splash{align-items:center;justify-content:center;background:var(--bg);border-radius:54px;z-index:20}
+.sp-logo{font-family:'Sora',sans-serif;font-weight:200;font-size:30px;letter-spacing:0.15em;color:var(--t);opacity:0;animation:fu 0.7s ease 0.3s forwards}
+.sp-logo em{font-style:normal;background:linear-gradient(135deg,var(--mint),var(--sky),var(--lilac));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:300}
+.bw{margin-top:36px;opacity:0;animation:fu 0.5s ease 1s forwards}
+.blob{width:78px;height:78px;background:linear-gradient(135deg,var(--mint),var(--sky),var(--lilac));border-radius:60% 40% 30% 70%/60% 30% 70% 40%;box-shadow:0 0 50px rgba(168,237,202,0.4);animation:morph 2.5s ease-in-out infinite,expand 0.7s cubic-bezier(0.4,0,0.2,1) 1.9s forwards}
+
+/* HOME */
+#home{background:var(--bg)}
+.greet{padding:20px 24px 0;opacity:0;animation:fu 0.6s ease 0.1s forwards;position:relative;z-index:2}
+.gs{font-size:11px;font-weight:300;color:var(--td);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px}
+.gm{font-family:'Sora',sans-serif;font-weight:200;font-size:28px;line-height:1.25;color:var(--t)}
+.gm em{font-style:normal;background:linear-gradient(135deg,var(--mint),var(--sky));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.pills{display:flex;flex-wrap:wrap;gap:8px;padding:20px 20px 0;opacity:0;animation:fu 0.6s ease 0.25s forwards;position:relative;z-index:2}
+.pill{background:var(--g);border:1px solid var(--gb);border-radius:20px;padding:9px 14px;font-size:12px;font-weight:300;color:var(--tm);cursor:pointer;transition:all 0.2s}
+.pill:hover{background:rgba(255,255,255,0.09);color:var(--t)}
+.hbody{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative;z-index:2}
+.cia{padding:12px 16px 38px;opacity:0;animation:fu 0.6s ease 0.4s forwards;flex-shrink:0}
+.ciw{background:rgba(255,255,255,0.06);border:1px solid var(--gbh);border-radius:28px;overflow:hidden;backdrop-filter:blur(30px)}
+.cit{display:flex;align-items:center;gap:8px;padding:10px 12px 4px}
+.abt{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.06);border:1px solid var(--gb);border-radius:20px;padding:6px 12px 6px 8px;cursor:pointer;color:var(--td);font-size:11px;font-weight:300}
+.abt svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fc{display:none;align-items:center;gap:6px;background:rgba(168,237,202,0.08);border:1px solid rgba(168,237,202,0.18);border-radius:20px;padding:5px 10px 5px 8px;font-size:11px;font-weight:300;color:rgba(168,237,202,0.85)}
+.fc.on{display:flex}
+.cib{display:flex;align-items:flex-end;gap:10px;padding:4px 12px 12px}
+.ci{flex:1;background:none;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:300;color:var(--t);resize:none;line-height:1.5;max-height:80px;min-height:24px}
+.ci::placeholder{color:var(--td)}
+.sb2{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--mint),var(--sky));border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;opacity:0.4;transition:opacity 0.2s}
+.sb2.on{opacity:1}
+.sb2 svg{width:14px;height:14px;stroke:#0a1a12;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ANALYZING */
+#analyzing{align-items:center;justify-content:center;background:var(--bg)}
+.ring{position:relative;width:96px;height:96px;margin-bottom:28px}
+.r1{position:absolute;inset:-2px;border-radius:50%;border:2px solid transparent;border-top-color:var(--mint);border-right-color:var(--sky);animation:spin 1.2s linear infinite}
+.r2{position:absolute;inset:8px;border-radius:50%;border:1.5px solid transparent;border-bottom-color:var(--lilac);border-left-color:rgba(168,237,202,0.3);animation:spin 1.8s linear infinite reverse}
+.rdot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.rdot::before{content:'';width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--mint),var(--sky));box-shadow:0 0 12px rgba(168,237,202,0.6);animation:pulse 1.5s ease-in-out infinite}
+.ant{font-family:'Sora',sans-serif;font-weight:200;font-size:22px;color:var(--t);text-align:center;margin-bottom:8px}
+.ans{font-size:12px;font-weight:300;color:var(--td);letter-spacing:0.04em;text-align:center;margin-bottom:36px}
+.sls{display:flex;flex-direction:column;gap:10px;width:230px}
+.sl{display:flex;align-items:center;gap:10px;opacity:0;animation:fu 0.4s ease var(--d) forwards}
+.slb{flex:1;height:1.5px;background:rgba(255,255,255,0.05);border-radius:2px;overflow:hidden}
+.slb::after{content:'';display:block;height:100%;background:linear-gradient(90deg,transparent,var(--mint),transparent);animation:scan 1.8s ease-in-out infinite;animation-delay:var(--sd)}
+.slt{font-size:10px;font-weight:300;color:var(--td);letter-spacing:0.05em;white-space:nowrap}
+
+/* RESULTS */
+#results{background:var(--bg)}
+.rs{flex:1;overflow-y:scroll;overflow-x:hidden;padding:10px 16px 120px;display:flex;flex-direction:column;gap:10px;position:relative;z-index:2;-webkit-overflow-scrolling:touch}
+.rs::-webkit-scrollbar{display:none}
+.rb{position:absolute;bottom:0;left:0;right:0;padding:10px 16px 38px;background:linear-gradient(to top,var(--bg) 60%,transparent);z-index:10}
+.rbi{background:rgba(255,255,255,0.06);border:1px solid var(--gbh);border-radius:28px;display:flex;align-items:center;gap:10px;padding:11px 16px;backdrop-filter:blur(30px)}
+.rbico{color:var(--td);display:flex;align-items:center;flex-shrink:0}
+.rbico svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rbin{flex:1;background:none;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:300;color:var(--t)}
+.rbin::placeholder{color:var(--td)}
+.rbs{width:32px;height:32px;flex-shrink:0;border-radius:50%;background:linear-gradient(135deg,var(--mint),var(--sky));border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(168,237,202,0.3)}
+.rbs svg{width:13px;height:13px;stroke:#0a1a12;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* BUBBLES */
+.bu{align-self:flex-end;max-width:78%;background:rgba(255,255,255,0.05);border:1px solid var(--gb);border-radius:18px 18px 4px 18px;padding:12px 16px;font-size:13.5px;font-weight:300;color:var(--tm);line-height:1.55}
+.bum{align-self:flex-end;background:linear-gradient(135deg,rgba(168,237,202,0.10),rgba(184,216,248,0.08));border:1px solid rgba(168,237,202,0.2);border-radius:18px 18px 4px 18px;padding:10px 16px;font-size:13px;font-weight:300;color:rgba(168,237,202,0.9);animation:bup 0.35s ease both}
+.bai{background:var(--g);border:1px solid var(--gbh);border-radius:4px 18px 18px 18px;padding:14px 16px;font-size:13.5px;font-weight:300;color:var(--t);line-height:1.7;animation:bup 0.4s ease both}
+.bai strong{font-weight:400;background:linear-gradient(135deg,var(--mint),var(--sky));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.ail{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:300;color:var(--td);letter-spacing:0.08em;text-transform:uppercase}
+.aild{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px rgba(168,237,202,0.6);animation:pulse 2s ease-in-out infinite}
+
+/* SCORE CARD */
+.scard{background:var(--g);border:1px solid var(--gbh);border-radius:20px;padding:16px;animation:bup 0.4s ease both}
+.sctop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sclbl{font-size:10px;font-weight:300;color:var(--td);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px}
+.sctxt{font-family:'Sora',sans-serif;font-weight:200;font-size:13px;color:var(--t);line-height:1.5}
+.bbadge{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:rgba(212,191,255,0.1);border:1px solid rgba(212,191,255,0.2);border-radius:20px;padding:4px 10px;font-size:11px;font-weight:300;color:rgba(212,191,255,0.85)}
+.gw{position:relative;width:68px;height:68px;flex-shrink:0}
+.gsv{width:68px;height:68px;transform:rotate(-210deg)}
+.gtr{fill:none;stroke:rgba(255,255,255,0.06);stroke-width:4}
+.gfi{fill:none;stroke:url(#gg);stroke-width:4;stroke-linecap:round;stroke-dasharray:188;stroke-dashoffset:188;animation:gf 1.4s cubic-bezier(0.4,0,0.2,1) 0.4s forwards}
+.gnu{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:200}
+.gv{font-size:15px;color:var(--t);line-height:1}.gx{font-size:9px;color:var(--td);margin-top:2px}
+
+/* BIOMARKER CARD */
+.mcard{background:var(--g);border:1px solid var(--gbh);border-radius:20px;animation:bup 0.4s ease both}
+.mhd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 10px;border-bottom:1px solid rgba(255,255,255,0.05)}
+.mhdl{font-size:10px;font-weight:300;color:var(--td);letter-spacing:0.1em;text-transform:uppercase}
+.mexp{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:4px 10px;font-size:10px;font-weight:300;color:var(--tm);cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s}
+.mexp:hover{background:rgba(255,255,255,0.1)}
+.mr{display:flex;align-items:center;padding:10px 16px;gap:10px}
+.mr+.mr{border-top:1px solid rgba(255,255,255,0.04)}
+.mi{position:relative;width:10px;height:10px;flex-shrink:0}
+.md{width:10px;height:10px;border-radius:50%}
+.mp{position:absolute;inset:-4px;border-radius:50%;border:1.5px solid currentColor;opacity:0.3;animation:mkp 2.5s ease-in-out infinite}
+.dr{background:var(--red);color:var(--red)}.do{background:var(--ora);color:var(--ora)}.dy{background:var(--yel);color:var(--yel)}.dg{background:var(--grn);color:var(--grn)}
+.mn{font-size:13px;font-weight:300;color:var(--t);margin-bottom:1px}.mrng{font-size:10px;color:var(--td)}
+.mbw{width:50px;flex-shrink:0}.mbt{height:3px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden}
+.mbf{height:100%;border-radius:2px;animation:bf 1s cubic-bezier(0.4,0,0.2,1) 0.3s both}
+.mr_{background:var(--red)}.mo_{background:var(--ora)}.my_{background:var(--yel)}.mg_{background:var(--grn)}
+.mkv{text-align:right;min-width:56px}.mvl{font-family:'Sora',sans-serif;font-weight:200;font-size:13px}.mun{font-size:10px;color:var(--td)}
+
+/* INSIGHT */
+.icard{background:rgba(168,237,202,0.03);border:1px solid rgba(168,237,202,0.10);border-radius:20px;padding:14px 16px;animation:bup 0.4s ease both}
+.ilbl{font-size:10px;font-weight:300;color:rgba(168,237,202,0.5);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
+.itxt{font-size:13px;font-weight:300;color:var(--t);line-height:1.7}
+.itxt strong{font-weight:400;background:linear-gradient(135deg,var(--mint),var(--sky));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:8px;animation:bup 0.4s ease both}
+.chip{background:transparent;border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:8px 14px;font-size:12px;font-weight:300;color:rgba(255,255,255,0.6);cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;white-space:nowrap}
+.chip:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.3);color:var(--t)}
+.chip.sel{background:linear-gradient(135deg,rgba(168,237,202,0.12),rgba(184,216,248,0.08));border-color:rgba(168,237,202,0.4);color:rgba(168,237,202,0.95)}
+.chip.dim{opacity:0.25;pointer-events:none}
+
+/* TYPING */
+.typ{display:flex;align-items:center;gap:5px;padding:14px 16px;background:var(--g);border:1px solid var(--gbh);border-radius:4px 18px 18px 18px;width:fit-content;animation:bup 0.3s ease both}
+.tdd{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.3);animation:tbd 1.2s ease-in-out infinite}
+.tdd:nth-child(2){animation-delay:0.18s}.tdd:nth-child(3){animation-delay:0.36s}
+
+/* DIAG */
+.dcard{background:var(--g);border:1px solid var(--gbh);border-radius:20px;overflow:hidden;animation:bup 0.5s ease both}
+.dhd{display:flex;align-items:center;gap:8px;padding:12px 16px 10px;border-bottom:1px solid rgba(255,255,255,0.05)}
+.ddot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px rgba(168,237,202,0.7);animation:pulse 2s ease-in-out infinite}
+.dlbl{font-size:10px;font-weight:300;color:var(--mint);letter-spacing:0.12em;text-transform:uppercase}
+.dbody{padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.dbadge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,170,90,0.08);border:1px solid rgba(255,170,90,0.22);border-radius:20px;padding:6px 12px;width:fit-content}
+.dbdot{width:9px;height:9px;border-radius:50%;background:var(--ora);box-shadow:0 0 8px rgba(255,170,90,0.5)}
+.dbtxt{font-size:13px;font-weight:400;color:var(--ora)}
+.ddesc{font-size:13px;font-weight:300;color:var(--t);line-height:1.65}
+.ddesc strong{font-weight:400;background:linear-gradient(135deg,var(--mint),var(--sky));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* CALL LOG */
+.clog{background:var(--g);border:1px solid var(--gbh);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:14px;animation:bup 0.4s ease both}
+.clog-av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#3d3478,#a78bfa);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.clog-info{flex:1}
+.clog-name{font-size:14px;font-weight:400;color:var(--t);margin-bottom:3px}
+.clog-sub{font-size:11px;font-weight:300;color:var(--td)}
+.clog-meta{text-align:right;display:flex;flex-direction:column;gap:3px;align-items:flex-end}
+.clog-dur{font-family:'Sora',sans-serif;font-size:13px;font-weight:200;color:var(--tm)}
+.clog-badge{display:flex;align-items:center;gap:5px;background:rgba(107,237,160,0.1);border:1px solid rgba(107,237,160,0.22);border-radius:10px;padding:3px 8px}
+.clog-badge span{font-size:10px;font-weight:300;color:var(--grn)}
+
+/* CALL SCREEN */
+#callScreen{position:absolute;inset:0;z-index:150;display:flex;flex-direction:column;border-radius:54px;overflow:hidden;animation:callIn 0.55s cubic-bezier(0.32,0.72,0,1) forwards}
+#callScreen.leaving{animation:callOut 0.45s cubic-bezier(0.4,0,1,1) forwards}
+.cs-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,#1a0d3a 0%,#0c0518 45%,#060310 100%)}
+.cs-blur1{position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(140,100,255,0.25) 0%,transparent 70%);top:-60px;left:50%;transform:translateX(-50%);filter:blur(40px)}
+.cs-blur2{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(168,237,202,0.08) 0%,transparent 70%);bottom:120px;left:50%;transform:translateX(-50%);filter:blur(50px)}
+.cs-status{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:18px 28px 0}
+.cs-time{font-size:15px;font-weight:400;color:rgba(255,255,255,0.8)}
+.cs-bars{display:flex;gap:2px;align-items:flex-end}
+.cs-bars span{width:3px;background:rgba(255,255,255,0.5);border-radius:1px}
+.cs-bars span:nth-child(1){height:5px}.cs-bars span:nth-child(2){height:8px}.cs-bars span:nth-child(3){height:11px}.cs-bars span:nth-child(4){height:14px}
+.cs-center{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:20px}
+.cs-av-wrap{position:relative;width:130px;height:130px;display:flex;align-items:center;justify-content:center;margin-bottom:32px}
+.cs-ring1,.cs-ring2{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(167,139,250,0.4)}
+.cs-ring1{animation:ringExpand 2s ease-out infinite}
+.cs-ring2{animation:ringExpand2 2s ease-out 0.6s infinite}
+.cs-av{width:110px;height:110px;border-radius:50%;background:linear-gradient(145deg,#3d3478,#6b5acd,#a78bfa);display:flex;align-items:center;justify-content:center;font-size:48px;box-shadow:0 0 0 3px rgba(167,139,250,0.2),0 16px 48px rgba(100,70,200,0.5);position:relative;z-index:1}
+.cs-name{font-family:'Sora',sans-serif;font-weight:300;font-size:26px;color:#fff;margin-bottom:6px;text-align:center}
+.cs-spec{font-size:14px;font-weight:300;color:rgba(255,255,255,0.45);text-align:center}
+.cs-state{margin-top:18px;font-size:13px;font-weight:300;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.35)}
+.cs-state.ringing{color:rgba(168,237,202,0.7)}
+.cs-timer{font-family:'Sora',sans-serif;font-size:36px;font-weight:200;color:rgba(255,255,255,0.9);letter-spacing:0.05em;margin-top:14px;display:none}
+.cs-wave{display:none;align-items:center;justify-content:center;gap:4px;height:28px;margin-top:14px}
+.cs-wave.show{display:flex}
+.csw{width:3px;background:linear-gradient(to top,var(--mint),var(--sky));border-radius:2px;animation:wb 0.9s ease-in-out infinite}
+.csw:nth-child(1){height:6px;animation-delay:0s}.csw:nth-child(2){height:14px;animation-delay:0.08s}.csw:nth-child(3){height:22px;animation-delay:0.16s}.csw:nth-child(4){height:10px;animation-delay:0.24s}.csw:nth-child(5){height:20px;animation-delay:0.12s}.csw:nth-child(6){height:14px;animation-delay:0.2s}.csw:nth-child(7){height:8px;animation-delay:0.04s}.csw:nth-child(8){height:18px;animation-delay:0.28s}.csw:nth-child(9){height:12px;animation-delay:0.1s}
+.cs-actions{position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-end;gap:28px;padding:0 36px 56px}
+.cs-btn{display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;background:none;border:none;font-family:'DM Sans',sans-serif}
+.cs-btn-ico{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform 0.15s}
+.cs-btn-ico:active{transform:scale(0.92)}
+.cs-btn-lbl{font-size:11px;font-weight:300;color:rgba(255,255,255,0.45)}
+.btn-speaker{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.12)}
+.btn-speaker svg,.btn-mute svg{stroke:rgba(255,255,255,0.7);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;width:22px;height:22px}
+.btn-speaker.active{background:rgba(168,237,202,0.15);border-color:rgba(168,237,202,0.3)}
+.btn-speaker.active svg{stroke:var(--mint)}
+.btn-mute{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.12)}
+.btn-end{width:68px;height:68px;background:linear-gradient(145deg,#ff4040,#cc2020);box-shadow:0 6px 28px rgba(255,50,50,0.55);animation:hangPulse 2s ease-in-out infinite;border:none}
+.btn-end svg{stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:26px;height:26px}
+.btn-end-lbl{font-size:11px;font-weight:300;color:rgba(255,100,100,0.7)}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="di"></div><div class="hi"></div>
+  <div class="orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+  <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#a8edca"/><stop offset="100%" stop-color="#b8d8f8"/></linearGradient></defs></svg>
+
+  <!-- SPLASH -->
+  <div class="screen" id="splash">
+    <div class="sp-logo"><em>1</em>Health</div>
+    <div class="bw"><div class="blob"></div></div>
+  </div>
+
+  <!-- HOME -->
+  <div class="screen off" id="home">
+    <div class="sb"><span class="sbt">9:41</span><div class="sbr"><div class="bars"><span></span><span></span><span></span><span></span></div><div class="bat"></div></div></div>
+    <div class="tb"><div class="logo"><em>1</em>Health</div><div class="av">R</div></div>
+    <div class="greet"><div class="gs">Good morning, Rahul</div><div class="gm">How can I help<br>you <em>today?</em></div></div>
+    <div class="hbody">
+      <div class="pills">
+        <div class="pill" onclick="fillMsg('Got my blood test, having fatigue & joint pain from two weeks')">🩸 Blood test</div>
+        <div class="pill" onclick="fillMsg('Check my medications')">💊 Medications</div>
+        <div class="pill" onclick="fillMsg('Explain my results')">🔬 My results</div>
+      </div>
+      <div style="flex:1"></div>
+      <div class="cia">
+        <div class="ciw">
+          <div class="cit">
+            <div class="abt" onclick="toggleFile()"><svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg> Attach report</div>
+            <div class="fc" id="fc"><svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:var(--mint);fill:none;stroke-width:1.5;stroke-linecap:round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> BloodReport.pdf</div>
+          </div>
+          <div class="cib">
+            <textarea class="ci" id="ci" rows="1" placeholder="Ask about your health…" oninput="onInp(this)" onkeydown="onKey(event)"></textarea>
+            <button class="sb2" id="sb2" onclick="sendHome()"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANALYZING -->
+  <div class="screen off" id="analyzing">
+    <div class="ring"><div class="r1"></div><div class="r2"></div><div class="rdot"></div></div>
+    <div class="ant">Analysing report</div>
+    <div class="ans" id="ans">Cross-referencing 847 biomarkers…</div>
+    <div class="sls" id="sls"></div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="screen off" id="results">
+    <div class="sb"><span class="sbt">9:43</span><div class="sbr"><div class="bars"><span></span><span></span><span></span><span></span></div><div class="bat"></div></div></div>
+    <div class="tb"><div class="logo"><em>1</em>Health</div><div class="av">R</div></div>
+    <div class="rs" id="rs">
+      <div class="bu">Got my blood test, having fatigue &amp; joint pain from two weeks.</div>
+      <div class="ail"><div class="aild"></div>1Health Analysis</div>
+      <div class="scard">
+        <div class="sctop">
+          <div style="flex:1"><div class="sclbl">Health Score</div><div class="sctxt">Rahul, I found <strong>4 flags</strong> tied to your symptoms.</div><div class="bbadge">◆ &nbsp;Bio Age: 38</div></div>
+          <div class="gw"><svg class="gsv" viewBox="0 0 68 68"><circle class="gtr" cx="34" cy="34" r="28"/><circle class="gfi" cx="34" cy="34" r="28"/></svg><div class="gnu"><div class="gv">681</div><div class="gx">/ 950</div></div></div>
+        </div>
+      </div>
+      <div class="mcard">
+        <div class="mhd"><div class="mhdl">Flagged Biomarkers</div><button class="mexp" id="mexpbtn" onclick="toggleMarkers()">See all · 13</button></div>
+        <div id="mcritical">
+          <div class="mr"><div class="mi"><div class="md dr"></div><div class="mp"></div></div><div style="flex:1"><div class="mn">Vitamin D</div><div class="mrng">Normal 30–100 ng/mL</div></div><div class="mbw"><div class="mbt"><div class="mbf mr_" style="width:12%"></div></div></div><div class="mkv"><span class="mvl" style="color:var(--red)">12</span><span class="mun"> ng/mL</span></div></div>
+          <div class="mr"><div class="mi"><div class="md dr"></div><div class="mp"></div></div><div style="flex:1"><div class="mn">Ferritin</div><div class="mrng">Normal 30–400 ng/mL</div></div><div class="mbw"><div class="mbt"><div class="mbf mr_" style="width:8%"></div></div></div><div class="mkv"><span class="mvl" style="color:var(--red)">14</span><span class="mun"> ng/mL</span></div></div>
+          <div class="mr"><div class="mi"><div class="md dr"></div><div class="mp"></div></div><div style="flex:1"><div class="mn">LDL</div><div class="mrng">Normal &lt;100 mg/dL</div></div><div class="mbw"><div class="mbt"><div class="mbf mr_" style="width:79%"></div></div></div><div class="mkv"><span class="mvl" style="color:var(--red)">128</span><span class="mun"> mg/dL</span></div></div>
+        </div>
+        <div id="mall" style="display:none">
+          <div class="mr"><div class="mi"><div class="md dr"></div><div class="mp"></div></div><div style="flex:1"><div class="mn">Vitamin D</div><div class="mrng">Normal 30–100 ng/mL</div></div><div class="mbw"><div class="mbt"><div class="mbf mr_" style="width:12%"></div></div></div><div class="mkv"><span class="mvl" style="color:var(--red)">12</span><span class="mun"> ng/mL</span></div></div>
+          <div class="mr"><div class="mi"><div class="md do"></div><div class="mp"></div></div><div style="flex:1"><div class="mn">Vitamin B12</div><div class="mrng">Normal 200–900 pg/mL</div></div><div class="mbw"><div class="mbt"><div class="mbf mo_" style="width:18%"></div></div></div><div class="mkv"><span class="mvl" style="color:var(--ora)">180</span><span class="mun"> pg/mL</span></div></div>
+          <div class="mr"><div class="mi"><div class="md dy"></div><div class="mp"></div></div><div style="flex:1"><div class="mn">Uric Acid</div><div class="mrng">Normal 3.5–7.2 mg/dL</div></div><div class="mbw"><div class="mbt"><div class="mbf my_" style="width:82%"></div></div></div><div class="mkv"><span class="mvl" style="color:var(--yel)">8.2</span><span class="mun"> mg/dL</span></div></div>
+          <div class="mr"><div class="mi"><div class="md dg"></div><div class="mp"></div></div><div style="flex:1"><div class="mn">HbA1c</div><div class="mrng">Normal &lt;5.7%</div></div><div class="mbw"><div class="mbt"><div class="mbf mg_" style="width:55%"></div></div></div><div class="mkv"><span class="mvl" style="color:var(--grn)">5.2</span><span class="mun"> %</span></div></div>
+          <div class="mr"><div class="mi"><div class="md dr"></div><div class="mp"></div></div><div style="flex:1"><div class="mn">Ferritin</div><div class="mrng">Normal 30–400 ng/mL</div></div><div class="mbw"><div class="mbt"><div class="mbf mr_" style="width:8%"></div></div></div><div class="mkv"><span class="mvl" style="color:var(--red)">14</span><span class="mun"> ng/mL</span></div></div>
+          <div class="mr"><div class="mi"><div class="md do"></div><div class="mp"></div></div><div style="flex:1"><div class="mn">TSH</div><div class="mrng">Normal 0.4–4.0 mIU/L</div></div><div class="mbw"><div class="mbt"><div class="mbf mo_" style="width:88%"></div></div></div><div class="mkv"><span class="mvl" style="color:var(--ora)">5.1</span><span class="mun"> mIU/L</span></div></div>
+          <div class="mr"><div class="mi"><div class="md dg"></div><div class="mp"></div></div><div style="flex:1"><div class="mn">Haemoglobin</div><div class="mrng">Normal 13.5–17.5 g/dL</div></div><div class="mbw"><div class="mbt"><div class="mbf mg_" style="width:72%"></div></div></div><div class="mkv"><span class="mvl" style="color:var(--grn)">13.8</span><span class="mun"> g/dL</span></div></div>
+          <div class="mr"><div class="mi"><div class="md dy"></div><div class="mp"></div></div><div style="flex:1"><div class="mn">CRP</div><div class="mrng">Normal &lt;5.0 mg/L</div></div><div class="mbw"><div class="mbt"><div class="mbf my_" style="width:76%"></div></div></div><div class="mkv"><span class="mvl" style="color:var(--yel)">7.4</span><span class="mun"> mg/L</span></div></div>
+          <div class="mr"><div class="mi"><div class="md dg"></div><div class="mp"></div></div><div style="flex:1"><div class="mn">Total Cholesterol</div><div class="mrng">Normal &lt;200 mg/dL</div></div><div class="mbw"><div class="mbt"><div class="mbf mg_" style="width:88%"></div></div></div><div class="mkv"><span class="mvl" style="color:var(--grn)">188</span><span class="mun"> mg/dL</span></div></div>
+          <div class="mr"><div class="mi"><div class="md dr"></div><div class="mp"></div></div><div style="flex:1"><div class="mn">LDL</div><div class="mrng">Normal &lt;100 mg/dL</div></div><div class="mbw"><div class="mbt"><div class="mbf mr_" style="width:79%"></div></div></div><div class="mkv"><span class="mvl" style="color:var(--red)">128</span><span class="mun"> mg/dL</span></div></div>
+          <div class="mr"><div class="mi"><div class="md dg"></div><div class="mp"></div></div><div style="flex:1"><div class="mn">HDL</div><div class="mrng">Normal &gt;40 mg/dL</div></div><div class="mbw"><div class="mbt"><div class="mbf mg_" style="width:85%"></div></div></div><div class="mkv"><span class="mvl" style="color:var(--grn)">52</span><span class="mun"> mg/dL</span></div></div>
+          <div class="mr"><div class="mi"><div class="md do"></div><div class="mp"></div></div><div style="flex:1"><div class="mn">Triglycerides</div><div class="mrng">Normal &lt;150 mg/dL</div></div><div class="mbw"><div class="mbt"><div class="mbf mo_" style="width:71%"></div></div></div><div class="mkv"><span class="mvl" style="color:var(--ora)">172</span><span class="mun"> mg/dL</span></div></div>
+          <div class="mr"><div class="mi"><div class="md dg"></div><div class="mp"></div></div><div style="flex:1"><div class="mn">Creatinine</div><div class="mrng">Normal 0.7–1.3 mg/dL</div></div><div class="mbw"><div class="mbt"><div class="mbf mg_" style="width:60%"></div></div></div><div class="mkv"><span class="mvl" style="color:var(--grn)">1.0</span><span class="mun"> mg/dL</span></div></div>
+        </div>
+      </div>
+      <div class="icard">
+        <div class="ilbl">Key Insight</div>
+        <div class="itxt">Your <strong>Vitamin D is critically low</strong> — that alone explains the fatigue. Combined with borderline B12 and elevated Uric Acid, this trio commonly drives joint pain and deep tiredness.</div>
+      </div>
+    </div>
+    <div class="rb">
+      <div class="rbi">
+        <div class="rbico"><svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg></div>
+        <input class="rbin" id="rbin" type="text" placeholder="Ask a follow-up…" onkeydown="if(event.key==='Enter')sendReply()">
+        <button class="rbs" onclick="sendReply()"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── helpers ── */
+function scale(){
+  const p=document.getElementById('phone'),s=Math.min(window.innerWidth/393,window.innerHeight/852,1);
+  p.style.transform=`scale(${s})`;p.style.transformOrigin='center center';
+  p.style.margin=`${(852*(s-1))/2}px ${(393*(s-1))/2}px`;
+}
+scale();window.addEventListener('resize',scale);
+function show(id){['splash','home','analyzing','results'].forEach(s=>document.getElementById(s).classList.toggle('off',s!==id));}
+const RS=()=>document.getElementById('rs');
+const D=(ms,fn)=>setTimeout(fn,ms);
+const RM=(id)=>{const e=document.getElementById(id);if(e)e.remove();};
+function sb(){const el=RS();el.scrollTop=el.scrollHeight;}
+function mkTyp(id){const t=document.createElement('div');t.className='typ';t.id=id;t.innerHTML='<div class="tdd"></div><div class="tdd"></div><div class="tdd"></div>';return t;}
+function app(el){RS().appendChild(el);sb();}
+function mkBub(html,cls){const b=document.createElement('div');b.className=cls;b.innerHTML=html;return b;}
+
+/* ── scan lines ── */
+[{t:'Reading CBC panel…',d:'0.2s',sd:'0s'},{t:'Parsing vitamin markers…',d:'0.55s',sd:'0.3s'},{t:'Correlating symptom flags…',d:'0.9s',sd:'0.6s'},{t:'Generating insights…',d:'1.25s',sd:'0.9s'}].forEach(s=>{
+  const r=document.createElement('div');r.className='sl';r.style.setProperty('--d',s.d);
+  r.innerHTML=`<div class="slb" style="--sd:${s.sd}"></div><span class="slt">${s.t}</span>`;
+  document.getElementById('sls').appendChild(r);
+});
+
+/* ── splash ── */
+setTimeout(()=>{
+  const sp=document.getElementById('splash');sp.style.transition='opacity 0.5s';sp.style.opacity='0';
+  setTimeout(()=>{sp.style.display='none';show('home');},500);
+},2800);
+
+const asubs=['Cross-referencing 847 biomarkers…','Checking symptom correlations…','Identifying deficiency patterns…','Building your health snapshot…'];
+let aidx=0,atimer;
+
+/* ── home ── */
+let fon=false;
+function toggleFile(){fon=!fon;document.getElementById('fc').classList.toggle('on',fon);upd();}
+function fillMsg(t){const c=document.getElementById('ci');c.value=t;onInp(c);if(!fon)toggleFile();}
+function onInp(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,80)+'px';upd();}
+function upd(){document.getElementById('sb2').classList.toggle('on',document.getElementById('ci').value.trim().length>0||fon);}
+function onKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendHome();}}
+function sendHome(){
+  const ci=document.getElementById('ci');if(!ci.value.trim()&&!fon)return;
+  ci.value='';ci.style.height='auto';upd();
+  D(300,()=>{show('analyzing');atimer=setInterval(()=>{aidx=(aidx+1)%asubs.length;document.getElementById('ans').textContent=asubs[aidx];},900);});
+  D(4000,()=>{clearInterval(atimer);show('results');D(600,injectChips1);});
+}
+
+/* ── biomarker toggle ── */
+let mexp=false;
+function toggleMarkers(){
+  mexp=!mexp;
+  document.getElementById('mcritical').style.display=mexp?'none':'block';
+  document.getElementById('mall').style.display=mexp?'block':'none';
+  document.getElementById('mexpbtn').textContent=mexp?'Show critical · 3':'See all · 13';
+  D(50,()=>RS().scrollBy({top:200,behavior:'smooth'}));
+}
+
+/* ── chips 1 ── */
+let c1used=false;
+function injectChips1(){
+  const row=document.createElement('div');row.className='chips';
+  ['Tell me more','What about joint pain?','What should I do?'].forEach(lbl=>{
+    const c=document.createElement('div');c.className='chip';c.textContent=lbl;
+    c.onclick=()=>chip1(c,row);row.appendChild(c);
+  });
+  app(row);
+}
+function chip1(el,row){
+  if(c1used)return;c1used=true;
+  el.classList.add('sel');Array.from(row.children).forEach(c=>{if(c!==el)c.classList.add('dim');});
+  D(350,()=>app(mkBub(el.textContent,'bum')));
+  D(700,()=>app(mkTyp('t1')));
+  D(2200,()=>{RM('t1');app(mkBub('<strong>Uric acid at 8.2 is high</strong> — likely behind the joint pain.<br><br>Is the pain in your big toe? Any swelling?','bai'));});
+}
+
+/* ── reply ── */
+let rused=false;
+function sendReply(){
+  if(rused)return;const inp=document.getElementById('rbin');const txt=inp.value.trim();if(!txt)return;
+  rused=true;inp.value='';inp.disabled=true;
+  app(mkBub(txt,'bum'));
+  D(400,()=>app(mkTyp('t2')));
+  D(2000,()=>{
+    RM('t2');
+    const d=document.createElement('div');d.className='dcard';
+    d.innerHTML=`<div class="dhd"><div class="ddot"></div><div class="dlbl">Possible Diagnosis</div></div><div class="dbody"><div class="dbadge"><div class="dbdot"></div><div class="dbtxt">Possible Gout</div></div><div class="ddesc"><strong>Uric acid 8.2</strong> + big toe swelling — classic gout pattern. Worth seeing a Rheumatologist this week.</div></div>`;
+    app(d);D(600,injectChips2);
+  });
+}
+
+/* ── chips 2 ── */
+let c2used=false;
+function injectChips2(){
+  const row=document.createElement('div');row.className='chips';
+  [['Connect with doctor','doc'],['Home remedies first','home2'],['Know more about gout','info']].forEach(([lbl,type])=>{
+    const c=document.createElement('div');c.className='chip';c.textContent=lbl;
+    c.onclick=()=>chip2(c,row,type);row.appendChild(c);
+  });
+  app(row);
+}
+function chip2(el,row,type){
+  if(c2used)return;c2used=true;
+  el.classList.add('sel');Array.from(row.children).forEach(c=>{if(c!==el)c.classList.add('dim');});
+  D(350,()=>app(mkBub(el.textContent,'bum')));
+  if(type==='doc'){
+    D(700,()=>app(mkTyp('t3')));
+    D(2000,()=>{
+      RM('t3');
+      app(mkBub('Connecting you with <strong>Dr. Priya Sharma</strong> — Rheumatologist, 12 yrs exp.','bai'));
+      D(900,launchCallScreen);
+    });
+  }
+}
+
+/* ── ringtone ── */
+let actx=null,ringStopped=false,ringNodes=[];
+function startRingtone(){try{actx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){return;}ringStopped=false;ringLoop();}
+function ringLoop(){
+  if(ringStopped||!actx)return;
+  [{f:1397,t:0,d:0.1},{f:1047,t:0.13,d:0.1},{f:1397,t:0.3,d:0.1},{f:1047,t:0.43,d:0.1}].forEach(({f,t,d})=>{
+    const o=actx.createOscillator(),g=actx.createGain();
+    o.connect(g);g.connect(actx.destination);o.type='sine';o.frequency.value=f;
+    const now=actx.currentTime;
+    g.gain.setValueAtTime(0,now+t);g.gain.linearRampToValueAtTime(0.15,now+t+0.015);
+    g.gain.setValueAtTime(0.15,now+t+d-0.02);g.gain.linearRampToValueAtTime(0,now+t+d);
+    o.start(now+t);o.stop(now+t+d+0.05);ringNodes.push(o);
+  });
+  ringNodes.push(setTimeout(ringLoop,2200));
+}
+function stopRingtone(){ringStopped=true;ringNodes.forEach(n=>{try{if(typeof n==='number')clearTimeout(n);else n.stop&&n.stop();}catch(e){}});ringNodes=[];}
+
+/* ── call ── */
+let callSec=0,callTimer=null,speakerOn=false,callAnswered=false,muted=false;
+function launchCallScreen(){
+  startRingtone();
+  const ph=document.getElementById('phone');
+  const el=document.createElement('div');el.id='callScreen';
+  el.innerHTML=`
+    <div class="cs-bg"></div><div class="cs-blur1"></div><div class="cs-blur2"></div>
+    <div class="cs-status"><span class="cs-time">9:44</span><div class="cs-bars"><span></span><span></span><span></span><span></span></div></div>
+    <div class="cs-center">
+      <div class="cs-av-wrap"><div class="cs-ring1"></div><div class="cs-ring2"></div><div class="cs-av">👩‍⚕️</div></div>
+      <div class="cs-name">Dr. Priya Sharma</div>
+      <div class="cs-spec">Rheumatologist · 12 yrs exp.</div>
+      <div class="cs-state ringing" id="cs-state">Ringing…</div>
+      <div class="cs-timer" id="cs-timer">0:00</div>
+      <div class="cs-wave" id="cs-wave"><div class="csw"></div><div class="csw"></div><div class="csw"></div><div class="csw"></div><div class="csw"></div><div class="csw"></div><div class="csw"></div><div class="csw"></div><div class="csw"></div></div>
+    </div>
+    <div class="cs-actions">
+      <button class="cs-btn" onclick="toggleSpeaker()"><div class="cs-btn-ico btn-speaker" id="spk-ico"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/></svg></div><span class="cs-btn-lbl">Speaker</span></button>
+      <button class="cs-btn" onclick="endCall()"><div class="cs-btn-ico btn-end"><svg viewBox="0 0 24 24"><path d="M10.68 13.31a16 16 0 003.41 2.6l1.27-1.27a2 2 0 012.11-.45 12 12 0 002.81.7 2 2 0 011.72 2v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 011.72 1.72 12 12 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 002.59 3.4z"/></svg></div><span class="cs-btn-lbl btn-end-lbl">End Call</span></button>
+      <button class="cs-btn" onclick="toggleMute()"><div class="cs-btn-ico btn-mute" id="mute-ico"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg></div><span class="cs-btn-lbl" id="mute-lbl">Mute</span></button>
+    </div>`;
+  ph.appendChild(el);
+  D(3000,()=>{
+    if(!document.getElementById('callScreen'))return;
+    stopRingtone();callAnswered=true;
+    document.getElementById('cs-state').textContent='';document.getElementById('cs-state').classList.remove('ringing');
+    document.getElementById('cs-timer').style.display='block';document.getElementById('cs-wave').classList.add('show');
+    callSec=0;callTimer=setInterval(()=>{callSec++;const m=Math.floor(callSec/60),s=String(callSec%60).padStart(2,'0');const el=document.getElementById('cs-timer');if(el)el.textContent=`${m}:${s}`;},1000);
+  });
+}
+function toggleSpeaker(){speakerOn=!speakerOn;document.getElementById('spk-ico').classList.toggle('active',speakerOn);}
+function toggleMute(){
+  muted=!muted;
+  const ico=document.getElementById('mute-ico'),lbl=document.getElementById('mute-lbl');
+  ico.style.background=muted?'rgba(255,100,100,0.15)':'';ico.style.borderColor=muted?'rgba(255,100,100,0.3)':'';
+  ico.querySelector('svg').style.stroke=muted?'var(--red)':'';lbl.textContent=muted?'Unmute':'Mute';
+}
+
+function endCall(){
+  clearInterval(callTimer);stopRingtone();
+  const dur=callAnswered?callSec:0;
+  const durStr=callAnswered?`${Math.floor(dur/60)}:${String(dur%60).padStart(2,'0')}`:'Not answered';
+  const cs=document.getElementById('callScreen');if(!cs)return;
+  cs.classList.add('leaving');
+  D(450,()=>{
+    cs.remove();callAnswered=false;speakerOn=false;muted=false;
+
+    /* call log */
+    const log=document.createElement('div');log.className='clog';
+    log.innerHTML=`
+      <div class="clog-av">👩‍⚕️</div>
+      <div class="clog-info"><div class="clog-name">Dr. Priya Sharma</div><div class="clog-sub">Rheumatologist · AIIMS · 12 yrs exp.</div></div>
+      <div class="clog-meta">
+        <div class="clog-dur">${durStr}</div>
+        <div class="clog-badge"><span>✓ Call ended</span></div>
+      </div>`;
+    RS().appendChild(log);
+
+    /* prescription card — fully inline styles, zero CSS dependency */
+    const rx=document.createElement('div');
+    rx.style.cssText='background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.13);border-radius:20px;overflow:hidden;animation:bup 0.4s ease both;flex-shrink:0';
+    const today=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+    rx.innerHTML=`
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 16px 10px;border-bottom:1px solid rgba(255,255,255,0.07)">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="width:7px;height:7px;border-radius:50%;background:#a8edca;box-shadow:0 0 8px rgba(168,237,202,0.8)"></div>
+          <span style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#a8edca;font-weight:300">Prescription</span>
+        </div>
+        <span style="font-size:10px;color:rgba(255,255,255,0.35);font-weight:300">${today}</span>
+      </div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.35);padding:9px 16px 2px;font-weight:300">Dr. Priya Sharma · Rheumatologist</div>
+      ${['💊|Febuxostat|40 mg · Once daily|30 days · Uric acid control','🌿|Colchicine|0.5 mg · As needed|Max 3 tabs/day · Flares only','☀️|Vitamin D3|60,000 IU · Weekly|8 weeks · Review after'].map(r=>{
+        const[ico,name,dose,note]=r.split('|');
+        return `<div style="display:flex;align-items:flex-start;gap:12px;padding:11px 16px;border-top:1px solid rgba(255,255,255,0.05)">
+          <div style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0">${ico}</div>
+          <div>
+            <div style="font-size:13.5px;font-weight:400;color:rgba(255,255,255,0.92);margin-bottom:3px">${name}</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.6);font-weight:300"><span style="color:rgba(168,237,202,0.9);font-weight:400">${dose.split('·')[0].trim()}</span> · ${dose.split('·')[1].trim()}</div>
+            <div style="display:inline-flex;margin-top:5px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);border-radius:8px;padding:2px 8px;font-size:10px;color:rgba(255,255,255,0.35);font-weight:300">${note}</div>
+          </div>
+        </div>`;
+      }).join('')}
+      <div style="margin:4px 16px 14px;padding:10px 13px;background:rgba(168,237,202,0.04);border:1px solid rgba(168,237,202,0.1);border-radius:13px">
+        <div style="font-size:9px;color:rgba(168,237,202,0.45);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px;font-weight:300">Doctor's note</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.65;font-weight:300">Avoid red meat, alcohol &amp; high-purine foods. Retest uric acid &amp; Vit D in 8 weeks.</div>
+      </div>`;
+    RS().appendChild(rx);
+
+    sb();
+    requestAnimationFrame(()=>sb());
+    D(80,()=>sb());
+
+    /* after prescription — inject drug info chips */
+    D(300,injectDrugChips);
+  });
+}
+
+/* ── drug info chips (what is febuxostat / side effects) ── */
+let drugUsed=false;
+function injectDrugChips(){
+  const row=document.createElement('div');row.className='chips';
+  [['What is Febuxostat?','info'],['Side effects?','side']].forEach(([lbl,type])=>{
+    const c=document.createElement('div');c.className='chip';c.textContent=lbl;
+    c.onclick=()=>drugChip(c,row,type);row.appendChild(c);
+  });
+  app(row);
+}
+
+function drugChip(el,row,type){
+  if(drugUsed)return;drugUsed=true;
+  el.classList.add('sel');Array.from(row.children).forEach(c=>{if(c!==el)c.classList.add('dim');});
+  D(300,()=>app(mkBub(el.textContent,'bum')));
+  D(700,()=>app(mkTyp('tDrug')));
+  D(2000,()=>{
+    RM('tDrug');
+
+    /* drug info card */
+    const dc=document.createElement('div');
+    dc.style.cssText='background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:20px;overflow:hidden;animation:bup 0.4s ease both;flex-shrink:0';
+    dc.innerHTML=`
+      <div style="display:flex;align-items:center;gap:8px;padding:12px 16px 10px;border-bottom:1px solid rgba(255,255,255,0.06)">
+        <div style="width:32px;height:32px;border-radius:9px;background:rgba(168,237,202,0.08);border:1px solid rgba(168,237,202,0.15);display:flex;align-items:center;justify-content:center;font-size:16px">💊</div>
+        <div>
+          <div style="font-size:12px;font-weight:400;color:rgba(255,255,255,0.92)">Febuxostat</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.35);font-weight:300">Xanthine oxidase inhibitor</div>
+        </div>
+      </div>
+      <div style="padding:12px 16px 4px">
+        <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(168,237,202,0.5);margin-bottom:6px;font-weight:300">How it works</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.85);line-height:1.7;font-weight:300">Febuxostat <span style="color:#a8edca;font-weight:400">lowers uric acid production</span> — targeting the root cause of your gout. It blocks the enzyme that makes uric acid, so crystals can't form in your joints.</div>
+      </div>
+      <div style="padding:10px 16px 4px">
+        <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,170,90,0.5);margin-bottom:8px;font-weight:300">Side effects to watch</div>
+        ${[['Mild nausea','Usually settles in week 1'],['Liver enzyme rise','Rare, resolved with monitoring'],['Joint flare early on','Normal as uric acid shifts'],['Headache','Drink plenty of water']].map(([s,n])=>`
+        <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:8px">
+          <div style="width:5px;height:5px;border-radius:50%;background:#ffaa5a;margin-top:5px;flex-shrink:0"></div>
+          <div><span style="font-size:12.5px;color:rgba(255,255,255,0.85);font-weight:300">${s}</span><span style="font-size:11px;color:rgba(255,255,255,0.35);font-weight:300"> — ${n}</span></div>
+        </div>`).join('')}
+      </div>`;
+    app(dc);
+
+    /* bonus insight */
+    D(300,()=>{
+      const ins=document.createElement('div');
+      ins.style.cssText='background:rgba(255,100,100,0.04);border:1px solid rgba(255,100,100,0.14);border-radius:20px;padding:13px 16px;animation:bup 0.4s ease both;flex-shrink:0';
+      ins.innerHTML=`
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:6px">
+          <span style="font-size:15px">🍺</span>
+          <span style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,100,100,0.6);font-weight:300">Bonus Insight</span>
+        </div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.85);line-height:1.65;font-weight:300"><span style="color:#ff9a9a;font-weight:400">Don't drink alcohol</span> while on Febuxostat — it raises uric acid and directly cancels the medicine's effect.</div>`;
+      app(ins);
+
+      /* order prompt message + chips */
+      D(500,()=>{
+        app(mkBub('Do you want me to place an order for all three prescribed medicines?','bai'));
+        D(400,injectOrderChips);
+      });
+    });
+  });
+}
+
+/* ── order chips ── */
+let orderUsed=false;
+function injectOrderChips(){
+  const row=document.createElement('div');row.className='chips';
+  [['✓ Yes, order all','all'],['Show prices first','prices'],["I'll buy myself",'self']].forEach(([lbl,type])=>{
+    const c=document.createElement('div');c.className='chip';c.textContent=lbl;
+    c.onclick=()=>orderChip(c,row,type);row.appendChild(c);
+  });
+  app(row);
+}
+
+function orderChip(el,row,type){
+  if(orderUsed)return;orderUsed=true;
+  el.classList.add('sel');Array.from(row.children).forEach(c=>{if(c!==el)c.classList.add('dim');});
+  D(300,()=>app(mkBub(el.textContent,'bum')));
+
+  if(type==='all'){
+    D(700,()=>app(mkTyp('tOrd')));
+    D(2000,()=>{
+      RM('tOrd');
+      app(mkBub('Placing your order now — sit tight! 🛍️','bai'));
+      D(500,showOrderConfirmed);
+    });
+  } else if(type==='prices'){
+    D(700,()=>app(mkTyp('tPrice')));
+    D(1800,()=>{
+      RM('tPrice');
+      const pc=document.createElement('div');
+      pc.style.cssText='background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:20px;overflow:hidden;animation:bup 0.4s ease both;flex-shrink:0';
+      pc.innerHTML=`
+        <div style="padding:12px 16px 10px;border-bottom:1px solid rgba(255,255,255,0.06);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.35);font-weight:300">Price Estimate</div>
+        ${[['💊','Febuxostat 40mg','×30 tabs','₹480'],['🌿','Colchicine 0.5mg','×20 tabs','₹220'],['☀️','Vitamin D3 60K IU','×8 caps','₹310']].map(([ico,n,q,p])=>`
+        <div style="display:flex;align-items:center;padding:10px 16px;border-top:1px solid rgba(255,255,255,0.05);gap:10px">
+          <span style="font-size:16px">${ico}</span>
+          <div style="flex:1"><div style="font-size:13px;color:rgba(255,255,255,0.9);font-weight:300">${n}</div><div style="font-size:11px;color:rgba(255,255,255,0.35);font-weight:300">${q}</div></div>
+          <div style="font-family:'Sora',sans-serif;font-size:14px;font-weight:200;color:rgba(255,255,255,0.85)">${p}</div>
+        </div>`).join('')}
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-top:1px solid rgba(168,237,202,0.12);background:rgba(168,237,202,0.03)">
+          <span style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">Total</span>
+          <span style="font-family:'Sora',sans-serif;font-size:16px;font-weight:300;color:#a8edca">₹1,010</span>
+        </div>`;
+      app(pc);
+      D(400,()=>{
+        const c2=document.createElement('div');c2.className='chips';
+        const co=document.createElement('div');co.className='chip';co.textContent='✓ Order all for ₹1,010';
+        co.onclick=()=>{if(!co.classList.contains('sel')){co.classList.add('sel');app(mkBub('✓ Order all for ₹1,010','bum'));D(600,()=>{app(mkBub('Placing your order now — sit tight! 🛍️','bai'));D(500,showOrderConfirmed);});}};
+        c2.appendChild(co);app(c2);
+      });
+    });
+  } else {
+    D(400,()=>app(mkBub('No problem! You can find all three at any pharmacy with the prescription. Feel free to ask me anything else. 🙂','bai')));
+  }
+}
+
+/* ── order confirmed ── */
+function showOrderConfirmed(){
+  const delivery=new Date(Date.now()+2*24*60*60*1000).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+
+  /* attachment / download card */
+  const att=document.createElement('div');
+  att.style.cssText='background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:14px;animation:bup 0.4s ease both;flex-shrink:0';
+  att.innerHTML=`
+    <div style="width:42px;height:42px;border-radius:12px;background:rgba(168,237,202,0.08);border:1px solid rgba(168,237,202,0.18);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a8edca" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+    </div>
+    <div style="flex:1">
+      <div style="font-size:13px;font-weight:400;color:rgba(255,255,255,0.9);margin-bottom:3px">Order_Summary.pdf</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.35);font-weight:300">3 medicines · ₹1,010 · 1Health Pharmacy</div>
+    </div>
+    <div style="width:30px;height:30px;border-radius:50%;background:rgba(168,237,202,0.1);border:1px solid rgba(168,237,202,0.2);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#a8edca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    </div>`;
+  app(att);
+
+  /* confirmed card */
+  D(400,()=>{
+    const cc=document.createElement('div');
+    cc.style.cssText='background:linear-gradient(135deg,rgba(107,237,160,0.06),rgba(168,237,202,0.03));border:1px solid rgba(107,237,160,0.2);border-radius:20px;overflow:hidden;animation:bup 0.5s ease both;flex-shrink:0';
+    cc.innerHTML=`
+      <div style="padding:16px 16px 12px;text-align:center;border-bottom:1px solid rgba(107,237,160,0.1)">
+        <div style="width:44px;height:44px;border-radius:50%;background:rgba(107,237,160,0.12);border:1.5px solid rgba(107,237,160,0.3);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;animation:checkPop 0.5s cubic-bezier(0.4,0,0.2,1) both">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6beda0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div style="font-family:'Sora',sans-serif;font-weight:300;font-size:17px;color:rgba(255,255,255,0.95);margin-bottom:4px">Order Confirmed!</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.45);font-weight:300">Ref #1H-${Math.floor(Math.random()*90000+10000)}</div>
+      </div>
+      <div style="padding:12px 16px">
+        ${[['💊 Febuxostat 40mg','×30 tabs'],['🌿 Colchicine 0.5mg','×20 tabs'],['☀️ Vitamin D3 60K IU','×8 caps']].map(([n,q])=>`
+        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.04)">
+          <span style="font-size:12px;color:rgba(255,255,255,0.7);font-weight:300">${n}</span>
+          <span style="font-size:11px;color:rgba(255,255,255,0.35);font-weight:300">${q}</span>
+        </div>`).join('')}
+        <div style="display:flex;justify-content:space-between;padding:10px 0 4px">
+          <span style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:300">Total paid</span>
+          <span style="font-family:'Sora',sans-serif;font-size:14px;font-weight:200;color:#6beda0">₹1,010</span>
+        </div>
+      </div>
+      <div style="margin:0 16px 14px;padding:10px 13px;background:rgba(168,237,202,0.04);border:1px solid rgba(168,237,202,0.1);border-radius:13px;display:flex;align-items:center;gap:10px">
+        <span style="font-size:18px">🚚</span>
+        <div>
+          <div style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(168,237,202,0.5);margin-bottom:3px;font-weight:300">Estimated delivery</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.85);font-weight:300">${delivery}</div>
+        </div>
+      </div>
+      <div style="height:3px;background:rgba(255,255,255,0.05);margin:0 16px 16px;border-radius:2px;overflow:hidden">
+        <div style="height:100%;background:linear-gradient(90deg,#6beda0,#a8edca);border-radius:2px;animation:progressFill 1.5s cubic-bezier(0.4,0,0.2,1) 0.3s both"></div>
+      </div>`;
+    app(cc);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+<div class="notification" role="status" aria-live="polite">
+  <slot> </slot>
+  <p-button class="dismiss hydrated"> Close notification</p-button>
+</div>

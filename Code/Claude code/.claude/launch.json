@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "recognition",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["recognition-serve.js"],
+      "port": 4173
+    },
+    {
+      "name": "flexi",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["flexi-serve.js"],
+      "port": 5190
+    }
+  ]
+}

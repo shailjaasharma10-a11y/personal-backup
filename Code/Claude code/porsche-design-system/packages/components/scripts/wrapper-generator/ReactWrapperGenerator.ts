@@ -1,0 +1,139 @@
+import type { TagName } from '@porsche-design-system/shared';
+import { camelCase, pascalCase } from 'change-case';
+import { AbstractWrapperGenerator } from './AbstractWrapperGenerator';
+import type { ExtendedProp } from './DataStructureBuilder';
+
+export class ReactWrapperGenerator extends AbstractWrapperGenerator {
+  protected packageDir = 'components-react';
+  protected projectDir = 'react-wrapper';
+
+  public getComponentFileName(component: TagName): string {
+    return `${component.replace('p-', '')}.wrapper.tsx`;
+  }
+
+  public generateImports(component: TagName, extendedProps: ExtendedProp[], nonPrimitiveTypes: string[]): string {
+    const hasRegularProps = extendedProps.some(({ isEvent }) => !isEvent);
+    const hasEventProps = extendedProps.some(({ isEvent }) => isEvent);
+
+    const reactImports = [
+      'type ForwardedRef',
+      'forwardRef',
+      'type JSX',
+      ...(this.inputParser.canHaveChildren(component) ? ['type PropsWithChildren'] : []),
+      'useRef',
+    ].sort();
+    const importsFromReact = `import { ${reactImports.join(', ')} } from 'react';`;
+
+    const importsFromBaseProps = `import type { BaseProps } from '../../BaseProps';`;
+
+    const hooksImports = [
+      ...(hasRegularProps ? ['useBrowserLayoutEffect'] : []),
+      ...(hasEventProps ? ['useEventCallback'] : []),
+      'useMergedClass',
+      'usePrefix',
+    ].sort();
+    const importsFromHooks = `import { ${hooksImports.join(', ')} } from '../../hooks';`;
+
+    const utilsImports = ['syncRef'];
+    const importsFromUtils = `import { ${utilsImports.join(', ')} } from '../../utils';`;
+
+    const importsFromTypes = nonPrimitiveTypes.length
+      ? `import type { ${nonPrimitiveTypes.join(', ')} } from '../types';`
+      : '';
+
+    return [
+      "'use client';\n",
+      importsFromReact,
+      importsFromBaseProps,
+      importsFromHooks,
+      importsFromUtils,
+      importsFromTypes,
+    ]
+      .filter(Boolean)
+      .join('\n');
+  }
+
+  public generateProps(component: TagName, rawComponentInterface: string): string {
+    const genericType = this.inputParser.hasGeneric(component) ? '<T>' : '';
+    const propsName = this.generatePropsName(component) + genericType;
+
+    return `export type ${propsName} = BaseProps & ${rawComponentInterface};`;
+  }
+
+  public generateComponent(component: TagName, extendedProps: ExtendedProp[]): string {
+    const hasGeneric = this.inputParser.hasGeneric(component);
+    const propsToDestructure = extendedProps;
+    const propsToEventListener = extendedProps.filter(({ isEvent }) => isEvent);
+    const propsToSync = extendedProps.filter(({ isEvent }) => !isEvent);
+
+    const wrapperPropsArr: string[] = [
+      ...propsToDestructure.map(({ key, defaultValue, isEvent }) =>
+        isEvent || defaultValue === undefined ? key : `${key} = ${defaultValue}`
+      ),
+      'className',
+      '...rest',
+    ];
+    const wrapperProps = `{ ${wrapperPropsArr.join(', ')} }`;
+
+    const propsName = this.generatePropsName(component) + (hasGeneric ? '<T>' : '');
+    const wrapperPropsType = this.inputParser.canHaveChildren(component)
+      ? `PropsWithChildren<${propsName}>`
+      : propsName;
+
+    const componentHooksArr: string[] = [
+      'const elementRef = useRef<HTMLElement | undefined>(undefined);',
+      ...propsToEventListener.map(
+        ({ key }) => `useEventCallback(elementRef, '${camelCase(key.substring(2))}', ${key} as any);`
+      ),
+      `const WebComponentTag = usePrefix('${component}');`,
+    ];
+    const componentHooks = componentHooksArr.join('\n    ');
+
+    const [firstPropToSync] = propsToSync;
+    const componentEffectsArr: string[] =
+      propsToSync.length === 1
+        ? [
+            `useBrowserLayoutEffect(() => {
+      (elementRef.current as any).${firstPropToSync.key} = ${firstPropToSync.key};
+    }, [${firstPropToSync.key}]);`,
+          ]
+        : [
+            `const propsToSync = [${propsToSync.map(({ key }) => key).join(', ')}];`,
+            `useBrowserLayoutEffect(() => {
+      const { current } = elementRef;
+      [${propsToSync.map(({ key }) => `'${key}'`).join(', ')}].forEach(
+        (propName, i) => ((current as any)[propName] = propsToSync[i])
+      );
+    }, propsToSync);`,
+          ];
+    const componentEffects = propsToSync.length ? componentEffectsArr.join('\n    ') : '';
+
+    const componentPropsArr: string[] = [
+      '...rest',
+      `class: useMergedClass(elementRef, className)`,
+      'ref: syncRef(elementRef, ref)',
+    ];
+
+    const componentProps = `const props = {
+      ${componentPropsArr.join(',\n      ')}
+    };`;
+
+    const genericType = hasGeneric ? '<T extends object>' : '';
+
+    return `${this.inputParser.getDeprecationMessage(component)}export const ${pascalCase(component)} = /*#__PURE__*/ forwardRef(
+  ${genericType}(
+    ${wrapperProps}: ${wrapperPropsType},
+    ref: ForwardedRef<HTMLElement>
+  ): JSX.Element => {
+    ${[componentHooks, componentEffects, componentProps].filter(Boolean).join('\n\n    ')}
+
+    // @ts-ignore
+    return <WebComponentTag {...props} />;
+  }
+);`;
+  }
+
+  private generatePropsName(component: TagName): string {
+    return `${pascalCase(component)}Props`;
+  }
+}

@@ -1,0 +1,4 @@
+<div role="group" aria-labelledby="label">
+  <span id="label" role="presentation"> </span>
+  <slot> </slot>
+</div>

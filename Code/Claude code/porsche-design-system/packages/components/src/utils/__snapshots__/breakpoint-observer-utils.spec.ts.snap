@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`should match flippedBreakpoint snapshot 1`] = `
+{
+  "0px": "base",
+  "1000px": "m",
+  "1300px": "l",
+  "1760px": "xl",
+  "1920px": "xxl",
+  "480px": "xs",
+  "760px": "s",
+}
+`;

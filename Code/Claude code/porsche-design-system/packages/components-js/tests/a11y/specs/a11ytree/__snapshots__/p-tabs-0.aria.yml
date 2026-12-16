@@ -1,0 +1,10 @@
+- tablist:
+  - tab "Some tab (1)" [selected]
+  - tab "Some tab (2)"
+  - tab "Some tab (3)"
+  - tab "Some tab (4)"
+  - tab "Some tab (5)"
+  - tab "Some tab (6)"
+  - tab "Some tab (7)"
+  - tab "Some tab (8)"
+- tabpanel "Some tab (1)": Some tab content (1)

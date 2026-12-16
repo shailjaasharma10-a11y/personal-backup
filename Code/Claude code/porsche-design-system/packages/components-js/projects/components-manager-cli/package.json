@@ -1,0 +1,29 @@
+{
+  "name": "@porsche-design-system/components-manager-cli",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "bin": {
+    "cm": "./dist/bin/cm.js"
+  },
+  "scripts": {
+    "build": "npm run clean:build && npm run build:cli && npm run build:lib",
+    "build:cli": "tsc --build tsconfig.json && chmod +x dist/bin/cm.js",
+    "build:lib": "tsc --build tsconfig.library-entry.json",
+    "test": "npm run test:unit",
+    "test:unit": "vitest -c vitest.config.ts",
+    "clean:build": "rm -rf ./dist"
+  },
+  "dependencies": {
+    "@porsche-design-system/components-manager-core": "0.0.0"
+  },
+  "devDependencies": {
+    "fast-glob": "^3.3.3",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9",
+    "webpack": "^5.107.2"
+  },
+  "volta": {
+    "extends": "../../../../package.json"
+  }
+}

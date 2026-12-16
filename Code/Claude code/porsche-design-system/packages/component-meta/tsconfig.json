@@ -1,0 +1,10 @@
+{
+  "extends": "@porsche-design-system/shared/tsconfig.json",
+  "compilerOptions": {
+    "strict": false, // 🙈 too many issues
+    "verbatimModuleSyntax": false,
+    "moduleResolution": "node",
+    "ignoreDeprecations": "6.0"
+  },
+  "exclude": ["**/*.spec.ts"]
+}

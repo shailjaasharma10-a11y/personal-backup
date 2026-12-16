@@ -1,0 +1,360 @@
+<svg width="1440" height="4076" viewBox="0 0 1440 4076" xmlns="http://www.w3.org/2000/svg" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+<rect width="1440" height="4076" fill="#FFFFFF"/>
+<rect x="0.0" y="0.0" width="1440.0" height="240.0" rx="0" fill="#005DAC"/>
+<text x="60.0" y="110.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF" text-anchor="start">Bajaj Design System</text>
+<text x="60.0" y="150.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="400" fill="#C9E2F8" text-anchor="start">Figma Import Sheet &#8212; generated from Bajaj-Design-System-Blueprint.md v2.0</text>
+<text x="60.0" y="200.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="400" fill="#F0F9FF" text-anchor="start">Font: Rubik  &#183;  Primary #005DAC  &#183;  Radius scale 4/8/12/16px  &#183;  No shadows on cards</text>
+<text x="60.0" y="300.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#2B2B2B" text-anchor="start">Color System</text>
+<line x1="60.0" y1="316.0" x2="1360.0" y2="316.0" stroke="#F2F2F2" stroke-width="1"/>
+<text x="60.0" y="370.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#575756" text-anchor="start">Blue (Primary)</text>
+<rect x="60.0" y="384.0" width="96.0" height="96.0" rx="8" fill="#F0F9FF" stroke="#EFF2F4" stroke-width="1"/>
+<text x="68.0" y="448.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#2B2B2B" text-anchor="start">Blue-100</text>
+<text x="68.0" y="466.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#2B2B2B" text-anchor="start">#F0F9FF</text>
+<rect x="172.0" y="384.0" width="96.0" height="96.0" rx="8" fill="#C9E2F8" stroke="#EFF2F4" stroke-width="1"/>
+<text x="180.0" y="448.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#2B2B2B" text-anchor="start">Blue-200</text>
+<text x="180.0" y="466.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#2B2B2B" text-anchor="start">#C9E2F8</text>
+<rect x="284.0" y="384.0" width="96.0" height="96.0" rx="8" fill="#9AC2E4" stroke="#EFF2F4" stroke-width="1"/>
+<text x="292.0" y="448.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#2B2B2B" text-anchor="start">Blue-300</text>
+<text x="292.0" y="466.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#2B2B2B" text-anchor="start">#9AC2E4</text>
+<rect x="396.0" y="384.0" width="96.0" height="96.0" rx="8" fill="#005DAC" stroke="#EFF2F4" stroke-width="1"/>
+<text x="404.0" y="448.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="start">Blue-400</text>
+<text x="404.0" y="466.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start">#005DAC</text>
+<rect x="508.0" y="384.0" width="96.0" height="96.0" rx="8" fill="#00437A" stroke="#EFF2F4" stroke-width="1"/>
+<text x="516.0" y="448.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="start">Blue-500</text>
+<text x="516.0" y="466.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start">#00437A</text>
+<rect x="620.0" y="384.0" width="96.0" height="96.0" rx="8" fill="#002747" stroke="#EFF2F4" stroke-width="1"/>
+<text x="628.0" y="448.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="start">Blue-600</text>
+<text x="628.0" y="466.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start">#002747</text>
+<text x="60.0" y="522.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#575756" text-anchor="start">Orange (Secondary)</text>
+<rect x="60.0" y="536.0" width="96.0" height="96.0" rx="8" fill="#FFEEE5" stroke="#EFF2F4" stroke-width="1"/>
+<text x="68.0" y="600.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#2B2B2B" text-anchor="start">Orange-100</text>
+<text x="68.0" y="618.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#2B2B2B" text-anchor="start">#FFEEE5</text>
+<rect x="172.0" y="536.0" width="96.0" height="96.0" rx="8" fill="#FFB899" stroke="#EFF2F4" stroke-width="1"/>
+<text x="180.0" y="600.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#2B2B2B" text-anchor="start">Orange-200</text>
+<text x="180.0" y="618.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#2B2B2B" text-anchor="start">#FFB899</text>
+<rect x="284.0" y="536.0" width="96.0" height="96.0" rx="8" fill="#FF7733" stroke="#EFF2F4" stroke-width="1"/>
+<text x="292.0" y="600.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#2B2B2B" text-anchor="start">Orange-300</text>
+<text x="292.0" y="618.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#2B2B2B" text-anchor="start">#FF7733</text>
+<rect x="396.0" y="536.0" width="96.0" height="96.0" rx="8" fill="#FF5500" stroke="#EFF2F4" stroke-width="1"/>
+<text x="404.0" y="600.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="start">Orange-400</text>
+<text x="404.0" y="618.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start">#FF5500</text>
+<rect x="508.0" y="536.0" width="96.0" height="96.0" rx="8" fill="#CC4400" stroke="#EFF2F4" stroke-width="1"/>
+<text x="516.0" y="600.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="start">Orange-500</text>
+<text x="516.0" y="618.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start">#CC4400</text>
+<rect x="620.0" y="536.0" width="96.0" height="96.0" rx="8" fill="#993300" stroke="#EFF2F4" stroke-width="1"/>
+<text x="628.0" y="600.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="start">Orange-600</text>
+<text x="628.0" y="618.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start">#993300</text>
+<text x="60.0" y="674.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#575756" text-anchor="start">YellowOrange (Tertiary)</text>
+<rect x="60.0" y="688.0" width="96.0" height="96.0" rx="8" fill="#FFF3E0" stroke="#EFF2F4" stroke-width="1"/>
+<text x="68.0" y="752.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#2B2B2B" text-anchor="start">YellowOrange-100</text>
+<text x="68.0" y="770.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#2B2B2B" text-anchor="start">#FFF3E0</text>
+<rect x="172.0" y="688.0" width="96.0" height="96.0" rx="8" fill="#FEEDAE" stroke="#EFF2F4" stroke-width="1"/>
+<text x="180.0" y="752.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#2B2B2B" text-anchor="start">YellowOrange-200</text>
+<text x="180.0" y="770.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#2B2B2B" text-anchor="start">#FEEDAE</text>
+<rect x="284.0" y="688.0" width="96.0" height="96.0" rx="8" fill="#FDB848" stroke="#EFF2F4" stroke-width="1"/>
+<text x="292.0" y="752.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#2B2B2B" text-anchor="start">YellowOrange-300</text>
+<text x="292.0" y="770.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#2B2B2B" text-anchor="start">#FDB848</text>
+<rect x="396.0" y="688.0" width="96.0" height="96.0" rx="8" fill="#FDA416" stroke="#EFF2F4" stroke-width="1"/>
+<text x="404.0" y="752.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="start">YellowOrange-400</text>
+<text x="404.0" y="770.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start">#FDA416</text>
+<rect x="508.0" y="688.0" width="96.0" height="96.0" rx="8" fill="#CF8612" stroke="#EFF2F4" stroke-width="1"/>
+<text x="516.0" y="752.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="start">YellowOrange-500</text>
+<text x="516.0" y="770.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start">#CF8612</text>
+<rect x="620.0" y="688.0" width="96.0" height="96.0" rx="8" fill="#9F680E" stroke="#EFF2F4" stroke-width="1"/>
+<text x="628.0" y="752.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="start">YellowOrange-600</text>
+<text x="628.0" y="770.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start">#9F680E</text>
+<text x="60.0" y="826.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#575756" text-anchor="start">Green (Success)</text>
+<rect x="60.0" y="840.0" width="96.0" height="96.0" rx="8" fill="#E8FCCF" stroke="#EFF2F4" stroke-width="1"/>
+<text x="68.0" y="904.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#2B2B2B" text-anchor="start">Green-100</text>
+<text x="68.0" y="922.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#2B2B2B" text-anchor="start">#E8FCCF</text>
+<rect x="172.0" y="840.0" width="96.0" height="96.0" rx="8" fill="#87B069" stroke="#EFF2F4" stroke-width="1"/>
+<text x="180.0" y="904.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#2B2B2B" text-anchor="start">Green-200</text>
+<text x="180.0" y="922.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#2B2B2B" text-anchor="start">#87B069</text>
+<rect x="284.0" y="840.0" width="96.0" height="96.0" rx="8" fill="#95C950" stroke="#EFF2F4" stroke-width="1"/>
+<text x="292.0" y="904.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#2B2B2B" text-anchor="start">Green-300</text>
+<text x="292.0" y="922.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#2B2B2B" text-anchor="start">#95C950</text>
+<rect x="396.0" y="840.0" width="96.0" height="96.0" rx="8" fill="#64A70B" stroke="#EFF2F4" stroke-width="1"/>
+<text x="404.0" y="904.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="start">Green-400</text>
+<text x="404.0" y="922.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start">#64A70B</text>
+<rect x="508.0" y="840.0" width="96.0" height="96.0" rx="8" fill="#568F0A" stroke="#EFF2F4" stroke-width="1"/>
+<text x="516.0" y="904.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="start">Green-500</text>
+<text x="516.0" y="922.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start">#568F0A</text>
+<rect x="620.0" y="840.0" width="96.0" height="96.0" rx="8" fill="#3C6407" stroke="#EFF2F4" stroke-width="1"/>
+<text x="628.0" y="904.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="start">Green-600</text>
+<text x="628.0" y="922.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start">#3C6407</text>
+<text x="60.0" y="978.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#575756" text-anchor="start">Red (Error)</text>
+<rect x="60.0" y="992.0" width="96.0" height="96.0" rx="8" fill="#FCEDEE" stroke="#EFF2F4" stroke-width="1"/>
+<text x="68.0" y="1056.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#2B2B2B" text-anchor="start">Red-100</text>
+<text x="68.0" y="1074.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#2B2B2B" text-anchor="start">#FCEDEE</text>
+<rect x="172.0" y="992.0" width="96.0" height="96.0" rx="8" fill="#F08F94" stroke="#EFF2F4" stroke-width="1"/>
+<text x="180.0" y="1056.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#2B2B2B" text-anchor="start">Red-200</text>
+<text x="180.0" y="1074.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#2B2B2B" text-anchor="start">#F08F94</text>
+<rect x="284.0" y="992.0" width="96.0" height="96.0" rx="8" fill="#E96269" stroke="#EFF2F4" stroke-width="1"/>
+<text x="292.0" y="1056.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#2B2B2B" text-anchor="start">Red-300</text>
+<text x="292.0" y="1074.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#2B2B2B" text-anchor="start">#E96269</text>
+<rect x="396.0" y="992.0" width="96.0" height="96.0" rx="8" fill="#DA1E28" stroke="#EFF2F4" stroke-width="1"/>
+<text x="404.0" y="1056.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="start">Red-400</text>
+<text x="404.0" y="1074.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start">#DA1E28</text>
+<rect x="508.0" y="992.0" width="96.0" height="96.0" rx="8" fill="#B31921" stroke="#EFF2F4" stroke-width="1"/>
+<text x="516.0" y="1056.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="start">Red-500</text>
+<text x="516.0" y="1074.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start">#B31921</text>
+<rect x="620.0" y="992.0" width="96.0" height="96.0" rx="8" fill="#861319" stroke="#EFF2F4" stroke-width="1"/>
+<text x="628.0" y="1056.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="start">Red-600</text>
+<text x="628.0" y="1074.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start">#861319</text>
+<text x="60.0" y="1130.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#575756" text-anchor="start">Gray (Neutral)</text>
+<rect x="60.0" y="1144.0" width="96.0" height="96.0" rx="8" fill="#F2F2F2" stroke="#EFF2F4" stroke-width="1"/>
+<text x="68.0" y="1208.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#2B2B2B" text-anchor="start">Gray-100</text>
+<text x="68.0" y="1226.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#2B2B2B" text-anchor="start">#F2F2F2</text>
+<rect x="172.0" y="1144.0" width="96.0" height="96.0" rx="8" fill="#DADADA" stroke="#EFF2F4" stroke-width="1"/>
+<text x="180.0" y="1208.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#2B2B2B" text-anchor="start">Gray-200</text>
+<text x="180.0" y="1226.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#2B2B2B" text-anchor="start">#DADADA</text>
+<rect x="284.0" y="1144.0" width="96.0" height="96.0" rx="8" fill="#B3B3B3" stroke="#EFF2F4" stroke-width="1"/>
+<text x="292.0" y="1208.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#2B2B2B" text-anchor="start">Gray-300</text>
+<text x="292.0" y="1226.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#2B2B2B" text-anchor="start">#B3B3B3</text>
+<rect x="396.0" y="1144.0" width="96.0" height="96.0" rx="8" fill="#575756" stroke="#EFF2F4" stroke-width="1"/>
+<text x="404.0" y="1208.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="start">Gray-400</text>
+<text x="404.0" y="1226.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start">#575756</text>
+<rect x="508.0" y="1144.0" width="96.0" height="96.0" rx="8" fill="#2B2B2B" stroke="#EFF2F4" stroke-width="1"/>
+<text x="516.0" y="1208.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="start">Gray-500</text>
+<text x="516.0" y="1226.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start">#2B2B2B</text>
+<rect x="620.0" y="1144.0" width="96.0" height="96.0" rx="8" fill="#1A1A1A" stroke="#EFF2F4" stroke-width="1"/>
+<text x="628.0" y="1208.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="start">Gray-600</text>
+<text x="628.0" y="1226.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start">#1A1A1A</text>
+<text x="60.0" y="1282.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#575756" text-anchor="start">BlushGray</text>
+<rect x="60.0" y="1296.0" width="96.0" height="96.0" rx="8" fill="#EFF2F4" stroke="#EFF2F4" stroke-width="1"/>
+<text x="68.0" y="1360.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#2B2B2B" text-anchor="start">BlushGray-100</text>
+<text x="68.0" y="1378.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#2B2B2B" text-anchor="start">#EFF2F4</text>
+<rect x="172.0" y="1296.0" width="96.0" height="96.0" rx="8" fill="#D2DAE0" stroke="#EFF2F4" stroke-width="1"/>
+<text x="180.0" y="1360.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#2B2B2B" text-anchor="start">BlushGray-200</text>
+<text x="180.0" y="1378.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#2B2B2B" text-anchor="start">#D2DAE0</text>
+<rect x="284.0" y="1296.0" width="96.0" height="96.0" rx="8" fill="#B3C2CB" stroke="#EFF2F4" stroke-width="1"/>
+<text x="292.0" y="1360.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#2B2B2B" text-anchor="start">BlushGray-300</text>
+<text x="292.0" y="1378.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#2B2B2B" text-anchor="start">#B3C2CB</text>
+<rect x="396.0" y="1296.0" width="96.0" height="96.0" rx="8" fill="#9AA8B6" stroke="#EFF2F4" stroke-width="1"/>
+<text x="404.0" y="1360.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="start">BlushGray-500</text>
+<text x="404.0" y="1378.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start">#9AA8B6</text>
+<rect x="508.0" y="1296.0" width="96.0" height="96.0" rx="8" fill="#495D6A" stroke="#EFF2F4" stroke-width="1"/>
+<text x="516.0" y="1360.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="start">BlushGray-600</text>
+<text x="516.0" y="1378.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start">#495D6A</text>
+<text x="60.0" y="1440.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#2B2B2B" text-anchor="start">Typography &#8212; Rubik</text>
+<line x1="60.0" y1="1456.0" x2="1360.0" y2="1456.0" stroke="#F2F2F2" stroke-width="1"/>
+<text x="60.0" y="1540.8" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="56" font-weight="500" fill="#2B2B2B" text-anchor="start">Bajaj Health Aa</text>
+<text x="760.0" y="1516.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#005DAC" text-anchor="start">display-lg</text>
+<text x="900.0" y="1516.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#B3B3B3" text-anchor="start">56px / 500 Medium</text>
+<text x="60.0" y="1620.8" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#2B2B2B" text-anchor="start">Bajaj Health Aa</text>
+<text x="760.0" y="1605.6" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#005DAC" text-anchor="start">display-md</text>
+<text x="900.0" y="1605.6" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#B3B3B3" text-anchor="start">44px / 700 Bold</text>
+<text x="60.0" y="1684.6" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#2B2B2B" text-anchor="start">Bajaj Health Aa</text>
+<text x="760.0" y="1679.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#005DAC" text-anchor="start">header-lg</text>
+<text x="900.0" y="1679.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#B3B3B3" text-anchor="start">32px / 700 Bold</text>
+<text x="60.0" y="1735.4" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#2B2B2B" text-anchor="start">Bajaj Health Aa</text>
+<text x="760.0" y="1736.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#005DAC" text-anchor="start">header-md</text>
+<text x="900.0" y="1736.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#B3B3B3" text-anchor="start">24px / 700 Bold</text>
+<text x="60.0" y="1786.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#2B2B2B" text-anchor="start">Bajaj Health Aa</text>
+<text x="760.0" y="1790.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#005DAC" text-anchor="start">header-sm</text>
+<text x="900.0" y="1790.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#B3B3B3" text-anchor="start">20px / 600 SemiBold</text>
+<text x="60.0" y="1838.6" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#2B2B2B" text-anchor="start">Bajaj Health Aa</text>
+<text x="760.0" y="1844.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#005DAC" text-anchor="start">header-xs</text>
+<text x="900.0" y="1844.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#B3B3B3" text-anchor="start">18px / 600 SemiBold</text>
+<text x="60.0" y="1891.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#2B2B2B" text-anchor="start">Bajaj Health Aa</text>
+<text x="760.0" y="1898.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#005DAC" text-anchor="start">subheading-lg</text>
+<text x="900.0" y="1898.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#B3B3B3" text-anchor="start">16px / 600 SemiBold</text>
+<text x="60.0" y="1943.4" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#2B2B2B" text-anchor="start">Bajaj Health Aa</text>
+<text x="760.0" y="1952.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#005DAC" text-anchor="start">subheading-md</text>
+<text x="900.0" y="1952.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#B3B3B3" text-anchor="start">14px / 600 SemiBold</text>
+<text x="60.0" y="1999.0" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="400" fill="#2B2B2B" text-anchor="start">Bajaj Health Aa</text>
+<text x="760.0" y="2006.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#005DAC" text-anchor="start">body-lg</text>
+<text x="900.0" y="2006.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#B3B3B3" text-anchor="start">16px / 400 Regular</text>
+<text x="60.0" y="2051.4" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#575756" text-anchor="start">Bajaj Health Aa</text>
+<text x="760.0" y="2060.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#005DAC" text-anchor="start">body-md</text>
+<text x="900.0" y="2060.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#B3B3B3" text-anchor="start">14px / 400 Regular</text>
+<text x="60.0" y="2103.8" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#575756" text-anchor="start">Bajaj Health Aa</text>
+<text x="760.0" y="2114.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#005DAC" text-anchor="start">body-sm</text>
+<text x="900.0" y="2114.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#B3B3B3" text-anchor="start">12px / 400 Regular</text>
+<text x="60.0" y="2159.4" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#2B2B2B" text-anchor="start">Bajaj Health Aa</text>
+<text x="760.0" y="2168.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#005DAC" text-anchor="start">label-lg</text>
+<text x="900.0" y="2168.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#B3B3B3" text-anchor="start">14px / 500 Medium</text>
+<text x="60.0" y="2212.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#2B2B2B" text-anchor="start">Buttons (M &#8212; 40px, radius 8px)</text>
+<line x1="60.0" y1="2228.2" x2="1360.0" y2="2228.2" stroke="#F2F2F2" stroke-width="1"/>
+<rect x="60.0" y="2268.2" width="140.0" height="40.0" rx="8" fill="#005DAC"/>
+<text x="130.0" y="2293.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Book Now</text>
+<rect x="216.0" y="2268.2" width="140.0" height="40.0" rx="8" fill="#00437A"/>
+<text x="286.0" y="2293.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Book Now</text>
+<text x="286.0" y="2260.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10" font-weight="400" fill="#B3B3B3" text-anchor="middle">hover</text>
+<rect x="372.0" y="2268.2" width="140.0" height="40.0" rx="8" fill="#002747"/>
+<text x="442.0" y="2293.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Book Now</text>
+<text x="442.0" y="2260.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10" font-weight="400" fill="#B3B3B3" text-anchor="middle">pressed</text>
+<rect x="528.0" y="2268.2" width="140.0" height="40.0" rx="8" fill="#B3B3B3"/>
+<text x="598.0" y="2293.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Book Now</text>
+<text x="598.0" y="2260.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10" font-weight="400" fill="#B3B3B3" text-anchor="middle">disabled</text>
+<rect x="684.0" y="2268.2" width="140.0" height="40.0" rx="8" fill="transparent" stroke="#005DAC" stroke-width="1"/>
+<text x="754.0" y="2293.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#005DAC" text-anchor="middle">Outline</text>
+<rect x="840.0" y="2268.2" width="140.0" height="40.0" rx="8" fill="transparent"/>
+<text x="910.0" y="2293.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#005DAC" text-anchor="middle">Ghost</text>
+<rect x="996.0" y="2268.2" width="100.0" height="40.0" rx="8" fill="transparent"/>
+<text x="1046.0" y="2293.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#005DAC" text-anchor="middle">Text Link</text>
+<rect x="1112.0" y="2268.2" width="120.0" height="40.0" rx="8" fill="#DA1E28"/>
+<text x="1172.0" y="2293.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Destructive</text>
+<circle cx="80.0" cy="2352.2" r="20.0" fill="#005DAC"/>
+<text x="80.0" y="2357.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="500" fill="#FFFFFF" text-anchor="middle">+</text>
+<text x="80.0" y="2388.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#575756" text-anchor="middle">Circular Filled</text>
+<circle cx="220.0" cy="2352.2" r="20.0" fill="#FFFFFF" stroke="#005DAC" stroke-width="1"/>
+<text x="220.0" y="2357.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="500" fill="#005DAC" text-anchor="middle">+</text>
+<text x="220.0" y="2388.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#575756" text-anchor="middle">Circular Ghost</text>
+<text x="60.0" y="2412.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#2B2B2B" text-anchor="start">Chips (32px, radius 4px)</text>
+<line x1="60.0" y1="2428.2" x2="1360.0" y2="2428.2" stroke="#F2F2F2" stroke-width="1"/>
+<rect x="60.0" y="2468.2" width="118.0" height="32.0" rx="4" fill="#FFFFFF" stroke="#F2F2F2" stroke-width="1"/>
+<text x="119.0" y="2489.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="500" fill="#575756" text-anchor="middle">Speciality</text>
+<rect x="186.0" y="2468.2" width="104.0" height="32.0" rx="4" fill="#F0F9FF" stroke="#005DAC" stroke-width="1"/>
+<text x="238.0" y="2489.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="500" fill="#005DAC" text-anchor="middle">Distance</text>
+<rect x="298.0" y="2468.2" width="174.0" height="32.0" rx="4" fill="#FFFFFF" stroke="#F2F2F2" stroke-width="1"/>
+<text x="385.0" y="2489.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="500" fill="#575756" text-anchor="middle">Availability Today</text>
+<rect x="480.0" y="2468.2" width="90.0" height="32.0" rx="4" fill="#FFFFFF" stroke="#F2F2F2" stroke-width="1"/>
+<text x="525.0" y="2489.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="500" fill="#575756" text-anchor="middle">Gender</text>
+<text x="60.0" y="2528.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#2B2B2B" text-anchor="start">Tags (20px App/MWeb, UPPERCASE, radius 4px)</text>
+<line x1="60.0" y1="2544.2" x2="1360.0" y2="2544.2" stroke="#F2F2F2" stroke-width="1"/>
+<rect x="60.0" y="2584.2" width="65.6" height="20.0" rx="4" fill="#F0F9FF"/>
+<text x="92.8" y="2598.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10" font-weight="500" fill="#005DAC" text-anchor="middle" letter-spacing="0.1">DISTANCE</text>
+<rect x="137.6" y="2584.2" width="109.0" height="20.0" rx="4" fill="#E8FCCF"/>
+<text x="192.1" y="2598.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10" font-weight="500" fill="#64A70B" text-anchor="middle" letter-spacing="0.1">AVAILABLE TODAY</text>
+<rect x="258.6" y="2584.2" width="84.2" height="20.0" rx="4" fill="#FFEEE5"/>
+<text x="300.7" y="2598.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10" font-weight="500" fill="#FF5500" text-anchor="middle" letter-spacing="0.1">PROMOTIONAL</text>
+<rect x="354.8" y="2584.2" width="59.4" height="20.0" rx="4" fill="#FFF3E0"/>
+<text x="384.5" y="2598.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10" font-weight="500" fill="#CF8612" text-anchor="middle" letter-spacing="0.1">PENDING</text>
+<rect x="426.2" y="2584.2" width="59.4" height="20.0" rx="4" fill="#FCEDEE"/>
+<text x="455.9" y="2598.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10" font-weight="500" fill="#DA1E28" text-anchor="middle" letter-spacing="0.1">EXPIRED</text>
+<rect x="497.6" y="2584.2" width="65.6" height="20.0" rx="4" fill="#F2F2F2"/>
+<text x="530.4" y="2598.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10" font-weight="500" fill="#575756" text-anchor="middle" letter-spacing="0.1">METADATA</text>
+<text x="60.0" y="2644.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#2B2B2B" text-anchor="start">Search Bar (44px, radius 8px)</text>
+<line x1="60.0" y1="2660.2" x2="1360.0" y2="2660.2" stroke="#F2F2F2" stroke-width="1"/>
+<rect x="60.0" y="2700.2" width="640.0" height="44.0" rx="8" fill="#EFF2F4"/>
+<text x="76.0" y="2727.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#B3B3B3" text-anchor="start">&#128269;</text>
+<text x="100.0" y="2727.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#B3B3B3" text-anchor="start">Search doctors, clinics, specialities</text>
+<line x1="620.0" y1="2712.2" x2="620.0" y2="2732.2" stroke="#DADADA" stroke-width="1"/>
+<text x="640.0" y="2727.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="400" fill="#575756" text-anchor="start">&#9881;</text>
+<text x="60.0" y="2784.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#2B2B2B" text-anchor="start">Text Input (44px, radius 8px)</text>
+<line x1="60.0" y1="2800.2" x2="1360.0" y2="2800.2" stroke="#F2F2F2" stroke-width="1"/>
+<text x="60.0" y="2834.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="500" fill="#575756" text-anchor="start">Full Name</text>
+<rect x="60.0" y="2844.2" width="320.0" height="44.0" rx="8" fill="#FFFFFF" stroke="#D2DAE0" stroke-width="1"/>
+<text x="72.0" y="2871.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#2B2B2B" text-anchor="start">Arvind Hiranandani</text>
+<text x="60.0" y="2904.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#B3B3B3" text-anchor="start">Enter as per ID proof</text>
+<text x="420.0" y="2834.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="500" fill="#005DAC" text-anchor="start">Email</text>
+<rect x="420.0" y="2844.2" width="320.0" height="44.0" rx="8" fill="#FFFFFF" stroke="#005DAC" stroke-width="1"/>
+<text x="432.0" y="2871.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#2B2B2B" text-anchor="start">Focused state</text>
+<text x="420.0" y="2904.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#B3B3B3" text-anchor="start">We'll send confirmation here</text>
+<text x="780.0" y="2834.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="500" fill="#DA1E28" text-anchor="start">Phone Number</text>
+<rect x="780.0" y="2844.2" width="320.0" height="44.0" rx="8" fill="#FFFFFF" stroke="#DA1E28" stroke-width="1"/>
+<text x="792.0" y="2871.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#2B2B2B" text-anchor="start">Invalid number</text>
+<text x="780.0" y="2904.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#DA1E28" text-anchor="start">Enter a valid 10-digit number</text>
+<text x="60.0" y="2940.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#2B2B2B" text-anchor="start">Checkbox &amp; Radio (20px)</text>
+<line x1="60.0" y1="2956.2" x2="1360.0" y2="2956.2" stroke="#F2F2F2" stroke-width="1"/>
+<rect x="60.0" y="2996.2" width="20.0" height="20.0" rx="4" fill="#005DAC"/>
+<text x="70.0" y="3011.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">&#10003;</text>
+<text x="92.0" y="3011.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#2B2B2B" text-anchor="start">Checked</text>
+<rect x="240.0" y="2996.2" width="20.0" height="20.0" rx="4" fill="#FFFFFF" stroke="#D2DAE0" stroke-width="2"/>
+<text x="272.0" y="3011.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#2B2B2B" text-anchor="start">Unchecked</text>
+<circle cx="470.0" cy="3006.2" r="10.0" fill="#FFFFFF" stroke="#005DAC" stroke-width="2"/>
+<circle cx="470.0" cy="3006.2" r="5.0" fill="#005DAC"/>
+<text x="492.0" y="3011.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#2B2B2B" text-anchor="start">Selected</text>
+<circle cx="650.0" cy="3006.2" r="10.0" fill="#FFFFFF" stroke="#D2DAE0" stroke-width="2"/>
+<text x="672.0" y="3011.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#2B2B2B" text-anchor="start">Unselected</text>
+<text x="60.0" y="3056.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#2B2B2B" text-anchor="start">Avatar, Badge &amp; Star Rating</text>
+<line x1="60.0" y1="3072.2" x2="1360.0" y2="3072.2" stroke="#F2F2F2" stroke-width="1"/>
+<circle cx="76.0" cy="3128.2" r="16.0" fill="#F0F9FF" stroke="#EFF2F4" stroke-width="2"/>
+<text x="76.0" y="3133.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#005DAC" text-anchor="middle">AH</text>
+<text x="76.0" y="3162.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#B3B3B3" text-anchor="middle">32px</text>
+<circle cx="136.0" cy="3132.2" r="20.0" fill="#F0F9FF" stroke="#EFF2F4" stroke-width="2"/>
+<text x="136.0" y="3137.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.200000000000001" font-weight="600" fill="#005DAC" text-anchor="middle">AH</text>
+<text x="136.0" y="3170.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#B3B3B3" text-anchor="middle">40px</text>
+<circle cx="204.0" cy="3136.2" r="24.0" fill="#F0F9FF" stroke="#EFF2F4" stroke-width="2"/>
+<text x="204.0" y="3141.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13.440000000000001" font-weight="600" fill="#005DAC" text-anchor="middle">AH</text>
+<text x="204.0" y="3178.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#B3B3B3" text-anchor="middle">48px</text>
+<circle cx="280.0" cy="3140.2" r="28.0" fill="#F0F9FF" stroke="#EFF2F4" stroke-width="2"/>
+<text x="280.0" y="3145.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15.680000000000001" font-weight="600" fill="#005DAC" text-anchor="middle">AH</text>
+<text x="280.0" y="3186.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#B3B3B3" text-anchor="middle">56px</text>
+<circle cx="364.0" cy="3144.2" r="32.0" fill="#F0F9FF" stroke="#EFF2F4" stroke-width="2"/>
+<text x="364.0" y="3149.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17.92" font-weight="600" fill="#005DAC" text-anchor="middle">AH</text>
+<text x="364.0" y="3194.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#B3B3B3" text-anchor="middle">64px</text>
+<circle cx="482.0" cy="3134.2" r="22.0" fill="#EFF2F4"/>
+<circle cx="498.0" cy="3120.2" r="4.0" fill="#DA1E28" stroke="#FFFFFF" stroke-width="2"/>
+<text x="482.0" y="3172.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#B3B3B3" text-anchor="middle">Dot badge</text>
+<circle cx="572.0" cy="3134.2" r="22.0" fill="#EFF2F4"/>
+<circle cx="590.0" cy="3120.2" r="9.0" fill="#DA1E28" stroke="#FFFFFF" stroke-width="2"/>
+<text x="590.0" y="3123.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">12</text>
+<text x="572.0" y="3172.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#B3B3B3" text-anchor="middle">Count badge</text>
+<text x="660.0" y="3132.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" fill="#FDA416">&#9733;</text>
+<text x="678.0" y="3132.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" fill="#FDA416">&#9733;</text>
+<text x="696.0" y="3132.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" fill="#FDA416">&#9733;</text>
+<text x="714.0" y="3132.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" fill="#FDA416">&#9733;</text>
+<text x="732.0" y="3132.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" fill="#DADADA">&#9733;</text>
+<text x="758.0" y="3132.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="500" fill="#2B2B2B" text-anchor="start">4.0</text>
+<text x="784.0" y="3132.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#B3B3B3" text-anchor="start">(120)</text>
+<text x="60.0" y="3212.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#2B2B2B" text-anchor="start">Tabs (44px)</text>
+<line x1="60.0" y1="3228.2" x2="1360.0" y2="3228.2" stroke="#F2F2F2" stroke-width="1"/>
+<text x="130.0" y="3294.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#005DAC" text-anchor="middle">Overview</text>
+<text x="270.0" y="3294.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#575756" text-anchor="middle">Reviews</text>
+<text x="410.0" y="3294.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#575756" text-anchor="middle">Photos</text>
+<text x="550.0" y="3294.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#575756" text-anchor="middle">Location</text>
+<line x1="60.0" y1="3312.2" x2="620.0" y2="3312.2" stroke="#F2F2F2" stroke-width="1"/>
+<line x1="60.0" y1="3312.2" x2="200.0" y2="3312.2" stroke="#005DAC" stroke-width="2"/>
+<text x="60.0" y="3352.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#2B2B2B" text-anchor="start">Segmented Buttons (36px)</text>
+<line x1="60.0" y1="3368.2" x2="1360.0" y2="3368.2" stroke="#F2F2F2" stroke-width="1"/>
+<rect x="60.0" y="3408.2" width="320.0" height="36.0" rx="8" fill="#EFF2F4"/>
+<rect x="62.0" y="3410.2" width="102.7" height="32.0" rx="6" fill="#005DAC"/>
+<text x="113.3" y="3431.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="500" fill="#FFFFFF" text-anchor="middle">Video</text>
+<text x="220.0" y="3431.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="500" fill="#575756" text-anchor="middle">In-Clinic</text>
+<text x="326.7" y="3431.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="500" fill="#575756" text-anchor="middle">Home</text>
+<text x="60.0" y="3484.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#2B2B2B" text-anchor="start">Progress Bar &amp; Stepper</text>
+<line x1="60.0" y1="3500.2" x2="1360.0" y2="3500.2" stroke="#F2F2F2" stroke-width="1"/>
+<rect x="60.0" y="3540.2" width="400.0" height="8.0" rx="999" fill="#F2F2F2"/>
+<rect x="60.0" y="3540.2" width="260.0" height="8.0" rx="999" fill="#005DAC"/>
+<circle cx="72.0" cy="3592.2" r="12.0" fill="#005DAC"/>
+<text x="72.0" y="3597.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">&#10003;</text>
+<text x="72.0" y="3626.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#005DAC" text-anchor="middle">Complete</text>
+<line x1="84.0" y1="3592.2" x2="200.0" y2="3592.2" stroke="#005DAC" stroke-width="2"/>
+<circle cx="212.0" cy="3592.2" r="12.0" fill="#005DAC"/>
+<text x="212.0" y="3597.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="212.0" y="3626.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#005DAC" text-anchor="middle">Active</text>
+<line x1="224.0" y1="3592.2" x2="340.0" y2="3592.2" stroke="#005DAC" stroke-width="2"/>
+<circle cx="352.0" cy="3592.2" r="12.0" fill="#FFFFFF" stroke="#D2DAE0" stroke-width="2"/>
+<text x="352.0" y="3597.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#B3B3B3" text-anchor="middle">3</text>
+<text x="352.0" y="3626.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#B3B3B3" text-anchor="middle">Pending</text>
+<text x="60.0" y="3670.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#2B2B2B" text-anchor="start">Doctor Card &#8212; Full Width Listing (radius 12px, border only, no shadow)</text>
+<line x1="60.0" y1="3686.2" x2="1360.0" y2="3686.2" stroke="#F2F2F2" stroke-width="1"/>
+<rect x="60.0" y="3726.2" width="420.0" height="330.0" rx="12" fill="#FFFFFF" stroke="#EFF2F4" stroke-width="1"/>
+<circle cx="100.0" cy="3762.2" r="24.0" fill="#F0F9FF" stroke="#EFF2F4" stroke-width="1"/>
+<text x="100.0" y="3767.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#005DAC" text-anchor="middle">AH</text>
+<text x="136.0" y="3754.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#2B2B2B" text-anchor="start">Dr. Arvind Hiranandani</text>
+<text x="136.0" y="3772.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#575756" text-anchor="start">Gynaecologist &amp; Obstetrician</text>
+<text x="136.0" y="3788.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#575756" text-anchor="start">MBBS &amp; Diploma is Obstetrician &amp;...</text>
+<text x="136.0" y="3804.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#575756" text-anchor="start">&#9201; 2 yrs exp.   &#128077; 90% positive</text>
+<text x="452.0" y="3754.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#575756" text-anchor="middle">&#9825;</text>
+<line x1="76.0" y1="3826.2" x2="464.0" y2="3826.2" stroke="#F2F2F2" stroke-width="1"/>
+<text x="76.0" y="3846.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#575756" text-anchor="start">&#127973; Arvind Hiranandani Clinic</text>
+<text x="76.0" y="3864.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#575756" text-anchor="start">&#128205; Kharadi &#8212; 2 Kms</text>
+<text x="452.0" y="3846.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#2B2B2B" text-anchor="end">&#8377;900</text>
+<text x="452.0" y="3864.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="500" fill="#64A70B" text-anchor="end">50% OFF</text>
+<line x1="76.0" y1="3890.2" x2="464.0" y2="3890.2" stroke="#F2F2F2" stroke-width="1"/>
+<text x="76.0" y="3910.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#B3B3B3" text-anchor="start">Available next:</text>
+<text x="76.0" y="3928.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="500" fill="#2B2B2B" text-anchor="start">12:30 PM, Tomorrow</text>
+<rect x="314.0" y="3894.2" width="150.0" height="40.0" rx="8" fill="transparent" stroke="#005DAC" stroke-width="1"/>
+<text x="389.0" y="3919.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#005DAC" text-anchor="middle">Book Appointment</text>
+<line x1="76.0" y1="3966.2" x2="464.0" y2="3966.2" stroke="#F2F2F2" stroke-width="1"/>
+<rect x="76.0" y="3988.2" width="127.6" height="20.0" rx="4" fill="#F0F9FF"/>
+<text x="139.8" y="4002.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10" font-weight="500" fill="#005DAC" text-anchor="middle" letter-spacing="0.1">QUICK CONFIRMATION</text>
+<rect x="211.6" y="3988.2" width="127.6" height="20.0" rx="4" fill="#F2F2F2"/>
+<text x="275.4" y="4002.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10" font-weight="500" fill="#575756" text-anchor="middle" letter-spacing="0.1">TREATMENTS COVERED</text>
+<rect x="540.0" y="3726.2" width="500.0" height="52.0" rx="8" fill="#1A1A1A"/>
+<text x="556.0" y="3758.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="400" fill="#64A70B" text-anchor="start">&#10003;</text>
+<text x="584.0" y="3758.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#FFFFFF" text-anchor="start">Appointment booked successfully</text>
+<text x="1024.0" y="3758.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="500" fill="#C9E2F8" text-anchor="end">VIEW</text>
+<text x="540.0" y="3718.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#575756" text-anchor="start">Snackbar / Toast</text>
+<rect x="540.0" y="3816.2" width="320.0" height="220.0" rx="8" fill="#FFFFFF" stroke="#EFF2F4" stroke-width="1"/>
+<circle cx="700.0" cy="3872.2" r="24.0" fill="#E8FCCF"/>
+<text x="700.0" y="3878.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#64A70B" text-anchor="middle">&#10003;</text>
+<text x="700.0" y="3926.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#2B2B2B" text-anchor="middle">Booking Confirmed</text>
+<text x="700.0" y="3950.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#575756" text-anchor="middle">Your appointment is confirmed</text>
+<rect x="580.0" y="3976.2" width="240.0" height="40.0" rx="8" fill="#005DAC"/>
+<text x="700.0" y="4001.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Done</text>
+<text x="540.0" y="3808.2" font-family="Rubik, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#575756" text-anchor="start">Dialog / Modal</text>
+</svg>

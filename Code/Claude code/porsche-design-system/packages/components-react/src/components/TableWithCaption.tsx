@@ -1,0 +1,60 @@
+import {
+  PButtonPure,
+  PTable,
+  PTableBody,
+  PTableCell,
+  PTableHead,
+  PTableHeadCell,
+  PTableHeadRow,
+  PTableRow,
+} from '@porsche-design-system/components-react';
+import { dataVrt as data, headVrt as head } from '@porsche-design-system/shared';
+
+export const TableWithCaption = () => {
+  return (
+    <PTable caption="Some caption">
+      <PTableHead>
+        <PTableHeadRow>
+          {head.map((item, i) => (
+            <PTableHeadCell
+              key={i}
+              sort={item}
+              hideLabel={item.hideLabel}
+              multiline={item.multiline}
+              style={item.style as React.CSSProperties}
+              dangerouslySetInnerHTML={{ __html: item.name }}
+            />
+          ))}
+        </PTableHeadRow>
+      </PTableHead>
+      <PTableBody>
+        {data.map((item, i) => (
+          <PTableRow key={i}>
+            <PTableCell>
+              <img
+                src={item.imageUrl}
+                width={item.imageWidth}
+                height={item.imageHeight}
+                style={{ marginRight: '.5rem' }}
+                alt=""
+              />
+              <span dangerouslySetInnerHTML={{ __html: item.html }} />
+            </PTableCell>
+            <PTableCell multiline={true}>{item.longText}</PTableCell>
+            <PTableCell>{item.shortText}</PTableCell>
+            <PTableCell>{item.shortText}</PTableCell>
+            <PTableCell>{item.shortText}</PTableCell>
+            <PTableCell>
+              <PButtonPure icon="edit" style={{ padding: '.5rem' }}>
+                Edit
+              </PButtonPure>
+              <PButtonPure icon="delete" style={{ padding: '.5rem' }}>
+                Delete
+              </PButtonPure>
+            </PTableCell>
+          </PTableRow>
+        ))}
+      </PTableBody>
+    </PTable>
+  );
+};

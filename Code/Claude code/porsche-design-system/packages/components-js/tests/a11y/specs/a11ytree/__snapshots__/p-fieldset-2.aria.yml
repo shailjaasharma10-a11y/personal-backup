@@ -1,0 +1,9 @@
+- group "Some label":
+  - radiogroup "Some Label":
+    - radio "Some Label"
+    - status
+    - radio "Some Label"
+    - status
+    - alert
+    - status
+  - alert: Some error message

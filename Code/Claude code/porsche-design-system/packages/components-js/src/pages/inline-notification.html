@@ -1,0 +1,86 @@
+<div class="playground" title="should show inline-notification">
+  <p-inline-notification
+    heading="Heading"
+    description="Description"
+    class="a11ytree-snapshot-test"
+  ></p-inline-notification>
+</div>
+
+<div class="playground" title="should show inline-notification with slotted heading and description">
+  <p-inline-notification>
+    <span slot="heading">Slotted heading</span>
+    <span>Slotted description</span>
+  </p-inline-notification>
+</div>
+
+<div class="playground" title="should show inline-notification with state info">
+  <p-inline-notification state="info">
+    <span slot="heading">Slotted heading (state=info)</span>
+    <span>Slotted description</span>
+  </p-inline-notification>
+</div>
+
+<div class="playground" title="should show inline-notification with state success">
+  <p-inline-notification state="success">
+    <span slot="heading">Slotted heading (state=success)</span>
+    <span>Slotted description</span>
+  </p-inline-notification>
+</div>
+
+<div class="playground" title="should show inline-notification with state warning">
+  <p-inline-notification state="warning">
+    <span slot="heading">Slotted heading (state=warning)</span>
+    <span>Slotted description</span>
+  </p-inline-notification>
+</div>
+
+<div class="playground" title="should show inline-notification with state error">
+  <p-inline-notification state="error">
+    <span slot="heading">Slotted heading (state=error)</span>
+    <span>Slotted description</span>
+  </p-inline-notification>
+</div>
+
+<div class="playground" title="should show inline-notification with action button">
+  <p-inline-notification
+    heading="Some heading with action button"
+    description="Some description"
+    action-label="Some action label"
+  ></p-inline-notification>
+</div>
+
+<div class="playground" title="should show inline-notification with loading action button">
+  <p-inline-notification
+    heading="Some heading"
+    description="Some description"
+    action-label="Some label"
+    action-loading="true"
+  ></p-inline-notification>
+</div>
+
+<div class="playground" title="should show inline-notification without dismiss button">
+  <p-inline-notification
+    heading="Some heading"
+    description="Some description"
+    dismiss-button="false"
+  ></p-inline-notification>
+</div>
+
+<div class="playground" title="should show inline-notification without dismiss button but with action button and custom icon">
+  <p-inline-notification
+    heading="Some heading"
+    description="Some description"
+    dismiss-button="false"
+    action-label="Some label"
+    action-icon="refresh"
+  ></p-inline-notification>
+</div>
+
+<div class="playground" title="should show inline-notification with multiline heading and description">
+  <p-inline-notification
+    style="max-width: 15rem"
+    heading="Some heading: Lorem ipsum dolor sit amet, consetetur sadipscing elitr."
+    description="Some description: Lorem ipsum dolor sit amet, consetetur sadipscing elitr."
+    action-label="Some label: Lorem ipsum dolor sit amet, consetetur sadipscing elitr."
+  ></p-inline-notification>
+</div>

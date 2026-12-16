@@ -1,0 +1,137 @@
+import {
+  colorCanvas,
+  colorPrimary,
+  fontPorscheNext,
+  leadingNormal,
+  radiusFull,
+  ref,
+  spacingStaticXs,
+  typescaleSm,
+} from '@porsche-design-system/stylesheets';
+import {
+  addImportantToEachRule,
+  forcedColorsMediaQuery,
+  getDisabledBaseStyles,
+  getFocusBaseStyles,
+  getTransition,
+  hostHiddenStyles,
+  hoverMediaQuery,
+  preventFoucOfNestedElementsStyles,
+} from '../../../styles';
+import { getThemedFormStateColors } from '../../../styles/form-state-color-styles';
+import { getCss, isDisabledOrLoading } from '../../../utils';
+import { getInlineSVGBackgroundImage } from '../../../utils/svg/getInlineSVGBackgroundImage';
+import {
+  getFunctionalComponentLabelAfterStyles,
+  getFunctionalComponentLabelStyles,
+} from '../../common/label/label-styles';
+import { getFunctionalComponentLoadingMessageStyles } from '../../common/loading-message/loading-message-styles';
+import type { RadioGroupState } from '../radio-group/radio-group-utils';
+
+export const cssVarInternalRadioGroupOptionScaling = '--_p-radio-group-option-a';
+
+const checkedIcon = getInlineSVGBackgroundImage(`<circle cx="12" cy="12" r="6"/>`);
+
+export const getComponentCss = (disabled: boolean, loading: boolean, state: RadioGroupState): string => {
+  const { formStateBackgroundColor, formStateBorderColor, formStateBorderHoverColor } = getThemedFormStateColors(state);
+  const disabledOrLoading = isDisabledOrLoading(disabled, loading);
+
+  const radioBorderWidth = '1px';
+  const radioDimension = `calc(${ref(cssVarInternalRadioGroupOptionScaling)} * 1.75rem)`;
+  const radioMarginBlock = `max(0px, calc((${ref(leadingNormal)} - ${radioDimension}) / 2))`;
+  const radioTouchInset = `calc(-${radioBorderWidth} - max(0px, calc(24px - ${radioDimension}) / 2))`;
+  const labelPaddingTop = `max(0px, calc((${radioDimension} - ${ref(leadingNormal)}) / 2))`;
+  const labelPaddingInlineStart = `calc(11.2px * (${ref(cssVarInternalRadioGroupOptionScaling)} - 0.64285714) + 4px)`;
+
+  return getCss({
+    '@global': {
+      ':host': {
+        display: 'block',
+        ...addImportantToEachRule({
+          ...hostHiddenStyles,
+        }),
+      },
+      ...getFunctionalComponentLabelAfterStyles(),
+      ...preventFoucOfNestedElementsStyles,
+      input: {
+        all: 'unset',
+        display: 'grid', // ensures the pseudo-element can be positioned correctly
+        width: radioDimension,
+        height: radioDimension,
+        marginBlock: radioMarginBlock,
+        boxSizing: 'border-box',
+        font: `${ref(typescaleSm)} ${ref(fontPorscheNext)}`, // needed for correct width and height definition based on ex-unit
+        background: formStateBackgroundColor,
+        transition: `${getTransition('background-color')}, ${getTransition('border-color')}`,
+        border: `${radioBorderWidth} solid ${formStateBorderColor}`,
+        borderRadius: ref(radiusFull),
+        ...(disabledOrLoading && {
+          pointerEvents: 'none', // to prevent form element becomes clickable/toggleable
+          ...forcedColorsMediaQuery({
+            borderColor: 'GrayText',
+          }),
+        }),
+        ...(!disabledOrLoading &&
+          hoverMediaQuery({
+            '&:hover': {
+              borderColor: formStateBorderHoverColor,
+            },
+          })),
+        '&:focus-visible': getFocusBaseStyles(),
+        '&:checked': {
+          background: state === 'none' ? ref(colorPrimary) : formStateBorderColor,
+          '&::before': {
+            WebkitMask: `${checkedIcon} center/contain no-repeat`, // necessary for Sogou browser support :-)
+            mask: `${checkedIcon} center/contain no-repeat`,
+            backgroundColor: ref(colorCanvas),
+            ...forcedColorsMediaQuery({
+              background: 'CanvasText',
+            }),
+          },
+        },
+        '&::before': {
+          // This pseudo-element is used to render the checked icon.
+          content: '""',
+          gridArea: '1/1',
+        },
+        '&::after': {
+          // Ensures the touch target is at least 24px, even if the checkbox is smaller than the minimum touch target size.
+          // This pseudo-element expands the clickable area without affecting the visual size of the checkbox itself.
+          content: '""',
+          margin: radioTouchInset,
+          gridArea: '1/1',
+        },
+      },
+    },
+    root: {
+      display: 'grid',
+      gridTemplateColumns: 'auto minmax(0, 1fr)',
+      rowGap: ref(spacingStaticXs),
+    },
+    wrapper: {
+      position: 'relative',
+      display: 'flex',
+      alignItems: 'center',
+      alignSelf: 'flex-start',
+      minHeight: ref(leadingNormal), // necessary for compact mode
+      cursor: disabledOrLoading ? 'not-allowed' : 'pointer',
+      ...(disabled && getDisabledBaseStyles()),
+    },
+    ...(loading && {
+      spinner: {
+        '--p-spinner-size': `calc(${radioDimension} - 2px)`, // compensates the 1px border of the radio button
+        position: 'absolute',
+        top: '50%',
+        left: '50%',
+        transform: 'translate(-50%,-50%)',
+      },
+    }),
+    // .label / .required
+    ...getFunctionalComponentLabelStyles(disabled, loading, false, null, {
+      paddingTop: labelPaddingTop,
+      paddingInlineStart: labelPaddingInlineStart,
+    }),
+    // .loading
+    ...getFunctionalComponentLoadingMessageStyles(),
+  });
+};

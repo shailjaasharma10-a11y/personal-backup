@@ -1,0 +1,4 @@
+<div class="option">
+  <span class="checkbox" aria-hidden="true"> </span>
+  <slot> </slot>
+</div>

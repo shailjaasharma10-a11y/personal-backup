@@ -1,0 +1,930 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`should call validateProps() with correct parameters via render for p-accordion > propTypes with ValidatorFunctions 1`] = `
+{
+  "alignMarker": "oneOf",
+  "background": "oneOf",
+  "compact": "boolean",
+  "heading": "string",
+  "headingTag": "oneOf",
+  "indent": "breakpoint",
+  "open": "boolean",
+  "size": "breakpoint",
+  "sticky": "boolean",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-ai-tag > propTypes with ValidatorFunctions 1`] = `
+{
+  "locale": "oneOf",
+  "variant": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-banner > propTypes with ValidatorFunctions 1`] = `
+{
+  "description": "string",
+  "dismissButton": "boolean",
+  "heading": "string",
+  "headingTag": "oneOf",
+  "open": "boolean",
+  "position": "breakpoint",
+  "state": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-button > propTypes with ValidatorFunctions 1`] = `
+{
+  "aria": "aria",
+  "compact": "breakpoint",
+  "disabled": "boolean",
+  "form": "string",
+  "hideLabel": "breakpoint",
+  "icon": "string",
+  "iconSource": "string",
+  "loading": "boolean",
+  "name": "string",
+  "type": "oneOf",
+  "value": "string",
+  "variant": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-button-pure > propTypes with ValidatorFunctions 1`] = `
+{
+  "active": "boolean",
+  "alignLabel": "breakpoint",
+  "aria": "aria",
+  "color": "oneOf",
+  "disabled": "boolean",
+  "form": "string",
+  "hideLabel": "breakpoint",
+  "icon": "string",
+  "iconSource": "string",
+  "loading": "boolean",
+  "name": "string",
+  "size": "breakpoint",
+  "stretch": "breakpoint",
+  "type": "oneOf",
+  "underline": "boolean",
+  "value": "string",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-button-tile > propTypes with ValidatorFunctions 1`] = `
+{
+  "align": "oneOf",
+  "aria": "aria",
+  "aspectRatio": "breakpoint",
+  "compact": "breakpoint",
+  "description": "string",
+  "disabled": "boolean",
+  "gradient": "boolean",
+  "icon": "string",
+  "iconSource": "string",
+  "label": "string",
+  "loading": "boolean",
+  "size": "breakpoint",
+  "type": "oneOf",
+  "weight": "breakpoint",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-canvas > propTypes with ValidatorFunctions 1`] = `
+{
+  "background": "oneOf",
+  "sidebarEndOpen": "boolean",
+  "sidebarStartOpen": "boolean",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-carousel > propTypes with ValidatorFunctions 1`] = `
+{
+  "activeSlideIndex": "number",
+  "alignControls": "oneOf",
+  "alignHeader": "oneOf",
+  "aria": "aria",
+  "description": "string",
+  "focusOnCenterSlide": "boolean",
+  "gradient": "boolean",
+  "heading": "string",
+  "headingSize": "oneOf",
+  "intl": "shape",
+  "pagination": "breakpoint",
+  "rewind": "boolean",
+  "skipLinkTarget": "string",
+  "slidesPerPage": "oneOf",
+  "trimSpace": "boolean",
+  "width": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-checkbox > propTypes with ValidatorFunctions 1`] = `
+{
+  "checked": "boolean",
+  "compact": "boolean",
+  "disabled": "boolean",
+  "form": "string",
+  "hideLabel": "breakpoint",
+  "indeterminate": "boolean",
+  "label": "string",
+  "loading": "boolean",
+  "message": "string",
+  "name": "string",
+  "required": "boolean",
+  "state": "oneOf",
+  "value": "string",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-crest > propTypes with ValidatorFunctions 1`] = `
+{
+  "aria": "aria",
+  "href": "string",
+  "target": "string",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-display > propTypes with ValidatorFunctions 1`] = `
+{
+  "align": "oneOf",
+  "color": "oneOf",
+  "ellipsis": "boolean",
+  "size": "breakpoint",
+  "tag": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-divider > propTypes with ValidatorFunctions 1`] = `
+{
+  "color": "oneOf",
+  "direction": "breakpoint",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-drilldown > propTypes with ValidatorFunctions 1`] = `
+{
+  "activeIdentifier": "string",
+  "aria": "aria",
+  "open": "boolean",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-drilldown-item > propTypes with ValidatorFunctions 1`] = `
+{
+  "cascade": "boolean",
+  "identifier": "string",
+  "label": "string",
+  "primary": "boolean",
+  "secondary": "boolean",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-drilldown-link > propTypes with ValidatorFunctions 1`] = `
+{
+  "active": "boolean",
+  "aria": "aria",
+  "download": "string",
+  "href": "string",
+  "rel": "string",
+  "target": "string",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-fieldset > propTypes with ValidatorFunctions 1`] = `
+{
+  "aria": "aria",
+  "label": "string",
+  "labelSize": "oneOf",
+  "message": "string",
+  "required": "boolean",
+  "state": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-flag > propTypes with ValidatorFunctions 1`] = `
+{
+  "aria": "aria",
+  "name": "oneOf",
+  "size": "breakpoint",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-flyout > propTypes with ValidatorFunctions 1`] = `
+{
+  "aria": "aria",
+  "backdrop": "oneOf",
+  "background": "oneOf",
+  "disableBackdropClick": "boolean",
+  "footerBehavior": "oneOf",
+  "fullscreen": "breakpoint",
+  "open": "boolean",
+  "position": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-heading > propTypes with ValidatorFunctions 1`] = `
+{
+  "align": "oneOf",
+  "color": "oneOf",
+  "ellipsis": "boolean",
+  "hyphens": "oneOf",
+  "size": "breakpoint",
+  "tag": "oneOf",
+  "weight": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-icon > propTypes with ValidatorFunctions 1`] = `
+{
+  "aria": "aria",
+  "color": "oneOf",
+  "name": "oneOf",
+  "size": "breakpoint",
+  "source": "string",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-inline-notification > propTypes with ValidatorFunctions 1`] = `
+{
+  "actionIcon": "string",
+  "actionLabel": "string",
+  "actionLoading": "boolean",
+  "description": "string",
+  "dismissButton": "boolean",
+  "heading": "string",
+  "headingTag": "oneOf",
+  "state": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-input-date > propTypes with ValidatorFunctions 1`] = `
+{
+  "autoComplete": "string",
+  "compact": "boolean",
+  "description": "string",
+  "disabled": "boolean",
+  "form": "string",
+  "hideLabel": "breakpoint",
+  "label": "string",
+  "loading": "boolean",
+  "max": "string",
+  "message": "string",
+  "min": "string",
+  "name": "string",
+  "readOnly": "boolean",
+  "required": "boolean",
+  "state": "oneOf",
+  "step": "number",
+  "value": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-input-email > propTypes with ValidatorFunctions 1`] = `
+{
+  "autoComplete": "string",
+  "compact": "boolean",
+  "description": "string",
+  "disabled": "boolean",
+  "form": "string",
+  "hideLabel": "breakpoint",
+  "indicator": "boolean",
+  "label": "string",
+  "loading": "boolean",
+  "maxLength": "number",
+  "message": "string",
+  "minLength": "number",
+  "multiple": "boolean",
+  "name": "string",
+  "pattern": "string",
+  "placeholder": "string",
+  "readOnly": "boolean",
+  "required": "boolean",
+  "state": "oneOf",
+  "value": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-input-month > propTypes with ValidatorFunctions 1`] = `
+{
+  "autoComplete": "string",
+  "compact": "boolean",
+  "description": "string",
+  "disabled": "boolean",
+  "form": "string",
+  "hideLabel": "breakpoint",
+  "label": "string",
+  "loading": "boolean",
+  "max": "string",
+  "message": "string",
+  "min": "string",
+  "name": "string",
+  "readOnly": "boolean",
+  "required": "boolean",
+  "state": "oneOf",
+  "step": "number",
+  "value": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-input-number > propTypes with ValidatorFunctions 1`] = `
+{
+  "autoComplete": "string",
+  "compact": "boolean",
+  "controls": "boolean",
+  "description": "string",
+  "disabled": "boolean",
+  "form": "string",
+  "hideLabel": "breakpoint",
+  "label": "string",
+  "loading": "boolean",
+  "max": "number",
+  "message": "string",
+  "min": "number",
+  "name": "string",
+  "placeholder": "string",
+  "readOnly": "boolean",
+  "required": "boolean",
+  "state": "oneOf",
+  "step": "number",
+  "value": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-input-password > propTypes with ValidatorFunctions 1`] = `
+{
+  "autoComplete": "string",
+  "compact": "boolean",
+  "description": "string",
+  "disabled": "boolean",
+  "form": "string",
+  "hideLabel": "breakpoint",
+  "label": "string",
+  "loading": "boolean",
+  "maxLength": "number",
+  "message": "string",
+  "minLength": "number",
+  "name": "string",
+  "placeholder": "string",
+  "readOnly": "boolean",
+  "required": "boolean",
+  "state": "oneOf",
+  "toggle": "boolean",
+  "value": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-input-search > propTypes with ValidatorFunctions 1`] = `
+{
+  "aria": "aria",
+  "autoComplete": "string",
+  "clear": "boolean",
+  "compact": "boolean",
+  "description": "string",
+  "disabled": "boolean",
+  "form": "string",
+  "hideLabel": "breakpoint",
+  "indicator": "boolean",
+  "label": "string",
+  "loading": "boolean",
+  "maxLength": "number",
+  "message": "string",
+  "minLength": "number",
+  "name": "string",
+  "placeholder": "string",
+  "readOnly": "boolean",
+  "required": "boolean",
+  "state": "oneOf",
+  "value": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-input-tel > propTypes with ValidatorFunctions 1`] = `
+{
+  "autoComplete": "string",
+  "compact": "boolean",
+  "description": "string",
+  "disabled": "boolean",
+  "form": "string",
+  "hideLabel": "breakpoint",
+  "indicator": "boolean",
+  "label": "string",
+  "loading": "boolean",
+  "maxLength": "number",
+  "message": "string",
+  "minLength": "number",
+  "name": "string",
+  "pattern": "string",
+  "placeholder": "string",
+  "readOnly": "boolean",
+  "required": "boolean",
+  "state": "oneOf",
+  "value": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-input-text > propTypes with ValidatorFunctions 1`] = `
+{
+  "autoComplete": "string",
+  "compact": "boolean",
+  "counter": "boolean",
+  "description": "string",
+  "disabled": "boolean",
+  "form": "string",
+  "hideLabel": "breakpoint",
+  "label": "string",
+  "loading": "boolean",
+  "maxLength": "number",
+  "message": "string",
+  "minLength": "number",
+  "name": "string",
+  "placeholder": "string",
+  "readOnly": "boolean",
+  "required": "boolean",
+  "spellCheck": "boolean",
+  "state": "oneOf",
+  "value": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-input-time > propTypes with ValidatorFunctions 1`] = `
+{
+  "autoComplete": "string",
+  "compact": "boolean",
+  "description": "string",
+  "disabled": "boolean",
+  "form": "string",
+  "hideLabel": "breakpoint",
+  "label": "string",
+  "loading": "boolean",
+  "max": "string",
+  "message": "string",
+  "min": "string",
+  "name": "string",
+  "readOnly": "boolean",
+  "required": "boolean",
+  "state": "oneOf",
+  "step": "number",
+  "value": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-input-url > propTypes with ValidatorFunctions 1`] = `
+{
+  "autoComplete": "string",
+  "compact": "boolean",
+  "description": "string",
+  "disabled": "boolean",
+  "form": "string",
+  "hideLabel": "breakpoint",
+  "indicator": "boolean",
+  "label": "string",
+  "loading": "boolean",
+  "maxLength": "number",
+  "message": "string",
+  "minLength": "number",
+  "name": "string",
+  "pattern": "string",
+  "placeholder": "string",
+  "readOnly": "boolean",
+  "required": "boolean",
+  "state": "oneOf",
+  "value": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-input-week > propTypes with ValidatorFunctions 1`] = `
+{
+  "autoComplete": "string",
+  "compact": "boolean",
+  "description": "string",
+  "disabled": "boolean",
+  "form": "string",
+  "hideLabel": "breakpoint",
+  "label": "string",
+  "loading": "boolean",
+  "max": "string",
+  "message": "string",
+  "min": "string",
+  "name": "string",
+  "readOnly": "boolean",
+  "required": "boolean",
+  "state": "oneOf",
+  "step": "number",
+  "value": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-link > propTypes with ValidatorFunctions 1`] = `
+{
+  "aria": "aria",
+  "compact": "breakpoint",
+  "download": "string",
+  "hideLabel": "breakpoint",
+  "href": "string",
+  "icon": "string",
+  "iconSource": "string",
+  "rel": "string",
+  "target": "string",
+  "variant": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-link-pure > propTypes with ValidatorFunctions 1`] = `
+{
+  "active": "boolean",
+  "alignLabel": "breakpoint",
+  "aria": "aria",
+  "color": "oneOf",
+  "download": "string",
+  "hideLabel": "breakpoint",
+  "href": "string",
+  "icon": "string",
+  "iconSource": "string",
+  "rel": "string",
+  "size": "breakpoint",
+  "stretch": "breakpoint",
+  "target": "string",
+  "underline": "boolean",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-link-tile > propTypes with ValidatorFunctions 1`] = `
+{
+  "align": "oneOf",
+  "aria": "aria",
+  "aspectRatio": "breakpoint",
+  "compact": "breakpoint",
+  "description": "string",
+  "download": "string",
+  "gradient": "boolean",
+  "href": "string",
+  "label": "string",
+  "rel": "string",
+  "size": "breakpoint",
+  "target": "string",
+  "weight": "breakpoint",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-link-tile-product > propTypes with ValidatorFunctions 1`] = `
+{
+  "aspectRatio": "breakpoint",
+  "description": "string",
+  "heading": "string",
+  "href": "string",
+  "likeButton": "boolean",
+  "liked": "boolean",
+  "price": "string",
+  "priceOriginal": "string",
+  "rel": "string",
+  "target": "string",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-modal > propTypes with ValidatorFunctions 1`] = `
+{
+  "aria": "aria",
+  "backdrop": "oneOf",
+  "background": "oneOf",
+  "disableBackdropClick": "boolean",
+  "dismissButton": "boolean",
+  "fullscreen": "breakpoint",
+  "open": "boolean",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-model-signature > propTypes with ValidatorFunctions 1`] = `
+{
+  "color": "oneOf",
+  "fetchPriority": "oneOf",
+  "lazy": "boolean",
+  "model": "oneOf",
+  "safeZone": "boolean",
+  "size": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-multi-select > propTypes with ValidatorFunctions 1`] = `
+{
+  "compact": "boolean",
+  "description": "string",
+  "disabled": "boolean",
+  "dropdownDirection": "oneOf",
+  "form": "string",
+  "hideLabel": "breakpoint",
+  "label": "string",
+  "message": "string",
+  "name": "string",
+  "required": "boolean",
+  "state": "oneOf",
+  "value": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-multi-select-option > propTypes with ValidatorFunctions 1`] = `
+{
+  "disabled": "boolean",
+  "value": "string",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-optgroup > propTypes with ValidatorFunctions 1`] = `
+{
+  "disabled": "boolean",
+  "label": "string",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-pagination > propTypes with ValidatorFunctions 1`] = `
+{
+  "activePage": "number",
+  "intl": "shape",
+  "itemsPerPage": "number",
+  "showLastPage": "boolean",
+  "totalItemsCount": "number",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-pin-code > propTypes with ValidatorFunctions 1`] = `
+{
+  "compact": "boolean",
+  "description": "string",
+  "disabled": "boolean",
+  "form": "string",
+  "hideLabel": "breakpoint",
+  "label": "string",
+  "length": "oneOf",
+  "loading": "boolean",
+  "message": "string",
+  "name": "string",
+  "required": "boolean",
+  "state": "oneOf",
+  "type": "oneOf",
+  "value": "string",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-popover > propTypes with ValidatorFunctions 1`] = `
+{
+  "aria": "aria",
+  "description": "string",
+  "direction": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-radio-group > propTypes with ValidatorFunctions 1`] = `
+{
+  "compact": "boolean",
+  "description": "string",
+  "direction": "breakpoint",
+  "disabled": "boolean",
+  "form": "string",
+  "hideLabel": "breakpoint",
+  "label": "string",
+  "loading": "boolean",
+  "message": "string",
+  "name": "string",
+  "required": "boolean",
+  "state": "oneOf",
+  "value": "string",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-radio-group-option > propTypes with ValidatorFunctions 1`] = `
+{
+  "disabled": "boolean",
+  "label": "string",
+  "loading": "boolean",
+  "value": "string",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-scroller > propTypes with ValidatorFunctions 1`] = `
+{
+  "alignScrollIndicator": "oneOf",
+  "aria": "aria",
+  "compact": "boolean",
+  "scrollToPosition": "shape",
+  "scrollbar": "boolean",
+  "sticky": "boolean",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-segmented-control > propTypes with ValidatorFunctions 1`] = `
+{
+  "columns": "breakpoint",
+  "compact": "boolean",
+  "description": "string",
+  "disabled": "boolean",
+  "form": "string",
+  "hideLabel": "breakpoint",
+  "label": "string",
+  "message": "string",
+  "name": "string",
+  "noWrap": "boolean",
+  "required": "boolean",
+  "state": "oneOf",
+  "value": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-segmented-control-item > propTypes with ValidatorFunctions 1`] = `
+{
+  "aria": "aria",
+  "disabled": "boolean",
+  "icon": "string",
+  "iconSource": "string",
+  "label": "string",
+  "value": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-select > propTypes with ValidatorFunctions 1`] = `
+{
+  "compact": "boolean",
+  "description": "string",
+  "disabled": "boolean",
+  "dropdownDirection": "oneOf",
+  "filter": "boolean",
+  "form": "string",
+  "hideLabel": "breakpoint",
+  "label": "string",
+  "message": "string",
+  "name": "string",
+  "required": "boolean",
+  "state": "oneOf",
+  "value": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-select-option > propTypes with ValidatorFunctions 1`] = `
+{
+  "disabled": "boolean",
+  "value": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-sheet > propTypes with ValidatorFunctions 1`] = `
+{
+  "aria": "aria",
+  "background": "oneOf",
+  "disableBackdropClick": "boolean",
+  "dismissButton": "boolean",
+  "open": "boolean",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-spinner > propTypes with ValidatorFunctions 1`] = `
+{
+  "aria": "aria",
+  "color": "oneOf",
+  "size": "breakpoint",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-stepper-horizontal > propTypes with ValidatorFunctions 1`] = `
+{
+  "size": "breakpoint",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-stepper-horizontal-item > propTypes with ValidatorFunctions 1`] = `
+{
+  "disabled": "boolean",
+  "state": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-switch > propTypes with ValidatorFunctions 1`] = `
+{
+  "alignLabel": "breakpoint",
+  "checked": "boolean",
+  "compact": "boolean",
+  "disabled": "boolean",
+  "hideLabel": "breakpoint",
+  "loading": "boolean",
+  "stretch": "breakpoint",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-table > propTypes with ValidatorFunctions 1`] = `
+{
+  "caption": "string",
+  "compact": "boolean",
+  "layout": "oneOf",
+  "sticky": "boolean",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-table-cell > propTypes with ValidatorFunctions 1`] = `
+{
+  "multiline": "boolean",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-table-head-cell > propTypes with ValidatorFunctions 1`] = `
+{
+  "hideLabel": "boolean",
+  "multiline": "boolean",
+  "sort": "shape",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-tabs > propTypes with ValidatorFunctions 1`] = `
+{
+  "activeTabIndex": "number",
+  "aria": "aria",
+  "background": "oneOf",
+  "compact": "boolean",
+  "size": "breakpoint",
+  "weight": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-tabs-bar > propTypes with ValidatorFunctions 1`] = `
+{
+  "activeTabIndex": "number",
+  "aria": "aria",
+  "background": "oneOf",
+  "compact": "boolean",
+  "size": "breakpoint",
+  "weight": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-tabs-item > propTypes with ValidatorFunctions 1`] = `
+{
+  "label": "string",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-tag > propTypes with ValidatorFunctions 1`] = `
+{
+  "compact": "boolean",
+  "icon": "string",
+  "iconSource": "string",
+  "variant": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-tag-dismissible > propTypes with ValidatorFunctions 1`] = `
+{
+  "aria": "aria",
+  "compact": "boolean",
+  "label": "string",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-text > propTypes with ValidatorFunctions 1`] = `
+{
+  "align": "oneOf",
+  "color": "oneOf",
+  "ellipsis": "boolean",
+  "hyphens": "oneOf",
+  "size": "breakpoint",
+  "tag": "oneOf",
+  "weight": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-text-list > propTypes with ValidatorFunctions 1`] = `
+{
+  "type": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-textarea > propTypes with ValidatorFunctions 1`] = `
+{
+  "autoComplete": "string",
+  "compact": "boolean",
+  "counter": "boolean",
+  "description": "string",
+  "disabled": "boolean",
+  "form": "string",
+  "hideLabel": "breakpoint",
+  "label": "string",
+  "maxLength": "number",
+  "message": "string",
+  "minLength": "number",
+  "name": "string",
+  "placeholder": "string",
+  "readOnly": "boolean",
+  "required": "boolean",
+  "resize": "oneOf",
+  "rows": "number",
+  "spellCheck": "boolean",
+  "state": "oneOf",
+  "value": "oneOf",
+  "wrap": "oneOf",
+}
+`;
+
+exports[`should call validateProps() with correct parameters via render for p-wordmark > propTypes with ValidatorFunctions 1`] = `
+{
+  "aria": "aria",
+  "href": "string",
+  "size": "oneOf",
+  "target": "string",
+}
+`;

@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Pathology Tests & Health Packages | Bajaj Finserv Health</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #2B2B2B; font-size: 14px; }
+
+  /* Tokens */
+  :root {
+    --blue-100: #F0F9FF; --blue-200: #C9E2F8; --blue-400: #005DAC; --blue-500: #00437A; --blue-600: #002747;
+    --orange-100: #FFEEE5; --orange-400: #FF5500;
+    --yellow-100: #FFF3E0; --yellow-400: #FDA416;
+    --green-100: #E8FCCF; --green-400: #64A70B; --green-600: #3C6407;
+    --gray-100: #F2F2F2; --gray-200: #DADADA; --gray-300: #B3B3B3; --gray-400: #575756; --gray-500: #2B2B2B;
+    --blush-100: #EFF2F4; --blush-200: #D2DAE0;
+    --white: #FFFFFF;
+  }
+
+  /* Layout */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 40px 0; }
+  .section-alt { background: var(--gray-100); }
+  .section-blue { background: var(--blue-100); }
+
+  /* Nav */
+  .nav { background: var(--white); border-bottom: 1px solid var(--gray-100); position: sticky; top: 0; z-index: 100; }
+  .nav-inner { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .nav-logo { display: flex; align-items: center; gap: 8px; }
+  .nav-logo-icon { width: 36px; height: 36px; background: var(--blue-400); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .nav-logo-icon svg { color: white; }
+  .nav-logo-text { font-size: 16px; font-weight: 700; color: var(--blue-400); }
+  .nav-logo-sub { font-size: 10px; font-weight: 500; color: var(--gray-400); letter-spacing: 0.04em; }
+  .nav-search { flex: 1; max-width: 480px; }
+  .search-bar { display: flex; align-items: center; gap: 8px; background: var(--blush-100); border-radius: 8px; padding: 0 12px; height: 44px; border: 1px solid transparent; }
+  .search-bar:focus-within { border-color: var(--blue-400); background: var(--white); }
+  .search-bar input { border: none; background: transparent; font-family: inherit; font-size: 14px; color: var(--gray-500); outline: none; flex: 1; }
+  .search-bar input::placeholder { color: var(--gray-300); }
+  .search-icon { color: var(--gray-300); flex-shrink: 0; }
+  .nav-location { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--gray-400); cursor: pointer; white-space: nowrap; }
+  .nav-location svg { color: var(--blue-400); }
+  .nav-right { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+  .nav-link { font-size: 13px; font-weight: 500; color: var(--gray-400); cursor: pointer; white-space: nowrap; }
+  .nav-link:hover { color: var(--blue-400); }
+  .btn-nav { background: var(--blue-400); color: var(--white); border: none; border-radius: 8px; padding: 0 16px; height: 40px; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+  .btn-nav:hover { background: var(--blue-500); }
+
+  /* Sub nav / category tabs */
+  .sub-nav { background: var(--white); border-bottom: 1px solid var(--gray-100); }
+  .sub-nav-inner { display: flex; align-items: center; gap: 0; height: 48px; overflow-x: auto; }
+  .sub-nav-inner::-webkit-scrollbar { display: none; }
+  .sub-nav-item { padding: 0 20px; height: 48px; display: flex; align-items: center; font-size: 14px; font-weight: 500; color: var(--gray-400); cursor: pointer; white-space: nowrap; border-bottom: 2px solid transparent; flex-shrink: 0; }
+  .sub-nav-item:hover { color: var(--blue-400); }
+  .sub-nav-item.active { color: var(--blue-400); border-bottom-color: var(--blue-400); }
+
+  /* Breadcrumb */
+  .breadcrumb { display: flex; align-items: center; gap: 6px; padding: 12px 0; font-size: 12px; color: var(--gray-300); }
+  .breadcrumb a { color: var(--gray-400); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--blue-400); }
+  .breadcrumb-sep { color: var(--gray-200); }
+  .breadcrumb-current { color: var(--gray-500); font-weight: 500; }
+
+  /* Hero */
+  .hero { background: linear-gradient(135deg, var(--blue-600) 0%, var(--blue-400) 60%, #1a7acc 100%); padding: 48px 0 40px; color: white; position: relative; overflow: hidden; }
+  .hero::after { content: ''; position: absolute; right: 0; top: 0; width: 400px; height: 100%; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><circle cx="300" cy="150" r="200" fill="%23ffffff08"/><circle cx="200" cy="80" r="120" fill="%23ffffff05"/></svg>') no-repeat center; }
+  .hero-inner { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; position: relative; z-index: 1; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); border-radius: 4px; padding: 4px 10px; font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.9); margin-bottom: 16px; letter-spacing: 0.02em; text-transform: uppercase; }
+  .hero h1 { font-size: 36px; font-weight: 700; line-height: 1.2; color: white; margin-bottom: 12px; }
+  .hero-sub { font-size: 15px; color: rgba(255,255,255,0.8); margin-bottom: 28px; line-height: 1.5; }
+  .hero-search { display: flex; align-items: center; gap: 0; background: white; border-radius: 8px; overflow: hidden; max-width: 560px; box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+  .hero-search-input { flex: 1; display: flex; align-items: center; gap: 8px; padding: 0 16px; height: 52px; }
+  .hero-search-input input { border: none; outline: none; font-family: inherit; font-size: 15px; color: var(--gray-500); flex: 1; }
+  .hero-search-input input::placeholder { color: var(--gray-300); }
+  .hero-search-divider { width: 1px; height: 28px; background: var(--gray-200); }
+  .hero-search-btn { background: var(--blue-400); color: white; border: none; font-family: inherit; font-size: 15px; font-weight: 600; padding: 0 24px; height: 52px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+  .hero-search-btn:hover { background: var(--blue-500); }
+  .hero-upload { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+  .hero-upload-btn { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 500; color: white; cursor: pointer; transition: background 0.15s; }
+  .hero-upload-btn:hover { background: rgba(255,255,255,0.25); }
+  .hero-upload-hint { font-size: 12px; color: rgba(255,255,255,0.6); }
+  .hero-trust { display: flex; gap: 24px; margin-top: 28px; flex-wrap: wrap; }
+  .hero-trust-item { display: flex; align-items: center; gap: 8px; }
+  .hero-trust-icon { width: 32px; height: 32px; background: rgba(255,255,255,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .hero-trust-text { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.9); line-height: 1.3; }
+  .hero-trust-text span { display: block; font-size: 11px; font-weight: 400; color: rgba(255,255,255,0.6); }
+  .hero-visual { display: flex; flex-direction: column; gap: 12px; }
+  .hero-stat-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 16px 20px; text-align: center; min-width: 140px; }
+  .hero-stat-num { font-size: 28px; font-weight: 700; color: white; }
+  .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+
+  /* Section header */
+  .section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 20px; }
+  .section-label { font-size: 11px; font-weight: 600; color: var(--blue-400); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .section-title { font-size: 24px; font-weight: 700; color: var(--gray-500); line-height: 1.3; }
+  .section-subtitle { font-size: 14px; color: var(--gray-400); margin-top: 4px; }
+  .view-all { font-size: 14px; font-weight: 500; color: var(--blue-400); cursor: pointer; display: flex; align-items: center; gap: 4px; text-decoration: none; white-space: nowrap; }
+  .view-all:hover { color: var(--blue-500); }
+
+  /* Chips filter row */
+  .chips-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 24px; }
+  .chips-row::-webkit-scrollbar { display: none; }
+  .chip { display: flex; align-items: center; gap: 4px; height: 32px; padding: 0 12px; border-radius: 4px; font-size: 12px; font-weight: 500; color: var(--gray-500); background: var(--white); border: 1px solid var(--gray-200); cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: all 0.15s; }
+  .chip:hover { border-color: var(--blue-400); color: var(--blue-400); }
+  .chip.active { background: var(--blue-100); border-color: var(--blue-400); color: var(--blue-400); }
+
+  /* Popular Tests Carousel */
+  .tests-carousel { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+  .tests-carousel::-webkit-scrollbar { height: 4px; }
+  .tests-carousel::-webkit-scrollbar-track { background: var(--gray-100); border-radius: 9999px; }
+  .tests-carousel::-webkit-scrollbar-thumb { background: var(--blush-200); border-radius: 9999px; }
+  .test-card { background: var(--white); border: 1px solid var(--blush-100); border-radius: 12px; padding: 16px; min-width: 180px; max-width: 180px; cursor: pointer; transition: border-color 0.15s; flex-shrink: 0; }
+  .test-card:hover { border-color: var(--blue-400); }
+  .test-card-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--blue-100); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; font-size: 22px; }
+  .test-card-name { font-size: 14px; font-weight: 600; color: var(--gray-500); line-height: 1.3; margin-bottom: 4px; }
+  .test-card-meta { font-size: 12px; color: var(--gray-400); margin-bottom: 12px; }
+  .test-card-price-row { display: flex; align-items: center; justify-content: space-between; }
+  .test-card-price { font-size: 16px; font-weight: 600; color: var(--gray-500); }
+  .test-card-mrp { font-size: 11px; color: var(--gray-300); text-decoration: line-through; margin-top: 1px; }
+  .btn-add { height: 28px; padding: 0 12px; border-radius: 4px; background: var(--white); border: 1px solid var(--blue-400); color: var(--blue-400); font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
+  .btn-add:hover { background: var(--blue-400); color: var(--white); }
+
+  /* Category grid */
+  .category-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .category-card { background: var(--white); border: 1px solid var(--blush-100); border-radius: 12px; padding: 20px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; transition: all 0.15s; text-align: center; }
+  .category-card:hover { border-color: var(--blue-400); background: var(--blue-100); }
+  .category-icon { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+  .category-name { font-size: 13px; font-weight: 600; color: var(--gray-500); line-height: 1.3; }
+  .category-count { font-size: 11px; color: var(--gray-400); }
+
+  /* Health Packages */
+  .packages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .package-card { background: var(--white); border: 1px solid var(--blush-100); border-radius: 12px; overflow: hidden; transition: border-color 0.15s; }
+  .package-card:hover { border-color: var(--blue-200); }
+  .package-card-img { width: 100%; height: 140px; object-fit: cover; background: linear-gradient(135deg, var(--blue-100), var(--blue-200)); display: flex; align-items: center; justify-content: center; font-size: 48px; position: relative; }
+  .package-tag { position: absolute; top: 10px; left: 10px; background: var(--orange-400); color: white; font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .package-tag-green { background: var(--green-400); }
+  .package-card-body { padding: 16px; }
+  .package-partner { font-size: 11px; font-weight: 500; color: var(--gray-300); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .package-name { font-size: 16px; font-weight: 600; color: var(--gray-500); margin-bottom: 6px; line-height: 1.3; }
+  .package-tests { font-size: 12px; color: var(--gray-400); margin-bottom: 12px; display: flex; align-items: center; gap: 4px; }
+  .package-tests svg { color: var(--blue-400); }
+  .package-includes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .package-include-tag { background: var(--gray-100); border-radius: 4px; padding: 3px 8px; font-size: 11px; font-weight: 500; color: var(--gray-400); }
+  .package-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--gray-100); }
+  .package-price-block {}
+  .package-price { font-size: 20px; font-weight: 700; color: var(--gray-500); }
+  .package-price-meta { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+  .package-mrp { font-size: 12px; color: var(--gray-300); text-decoration: line-through; }
+  .package-discount { font-size: 12px; font-weight: 600; color: var(--green-400); }
+  .btn-book { height: 40px; padding: 0 20px; border-radius: 8px; background: var(--blue-400); border: none; color: white; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.15s; white-space: nowrap; }
+  .btn-book:hover { background: var(--blue-500); }
+  .btn-book-outline { background: transparent; border: 1px solid var(--blue-400); color: var(--blue-400); }
+  .btn-book-outline:hover { background: var(--blue-100); }
+  .package-report-time { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--gray-400); margin-top: 8px; }
+
+  /* Persona section */
+  .persona-section { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .persona-chips { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+  .persona-chip { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+  .persona-avatar { width: 56px; height: 56px; border-radius: 9999px; border: 2px solid var(--blush-200); display: flex; align-items: center; justify-content: center; font-size: 24px; background: var(--white); transition: all 0.15s; }
+  .persona-chip.active .persona-avatar { border-color: var(--blue-400); background: var(--blue-100); }
+  .persona-chip-label { font-size: 12px; font-weight: 500; color: var(--gray-400); }
+  .persona-chip.active .persona-chip-label { color: var(--blue-400); }
+  .persona-rec-list { display: flex; flex-direction: column; gap: 0; }
+  .persona-rec-item { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--gray-100); }
+  .persona-rec-item:last-child { border-bottom: none; }
+  .persona-rec-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--blue-100); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .persona-rec-info { flex: 1; }
+  .persona-rec-name { font-size: 14px; font-weight: 600; color: var(--gray-500); }
+  .persona-rec-desc { font-size: 12px; color: var(--gray-400); margin-top: 1px; }
+  .persona-rec-price { text-align: right; }
+  .persona-rec-price-val { font-size: 16px; font-weight: 700; color: var(--gray-500); }
+  .persona-rec-price-mrp { font-size: 11px; color: var(--gray-300); text-decoration: line-through; }
+  .persona-rec-add { height: 32px; padding: 0 14px; border-radius: 4px; background: var(--white); border: 1px solid var(--blue-400); color: var(--blue-400); font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer; margin-top: 4px; }
+  .persona-rec-add:hover { background: var(--blue-400); color: var(--white); }
+  .persona-right-card { background: var(--blue-400); border-radius: 16px; padding: 28px; color: white; }
+  .persona-right-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .persona-right-card p { font-size: 14px; color: rgba(255,255,255,0.8); margin-bottom: 20px; line-height: 1.5; }
+  .persona-right-card ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+  .persona-right-card li { display: flex; align-items: center; gap: 8px; font-size: 14px; color: rgba(255,255,255,0.9); }
+  .persona-right-card li::before { content: '✓'; width: 20px; height: 20px; background: rgba(255,255,255,0.2); border-radius: 9999px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+  .btn-white { background: white; color: var(--blue-400); border: none; border-radius: 8px; height: 44px; padding: 0 20px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+
+  /* Health concern */
+  .concern-chips { display: flex; gap: 10px; overflow-x: auto; margin-bottom: 28px; padding-bottom: 4px; }
+  .concern-chips::-webkit-scrollbar { display: none; }
+  .concern-chip { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 9999px; background: var(--white); border: 1px solid var(--blush-200); font-size: 13px; font-weight: 500; color: var(--gray-500); cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: all 0.15s; }
+  .concern-chip:hover { border-color: var(--blue-400); color: var(--blue-400); }
+  .concern-chip.active { background: var(--blue-400); border-color: var(--blue-400); color: white; }
+  .concern-chip span { font-size: 16px; }
+  .concern-tests-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .concern-test-card { background: var(--white); border: 1px solid var(--blush-100); border-radius: 12px; padding: 16px; }
+  .concern-test-card:hover { border-color: var(--blue-200); }
+  .concern-test-name { font-size: 14px; font-weight: 600; color: var(--gray-500); margin-bottom: 4px; }
+  .concern-test-desc { font-size: 12px; color: var(--gray-400); margin-bottom: 12px; line-height: 1.4; }
+  .concern-test-footer { display: flex; align-items: center; justify-content: space-between; }
+  .concern-test-price { font-size: 16px; font-weight: 700; color: var(--gray-500); }
+  .concern-test-mrp { font-size: 11px; color: var(--gray-300); text-decoration: line-through; }
+
+  /* Labs near you */
+  .labs-layout { display: grid; grid-template-columns: 1fr 380px; gap: 24px; align-items: start; }
+  .labs-list { display: flex; flex-direction: column; gap: 12px; }
+  .lab-card { background: var(--white); border: 1px solid var(--blush-100); border-radius: 12px; padding: 16px; display: flex; gap: 16px; align-items: flex-start; transition: border-color 0.15s; }
+  .lab-card:hover { border-color: var(--blue-200); }
+  .lab-logo { width: 56px; height: 56px; border-radius: 12px; border: 1px solid var(--blush-100); display: flex; align-items: center; justify-content: center; font-size: 22px; background: var(--blue-100); flex-shrink: 0; font-weight: 700; color: var(--blue-400); font-size: 16px; }
+  .lab-info { flex: 1; }
+  .lab-name { font-size: 16px; font-weight: 600; color: var(--gray-500); margin-bottom: 4px; }
+  .lab-meta { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--gray-400); margin-bottom: 8px; flex-wrap: wrap; }
+  .lab-meta-item { display: flex; align-items: center; gap: 4px; }
+  .lab-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .lab-tag { padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .lab-tag-nabl { background: var(--green-100); color: var(--green-600); }
+  .lab-tag-nabh { background: var(--blue-100); color: var(--blue-400); }
+  .lab-tag-iso { background: var(--yellow-100); color: #CF8612; }
+  .lab-timing { font-size: 12px; color: var(--gray-400); }
+  .lab-rating { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: var(--gray-500); }
+  .star { color: var(--yellow-400); font-size: 14px; }
+  .lab-actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0; }
+  .lab-distance { font-size: 12px; font-weight: 500; color: var(--blue-400); background: var(--blue-100); padding: 4px 8px; border-radius: 4px; }
+  .labs-map { background: var(--blush-100); border-radius: 12px; overflow: hidden; height: 400px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--blush-200); position: sticky; top: 80px; }
+  .labs-map-placeholder { text-align: center; color: var(--gray-400); }
+  .labs-map-placeholder svg { margin-bottom: 8px; }
+
+  /* Home Collection */
+  .process-steps { display: flex; align-items: flex-start; gap: 0; }
+  .process-step { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; }
+  .process-step:not(:last-child)::after { content: ''; position: absolute; top: 28px; left: calc(50% + 28px); right: calc(-50% + 28px); height: 2px; background: var(--blue-200); }
+  .process-step-num { width: 56px; height: 56px; border-radius: 9999px; background: var(--blue-400); color: white; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; position: relative; z-index: 1; }
+  .process-step-icon { font-size: 24px; margin-bottom: 4px; }
+  .process-step-title { font-size: 15px; font-weight: 600; color: var(--gray-500); margin-bottom: 6px; }
+  .process-step-desc { font-size: 13px; color: var(--gray-400); line-height: 1.4; max-width: 160px; }
+
+  /* Lab Partners */
+  .partners-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .partner-card { background: var(--white); border: 1px solid var(--blush-100); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .partner-logo { width: 80px; height: 40px; background: var(--gray-100); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--gray-400); }
+  .partner-name { font-size: 14px; font-weight: 600; color: var(--gray-500); text-align: center; }
+  .partner-meta { font-size: 12px; color: var(--gray-400); text-align: center; }
+  .partner-tags { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+
+  /* App Banner */
+  .app-banner { background: linear-gradient(135deg, var(--blue-600), var(--blue-500)); border-radius: 16px; padding: 36px 40px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+  .app-banner h2 { font-size: 24px; font-weight: 700; color: white; margin-bottom: 8px; }
+  .app-banner p { font-size: 14px; color: rgba(255,255,255,0.8); margin-bottom: 20px; line-height: 1.5; }
+  .app-banner-features { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+  .app-banner-feature { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.9); }
+  .app-banner-feature::before { content: '✓'; width: 18px; height: 18px; background: rgba(255,255,255,0.2); border-radius: 9999px; display: flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; }
+  .app-store-btns { display: flex; gap: 12px; }
+  .app-store-btn { background: white; color: var(--blue-600); border: none; border-radius: 8px; padding: 10px 18px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+  .app-phone-mockup { width: 160px; height: 280px; background: rgba(255,255,255,0.1); border-radius: 24px; border: 2px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 64px; }
+
+  /* FAQ */
+  .faq-list { display: flex; flex-direction: column; border: 1px solid var(--gray-100); border-radius: 12px; overflow: hidden; }
+  .faq-item { border-bottom: 1px solid var(--gray-100); }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-question { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--gray-500); background: var(--white); transition: background 0.15s; gap: 16px; }
+  .faq-question:hover { background: var(--blue-100); }
+  .faq-question.open { color: var(--blue-400); background: var(--blue-100); }
+  .faq-chevron { font-size: 18px; color: var(--gray-400); flex-shrink: 0; transition: transform 0.2s; }
+  .faq-question.open .faq-chevron { transform: rotate(180deg); color: var(--blue-400); }
+  .faq-answer { padding: 0 20px 18px; font-size: 14px; color: var(--gray-400); line-height: 1.6; display: none; }
+  .faq-answer.open { display: block; }
+
+  /* Footer */
+  .footer { background: var(--gray-500); color: white; padding: 48px 0 24px; margin-top: 0; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: white; }
+  .footer-brand p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.6; max-width: 260px; }
+  .footer-col h4 { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.9); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col li { font-size: 13px; color: rgba(255,255,255,0.6); cursor: pointer; }
+  .footer-col li:hover { color: white; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; display: flex; align-items: center; justify-content: space-between; }
+  .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+  /* Utils */
+  .tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; height: 24px; }
+  .tag-green { background: var(--green-100); color: var(--green-600); }
+  .tag-blue { background: var(--blue-100); color: var(--blue-400); }
+  .tag-orange { background: var(--orange-100); color: var(--orange-400); }
+  .tag-yellow { background: var(--yellow-100); color: #CF8612; }
+  .divider { height: 1px; background: var(--gray-100); }
+  .text-muted { color: var(--gray-300); }
+  .fw-600 { font-weight: 600; }
+  .mt-4 { margin-top: 4px; }
+  .mt-8 { margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <div class="nav-logo-icon">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div>
+          <div class="nav-logo-text">Bajaj Finserv</div>
+          <div class="nav-logo-sub">HEALTH</div>
+        </div>
+      </div>
+      <div class="nav-location">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Pune
+        <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="nav-search">
+        <div class="search-bar">
+          <svg class="search-icon" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" placeholder="Search tests, packages, profiles...">
+        </div>
+      </div>
+      <div class="nav-right">
+        <span class="nav-link">Book Doctors</span>
+        <span class="nav-link">Health Plans</span>
+        <span class="nav-link">Medicines</span>
+        <span class="nav-link">Health Library</span>
+        <button class="btn-nav">Login / Sign Up</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- SUB NAV -->
+<div class="sub-nav">
+  <div class="container">
+    <div class="sub-nav-inner">
+      <div class="sub-nav-item">Book Tests</div>
+      <div class="sub-nav-item active">Pathology</div>
+      <div class="sub-nav-item">Radiology</div>
+      <div class="sub-nav-item">Health Packages</div>
+      <div class="sub-nav-item">Home Collection</div>
+      <div class="sub-nav-item">Lab Partners</div>
+      <div class="sub-nav-item">Track Reports</div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          Pathology Tests
+        </div>
+        <h1>Book Lab Tests &amp;<br>Health Packages</h1>
+        <p class="hero-sub">Accurate results from 500+ NABL-certified labs. Home collection available across Pune — reports in 24 hrs.</p>
+        <div class="hero-search">
+          <div class="hero-search-input">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#B3B3B3" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" placeholder="Search test name, health package or condition...">
+          </div>
+          <div class="hero-search-divider"></div>
+          <button class="hero-search-btn">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Search
+          </button>
+        </div>
+        <div class="hero-upload">
+          <button class="hero-upload-btn">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            Upload Prescription
+          </button>
+          <span class="hero-upload-hint">We'll find the right tests for you</span>
+        </div>
+        <div class="hero-trust">
+          <div class="hero-trust-item">
+            <div class="hero-trust-icon">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <div class="hero-trust-text">NABL Accredited<span>500+ certified labs</span></div>
+          </div>
+          <div class="hero-trust-item">
+            <div class="hero-trust-icon">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <div class="hero-trust-text">Home Collection<span>Free pickup at your door</span></div>
+          </div>
+          <div class="hero-trust-item">
+            <div class="hero-trust-icon">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2"><path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <div class="hero-trust-text">Digital Reports<span>AI-powered interpretation</span></div>
+          </div>
+          <div class="hero-trust-item">
+            <div class="hero-trust-icon">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="hero-trust-text">Reports in 24 hrs<span>Most tests same day</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-stat-card">
+          <div class="hero-stat-num">500+</div>
+          <div class="hero-stat-label">NABL Labs</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-num">1200+</div>
+          <div class="hero-stat-label">Tests Available</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-num">3M+</div>
+          <div class="hero-stat-label">Tests Booked</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BREADCRUMB -->
+<div class="container">
+  <div class="breadcrumb">
+    <a href="#">Home</a><span class="breadcrumb-sep">›</span>
+    <a href="#">Lab Tests</a><span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">Pathology</span>
+  </div>
+</div>
+
+<!-- POPULAR TESTS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Frequently Booked</div>
+        <div class="section-title">Popular Tests</div>
+        <div class="section-subtitle">Quick-book the most searched pathology tests</div>
+      </div>
+      <a class="view-all" href="#">View All Tests <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></a>
+    </div>
+    <div class="tests-carousel">
+      <!-- CBC -->
+      <div class="test-card">
+        <div class="test-card-icon">🩸</div>
+        <div class="test-card-name">Complete Blood Count (CBC)</div>
+        <div class="test-card-meta">Includes 24 parameters · 6–8 hrs</div>
+        <div class="test-card-price-row">
+          <div>
+            <div class="test-card-price">₹299</div>
+            <div class="test-card-mrp">₹599</div>
+          </div>
+          <button class="btn-add">Add</button>
+        </div>
+      </div>
+      <!-- Thyroid -->
+      <div class="test-card">
+        <div class="test-card-icon">🦋</div>
+        <div class="test-card-name">Thyroid Profile (T3, T4, TSH)</div>
+        <div class="test-card-meta">3 parameters · 24 hrs</div>
+        <div class="test-card-price-row">
+          <div>
+            <div class="test-card-price">₹349</div>
+            <div class="test-card-mrp">₹699</div>
+          </div>
+          <button class="btn-add">Add</button>
+        </div>
+      </div>
+      <!-- HbA1c -->
+      <div class="test-card">
+        <div class="test-card-icon">🍬</div>
+        <div class="test-card-name">HbA1c (Glycated Haemoglobin)</div>
+        <div class="test-card-meta">Diabetes monitoring · 24 hrs</div>
+        <div class="test-card-price-row">
+          <div>
+            <div class="test-card-price">₹399</div>
+            <div class="test-card-mrp">₹799</div>
+          </div>
+          <button class="btn-add">Add</button>
+        </div>
+      </div>
+      <!-- Vitamin D -->
+      <div class="test-card">
+        <div class="test-card-icon">☀️</div>
+        <div class="test-card-name">Vitamin D (25-OH)</div>
+        <div class="test-card-meta">1 parameter · 48 hrs</div>
+        <div class="test-card-price-row">
+          <div>
+            <div class="test-card-price">₹799</div>
+            <div class="test-card-mrp">₹1499</div>
+          </div>
+          <button class="btn-add">Add</button>
+        </div>
+      </div>
+      <!-- Lipid Profile -->
+      <div class="test-card">
+        <div class="test-card-icon">💛</div>
+        <div class="test-card-name">Lipid Profile</div>
+        <div class="test-card-meta">5 parameters · 12 hrs</div>
+        <div class="test-card-price-row">
+          <div>
+            <div class="test-card-price">₹449</div>
+            <div class="test-card-mrp">₹899</div>
+          </div>
+          <button class="btn-add">Add</button>
+        </div>
+      </div>
+      <!-- LFT -->
+      <div class="test-card">
+        <div class="test-card-icon">🟤</div>
+        <div class="test-card-name">Liver Function Test (LFT)</div>
+        <div class="test-card-meta">11 parameters · 24 hrs</div>
+        <div class="test-card-price-row">
+          <div>
+            <div class="test-card-price">₹499</div>
+            <div class="test-card-mrp">₹999</div>
+          </div>
+          <button class="btn-add">Add</button>
+        </div>
+      </div>
+      <!-- KFT -->
+      <div class="test-card">
+        <div class="test-card-icon">🫘</div>
+        <div class="test-card-name">Kidney Function Test (KFT)</div>
+        <div class="test-card-meta">8 parameters · 24 hrs</div>
+        <div class="test-card-price-row">
+          <div>
+            <div class="test-card-price">₹499</div>
+            <div class="test-card-mrp">₹999</div>
+          </div>
+          <button class="btn-add">Add</button>
+        </div>
+      </div>
+      <!-- Vitamin B12 -->
+      <div class="test-card">
+        <div class="test-card-icon">💊</div>
+        <div class="test-card-name">Vitamin B12</div>
+        <div class="test-card-meta">1 parameter · 24 hrs</div>
+        <div class="test-card-price-row">
+          <div>
+            <div class="test-card-price">₹599</div>
+            <div class="test-card-mrp">₹1199</div>
+          </div>
+          <button class="btn-add">Add</button>
+        </div>
+      </div>
+      <!-- Iron Studies -->
+      <div class="test-card">
+        <div class="test-card-icon">⚙️</div>
+        <div class="test-card-name">Iron Deficiency Panel</div>
+        <div class="test-card-meta">4 parameters · 24 hrs</div>
+        <div class="test-card-price-row">
+          <div>
+            <div class="test-card-price">₹649</div>
+            <div class="test-card-mrp">₹1299</div>
+          </div>
+          <button class="btn-add">Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BROWSE BY CATEGORY -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Explore</div>
+        <div class="section-title">Browse by Category</div>
+        <div class="section-subtitle">Find the right test for your health need</div>
+      </div>
+    </div>
+    <div class="category-grid">
+      <div class="category-card">
+        <div class="category-icon" style="background:#FFF3E0">🩸</div>
+        <div class="category-name">Blood Tests</div>
+        <div class="category-count">180+ tests</div>
+      </div>
+      <div class="category-card">
+        <div class="category-icon" style="background:#E8FCCF">🧪</div>
+        <div class="category-name">Urine Tests</div>
+        <div class="category-count">40+ tests</div>
+      </div>
+      <div class="category-card">
+        <div class="category-icon" style="background:#F0F9FF">🦋</div>
+        <div class="category-name">Thyroid</div>
+        <div class="category-count">12 tests</div>
+      </div>
+      <div class="category-card">
+        <div class="category-icon" style="background:#FFEEE5">🍬</div>
+        <div class="category-name">Diabetes</div>
+        <div class="category-count">18 tests</div>
+      </div>
+      <div class="category-card">
+        <div class="category-icon" style="background:#FFF3E0">💛</div>
+        <div class="category-name">Liver</div>
+        <div class="category-count">22 tests</div>
+      </div>
+      <div class="category-card">
+        <div class="category-icon" style="background:#F0F9FF">🫘</div>
+        <div class="category-name">Kidney</div>
+        <div class="category-count">20 tests</div>
+      </div>
+      <div class="category-card">
+        <div class="category-icon" style="background:#E8FCCF">☀️</div>
+        <div class="category-name">Vitamins</div>
+        <div class="category-count">15 tests</div>
+      </div>
+      <div class="category-card">
+        <div class="category-icon" style="background:#FFEEE5">⚗️</div>
+        <div class="category-name">Hormones</div>
+        <div class="category-count">30+ tests</div>
+      </div>
+      <div class="category-card">
+        <div class="category-icon" style="background:#FCEDEE">🌸</div>
+        <div class="category-name">Allergy</div>
+        <div class="category-count">60+ tests</div>
+      </div>
+      <div class="category-card">
+        <div class="category-icon" style="background:#F0F9FF">❤️</div>
+        <div class="category-name">Cardiac</div>
+        <div class="category-count">14 tests</div>
+      </div>
+      <div class="category-card">
+        <div class="category-icon" style="background:#FFF3E0">🔬</div>
+        <div class="category-name">Cancer Markers</div>
+        <div class="category-count">24 tests</div>
+      </div>
+      <div class="category-card">
+        <div class="category-icon" style="background:#E8FCCF">🦠</div>
+        <div class="category-name">Infections</div>
+        <div class="category-count">35+ tests</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HEALTH PACKAGES -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Pathology Packages</div>
+        <div class="section-title">Health Packages</div>
+        <div class="section-subtitle">Comprehensive panels covering all major health parameters</div>
+      </div>
+      <a class="view-all" href="#">View All <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></a>
+    </div>
+    <div class="chips-row">
+      <div class="chip active">Frequently Booked</div>
+      <div class="chip">Men's Health</div>
+      <div class="chip">Women's Health</div>
+      <div class="chip">Senior Care</div>
+      <div class="chip">Lifestyle</div>
+      <div class="chip">Preventive</div>
+      <div class="chip">Diabetes Care</div>
+      <div class="chip">Cardiac</div>
+    </div>
+    <div class="packages-grid">
+      <!-- Package 1 -->
+      <div class="package-card">
+        <div class="package-card-img">
+          🏃
+          <div class="package-tag">50% OFF</div>
+        </div>
+        <div class="package-card-body">
+          <div class="package-partner">Lifespan Diagnostics</div>
+          <div class="package-name">Full Body Checkup</div>
+          <div class="package-tests">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            85 parameters included
+          </div>
+          <div class="package-includes">
+            <span class="package-include-tag">CBC</span>
+            <span class="package-include-tag">Thyroid</span>
+            <span class="package-include-tag">Liver</span>
+            <span class="package-include-tag">Kidney</span>
+            <span class="package-include-tag">+12 more</span>
+          </div>
+          <div class="package-footer">
+            <div class="package-price-block">
+              <div class="package-price">₹999</div>
+              <div class="package-price-meta">
+                <span class="package-mrp">₹1999</span>
+                <span class="package-discount">50% OFF</span>
+              </div>
+              <div class="package-report-time">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Reports in 24 hrs
+              </div>
+            </div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Package 2 -->
+      <div class="package-card">
+        <div class="package-card-img" style="background: linear-gradient(135deg,#FFF3E0,#FEEDAE)">
+          🦋
+          <div class="package-tag package-tag-green">POPULAR</div>
+        </div>
+        <div class="package-card-body">
+          <div class="package-partner">Thyrocare</div>
+          <div class="package-name">Thyroid + Diabetes Care Package</div>
+          <div class="package-tests">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            18 parameters included
+          </div>
+          <div class="package-includes">
+            <span class="package-include-tag">T3, T4, TSH</span>
+            <span class="package-include-tag">HbA1c</span>
+            <span class="package-include-tag">Fasting Sugar</span>
+            <span class="package-include-tag">Insulin</span>
+          </div>
+          <div class="package-footer">
+            <div class="package-price-block">
+              <div class="package-price">₹649</div>
+              <div class="package-price-meta">
+                <span class="package-mrp">₹1299</span>
+                <span class="package-discount">50% OFF</span>
+              </div>
+              <div class="package-report-time">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Reports in 48 hrs
+              </div>
+            </div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Package 3 -->
+      <div class="package-card">
+        <div class="package-card-img" style="background: linear-gradient(135deg,#E8FCCF,#C9E2F8)">
+          💪
+          <div class="package-tag" style="background:#FDA416">BESTSELLER</div>
+        </div>
+        <div class="package-card-body">
+          <div class="package-partner">Dr. Lal PathLabs</div>
+          <div class="package-name">Men's Health Premium Package</div>
+          <div class="package-tests">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            62 parameters included
+          </div>
+          <div class="package-includes">
+            <span class="package-include-tag">CBC</span>
+            <span class="package-include-tag">Testosterone</span>
+            <span class="package-include-tag">PSA</span>
+            <span class="package-include-tag">+8 more</span>
+          </div>
+          <div class="package-footer">
+            <div class="package-price-block">
+              <div class="package-price">₹1,299</div>
+              <div class="package-price-meta">
+                <span class="package-mrp">₹2,599</span>
+                <span class="package-discount">50% OFF</span>
+              </div>
+              <div class="package-report-time">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Reports in 24 hrs
+              </div>
+            </div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Package 4 -->
+      <div class="package-card">
+        <div class="package-card-img" style="background: linear-gradient(135deg,#FFEEE5,#FFB899)">
+          🌸
+          <div class="package-tag">35% OFF</div>
+        </div>
+        <div class="package-card-body">
+          <div class="package-partner">SRL Diagnostics</div>
+          <div class="package-name">Women's Wellness Package</div>
+          <div class="package-tests">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            55 parameters included
+          </div>
+          <div class="package-includes">
+            <span class="package-include-tag">Hormones</span>
+            <span class="package-include-tag">Thyroid</span>
+            <span class="package-include-tag">PCOD Panel</span>
+            <span class="package-include-tag">+6 more</span>
+          </div>
+          <div class="package-footer">
+            <div class="package-price-block">
+              <div class="package-price">₹1,099</div>
+              <div class="package-price-meta">
+                <span class="package-mrp">₹1,699</span>
+                <span class="package-discount">35% OFF</span>
+              </div>
+              <div class="package-report-time">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Reports in 36 hrs
+              </div>
+            </div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Package 5 -->
+      <div class="package-card">
+        <div class="package-card-img" style="background: linear-gradient(135deg,#F0F9FF,#C9E2F8)">
+          👴
+          <div class="package-tag package-tag-green">60+ SPECIAL</div>
+        </div>
+        <div class="package-card-body">
+          <div class="package-partner">Metropolis Healthcare</div>
+          <div class="package-name">Senior Citizen Health Checkup</div>
+          <div class="package-tests">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            95 parameters included
+          </div>
+          <div class="package-includes">
+            <span class="package-include-tag">Bone Density</span>
+            <span class="package-include-tag">Cardiac</span>
+            <span class="package-include-tag">Cancer Markers</span>
+            <span class="package-include-tag">+10 more</span>
+          </div>
+          <div class="package-footer">
+            <div class="package-price-block">
+              <div class="package-price">₹1,499</div>
+              <div class="package-price-meta">
+                <span class="package-mrp">₹2,999</span>
+                <span class="package-discount">50% OFF</span>
+              </div>
+              <div class="package-report-time">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Reports in 48 hrs
+              </div>
+            </div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Package 6 -->
+      <div class="package-card">
+        <div class="package-card-img" style="background: linear-gradient(135deg,#FFF3E0,#E8FCCF)">
+          🫀
+          <div class="package-tag" style="background:#005DAC">CARDIAC</div>
+        </div>
+        <div class="package-card-body">
+          <div class="package-partner">Lifespan Diagnostics</div>
+          <div class="package-name">Cardiac Risk Assessment</div>
+          <div class="package-tests">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            28 parameters included
+          </div>
+          <div class="package-includes">
+            <span class="package-include-tag">Lipid Profile</span>
+            <span class="package-include-tag">hs-CRP</span>
+            <span class="package-include-tag">Homocysteine</span>
+            <span class="package-include-tag">+4 more</span>
+          </div>
+          <div class="package-footer">
+            <div class="package-price-block">
+              <div class="package-price">₹799</div>
+              <div class="package-price-meta">
+                <span class="package-mrp">₹1,599</span>
+                <span class="package-discount">50% OFF</span>
+              </div>
+              <div class="package-report-time">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Reports in 24 hrs
+              </div>
+            </div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK FOR SOMEONE -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:28px">
+      <div>
+        <div class="section-label">Personalised For You</div>
+        <div class="section-title">Who Are You Booking For?</div>
+        <div class="section-subtitle">Get test recommendations personalised by age, gender & health profile</div>
+      </div>
+    </div>
+    <div class="persona-section">
+      <div>
+        <div class="persona-chips">
+          <div class="persona-chip active">
+            <div class="persona-avatar">🧑</div>
+            <div class="persona-chip-label">Self</div>
+          </div>
+          <div class="persona-chip">
+            <div class="persona-avatar">💑</div>
+            <div class="persona-chip-label">Spouse</div>
+          </div>
+          <div class="persona-chip">
+            <div class="persona-avatar">👶</div>
+            <div class="persona-chip-label">Child</div>
+          </div>
+          <div class="persona-chip">
+            <div class="persona-avatar">👨‍🦳</div>
+            <div class="persona-chip-label">Father</div>
+          </div>
+          <div class="persona-chip">
+            <div class="persona-avatar">👩‍🦳</div>
+            <div class="persona-chip-label">Mother</div>
+          </div>
+        </div>
+        <div style="background:var(--white); border-radius:12px; border:1px solid var(--blush-100); overflow:hidden;">
+          <div style="padding:16px 20px; border-bottom:1px solid var(--gray-100); display:flex; align-items:center; justify-content:space-between;">
+            <div style="font-size:15px; font-weight:600; color:var(--gray-500)">Recommended for You</div>
+            <div style="font-size:12px; color:var(--gray-400)">Based on your profile · 28 yrs, Male</div>
+          </div>
+          <div class="persona-rec-list" style="padding:0 20px">
+            <div class="persona-rec-item">
+              <div class="persona-rec-icon">🩸</div>
+              <div class="persona-rec-info">
+                <div class="persona-rec-name">Full Body Checkup</div>
+                <div class="persona-rec-desc">85 parameters · CBC, Liver, Kidney, Thyroid, Vitamins</div>
+              </div>
+              <div class="persona-rec-price">
+                <div class="persona-rec-price-val">₹999</div>
+                <div class="persona-rec-price-mrp">₹1999</div>
+                <button class="persona-rec-add">Add</button>
+              </div>
+            </div>
+            <div class="persona-rec-item">
+              <div class="persona-rec-icon">☀️</div>
+              <div class="persona-rec-info">
+                <div class="persona-rec-name">Vitamin D + B12</div>
+                <div class="persona-rec-desc">2 parameters · Deficiency screening</div>
+              </div>
+              <div class="persona-rec-price">
+                <div class="persona-rec-price-val">₹999</div>
+                <div class="persona-rec-price-mrp">₹1999</div>
+                <button class="persona-rec-add">Add</button>
+              </div>
+            </div>
+            <div class="persona-rec-item">
+              <div class="persona-rec-icon">🫀</div>
+              <div class="persona-rec-info">
+                <div class="persona-rec-name">Cardiac Risk Assessment</div>
+                <div class="persona-rec-desc">28 parameters · Lipid, hs-CRP, Homocysteine</div>
+              </div>
+              <div class="persona-rec-price">
+                <div class="persona-rec-price-val">₹799</div>
+                <div class="persona-rec-price-mrp">₹1599</div>
+                <button class="persona-rec-add">Add</button>
+              </div>
+            </div>
+            <div class="persona-rec-item">
+              <div class="persona-rec-icon">🦋</div>
+              <div class="persona-rec-info">
+                <div class="persona-rec-name">Thyroid Profile (T3, T4, TSH)</div>
+                <div class="persona-rec-desc">3 parameters · 24 hrs report</div>
+              </div>
+              <div class="persona-rec-price">
+                <div class="persona-rec-price-val">₹349</div>
+                <div class="persona-rec-price-mrp">₹699</div>
+                <button class="persona-rec-add">Add</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="persona-right-card">
+        <h3>Book Smart Reports</h3>
+        <p>Get AI-powered interpretation of your reports — in plain language you can actually understand.</p>
+        <ul>
+          <li>Easy-to-read report summary</li>
+          <li>Red flag alerts &amp; doctor advice</li>
+          <li>Trend tracking across reports</li>
+          <li>Share instantly with your doctor</li>
+        </ul>
+        <button class="btn-white">Explore Smart Reports →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BY HEALTH CONCERN -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">By Condition</div>
+        <div class="section-title">Packages Based on Health Concerns</div>
+        <div class="section-subtitle">Select your health concern to see relevant tests and packages</div>
+      </div>
+    </div>
+    <div class="concern-chips">
+      <div class="concern-chip active"><span>🫀</span> Kidney</div>
+      <div class="concern-chip"><span>💛</span> Liver</div>
+      <div class="concern-chip"><span>❤️</span> Heart</div>
+      <div class="concern-chip"><span>🫁</span> Lungs</div>
+      <div class="concern-chip"><span>🍬</span> Diabetes</div>
+      <div class="concern-chip"><span>🦋</span> Thyroid</div>
+      <div class="concern-chip"><span>🦴</span> Bone Health</div>
+      <div class="concern-chip"><span>🧠</span> Hormones</div>
+      <div class="concern-chip"><span>🌸</span> Women's Health</div>
+      <div class="concern-chip"><span>🔬</span> Cancer Screening</div>
+    </div>
+    <div class="concern-tests-grid">
+      <div class="concern-test-card">
+        <div class="concern-test-name">Kidney Function Test (KFT)</div>
+        <div class="concern-test-desc">Creatinine, BUN, Uric Acid, eGFR &amp; 4 more</div>
+        <div class="concern-test-footer">
+          <div><div class="concern-test-price">₹499</div><div class="concern-test-mrp">₹999</div></div>
+          <button class="btn-add">Add</button>
+        </div>
+      </div>
+      <div class="concern-test-card">
+        <div class="concern-test-name">Urine Routine &amp; Microscopy</div>
+        <div class="concern-test-desc">24-hour urine protein, sediment analysis &amp; more</div>
+        <div class="concern-test-footer">
+          <div><div class="concern-test-price">₹199</div><div class="concern-test-mrp">₹399</div></div>
+          <button class="btn-add">Add</button>
+        </div>
+      </div>
+      <div class="concern-test-card">
+        <div class="concern-test-name">Microalbuminuria</div>
+        <div class="concern-test-desc">Early kidney damage marker — ideal for diabetics</div>
+        <div class="concern-test-footer">
+          <div><div class="concern-test-price">₹349</div><div class="concern-test-mrp">₹699</div></div>
+          <button class="btn-add">Add</button>
+        </div>
+      </div>
+      <div class="concern-test-card">
+        <div class="concern-test-name">Renal Complete Panel</div>
+        <div class="concern-test-desc">22 parameters for comprehensive kidney health</div>
+        <div class="concern-test-footer">
+          <div><div class="concern-test-price">₹799</div><div class="concern-test-mrp">₹1,599</div></div>
+          <button class="btn-book btn-book-outline" style="height:32px; padding:0 14px; font-size:13px">Book</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LABS NEAR YOU -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Near You · Pune</div>
+        <div class="section-title">Labs Near You</div>
+        <div class="section-subtitle">NABL-certified pathology labs in Pune with home collection</div>
+      </div>
+      <a class="view-all" href="#">View All Labs <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></a>
+    </div>
+    <div style="display:flex; gap:12px; margin-bottom:20px;">
+      <div class="chip active">All</div>
+      <div class="chip">Nearest First</div>
+      <div class="chip">NABL Certified</div>
+      <div class="chip">Home Collection</div>
+      <div class="chip">Open Now</div>
+    </div>
+    <div class="labs-layout">
+      <div class="labs-list">
+        <!-- Lab 1 -->
+        <div class="lab-card">
+          <div class="lab-logo">LP</div>
+          <div class="lab-info">
+            <div class="lab-name">Lifespan Diagnostics</div>
+            <div class="lab-tags">
+              <span class="lab-tag lab-tag-nabl">NABL</span>
+              <span class="lab-tag lab-tag-nabh">NABH</span>
+              <span class="lab-tag lab-tag-iso">ISO 15189</span>
+            </div>
+            <div class="lab-meta">
+              <span class="lab-meta-item">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+                Viman Nagar – 1.2 Kms
+              </span>
+              <span class="lab-meta-item">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Open 7 AM – 8 PM
+              </span>
+              <span class="lab-rating"><span class="star">★</span> 4.8 (1.2k reviews)</span>
+            </div>
+            <div class="lab-timing">🏠 Home collection available · Free above ₹500</div>
+          </div>
+          <div class="lab-actions">
+            <div class="lab-distance">1.2 km</div>
+            <button class="btn-book" style="height:36px; font-size:13px; padding:0 16px;">Book Test</button>
+          </div>
+        </div>
+        <!-- Lab 2 -->
+        <div class="lab-card">
+          <div class="lab-logo" style="background:#E8FCCF; color:#3C6407">HL</div>
+          <div class="lab-info">
+            <div class="lab-name">HealthPlus Diagnostics</div>
+            <div class="lab-tags">
+              <span class="lab-tag lab-tag-nabl">NABL</span>
+            </div>
+            <div class="lab-meta">
+              <span class="lab-meta-item">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+                Kothrud – 2.8 Kms
+              </span>
+              <span class="lab-meta-item">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Open 6:30 AM – 9 PM
+              </span>
+              <span class="lab-rating"><span class="star">★</span> 4.6 (890 reviews)</span>
+            </div>
+            <div class="lab-timing">🏠 Home collection available · Free above ₹400</div>
+          </div>
+          <div class="lab-actions">
+            <div class="lab-distance">2.8 km</div>
+            <button class="btn-book" style="height:36px; font-size:13px; padding:0 16px;">Book Test</button>
+          </div>
+        </div>
+        <!-- Lab 3 -->
+        <div class="lab-card">
+          <div class="lab-logo" style="background:#FFEEE5; color:#CC4400">TC</div>
+          <div class="lab-info">
+            <div class="lab-name">Thyrocare</div>
+            <div class="lab-tags">
+              <span class="lab-tag lab-tag-nabl">NABL</span>
+              <span class="lab-tag lab-tag-iso">ISO</span>
+            </div>
+            <div class="lab-meta">
+              <span class="lab-meta-item">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+                Aundh – 4.1 Kms
+              </span>
+              <span class="lab-meta-item">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Open 7 AM – 7 PM
+              </span>
+              <span class="lab-rating"><span class="star">★</span> 4.5 (2.1k reviews)</span>
+            </div>
+            <div class="lab-timing">🏠 Home collection · ₹99 below ₹500</div>
+          </div>
+          <div class="lab-actions">
+            <div class="lab-distance">4.1 km</div>
+            <button class="btn-book" style="height:36px; font-size:13px; padding:0 16px;">Book Test</button>
+          </div>
+        </div>
+        <!-- Lab 4 -->
+        <div class="lab-card">
+          <div class="lab-logo" style="background:#F0F9FF; color:#005DAC">DL</div>
+          <div class="lab-info">
+            <div class="lab-name">Dr. Lal PathLabs</div>
+            <div class="lab-tags">
+              <span class="lab-tag lab-tag-nabl">NABL</span>
+              <span class="lab-tag lab-tag-nabh">CAP</span>
+            </div>
+            <div class="lab-meta">
+              <span class="lab-meta-item">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+                Kalyani Nagar – 5.3 Kms
+              </span>
+              <span class="lab-meta-item">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Open 24 Hours
+              </span>
+              <span class="lab-rating"><span class="star">★</span> 4.9 (3.4k reviews)</span>
+            </div>
+            <div class="lab-timing">🏠 Home collection available · Free</div>
+          </div>
+          <div class="lab-actions">
+            <div class="lab-distance">5.3 km</div>
+            <button class="btn-book" style="height:36px; font-size:13px; padding:0 16px;">Book Test</button>
+          </div>
+        </div>
+      </div>
+      <!-- Map -->
+      <div class="labs-map">
+        <div class="labs-map-placeholder">
+          <svg width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="#B3B3B3" stroke-width="1.5"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+          <div style="font-size:14px; font-weight:500; color:var(--gray-400); margin-top:8px;">Map View</div>
+          <div style="font-size:12px; color:var(--gray-300); margin-top:4px;">4 labs in your area</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOME COLLECTION PROCESS -->
+<section class="section section-blue">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:40px">
+      <div>
+        <div class="section-label">How It Works</div>
+        <div class="section-title">Sample Collection Process</div>
+        <div class="section-subtitle">From booking to results — simple, fast &amp; hassle-free</div>
+      </div>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="process-step-num">1</div>
+        <div class="process-step-icon">📋</div>
+        <div class="process-step-title">Book Online</div>
+        <div class="process-step-desc">Select tests or packages, choose date &amp; time slot</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">2</div>
+        <div class="process-step-icon">📍</div>
+        <div class="process-step-title">Phlebotomist Arrives</div>
+        <div class="process-step-desc">Trained professional visits your home at scheduled time</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">3</div>
+        <div class="process-step-icon">🧪</div>
+        <div class="process-step-title">Sample Collected</div>
+        <div class="process-step-desc">Safe, hygienic sample collection at your doorstep</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">4</div>
+        <div class="process-step-icon">🔬</div>
+        <div class="process-step-title">Lab Processing</div>
+        <div class="process-step-desc">Sample processed in NABL-certified lab with precision</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">5</div>
+        <div class="process-step-icon">📱</div>
+        <div class="process-step-title">Report Delivered</div>
+        <div class="process-step-desc">Digital report with AI insights sent to your app &amp; email</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAB PARTNERS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Our Network</div>
+        <div class="section-title">Certified Lab Partners</div>
+        <div class="section-subtitle">500+ NABL-accredited, ISO-certified diagnostic centres across India</div>
+      </div>
+      <a class="view-all" href="#">View All Partners <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></a>
+    </div>
+    <div class="partners-grid">
+      <div class="partner-card">
+        <div class="partner-logo">Metropolis</div>
+        <div class="partner-name">Metropolis Healthcare</div>
+        <div class="partner-meta">Pathology · Radiology</div>
+        <div class="partner-tags">
+          <span class="lab-tag lab-tag-nabl">NABL</span>
+          <span class="lab-tag lab-tag-iso">ISO</span>
+        </div>
+        <div style="font-size:12px; color:var(--gray-400)">4 centres in Pune</div>
+      </div>
+      <div class="partner-card">
+        <div class="partner-logo" style="background:#E8FCCF; color:#3C6407">Dr. Lal</div>
+        <div class="partner-name">Dr. Lal PathLabs</div>
+        <div class="partner-meta">Pathology · Cytology</div>
+        <div class="partner-tags">
+          <span class="lab-tag lab-tag-nabl">NABL</span>
+          <span class="lab-tag" style="background:#F0F9FF; color:#005DAC; font-size:10px; font-weight:600; padding:3px 8px; border-radius:4px; text-transform:uppercase;">CAP</span>
+        </div>
+        <div style="font-size:12px; color:var(--gray-400)">6 centres in Pune</div>
+      </div>
+      <div class="partner-card">
+        <div class="partner-logo" style="background:#FFEEE5; color:#CC4400">SRL</div>
+        <div class="partner-name">SRL Diagnostics</div>
+        <div class="partner-meta">Pathology · Microbiology</div>
+        <div class="partner-tags">
+          <span class="lab-tag lab-tag-nabl">NABL</span>
+          <span class="lab-tag lab-tag-nabh">NABH</span>
+        </div>
+        <div style="font-size:12px; color:var(--gray-400)">3 centres in Pune</div>
+      </div>
+      <div class="partner-card">
+        <div class="partner-logo" style="background:#FFF3E0; color:#9F680E">Thyrocare</div>
+        <div class="partner-name">Thyrocare</div>
+        <div class="partner-meta">Pathology · Genomics</div>
+        <div class="partner-tags">
+          <span class="lab-tag lab-tag-nabl">NABL</span>
+          <span class="lab-tag lab-tag-iso">ISO</span>
+        </div>
+        <div style="font-size:12px; color:var(--gray-400)">2 centres in Pune</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP BANNER -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="app-banner">
+      <div>
+        <h2>Get the Bajaj Health App.<br>Manage your health anywhere.</h2>
+        <p>Book tests, track reports, view results, get smart insights &amp; consult doctors — all from one app.</p>
+        <div class="app-banner-features">
+          <div class="app-banner-feature">Live tracking of phlebotomist arrival</div>
+          <div class="app-banner-feature">Smart report alerts on the go</div>
+          <div class="app-banner-feature">Manage medicines on Bajaj</div>
+          <div class="app-banner-feature">AI-powered report interpretation</div>
+        </div>
+        <div class="app-store-btns">
+          <button class="app-store-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#005DAC"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.7 9.05 7.4c1.42.07 2.41.74 3.24.8 1.23-.25 2.41-.95 3.72-.84 1.58.14 2.77.72 3.54 1.84-3.24 1.9-2.78 5.76.5 7.11-.72 1.83-1.5 3.66-3 3.97zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+            App Store
+          </button>
+          <button class="app-store-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#005DAC"><path d="M3.18 23.76a2 2 0 001.82-.22l10.87-6.19-2.89-2.89-9.8 9.3zm14.28-16.2L5.09.43A2 2 0 003 .2l9.36 9.36 5.1-1.99zM2.01 1.17A2 2 0 002 2v20a2 2 0 00.01.82l9.71-9.71-9.71-9.94zm17.17 8.37l-2.5-1.42-3.2 3.2 3.2 3.2 2.52-1.43a2 2 0 000-3.55z"/></svg>
+            Google Play
+          </button>
+        </div>
+      </div>
+      <div class="app-phone-mockup">📱</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQs -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">FAQs</div>
+        <div class="section-title">Frequently Asked Questions</div>
+      </div>
+      <a class="view-all" href="#">View All FAQs <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></a>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question open" onclick="toggleFaq(this)">
+          What is the difference between pathology and radiology tests?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-answer open">Pathology tests analyse biological samples (blood, urine, tissue) in a lab to detect diseases. Radiology tests use imaging technology like X-ray, MRI or ultrasound to examine organs and structures inside the body. Most health checkups require both — pathology for blood markers and radiology for structural assessment.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          How does home sample collection work?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-answer">Once you book a test with home collection, a trained phlebotomist visits your home at your chosen time slot. They collect the required sample (blood, urine, etc.) hygienically and transport it to the partner lab. You can track arrival in real time via the app.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Are the labs NABL certified?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-answer">Yes, all partner labs on Bajaj Finserv Health are NABL (National Accreditation Board for Testing and Calibration Laboratories) accredited. Many are also NABH and ISO 15189 certified, ensuring highest quality standards and accurate results.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          How do I prepare for a lab test or panel?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-answer">Preparation depends on the test. Most blood tests like fasting glucose, lipid profile and liver function require 8–12 hours of fasting. Thyroid tests can be done any time of day. Each test page shows specific preparation instructions. You'll also receive a reminder with prep guidelines 24 hours before your collection.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          When will I receive my test report?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-answer">Most routine pathology tests are delivered within 24–48 hours. Specialised tests (hormone panels, cancer markers, genetic tests) may take 3–5 days. Reports are sent to your email and are available in the Bajaj Health app with an AI-powered interpretation summary.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Can I cancel or reschedule my test booking?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-answer">Yes. You can reschedule or cancel your booking up to 2 hours before the scheduled collection time from the app or website. Cancellations made before this window receive a full refund. Last-minute cancellations may have a ₹99 convenience fee.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Bajaj Finserv Health</h3>
+        <p>Comprehensive health solutions — doctors, lab tests, medicines, and health plans — all in one place.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Lab Tests</h4>
+        <ul>
+          <li>Pathology Tests</li>
+          <li>Radiology Tests</li>
+          <li>Health Packages</li>
+          <li>Home Collection</li>
+          <li>Book by Condition</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>For Doctors</h4>
+        <ul>
+          <li>Doctor Registration</li>
+          <li>Bajaj Health App</li>
+          <li>Online Consultation</li>
+          <li>Partner with Us</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Fast Hospitals</h4>
+        <ul>
+          <li>Find Hospitals</li>
+          <li>OPD Booking</li>
+          <li>Bajaj Health EMI</li>
+          <li>Lab at Hospital</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Popular Tests</h4>
+        <ul>
+          <li>Full Body Checkup</li>
+          <li>Thyroid Test</li>
+          <li>HbA1c Test</li>
+          <li>Vitamin D Test</li>
+          <li>CBC Test</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Bajaj Finserv Health Limited. All rights reserved.</p>
+      <p>Privacy Policy · Terms of Use · Grievance Redressal</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleFaq(el) {
+    const answer = el.nextElementSibling;
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.faq-question').forEach(q => q.classList.remove('open'));
+    document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+    if (!isOpen) {
+      el.classList.add('open');
+      answer.classList.add('open');
+    }
+  }
+
+  // Chip filter toggle
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', function() {
+      const row = this.closest('.chips-row');
+      if (row) { row.querySelectorAll('.chip').forEach(c => c.classList.remove('active')); }
+      this.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.concern-chip').forEach(chip => {
+    chip.addEventListener('click', function() {
+      document.querySelectorAll('.concern-chip').forEach(c => c.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.persona-chip').forEach(chip => {
+    chip.addEventListener('click', function() {
+      document.querySelectorAll('.persona-chip').forEach(c => c.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

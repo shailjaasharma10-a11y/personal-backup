@@ -1,0 +1,30 @@
+<div class="visualize-grid">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<div data-prefix="my-prefix">
+  <my-prefix-p-toast></my-prefix-p-toast>
+</div>
+
+<script>
+  porscheDesignSystem.componentsReady().then(() => {
+    document.querySelector('my-prefix-p-toast').addMessage({ text: 'Some message' });
+  });
+</script>

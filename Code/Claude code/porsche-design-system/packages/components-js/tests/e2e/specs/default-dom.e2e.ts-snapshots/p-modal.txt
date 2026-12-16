@@ -1,0 +1,8 @@
+<dialog inert="" tabindex="-1" aria-modal="true">
+  <div class="scroller">
+    <div class="modal">
+      <p-button class="dismiss hydrated"> Dismiss modal</p-button>
+      <slot> </slot>
+    </div>
+  </div>
+</dialog>

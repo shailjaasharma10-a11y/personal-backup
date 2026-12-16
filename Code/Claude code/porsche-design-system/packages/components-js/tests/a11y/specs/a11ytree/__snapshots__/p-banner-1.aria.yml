@@ -1,0 +1,5 @@
+- alert "Heading":
+  - heading "Heading" [level=5]
+  - paragraph: Description
+  - button "Close banner"
+  - status

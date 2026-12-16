@@ -1,0 +1,14 @@
+- text: Opened with optgroups
+- combobox "Opened with optgroups" [expanded]
+- listbox "Opened with optgroups":
+  - group "Some optgroup label 1":
+    - text: ""
+    - option "Option A" [selected]
+    - option "Option B"
+    - option "Option C"
+  - group "Some optgroup label 2":
+    - text: ""
+    - option "Option D"
+    - option "Option E"
+    - option "Option F"
+- alert

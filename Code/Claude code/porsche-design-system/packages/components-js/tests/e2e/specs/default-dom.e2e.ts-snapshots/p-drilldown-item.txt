@@ -1,0 +1,8 @@
+<p-button-pure class="button hydrated"> </p-button-pure>
+<p-button-pure class="back hydrated"> </p-button-pure>
+<h2></h2>
+<div class="drawer">
+  <div class="scroller">
+    <slot> </slot>
+  </div>
+</div>

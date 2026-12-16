@@ -1,0 +1,5 @@
+- group "Some label":
+  - checkbox "Some label"
+  - alert
+  - status
+  - alert

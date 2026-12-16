@@ -1,0 +1,41 @@
+<style>
+  .divider-vertical-container-example {
+    display: flex;
+    height: 100px;
+  }
+
+  @media (min-width: 480px) and (max-width: 759px), (min-width: 1000px) and (max-width: 1299px), (min-width: 1760px) {
+    .divider-vertical-responsive-container-example {
+      display: flex;
+      height: 100px;
+    }
+  }
+</style>
+
+<div class="playground" title="should show a divider">
+  <p-divider class="a11ytree-snapshot-test"></p-divider>
+</div>
+
+<div class="playground" title="should show divider with direction=vertical">
+  <div class="divider-vertical-container-example">
+    <p-divider direction="vertical"></p-divider>
+  </div>
+</div>
+
+<div class="playground" title="should show responsive divider with direction">
+  <div class="divider-vertical-responsive-container-example">
+    <p-divider
+      direction="{ base: 'horizontal', xs: 'vertical', s: 'horizontal', m: 'vertical', l: 'horizontal', xl: 'vertical' }"
+    ></p-divider>
+  </div>
+</div>
+
+<div class="playground" title="should show different colors of divider">
+  <p-divider color="contrast-lower"></p-divider>
+  <br />
+  <p-divider color="contrast-low"></p-divider>
+  <br />
+  <p-divider color="contrast-medium"></p-divider>
+  <br />
+  <p-divider color="contrast-high"></p-divider>
+</div>

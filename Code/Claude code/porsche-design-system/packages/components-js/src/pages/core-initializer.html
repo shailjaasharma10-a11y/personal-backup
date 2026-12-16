@@ -1,0 +1,14 @@
+<div class="playground">
+  <p-input-text name="some-name" label="Some Label" description="Some Description"></p-input-text>
+
+  <template>
+    <p-input-text name="some-name" label="Some Label" description="Some Description"></p-input-text>
+  </template>
+</div>
+
+<script>
+  porscheDesignSystem.componentsReady().then(() => {
+    const template = document.querySelector('template');
+    template.outerHTML = template.outerHTML.replace(/template/g, 'div');
+  });
+</script>

@@ -1,0 +1,159 @@
+<svg width="428" height="926" viewBox="0 0 428 926" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+
+  <!-- ============================================================ -->
+  <!-- Background                                                    -->
+  <!-- ============================================================ -->
+  <rect width="428" height="926" fill="#0D1B2A"/>
+
+  <!-- ============================================================ -->
+  <!-- Status bar spacer (top notch area)                           -->
+  <!-- ============================================================ -->
+  <rect width="428" height="44" fill="#0D1B2A"/>
+
+  <!-- ============================================================ -->
+  <!-- Logo  "MotionAI"                                             -->
+  <!-- ============================================================ -->
+  <text x="24" y="78" font-family="Inter, SF Pro Display, -apple-system, sans-serif"
+        font-size="20" font-weight="700" letter-spacing="-0.3" fill="#2ECC8E">MotionAI</text>
+
+  <!-- ============================================================ -->
+  <!-- Divider                                                       -->
+  <!-- ============================================================ -->
+  <line x1="24" y1="96" x2="404" y2="96" stroke="#1E3040" stroke-width="1"/>
+
+  <!-- ============================================================ -->
+  <!-- "ONGOING JOURNEY" label                                      -->
+  <!-- ============================================================ -->
+  <text x="24" y="128" font-family="Inter, SF Pro Display, -apple-system, sans-serif"
+        font-size="10" font-weight="600" letter-spacing="1.5" fill="#2ECC8E">ONGOING JOURNEY</text>
+
+  <!-- ============================================================ -->
+  <!-- "30-Day AI Plan" heading                                     -->
+  <!-- ============================================================ -->
+  <text x="24" y="160" font-family="Inter, SF Pro Display, -apple-system, sans-serif"
+        font-size="32" font-weight="800" letter-spacing="-0.5" fill="#FFFFFF">30-Day AI Plan</text>
+
+  <!-- ============================================================ -->
+  <!-- Date range "13 Jul → 11 Aug"                                 -->
+  <!-- ============================================================ -->
+  <text x="24" y="184" font-family="Inter, SF Pro Display, -apple-system, sans-serif"
+        font-size="13" font-weight="400" fill="#8FA8BE">13 Jul → 11 Aug</text>
+
+  <!-- ============================================================ -->
+  <!-- Progress bar row                                             -->
+  <!-- ============================================================ -->
+  <!-- "PROGRAM PROGRESS" label -->
+  <text x="24" y="211" font-family="Inter, SF Pro Display, -apple-system, sans-serif"
+        font-size="10" font-weight="600" letter-spacing="1.2" fill="#8FA8BE">PROGRAM PROGRESS</text>
+
+  <!-- "23% COMPLETED" label -->
+  <text x="404" y="211" font-family="Inter, SF Pro Display, -apple-system, sans-serif"
+        font-size="10" font-weight="600" letter-spacing="0.8" fill="#2ECC8E"
+        text-anchor="end">23% COMPLETED</text>
+
+  <!-- Track -->
+  <rect x="24" y="218" width="380" height="6" rx="3" fill="#1E3040"/>
+  <!-- Fill (23%) -->
+  <rect x="24" y="218" width="87.4" height="6" rx="3" fill="#2ECC8E"/>
+
+  <!-- ============================================================ -->
+  <!-- Weekly day strip                                             -->
+  <!-- ============================================================ -->
+  <!-- Days: S=10, M=11✓, T=12✓, W=13(today), T=14, F=15, S=16, S=17 -->
+
+  <!-- Helper: day circle radius=28, centre y=276 -->
+  <!-- S – 10  (dim) -->
+  <circle cx="52"  cy="276" r="28" fill="#152232"/>
+  <text x="52"  y="273" font-family="Inter, sans-serif" font-size="9"  font-weight="500" fill="#4A6880" text-anchor="middle">S</text>
+  <text x="52"  y="285" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#4A6880" text-anchor="middle">10</text>
+
+  <!-- M – 11  (completed, tick) -->
+  <circle cx="104" cy="276" r="28" fill="#152232"/>
+  <text x="104" y="273" font-family="Inter, sans-serif" font-size="9"  font-weight="500" fill="#8FA8BE" text-anchor="middle">M</text>
+  <text x="104" y="285" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">11</text>
+  <!-- green tick -->
+  <polyline points="96,268 101,274 112,263" stroke="#2ECC8E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- T – 12  (completed, tick) -->
+  <circle cx="156" cy="276" r="28" fill="#152232"/>
+  <text x="156" y="273" font-family="Inter, sans-serif" font-size="9"  font-weight="500" fill="#8FA8BE" text-anchor="middle">T</text>
+  <text x="156" y="285" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">12</text>
+  <!-- green tick -->
+  <polyline points="148,268 153,274 164,263" stroke="#2ECC8E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- W – 13  (TODAY – filled green circle) -->
+  <circle cx="208" cy="276" r="28" fill="#2ECC8E"/>
+  <text x="208" y="273" font-family="Inter, sans-serif" font-size="9"  font-weight="600" fill="#0D1B2A" text-anchor="middle">W</text>
+  <text x="208" y="285" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#0D1B2A" text-anchor="middle">13</text>
+
+  <!-- T – 14  (dim) -->
+  <circle cx="260" cy="276" r="28" fill="#152232"/>
+  <text x="260" y="273" font-family="Inter, sans-serif" font-size="9"  font-weight="500" fill="#4A6880" text-anchor="middle">T</text>
+  <text x="260" y="285" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#4A6880" text-anchor="middle">14</text>
+
+  <!-- F – 15  (dim) -->
+  <circle cx="312" cy="276" r="28" fill="#152232"/>
+  <text x="312" y="273" font-family="Inter, sans-serif" font-size="9"  font-weight="500" fill="#4A6880" text-anchor="middle">F</text>
+  <text x="312" y="285" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#4A6880" text-anchor="middle">15</text>
+
+  <!-- S – 16  (dim) -->
+  <circle cx="364" cy="276" r="28" fill="#152232"/>
+  <text x="364" y="273" font-family="Inter, sans-serif" font-size="9"  font-weight="500" fill="#4A6880" text-anchor="middle">S</text>
+  <text x="364" y="285" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#4A6880" text-anchor="middle">16</text>
+
+  <!-- S – 17  (dim, slightly cut at right — leave partially) -->
+  <!-- We leave day 17 off-screen as in reference, showing only 8 days within frame -->
+
+  <!-- ============================================================ -->
+  <!-- Streak card                                                  -->
+  <!-- ============================================================ -->
+  <rect x="24" y="320" width="380" height="72" rx="16" fill="#152232"/>
+
+  <!-- Flame emoji  -->
+  <text x="52" y="363" font-size="26" text-anchor="middle" font-family="Apple Color Emoji, Segoe UI Emoji, sans-serif">🔥</text>
+
+  <!-- "4-day streak" -->
+  <text x="84" y="352" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">4-day streak</text>
+  <!-- "Longest: 7 days" -->
+  <text x="84" y="372" font-family="Inter, sans-serif" font-size="12" font-weight="400" fill="#8FA8BE">Longest: 7 days</text>
+
+  <!-- ============================================================ -->
+  <!-- Rest Day card (green outline)                                -->
+  <!-- ============================================================ -->
+  <rect x="24" y="410" width="380" height="168" rx="16" fill="#0F2235" stroke="#2ECC8E" stroke-width="1.5"/>
+
+  <!-- "TODAY • DAY 6 • 14 JUL" -->
+  <text x="40" y="436" font-family="Inter, sans-serif" font-size="10" font-weight="600"
+        letter-spacing="1.0" fill="#2ECC8E">TODAY • DAY 6 • 14 JUL</text>
+
+  <!-- "Rest Day" heading -->
+  <text x="40" y="464" font-family="Inter, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">Rest Day</text>
+
+  <!-- Rest Day button (dark pill) -->
+  <rect x="40" y="500" width="344" height="52" rx="12" fill="#152232"/>
+  <text x="212" y="531" font-family="Inter, sans-serif" font-size="15" font-weight="500"
+        fill="#FFFFFF" text-anchor="middle">Rest Day 😌</text>
+
+  <!-- ============================================================ -->
+  <!-- Bottom navigation bar                                        -->
+  <!-- ============================================================ -->
+  <rect x="0" y="854" width="428" height="72" fill="#0D1B2A"/>
+  <line x1="0" y1="854" x2="428" y2="854" stroke="#1E3040" stroke-width="1"/>
+
+  <!-- PLANS tab (active – green pill) -->
+  <rect x="60" y="862" width="84" height="30" rx="15" fill="#2ECC8E"/>
+  <text x="102" y="882" font-family="Inter, sans-serif" font-size="12" font-weight="700"
+        fill="#0D1B2A" text-anchor="middle" letter-spacing="0.8">PLANS</text>
+
+  <!-- EXERCISE tab -->
+  <text x="214" y="882" font-family="Inter, sans-serif" font-size="12" font-weight="500"
+        fill="#8FA8BE" text-anchor="middle" letter-spacing="0.8">EXERCISE</text>
+
+  <!-- STATS tab -->
+  <text x="344" y="882" font-family="Inter, sans-serif" font-size="12" font-weight="500"
+        fill="#8FA8BE" text-anchor="middle" letter-spacing="0.8">STATS</text>
+
+  <!-- Bottom home indicator -->
+  <rect x="164" y="910" width="100" height="4" rx="2" fill="#2A4560"/>
+
+</svg>

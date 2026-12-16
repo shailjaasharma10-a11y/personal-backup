@@ -1,0 +1,177 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root {
+  --blue: #0A84FF;
+  --green: #30D158;
+  --orange: #FF9F0A;
+  --red: #FF453A;
+  --purple: #BF5AF2;
+  --bg-base: #000000;
+  --bg-surface: #1C1C1E;
+  --bg-elevated: #2C2C2E;
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(235,235,245,0.6);
+  --text-tertiary: rgba(235,235,245,0.3);
+  --separator: rgba(84,84,88,0.65);
+  --fill-primary: rgba(120,120,128,0.36);
+}
+
+html, body, #root {
+  background: #000000;
+  color: var(--text-primary);
+  font-family: -apple-system, 'SF Pro Display', 'SF Pro Text', BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+/* Phone-shaped app shell — centered "device" on larger screens */
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background:
+    radial-gradient(ellipse at top, rgba(10,132,255,0.08), transparent 50%),
+    #000;
+  padding: 0;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 430px; /* iPhone Pro Max width */
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  padding-top: calc(16px + env(safe-area-inset-top));
+  background: #000;
+  box-shadow: 0 0 60px rgba(0,0,0,0.5);
+  position: relative;
+}
+
+/* On desktop / tablet, give the phone shell a subtle device frame */
+@media (min-width: 500px) {
+  .app-container {
+    margin-top: 24px;
+    margin-bottom: 24px;
+    min-height: calc(100vh - 48px);
+    border-radius: 36px;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow:
+      0 30px 80px rgba(0,0,0,0.7),
+      0 0 0 1px rgba(255,255,255,0.04);
+    overflow: hidden;
+  }
+}
+
+/* SF-style vibrancy surface */
+.surface {
+  background: var(--bg-surface);
+  border-radius: 16px;
+}
+
+.surface-elevated {
+  background: var(--bg-elevated);
+  border-radius: 13px;
+}
+
+/* Gradient text utility */
+.text-gradient-blue {
+  background: linear-gradient(135deg, #0A84FF, #BF5AF2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Inset separator line */
+.separator {
+  height: 0.5px;
+  background: var(--separator);
+  margin: 0;
+}
+
+/* Phone-first: always single column stack */
+.workout-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+}
+
+/* Mobile (phone) — tighter spacing, larger tap targets, single column */
+@media (max-width: 480px) {
+  html, body, #root {
+    font-size: 15px;
+  }
+  button {
+    min-height: 44px; /* Apple HIG tap target */
+  }
+  .workout-grid {
+    gap: 10px;
+  }
+  /* Prevent zoom on input focus */
+  input, select, textarea {
+    font-size: 16px;
+  }
+}
+
+/* Landscape phone — camera left, panel right */
+.workout-grid--landscape {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) !important;
+  gap: 12px;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  html, body, #root {
+    font-size: 14px;
+  }
+  .app-container {
+    max-width: none;
+    border-radius: 0;
+    margin: 0;
+    box-shadow: none;
+    border: none;
+  }
+}
+
+/* Safe-area insets for notches / home indicator */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+    padding-bottom: max(0px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Body map glow pulse */
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes repPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}

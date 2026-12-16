@@ -1,0 +1,9 @@
+<div class="root">
+  <span class="prev"> </span>
+  <span class="next"> </span>
+  <div class="scroll">
+    <span class="sentinel"> </span>
+    <slot> </slot>
+    <span class="sentinel"> </span>
+  </div>
+</div>

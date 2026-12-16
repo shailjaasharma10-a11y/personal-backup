@@ -1,0 +1,122 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+lerna-debug.log*
+
+# Directories
+node_modules/
+dist/
+dist-tmp/
+.stencil/
+.angular/
+tmp/
+www/
+build/
+.next/
+.react-router/
+out/
+reports/
+generated/
+coverage/
+playwright-report/
+ort/
+**/tests/**/results/
+
+# Cache
+.npm
+
+
+# dotenv environment variables file
+.env
+
+# Mac OS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# WebStorm/IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Vercel
+.vercel
+
+# temporary files
+cdn.config.js
+
+# Assets
+packages/assets/cdn/
+packages/assets/bin/
+packages/assets/projects/*/index.ts
+
+# Components
+packages/components/src/components/**/*.props.md
+packages/components/src/components/**/readme.md
+packages/components/src/utils-entry.ts
+packages/components/src/styles-entry.ts
+packages/components/src/test-utils/tag-names-constructor-map.ts
+packages/components/src/assets/tailwind.css
+
+# Components JS
+packages/components-js/public/assets/styles.css
+packages/components-js/public/assets/index.css
+packages/components-js/public/assets/table-data*
+packages/components-js/public/index.js
+packages/components-js/projects/components-wrapper/environment.js
+
+# Components React
+packages/components-react/projects/react-ssr-wrapper/src/BaseProps.ts
+packages/components-react/projects/react-ssr-wrapper/src/hooks.ts
+packages/components-react/projects/react-ssr-wrapper/src/provider.tsx
+packages/components-react/projects/react-ssr-wrapper/src/public-api.ts
+packages/components-react/projects/react-ssr-wrapper/src/utils.ts
+
+
+packages/components-react/projects/nextjs/app/*/
+packages/components-react/projects/nextjs/styles/getSharedStyles.tsx
+
+# Shared
+packages/shared/bin/
+
+# Storefront
+packages/storefront/scripts/algoliaRecords.json
+packages/storefront/src/app/(main)/news/changelog/page.mdx
+packages/storefront/src/app/(main)/license/license.mdx
+packages/storefront/public/porsche-design-system
+
+# Lib
+packages/shared/src/lib/*
+packages/components-js/projects/jsdom-polyfill/src/lib/*
+packages/components-js/projects/components-wrapper/lib/*
+packages/components-react/projects/react-wrapper/src/lib/*
+packages/components-react/projects/react-ssr-wrapper/src/lib/*
+packages/components-vue/projects/vue-wrapper/src/lib/*
+packages/components-angular/projects/angular-wrapper/src/lib/*
+packages/storefront-old/src/lib/*
+packages/component-meta/src/lib/*
+packages/components-js/projects/partials/src/lib/*
+packages/utilities/projects/utilities/src/scss/lib/*
+packages/tokens/projects/tokens-meta/src/lib/*
+packages/components/projects/stylesheets/lib/
+
+# Meta
+packages/styles/projects/scss/meta/
+packages/styles/projects/tailwindcss/meta/
+packages/styles/projects/vanilla-extract/meta/
+packages/styles/projects/emotion/meta/
+packages/components/projects/stylesheets/meta/
+
+# Agent Skills, ignored for now for testing and review of the skills. Remove once we decided on what skills to keep.
+.claude/
+skills-lock.json

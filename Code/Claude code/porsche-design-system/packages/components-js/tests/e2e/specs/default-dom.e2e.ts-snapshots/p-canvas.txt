@@ -1,0 +1,41 @@
+<div class="root">
+  <header class="header" tabindex="-1">
+    <div class="blur">
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <div class="header__area header__area--start">
+      <p-button hide-label="true" class="hydrated">
+        Open navigation sidebar</p-button
+      >
+      <slot name="header-start"> </slot>
+    </div>
+    <p-crest class="header__crest hydrated"> </p-crest>
+    <p-wordmark class="header__wordmark hydrated"> </p-wordmark>
+    <div class="header__area header__area--end">
+      <slot name="header-end"> </slot>
+    </div>
+  </header>
+  <aside
+    class="sidebar sidebar--start"
+    inert=""
+    aria-label="Navigation sidebar closed"
+    tabindex="-1"
+  >
+    <div class="sidebar__header sidebar__header--start">
+      <p-button hide-label="true" class="hydrated">
+        Open navigation sidebar</p-button
+      >
+    </div>
+    <slot name="sidebar-start"> </slot>
+  </aside>
+  <main class="main">
+    <slot> </slot>
+  </main>
+</div>

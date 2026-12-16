@@ -1,0 +1,302 @@
+[
+  {
+    "chunkShortName": "accordion",
+    "size": 8841,
+    "gzipSize": 3547
+  },
+  {
+    "chunkShortName": "ai-tag",
+    "size": 8189,
+    "gzipSize": 3521
+  },
+  {
+    "chunkShortName": "banner",
+    "size": 11044,
+    "gzipSize": 4516
+  },
+  {
+    "chunkShortName": "button",
+    "size": 9289,
+    "gzipSize": 3812
+  },
+  {
+    "chunkShortName": "button-pure",
+    "size": 10994,
+    "gzipSize": 4335
+  },
+  {
+    "chunkShortName": "button-tile",
+    "size": 9850,
+    "gzipSize": 3959
+  },
+  {
+    "chunkShortName": "canvas",
+    "size": 14637,
+    "gzipSize": 4859
+  },
+  {
+    "chunkShortName": "carousel",
+    "size": 56221,
+    "gzipSize": 21966
+  },
+  {
+    "chunkShortName": "checkbox",
+    "size": 14226,
+    "gzipSize": 5377
+  },
+  {
+    "chunkShortName": "crest",
+    "size": 3870,
+    "gzipSize": 1891
+  },
+  {
+    "chunkShortName": "display",
+    "size": 4782,
+    "gzipSize": 2087
+  },
+  {
+    "chunkShortName": "divider",
+    "size": 2860,
+    "gzipSize": 1338
+  },
+  {
+    "chunkShortName": "drilldown",
+    "size": 20794,
+    "gzipSize": 6528
+  },
+  {
+    "chunkShortName": "fieldset",
+    "size": 6599,
+    "gzipSize": 2760
+  },
+  {
+    "chunkShortName": "flag",
+    "size": 6421,
+    "gzipSize": 3137
+  },
+  {
+    "chunkShortName": "flyout",
+    "size": 13205,
+    "gzipSize": 5183
+  },
+  {
+    "chunkShortName": "heading",
+    "size": 6119,
+    "gzipSize": 2437
+  },
+  {
+    "chunkShortName": "icon",
+    "size": 16251,
+    "gzipSize": 6413
+  },
+  {
+    "chunkShortName": "inline-notification",
+    "size": 7680,
+    "gzipSize": 3161
+  },
+  {
+    "chunkShortName": "input-date",
+    "size": 14795,
+    "gzipSize": 5538
+  },
+  {
+    "chunkShortName": "input-email",
+    "size": 14602,
+    "gzipSize": 5418
+  },
+  {
+    "chunkShortName": "input-month",
+    "size": 14850,
+    "gzipSize": 5560
+  },
+  {
+    "chunkShortName": "input-number",
+    "size": 15241,
+    "gzipSize": 5629
+  },
+  {
+    "chunkShortName": "input-password",
+    "size": 14824,
+    "gzipSize": 5499
+  },
+  {
+    "chunkShortName": "input-search",
+    "size": 15173,
+    "gzipSize": 5632
+  },
+  {
+    "chunkShortName": "input-tel",
+    "size": 14532,
+    "gzipSize": 5401
+  },
+  {
+    "chunkShortName": "input-text",
+    "size": 15511,
+    "gzipSize": 5668
+  },
+  {
+    "chunkShortName": "input-time",
+    "size": 14794,
+    "gzipSize": 5543
+  },
+  {
+    "chunkShortName": "input-url",
+    "size": 14534,
+    "gzipSize": 5403
+  },
+  {
+    "chunkShortName": "input-week",
+    "size": 14846,
+    "gzipSize": 5560
+  },
+  {
+    "chunkShortName": "link",
+    "size": 7519,
+    "gzipSize": 3236
+  },
+  {
+    "chunkShortName": "link-pure",
+    "size": 9186,
+    "gzipSize": 3700
+  },
+  {
+    "chunkShortName": "link-tile",
+    "size": 9550,
+    "gzipSize": 3870
+  },
+  {
+    "chunkShortName": "link-tile-product",
+    "size": 8368,
+    "gzipSize": 3580
+  },
+  {
+    "chunkShortName": "main",
+    "size": 81998,
+    "gzipSize": 25626
+  },
+  {
+    "chunkShortName": "modal",
+    "size": 12645,
+    "gzipSize": 5019
+  },
+  {
+    "chunkShortName": "model-signature",
+    "size": 4238,
+    "gzipSize": 1926
+  },
+  {
+    "chunkShortName": "multi-select",
+    "size": 48801,
+    "gzipSize": 17291
+  },
+  {
+    "chunkShortName": "optgroup",
+    "size": 4036,
+    "gzipSize": 1930
+  },
+  {
+    "chunkShortName": "pagination",
+    "size": 7774,
+    "gzipSize": 3295
+  },
+  {
+    "chunkShortName": "pin-code",
+    "size": 14385,
+    "gzipSize": 5588
+  },
+  {
+    "chunkShortName": "popover",
+    "size": 26400,
+    "gzipSize": 10256
+  },
+  {
+    "chunkShortName": "radio-group",
+    "size": 18116,
+    "gzipSize": 6689
+  },
+  {
+    "chunkShortName": "scroller",
+    "size": 7986,
+    "gzipSize": 3426
+  },
+  {
+    "chunkShortName": "segmented-control",
+    "size": 16343,
+    "gzipSize": 6172
+  },
+  {
+    "chunkShortName": "select",
+    "size": 47376,
+    "gzipSize": 16766
+  },
+  {
+    "chunkShortName": "sheet",
+    "size": 11210,
+    "gzipSize": 4521
+  },
+  {
+    "chunkShortName": "spinner",
+    "size": 5945,
+    "gzipSize": 2490
+  },
+  {
+    "chunkShortName": "stepper-horizontal",
+    "size": 11846,
+    "gzipSize": 4895
+  },
+  {
+    "chunkShortName": "switch",
+    "size": 7236,
+    "gzipSize": 3088
+  },
+  {
+    "chunkShortName": "table",
+    "size": 10422,
+    "gzipSize": 4101
+  },
+  {
+    "chunkShortName": "tabs",
+    "size": 5499,
+    "gzipSize": 2389
+  },
+  {
+    "chunkShortName": "tabs-bar",
+    "size": 10563,
+    "gzipSize": 4242
+  },
+  {
+    "chunkShortName": "tag",
+    "size": 6441,
+    "gzipSize": 2486
+  },
+  {
+    "chunkShortName": "tag-dismissible",
+    "size": 4919,
+    "gzipSize": 2279
+  },
+  {
+    "chunkShortName": "text",
+    "size": 6004,
+    "gzipSize": 2403
+  },
+  {
+    "chunkShortName": "text-list",
+    "size": 4142,
+    "gzipSize": 1975
+  },
+  {
+    "chunkShortName": "textarea",
+    "size": 13384,
+    "gzipSize": 5016
+  },
+  {
+    "chunkShortName": "toast",
+    "size": 9463,
+    "gzipSize": 4018
+  },
+  {
+    "chunkShortName": "wordmark",
+    "size": 4540,
+    "gzipSize": 2244
+  }
+]

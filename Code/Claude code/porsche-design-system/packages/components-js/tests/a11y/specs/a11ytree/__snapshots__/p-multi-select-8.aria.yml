@@ -1,0 +1,11 @@
+- text: Opened with no results
+- combobox "Opened with no results" [expanded]
+- text: Filter options
+- searchbox "Filter options"
+- button "Clear field"
+- status
+- alert
+- status
+- listbox "Opened with no results":
+  - option "No results found"
+- alert

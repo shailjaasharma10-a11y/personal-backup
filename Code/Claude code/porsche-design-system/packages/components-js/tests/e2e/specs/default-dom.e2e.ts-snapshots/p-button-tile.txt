@@ -1,0 +1,11 @@
+<div class="root">
+  <slot name="header"> </slot>
+  <div class="media">
+    <slot> </slot>
+  </div>
+  <div class="footer">
+    <p>value</p>
+    <slot name="footer"> </slot>
+    <p-button class="link-or-button hydrated"> value</p-button>
+  </div>
+</div>

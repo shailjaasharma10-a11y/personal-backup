@@ -1,0 +1,198 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignoreUnknown": false,
+    "includes": [
+      "**",
+      "!package-lock.json",
+      "!**/*.snap",
+      "!packages/components/src/components.d.ts",
+      "!packages/components/src/styles/colors.ts",
+      "!packages/components/src/types/aria-types.d.ts",
+      "!packages/components-js/tests/unit/results/stats-raw.json",
+      "!packages/components-react/projects/nextjs/routes.ts",
+      "!packages/storefront/**/*.css"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "useEditorconfig": true,
+    "formatWithErrors": false,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineEnding": "lf",
+    "lineWidth": 120,
+    "attributePosition": "auto",
+    "bracketSpacing": true
+  },
+  "assist": { "actions": { "source": { "organizeImports": "on" } } },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "a11y": {
+        "useKeyWithClickEvents": "off",
+        "useAnchorContent": "off",
+        "useAriaPropsForRole": "off",
+        "useSemanticElements": "off",
+        "useFocusableInteractive": "off",
+        "noNoninteractiveTabindex": "off",
+        "noLabelWithoutControl": "off"
+      },
+      "complexity": {
+        "noExcessiveCognitiveComplexity": "off",
+        "useSimplifiedLogicExpression": "off"
+      },
+      "correctness": {
+        "useJsxKeyInIterable": "off",
+        "useImportExtensions": "off",
+        "noUndeclaredDependencies": "off",
+        "noUnusedImports": "off",
+        "noNodejsModules": "off",
+        "noUndeclaredVariables": "off"
+      },
+      "performance": {
+        "noAccumulatingSpread": "off",
+        "useTopLevelRegex": "off",
+        "noReExportAll": "off",
+        "noBarrelFile": "off",
+        "noNamespaceImport": "off"
+      },
+      "style": {
+        "useBlockStatements": "off",
+        "noInferrableTypes": "off",
+        "useNamingConvention": "off",
+        "noDefaultExport": "off",
+        "useDefaultSwitchClause": "off",
+        "useFilenamingConvention": "off",
+        "useArrayLiterals": "off"
+      },
+      "suspicious": {
+        "noConsole": { "level": "error", "options": { "allow": ["warn", "error"] } },
+        "noAssignInExpressions": "off",
+        "noArrayIndexKey": "off",
+        "noMisplacedAssertion": "off",
+        "noReactSpecificProps": "off",
+        "noEvolvingTypes": "off",
+        "noSkippedTests": "off",
+        "noExplicitAny": "off"
+      }
+    },
+    "includes": [
+      "**",
+      "!**/assets/**/*",
+      "!**/component-meta/**/*",
+      "!**/components/scripts/**/*",
+      "!**/components-angular/**/*",
+      "!**/components-js/**/*",
+      "!**/components-react/**/*",
+      "!**/components-vue/**/*",
+      "!**/shared/**/*",
+      "!**/storefront-old/**/*",
+      "!**/utilities/**/*",
+      "!**/*.svg",
+      "!packages/components/src/index.html",
+      "!packages/components/src/debug.html"
+    ]
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "html": {
+    "formatter": {
+      "enabled": true
+    },
+    "linter": {
+      "enabled": true
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "jsxQuoteStyle": "double",
+      "quoteProperties": "asNeeded",
+      "trailingCommas": "es5",
+      "semicolons": "always",
+      "arrowParentheses": "always",
+      "bracketSameLine": false,
+      "quoteStyle": "single",
+      "attributePosition": "auto",
+      "bracketSpacing": true
+    },
+    "parser": {
+      "unsafeParameterDecoratorsEnabled": true
+    }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "packages/components/src/**/*.{js,ts,tsx}",
+        "!packages/components/src/**/*.spec.ts",
+        "!packages/components/src/**/*.spec.tsx"
+      ],
+      "plugins": ["./packages/components/biome-plugins/use-ref-instead-of-var.grit"]
+    },
+    {
+      "includes": ["**/*.css", "**/*.scss"],
+      "javascript": {
+        "formatter": {
+          "quoteStyle": "double"
+        }
+      }
+    },
+    {
+      "includes": [
+        "**/scripts/**/*",
+        "**/bin/**/*",
+        "packages/components-js/projects/components-manager-cli/**/*",
+        "**/rollup*",
+        "**/webpack*",
+        "**/build*"
+      ],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noConsole": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/tests/**/*", "**/*.spec.*", "**/*.e2e.*", "**/*.a11y.*", "**/*.vrt.*", "**/*.smoke.*"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "useLiteralKeys": "off",
+            "noForEach": "off"
+          },
+          "performance": {
+            "noDynamicNamespaceImportAccess": "off"
+          },
+          "suspicious": {
+            "noConsole": "off",
+            "noEmptyBlockStatements": "off"
+          },
+          "correctness": {
+            "noUnusedVariables": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.svelte", "**/*.astro", "**/*.vue"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useConst": "off",
+            "useImportType": "off"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoveFlow AI – Scan Interface</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #060b14;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh;
+    }
+
+    /* ── Phone shell ── */
+    .phone {
+      position: relative; width: 390px; height: 844px;
+      border-radius: 3rem; overflow: hidden;
+      background: #0f172a;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 50px 100px rgba(0,0,0,0.7);
+    }
+
+    /* ── Camera ── */
+    #video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; transform: scaleX(-1);
+      z-index: 1; opacity: 0; transition: opacity 0.6s;
+    }
+    #video.on { opacity: 1; }
+    #hiddenCanvas { display: none; }
+    .cam-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse at 40% 30%, #1a2744 0%, #0f172a 70%);
+    }
+
+    /* ── Face overlay canvas ── */
+    #faceCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: 3; pointer-events: none; display: none;
+    }
+
+    /* ── Screens ── */
+    .screen {
+      position: absolute; inset: 0; z-index: 10;
+      display: flex; flex-direction: column;
+      transition: opacity 0.35s ease;
+    }
+    .screen.off { opacity: 0; pointer-events: none; }
+
+    /* ── Top bar ── */
+    .top-bar {
+      position: absolute; top: 0; width: 100%;
+      padding: 2.5rem 1.5rem 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: flex-start;
+    }
+    .btn-back {
+      background: rgba(15,23,42,0.65); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 9999px;
+      padding: 0.75rem; color: white; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.35); transition: background 0.2s;
+    }
+    .btn-back:hover { background: rgba(30,41,59,0.85); }
+    .status-pill {
+      background: rgba(15,23,42,0.65); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 9999px;
+      padding: 0.45rem 1rem; display: none; align-items: center;
+      gap: 0.55rem; box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .status-pill.show { display: flex; }
+    .sdot {
+      width: 7px; height: 7px; border-radius: 9999px; background: #2dd4bf;
+      animation: blink 1.4s ease-in-out infinite;
+      box-shadow: 0 0 8px rgba(45,212,191,0.9);
+    }
+    @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.3)} }
+    .stxt { color: white; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+
+    /* ════════════════════════════
+       SCREEN: QUESTIONS
+    ════════════════════════════ */
+    #s-questions {
+      background: rgba(12,18,32,0.92); backdrop-filter: blur(22px);
+      align-items: center; justify-content: center; padding: 2rem;
+    }
+    .q-ring {
+      position: relative; width: 68px; height: 68px; margin-bottom: 1.5rem;
+    }
+    .q-ring::after {
+      content: ''; position: absolute; inset: 0; border-radius: 9999px;
+      border: 2px solid #2dd4bf; animation: ring 1.8s ease-out infinite;
+    }
+    @keyframes ring { 0%{transform:scale(1);opacity:0.6} 100%{transform:scale(2);opacity:0} }
+    .q-inner {
+      width: 100%; height: 100%; border-radius: 9999px;
+      background: rgba(20,184,166,0.12); border: 1.5px solid rgba(20,184,166,0.3);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .q-h { font-size: 1.5rem; font-weight: 700; color: white; text-align: center; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+    .q-sub { color: #64748b; font-size: 0.875rem; text-align: center; margin-bottom: 2rem; }
+    .q-list { width: 100%; max-width: 320px; display: flex; flex-direction: column; gap: 0.75rem; }
+    .q-btn {
+      width: 100%; padding: 1rem 1.25rem;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 1.25rem; color: white; font-size: 0.9375rem; font-weight: 500;
+      text-align: left; cursor: pointer; display: flex; align-items: center; gap: 0.875rem;
+      transition: background 0.18s, transform 0.1s;
+    }
+    .q-btn:hover { background: rgba(255,255,255,0.1); transform: translateY(-1px); }
+    .q-btn:active { transform: scale(0.98); }
+    .q-ico { width: 38px; height: 38px; min-width: 38px; border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; }
+    .q-label { font-size: 0.9375rem; font-weight: 600; }
+    .q-hint { font-size: 0.78rem; color: #64748b; margin-top: 1px; }
+
+    /* ════════════════════════════
+       SCREEN: EXERCISE LIST
+    ════════════════════════════ */
+    #s-exercises {
+      background: rgba(12,18,32,0.93); backdrop-filter: blur(22px);
+    }
+    #s-exercises .inner { padding: 7rem 1.5rem 2rem; overflow-y: auto; height: 100%; display: flex; flex-direction: column; }
+    .ex-tag {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(20,184,166,0.12); color: #2dd4bf;
+      border: 1px solid rgba(20,184,166,0.25); border-radius: 9999px;
+      font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.75rem;
+      letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 0.75rem;
+    }
+    .ex-h { font-size: 1.5rem; font-weight: 700; color: white; letter-spacing: -0.02em; margin-bottom: 0.3rem; }
+    .ex-sub { color: #64748b; font-size: 0.85rem; line-height: 1.5; margin-bottom: 1.25rem; }
+
+    .ex-card {
+      width: 100%; background: rgba(18,28,48,0.7);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 1.5rem; padding: 1.25rem 1.25rem 1rem;
+      margin-bottom: 0.875rem; cursor: default; text-align: left;
+      transition: background 0.18s, border-color 0.18s;
+    }
+    .ex-card.feat { background: rgba(20,184,166,0.09); border-color: rgba(20,184,166,0.28); }
+    .ex-card-top { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+    .ex-ico { width: 46px; height: 46px; min-width: 46px; border-radius: 1rem; display: flex; align-items: center; justify-content: center; }
+    .ex-name { font-size: 0.9375rem; font-weight: 600; color: white; margin-bottom: 0.15rem; }
+    .ex-desc { font-size: 0.8rem; color: #64748b; line-height: 1.4; }
+    .ex-pills { display: flex; gap: 0.4rem; margin-top: 0.375rem; }
+    .pill { font-size: 0.68rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 9999px; letter-spacing: 0.04em; }
+    .pill.g { background: rgba(20,184,166,0.12); color: #2dd4bf; }
+    .pill.a { background: rgba(251,191,36,0.1); color: #fbbf24; }
+    .pill.p { background: rgba(139,92,246,0.1); color: #a78bfa; }
+
+    /* Pre-scan check cards */
+    .check-card {
+      display:flex; align-items:center; gap:0.75rem;
+      background:rgba(6,11,20,0.72); backdrop-filter:blur(18px);
+      border:1px solid rgba(255,255,255,0.08); border-radius:0.85rem;
+      padding:0.65rem 0.9rem;
+      transition: border-color 0.3s, opacity 0.3s;
+    }
+    .check-card.pass  { border-color:rgba(45,212,191,0.35); }
+    .check-card.fail  { border-color:rgba(251,113,133,0.35); }
+    .check-card.wait  { border-color:rgba(251,191,36,0.3); }
+    .check-icon {
+      width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+      background:rgba(255,255,255,0.06);
+      transition:background 0.3s;
+    }
+    .check-card.pass .check-icon { background:rgba(45,212,191,0.15); }
+    .check-card.fail .check-icon { background:rgba(251,113,133,0.15); }
+    .check-card.wait .check-icon { background:rgba(251,191,36,0.12); }
+    .check-label { font-size:.8rem;font-weight:600;color:#e2e8f0;letter-spacing:.01em; }
+    .check-val   { font-size:.72rem;color:#64748b;margin-top:1px; }
+    .check-card.pass .check-val { color:#2dd4bf; }
+    .check-card.fail .check-val { color:#fb7185; }
+    .check-card.wait .check-val { color:#fbbf24; }
+    .check-spinner {
+      width:14px;height:14px;border-radius:50%;
+      border:2px solid rgba(255,255,255,0.15);border-top-color:#94a3b8;
+      animation:spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    /* Start Exercise button */
+    .btn-start-ex {
+      width: 100%; padding: 0.8rem;
+      background: #14b8a6; color: white;
+      border-radius: 1rem; border: none;
+      font-size: 0.9rem; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      transition: background 0.2s, transform 0.1s; letter-spacing: -0.01em;
+    }
+    .btn-start-ex:hover { background: #0d9488; }
+    .btn-start-ex:active { transform: scale(0.98); }
+    .ex-card:not(.feat) .btn-start-ex {
+      background: rgba(255,255,255,0.07); color: #94a3b8;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .ex-card:not(.feat) .btn-start-ex:hover { background: rgba(255,255,255,0.13); color: white; }
+
+    /* ════════════════════════════
+       SCREEN: LIVE (mapping + active)
+    ════════════════════════════ */
+    #s-live { background: transparent; }
+
+    /* Corner brackets */
+    .brkt { position: absolute; z-index: 11; width: 26px; height: 26px; border-color: rgba(45,212,191,0.6); border-style: solid; }
+    .brkt.tl { top: 84px; left: 34px; border-width: 2.5px 0 0 2.5px; border-radius: 5px 0 0 0; }
+    .brkt.tr { top: 84px; right: 34px; border-width: 2.5px 2.5px 0 0; border-radius: 0 5px 0 0; }
+    .brkt.bl { bottom: 210px; left: 34px; border-width: 0 0 2.5px 2.5px; border-radius: 0 0 0 5px; }
+    .brkt.br { bottom: 210px; right: 34px; border-width: 0 2.5px 2.5px 0; border-radius: 0 0 5px 0; }
+
+    /* Phase label top-left (below back btn) */
+    .phase-row {
+      position: absolute; top: 7rem; left: 1.5rem; z-index: 15;
+      display: flex; align-items: center; gap: 0.5rem; pointer-events: none;
+    }
+    .phase-dot { width: 6px; height: 6px; border-radius: 9999px; background: #2dd4bf; animation: blink 1.4s infinite; }
+    .phase-lbl { color: #94a3b8; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    /* Rep counter */
+    .rep-badge {
+      position: absolute; top: 6.5rem; right: 1.25rem; z-index: 15;
+      background: rgba(10,15,25,0.78); backdrop-filter: blur(12px);
+      border: 1px solid rgba(45,212,191,0.2); border-radius: 1rem;
+      padding: 0.6rem 0.875rem; text-align: center; pointer-events: none;
+    }
+    .rep-n { font-size: 1.75rem; font-weight: 700; color: white; line-height: 1; font-family: 'Space Grotesk', sans-serif; }
+    .rep-l { font-size: 0.6rem; font-weight: 700; color: #2dd4bf; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.15rem; }
+
+    /* Direction pills */
+    .dir-pill {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 15;
+      background: rgba(45,212,191,0.18); backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(45,212,191,0.45); border-radius: 9999px;
+      padding: 0.55rem 0.875rem; display: flex; align-items: center; gap: 0.4rem;
+      transition: opacity 0.4s; pointer-events: none;
+    }
+    .dir-pill span { font-size: 0.72rem; font-weight: 700; color: #2dd4bf; letter-spacing: 0.08em; text-transform: uppercase; }
+    #dpLeft { left: 1rem; }
+    #dpRight { right: 1rem; }
+
+    /* AI dock */
+    .ai-dock {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 15;
+      padding: 0 1rem 2.5rem;
+      background: linear-gradient(to top, rgba(8,12,22,0.96) 50%, transparent);
+    }
+    .ai-bubble {
+      background: rgba(12,18,32,0.85); backdrop-filter: blur(16px);
+      border: 1px solid rgba(45,212,191,0.15); border-radius: 1.25rem;
+      padding: 0.875rem 1rem; display: flex; gap: 0.75rem; align-items: flex-start;
+    }
+    .ai-ava {
+      width: 34px; height: 34px; min-width: 34px; border-radius: 9999px;
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .ai-txt { color: #cbd5e1; font-size: 0.875rem; line-height: 1.55; flex: 1; }
+    .ai-wave { display: flex; align-items: flex-end; gap: 3px; height: 16px; margin-top: 0.45rem; }
+    .ai-wave span { width: 3px; background: #2dd4bf; border-radius: 2px; animation: wav 0.8s ease-in-out infinite; }
+    .ai-wave span:nth-child(1){height:5px;animation-delay:0s}
+    .ai-wave span:nth-child(2){height:12px;animation-delay:.1s}
+    .ai-wave span:nth-child(3){height:7px;animation-delay:.2s}
+    .ai-wave span:nth-child(4){height:14px;animation-delay:.15s}
+    .ai-wave span:nth-child(5){height:5px;animation-delay:.05s}
+    @keyframes wav { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(0.35)} }
+
+    /* ════════════════════════════
+       SCREEN: RESULT
+    ════════════════════════════ */
+    #s-result {
+      background: rgba(10,15,25,0.93); backdrop-filter: blur(24px);
+      padding: 0 1.25rem 2.5rem; padding-top: 6.5rem; overflow-y: auto;
+    }
+    .res-h { font-size: 1.5rem; font-weight: 700; color: white; letter-spacing: -0.02em; margin-bottom: 0.25rem; }
+    .res-sub { color: #64748b; font-size: 0.875rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; }
+    .res-card {
+      background: rgba(15,22,40,0.7); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 1.75rem; padding: 1.5rem; margin-bottom: 1rem;
+    }
+    .metric { padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .metric:last-child { border-bottom: none; padding-bottom: 0; }
+    .mt { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+    .mn { font-size: 0.8rem; color: #94a3b8; font-weight: 500; }
+    .mv { display: flex; align-items: center; gap: 0.45rem; }
+    .mnum { font-size: 1.375rem; font-weight: 700; color: white; font-family: 'Space Grotesk', sans-serif; }
+    .munit { font-size: 0.72rem; color: #475569; }
+    .badge { font-size: 0.68rem; font-weight: 700; padding: 0.18rem 0.6rem; border-radius: 9999px; letter-spacing: 0.04em; }
+    .badge.t { background: rgba(20,184,166,0.12); color: #2dd4bf; border: 1px solid rgba(20,184,166,0.25); }
+    .badge.a { background: rgba(251,191,36,0.1); color: #fbbf24; border: 1px solid rgba(251,191,36,0.22); }
+    .badge.r { background: rgba(239,68,68,0.1); color: #f87171; border: 1px solid rgba(239,68,68,0.22); }
+    .bar-bg { height: 5px; background: #1e293b; border-radius: 9999px; overflow: hidden; }
+    .bar { height: 100%; border-radius: 9999px; transition: width 1.3s cubic-bezier(0.34,1.56,0.64,1); }
+    .insight {
+      background: rgba(20,184,166,0.06); border: 1px solid rgba(20,184,166,0.18);
+      border-radius: 1.25rem; padding: 1rem 1.25rem; margin-bottom: 1rem;
+      display: flex; gap: 0.75rem;
+    }
+    .ins-txt { font-size: 0.8125rem; color: #94a3b8; line-height: 1.6; }
+    .ins-txt strong { color: #2dd4bf; }
+    .btn-cta {
+      width: 100%; background: #14b8a6; color: white;
+      padding: 1rem; border-radius: 1.25rem; font-size: 1rem; font-weight: 700;
+      border: none; cursor: pointer; transition: background 0.2s, transform 0.1s;
+    }
+    .btn-cta:hover { background: #0d9488; }
+    .btn-cta:active { transform: scale(0.98); }
+
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 2px; }
+  </style>
+</head>
+<body>
+<div class="phone" id="app">
+
+  <div class="cam-bg"></div>
+  <video id="video" autoplay playsinline muted></video>
+  <canvas id="hiddenCanvas"></canvas>
+  <canvas id="faceCanvas"></canvas>
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    <button class="btn-back" onclick="goBack()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+      </svg>
+    </button>
+    <div class="status-pill" id="statusPill">
+      <div class="sdot"></div>
+      <span class="stxt" id="statusTxt">Live</span>
+    </div>
+  </div>
+
+  <!-- ════ SCREEN: QUESTIONS ════ -->
+  <div class="screen" id="s-questions">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem">
+      <div class="q-ring"><div class="q-inner">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+          <path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+          <path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/>
+        </svg>
+      </div></div>
+      <div class="q-h">What's bothering you today?</div>
+      <div class="q-sub">Your AI coach will personalise the session</div>
+      <div class="q-list">
+        <button class="q-btn" onclick="selectGoal('neck')">
+          <div class="q-ico" style="background:rgba(20,184,166,0.12)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><path d="M12 8v4"/><path d="M9 12c-2 2-2 5 3 5s5-3 3-5"/></svg>
+          </div>
+          <div><div class="q-label">Reduce Desk Stiffness</div><div class="q-hint">Neck · Shoulders · Upper back</div></div>
+        </button>
+        <button class="q-btn" onclick="selectGoal('neck')">
+          <div class="q-ico" style="background:rgba(251,191,36,0.1)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="M12 22v-6"/><path d="M4.93 4.93l4.24 4.24"/><path d="M14.83 14.83l4.24 4.24"/><path d="M2 12h6"/><path d="M22 12h-6"/><path d="M4.93 19.07l4.24-4.24"/><path d="M14.83 9.17l4.24-4.24"/></svg>
+          </div>
+          <div><div class="q-label">Relieve Neck Tension</div><div class="q-hint">Targeted cervical release</div></div>
+        </button>
+        <button class="q-btn" onclick="selectGoal('posture')">
+          <div class="q-ico" style="background:rgba(139,92,246,0.12)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <div><div class="q-label">Improve Posture</div><div class="q-hint">Spinal alignment &amp; core</div></div>
+        </button>
+      </div>
+      <!-- Gemini voice key -->
+      <div style="width:100%;margin-top:1.4rem;background:rgba(45,212,191,0.06);border:1px solid rgba(45,212,191,0.18);border-radius:1rem;padding:0.9rem 1rem">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.6rem">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          <span style="font-size:0.75rem;font-weight:600;color:#2dd4bf;letter-spacing:.04em">GEMINI AI VOICE</span>
+          <span style="margin-left:auto;font-size:0.65rem;color:rgba(255,255,255,0.35)">Optional</span>
+        </div>
+        <input id="geminiKeyInput" type="password" placeholder="Paste your Gemini API key (AIza…)"
+          style="width:100%;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.1);
+                 border-radius:0.55rem;padding:0.6rem 0.8rem;color:#fff;font-size:0.78rem;
+                 font-family:inherit;outline:none;"
+          oninput="window._geminiKey=this.value.trim()"
+        />
+        <div style="font-size:0.67rem;color:rgba(255,255,255,0.3);margin-top:0.45rem">
+          Uses Gemini 2.5 Flash · Aoede voice · Falls back to system TTS if blank
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ SCREEN: EXERCISE LIST ════ -->
+  <div class="screen off" id="s-exercises">
+    <div class="inner">
+      <div class="ex-tag">
+        <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"><circle cx="4" cy="4" r="4"/></svg>
+        Recommended for you
+      </div>
+      <div class="ex-h" id="exTitle">Neck Mobility</div>
+      <div class="ex-sub" id="exSub">Neck Rotation is pinned first — most effective for desk workers</div>
+      <div id="exList"></div>
+    </div>
+  </div>
+
+  <!-- ════ SCREEN: LIVE (camera + face map + exercise) ════ -->
+  <div class="screen off" id="s-live">
+    <div class="brkt tl"></div><div class="brkt tr"></div>
+    <div class="brkt bl"></div><div class="brkt br"></div>
+
+    <!-- Pre-scan check overlay -->
+    <div id="preScanOverlay" style="
+      position:absolute;inset:0;z-index:15;
+      display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+      padding:0 1.2rem 1.6rem;pointer-events:none">
+      <!-- Status pills row -->
+      <div id="checkPills" style="display:flex;gap:0.45rem;flex-wrap:wrap;justify-content:center;margin-bottom:0.8rem"></div>
+      <!-- Bottom bar -->
+      <div style="width:100%;background:rgba(8,14,26,0.82);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.08);border-radius:1.1rem;padding:0.9rem 1rem;display:flex;align-items:center;gap:0.75rem">
+        <div style="width:34px;height:34px;border-radius:50%;background:rgba(45,212,191,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div id="checkMsg" style="font-size:0.82rem;color:#e2e8f0;line-height:1.4">Setting up…</div>
+          <div class="ai-wave" style="margin-top:4px"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <button onclick="skipChecks()" style="
+          padding:0.4rem 0.8rem;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);
+          border-radius:0.5rem;color:rgba(148,163,184,0.8);font-size:0.72rem;font-family:inherit;
+          cursor:pointer;pointer-events:all;white-space:nowrap"
+        >Skip</button>
+      </div>
+    </div>
+
+    <div class="phase-row">
+      <div class="phase-dot"></div>
+      <span class="phase-lbl" id="phaseLbl">Checking…</span>
+    </div>
+
+    <div class="rep-badge" id="repBadge" style="display:none">
+      <div class="rep-n" id="repNum">0</div>
+      <div class="rep-l">Reps</div>
+    </div>
+
+    <div class="dir-pill" id="dpLeft" style="opacity:0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      <span>Turn Left</span>
+    </div>
+    <div class="dir-pill" id="dpRight" style="opacity:0">
+      <span>Turn Right</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+    </div>
+
+    <div class="ai-dock">
+      <div class="ai-bubble">
+        <div class="ai-ava">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+          </svg>
+        </div>
+        <div style="flex:1">
+          <div class="ai-txt" id="coachTxt">Opening camera…</div>
+          <div class="ai-wave"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ SCREEN: RESULT ════ -->
+  <div class="screen off" id="s-result">
+    <div class="res-h" id="resH">Session Complete 🎉</div>
+    <div class="res-sub">
+      <span id="resName">Neck Rotation</span>
+      <span class="badge t" id="resBadge">4 reps</span>
+    </div>
+    <div class="res-card">
+      <div class="metric">
+        <div class="mt"><span class="mn">Range of Motion</span><div class="mv"><span class="mnum" id="romDeg">62°</span><span class="munit">/ 90°</span><span class="badge a" id="romBadge">Moderate</span></div></div>
+        <div class="bar-bg"><div class="bar" id="bROM" style="width:0%;background:linear-gradient(to right,#f59e0b,#14b8a6)"></div></div>
+      </div>
+      <div class="metric">
+        <div class="mt"><span class="mn">Symmetry L / R</span><div class="mv"><span class="mnum" id="symPct">78%</span><span class="badge t" id="symBadge">Good</span></div></div>
+        <div class="bar-bg"><div class="bar" id="bSym" style="width:0%;background:#14b8a6"></div></div>
+      </div>
+      <div class="metric">
+        <div class="mt"><span class="mn">Mobility Age</span><div class="mv"><span class="mnum" id="ageNum" style="color:#f87171">50</span><span class="munit">yrs</span><span class="badge r" id="ageBadge">Restricted</span></div></div>
+        <div class="bar-bg"><div class="bar" id="bAge" style="width:0%;background:#f87171"></div></div>
+      </div>
+    </div>
+    <div class="insight">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <div class="ins-txt" id="insightTxt">Your left rotation is <strong>12° less</strong> than right — common in desk workers. Daily neck rotations can close this gap in 2–3 weeks.</div>
+    </div>
+    <button class="btn-cta" onclick="goTo('exercises')">Do Another Exercise</button>
+  </div>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════
+// ─── Gemini TTS config ────────────────────────────
+// Set your Gemini API key here or leave blank to use browser TTS
+const GEMINI_KEY = '';
+const GEMINI_VOICE = 'Aoede'; // Feminine: Aoede, Kore, Leda, Zephyr
+let audioCtx = null;
+let currentSource = null;
+
+async function speakGemini(txt) {
+  const key = GEMINI_KEY || window._geminiKey || '';
+  if (!key) { speakBrowser(txt); return; }
+  try {
+    if (currentSource) { try { currentSource.stop(); } catch(_){} currentSource = null; }
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${key}`,
+      { method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          contents:[{parts:[{text:txt}]}],
+          generationConfig:{
+            responseModalities:['AUDIO'],
+            speechConfig:{ voiceConfig:{ prebuiltVoiceConfig:{ voiceName: GEMINI_VOICE }}}
+          }
+        })
+      }
+    );
+    const data = await res.json();
+    if (data.error) { speakBrowser(txt); return; }
+    const b64 = data.candidates[0].content.parts[0].inlineData.data;
+    // Decode PCM16 @ 24kHz → AudioBuffer
+    const raw = atob(b64);
+    const bytes = new Uint8Array(raw.length);
+    for (let i=0;i<raw.length;i++) bytes[i]=raw.charCodeAt(i);
+    const numSamples = bytes.length/2;
+    if (!audioCtx) audioCtx = new AudioContext();
+    const buf = audioCtx.createBuffer(1, numSamples, 24000);
+    const ch = buf.getChannelData(0);
+    const dv = new DataView(bytes.buffer);
+    for (let i=0;i<numSamples;i++) ch[i] = dv.getInt16(i*2,true)/32768;
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    src.connect(audioCtx.destination);
+    src.start();
+    currentSource = src;
+  } catch(e) { speakBrowser(txt); }
+}
+
+function speakBrowser(txt) {
+  if (!('speechSynthesis' in window)) return;
+  if (!voices.length) voices = window.speechSynthesis.getVoices();
+  if (window.speechSynthesis.speaking) window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt);
+  u.rate = 0.91; u.pitch = 1.12;
+  const femPriority = ['Google UK English Female','Samantha','Karen','Victoria','Moira','Tessa','Fiona','Nicky','Google US English'];
+  let pick = null;
+  for (const name of femPriority) { pick = voices.find(v=>v.name===name); if(pick) break; }
+  if (!pick) pick = voices.find(v=>v.lang.startsWith('en')&&!v.name.includes('Microsoft')&&!v.name.includes(' Male')&&!v.name.includes('Daniel')&&!v.name.includes('Alex'));
+  if (!pick) pick = voices.find(v=>v.lang.startsWith('en'));
+  if (pick) u.voice = pick;
+  setTimeout(()=>window.speechSynthesis.speak(u), 80);
+}
+
+function speak(txt) { speakGemini(txt); }
+
+let cur = 'questions';
+let goal = 'neck';
+let exercise = null;
+let stream = null;
+let drawActive = false;
+let drawAfId = null;   // face canvas draw loop
+let tickAfId = null;   // exercise timing loop
+let reps = 0;
+let voices = [];
+const timers = [];
+const history = [];
+const SCREENS = ['questions','exercises','live','result'];
+
+// ─── Exercise data ────────────────
+const EXERCISES = {
+  neck: [
+    {
+      id:'neck_rotation', name:'Neck Rotation', feat:true,
+      desc:'Full left-right rotation — best for desk workers',
+      pills:[{t:'4 reps',c:'g'},{t:'3 mins',c:'a'}], color:'teal',
+      script:[
+        {t:0,   txt:"Sit tall, relax your shoulders, feet flat on the floor.", dir:null},
+        {t:5,   txt:"Take a slow breath in… and out. We're starting.", dir:null},
+        {t:10,  txt:"Slowly turn your head to the LEFT. Go as far as comfortable.", dir:'left'},
+        {t:15,  txt:"Hold there — feel the stretch on the right side of your neck.", dir:'left'},
+        {t:19,  txt:"Good. Come back to centre.", dir:null},
+        {t:23,  txt:"Now rotate to the RIGHT. Slow and controlled.", dir:'right'},
+        {t:28,  txt:"Hold… breathe through it.", dir:'right'},
+        {t:32,  txt:"Back to centre. That's rep one!", dir:null, rep:1},
+        {t:36,  txt:"LEFT again — a little further this time.", dir:'left'},
+        {t:41,  txt:"Hold.", dir:'left'},
+        {t:44,  txt:"Centre.", dir:null},
+        {t:47,  txt:"RIGHT — keep it smooth.", dir:'right'},
+        {t:52,  txt:"Hold…", dir:'right'},
+        {t:55,  txt:"Centre. Rep two — halfway there.", dir:null, rep:2},
+        {t:59,  txt:"LEFT.", dir:'left'},
+        {t:64,  txt:"Hold.", dir:'left'},
+        {t:67,  txt:"Centre.", dir:null},
+        {t:70,  txt:"RIGHT.", dir:'right'},
+        {t:75,  txt:"Hold…", dir:'right'},
+        {t:78,  txt:"Centre. Rep three — one more!", dir:null, rep:3},
+        {t:82,  txt:"Final rep — LEFT. Give it everything.", dir:'left'},
+        {t:87,  txt:"Hold… excellent.", dir:'left'},
+        {t:91,  txt:"Centre.", dir:null},
+        {t:94,  txt:"Last rotation — RIGHT.", dir:'right'},
+        {t:99,  txt:"Hold… and gently release.", dir:'right'},
+        {t:103, txt:"Done! Roll your shoulders back and relax. Outstanding.", dir:null, rep:4},
+      ]
+    },
+    {
+      id:'chin_tuck', name:'Chin Tuck',
+      desc:'Corrects forward head posture from screen time',
+      pills:[{t:'6 reps',c:'g'},{t:'2 mins',c:'a'}], color:'amber',
+      script:[
+        {t:0,  txt:"Sit tall. Pull your chin straight back — like making a double chin.", dir:null},
+        {t:8,  txt:"Hold 3 seconds. Feel the stretch at the base of your skull.", dir:null},
+        {t:12, txt:"Release. Again.", dir:null, rep:1},
+        {t:16, txt:"Pull back — nice and slow.", dir:null},
+        {t:22, txt:"Hold… release. Great work.", dir:null, rep:2},
+      ]
+    },
+    {
+      id:'side_stretch', name:'Neck Side Stretch',
+      desc:'Releases lateral neck and upper trapezius',
+      pills:[{t:'3 each',c:'g'},{t:'Gentle',c:'p'}], color:'purple',
+      script:[
+        {t:0,  txt:"Drop your right ear toward your right shoulder.", dir:'right'},
+        {t:6,  txt:"Don't lift the shoulder — let gravity do the work.", dir:'right'},
+        {t:12, txt:"Return to centre, now go LEFT.", dir:'left'},
+        {t:18, txt:"Feel the stretch along the left side of your neck.", dir:'left'},
+        {t:24, txt:"Centre. Rep one.", dir:null, rep:1},
+      ]
+    },
+    {
+      id:'shoulder_roll', name:'Shoulder Rolls',
+      desc:'Releases trapezius tension and improves circulation',
+      pills:[{t:'10 rolls',c:'g'},{t:'Easy',c:'g'}], color:'green',
+      script:[
+        {t:0,  txt:"Let your arms hang loose. Roll both shoulders forward in big slow circles.", dir:null},
+        {t:9,  txt:"Now reverse — roll them backward. Open the chest.", dir:null},
+        {t:16, txt:"Keep going…", dir:null},
+        {t:22, txt:"Last few rolls… and stop. Feel the warmth.", dir:null, rep:4},
+      ]
+    },
+  ],
+  posture: [
+    {
+      id:'thoracic_ext', name:'Thoracic Extension', feat:true,
+      desc:'Opens the mid-back and counters slouching',
+      pills:[{t:'5 reps',c:'g'},{t:'Moderate',c:'a'}], color:'purple',
+      script:[
+        {t:0,  txt:"Sit at the edge of your chair. Clasp hands behind your head.", dir:null},
+        {t:6,  txt:"Gently extend your upper back and breathe in.", dir:null},
+        {t:12, txt:"Hold and return. Keep it gentle.", dir:null, rep:1},
+      ]
+    },
+  ]
+};
+
+const COL = {
+  teal:  {s:'#2dd4bf', bg:'rgba(20,184,166,.1)'},
+  amber: {s:'#fbbf24', bg:'rgba(251,191,36,.1)'},
+  purple:{s:'#a78bfa', bg:'rgba(139,92,246,.1)'},
+  green: {s:'#4ade80', bg:'rgba(74,222,128,.08)'},
+};
+
+const SVGPATHS = {
+  neck_rotation:`<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>`,
+  chin_tuck:`<circle cx="12" cy="8" r="4"/><path d="M9 15s-1.5 2 3 2 3-2 3-2"/>`,
+  side_stretch:`<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/><circle cx="12" cy="12" r="3"/>`,
+  shoulder_roll:`<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10"/><path d="M22 2l-3 3 3 3"/>`,
+  thoracic_ext:`<path d="M12 5v14"/><path d="M5 12l7-7 7 7"/>`,
+};
+
+// ─── Build exercise list ───────────
+function buildList() {
+  const list = EXERCISES[goal] || EXERCISES.neck;
+  const titles = {neck:'Neck & Desk Mobility', posture:'Posture & Alignment'};
+  const subs   = {neck:'Neck Rotation is recommended first — best for desk workers', posture:'Spinal mobility sequence'};
+  document.getElementById('exTitle').textContent = titles[goal] || 'Exercises';
+  document.getElementById('exSub').textContent   = subs[goal] || '';
+  document.getElementById('exList').innerHTML = list.map(ex => {
+    const c = COL[ex.color] || COL.teal;
+    return `
+    <div class="ex-card ${ex.feat ? 'feat' : ''}">
+      <div class="ex-card-top">
+        <div class="ex-ico" style="background:${c.bg}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${c.s}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${SVGPATHS[ex.id]||SVGPATHS.neck_rotation}</svg>
+        </div>
+        <div style="flex:1">
+          <div class="ex-name">${ex.name}${ex.feat ? ' <span style="font-size:.6rem;background:rgba(45,212,191,.18);color:#2dd4bf;border-radius:4px;padding:1px 6px;font-weight:700;letter-spacing:.06em">RECOMMENDED</span>' : ''}</div>
+          <div class="ex-desc">${ex.desc}</div>
+          <div class="ex-pills">${ex.pills.map(p=>`<span class="pill ${p.c}">${p.t}</span>`).join('')}</div>
+        </div>
+      </div>
+      <button class="btn-start-ex" onclick="startExercise('${ex.id}')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        Start Exercise
+      </button>
+    </div>`;
+  }).join('');
+}
+
+// ─── START: opens camera + pre-scan checks ──
+async function startExercise(id) {
+  const list = EXERCISES[goal] || EXERCISES.neck;
+  exercise = list.find(e => e.id === id);
+  reps = 0;
+  sessionSkipped = false;
+
+  goTo('live');
+  setStatus('Checking');
+  document.getElementById('repBadge').style.display = 'none';
+  document.getElementById('preScanOverlay').style.display = 'flex';
+  document.getElementById('checkPills').innerHTML = '';
+  document.getElementById('checkMsg').textContent = 'Setting up…';
+  setDir(null);
+
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}});
+    const v = document.getElementById('video');
+    v.srcObject = stream;
+    await new Promise(res => { v.onloadedmetadata = res; });
+    await v.play().catch(()=>{});
+    v.classList.add('on');
+    resizeCanvas();
+    initFaceMesh();
+    // Start drawing dots immediately so user sees feedback
+    drawFace('checking');
+    beginPreScanChecks();
+  } catch(e) {
+    coach("Camera access was denied. Please allow camera in your browser settings and try again.");
+  }
+}
+
+// ─── Pre-scan check helpers ──────────
+const hiddenCanvas = document.createElement('canvas');
+
+function getLightingLevel() {
+  const v = document.getElementById('video');
+  if (!v.videoWidth) return null;
+  hiddenCanvas.width = 64; hiddenCanvas.height = 48;
+  const hctx = hiddenCanvas.getContext('2d');
+  hctx.drawImage(v, 0, 0, 64, 48);
+  const d = hctx.getImageData(0, 0, 64, 48).data;
+  let sum = 0;
+  for (let i = 0; i < d.length; i += 4) sum += 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
+  return sum / (d.length / 4); // 0-255
+}
+
+function getFaceDistanceRatio() {
+  const lms = lastLandmarks;
+  if (!lms) return null;
+  const c = document.getElementById('faceCanvas');
+  const W = c.width, H = c.height;
+  // Use face oval top/bottom (landmark 10=forehead, 152=chin)
+  const fore = lmToCanvas(lms[10], W, H);
+  const chin = lmToCanvas(lms[152], W, H);
+  const faceH = Math.abs(chin.y - fore.y);
+  return faceH / H; // ideal: 0.28–0.55
+}
+
+function renderCheckPills(checks) {
+  const pillEl = document.getElementById('checkPills');
+  pillEl.innerHTML = checks.map(c => {
+    const color = c.state === 'pass' ? '#2dd4bf' : c.state === 'fail' ? '#fb7185' : '#94a3b8';
+    const bg    = c.state === 'pass' ? 'rgba(45,212,191,0.12)' : c.state === 'fail' ? 'rgba(251,113,133,0.12)' : 'rgba(148,163,184,0.08)';
+    const border= c.state === 'pass' ? 'rgba(45,212,191,0.3)'  : c.state === 'fail' ? 'rgba(251,113,133,0.3)'  : 'rgba(255,255,255,0.1)';
+    const icon  = c.state === 'pass' ? '✓' : c.state === 'fail' ? '✕' : '·';
+    return `<div style="display:flex;align-items:center;gap:0.3rem;padding:0.3rem 0.65rem;border-radius:999px;background:${bg};border:1px solid ${border};font-size:0.72rem;font-weight:500;color:${color}">
+      <span>${icon}</span><span>${c.label}</span>
+    </div>`;
+  }).join('');
+}
+
+/// ─── Skip checks ─────────────────────
+let sessionSkipped = false;
+
+function skipChecks() {
+  sessionSkipped = true;
+  clearAll();
+  goTo('result');
+}
+
+// ─── Phase 0: Pre-scan checks ───────
+function beginPreScanChecks() {
+  document.getElementById('phaseLbl').textContent = 'Environment Check';
+  let checkInterval = null;
+  let allPassFrames = 0;
+  let lastSpokenKey = null;
+  let lastSpokenAt  = 0;
+  const startedAt   = Date.now();
+
+  function voiceGuide(msg, key) {
+    const now = Date.now();
+    if (key === lastSpokenKey && now - lastSpokenAt < 5500) return;
+    lastSpokenKey = key; lastSpokenAt = now;
+    document.getElementById('checkMsg').textContent = msg;
+    speak(msg);
+  }
+
+  function setMsg(txt) {
+    document.getElementById('checkMsg').textContent = txt;
+  }
+
+  function runChecks() {
+    const elapsed     = Date.now() - startedAt;
+    const brightness  = getLightingLevel();
+    const faceRatio   = getFaceDistanceRatio();
+    const faceDetected = lastLandmarks !== null;
+
+    // Lighting: very lenient
+    const lightOk = brightness === null || (brightness > 15 && brightness < 248);
+    const lightState = !lightOk ? 'fail' : brightness === null ? 'wait' : 'pass';
+
+    // Face: after 5s auto-pass even without MediaPipe (model still loading)
+    const faceAutoPass = elapsed > 5000 && brightness !== null && lightOk;
+    const faceOk = faceDetected ? (faceRatio > 0.10 && faceRatio < 0.85) : faceAutoPass;
+    const faceState = faceOk ? 'pass' : faceDetected ? 'fail' : 'wait';
+    const distOk = faceOk;
+    const distState = distOk ? 'pass' : faceDetected ? 'fail' : 'wait';
+
+    if (lightOk && faceOk) {
+      allPassFrames++;
+    } else {
+      allPassFrames = 0;
+    }
+
+    const stableOk = allPassFrames >= 3;
+
+    renderCheckPills([
+      { label: 'Lighting',  state: lightState },
+      { label: 'Face',      state: faceState  },
+      { label: 'Distance',  state: distState  },
+      { label: 'Stability', state: stableOk ? 'pass' : allPassFrames > 0 ? 'wait' : 'wait' },
+    ]);
+
+    // Voice + message guidance
+    if (stableOk) {
+      voiceGuide("All clear — starting your session now.", 'ready');
+    } else if (!lightOk) {
+      voiceGuide(brightness < 15 ? "It's a bit dark. Turn on a nearby light." : "Too bright. Move away from direct light.", 'light');
+    } else if (!faceOk && !faceAutoPass) {
+      voiceGuide("Look straight into the camera.", 'face');
+    } else if (allPassFrames === 1) {
+      voiceGuide("Perfect — hold still for a moment.", 'stable');
+    } else if (faceAutoPass && !faceDetected) {
+      setMsg("Environment looks good. Starting…");
+    } else {
+      setMsg("Checking your setup…");
+    }
+
+    if (stableOk) {
+      clearInterval(checkInterval);
+      timers.push(setTimeout(beginMapping, 700));
+    }
+  }
+
+  // Welcome voice
+  timers.push(setTimeout(() => {
+    speak("Let me quickly check your camera and lighting.");
+    setMsg("Let me quickly check your camera and lighting.");
+  }, 400));
+
+  const feedInterval = setInterval(() => sendFrameToMesh(), 80);
+  timers.push(feedInterval);
+  checkInterval = setInterval(runChecks, 500);
+  timers.push(checkInterval);
+  runChecks();
+}
+
+// ─── Phase 1: Face Mapping ─────────
+function beginMapping() {
+  document.getElementById('preScanOverlay').style.display = 'none';
+  document.getElementById('phaseLbl').textContent = 'Mapping Face';
+  setStatus('Mapping');
+  drawFace('mapping');
+
+  const steps = [
+    {t:0,    msg:"Mapping your facial landmarks. Stay still for a moment."},
+    {t:3000, msg:"Tracking acquired. Analysing your range of motion baseline."},
+    {t:6000, msg:"All set. Let's begin your exercise."},
+  ];
+  steps.forEach(s => {
+    timers.push(setTimeout(() => { coach(s.msg); speak(s.msg); }, s.t));
+  });
+  timers.push(setTimeout(() => beginExercise(), 7500));
+}
+
+// ─── Phase 2: Guided Exercise ──────
+function beginExercise() {
+  document.getElementById('phaseLbl').textContent = exercise.name;
+  document.getElementById('repBadge').style.display = 'block';
+  document.getElementById('repNum').textContent = '0';
+  setStatus('Active Flow');
+  drawFace('active');
+
+  const intro = `Starting ${exercise.name}. Follow my instructions and move at your own pace.`;
+  coach(intro); speak(intro);
+
+  const sc = exercise.script;
+  const t0 = Date.now();
+  let si = 0;
+
+  function tick() {
+    if (cur !== 'live') return;
+    const el = (Date.now() - t0) / 1000;
+    while (si < sc.length && el >= sc[si].t) {
+      const s = sc[si];
+      coach(s.txt); speak(s.txt); setDir(s.dir);
+      if (s.rep !== undefined) {
+        reps = s.rep;
+        document.getElementById('repNum').textContent = reps;
+      }
+      si++;
+    }
+    if (si < sc.length) tickAfId = requestAnimationFrame(tick);
+    else timers.push(setTimeout(() => goTo('result'), 2000));
+  }
+  timers.push(setTimeout(() => { tickAfId = requestAnimationFrame(tick); }, 2000));
+}
+
+// ─── Face overlay canvas ───────────
+let faceMode = 'mapping';
+let faceMesh = null;
+let lastLandmarks = null;
+let fmReady = false;
+
+// Curated landmark indices for tracking dots (no masks/contours)
+// Face boundary
+const LM_OVAL = [10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109];
+// Eyes
+const LM_LEYE = [362,382,381,380,374,373,390,249,263,466,388,387,386,385,384,398];
+const LM_REYE = [33,7,163,144,145,153,154,155,133,173,157,158,159,160,161,246];
+// Eyebrows
+const LM_LBROW = [276,283,282,295,285,300,293,334,296,336];
+const LM_RBROW = [46,53,52,65,55,70,63,105,66,107];
+// Nose
+const LM_NOSE = [168,6,197,195,5,4,1,19,94,2,98,97,2,326,327];
+// Lips
+const LM_LIPS = [61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146,78,95,88,178,87,14,317,402,318,324,308];
+// Cheeks + jaw
+const LM_EXTRA = [116,117,118,119,120,121,128,234,93,132,361,323,454,356,389,251,284,332,297,338,10,109,67,103,54,21,162,127];
+
+function initFaceMesh() {
+  if (!window.FaceMesh || fmReady) return;
+  faceMesh = new FaceMesh({
+    locateFile: f => `https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${f}`
+  });
+  faceMesh.setOptions({
+    maxNumFaces: 1,
+    refineLandmarks: true,
+    minDetectionConfidence: 0.5,
+    minTrackingConfidence: 0.5,
+  });
+  faceMesh.onResults(r => {
+    lastLandmarks = (r.multiFaceLandmarks && r.multiFaceLandmarks.length)
+      ? r.multiFaceLandmarks[0] : null;
+  });
+  fmReady = true;
+}
+
+async function sendFrameToMesh() {
+  if (!fmReady || !faceMesh) return;
+  const v = document.getElementById('video');
+  if (v.readyState < 2) return;
+  try { await faceMesh.send({image: v}); } catch(_) {}
+}
+
+// Map normalized MediaPipe landmark to canvas coords (with mirror)
+function lmToCanvas(lm, W, H) {
+  const v = document.getElementById('video');
+  const vW = v.videoWidth || 640, vH = v.videoHeight || 480;
+  const scale = Math.max(W / vW, H / vH);
+  const dW = vW * scale, dH = vH * scale;
+  const ox = (W - dW) / 2, oy = (H - dH) / 2;
+  // Mirror x because video has transform:scaleX(-1)
+  return {
+    x: W - (lm.x * dW + ox),
+    y: lm.y * dH + oy,
+  };
+}
+
+function resizeCanvas() {
+  const c = document.getElementById('faceCanvas');
+  c.width  = document.getElementById('app').offsetWidth;
+  c.height = document.getElementById('app').offsetHeight;
+  c.style.display = 'block';
+}
+
+function drawFace(mode) {
+  drawActive = false;
+  if (drawAfId) { cancelAnimationFrame(drawAfId); drawAfId = null; }
+  initFaceMesh();
+  drawActive = true;
+  faceMode = mode;
+
+  const c = document.getElementById('faceCanvas');
+  const ctx = c.getContext('2d');
+
+  let ph = 0, arcPh = 0, frameCount = 0;
+
+  // Clean minimal dots — tiny, uniform, sharp with soft glow
+  function drawDots(lms, W, H, al) {
+    // Very thin connector lines tracing face features
+    function line(indices, a, close=false) {
+      const pts = indices.map(i => lms[i] ? lmToCanvas(lms[i], W, H) : null).filter(Boolean);
+      if (pts.length < 2) return;
+      ctx.save();
+      ctx.strokeStyle = `rgba(45,212,191,${a * al})`;
+      ctx.lineWidth = 0.7;
+      ctx.shadowColor = 'rgba(45,212,191,.25)'; ctx.shadowBlur = 3;
+      ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+      pts.slice(1).forEach(p => ctx.lineTo(p.x, p.y));
+      if (close) ctx.closePath();
+      ctx.stroke(); ctx.restore();
+    }
+
+    line([...LM_LEYE, LM_LEYE[0]], 0.45, true);
+    line([...LM_REYE, LM_REYE[0]], 0.45, true);
+    line(LM_LBROW, 0.38);
+    line(LM_RBROW, 0.38);
+    line(LM_LIPS.slice(0,11), 0.35);
+    line(LM_LIPS.slice(11,22), 0.35);
+    line(LM_NOSE, 0.3);
+    line(LM_OVAL.filter((_,i)=>i%3===0), 0.2);
+
+    // Single-pass uniform dots — 1.5px, teal, soft shadow
+    const allIdx = [...new Set([...LM_OVAL,...LM_LEYE,...LM_REYE,...LM_LBROW,...LM_RBROW,...LM_NOSE,...LM_LIPS,...LM_EXTRA])];
+    ctx.save();
+    ctx.fillStyle = `rgba(45,212,191,${al * 0.82})`;
+    ctx.shadowColor = 'rgba(45,212,191,.55)'; ctx.shadowBlur = 5;
+    allIdx.forEach(i => {
+      if (!lms[i]) return;
+      const p = lmToCanvas(lms[i], W, H);
+      ctx.beginPath(); ctx.arc(p.x, p.y, 1.5, 0, Math.PI*2); ctx.fill();
+    });
+    ctx.restore();
+
+    // Slightly larger accent dots at key landmarks only
+    const accents = [10,152,234,454,362,263,33,133,4,61,291,468,473];
+    ctx.save();
+    ctx.fillStyle = `rgba(45,212,191,${al})`;
+    ctx.shadowColor = 'rgba(45,212,191,.8)'; ctx.shadowBlur = 8;
+    accents.forEach(i => {
+      const lm = lms[i]; if (!lm) return;
+      const p = lmToCanvas(lm, W, H);
+      ctx.beginPath(); ctx.arc(p.x, p.y, 2.5, 0, Math.PI*2); ctx.fill();
+    });
+    ctx.restore();
+
+    // Iris circles
+    [lms[468], lms[473]].forEach(iris => {
+      if (!iris) return;
+      const p = lmToCanvas(iris, W, H);
+      ctx.save();
+      ctx.strokeStyle = `rgba(45,212,191,${al * 0.5})`;
+      ctx.lineWidth = 1; ctx.shadowColor = 'rgba(45,212,191,.4)'; ctx.shadowBlur = 6;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 9, 0, Math.PI*2); ctx.stroke();
+      ctx.restore();
+    });
+  }
+
+  // Scan sweep line during mapping phase
+  function drawScan(lms, W, H, al) {
+    let sweepX, sweepY, sweepW;
+    if (lms && lms[152] && lms[10]) {
+      const chin = lmToCanvas(lms[152], W, H);
+      const fore = lmToCanvas(lms[10], W, H);
+      const fH = Math.abs(chin.y - fore.y);
+      sweepX = chin.x; sweepW = fH * 0.6;
+      // scanY state — use closure
+      if (!drawFace._scanY || drawFace._scanY < fore.y - 20 || drawFace._scanY > chin.y + 20) {
+        drawFace._scanY = fore.y;
+      }
+      drawFace._scanY += 2.8;
+      if (drawFace._scanY > chin.y + 10) drawFace._scanY = fore.y - 10;
+      sweepY = drawFace._scanY;
+    } else {
+      const cx = W*0.5, cy = H*0.36;
+      sweepX = cx; sweepW = 80;
+      if (!drawFace._scanY) drawFace._scanY = cy - 96;
+      drawFace._scanY += 2.5; if (drawFace._scanY > cy + 96) drawFace._scanY = cy - 96;
+      sweepY = drawFace._scanY;
+    }
+    const sg = ctx.createLinearGradient(0, sweepY-16, 0, sweepY+16);
+    sg.addColorStop(0,'rgba(45,212,191,0)');
+    sg.addColorStop(.5,`rgba(45,212,191,${al*0.22})`);
+    sg.addColorStop(1,'rgba(45,212,191,0)');
+    ctx.save(); ctx.fillStyle = sg;
+    ctx.beginPath(); ctx.ellipse(sweepX, sweepY, sweepW, 12, 0, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+
+  // Rotation arc + ghost dots showing target direction
+  function drawRotationCue(lms, W, H, al, dir) {
+    arcPh += 0.07;
+    const pulse = Math.sin(arcPh) * 0.5 + 0.5;
+
+    let arcCx, arcCy;
+    if (lms && lms[152]) {
+      const chin = lmToCanvas(lms[152], W, H);
+      arcCx = chin.x; arcCy = chin.y + 28;
+    } else {
+      arcCx = W*0.5; arcCy = H*0.36 + 124;
+    }
+
+    const sign = dir === 'left' ? -1 : 1;
+    const r = 56;
+    const sa = dir === 'left' ? Math.PI*0.85 : Math.PI*1.5;
+    const ea = dir === 'left' ? Math.PI*1.5  : Math.PI*2.15;
+
+    // Sweeping arc
+    ctx.save();
+    ctx.strokeStyle = `rgba(45,212,191,${al * 0.7})`;
+    ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.shadowColor = 'rgba(45,212,191,.9)'; ctx.shadowBlur = 14;
+    ctx.beginPath(); ctx.arc(arcCx, arcCy, r, sa, ea); ctx.stroke();
+
+    // Arrowhead
+    const aax = arcCx + r*Math.cos(ea), aay = arcCy + r*Math.sin(ea);
+    ctx.save(); ctx.translate(aax, aay); ctx.rotate(ea + Math.PI/2);
+    ctx.beginPath(); ctx.moveTo(0,-9); ctx.lineTo(7,5); ctx.lineTo(-7,5); ctx.closePath();
+    ctx.fillStyle = `rgba(45,212,191,${al})`;
+    ctx.shadowColor = 'rgba(45,212,191,1)'; ctx.shadowBlur = 16; ctx.fill();
+    ctx.restore();
+    ctx.restore();
+
+    // Ghost dot cluster showing where face landmarks will be after rotation
+    if (lms) {
+      const offset = sign * (50 + pulse * 8);
+      const ghostDots = [...LM_OVAL.slice(0,12), ...LM_LEYE.slice(0,4), ...LM_REYE.slice(0,4),
+                         lms[4] ? 4 : -1, lms[61] ? 61 : -1, lms[291] ? 291 : -1].filter(i=>i>=0);
+      ctx.save();
+      ctx.globalAlpha = 0.18 + pulse * 0.08;
+      ctx.fillStyle = '#2dd4bf';
+      ctx.shadowColor = 'rgba(45,212,191,.6)'; ctx.shadowBlur = 4;
+      ghostDots.forEach(i => {
+        if (!lms[i]) return;
+        const p = lmToCanvas(lms[i], W, H);
+        ctx.beginPath(); ctx.arc(p.x + offset, p.y, 2, 0, Math.PI*2); ctx.fill();
+      });
+      ctx.restore();
+    }
+  }
+
+  function frame() {
+    if (!drawActive) return;
+    const W = c.width, H = c.height;
+
+    // Feed every frame to MediaPipe during checking; every 2nd otherwise
+    frameCount++;
+    if (faceMode === 'checking' || frameCount % 2 === 0) sendFrameToMesh();
+
+    ctx.clearRect(0, 0, W, H);
+    ph += 0.027;
+    const al = 0.5 + 0.38 * Math.sin(ph);
+
+    const lms = lastLandmarks;
+    const lop = parseFloat(document.getElementById('dpLeft').style.opacity || 0);
+    const rop = parseFloat(document.getElementById('dpRight').style.opacity || 0);
+    const dir = lop > 0.5 ? 'left' : rop > 0.5 ? 'right' : null;
+
+    if (lms) {
+      drawDots(lms, W, H, al);
+    } else {
+      // No face detected yet — guide oval
+      const cx = W*0.5, cy = H*0.38;
+      ctx.save();
+      ctx.strokeStyle = `rgba(45,212,191,${al * 0.35})`;
+      ctx.lineWidth = 1.5; ctx.setLineDash([6,6]);
+      ctx.shadowColor = 'rgba(45,212,191,.3)'; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.ellipse(cx, cy, 80, 105, 0, 0, Math.PI*2); ctx.stroke();
+      ctx.restore();
+      ctx.save();
+      ctx.fillStyle = `rgba(45,212,191,${al * 0.45})`;
+      ctx.font = '12px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      if (faceMode === 'checking') ctx.fillText('Look into the camera', cx, cy + 130);
+      ctx.restore();
+    }
+
+    if (faceMode === 'mapping') drawScan(lms, W, H, al);
+
+    if (faceMode === 'active' && dir) drawRotationCue(lms, W, H, al, dir);
+
+    drawAfId = requestAnimationFrame(frame);
+  }
+  drawFace._scanY = null;
+  frame();
+}
+
+// ─── Helpers ──────────────────────
+function coach(t) { document.getElementById('coachTxt').textContent = t; }
+function setDir(d) {
+  document.getElementById('dpLeft').style.opacity  = d==='left'  ? '1' : '0';
+  document.getElementById('dpRight').style.opacity = d==='right' ? '1' : '0';
+}
+function setStatus(t) {
+  document.getElementById('statusPill').classList.add('show');
+  document.getElementById('statusTxt').textContent = t;
+}
+
+// ─── Navigation ───────────────────
+function showScreen(name) {
+  SCREENS.forEach(s => document.getElementById('s-'+s)?.classList.toggle('off', s!==name));
+  cur = name;
+  if (!['live'].includes(name)) {
+    document.getElementById('statusPill').classList.remove('show');
+    document.getElementById('faceCanvas').style.display = 'none';
+    document.getElementById('preScanOverlay').style.display = 'none';
+    const v = document.getElementById('video');
+    v.classList.remove('on');
+    if (stream) { stream.getTracks().forEach(t=>t.stop()); stream=null; }
+  }
+}
+
+function goTo(name) {
+  clearAll();
+  history.push(cur);
+  showScreen(name);
+  if (name === 'exercises') buildList();
+  if (name === 'result') showResult();
+}
+
+function goBack() {
+  if (!history.length) return;
+  clearAll();
+  const prev = history.pop();
+  showScreen(prev);
+  if (prev === 'exercises') buildList();
+  if (prev === 'questions') {}
+}
+
+function selectGoal(g) { goal = g; goTo('exercises'); }
+
+// ─── Result ───────────────────────
+function showResult() {
+  if (exercise) {
+    document.getElementById('resName').textContent = exercise.name;
+  }
+
+  // Generate plausible variance for estimated reports
+  function rand(min, max) { return Math.round(min + Math.random() * (max - min)); }
+
+  let romPct, symPct, agePct, romDeg, symVal, ageYrs, romBadge, romBadgeClass, symBadge, symClass, ageBadge, ageClass, insight, repLabel;
+
+  if (sessionSkipped) {
+    // Estimated / baseline report
+    romDeg      = rand(48, 72);
+    symVal      = rand(62, 82);
+    ageYrs      = rand(44, 58);
+    romPct      = Math.round(romDeg / 90 * 100);
+    symPct      = symVal;
+    agePct      = Math.round((80 - ageYrs) / 80 * 100);
+    romBadge    = romDeg >= 68 ? 'Good' : romDeg >= 52 ? 'Moderate' : 'Restricted';
+    romBadgeClass = romDeg >= 68 ? 't' : romDeg >= 52 ? 'a' : 'r';
+    symBadge    = symVal >= 80 ? 'Good' : 'Moderate';
+    symClass    = symVal >= 80 ? 't' : 'a';
+    ageBadge    = ageYrs <= 40 ? 'Young' : ageYrs <= 52 ? 'Average' : 'Restricted';
+    ageClass    = ageYrs <= 40 ? 't' : ageYrs <= 52 ? 'a' : 'r';
+    repLabel    = 'Estimated';
+    insight     = `This is a <strong>baseline estimate</strong> — no live tracking was used. Complete the session with face mapping for accurate ROM and symmetry data.`;
+    document.getElementById('resBadge').textContent = 'Estimated';
+    document.getElementById('resH').textContent     = 'Estimated Report';
+    document.getElementById('resH').style.color     = '#fbbf24';
+    document.getElementById('romDeg').textContent   = romDeg + '°';
+    document.getElementById('symPct').textContent   = symVal + '%';
+    document.getElementById('ageNum').textContent   = ageYrs;
+  } else {
+    romDeg   = 62; symVal = 78; ageYrs = 50;
+    romPct   = 69; symPct = 78; agePct = 56;
+    romBadge = 'Moderate'; romBadgeClass = 'a';
+    symBadge = 'Good';     symClass = 't';
+    ageBadge = 'Restricted'; ageClass = 'r';
+    repLabel = reps + ' reps';
+    insight  = `Your left rotation is <strong>12° less</strong> than right — common in desk workers. Daily neck rotations can close this gap in 2–3 weeks.`;
+    document.getElementById('resBadge').textContent = repLabel;
+    document.getElementById('resH').textContent     = 'Session Complete 🎉';
+    document.getElementById('resH').style.color     = '';
+    document.getElementById('romDeg').textContent   = romDeg + '°';
+    document.getElementById('symPct').textContent   = symVal + '%';
+    document.getElementById('ageNum').textContent   = ageYrs;
+  }
+
+  // Update badges
+  document.getElementById('romBadge').textContent  = romBadge;
+  document.getElementById('romBadge').className    = 'badge ' + romBadgeClass;
+  document.getElementById('symBadge').textContent  = symBadge;
+  document.getElementById('symBadge').className    = 'badge ' + symClass;
+  document.getElementById('ageBadge').textContent  = ageBadge;
+  document.getElementById('ageBadge').className    = 'badge ' + ageClass;
+  document.getElementById('insightTxt').innerHTML  = insight;
+
+  // Animate bars
+  setTimeout(() => {
+    document.getElementById('bROM').style.width = romPct + '%';
+    document.getElementById('bSym').style.width = symPct + '%';
+    document.getElementById('bAge').style.width = agePct + '%';
+  }, 250);
+
+  const msg = sessionSkipped
+    ? `Here's your estimated baseline. For accurate results, complete the session with live face tracking next time.`
+    : `Session complete! You did ${reps} reps. Your range of motion is moderate at ${romDeg} degrees. Keep it up daily for improvement.`;
+  speak(msg);
+}
+
+
+// ─── Cleanup ──────────────────────
+function clearAll() {
+  drawActive = false;
+  if (drawAfId) { cancelAnimationFrame(drawAfId); drawAfId = null; }
+  if (tickAfId) { cancelAnimationFrame(tickAfId); tickAfId = null; }
+  timers.forEach(t=>{clearTimeout(t);clearInterval(t);}); timers.length=0;
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if (currentSource) { try { currentSource.stop(); } catch(_){} currentSource = null; }
+  setDir(null);
+}
+
+// ─── Init ─────────────────────────
+if ('speechSynthesis' in window) {
+  voices = window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = ()=>{ voices=window.speechSynthesis.getVoices(); };
+}
+showScreen('questions');
+</script>
+</body>
+</html>

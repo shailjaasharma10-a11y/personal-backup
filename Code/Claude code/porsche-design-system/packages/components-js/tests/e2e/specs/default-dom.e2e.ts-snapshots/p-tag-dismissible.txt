@@ -1,0 +1,9 @@
+<button type="button">
+  <span class="sr-only"> Remove:</span>
+  <span>
+    <slot> </slot>
+  </span>
+  <span class="icon">
+    <p-icon aria-hidden="true" class="hydrated"> </p-icon>
+  </span>
+</button>

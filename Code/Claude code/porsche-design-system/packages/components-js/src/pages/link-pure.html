@@ -1,0 +1,202 @@
+<div class="playground auto-layout-inline" title="should render with label">
+  <p-link-pure href="https://porsche.com" class="a11ytree-snapshot-test">Label default</p-link-pure>
+  <p-link-pure><a href="https://porsche.com">Label slotted</a></p-link-pure>
+  <p-link-pure underline="true" href="https://porsche.com">Label default</p-link-pure>
+  <p-link-pure underline="true"><a href="https://porsche.com">Label slotted</a></p-link-pure>
+</div>
+
+<div class="playground auto-layout-inline" title="should render without label">
+  <p-link-pure href="https://porsche.com" hide-label="true" class="a11ytree-snapshot-test">Some label</p-link-pure>
+  <p-link-pure hide-label="true"><a href="https://porsche.com">Some label</a></p-link-pure>
+</div>
+
+<div class="playground auto-layout-inline" title="should render with responsive label">
+  <p-link-pure href="https://porsche.com" hide-label="{ base: true, xs: false, s: true, m: false, l: true, xl: false }">
+    Label responsive
+  </p-link-pure>
+</div>
+
+<div class="playground auto-layout-inline" title="should render with active state">
+  <p-link-pure href="https://porsche.com" active="true">Label active</p-link-pure>
+  <p-link-pure active="true"><a href="https://porsche.com">Label slotted active</a></p-link-pure>
+  <p-link-pure href="https://porsche.com" active="true" icon="none">Label active</p-link-pure>
+  <p-link-pure active="true" icon="none"><a href="https://porsche.com">Label slotted active</a></p-link-pure>
+  <p-link-pure href="https://porsche.com" active="true" hide-label="true">Label active</p-link-pure>
+  <p-link-pure active="true" hide-label="true"><a href="https://porsche.com">Label slotted active</a></p-link-pure>
+  <p-link-pure href="https://porsche.com" active="true" underline="true">Label active underline</p-link-pure>
+</div>
+
+<div class="playground auto-layout-inline" title="should render with specific icon">
+  <p-link-pure href="https://porsche.com" icon="phone">Label with specific icon</p-link-pure>
+  <p-link-pure href="https://porsche.com" icon-source="http://localhost:3002/icon-custom-kaixin.svg">
+    Label with iconSource
+  </p-link-pure>
+</div>
+
+<div class="playground auto-layout-inline" title="should render with multiline label">
+  <p-link-pure href="https://porsche.com" style="width: 15rem">
+    Label multiline lorem ipsum dolor sit amet, consetetur sadipscing
+  </p-link-pure>
+  <p-link-pure style="width: 15rem">
+    <a href="https://porsche.com">Label slotted multiline lorem ipsum dolor sit amet, consetetur sadipscing</a>
+  </p-link-pure>
+  <p-link-pure underline="true" href="https://porsche.com" style="width: 15rem">
+    Label multiline lorem ipsum dolor sit amet, consetetur sadipscing
+  </p-link-pure>
+  <p-link-pure underline="true" style="width: 15rem">
+    <a href="https://porsche.com">Label slotted multiline lorem ipsum dolor sit amet, consetetur sadipscing</a>
+  </p-link-pure>
+</div>
+
+<div class="playground auto-layout-inline" title="should render with custom clickable area">
+  <p-link-pure href="https://porsche.com" style="padding: 1rem">Label with custom click-area</p-link-pure>
+  <p-link-pure href="https://porsche.com" hide-label="true" style="padding: 1rem">
+    Label with custom click-area
+  </p-link-pure>
+  <p-link-pure style="padding: 1rem">
+    <a href="https://porsche.com">Label slotted with custom click-area</a>
+  </p-link-pure>
+  <p-link-pure hide-label="true" style="padding: 1rem">
+    <a href="https://porsche.com">Label slotted with custom click-area</a>
+  </p-link-pure>
+</div>
+
+<div class="playground auto-layout-inline" title="should render with no icon">
+  <p-link-pure href="https://porsche.com" icon="none">Label icon none</p-link-pure>
+  <p-link-pure icon="none"><a href="https://porsche.com">Label slotted icon none</a></p-link-pure>
+</div>
+
+<div
+  class="playground auto-layout-inline"
+  title="should render label if hide-label is set to true and icon none is set"
+>
+  <p-link-pure href="https://porsche.com" hide-label="true" icon="none">Label hide-label icon none</p-link-pure>
+  <p-link-pure hide-label="true" icon="none">
+    <a href="https://porsche.com">Label slotted with hideLabel and no icon</a>
+  </p-link-pure>
+</div>
+
+<div class="playground auto-layout-inline" title="should align label to start">
+  <p-link-pure href="https://porsche.com" align-label="start">Label align start</p-link-pure>
+  <p-link-pure align-label="start"><a href="https://porsche.com">Label slotted align start</a></p-link-pure>
+</div>
+<div class="playground auto-layout-inline" title="should align label to the start or end depending on viewport">
+  <p-link-pure
+    href="https://porsche.com"
+    align-label="{ base: 'start', xs: 'end', s: 'start', m: 'end', l: 'start', xl: 'end' }"
+  >
+    Label align responsive
+  </p-link-pure>
+  <p-link-pure align-label="{ base: 'start', xs: 'end', s: 'start', m: 'end', l: 'start', xl: 'end' }">
+    <a href="https://porsche.com">Label slotted align responsive</a>
+  </p-link-pure>
+</div>
+
+<div class="playground auto-layout-inline" title="should render with stretched label">
+  <p-link-pure href="https://porsche.com" stretch="true">Label stretch</p-link-pure>
+  <p-link-pure href="https://porsche.com" stretch="true" align-label="start">Label stretch align start</p-link-pure>
+  <p-link-pure stretch="true"><a href="https://porsche.com">Label slotted stretch</a></p-link-pure>
+  <p-link-pure stretch="true" align-label="start">
+    <a href="https://porsche.com">Label slotted stretch align start</a>
+  </p-link-pure>
+</div>
+
+<div class="playground auto-layout-inline" title="should render with stretched label and underline">
+  <p-link-pure href="https://porsche.com" stretch="true" underline="true">Label stretch</p-link-pure>
+  <p-link-pure href="https://porsche.com" stretch="true" align-label="start" underline="true"
+    >Label stretch align start</p-link-pure
+  >
+  <p-link-pure stretch="true" underline="true"><a href="https://porsche.com">Label slotted stretch</a></p-link-pure>
+  <p-link-pure stretch="true" align-label="start" underline="true">
+    <a href="https://porsche.com">Label slotted stretch align start</a>
+  </p-link-pure>
+</div>
+
+<div class="playground auto-layout-inline" title="should render with stretched label depending on viewport">
+  <p-link-pure href="https://porsche.com" stretch="{ base: true, xs: false, s: true, m: false, l: true, xl: false }">
+    Label stretch responsive
+  </p-link-pure>
+  <p-link-pure stretch="{ base: true, xs: false, s: true, m: false, l: true, xl: false }">
+    <a href="https://porsche.com">Label slotted stretch responsive</a>
+  </p-link-pure>
+</div>
+
+<div
+  class="playground auto-layout-inline"
+  title="should render with interplay of breakpoint-customizable depending on viewport"
+>
+  <p-link-pure
+    href="https://porsche.com"
+    hide-label="{ base: true, xs: false, s: true, m: false, l: true, xl: false }"
+    stretch="{ base: true, xs: false, s: true, m: false, l: true, xl: false }"
+    size="{ base: 'x-small', xs: 'small', s: 'medium', m: 'large', l: 'x-large', xl: 'x-small' }"
+    align-label="{ base: 'start', xs: 'end', s: 'start', m: 'end', l: 'start', xl: 'end' }"
+  >
+    Label multiple breakpoint-customizable
+  </p-link-pure>
+  <p-link-pure
+    hide-label="{ base: true, xs: false, s: true, m: false, l: true, xl: false }"
+    stretch="{ base: true, xs: false, s: true, m: false, l: true, xl: false }"
+    size="{ base: 'x-small', xs: 'small', s: 'medium', m: 'large', l: 'x-large', xl: 'x-small' }"
+    align-label="{ base: 'start', xs: 'end', s: 'start', m: 'end', l: 'start', xl: 'end' }"
+  >
+    <a href="https://porsche.com">Label slotted multiple breakpoint-customizable</a>
+  </p-link-pure>
+</div>
+
+<div class="playground auto-layout-block" title="should render with different size">
+  <p-link-pure href="https://porsche.com" size="2xs">Label size 2xs</p-link-pure>
+  <p-link-pure size="2xs"><a href="https://porsche.com">Label slotted size 2xs</a></p-link-pure>
+  <p-link-pure href="https://porsche.com" size="xs">Label size xs</p-link-pure>
+  <p-link-pure size="xs"><a href="https://porsche.com">Label slotted size xs</a></p-link-pure>
+  <p-link-pure href="https://porsche.com" size="sm">Label size sm</p-link-pure>
+  <p-link-pure size="sm"><a href="https://porsche.com">Label slotted size sm</a></p-link-pure>
+  <p-link-pure href="https://porsche.com" size="md">Label size md</p-link-pure>
+  <p-link-pure size="md"><a href="https://porsche.com">Label slotted size md</a></p-link-pure>
+  <p-link-pure href="https://porsche.com" size="lg">Label size lg</p-link-pure>
+  <p-link-pure size="lg"><a href="https://porsche.com">Label slotted size lg</a></p-link-pure>
+  <p-link-pure href="https://porsche.com" size="xl">Label size xl</p-link-pure>
+  <p-link-pure size="xl"><a href="https://porsche.com">Label slotted size xl</a></p-link-pure>
+  <p-link-pure href="https://porsche.com" size="2xl">Label size 2xl</p-link-pure>
+  <p-link-pure size="2xl"><a href="https://porsche.com">Label slotted size 2xl</a></p-link-pure>
+  <p-link-pure href="https://porsche.com" size="3xl">Label size 3xl</p-link-pure>
+  <p-link-pure size="3xl"><a href="https://porsche.com">Label slotted size 3xl</a></p-link-pure>
+  <p-link-pure href="https://porsche.com" size="4xl">Label size 4xl</p-link-pure>
+  <p-link-pure size="4xl"><a href="https://porsche.com">Label slotted size 4xl</a></p-link-pure>
+  <p-link-pure href="https://porsche.com" size="5xl">Label size 5xl</p-link-pure>
+  <p-link-pure size="5xl"><a href="https://porsche.com">Label slotted size 5xl</a></p-link-pure>
+  <p-link-pure href="https://porsche.com" size="inherit" style="font-size: 48px">Label size inherit</p-link-pure>
+  <p-link-pure size="inherit" style="font-size: 48px">
+    <a href="https://porsche.com">Label slotted size inherit</a>
+  </p-link-pure>
+</div>
+
+<div class="playground auto-layout-inline" title="should render with responsive size">
+  <p-link-pure
+    href="https://porsche.com"
+    size="{ base: 'xs', xs: 'sm', s: 'md', m: 'lg', l: 'xl', xl: 'inherit' }"
+    style="font-size: 48px"
+  >
+    Label size responsive
+  </p-link-pure>
+</div>
+
+<div class="playground auto-layout-inline" title="should render with different colors">
+  <p-link-pure href="https://porsche.com" color="primary">Some label</p-link-pure>
+  <p-link-pure href="https://porsche.com" color="contrast-higher">Some label</p-link-pure>
+  <p-link-pure href="https://porsche.com" color="contrast-high">Some label</p-link-pure>
+  <p-link-pure href="https://porsche.com" color="contrast-medium">Some label</p-link-pure>
+</div>
+
+<div class="playground auto-layout-block" title="should render with no icon and size inherit">
+  <p-link-pure href="https://porsche.com" icon="none" size="inherit" style="font-size: 48px"
+    >Label icon none size inherit</p-link-pure
+  >
+  <p-link-pure
+    href="https://porsche.com"
+    icon="none"
+    size="{ base: 'xs', xs: 'sm', s: 'md', m: 'lg', l: 'xl', xl: 'inherit' }"
+    style="font-size: 48px"
+    >Label icon none size responsive</p-link-pure
+  >
+</div>

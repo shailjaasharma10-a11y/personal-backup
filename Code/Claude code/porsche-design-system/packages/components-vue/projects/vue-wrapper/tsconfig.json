@@ -1,0 +1,16 @@
+{
+  "extends": "@porsche-design-system/shared/tsconfig.json",
+  "compilerOptions": {
+    "jsx": "preserve"
+  },
+  "include": [
+    "./src/emotion/index.ts",
+    "./src/vanilla-extract/index.ts",
+    "./src/tokens/index.ts",
+    "./src/partials/index.ts",
+    "./src/meta/index.ts",
+    "./src/jsdom-polyfill/index.ts",
+    "./src/testing/index.ts",
+    "./src/ag-grid/index.ts"
+  ]
+}

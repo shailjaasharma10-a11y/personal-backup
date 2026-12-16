@@ -1,0 +1,11 @@
+- text: Filter
+- combobox "Filter" [expanded]: Option A
+- text: Filter options
+- searchbox "Filter options"
+- button "Clear field"
+- status
+- alert
+- status
+- listbox "Filter":
+  - option "No results found"
+- alert

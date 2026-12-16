@@ -1,0 +1,41 @@
+import { ref } from '@porsche-design-system/stylesheets';
+import type { BreakpointCustomizable } from '../../types';
+import { getCss } from '../../utils';
+import type { FormState } from '../../utils/form/form-state';
+import {
+  cssVarButtonPureMargin,
+  cssVarButtonPurePadding,
+  getFunctionalComponentInputBaseStyles,
+} from '../common/input-base/input-base-styles';
+
+// CSS Variables defined in base input
+/**
+ * @css-variable {"name": "--ref-p-input-slotted-padding", "description": "When slotting a `p-button-pure` or `p-link-pure` this variable needs to be set as `padding` in oder to adjust the alignment correctly."}
+ */
+/**
+ * @css-variable {"name": "--ref-p-input-slotted-margin", "description": "When slotting a `p-button-pure` or `p-link-pure` this variable needs to be set as `margin` in oder to adjust the spacings correctly."}
+ */
+
+export const getComponentCss = (
+  disabled: boolean,
+  loading: boolean,
+  hideLabel: BreakpointCustomizable<boolean>,
+  state: FormState,
+  compact: boolean,
+  readOnly: boolean,
+  clear: boolean
+): string => {
+  return getCss({
+    ...getFunctionalComponentInputBaseStyles(disabled, loading, hideLabel, state, compact, readOnly, {
+      '&::-webkit-search-cancel-button': {
+        display: 'none',
+      },
+    }),
+    ...(clear && {
+      button: {
+        padding: ref(cssVarButtonPurePadding),
+        margin: ref(cssVarButtonPureMargin),
+      },
+    }),
+  });
+};

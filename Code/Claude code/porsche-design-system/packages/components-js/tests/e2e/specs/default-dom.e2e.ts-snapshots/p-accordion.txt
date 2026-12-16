@@ -1,0 +1,10 @@
+<details>
+  <summary>
+    <h2>
+      <slot name="heading"> </slot>
+    </h2>
+  </summary>
+  <div>
+    <slot> </slot>
+  </div>
+</details>

@@ -1,0 +1,16 @@
+<div class="root">
+  <div class="label-wrapper">
+    <label class="label" id="label" for="textarea"> Some label</label>
+    <slot name="label-after"> </slot>
+  </div>
+  <div class="wrapper">
+    <textarea
+      id="textarea"
+      name="value"
+      placeholder=""
+      rows="7"
+      wrap="soft"
+    ></textarea>
+  </div>
+  <span id="message" class="message" role="alert"> </span>
+</div>

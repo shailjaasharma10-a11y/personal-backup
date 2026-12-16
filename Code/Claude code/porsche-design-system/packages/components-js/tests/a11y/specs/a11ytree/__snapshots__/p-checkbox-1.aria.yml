@@ -1,0 +1,4 @@
+- checkbox "Some label" [checked]
+- text: Some label
+- alert
+- status

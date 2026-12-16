@@ -1,0 +1,79 @@
+import { getDisabledBaseStyles, getTransition } from '../../styles';
+import { getLinkButtonStyles } from '../../styles/link-button-styles';
+import type { BreakpointCustomizable, ButtonVariant, LinkButtonIconName } from '../../types';
+import { getCss, isDisabledOrLoading, mergeDeep } from '../../utils';
+import { getFunctionalComponentLoadingMessageStyles } from '../common/loading-message/loading-message-styles';
+
+export const cssVariableInternalButtonScaling = '--_p-button-a';
+
+export const getComponentCss = (
+  icon: LinkButtonIconName,
+  iconSource: string,
+  variant: ButtonVariant,
+  hideLabel: BreakpointCustomizable<boolean>,
+  isDisabled: boolean,
+  isLoading: boolean,
+  isCompact: BreakpointCustomizable<boolean>
+): string => {
+  const disabledOrLoading = isDisabledOrLoading(isDisabled, isLoading);
+
+  return getCss(
+    mergeDeep(
+      getLinkButtonStyles(
+        icon,
+        iconSource,
+        variant,
+        hideLabel,
+        disabledOrLoading,
+        false,
+        isCompact,
+        cssVariableInternalButtonScaling
+      ),
+      {
+        root: {
+          ...(disabledOrLoading && {
+            cursor: 'not-allowed',
+          }),
+          ...(isDisabled && {
+            ...getDisabledBaseStyles({
+              '&': {
+                boxShadow: 'inset 0 0 0 2px GrayText !important',
+              },
+            }),
+          }),
+        },
+        ...(isLoading && {
+          spinner: {
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            ...(variant === 'primary' && {
+              '--p-spinner-color': 'currentcolor',
+            }),
+          },
+        }),
+        label: {
+          transition: getTransition('opacity'),
+          ...(isLoading && {
+            opacity: 0, // use opacity for smooth transition between states
+          }),
+          ...(isDisabled && {
+            ...getDisabledBaseStyles(),
+          }),
+        },
+        icon: {
+          transition: getTransition('opacity'),
+          ...(isLoading && {
+            opacity: 0, // use opacity for smooth transition between states
+          }),
+          ...(isDisabled && {
+            ...getDisabledBaseStyles(),
+          }),
+        },
+        // .loading
+        ...getFunctionalComponentLoadingMessageStyles(),
+      }
+    )
+  );
+};

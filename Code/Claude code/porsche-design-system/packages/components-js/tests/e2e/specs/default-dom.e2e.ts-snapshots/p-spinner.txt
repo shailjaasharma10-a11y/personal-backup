@@ -1,0 +1,13 @@
+<div role="alert" aria-live="assertive">
+  <span class="sr-only"> &nbsp;</span>
+  <svg
+    viewBox="-16 -16 32 32"
+    width="100%"
+    height="100%"
+    focusable="false"
+    aria-hidden="true"
+  >
+    <circle r="11"></circle>
+    <circle r="11"></circle>
+  </svg>
+</div>
