@@ -1,0 +1,416 @@
+# ----------------------------------------
+# HealthRX
+# labs page free form-category page
+# 20260101-20260326
+# ----------------------------------------
+
+,Month,03,02,01,Totals
+Event Action,Event Label,Active users,Active users,Active users,Active users
+,,39386,26584,22017,78795,Grand total
+Screen_View,PLP_Viewed,17510,17416,16151,45674
+Button_Click,other,26609,8566,8641,40324
+Button_Click,PLP_Sub_Category_Selection,342,5589,2185,7769
+Button_Click,PLP_Sort_Apply,3342,1520,1014,5628
+no_tests_available_screen,other,6,622,1495,2085
+Button_Click,PLP_Tests_tab_click,45,1117,571,1677
+Button_Click,PLP_Filter_Click,60,986,348,1378
+Button_Click,PLP_Packages_tab_click,32,809,409,1216
+Button_Click,PLP_Sort_Click,32,622,236,880
+no_tests_available_screen,Pune,0,427,149,568
+no_tests_available_screen,pune,0,307,149,447
+no_tests_available_screen,Bengaluru,0,142,193,325
+no_tests_available_screen,Hyderabad,0,81,73,150
+no_tests_available_screen,Chennai,0,54,86,136
+no_tests_available_screen,Navi Mumbai,0,55,74,129
+no_tests_available_screen,Mumbai,0,49,35,83
+no_tests_available_screen,Pimpri-Chinchwad,0,54,27,81
+no_tests_available_screen,mumbai,0,34,47,79
+no_tests_available_screen,Delhi,0,28,34,59
+no_tests_available_screen,Noida,0,15,20,35
+no_tests_available_screen,Gurugram,0,17,15,32
+no_tests_available_screen,Jaipur,0,4,20,22
+no_tests_available_screen,Faridabad,0,9,14,23
+no_tests_available_screen,Nashik,0,14,9,21
+no_tests_available_screen,Kalyan,0,11,11,22
+no_tests_available_screen,Greater Noida,0,8,13,21
+no_tests_available_screen,New Delhi,0,15,6,21
+no_tests_available_screen,Thane,0,12,7,19
+no_tests_available_screen,Ahmedabad,0,11,7,17
+no_tests_available_screen,Dombivli,0,10,7,16
+no_tests_available_screen,Kolkata,0,9,7,15
+no_tests_available_screen,Salem,0,3,11,14
+no_tests_available_screen,Ghaziabad,0,10,3,12
+no_tests_available_screen,Bhopal,0,4,6,10
+no_tests_available_screen,Lucknow,0,4,6,10
+no_tests_available_screen,Tiruchirappalli,0,6,4,10
+no_tests_available_screen,Ulhasnagar,0,6,4,10
+no_tests_available_screen,delhi,0,2,8,10
+no_tests_available_screen,Visakhapatnam,0,3,6,9
+no_tests_available_screen,Badlapur,0,4,4,8
+no_tests_available_screen,Ithaira,0,7,1,8
+no_tests_available_screen,Vijayawada,0,4,4,7
+no_tests_available_screen,Anantapur,0,5,2,6
+no_tests_available_screen,Chandigarh,0,3,4,6
+no_tests_available_screen,Manikonda,0,2,5,6
+no_tests_available_screen,Miyapur,0,5,2,7
+no_tests_available_screen,Chhatrapati Sambhajinagar,0,5,1,6
+no_tests_available_screen,Guntur,0,3,3,5
+no_tests_available_screen,Kakinada,0,0,6,6
+no_tests_available_screen,Mira Bhayandar,0,5,1,6
+no_tests_available_screen,Coimbatore,0,5,0,5
+no_tests_available_screen,Jamshedpur,0,4,1,4
+no_tests_available_screen,Kanpur,0,3,2,5
+no_tests_available_screen,Mysuru,0,3,2,5
+no_tests_available_screen,Ranchi,0,3,2,5
+no_tests_available_screen,Secunderabad,0,3,2,5
+no_tests_available_screen,Tirupati,0,3,2,5
+no_tests_available_screen,Agra,0,2,2,4
+no_tests_available_screen,Aurangabad,0,2,2,4
+no_tests_available_screen,Dehu Road,0,1,3,4
+no_tests_available_screen,Indore,0,2,2,4
+no_tests_available_screen,Kochi,0,1,3,4
+no_tests_available_screen,Marunji,0,4,0,4
+no_tests_available_screen,Nagpur,0,2,2,4
+no_tests_available_screen,Patna,0,3,1,4
+no_tests_available_screen,Virar,0,1,3,4
+no_tests_available_screen,Ambernath,0,2,1,3
+no_tests_available_screen,Autadwadi Handewadi,0,2,1,3
+no_tests_available_screen,Bareilly,0,1,2,3
+no_tests_available_screen,Bhiwandi,0,2,1,3
+no_tests_available_screen,Bodinayakanur,0,1,2,3
+no_tests_available_screen,Cuttack,0,2,1,3
+no_tests_available_screen,Dattwadi,0,2,1,3
+no_tests_available_screen,Erode,0,1,2,3
+no_tests_available_screen,Gohiyapur,0,0,3,3
+no_tests_available_screen,Haldwani,0,0,3,3
+no_tests_available_screen,Hubballi,0,1,2,3
+no_tests_available_screen,Jabalpur,0,2,1,2
+no_tests_available_screen,Ludhiana,0,2,1,3
+no_tests_available_screen,Nala Sopara,0,0,3,3
+no_tests_available_screen,Nellore,0,2,1,3
+no_tests_available_screen,Nere,0,2,1,3
+no_tests_available_screen,Nilje Gaon,0,0,3,3
+no_tests_available_screen,Prayagraj,0,1,2,3
+no_tests_available_screen,Puducherry,0,1,2,3
+no_tests_available_screen,Rajamahendravaram,0,3,0,3
+no_tests_available_screen,Rohtak,0,1,2,3
+no_tests_available_screen,Surat,0,2,1,3
+no_tests_available_screen,Talegaon Dabhade,0,1,2,3
+no_tests_available_screen,Vakalapudi,0,1,2,2
+no_tests_available_screen,Vasai-Virar,0,2,1,3
+no_tests_available_screen,,0,1,1,2
+no_tests_available_screen,Adalh,0,2,0,2
+no_tests_available_screen,Ambala Cantt,0,1,1,1
+no_tests_available_screen,Ambivli,0,1,1,2
+no_tests_available_screen,Amritsar,0,0,2,2
+no_tests_available_screen,Anjarakandy,0,1,1,1
+no_tests_available_screen,Beed,0,2,0,2
+no_tests_available_screen,Candolim,0,1,1,2
+no_tests_available_screen,Chakan,0,2,0,2
+no_tests_available_screen,Chittoor,0,1,1,2
+no_tests_available_screen,Davanagere,0,1,1,2
+no_tests_available_screen,Dehradun,0,2,0,2
+no_tests_available_screen,Dibrugarh,0,0,2,2
+no_tests_available_screen,Ernakulam,0,2,0,2
+no_tests_available_screen,Ghot,0,0,2,2
+no_tests_available_screen,Gorakhpur,0,1,1,2
+no_tests_available_screen,Gwalior,0,2,0,2
+no_tests_available_screen,Hanamkonda,0,1,1,2
+no_tests_available_screen,Hooghly,0,2,0,2
+no_tests_available_screen,Humbirpara,0,1,1,1
+no_tests_available_screen,Imphal,0,1,1,2
+no_tests_available_screen,Jammu,0,1,1,2
+no_tests_available_screen,Jamnagar,0,0,2,2
+no_tests_available_screen,Karimnagar,0,2,0,2
+no_tests_available_screen,Kelambakkam,0,1,1,2
+no_tests_available_screen,Khadewadi,0,1,1,2
+no_tests_available_screen,Kharar,0,0,2,2
+no_tests_available_screen,Krishna,0,1,1,1
+no_tests_available_screen,Kulesara,0,1,1,2
+no_tests_available_screen,Kurnool,0,2,0,2
+no_tests_available_screen,Madanapalle,0,0,2,2
+no_tests_available_screen,Maheshtala,0,2,0,2
+no_tests_available_screen,Mathura,0,0,2,2
+no_tests_available_screen,Meerut,0,2,0,2
+no_tests_available_screen,Nallagandla,0,1,1,2
+no_tests_available_screen,Nanakramguda,0,1,1,2
+no_tests_available_screen,New Town,0,0,2,2
+no_tests_available_screen,Ongole,0,0,2,2
+no_tests_available_screen,Panchkula,0,1,1,2
+no_tests_available_screen,Periya Negamam,0,2,0,2
+no_tests_available_screen,Saharanpur,0,0,2,2
+no_tests_available_screen,Sangli,0,0,2,2
+no_tests_available_screen,Sonipat,0,1,1,1
+no_tests_available_screen,South Dumdum,0,0,2,2
+no_tests_available_screen,Thoraipakkam,0,1,1,2
+no_tests_available_screen,Tiruvallur,0,2,0,2
+no_tests_available_screen,Vadodara,0,2,0,2
+no_tests_available_screen,Vandalur,0,1,1,1
+no_tests_available_screen,Yavat,0,1,1,1
+no_tests_available_screen,gurugram,0,1,1,2
+no_tests_available_screen,harur,0,0,2,2
+no_tests_available_screen,hyderabad,0,1,1,2
+no_tests_available_screen,Aligarh,0,1,0,1
+no_tests_available_screen,Alwar,0,1,0,1
+no_tests_available_screen,Ambur,0,0,1,1
+no_tests_available_screen,Amravati,0,1,0,1
+no_tests_available_screen,Angamaly,0,0,1,1
+no_tests_available_screen,Arakkonam,0,1,0,1
+no_tests_available_screen,Arcadia Grant,0,1,0,1
+no_tests_available_screen,Arrah,0,1,0,1
+no_tests_available_screen,Asansol,0,1,0,1
+no_tests_available_screen,Asu,0,1,0,1
+no_tests_available_screen,Badvel,0,0,1,1
+no_tests_available_screen,Bagdogra,0,1,0,1
+no_tests_available_screen,Baghmara,0,0,1,1
+no_tests_available_screen,Bandlaguda Jagir,0,0,1,1
+no_tests_available_screen,Barhalganj,0,0,1,1
+no_tests_available_screen,Bari,0,0,1,1
+no_tests_available_screen,Basavakalyan,0,1,0,1
+no_tests_available_screen,Belagavi,0,1,0,1
+no_tests_available_screen,Bengaluru Urban,0,1,0,1
+no_tests_available_screen,Bhandara,0,1,0,1
+no_tests_available_screen,Bharwalia Buzurg,0,1,0,1
+no_tests_available_screen,Bhatpara,0,0,1,1
+no_tests_available_screen,Bhilai,0,1,0,1
+no_tests_available_screen,Bhitarwar,0,1,0,1
+no_tests_available_screen,Bhiwadi,0,1,0,1
+no_tests_available_screen,Bhubaneswar,0,0,1,1
+no_tests_available_screen,Boisar,0,0,1,1
+no_tests_available_screen,Bokkoniguda,0,1,0,1
+no_tests_available_screen,Borholla,0,1,0,1
+no_tests_available_screen,Chandrapur,0,0,1,1
+no_tests_available_screen,Chhatrapati Sambhaji Nagar,0,1,0,1
+no_tests_available_screen,Chidambaram,0,0,1,1
+no_tests_available_screen,Chikkamagaluru,0,0,1,1
+no_tests_available_screen,Chimbel,0,1,0,1
+no_tests_available_screen,Chinamallam,0,1,0,1
+no_tests_available_screen,Chinna Thirupathi,0,0,1,1
+no_tests_available_screen,Chinsurah,0,1,0,1
+no_tests_available_screen,Chintalkunta,0,1,0,1
+no_tests_available_screen,Chipyana Khurd Urf Tigri,0,1,0,1
+no_tests_available_screen,Dakshinanala,0,0,1,1
+no_tests_available_screen,Dapka,0,0,1,1
+no_tests_available_screen,Dasna,0,1,0,1
+no_tests_available_screen,Deoria,0,1,0,1
+no_tests_available_screen,Devichettipalli,0,1,0,1
+no_tests_available_screen,Dewas,0,0,1,1
+no_tests_available_screen,Dhanupura,0,1,0,1
+no_tests_available_screen,Dharashiv,0,0,1,1
+no_tests_available_screen,Dharashiv (Osmanabad),0,0,1,1
+no_tests_available_screen,Dharmapur,0,0,1,1
+no_tests_available_screen,Dombivali,0,0,1,1
+no_tests_available_screen,Durg,0,1,0,1
+no_tests_available_screen,Elakolanu,0,0,1,1
+no_tests_available_screen,Elathur,0,1,0,1
+no_tests_available_screen,Elayavoor,0,0,1,1
+no_tests_available_screen,Etah,0,0,1,1
+no_tests_available_screen,Ettumanoor,0,0,1,1
+no_tests_available_screen,Faizupur Majra Neemka,0,1,0,1
+no_tests_available_screen,Firozabad,0,1,0,1
+no_tests_available_screen,Gangtok,0,0,1,1
+no_tests_available_screen,Gaura,0,1,0,1
+no_tests_available_screen,Ghanegaon,0,1,0,1
+no_tests_available_screen,Gollapudi,0,1,0,1
+no_tests_available_screen,Gondal,0,0,1,1
+no_tests_available_screen,Gudiyatham,0,1,0,1
+no_tests_available_screen,Guwahati,0,0,1,1
+no_tests_available_screen,Handihal,0,1,0,1
+no_tests_available_screen,Hasanpur Khevali,0,0,1,1
+no_tests_available_screen,Hatod,0,1,0,1
+no_tests_available_screen,Haveli,0,0,1,1
+no_tests_available_screen,Hippar Soga,0,1,0,1
+no_tests_available_screen,Hirebidanur,0,1,0,1
+no_tests_available_screen,Hisar,0,1,0,1
+no_tests_available_screen,Hoskote,0,0,1,1
+no_tests_available_screen,Jagdalpur,0,1,0,1
+no_tests_available_screen,Jammalamadugu,0,0,1,1
+no_tests_available_screen,Jhalariya,0,0,1,1
+no_tests_available_screen,Jhusi,0,1,0,1
+no_tests_available_screen,Jodhpur,0,0,1,1
+no_tests_available_screen,Junagadh,0,0,1,1
+no_tests_available_screen,Kadapa,0,1,0,1
+no_tests_available_screen,Kallakurichi,0,0,1,1
+no_tests_available_screen,Kalugumalai,0,1,0,1
+no_tests_available_screen,Kancheepuram,0,1,0,1
+no_tests_available_screen,Kannur,0,0,1,1
+no_tests_available_screen,Kanumalla,0,1,0,1
+no_tests_available_screen,Karanaipuducheri,0,0,1,1
+no_tests_available_screen,Kariamangalam,0,1,0,1
+no_tests_available_screen,Karodi,0,0,1,1
+no_tests_available_screen,Karur,0,1,0,1
+no_tests_available_screen,Kasheli,0,1,0,1
+no_tests_available_screen,Katangikala,0,1,0,1
+no_tests_available_screen,Kazhakkoottam,0,1,0,1
+no_tests_available_screen,Khammam,0,0,1,1
+no_tests_available_screen,Khandaghosh,0,1,0,1
+no_tests_available_screen,Khardaha,0,1,0,1
+no_tests_available_screen,Kharmanghat,0,0,1,1
+no_tests_available_screen,Khera,0,0,1,1
+no_tests_available_screen,Khodar Bazar,0,0,1,1
+no_tests_available_screen,Khujenpali,0,0,1,1
+no_tests_available_screen,Khunibarh,0,1,0,1
+no_tests_available_screen,Kishtwar,0,0,1,1
+no_tests_available_screen,Kokapet,0,0,1,1
+no_tests_available_screen,Kolar,0,1,0,1
+no_tests_available_screen,Kondapur,0,1,0,1
+no_tests_available_screen,Kondhawe-Dhawade,0,0,1,1
+no_tests_available_screen,Koot Road,0,1,0,1
+no_tests_available_screen,Kothnur,0,0,1,1
+no_tests_available_screen,Kottapalle,0,1,0,1
+no_tests_available_screen,Kottayam,0,1,0,1
+no_tests_available_screen,Kovilpatti,0,1,0,1
+no_tests_available_screen,Kozhikode,0,0,1,1
+no_tests_available_screen,Krishnanagar,0,0,1,1
+no_tests_available_screen,Kurinjipadi,0,0,1,1
+no_tests_available_screen,Kusgaon Budruk,0,0,1,1
+no_tests_available_screen,Kuttanad Taluk,0,1,0,1
+no_tests_available_screen,Lingojiguda,0,0,1,1
+no_tests_available_screen,Loyabad,0,0,1,1
+no_tests_available_screen,Madeenaguda,0,0,1,1
+no_tests_available_screen,Madgaon,0,0,1,1
+no_tests_available_screen,Madihalli,0,0,1,1
+no_tests_available_screen,Madurai,0,1,0,1
+no_tests_available_screen,Makali,0,0,1,1
+no_tests_available_screen,Makrauli Khurd,0,0,1,1
+no_tests_available_screen,Malda,0,0,1,1
+no_tests_available_screen,Malviya Nagar,0,1,0,1
+no_tests_available_screen,Manchar,0,1,0,1
+no_tests_available_screen,Mangaluru,0,0,1,1
+no_tests_available_screen,Marasanahalli,0,0,1,1
+no_tests_available_screen,Maulasar,0,1,0,1
+no_tests_available_screen,Meerpet,0,1,0,1
+no_tests_available_screen,Mehsana,0,1,0,1
+no_tests_available_screen,Mohammadi,0,1,0,1
+no_tests_available_screen,Morena,0,0,1,1
+no_tests_available_screen,Mulbagal,0,1,0,1
+no_tests_available_screen,Mundra,0,1,0,1
+no_tests_available_screen,Nagenahalli,0,1,0,1
+no_tests_available_screen,Namakkal,0,1,0,1
+no_tests_available_screen,Narnaul,0,1,0,1
+no_tests_available_screen,Narsinghpur,0,0,1,1
+no_tests_available_screen,Navalur,0,1,0,1
+no_tests_available_screen,Nazira,0,0,1,1
+no_tests_available_screen,Neemuch,0,1,0,1
+no_tests_available_screen,Neeragunda,0,0,1,1
+no_tests_available_screen,Nimbahera,0,0,1,1
+no_tests_available_screen,Niphad,0,1,0,1
+no_tests_available_screen,Palakollu,0,1,0,1
+no_tests_available_screen,Pale Gaon,0,0,1,1
+no_tests_available_screen,Panaji,0,0,1,1
+no_tests_available_screen,Panvel,0,0,1,1
+no_tests_available_screen,Paonta Sahib,0,0,1,1
+no_tests_available_screen,Parli Vaijnath,0,0,1,1
+no_tests_available_screen,Parpakulam,0,0,1,1
+no_tests_available_screen,Parra,0,0,1,1
+no_tests_available_screen,Patiala,0,1,0,1
+no_tests_available_screen,Pen,0,1,0,1
+no_tests_available_screen,Phursungi,0,1,0,1
+no_tests_available_screen,Pinakadimi,0,0,1,1
+no_tests_available_screen,Pinangwan,0,0,1,1
+no_tests_available_screen,Proddatur,0,0,1,1
+no_tests_available_screen,Pub - Dhaniram Pather,0,1,0,1
+no_tests_available_screen,Pudukkottai,0,0,1,1
+no_tests_available_screen,Puliyangudi,0,0,1,1
+no_tests_available_screen,Puppalguda,0,1,0,1
+no_tests_available_screen,Puranpur,0,1,0,1
+no_tests_available_screen,Purulia,0,1,0,1
+no_tests_available_screen,Raiganj,0,1,0,1
+no_tests_available_screen,Rajarhat,0,1,0,1
+no_tests_available_screen,Rajkot,0,0,1,1
+no_tests_available_screen,Raniganj,0,0,1,1
+no_tests_available_screen,Raysan,0,1,0,1
+no_tests_available_screen,Reshipora,0,1,0,1
+no_tests_available_screen,Rewa,0,1,0,1
+no_tests_available_screen,Rewari,0,1,0,1
+no_tests_available_screen,Rishikesh,0,0,1,1
+no_tests_available_screen,Sahebpur,0,1,0,1
+no_tests_available_screen,Samalkha,0,0,1,1
+no_tests_available_screen,Sambhaji Nagar,0,0,1,1
+no_tests_available_screen,Sangamner,0,0,1,1
+no_tests_available_screen,Santhanuthalapadu,0,1,0,1
+no_tests_available_screen,Satara,0,1,0,1
+no_tests_available_screen,Senniveerampalayam,0,0,1,1
+no_tests_available_screen,Shamsabad,0,0,1,1
+no_tests_available_screen,Shankarampet (R),0,1,0,1
+no_tests_available_screen,Shelu Bazar,0,1,0,1
+no_tests_available_screen,Shivarampally Jagir,0,0,1,1
+no_tests_available_screen,Sikar,0,1,0,1
+no_tests_available_screen,Siliguri,0,0,1,1
+no_tests_available_screen,Silvassa,0,1,0,1
+no_tests_available_screen,Sri Vijaya Puram,0,0,1,1
+no_tests_available_screen,Suryapet,0,0,1,1
+no_tests_available_screen,Tarkhad,0,1,0,1
+no_tests_available_screen,Thiruvananthapuram,0,1,0,1
+no_tests_available_screen,Thokottu,0,0,1,1
+no_tests_available_screen,Thovalai,0,1,0,1
+no_tests_available_screen,Tiruchengode,0,1,0,1
+no_tests_available_screen,Tirunelveli,0,1,0,1
+no_tests_available_screen,Udma,0,1,0,1
+no_tests_available_screen,Udupi,0,0,1,1
+no_tests_available_screen,Una,0,0,1,1
+no_tests_available_screen,Upperpally,0,0,1,1
+no_tests_available_screen,Uranhall,0,0,1,1
+no_tests_available_screen,Uravakonda,0,1,0,1
+no_tests_available_screen,Vanasthalipuram,0,0,1,1
+no_tests_available_screen,Varanasi,0,0,1,1
+no_tests_available_screen,Varthur,0,1,0,1
+no_tests_available_screen,Veeranathur,0,1,0,1
+no_tests_available_screen,Velagathodu,0,1,0,1
+no_tests_available_screen,Vellore,0,1,0,1
+no_tests_available_screen,Venkatagiri,0,1,0,1
+no_tests_available_screen,Virudhachalam,0,0,1,1
+no_tests_available_screen,Vitthal Nagar,0,0,1,1
+no_tests_available_screen,Vizianagaram,0,0,1,1
+no_tests_available_screen,W.Kottapalle,0,0,1,1
+no_tests_available_screen,Warangal,0,1,0,1
+no_tests_available_screen,Warud,0,1,0,1
+no_tests_available_screen,Yamuna Nagar,0,0,1,1
+no_tests_available_screen,Yewalewadi,0,1,0,1
+no_tests_available_screen,ahmedabad,0,0,1,1
+no_tests_available_screen,amravati,0,1,0,1
+no_tests_available_screen,anupgarh,0,1,0,1
+no_tests_available_screen,arakkonam,0,1,0,1
+no_tests_available_screen,bahadurgarh,0,0,1,1
+no_tests_available_screen,bk,0,0,1,1
+no_tests_available_screen,chennai,0,1,0,1
+no_tests_available_screen,chhatrapati-sambhajinagar,0,0,1,1
+no_tests_available_screen,chikmagalur,0,1,0,1
+no_tests_available_screen,coimbatore,0,0,1,1
+no_tests_available_screen,dhanbad,0,1,0,1
+no_tests_available_screen,ghaziabad,0,0,1,1
+no_tests_available_screen,gohiyapur,0,0,1,1
+no_tests_available_screen,gorakhpur,0,1,0,1
+no_tests_available_screen,gurgaon,0,0,1,1
+no_tests_available_screen,haldwani,0,0,1,1
+no_tests_available_screen,haridwar,0,1,0,1
+no_tests_available_screen,hayatnagar,0,1,0,1
+no_tests_available_screen,hubli,0,0,1,1
+no_tests_available_screen,hubli-dharwad,0,0,1,1
+no_tests_available_screen,jaipur,0,0,1,1
+no_tests_available_screen,jorhat,0,1,0,1
+no_tests_available_screen,kadiri,0,1,0,1
+no_tests_available_screen,katni,0,0,1,1
+no_tests_available_screen,kishtwar,0,0,1,1
+no_tests_available_screen,kochi,0,0,1,1
+no_tests_available_screen,koduru,0,1,0,1
+no_tests_available_screen,koralur,0,1,0,1
+no_tests_available_screen,korutla,0,0,1,1
+no_tests_available_screen,mangalore,0,0,1,1
+no_tests_available_screen,mayiladuthurai,0,1,0,1
+no_tests_available_screen,nagercoil,0,0,1,1
+no_tests_available_screen,perundurai,0,0,1,1
+no_tests_available_screen,pimpri-chinchwad,0,1,0,1
+no_tests_available_screen,puranpur,0,0,1,1
+no_tests_available_screen,ranipet,0,1,0,1
+no_tests_available_screen,sampath-nagar,0,1,0,1
+no_tests_available_screen,samrat chowk viman nagar,0,0,1,1
+no_tests_available_screen,shahabad,0,0,1,1
+no_tests_available_screen,siliguri,0,1,0,1
+no_tests_available_screen,thane,0,0,1,1
+no_tests_available_screen,thiruninravur,0,0,1,1
+no_tests_available_screen,tirunelveli,0,1,0,1
+no_tests_available_screen,tiruvallur,0,1,0,1
+no_tests_available_screen,tuticorin,0,1,0,1
+no_tests_available_screen,vijayawada,0,1,0,1
+

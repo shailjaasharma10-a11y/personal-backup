@@ -1,0 +1,1066 @@
+<title>Anurag's ₹0 Booking</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Geist:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* ---------- global page padding: one variable drives every container ---------- */
+:root { --page-padding: 140px; --page-max: 1920px; }
+@media (max-width: 1439px) { :root { --page-padding: clamp(80px, 6.5vw, 100px); } }
+@media (max-width: 1199px) { :root { --page-padding: 56px; } }
+@media (max-width: 1023px) { :root { --page-padding: 40px; } }
+@media (max-width: 767px)  { :root { --page-padding: 24px; } }
+@media (max-width: 479px)  { :root { --page-padding: 20px; } }
+html, body { overflow-x: clip; }
+
+/* Layout: light editorial canvas after the Wellness Store benchmark. Numbered sections with statement headlines, a cycling hero phone, a sticky scroll-story, a marquee band. Accent is the product's own Bajaj blue. Deliberately single (light) theme. */
+:root {
+  --bg: #F7F8FA; --bg-2: #EDF1F6; --bg-3: #E3E9F1; --bg-4: #D6DEE8;
+  --fg: #0B0D10; --fg-2: #48505B; --fg-3: #737C88; --on-accent: #FFFFFF;
+  --line: rgba(11,13,16,.09); --line-2: rgba(11,13,16,.16);
+  --accent: #014C8D; --accent-2: #014C8D; --accent-soft: rgba(1,76,141,.07);
+  --s-white: #FFFFFF; --s-mist: #F1F4F8; --s-blue: #E3EDF8; --s-navy: #062A4D;
+  --metal-1: #6B717A; --metal-2: #2A2D32; --metal-3: #121316; --bezel: #050506;
+  --ok: #2E7D4F;
+  --app-ink: #1E2730; --app-muted: #77818B; --app-line: #E5E9EE; --app-grey: #F3F5F7; --app-blue: #014C8D; --app-white: #FFFFFF;
+  --s-ok: #2E7D4F; --s-ok-bg: #E3F2E8; --s-warn: #9A6410; --s-warn-bg: #FBEFD6; --s-stop: #B42318; --s-stop-bg: #FBE4E1; --s-info: #3A5A9A; --s-info-bg: #E4EAF6;
+  --display: "Figtree", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(.22,1,.36,1);
+  --bar: 60px; --gutter: var(--page-padding);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--bar) + env(safe-area-inset-top, 0px)); }
+body { margin: 0; background: var(--bg); color: var(--fg-2); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+p { margin: 0; text-wrap: pretty; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: 100%; max-width: var(--page-max); margin: 0 auto; padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+
+/* type */
+.h-hero, .h-statement, .h-sec, .h-sub { margin: 0; font-family: var(--display); font-weight: 500; color: var(--fg); text-wrap: balance; }
+.h-hero { font-size: clamp(2.6rem, 5.2vw, 5rem); line-height: .98; letter-spacing: -0.045em; }
+.h-statement { font-size: clamp(2.2rem, 5vw, 5rem); line-height: 1; letter-spacing: -0.045em; max-width: 20ch; }
+.h-sec { font-size: clamp(1.9rem, 3.6vw, 3.4rem); line-height: 1.03; letter-spacing: -0.04em; max-width: 22ch; }
+.h-sub { font-size: clamp(1.35rem, 2vw, 1.8rem); line-height: 1.15; letter-spacing: -0.025em; }
+.h-hero em, .h-statement em, .h-sec em { font-style: normal; color: var(--fg-3); }
+.hl { color: var(--accent-2); }
+.lede { max-width: 34rem; margin-top: 1.5rem; font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.55; color: var(--fg-2); }
+.body { max-width: 38rem; margin-top: 1.4rem; font-size: 1.08rem; line-height: 1.68; color: var(--fg-2); }
+.body b { color: var(--fg); font-weight: 500; }
+.fine { margin-top: 1rem; font-size: .86rem; color: var(--fg-3); max-width: 60ch; }
+.kicker { margin: 0 0 1rem; font: 400 .72rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); }
+.secno { display: flex; gap: 1rem; align-items: baseline; margin-bottom: 1.6rem; font: 400 .72rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); }
+.secno b { color: var(--accent-2); font-weight: 400; }
+.num { font-variant-numeric: tabular-nums; }
+.ph { color: var(--accent-2); }
+
+/* bar */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 51; background: var(--bg); }
+.bar { position: fixed; z-index: 50; top: env(safe-area-inset-top, 0px); left: 0; right: 0; height: var(--bar); display: flex; align-items: center; gap: 2rem; padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); background: rgba(247,248,250,.84); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.bar-id { display: flex; align-items: center; gap: .8rem; text-decoration: none; font: 400 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--fg); white-space: nowrap; }
+.bar-id b { display: grid; place-items: center; width: 30px; height: 30px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: .66rem; }
+.bar-nav { display: flex; gap: 1.8rem; margin-left: auto; }
+.bar-nav a { font: 400 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2); text-decoration: none; transition: color .25s; }
+.bar-nav a:hover { color: var(--fg); }
+.bar-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; }
+.bar-progress i { display: block; height: 100%; background: var(--accent-2); transform-origin: left; transform: scaleX(0); }
+main { padding-top: var(--bar); }
+
+/* sections */
+.sec { padding-block: clamp(5.5rem, 11vw, 10rem); }
+.s-white { background: var(--s-white); }
+.s-mist { background: var(--s-mist); }
+.s-blue { background: var(--s-blue); }
+.s-navy { --fg: #FFFFFF; --fg-2: rgba(255,255,255,.78); --fg-3: rgba(255,255,255,.6); --line: rgba(255,255,255,.12); --line-2: rgba(255,255,255,.24); --accent: #1E6BB8; --accent-2: #8EC1F2; --accent-soft: rgba(142,193,242,.12); background: var(--s-navy); color: var(--fg-2); }
+.s-blue { --line: rgba(1,76,141,.12); --line-2: rgba(1,76,141,.22); }
+
+/* one sticky rail for the page; only the section in view opens to show its parts */
+:root { --rail-w: 252px; }
+.sec-grid { display: block; }
+.sec-body { min-width: 0; }
+@media (min-width: 1101px) { main { margin-left: var(--rail-w); } .bar { padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); } }
+.srail { position: fixed; z-index: 40; top: calc(var(--bar) + env(safe-area-inset-top, 0px)); left: 0; bottom: 0; width: var(--rail-w); display: flex; flex-direction: column; overflow-y: auto; scrollbar-width: none; padding: 1.8rem 1rem 1.2rem max(1.25rem, env(safe-area-inset-left, 0px)); background: #FFFFFF; border-right: 1px solid rgba(11,13,16,.09); }
+.srail::-webkit-scrollbar { display: none; }
+.srail-t { margin: 0 0 1.8rem .45rem; font: 600 1.15rem/1.15 var(--display); letter-spacing: -0.02em; color: #0B0D10; }
+.srail-t span { display: block; margin-top: .45rem; font: 400 .6rem/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #737C88; }
+.srail-foot { margin-top: auto; padding: 1.2rem .45rem 0; border-top: 1px solid rgba(11,13,16,.08); font: 400 .62rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #737C88; }
+.srail-foot span { color: #014C8D; }
+.srail-k { margin: 0 0 .6rem .4rem; font: 400 .62rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #737C88; }
+.srail > ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
+.srail .s > a { display: flex; gap: .55rem; align-items: baseline; padding: .42rem .45rem; border-radius: 8px; font: 500 .86rem/1.3 var(--display); color: #737C88; text-decoration: none; transition: color .3s var(--ease), background-color .3s var(--ease); }
+.srail .s > a b { flex: none; width: 1.35rem; font: 400 .66rem/1.6 var(--mono); color: #9AA2AC; transition: color .3s; }
+.srail .s > a:hover { color: #0B0D10; background: rgba(1,76,141,.06); }
+.srail .s.done > a { color: #48505B; }
+.srail .s.done > a b { color: #014C8D; }
+.srail .s.on > a { color: #0B0D10; background: rgba(1,76,141,.08); }
+.srail .s.on > a b { color: #014C8D; }
+.sprog { height: 2px; margin: 0 .45rem; border-radius: 2px; background: rgba(1,76,141,.12); overflow: hidden; opacity: 0; transition: opacity .4s; }
+.sprog i { display: block; height: 100%; background: #014C8D; transform-origin: left; transform: scaleX(0); }
+.s.on .sprog { opacity: 1; }
+.sparts-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
+.s.on .sparts-wrap { grid-template-rows: 1fr; }
+.sparts { overflow: hidden; list-style: none; margin: 0; padding: 0 0 0 1.8rem; }
+.sparts li:first-child { margin-top: .45rem; }
+.sparts li:last-child { margin-bottom: .45rem; }
+.sparts a { display: flex; gap: .5rem; padding: .3rem 0 .3rem .7rem; border-left: 2px solid rgba(11,13,16,.1); font: 400 .8rem/1.35 var(--sans); color: #737C88; text-decoration: none; transition: color .3s var(--ease), border-color .3s var(--ease), padding .3s var(--ease); }
+.sparts a i { font: 400 .62rem/1.9 var(--mono); font-style: normal; }
+.sparts a:hover { color: #0B0D10; }
+.sparts a.on { color: #0B0D10; border-left-color: #014C8D; padding-left: .95rem; }
+.sparts a.on i { color: #014C8D; }
+.s.on .sparts li { animation: sp-in .45s var(--ease) both; }
+.s.on .sparts li:nth-child(2) { animation-delay: .06s; } .s.on .sparts li:nth-child(3) { animation-delay: .12s; }
+@keyframes sp-in { from { opacity: 0; transform: translateX(-8px); } }
+.bar-now { display: none; font: 400 .66rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-left: auto; transition: opacity .3s; }
+.bar-now.fade { opacity: 0; }
+.bar-nav a { position: relative; }
+.bar-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.bar-nav a:hover::after, .bar-nav a.on::after { transform: scaleX(1); }
+.bar-nav a.on { color: var(--fg); }
+
+/* hover fills on rows */
+.disc li:not(.disc-h), .points li { background: linear-gradient(90deg, var(--accent-soft), transparent) no-repeat 0 0 / 0% 100%; transition: background-size .55s var(--ease); }
+.disc li:not(.disc-h):hover, .points li:hover { background-size: 100% 100%; }
+.lessons li h3 { transition: transform .45s var(--ease), color .3s; }
+.lessons li:hover h3 { transform: translateX(8px); color: var(--accent-2); }
+.measure .m h3 { transition: color .3s; }
+.measure .m:hover h3 { color: var(--accent-2); }
+.story-steps li h3, .story-steps li p:not(.st-k) { transform: translateX(-10px); transition: color .6s var(--ease), transform .7s var(--ease); }
+.story-steps li.is-on h3, .story-steps li.is-on p:not(.st-k) { transform: none; }
+
+/* word reveal for headlines (only headlines below the fold are hidden, and only once script runs) */
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.split .w > span { display: inline-block; transform: translateY(108%); transition: transform .95s var(--ease); transition-delay: calc(var(--i, 0) * 32ms); }
+.split.in .w > span { transform: none; }
+
+.part { display: flex; align-items: center; gap: .7rem; margin: clamp(3rem, 6vw, 5rem) 0 1.5rem; font: 400 .72rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg); scroll-margin-top: calc(var(--bar) + 2rem); }
+.part i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 700 .66rem/1 var(--mono); font-style: normal; }
+.scn .part, .dec .part { margin-top: 0; }
+.sec-body > .part:first-child { margin-top: 0; }
+.gap { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+
+/* hero */
+.hero { padding-block: clamp(3.5rem, 7vw, 6.5rem) clamp(4rem, 7vw, 6rem); }
+.a-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.asks { list-style: none; margin: 2.2rem 0 0; padding: 0; border-top: 1px solid var(--line); max-width: 34rem; }
+.asks button { display: flex; align-items: baseline; gap: 1rem; width: 100%; padding: .85rem 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; font: 500 1.02rem var(--display); color: var(--fg-3); cursor: pointer; transition: color .35s; }
+.asks button span { flex: none; width: 6.8rem; font: 400 .66rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); transition: color .35s; }
+.asks button:hover { color: var(--fg-2); }
+.asks button[aria-pressed="true"] { color: var(--fg); }
+.asks button[aria-pressed="true"] span { color: var(--accent-2); }
+.asks button { position: relative; }
+.asks button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform .4s var(--ease); }
+.asks button[aria-pressed="true"]::after { transform: scaleX(1); }
+.asks.playing button[aria-pressed="true"]::after { animation: ask-fill 2.8s linear both; }
+@keyframes ask-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* phone mockup: graphite frame, side keys, black bezel, punch-hole camera, glass glare */
+.phone { --w: 300px; position: relative; width: min(var(--w), 100%); aspect-ratio: 9 / 19.5; margin-inline: auto; padding: 3px; border-radius: calc(var(--w) * .155); background: linear-gradient(150deg, var(--metal-1) 0%, var(--metal-2) 20%, var(--metal-3) 50%, var(--metal-2) 80%, var(--metal-1) 100%); box-shadow: 0 0 0 1px rgba(11,13,16,.18), 0 50px 80px -46px rgba(1,76,141,.45), 0 24px 44px -26px rgba(11,13,16,.45); }
+.phone::before, .phone::after { content: ""; position: absolute; right: -3px; width: 3px; border-radius: 0 3px 3px 0; background: linear-gradient(90deg, var(--metal-3), var(--metal-1)); }
+.phone::before { top: 21%; height: 8%; }
+.phone::after { top: 33%; height: 15%; }
+.bezel { position: relative; height: 100%; padding: calc(var(--w) * .028); border-radius: calc(var(--w) * .145); background: var(--bezel); }
+.bezel::after { content: ""; position: absolute; z-index: 4; inset: calc(var(--w) * .028); border-radius: calc(var(--w) * .12); pointer-events: none; background: linear-gradient(to top, rgba(255,255,255,.0), rgba(255,255,255,0)), linear-gradient(118deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.05) 16%, transparent 34%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+.phone { --sb: calc(var(--w) * .105); }
+.screen { position: relative; height: 100%; overflow: hidden; border-radius: calc(var(--w) * .12); background: var(--app-white); }
+.screen img { width: 100%; height: auto; }
+.screen.scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.screen.scroll::-webkit-scrollbar { display: none; }
+.bezel:has(.screen.scroll)::after { background: linear-gradient(to top, rgba(255,255,255,.85), rgba(255,255,255,0) 9%), linear-gradient(118deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.05) 16%, transparent 34%); }
+.phone .bezel::before { content: ""; position: absolute; z-index: 5; left: 50%; bottom: calc(var(--w) * .028 + 7px); width: 34%; height: 4px; margin-left: -17%; border-radius: 4px; background: rgba(11,13,16,.55); }
+.screen.fit > img { height: calc(100% - var(--sb)); object-fit: cover; object-position: top; }
+.screen.stack img { position: absolute; left: 0; right: 0; top: var(--sb); width: 100%; height: calc(100% - var(--sb)); object-fit: cover; object-position: top; opacity: 0; transform: translateY(9%) scale(1.03); transition: opacity .55s var(--ease), transform .8s var(--ease); }
+.screen.stack img.is-on { opacity: 1; transform: none; z-index: 1; }
+.screen.stack img.is-out { opacity: 0; transform: translateY(-5%) scale(.96); }
+.phone { transition: transform .6s var(--ease), box-shadow .6s var(--ease); will-change: transform; }
+.phone.is-tilt { box-shadow: 0 0 0 1px rgba(11,13,16,.18), 0 70px 90px -46px rgba(1,76,141,.55), 0 30px 50px -26px rgba(11,13,16,.5); }
+.sbar { position: sticky; top: 0; z-index: 3; height: var(--sb); display: flex; justify-content: space-between; align-items: center; padding: 0 calc(var(--w) * .085); background: var(--app-white); font: 600 calc(var(--w) * .042)/1 var(--sans); color: var(--app-ink); letter-spacing: -.01em; }
+.screen.stack .sbar { position: absolute; left: 0; right: 0; }
+.sbar::after { content: ""; position: absolute; left: 50%; top: calc(var(--sb) * .2); width: calc(var(--w) * .27); height: calc(var(--sb) * .6); margin-left: calc(var(--w) * -.135); border-radius: 999px; background: #000; }
+.sig { display: flex; align-items: flex-end; gap: 2px; }
+.sig i { width: 3px; background: var(--app-ink); border-radius: 1px; }
+.sig i:nth-child(1) { height: 5px; } .sig i:nth-child(2) { height: 7px; } .sig i:nth-child(3) { height: 9px; }
+.sig b { width: 18px; height: 9px; margin-left: 5px; border: 1.5px solid var(--app-ink); border-radius: 3px; background: linear-gradient(90deg, var(--app-ink) 70%, transparent 70%) content-box; padding: 1px; }
+.hero-stage { position: relative; margin: 0; display: grid; place-items: center; padding-block: 1rem; }
+.hero-stage .front { --w: 320px; z-index: 2; }
+.hero-stage .back { --w: 270px; position: absolute; left: 50%; top: 50%; transform: translate(-108%, -46%) rotate(-7deg); opacity: .9; filter: saturate(.85); }
+
+/* glance */
+.glance { padding-block: 0 clamp(4rem, 8vw, 6rem); }
+.glance-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding-bottom: 1rem; border-bottom: 1px solid var(--line-2); }
+.glance-head .h-sub { font-size: 1.1rem; }
+.g-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g-cell { padding: 1.6rem 1.4rem 1.6rem 0; display: grid; gap: .5rem; align-content: start; border-bottom: 1px solid var(--line); }
+.g-cell + .g-cell { padding-left: 1.4rem; border-left: 1px solid var(--line); }
+.g-num { font: 400 clamp(2.4rem, 4vw, 3.4rem)/1 var(--display); letter-spacing: -0.04em; color: var(--fg); }
+.g-k { font: 500 .98rem/1.3 var(--display); color: var(--fg); }
+.g-sub { font-size: .88rem; color: var(--fg-3); }
+
+/* context */
+.ctx { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; }
+.scn { border: 1px solid var(--line-2); border-radius: 14px; padding: 1.5rem; background: var(--bg-2); }
+.scn dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .7rem 1.4rem; }
+.scn dt { font: 400 .66rem/1.9 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); }
+.scn dd { margin: 0; color: var(--fg); font: 500 1rem/1.5 var(--display); }
+
+/* screens */
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.2rem, 3vw, 2.5rem); }
+.scr { margin: 0; min-width: 0; }
+.shots .phone { --w: 300px; }
+.scr figcaption { margin-top: 1.1rem; padding-left: .9rem; border-left: 1px solid var(--line-2); font-size: .94rem; line-height: 1.55; color: var(--fg-2); }
+.scr figcaption span { display: block; margin-bottom: .35rem; font: 400 .66rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); }
+.scr figcaption span.new { color: var(--accent-2); }
+.scr figcaption b { color: var(--fg); font-weight: 500; }
+.scrollnote { display: inline-flex; gap: .4rem; margin-top: .7rem; font: 400 .62rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); }
+.pull { max-width: 26ch; font: 500 clamp(1.6rem, 3vw, 2.5rem)/1.12 var(--display); letter-spacing: -0.03em; color: var(--fg); }
+
+/* disc tables */
+.disc { list-style: none; margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0; }
+.disc li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.2fr); gap: 2rem; padding: 1.2rem 0; border-bottom: 1px solid var(--line); font-size: .98rem; line-height: 1.5; }
+.disc li > span:nth-child(1) { color: var(--fg-3); }
+.disc li > span:nth-child(2) { color: var(--fg); font: 500 1.05rem/1.45 var(--display); }
+.disc li > span:nth-child(3) { color: var(--accent-2); }
+.disc li > span:nth-child(3)::before { content: "\2192\00a0"; }
+.disc .disc-h { padding-bottom: .8rem; border-bottom-color: var(--line-2); }
+.disc .disc-h span { font: 400 .66rem var(--mono) !important; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3) !important; }
+.disc .disc-h span:nth-child(3)::before { content: none; }
+.disc.two li { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.disc.two li > span:nth-child(2) { color: var(--accent-2); font: 400 1rem/1.5 var(--sans); }
+.disc.two li > span:nth-child(2)::before { content: "\2192\00a0"; }
+.disc.two li > span:nth-child(1) { color: var(--fg); font: 500 1.05rem/1.45 var(--display); }
+.disc.two .disc-h span:nth-child(2)::before { content: none; }
+
+/* decisions */
+.dec { padding-top: clamp(4rem, 8vw, 7rem); }
+.dec-n { font: 400 .72rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 1rem; }
+.dec-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); }
+.pair .phone { --w: 270px; }
+.points { list-style: none; margin: 1.8rem 0 0; padding: 0; border-top: 1px solid var(--line); max-width: 36rem; }
+.points li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: .6rem; padding: .95rem 0; border-bottom: 1px solid var(--line); font-size: 1rem; line-height: 1.55; }
+.points li::before { content: attr(data-n); font: 400 .72rem/1.9 var(--mono); color: var(--accent-2); }
+.points b { color: var(--fg); font-weight: 500; }
+
+/* scroll story */
+.story { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
+.story-fig { position: sticky; top: calc(var(--bar) + env(safe-area-inset-top, 0px) + 6vh); align-self: start; }
+.story-fig .phone { --w: 320px; }
+.story-steps { list-style: none; margin: 0; padding: 0; }
+.story-steps li { display: flex; flex-direction: column; justify-content: center; min-height: 72svh; padding-left: 1.5rem; border-left: 1px solid var(--line); transition: border-color .6s var(--ease); }
+.story-steps li.is-on { border-left-color: var(--accent-2); }
+.st-k { margin: 0 0 .9rem; font: 400 .72rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); }
+.story-steps li.is-on .st-k { color: var(--accent-2); }
+.story-steps h3 { margin: 0; font: 500 clamp(1.7rem, 3vw, 2.6rem)/1.06 var(--display); letter-spacing: -0.03em; color: var(--fg); transition: color .6s var(--ease); }
+.story-steps p:not(.st-k) { max-width: 32rem; margin: 1rem 0 0; font-size: 1.05rem; line-height: 1.65; color: var(--fg-2); transition: color .6s var(--ease); }
+.story-steps li:not(.is-on) h3, .story-steps li:not(.is-on) p:not(.st-k) { color: var(--fg-3); }
+.st-img { display: none; }
+
+/* band */
+/* the tilted band bleeds on entry; clip it to the page so it never adds a sideways scroll (clip keeps sticky working) */
+html { overflow-x: clip; }
+.band { overflow: hidden; background: var(--accent); border-block: 1px solid rgba(255,255,255,.12); }
+.band-track { display: flex; width: max-content; padding-block: 1.1rem; }
+.band-track span { padding-inline: 1.6rem; font: 500 clamp(1.3rem, 2.4vw, 2rem)/1 var(--display); letter-spacing: -0.02em; color: var(--on-accent); white-space: nowrap; }
+.band-track span::after { content: "·"; margin-left: 3.2rem; color: rgba(255,255,255,.5); }
+
+/* journey */
+.spine { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; border-top: 1px solid var(--line-2); }
+.spine li { flex: 1 1 0; min-width: 7rem; padding: .9rem .75rem .9rem 0; font: 500 .95rem/1.3 var(--display); color: var(--fg-3); position: relative; transition: color .4s var(--ease); }
+.spine li::before { content: ""; position: absolute; top: -2px; left: 0; right: .75rem; height: 2px; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform .5s var(--ease); }
+.spine li.on { color: var(--fg); }
+.spine li.on::before { transform: scaleX(1); }
+.band:hover .band-track { animation-play-state: paused; }
+.mock .bd.swap { animation: swap .45s var(--ease); }
+@keyframes swap { from { opacity: .25; transform: translateY(8px); } }
+.spine li span { display: block; font: 400 .62rem var(--mono); letter-spacing: .1em; color: var(--accent-2); margin-bottom: .3rem; }
+.reel-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 2rem; }
+.reel-nav .btns { display: flex; gap: .5rem; }
+.reel-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); background: transparent; color: var(--fg); font: 500 1rem/1 var(--sans); cursor: pointer; transition: background-color .25s, border-color .25s; }
+.reel-nav button:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.reel { display: flex; gap: clamp(1rem, 2vw, 1.6rem); overflow-x: auto; scroll-snap-type: x mandatory; padding: 1.2rem 0 1.6rem; scrollbar-width: thin; }
+.reel .scr { flex: none; width: 250px; scroll-snap-align: start; }
+.reel .phone { --w: 250px; }
+.side { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--line-2); border-radius: 14px; background: var(--bg-2); }
+.side .phone { --w: 240px; }
+.states-phone { --w: 320px; }
+
+/* states */
+.st-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.states { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.8rem; }
+.states button { font: 400 .68rem/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; padding: .7rem .9rem; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--fg-2); cursor: pointer; transition: background-color .25s, color .25s, border-color .25s; }
+.states button:hover { border-color: var(--accent-2); color: var(--fg); }
+.states button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.rulebox { margin-top: 1.4rem; min-height: 4.2rem; padding-left: 1rem; border-left: 1px solid var(--accent-2); font-size: 1.02rem; color: var(--fg); max-width: 36rem; }
+.mock { position: absolute; left: 0; right: 0; bottom: 0; top: var(--sb); display: flex; flex-direction: column; font: 400 11.5px/1.35 var(--sans); color: var(--app-ink); background: var(--app-white); }
+
+.mock .ttl { padding: 10px 18px 14px; font: 600 15px/1.2 var(--sans); }
+.mock .bd { padding: 0 16px; display: grid; gap: 12px; }
+.mplan { background: linear-gradient(135deg, #012E55, #014C8D); color: var(--app-white); border-radius: 14px; padding: 15px; display: grid; gap: 6px; }
+.mplan .r { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.mplan b { font: 700 14px/1.2 var(--sans); }
+.mplan small { font-size: 10.5px; opacity: .85; }
+.pill { font: 600 9.5px/1 var(--sans); padding: 5px 8px; border-radius: 999px; white-space: nowrap; }
+.pill.ok { background: var(--s-ok-bg); color: var(--s-ok); } .pill.warn { background: var(--s-warn-bg); color: var(--s-warn); }
+.pill.stop { background: var(--s-stop-bg); color: var(--s-stop); } .pill.info { background: var(--s-info-bg); color: var(--s-info); }
+.mban { border-radius: 10px; padding: 11px; display: grid; gap: 2px; font-size: 11px; }
+.mban b { font: 700 12px/1.2 var(--sans); }
+.mban.ok { background: var(--s-ok-bg); color: var(--s-ok); } .mban.warn { background: var(--s-warn-bg); color: var(--s-warn); }
+.mban.stop { background: var(--s-stop-bg); color: var(--s-stop); } .mban.info { background: var(--s-info-bg); color: var(--s-info); }
+.mben { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 11px; border: 1px solid var(--app-line); border-radius: 12px; }
+.mben::before { content: ""; width: 32px; height: 32px; border-radius: 9px; background: #E3EEF9; }
+.mben b { display: block; font: 600 12px/1.25 var(--sans); }
+.mben small { font-size: 10.5px; color: var(--app-muted); }
+.mben.dim { opacity: .55; }
+.mbtn { text-align: center; padding: 12px; border-radius: 10px; font: 600 12.5px/1 var(--sans); background: var(--app-blue); color: var(--app-white); }
+.mbtn.ghost { background: transparent; color: var(--app-ink); border: 1px solid var(--app-ink); }
+.mbtn.off { background: var(--app-grey); color: var(--app-muted); }
+.brands { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.brands span { font: 500 .92rem/1 var(--display); padding: .6rem .9rem; border-radius: 999px; border: 1px solid var(--line-2); color: var(--fg); }
+
+/* impact */
+.measure { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-2); margin-top: clamp(2rem, 4vw, 3rem); }
+.m { padding: 1.4rem 1.4rem 1.6rem 0; border-bottom: 1px solid var(--line); display: grid; gap: .45rem; align-content: start; }
+.m:not(:nth-child(3n+1)) { padding-left: 1.4rem; border-left: 1px solid var(--line); }
+.m .kicker { margin: 0; color: var(--accent-2); }
+.m h3 { margin: 0; font: 500 1.15rem/1.3 var(--display); color: var(--fg); }
+.m p { font-size: .94rem; }
+.caveat { margin-top: 1.6rem; padding: 1rem 1.2rem; border-radius: 10px; background: var(--accent-soft); border: 1px solid rgba(1,76,141,.18); font-size: .94rem; color: var(--fg-2); max-width: 70ch; }
+.caveat b { color: var(--fg); font-weight: 500; }
+
+/* lessons + close */
+.lessons { list-style: none; margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0; border-top: 1px solid var(--line-2); }
+.lessons li { display: grid; grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.3fr); gap: 2rem; padding: 1.6rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.lessons li > span { font: 400 .72rem var(--mono); color: var(--accent-2); letter-spacing: .1em; }
+.lessons h3 { margin: 0; font: 500 clamp(1.25rem, 2vw, 1.6rem)/1.15 var(--display); letter-spacing: -0.02em; color: var(--fg); }
+.lessons p { font-size: 1rem; }
+.hero, .glance { background: var(--s-white); }
+.hero { background: radial-gradient(70% 80% at 85% 30%, rgba(1,76,141,.10), transparent 70%), var(--s-white); }
+.close { padding-block: clamp(5rem, 10vw, 9rem); background: radial-gradient(120% 90% at 50% 120%, rgba(30,107,184,.45), transparent 60%), var(--s-navy); }
+.close .h-statement { max-width: 22ch; }
+.foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 4rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font: 400 .66rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); }
+
+@media (max-width: 1100px) {
+  .srail { display: none; }
+  .sec-grid { grid-template-columns: minmax(0, 1fr); }
+  .sec-body { grid-column: auto; }
+  .bar-now { display: inline; }
+  .bar-nav { display: none; }
+}
+@media (max-width: 1000px) {
+  .a-grid, .ctx, .dec-grid, .st-grid { grid-template-columns: minmax(0, 1fr); }
+  .shots { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+  .g-grid, .measure { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g-cell:nth-child(3) { padding-left: 0; border-left: 0; }
+  .m:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
+  .m:nth-child(even) { padding-left: 1.4rem; border-left: 1px solid var(--line); }
+  .story { grid-template-columns: minmax(0, 1fr); }
+  .story-fig { display: none; }
+  .story-steps li { min-height: 0; padding-block: 2rem; border-left-color: var(--accent-2); }
+  .story-steps li:not(.is-on) h3, .story-steps li:not(.is-on) p:not(.st-k) { color: inherit; }
+  .story-steps li h3 { color: var(--fg); }
+  .st-img { display: block; width: min(300px, 100%); margin-top: 1.4rem; border-radius: 24px; border: 1px solid var(--line-2); }
+  .hero-stage .back { display: none; }
+  .lessons li { grid-template-columns: 3rem minmax(0, 1fr); }
+  .lessons li p { grid-column: 2; }
+}
+@media (max-width: 760px) {
+  .bar-nav { display: none; }
+  .disc li, .disc.two li { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+  .disc .disc-h { display: none; }
+  .pair { grid-template-columns: minmax(0, 1fr); max-width: 360px; }
+  .side { grid-template-columns: minmax(0, 1fr); }
+  .side .phone { margin-inline: 0; }
+}
+@media (max-width: 520px) {
+  .g-grid, .measure { grid-template-columns: minmax(0, 1fr); }
+  .g-cell + .g-cell, .m:nth-child(even) { padding-left: 0; border-left: 0; }
+  .hero-stage .front { --w: 280px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .band-track { animation: marquee 32s linear infinite; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .reel { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; }
+
+  /* page load: hero copy rises in sequence, the phones land */
+  .hero .secno, .hero .h-hero, .hero .lede, .hero .asks li { animation: load-rise .9s var(--ease) both; }
+  .hero .h-hero { animation-delay: .08s; } .hero .lede { animation-delay: .16s; }
+  .hero .asks li:nth-child(1) { animation-delay: .24s; } .hero .asks li:nth-child(2) { animation-delay: .29s; } .hero .asks li:nth-child(3) { animation-delay: .34s; }
+  .hero .asks li:nth-child(4) { animation-delay: .39s; } .hero .asks li:nth-child(5) { animation-delay: .44s; } .hero .asks li:nth-child(6) { animation-delay: .49s; }
+  .hero-stage .front { animation: phone-land 1.2s var(--ease) .2s both; }
+  .hero-stage .back { animation: phone-land-back 1.3s var(--ease) .35s both; }
+  .glance .g-cell { animation: load-rise .9s var(--ease) .5s both; }
+  @keyframes load-rise { from { opacity: 0; transform: translateY(22px); } }
+  @keyframes phone-land { from { opacity: 0; transform: translateY(80px) rotate(5deg) scale(.94); } }
+  @keyframes phone-land-back { from { opacity: 0; transform: translate(-60%, -30%) rotate(4deg); } to { transform: translate(-108%, -46%) rotate(-7deg); } }
+
+  /* scroll-driven: anything without support simply stays put, fully visible */
+  @supports (animation-timeline: view()) {
+    .part, .sec .body, .sec .pull, .sec .scn, .sec .dec-n,
+    .disc li, .points li, .measure .m, .lessons li, .spine li, .side, .reel-nav, .close .kicker {
+      animation: rv-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 80%;
+    }
+    @keyframes rv-rise { from { opacity: .12; transform: translateY(34px); } }
+
+    .part { animation-name: rv-wipe; }
+    @keyframes rv-wipe { from { clip-path: inset(0 100% 0 0); opacity: .3; } to { clip-path: inset(0 0 0 0); } }
+
+    .shots .scr, .pair .scr, .reel .scr, .story-fig {
+      animation: rv-phone linear both; animation-timeline: view(); animation-range: entry 0% cover 32%;
+    }
+    .pair .scr:nth-child(2) { animation: rv-phone linear both, par linear both; animation-timeline: view(), view(); animation-range: entry 0% cover 32%, cover 0% cover 100%; }
+    @keyframes par { from { translate: 0 70px; } to { translate: 0 -70px; } }
+    .hero-stage .back { animation: phone-land-back 1.3s var(--ease) .35s both, hero-par-b linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 90vh; }
+    .hero-stage .front { animation: phone-land 1.2s var(--ease) .2s both, hero-par-f linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 90vh; }
+    @keyframes hero-par-b { to { translate: -50px -120px; rotate: -5deg; } }
+    @keyframes hero-par-f { to { translate: 0 60px; rotate: 2deg; } }
+    @keyframes rv-phone { from { opacity: .15; transform: perspective(1400px) translateY(90px) rotateX(20deg) scale(.93); } }
+
+    /* section transitions: tinted bands open from a rounded card to full bleed */
+    .sec { animation: sec-open linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    @keyframes sec-open { from { clip-path: inset(0 4% round 48px); } to { clip-path: inset(0 0 round 0); } }
+    .band { animation: band-in linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    @keyframes band-in { from { transform: rotate(-2deg) scale(1.04); } to { transform: none; } }
+    .close { animation: close-in linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+    @keyframes close-in { from { background-size: 100% 40%; background-position: bottom; } to { background-size: 100% 100%; } }
+  }
+}
+</style>
+
+<header class="bar">
+  <a class="bar-id" href="#top"><b>BF</b>Utilisation · Case study</a>
+  <nav class="bar-nav" aria-label="Sections">
+    <a href="#story">Story</a><a href="#problem">Problem</a><a href="#decisions">Decisions</a><a href="#journey">Journey</a><a href="#impact">Impact</a>
+  </nav>
+  <span class="bar-now" id="barNow" aria-live="polite"></span>
+  <div class="bar-progress" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<nav class="srail show" id="srail" aria-label="Case study sections">
+  <p class="srail-t">Utilisation<span>Bajaj Finserv Health · Case study</span></p>
+  <p class="srail-k">Contents</p>
+  <ol>
+    <li class="s" data-sec="overview"><a href="#overview"><b>01</b><span>Overview</span></a><div class="sprog" aria-hidden="true"><i></i></div><div class="sparts-wrap"><ol class="sparts"></ol></div></li>
+    <li class="s" data-sec="story"><a href="#story"><b>02</b><span>Context</span></a><div class="sprog" aria-hidden="true"><i></i></div><div class="sparts-wrap"><ol class="sparts"><li><a href="#p02a"><i>A</i>The member</a></li><li><a href="#p02b"><i>B</i>The scenario</a></li></ol></div></li>
+    <li class="s" data-sec="problem"><a href="#problem"><b>03</b><span>The problem</span></a><div class="sprog" aria-hidden="true"><i></i></div><div class="sparts-wrap"><ol class="sparts"><li><a href="#p03a"><i>A</i>The screens as they were</a></li><li><a href="#p03b"><i>B</i>What it added up to</a></li><li><a href="#p03c"><i>C</i>Design objectives</a></li></ol></div></li>
+    <li class="s" data-sec="rules"><a href="#rules"><b>04</b><span>Constraints</span></a><div class="sprog" aria-hidden="true"><i></i></div><div class="sparts-wrap"><ol class="sparts"><li><a href="#p04a"><i>A</i>The rulebook</a></li></ol></div></li>
+    <li class="s" data-sec="decisions"><a href="#decisions"><b>05</b><span>Decisions</span></a><div class="sprog" aria-hidden="true"><i></i></div><div class="sparts-wrap"><ol class="sparts"><li><a href="#p05a"><i>A</i>Plan first</a></li><li><a href="#p05b"><i>B</i>Split the wallet</a></li><li><a href="#p05c"><i>C</i>Plan-first everywhere</a></li></ol></div></li>
+    <li class="s" data-sec="journey"><a href="#journey"><b>06</b><span>The journey</span></a><div class="sprog" aria-hidden="true"><i></i></div><div class="sparts-wrap"><ol class="sparts"><li><a href="#p06a"><i>A</i>Step by step</a></li><li><a href="#p06b"><i>B</i>When it isn't covered</a></li></ol></div></li>
+    <li class="s" data-sec="states"><a href="#states"><b>07</b><span>Benefit states</span></a><div class="sprog" aria-hidden="true"><i></i></div><div class="sparts-wrap"><ol class="sparts"><li><a href="#p07a"><i>A</i>Seven states</a></li><li><a href="#p07b"><i>B</i>Many partners</a></li></ol></div></li>
+    <li class="s" data-sec="impact"><a href="#impact"><b>08</b><span>Impact</span></a><div class="sprog" aria-hidden="true"><i></i></div><div class="sparts-wrap"><ol class="sparts"><li><a href="#p08a"><i>A</i>Before and after</a></li><li><a href="#p08b"><i>B</i>What I'd measure</a></li></ol></div></li>
+    <li class="s" data-sec="learned"><a href="#learned"><b>09</b><span>What I learned</span></a><div class="sprog" aria-hidden="true"><i></i></div><div class="sparts-wrap"><ol class="sparts"><li><a href="#p09a"><i>A</i>Four lessons</a></li></ol></div></li>
+  
+    <li class="s" data-sec="takeaway"><a href="#takeaway"><b>→</b><span>Takeaway</span></a><div class="sprog" aria-hidden="true"><i></i></div><div class="sparts-wrap"><ol class="sparts"></ol></div></li>
+  </ol>
+  <div class="srail-foot"><span id="readPct">0%</span> read</div>
+</nav>
+
+<main id="top">
+
+<!-- ============ 01 HERO ============ -->
+<section class="hero" id="overview">
+  <div class="wrap a-grid">
+    <div>
+      <p class="secno"><b>01</b> Case study · Bajaj Finserv Health</p>
+      <h1 class="h-hero">Utilisation. <em>From having benefits to using them.</em></h1>
+      <p class="lede">An employer-funded health plan is only worth what members can actually find, understand and book. This is the redesign of that path, told through one member and one thyroid test.</p>
+      <ol class="asks" id="asks">
+        <li><button type="button" data-i="0" aria-pressed="true"><span>Your plans</span>Every plan, with Manage or Utilize</button></li>
+        <li><button type="button" data-i="1" aria-pressed="false"><span>Plan details</span>Total value above the benefits</button></li>
+        <li><button type="button" data-i="2" aria-pressed="false"><span>Usage</span>Credits and vouchers, per member</button></li>
+        <li><button type="button" data-i="3" aria-pressed="false"><span>Labs</span>What's covered, before the search</button></li>
+        <li><button type="button" data-i="4" aria-pressed="false"><span>Cart</span>Booking for a plan member, ₹0</button></li>
+        <li><button type="button" data-i="5" aria-pressed="false"><span>Confirmed</span>And a free checkup for family</button></li>
+      </ol>
+    </div>
+    <figure class="hero-stage" aria-label="Redesigned screens">
+      <div class="phone back" aria-hidden="true"><div class="bezel"><div class="screen fit"><div class="sbar" aria-hidden="true"><span>9:41</span><span class="sig"><i></i><i></i><i></i><b></b></span></div><img src="img/screens/plan-details.png?v=3" alt=""></div></div></div>
+      <div class="phone front"><div class="bezel"><div class="screen stack" id="heroDevice"><div class="sbar" aria-hidden="true"><span>9:41</span><span class="sig"><i></i><i></i><i></i><b></b></span></div>
+        <img class="is-on" src="img/screens/your-plans.png?v=3" alt="Your Plans">
+        <img src="img/screens/plan-details.png?v=3" alt="Plan Details">
+        <img src="img/screens/usage-v2.png?v=3" alt="Usage Summary">
+        <img src="img/screens/labs.png?v=3" alt="Labs">
+        <img src="img/screens/cart.png?v=3" alt="Cart">
+        <img src="img/screens/confirmed.png?v=3" alt="Booking confirmed">
+      </div></div></div>
+    </figure>
+  </div>
+</section>
+
+<!-- glance -->
+<section class="glance">
+  <div class="wrap">
+    <div class="glance-head"><h2 class="h-sub">What one experience had to hold</h2><span class="kicker" style="margin:0">Scope from the PRD · results pending</span></div>
+    <div class="g-grid">
+      <div class="g-cell"><p class="g-num num">5</p><p class="g-k">Partner brands</p><p class="g-sub">On the screens in this study, one template.</p></div>
+      <div class="g-cell"><p class="g-num num">3</p><p class="g-k">Wallet types</p><p class="g-sub">Master, fungible with vouchers, additive.</p></div>
+      <div class="g-cell"><p class="g-num num">7</p><p class="g-k">Benefit states</p><p class="g-sub">Each with its own message and action.</p></div>
+      <div class="g-cell"><p class="g-num num">₹0</p><p class="g-k">The goal at checkout</p><p class="g-sub">When the plan covers it, say so all the way.</p></div>
+    </div>
+    <div class="g-grid" style="margin-top:0">
+      <div class="g-cell"><p class="kicker" style="margin:0">My role</p><p class="g-k">UX / Product Design</p></div>
+      <div class="g-cell"><p class="kicker" style="margin:0">Platform</p><p class="g-k">Mobile · PWA and partner apps</p></div>
+      <div class="g-cell"><p class="kicker" style="margin:0">Scope</p><p class="g-k">Plans, usage, service pages, booking</p></div>
+      <div class="g-cell"><p class="kicker" style="margin:0">Duration</p><p class="g-k ph">[Add duration]</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 CONTEXT ============ -->
+<section class="sec s-mist" id="story">
+  <div class="wrap sec-grid">
+    <div class="sec-body">
+    <p class="part" id="p02a"><i>A</i>The member</p>
+    <div class="ctx">
+      <div>
+        <h2 class="h-statement">₹63,000 of cover. <em>One <span class="hl">thyroid test</span>.</em></h2>
+        <p class="body">Meet Anurag. Their employer provides a health plan worth <b>₹63,000</b>, and their doctor has just asked for a thyroid test. The test is covered and the money is there. All Anurag has to do is open the app and use it.</p>
+        <p class="body">This case study follows Anurag twice: once through the experience as it was, and once through the one I designed.</p>
+      </div>
+      <div class="scn">
+        <p class="part" id="p02b"><i>B</i>The scenario</p>
+        <dl>
+          <dt>Who</dt><dd>Anurag, 28, a plan member</dd>
+          <dt>Plan</dt><dd>Corporate health plan, ₹63,000</dd>
+          <dt>Family</dt><dd>Dependants on the same plan</dd>
+          <dt>Task</dt><dd>Book a covered thyroid test</dd>
+        </dl>
+        <p class="fine">An illustrative member, built from the names, plans and amounts on the real screens. Not a research participant.</p>
+      </div>
+    </div>
+  </div>
+    </div>
+</section>
+
+<!-- ============ 03 PROBLEM ============ -->
+<section class="sec s-white" id="problem">
+  <div class="wrap sec-grid">
+    <div class="sec-body">
+    <h2 class="h-statement">Everything was in the app. <em>Nothing was in one place.</em></h2>
+    <p class="body">Anurag opens the app. Here is what they find, in the order they find it.</p>
+    <p class="part" id="p03a"><i>A</i>The screens as they were</p>
+    <div class="shots gap">
+      <figure class="scr">
+        <div class="phone"><div class="bezel"><div class="screen scroll" tabindex="0" aria-label="Old homepage, scrollable"><div class="sbar" aria-hidden="true"><span>9:41</span><span class="sig"><i></i><i></i><i></i><b></b></span></div><img src="img/screens/before-home.png?v=3" alt="Old health homepage: plan card, quick actions, bookings, deals, doctors, symptoms and lab offers in one long scroll"></div></div></div>
+        <figcaption><span>Before · Homepage</span><b>A homepage doing every job.</b> The plan is one card among bookings, deals, doctors and lab offers. It's a catalogue, not a starting point.</figcaption>
+      </figure>
+      <figure class="scr">
+        <div class="phone"><div class="bezel"><div class="screen scroll" tabindex="0" aria-label="Old Plan Overview, scrollable"><div class="sbar" aria-hidden="true"><span>9:41</span><span class="sig"><i></i><i></i><i></i><b></b></span></div><img src="img/screens/before-plan-overview.png?v=3" alt="Old Plan Overview: a list of benefit names"></div></div></div>
+        <figcaption><span>Before · Plan Overview</span><b>Names, not answers.</b> Master Wellness, Ambulance Booking, Wellness Visits. Is a thyroid test in there? Limits sit a tap deeper; coverage in another tab.</figcaption>
+      </figure>
+      <figure class="scr">
+        <div class="phone"><div class="bezel"><div class="screen scroll" tabindex="0" aria-label="Old Usage Summary, scrollable"><div class="sbar" aria-hidden="true"><span>9:41</span><span class="sig"><i></i><i></i><i></i><b></b></span></div><img src="img/screens/before-usage.png?v=3" alt="Old Usage Summary: one Total Credits pot with balance rings"></div></div></div>
+        <figcaption><span>Before · Usage Summary</span><b>A number without its rules.</b> ₹10,000 of ₹15,000 available. For whom? Covering what? Is a lab test under Doctor, Labs or "+2 Benefits"?</figcaption>
+      </figure>
+    </div>
+    <p class="scrollnote">↕ Screens scroll</p>
+    <p class="part" id="p03b"><i>B</i>What it added up to</p>
+    <div class="gap">
+      <p class="pull">Three screens, three partial answers. <span class="hl">None of them got Anurag to a booking.</span></p>
+      <p class="fine">Evidence note: drawn from the existing screens and the PRD. Usability findings, support data or analytics would be needed to show how much members struggled.</p>
+    </div>
+    <p class="part" id="p03c"><i>C</i>Design objectives</p>
+    <ol class="disc two gap">
+      <li class="disc-h"><span>Anurag's question</span><span>Design objective</span></li>
+      <li><span>Where do I start?</span><span>Start from the plan, not a catalogue of services.</span></li>
+      <li><span>What's left?</span><span>Show balances per member, with money and visit counts kept apart.</span></li>
+      <li><span>Is this covered?</span><span>Carry "using plan benefits" from the first listing to checkout.</span></li>
+      <li><span>For whom?</span><span>Name the member at the point of booking.</span></li>
+      <li><span>And if it isn't?</span><span>Give every unavailable state a reason and a next step.</span></li>
+    </ol>
+  </div>
+    </div>
+</section>
+
+<!-- ============ 04 CONSTRAINTS ============ -->
+<section class="sec s-blue" id="rules">
+  <div class="wrap sec-grid">
+    <div class="sec-body">
+    <h2 class="h-statement">A benefit isn't a button. <em>It's a <span class="hl">rulebook</span>.</em></h2>
+    <p class="body">Reading the PRD changed the problem. Whether Anurag can book that test depends on four things a member should never have to think about.</p>
+    <p class="part" id="p04a"><i>A</i>The rulebook</p>
+    <ol class="disc gap">
+      <li class="disc-h"><span>Rule</span><span>What it means</span><span>What the design must do</span></li>
+      <li><span>Which plan</span><span>A member can hold several plans from different partners, each with different benefits.</span><span>Make the plan the first choice</span></li>
+      <li><span>Which person</span><span>The same benefit can be open to Anurag and closed to a parent on the same plan.</span><span>Keep the member visible and carry it into booking</span></li>
+      <li><span>Which wallet</span><span>Some benefits draw on credits in rupees; others on vouchers you count.</span><span>Never mix money and counts</span></li>
+      <li><span>Which state</span><span>Exhausted, expired, waiting, paused, blocked or locked each allow a different action, or none.</span><span>Explain the state, offer the route</span></li>
+    </ol>
+  </div>
+    </div>
+</section>
+
+<!-- ============ 05 DECISIONS ============ -->
+<section class="sec s-white" id="decisions">
+  <div class="wrap sec-grid">
+    <div class="sec-body">
+    <h2 class="h-statement">Three calls, <em>one thread: the plan comes first.</em></h2>
+
+    <div class="dec">
+      <p class="part" id="p05a"><i>A</i>Decision 01 · Plan first</p>
+      <div class="dec-grid">
+        <div>
+          <h3 class="h-sec">Start with the plan, <em>not the catalogue.</em></h3>
+          <p class="body">In the redesign Anurag lands on their plans. Utilize on the Red Hat plan opens a page where the plan explains itself.</p>
+          <ul class="points">
+            <li data-n="01"><span><b>One card per plan.</b> Policy number, validity, holder and Active status. Expired plans tucked away.</span></li>
+            <li data-n="02"><span><b>Shortcuts built from the plan.</b> Doctor, Labs, Hospital, Pharmacy here; programmes and an activity tracker on a wellness plan.</span></li>
+            <li data-n="03"><span><b>Manage or Utilize.</b> Understand the plan, or go and spend it.</span></li>
+            <li data-n="04"><span><b>Value up front.</b> ₹63,000 in benefits, then benefits as places to go: Labs, avail up to ₹10,000.</span></li>
+          </ul>
+        </div>
+        <div class="pair">
+          <figure class="scr">
+            <div class="phone"><div class="bezel"><div class="screen scroll" tabindex="0" aria-label="Your Plans, scrollable"><div class="sbar" aria-hidden="true"><span>9:41</span><span class="sig"><i></i><i></i><i></i><b></b></span></div><img src="img/screens/your-plans.png?v=3" alt="Your Plans: stacked plan cards with benefit shortcuts and Manage and Utilize"></div></div></div>
+            <figcaption><span class="new">Redesign · Your Plans</span>Every plan, and the way into it.</figcaption>
+          </figure>
+          <figure class="scr" style="margin-top:3rem">
+            <div class="phone"><div class="bezel"><div class="screen scroll" tabindex="0" aria-label="Plan Details, scrollable"><div class="sbar" aria-hidden="true"><span>9:41</span><span class="sig"><i></i><i></i><i></i><b></b></span></div><img src="img/screens/plan-details.png?v=3" alt="Plan Details: ₹63,000 benefits, quick actions and an Avail Benefits grid"></div></div></div>
+            <figcaption><span class="new">Redesign · Plan Details</span>Total value, quick actions, benefits with limits.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="dec">
+      <p class="part" id="p05b"><i>B</i>Decision 02 · Split the wallet</p>
+      <div class="dec-grid">
+        <div>
+          <h3 class="h-sec">Split the wallet <em>the way the plan is split.</em></h3>
+          <p class="body">The first Usage Summary put every benefit into one pot of credits. But some benefits are money and others are visits. So credits and vouchers became separate sections, each with the same category rail.</p>
+          <ul class="points">
+            <li data-n="01"><span><b>Member first.</b> Balances change with the person, so the choice comes before any number.</span></li>
+            <li data-n="02"><span><b>The ceiling, stated.</b> "You can avail up to max ₹45,000 for this benefit."</span></li>
+            <li data-n="03"><span><b>Counts read as counts.</b> 1 of 5 vouchers. Unlimited. No converting visits into rupees.</span></li>
+          </ul>
+        </div>
+        <div class="pair">
+          <figure class="scr">
+            <div class="phone"><div class="bezel"><div class="screen scroll" tabindex="0" aria-label="Earlier Usage Summary, scrollable"><div class="sbar" aria-hidden="true"><span>9:41</span><span class="sig"><i></i><i></i><i></i><b></b></span></div><img src="img/screens/before-usage.png?v=3" alt="Earlier Usage Summary with only Total Credits"></div></div></div>
+            <figcaption><span>Before</span>One pot of credits.</figcaption>
+          </figure>
+          <figure class="scr" style="margin-top:3rem">
+            <div class="phone"><div class="bezel"><div class="screen scroll" tabindex="0" aria-label="Redesigned Usage Summary, scrollable"><div class="sbar" aria-hidden="true"><span>9:41</span><span class="sig"><i></i><i></i><i></i><b></b></span></div><img src="img/screens/usage-v2.png?v=3" alt="Redesigned Usage Summary with Total Credits and Total Vouchers"></div></div></div>
+            <figcaption><span class="new">Redesign</span>Credits and vouchers, apart.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="dec">
+      <p class="part" id="p05c"><i>C</i>Decision 03 · Plan-first everywhere</p>
+      <h3 class="h-sec">Plan-first, <em>everywhere.</em></h3>
+      <p class="body">The biggest risk was that coverage would be a surprise at the end. So the plan stays visible on every screen of the booking, from the first card to the confirmation.</p>
+      <div class="story">
+        <figure class="story-fig" aria-hidden="true" style="margin:0">
+          <div class="phone"><div class="bezel"><div class="screen stack" id="storyDevice"><div class="sbar" aria-hidden="true"><span>9:41</span><span class="sig"><i></i><i></i><i></i><b></b></span></div>
+            <img class="is-on" src="img/screens/labs.png?v=3" alt="">
+            <img src="img/screens/details.png?v=3" alt="">
+            <img src="img/screens/cart.png?v=3" alt="">
+            <img src="img/screens/slot.png?v=3" alt="">
+            <img src="img/screens/confirmed.png?v=3" alt="">
+          </div></div></div>
+        </figure>
+        <ol class="story-steps" id="storySteps">
+          <li class="is-on" data-i="0">
+            <p class="st-k">Discovery · 01</p>
+            <h3>Covered checkups before any search.</h3>
+            <p>On Labs, before Anurag types anything, "2 PHCs covered in your plan" sits on top, named for a member and booked for free. Cashless booking shows its limit beside the action: up to ₹6,500.</p>
+            <img class="st-img" src="img/screens/labs.png?v=3" alt="Labs page with a free preventive checkup card">
+          </li>
+          <li data-i="1">
+            <p class="st-k">Selection · 02</p>
+            <h3>₹FREE, and it says why.</h3>
+            <p>On the package page, "Using plan benefits" sits right under the price, next to fasting and report times. The member never has to wonder where the discount came from.</p>
+            <img class="st-img" src="img/screens/details.png?v=3" alt="Package details with ₹FREE using plan benefits">
+          </li>
+          <li data-i="2">
+            <p class="st-k">Cart · 03</p>
+            <h3>Booking for: Plan Member.</h3>
+            <p>The member is named and badged, so the right person's wallet pays. Savings are itemised. Total payable: ₹0.</p>
+            <img class="st-img" src="img/screens/cart.png?v=3" alt="Cart with a Plan Member badge and ₹0 total">
+          </li>
+          <li data-i="3">
+            <p class="st-k">Slot · 04</p>
+            <h3>Free slots, and a fasting nudge.</h3>
+            <p>Every slot is marked FREE. Pick 2:30 PM and the screen does the maths: "Your fasting starts 4:30 AM".</p>
+            <img class="st-img" src="img/screens/slot.png?v=3" alt="Slot selection with fasting reminder">
+          </li>
+          <li data-i="4">
+            <p class="st-k">After booking · 05</p>
+            <h3>The confirmation doesn't say goodbye.</h3>
+            <p>Below the booking, a card: a family member on the same plan has a free preventive check-up waiting. Anurag came to use one benefit and leaves knowing about another.</p>
+            <img class="st-img" src="img/screens/confirmed.png?v=3" alt="Booking confirmed with a family checkup card">
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+    </div>
+</section>
+
+<div class="band" aria-hidden="true">
+  <div class="band-track">
+    <span>Total payable ₹0</span><span>Using plan benefits</span><span>Booking for a plan member</span><span>Total payable ₹0</span><span>Using plan benefits</span><span>Booking for a plan member</span>
+    <span>Total payable ₹0</span><span>Using plan benefits</span><span>Booking for a plan member</span><span>Total payable ₹0</span><span>Using plan benefits</span><span>Booking for a plan member</span>
+  </div>
+</div>
+
+<!-- ============ 06 JOURNEY ============ -->
+<section class="sec s-mist" id="journey">
+  <div class="wrap sec-grid">
+    <div class="sec-body">
+    <h2 class="h-statement">From the first card <em>to a confirmed booking.</em></h2>
+    <p class="part" id="p06a"><i>A</i>Step by step</p>
+    <ol class="spine">
+      <li><span>01</span>Browse</li><li><span>02</span>Search</li><li><span>03</span>Narrow down</li><li><span>04</span>Package</li><li><span>05</span>Cart</li><li><span>06</span>Slot</li><li><span>07</span>Confirmed</li>
+    </ol>
+    <div class="reel-nav">
+      <span class="kicker" style="margin:0">Hover the arrows, or swipe</span>
+      <div class="btns"><button type="button" id="reelPrev" aria-label="Previous screens">←</button><button type="button" id="reelNext" aria-label="Next screens">→</button></div>
+    </div>
+    <div class="reel" id="reel" tabindex="0" aria-label="Lab booking journey">
+      <figure class="scr"><div class="phone"><div class="bezel"><div class="screen scroll"><div class="sbar" aria-hidden="true"><span>9:41</span><span class="sig"><i></i><i></i><i></i><b></b></span></div><img src="img/screens/checkups.png?v=3" alt="Health Checkups home"></div></div></div><figcaption><span>01 · Browse</span>Recommended packages say "FREE using plan benefits" before any price.</figcaption></figure>
+      <figure class="scr"><div class="phone"><div class="bezel"><div class="screen fit"><div class="sbar" aria-hidden="true"><span>9:41</span><span class="sig"><i></i><i></i><i></i><b></b></span></div><img src="img/screens/search.png?v=3" alt="Search results for Lipid"></div></div></div><figcaption><span>02 · Search</span>Results show what's included and where prices start.</figcaption></figure>
+      <figure class="scr"><div class="phone"><div class="bezel"><div class="screen scroll"><div class="sbar" aria-hidden="true"><span>9:41</span><span class="sig"><i></i><i></i><i></i><b></b></span></div><img src="img/screens/organs.png?v=3" alt="Body Organs category"></div></div></div><figcaption><span>03 · Narrow down</span>By organ, not jargon: lungs, heart, kidney.</figcaption></figure>
+      <figure class="scr"><div class="phone"><div class="bezel"><div class="screen scroll"><div class="sbar" aria-hidden="true"><span>9:41</span><span class="sig"><i></i><i></i><i></i><b></b></span></div><img src="img/screens/details.png?v=3" alt="Package details"></div></div></div><figcaption><span>04 · Package</span>Home collection or lab visit, ₹FREE using plan benefits.</figcaption></figure>
+      <figure class="scr"><div class="phone"><div class="bezel"><div class="screen fit"><div class="sbar" aria-hidden="true"><span>9:41</span><span class="sig"><i></i><i></i><i></i><b></b></span></div><img src="img/screens/cart.png?v=3" alt="Cart"></div></div></div><figcaption><span>05 · Cart</span>Booking for a plan member. Total payable ₹0.</figcaption></figure>
+      <figure class="scr"><div class="phone"><div class="bezel"><div class="screen fit"><div class="sbar" aria-hidden="true"><span>9:41</span><span class="sig"><i></i><i></i><i></i><b></b></span></div><img src="img/screens/slot.png?v=3" alt="Slot selection"></div></div></div><figcaption><span>06 · Slot</span>Free slots, with fasting time worked out.</figcaption></figure>
+      <figure class="scr"><div class="phone"><div class="bezel"><div class="screen scroll"><div class="sbar" aria-hidden="true"><span>9:41</span><span class="sig"><i></i><i></i><i></i><b></b></span></div><img src="img/screens/confirmed.png?v=3" alt="Booking confirmed"></div></div></div><figcaption><span>07 · Confirmed</span>Booking ID, slot, preparation, and the next benefit.</figcaption></figure>
+    </div>
+
+    <p class="part" id="p06b"><i>B</i>When it isn't covered</p>
+    <div class="side gap">
+      <figure class="scr"><div class="phone"><div class="bezel"><div class="screen fit"><div class="sbar" aria-hidden="true"><span>9:41</span><span class="sig"><i></i><i></i><i></i><b></b></span></div><img src="img/screens/payment.png?v=3" alt="Payments screen with UPI, cards, netbanking and wallets"></div></div></div></figure>
+      <div>
+        <p class="kicker">A side road</p>
+        <h3 class="h-sec">What if the plan <em>doesn't cover it?</em></h3>
+        <p class="body">Then the same flow ends at payment, not at a dead end. A member who has used up a benefit can still book and pay, instead of meeting a grey button. The Doctors page follows the same pattern: video, in-clinic and instant consults, each tagged with the credits or vouchers it draws on, plus a way to raise a claim.</p>
+      </div>
+    </div>
+  </div>
+    </div>
+</section>
+
+<!-- ============ 07 STATES ============ -->
+<section class="sec s-navy" id="states">
+  <div class="wrap sec-grid">
+    <div class="sec-body st-grid">
+    <div>
+      <h2 class="h-sec">Not every story <em>ends at ₹0.</em></h2>
+      <p class="body">The next member's benefit might be exhausted, expired or locked. The PRD gives each state its own rules; the design gives each its own message and next step.</p>
+      <p class="part" id="p07a"><i>A</i>Seven states</p>
+    <div class="states" role="tablist" aria-label="Benefit state">
+        <button type="button" role="tab" id="st-available" data-s="available" aria-selected="false">Available</button>
+        <button type="button" role="tab" id="st-exhausted" data-s="exhausted" aria-selected="true">Exhausted</button>
+        <button type="button" role="tab" id="st-expired" data-s="expired" aria-selected="false">Expired</button>
+        <button type="button" role="tab" id="st-waiting" data-s="waiting" aria-selected="false">Waiting</button>
+        <button type="button" role="tab" id="st-paused" data-s="paused" aria-selected="false">Paused</button>
+        <button type="button" role="tab" id="st-blocked" data-s="blocked" aria-selected="false">Blocked</button>
+        <button type="button" role="tab" id="st-locked" data-s="locked" aria-selected="false">Locked</button>
+      </div>
+      <p class="rulebox" id="stRule">Row greys out. Pay &amp; Book where the service allows it; contract-bound services like health checkups stay disabled.</p>
+      <p class="fine">Rules summarised from the PRD. The phone is a simplified illustration, not a shipped screen.</p>
+      <p class="part" id="p07b"><i>B</i>Many partners</p>
+      <div class="brands"><span>Red Hat</span><span>Credit Suisse</span><span>Bajaj Allianz</span><span>Wellsure</span><span>eBH Prime</span></div>
+      <p class="fine">Branding, benefit placement, quick actions, FAQs and videos change per partner. The plan card, the member choice and where actions appear stay the same.</p>
+    </div>
+    <div class="phone states-phone" role="tabpanel" aria-live="polite" aria-labelledby="st-exhausted"><div class="bezel"><div class="screen fit"><div class="sbar" aria-hidden="true"><span>9:41</span><span class="sig"><i></i><i></i><i></i><b></b></span></div><div class="mock">
+      
+      <div class="ttl">‹ &nbsp;Plan Details</div>
+      <div class="bd">
+        <div class="mplan"><div class="r"><b>Health Prime Plan</b><span class="pill ok" id="stCardPill" style="background:var(--app-white)">Active</span></div><small>Benefits for Anurag</small></div>
+        <div class="mban warn" id="stBanner"><b>Balance used up</b><span>You can still book and pay yourself.</span></div>
+        <div class="mben dim" id="stRow"><div><b>Lab tests</b><small id="stAmt">₹0 of ₹10,000 left</small></div><span class="pill warn" id="stPill">Exhausted</span></div>
+        <div class="mben"><div><b>Doctor consultation</b><small>Video, in-clinic, instant</small></div><span style="color:var(--app-blue);font-weight:700">›</span></div>
+        <div class="mbtn ghost" id="stBtn">Pay &amp; Book</div>
+      </div>
+    </div></div></div></div>
+  </div>
+    </div>
+</section>
+
+<!-- ============ 08 IMPACT ============ -->
+<section class="sec s-white" id="impact">
+  <div class="wrap sec-grid">
+    <div class="sec-body">
+    <h2 class="h-statement">Same plan, same test. <em>A different journey.</em></h2>
+    <p class="part" id="p08a"><i>A</i>Before and after</p>
+    <ol class="disc gap">
+      <li class="disc-h"><span>Anurag's question</span><span>Before</span><span>After</span></li>
+      <li><span>Where do I start?</span><span>A homepage of services, offers and content</span><span>Your Plans, with Manage and Utilize</span></li>
+      <li><span>What does my plan include?</span><span>A list of benefit names</span><span>Total value, quick actions, benefits with limits</span></li>
+      <li><span>What's left?</span><span>One pot of credits with rings</span><span>Credits and vouchers apart, per member</span></li>
+      <li><span>Is this test covered?</span><span>Found out at checkout</span><span>"Using plan benefits" from first card to cart</span></li>
+      <li><span>For whom?</span><span>Easy to lose between screens</span><span>"Booking for" with a Plan Member badge</span></li>
+      <li><span>What else can I use?</span><span>Not surfaced</span><span>A family checkup on the confirmation</span></li>
+    </ol>
+    <p class="part" id="p08b"><i>B</i>What I'd measure</p>
+    <div class="measure">
+      <div class="m"><p class="kicker">Discovery</p><h3>Time to the right benefit</h3><p>From opening Your Plans to the service page that gets used.</p></div>
+      <div class="m"><p class="kicker">Completion</p><h3>Utilize to booking</h3><p>Share of Utilize taps that end in a confirmed booking.</p></div>
+      <div class="m"><p class="kicker">Covered bookings</p><h3>₹0 checkouts</h3><p>Bookings paid fully by plan benefits, against out of pocket.</p></div>
+      <div class="m"><p class="kicker">Family</p><h3>Dependant uptake</h3><p>Bookings started from the family card after a confirmation.</p></div>
+      <div class="m"><p class="kicker">Eligibility</p><h3>Fewer mismatches</h3><p>Bookings rejected for the wrong member or coverage.</p></div>
+      <div class="m"><p class="kicker">Support</p><h3>Fewer questions</h3><p>Tickets about balances, coverage or unavailable benefits.</p></div>
+    </div>
+    <p class="caveat"><b>[Add results]</b> These are the measures I'd track. The table above shows design changes, not proven outcomes. Replace this with verified analytics, research or support data.</p>
+  </div>
+    </div>
+</section>
+
+<!-- ============ 09 LEARNED ============ -->
+<section class="sec s-blue" id="learned">
+  <div class="wrap sec-grid">
+    <div class="sec-body">
+    <h2 class="h-statement">Show the right thing <em>at the moment someone decides.</em></h2>
+    <p class="part" id="p09a"><i>A</i>Four lessons</p>
+    <ol class="lessons">
+      <li><span>01</span><h3>A balance is half an answer</h3><p>Members also need to know who it's for, what it covers and how much they can use, right where they choose.</p></li>
+      <li><span>02</span><h3>Context that travels beats context you remember</h3><p>"Using plan benefits" on every screen did more than any overview page could.</p></li>
+      <li><span>03</span><h3>Unavailable needs a reason</h3><p>Every closed path should say why, and point to the next step when there is one.</p></li>
+      <li><span>04</span><h3>Fix the structure, let content vary</h3><p>One steady pattern lets five partners' plans feel like one product.</p></li>
+    </ol>
+  </div>
+    </div>
+</section>
+
+<section class="close s-navy" id="takeaway">
+  <div class="wrap">
+    <p class="kicker">The takeaway</p>
+    <h2 class="h-statement">A benefits page is only the beginning. <em>The real experience is everything <span class="hl">between discovering a benefit and using it.</span></em></h2>
+    <div class="foot"><span>Utilisation · Bajaj Finserv Health</span><a href="#top" style="text-decoration:none">Back to top ↑</a></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Scroll progress in the bar
+  var prog = document.getElementById("prog");
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.transform = "scaleX(" + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ")";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // Hero: list drives the device; auto-advances until the reader picks one
+  var heroImgs = document.querySelectorAll("#heroDevice img");
+  var asks = document.querySelectorAll("#asks button");
+  var cur = 0, timer = null;
+  // Screen swap: the outgoing screen lifts away while the next one slides up into place
+  function swapTo(imgs, i) {
+    imgs.forEach(function (im, k) {
+      var was = im.classList.contains("is-on");
+      im.classList.toggle("is-on", k === i);
+      im.classList.toggle("is-out", was && k !== i);
+      if (!was && k !== i) im.classList.remove("is-out");
+    });
+  }
+  function heroShow(i) {
+    if (i === cur && heroImgs[i].classList.contains("is-on")) return;
+    cur = i;
+    swapTo(heroImgs, i);
+    asks.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+  }
+  // Hover (or focus, or tap) picks a screen; autoplay pauses while the pointer is on the list
+  var asksList = document.getElementById("asks");
+  function play() {
+    clearInterval(timer);
+    if (reduce) return;
+    asksList.classList.add("playing");
+    timer = setInterval(function () { heroShow((cur + 1) % heroImgs.length); }, 2800);
+  }
+  asks.forEach(function (b) {
+    ["mouseenter", "focus", "click"].forEach(function (ev) { b.addEventListener(ev, function () { clearInterval(timer); asksList.classList.remove("playing"); heroShow(+b.dataset.i); }); });
+  });
+  asksList.addEventListener("mouseleave", play);
+  asksList.addEventListener("focusout", function (e) { if (!asksList.contains(e.relatedTarget)) play(); });
+  play();
+
+  // Scroll story: the step nearest the viewport middle drives the sticky device
+  var steps = document.querySelectorAll("#storySteps li");
+  var storyImgs = document.querySelectorAll("#storyDevice img");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var i = +e.target.dataset.i;
+        steps.forEach(function (s, k) { s.classList.toggle("is-on", k === i); });
+        if (!storyImgs[i].classList.contains("is-on")) swapTo(storyImgs, i);
+      });
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    steps.forEach(function (s) { io.observe(s); });
+  }
+
+  // Journey reel arrows
+  var reel = document.getElementById("reel");
+  // Hovering an arrow glides the reel; a click or tap steps one screen
+  var glide = 0, raf = null;
+  function tick() { reel.scrollLeft += glide; raf = glide ? requestAnimationFrame(tick) : null; }
+  [["reelPrev", -1], ["reelNext", 1]].forEach(function (a) {
+    var btn = document.getElementById(a[0]);
+    btn.addEventListener("click", function () { reel.scrollBy({ left: a[1] * 270, behavior: reduce ? "auto" : "smooth" }); });
+    if (reduce) return;
+    btn.addEventListener("mouseenter", function () { reel.style.scrollSnapType = "none"; glide = a[1] * 4; if (!raf) raf = requestAnimationFrame(tick); });
+    btn.addEventListener("mouseleave", function () { glide = 0; reel.style.scrollSnapType = ""; });
+  });
+
+  // Benefit state explorer: rules summarised from the PRD, copy illustrative
+  var S = {
+    available: { card: ["Active", "ok"], tone: "ok", title: "Ready to use", msg: "Covered for Anurag.", amt: "₹10,000 of ₹10,000 left", pill: ["Book", "ok"], btn: ["Book test", ""], dim: false,
+      rule: "Tap opens the service page with Anurag already selected as the member." },
+    exhausted: { card: ["Active", "ok"], tone: "warn", title: "Balance used up", msg: "You can still book and pay yourself.", amt: "₹0 of ₹10,000 left", pill: ["Exhausted", "warn"], btn: ["Pay & Book", "ghost"], dim: true,
+      rule: "Row greys out. Pay & Book where the service allows it; contract-bound services like health checkups stay disabled." },
+    expired: { card: ["Expired", "warn"], tone: "warn", title: "Policy expired", msg: "Consults and lab tests can still be paid for.", amt: "Expired", pill: ["Expired", "warn"], btn: ["Pay & Book", "ghost"], dim: true,
+      rule: "Pay & Book for consults and labs only. Reimbursement claims stay open from quick actions during the grace period." },
+    waiting: { card: ["Active", "ok"], tone: "info", title: "Waiting period", msg: "Available to you in 12 days.", amt: "Starts soon", pill: ["Waiting", "info"], btn: ["Not yet available", "off"], dim: true,
+      rule: "A message gives the days left. No booking until the period ends." },
+    paused: { card: ["Paused", "info"], tone: "info", title: "Policy paused", msg: "Upload pending documents to resume.", amt: "On hold", pill: ["Paused", "info"], btn: ["Pay & Book", "ghost"], dim: true,
+      rule: "Upload documents leads to Healthpay. Meanwhile Pay & Book is open for every member." },
+    blocked: { card: ["Blocked", "stop"], tone: "stop", title: "Policy blocked", msg: "Benefits can't be used right now.", amt: "Not usable", pill: ["Blocked", "stop"], btn: ["Unavailable", "off"], dim: true,
+      rule: "Nothing can be used and no claims raised until the status changes." },
+    locked: { card: ["Active", "ok"], tone: "info", title: "Locked benefit", msg: "Upload hospital documents to unlock ₹5,000.", amt: "₹5,000 to unlock", pill: ["Locked", "info"], btn: ["Unlock", ""], dim: false,
+      rule: "Tap opens opt-in, a document upload, or an explanation of the trigger, depending on the product." }
+  };
+  var tabs = document.querySelectorAll(".states button");
+  var panel = document.querySelector('[role="tabpanel"]');
+  var $ = function (id) { return document.getElementById(id); };
+  var curState = "exhausted", mockBody = document.querySelector(".mock .bd");
+  function show(k) {
+    if (k === curState) return;
+    curState = k;
+    var s = S[k];
+    if (!reduce) { mockBody.classList.remove("swap"); void mockBody.offsetWidth; mockBody.classList.add("swap"); }
+    $("stCardPill").textContent = s.card[0]; $("stCardPill").className = "pill " + s.card[1];
+    var b = $("stBanner"); b.className = "mban " + s.tone; b.firstChild.textContent = s.title; b.lastChild.textContent = s.msg;
+    $("stAmt").textContent = s.amt;
+    $("stPill").textContent = s.pill[0]; $("stPill").className = "pill " + s.pill[1];
+    $("stRow").className = "mben" + (s.dim ? " dim" : "");
+    $("stBtn").textContent = s.btn[0]; $("stBtn").className = "mbtn " + s.btn[1];
+    $("stRule").textContent = s.rule;
+    panel.setAttribute("aria-labelledby", "st-" + k);
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.s === k ? "true" : "false"); });
+  }
+  tabs.forEach(function (t) {
+    ["mouseenter", "focus", "click"].forEach(function (ev) { t.addEventListener(ev, function () { show(t.dataset.s); }); });
+  });
+  // Sticky rail: one list of sections; the current one opens to show its parts and how far through it you are
+  var rail = document.getElementById("srail");
+  var railItems = rail ? rail.querySelectorAll(".s") : [];
+  var secs = Array.prototype.map.call(railItems, function (li) { return document.getElementById(li.dataset.sec); });
+  var readPct = document.getElementById("readPct");
+  var barNow = document.getElementById("barNow"), navLinks = document.querySelectorAll(".bar-nav a");
+  var curSec = -1, ticking = false;
+  function railUpdate() {
+    ticking = false;
+    var vh = window.innerHeight, line = vh * 0.35, idx = -1;
+    secs.forEach(function (sec, k) { if (sec && sec.getBoundingClientRect().top <= line) idx = k; });
+    var docH = document.documentElement.scrollHeight - vh;
+    readPct.textContent = Math.round(docH > 0 ? Math.min(1, window.scrollY / docH) * 100 : 0) + "%";
+    railItems.forEach(function (li, k) { li.classList.toggle("on", k === idx); li.classList.toggle("done", k < idx); });
+    if (idx < 0) return;
+    var sec = secs[idx], r = sec.getBoundingClientRect();
+    railItems[idx].querySelector(".sprog i").style.transform = "scaleX(" + Math.max(0, Math.min(1, (line - r.top) / r.height)).toFixed(3) + ")";
+    var parts = sec.querySelectorAll(".part[id]"), pid = parts.length ? parts[0].id : null;
+    parts.forEach(function (pt) { if (pt.getBoundingClientRect().top <= vh * 0.45) pid = pt.id; });
+    railItems[idx].querySelectorAll(".sparts a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + pid); });
+    navLinks.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + sec.id); });
+    if (idx !== curSec) {
+      curSec = idx;
+      var label = railItems[idx].querySelector("b").textContent + " · " + railItems[idx].querySelector("span").textContent;
+      barNow.classList.add("fade");
+      setTimeout(function () { barNow.textContent = label; barNow.classList.remove("fade"); }, reduce ? 0 : 180);
+    }
+  }
+  if (rail) {
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(railUpdate); } }, { passive: true });
+    window.addEventListener("resize", railUpdate);
+    railUpdate();
+  }
+
+  if (!reduce) {
+    // Headlines reveal word by word; ones already on screen at load are left as they are
+    var heads = document.querySelectorAll(".sec .h-statement, .sec .h-sec, .close .h-statement");
+    var wordIO = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); wordIO.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -12% 0px" }) : null;
+    heads.forEach(function (h) {
+      if (!wordIO || h.getBoundingClientRect().top < window.innerHeight) return;
+      var i = 0;
+      (function walk(node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+          if (c.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            c.textContent.split(/(\s+)/).forEach(function (t) {
+              if (!t) return;
+              if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+              var w = document.createElement("span"); w.className = "w";
+              var inner = document.createElement("span"); inner.textContent = t; inner.style.setProperty("--i", i++);
+              w.appendChild(inner); frag.appendChild(w);
+            });
+            node.replaceChild(frag, c);
+          } else if (c.nodeType === 1) walk(c);
+        });
+      })(h);
+      h.setAttribute("aria-label", h.textContent.replace(/\s+/g, " ").trim());
+      h.classList.add("split");
+      wordIO.observe(h);
+    });
+
+    // Summary numbers count up on load
+    document.querySelectorAll(".g-num").forEach(function (el) {
+      var target = parseInt(el.textContent, 10);
+      if (isNaN(target) || String(target) !== el.textContent.trim()) return;
+      var t0 = null;
+      (function step(t) {
+        if (!t0) t0 = t;
+        var k = Math.min(1, (t - t0) / 900);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(step);
+      })(performance.now());
+    });
+  }
+
+  // Journey: the step labels follow the reel as it moves
+  var spine = document.querySelectorAll(".spine li"), reelItems = reel.querySelectorAll(".scr");
+  function syncSpine() {
+    var step = reelItems.length > 1 ? reelItems[1].offsetLeft - reelItems[0].offsetLeft : 1;
+    var at = reel.scrollLeft + reel.clientWidth * 0.5;
+    var max = reel.scrollWidth - reel.clientWidth;
+    var i = reel.scrollLeft >= max - 4 ? reelItems.length - 1 : Math.max(0, Math.min(reelItems.length - 1, Math.floor(reel.scrollLeft / step + 0.35)));
+    spine.forEach(function (li, k) { li.classList.toggle("on", k <= i); });
+  }
+  reel.addEventListener("scroll", syncSpine, { passive: true }); syncSpine();
+
+  if (!reduce) {
+    var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    // Phones tilt toward the cursor
+    if (fine) document.querySelectorAll(".shots .phone, .pair .phone, .reel .phone, .side .phone, .states-phone").forEach(function (ph) {
+      ph.addEventListener("pointermove", function (e) {
+        var r = ph.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        ph.style.transform = "perspective(1000px) rotateY(" + (x * 10).toFixed(2) + "deg) rotateX(" + (-y * 8).toFixed(2) + "deg) translateY(-8px)";
+        ph.classList.add("is-tilt");
+      });
+      ph.addEventListener("pointerleave", function () { ph.style.transform = ""; ph.classList.remove("is-tilt"); });
+    });
+    // Long screens play themselves: hovering scrolls the screen slowly, like a demo
+    if (fine) document.querySelectorAll(".screen.scroll").forEach(function (sc) {
+      var run = false, last = 0;
+      function step(t) {
+        if (!run) return;
+        var dt = last ? Math.min(48, t - last) : 16; last = t;
+        if (sc.scrollTop < sc.scrollHeight - sc.clientHeight - 1) { sc.scrollTop += dt * 0.09; requestAnimationFrame(step); }
+      }
+      sc.addEventListener("mouseenter", function () { run = true; last = 0; setTimeout(function () { if (run) requestAnimationFrame(step); }, 350); });
+      sc.addEventListener("mouseleave", function () { run = false; });
+      sc.addEventListener("wheel", function () { run = false; }, { passive: true });
+    });
+  }
+})();
+</script>
