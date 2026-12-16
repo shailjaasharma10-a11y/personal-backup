@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html { scroll-behavior: smooth; background: #EEF2FF; scroll-snap-type: y proximity; }
+body { margin: 0; overflow-x: hidden; background: #EEF2FF; color: #0A0A14; font-family: "Instrument Sans", "Helvetica Neue", Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: #7C3AED; text-decoration: none; }
+::selection { background: #ddd6fe; }
+@keyframes wpPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+</style>
+</helmet>
+
+<div ref="{{ setRoot }}" style="--ink:#0A0A14; --ink2:#2D2D3A; --ink3:#5C5C72; --line:#D0D5F0; --surf:#EDF0FF; --accent:#7C3AED; --flag:#EA580C; --px:clamp(22px,6vw,110px); --secy:clamp(70px,9vh,116px); --gap:clamp(26px,4vh,50px); --d1:clamp(42px,7.6vw,120px); --d2:clamp(30px,4.4vw,66px); --d3:clamp(20px,2.1vw,31px); --stat:clamp(38px,5.4vw,84px); --statsm:clamp(28px,3.2vw,48px); --body:clamp(15px,1.1vw,18px); --small:clamp(13px,0.92vw,15px); --mono:clamp(10px,0.75vw,12px); --card:clamp(20px,1.8vw,32px); --pastel:linear-gradient(150deg,#DDE5FF 0%,#E8EEFF 40%,#EEF2FF 100%); background:#EEF2FF; color:var(--ink);">
+
+<div style="position:fixed; top:0; left:0; right:0; height:2px; background:rgba(10,10,20,0.07); z-index:60;">
+<div ref="{{ setBar }}" style="height:100%; background:var(--accent); transform:scaleX(0); transform-origin:0 50%; will-change:transform;"></div>
+</div>
+
+<!-- COVER -->
+<section data-screen-label="01" style="position:relative; overflow:hidden; min-height:100vh; scroll-snap-align:start; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:var(--gap); padding:var(--secy) var(--px); background:var(--pastel);">
+<div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none; background-image:radial-gradient(rgba(10,10,20,0.13) 1px, transparent 1px); background-size:18px 18px; mask-image:linear-gradient(115deg,transparent 42%,#000 100%); -webkit-mask-image:linear-gradient(115deg,transparent 42%,#000 100%); opacity:0.5;"></div>
+<div data-reveal="" style="display:flex; align-items:center; gap:11px; font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3);">
+<span style="width:7px; height:7px; border-radius:50%; background:var(--accent); animation:wpPulse 2.6s ease-in-out infinite;"></span>
+<span>WorkPerks · Travel Supplier Framework</span>
+</div>
+<h1 data-reveal="" data-d="90" style="margin:0; font-size:var(--d1); line-height:0.88; letter-spacing:-0.045em; font-weight:600; max-width:14ch; text-wrap:balance;">Travel Supplier Framework</h1>
+<p data-reveal="" data-d="190" style="margin:0; font-size:var(--d3); line-height:1.38; letter-spacing:-0.015em; color:var(--ink2); max-width:42ch; text-wrap:pretty;">A practical framework for Business, Product, Ops, Finance and Legal to evaluate, onboard, and grow travel supplier partnerships.</p>
+<div data-reveal="" data-d="280" style="display:flex; gap:clamp(14px,2vw,28px); flex-wrap:wrap; margin-top:clamp(4px,2vh,20px);">
+<div style="background:rgba(255,255,255,0.6); border-radius:12px; padding:14px 20px; display:flex; flex-direction:column; gap:4px;"><span style="font-size:var(--statsm); font-weight:600; letter-spacing:-0.04em; line-height:1; color:var(--accent);">10</span><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--ink3); text-transform:uppercase; letter-spacing:0.1em;">Sections</span></div>
+<div style="background:rgba(255,255,255,0.6); border-radius:12px; padding:14px 20px; display:flex; flex-direction:column; gap:4px;"><span style="font-size:var(--statsm); font-weight:600; letter-spacing:-0.04em; line-height:1; color:var(--flag);">6</span><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--ink3); text-transform:uppercase; letter-spacing:0.1em;">Supplier Types</span></div>
+<div style="background:rgba(255,255,255,0.6); border-radius:12px; padding:14px 20px; display:flex; flex-direction:column; gap:4px;"><span style="font-size:var(--statsm); font-weight:600; letter-spacing:-0.04em; line-height:1; color:var(--accent);">8</span><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--ink3); text-transform:uppercase; letter-spacing:0.1em;">Travel Categories</span></div>
+</div>
+<div data-reveal="" data-d="360" style="display:flex; gap:12px; align-items:center; font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.14em; text-transform:uppercase; color:var(--ink3); margin-top:clamp(4px,1.5vh,18px);"><span>Scroll</span><span style="width:52px; height:1px; background:var(--line);"></span></div>
+</section>
+
+<!-- INDEX -->
+<section data-screen-label="IX" style="min-height:100vh; scroll-snap-align:start; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:var(--gap); padding:var(--secy) var(--px);">
+<div data-reveal="" style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3);">Index</div>
+<h2 data-reveal="" data-d="70" style="margin:0; font-size:var(--d2); line-height:1.0; letter-spacing:-0.035em; font-weight:600; max-width:16ch; text-wrap:balance;">Ten questions. Ten answers.</h2>
+<div data-reveal="" data-d="140" style="display:flex; flex-direction:column; max-width:1200px;">
+<div style="display:grid; grid-template-columns:minmax(36px,0.15fr) minmax(50px,0.1fr) minmax(180px,1fr) minmax(200px,1.4fr); gap:clamp(10px,1.4vw,26px); align-items:baseline; border-top:1px solid var(--line); padding:clamp(9px,1.3vh,14px) 0;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--accent); letter-spacing:0.14em;">01</span><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--ink3);">Fit</span><span style="font-size:var(--body); font-weight:600; letter-spacing:-0.015em;">Supplier Fit Assessment</span><span style="font-size:var(--small); color:var(--ink2);">Is this the right supplier for us?</span></div>
+<div style="display:grid; grid-template-columns:minmax(36px,0.15fr) minmax(50px,0.1fr) minmax(180px,1fr) minmax(200px,1.4fr); gap:clamp(10px,1.4vw,26px); align-items:baseline; border-top:1px solid var(--line); padding:clamp(9px,1.3vh,14px) 0;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--accent); letter-spacing:0.14em;">02</span><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--ink3);">Map</span><span style="font-size:var(--body); font-weight:600; letter-spacing:-0.015em;">Category Mapping</span><span style="font-size:var(--small); color:var(--ink2);">Which travel services will they provide?</span></div>
+<div style="display:grid; grid-template-columns:minmax(36px,0.15fr) minmax(50px,0.1fr) minmax(180px,1fr) minmax(200px,1.4fr); gap:clamp(10px,1.4vw,26px); align-items:baseline; border-top:1px solid var(--line); padding:clamp(9px,1.3vh,14px) 0;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--accent); letter-spacing:0.14em;">03</span><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--ink3);">Ops</span><span style="font-size:var(--body); font-weight:600; letter-spacing:-0.015em;">Operational Capacity</span><span style="font-size:var(--small); color:var(--ink2);">Can they handle our demand?</span></div>
+<div style="display:grid; grid-template-columns:minmax(36px,0.15fr) minmax(50px,0.1fr) minmax(180px,1fr) minmax(200px,1.4fr); gap:clamp(10px,1.4vw,26px); align-items:baseline; border-top:1px solid var(--line); padding:clamp(9px,1.3vh,14px) 0;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--flag); letter-spacing:0.14em;">04</span><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--ink3);">$$$</span><span style="font-size:var(--body); font-weight:600; letter-spacing:-0.015em;">Commercial & Business Model</span><span style="font-size:var(--small); color:var(--ink2);">How will both sides make money?</span></div>
+<div style="display:grid; grid-template-columns:minmax(36px,0.15fr) minmax(50px,0.1fr) minmax(180px,1fr) minmax(200px,1.4fr); gap:clamp(10px,1.4vw,26px); align-items:baseline; border-top:1px solid var(--line); padding:clamp(9px,1.3vh,14px) 0;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--flag); letter-spacing:0.14em;">05</span><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--ink3);">MOQ</span><span style="font-size:var(--body); font-weight:600; letter-spacing:-0.015em;">Business Commitment</span><span style="font-size:var(--small); color:var(--ink2);">What do we commit? What do they commit?</span></div>
+<div style="display:grid; grid-template-columns:minmax(36px,0.15fr) minmax(50px,0.1fr) minmax(180px,1fr) minmax(200px,1.4fr); gap:clamp(10px,1.4vw,26px); align-items:baseline; border-top:1px solid var(--line); padding:clamp(9px,1.3vh,14px) 0;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--flag); letter-spacing:0.14em;">06</span><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--ink3);">Legal</span><span style="font-size:var(--body); font-weight:600; letter-spacing:-0.015em;">Contract & Payment Terms</span><span style="font-size:var(--small); color:var(--ink2);">How does the money actually flow?</span></div>
+<div style="display:grid; grid-template-columns:minmax(36px,0.15fr) minmax(50px,0.1fr) minmax(180px,1fr) minmax(200px,1.4fr); gap:clamp(10px,1.4vw,26px); align-items:baseline; border-top:1px solid var(--line); padding:clamp(9px,1.3vh,14px) 0;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--accent); letter-spacing:0.14em;">07</span><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--ink3);">Cat</span><span style="font-size:var(--body); font-weight:600; letter-spacing:-0.015em;">Supplier Catalogue</span><span style="font-size:var(--small); color:var(--ink2);">What exactly will appear on our platform?</span></div>
+<div style="display:grid; grid-template-columns:minmax(36px,0.15fr) minmax(50px,0.1fr) minmax(180px,1fr) minmax(200px,1.4fr); gap:clamp(10px,1.4vw,26px); align-items:baseline; border-top:1px solid var(--line); padding:clamp(9px,1.3vh,14px) 0;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--accent); letter-spacing:0.14em;">08</span><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--ink3);">Inv</span><span style="font-size:var(--body); font-weight:600; letter-spacing:-0.015em;">Inventory & Availability</span><span style="font-size:var(--small); color:var(--ink2);">How does live inventory actually work?</span></div>
+<div style="display:grid; grid-template-columns:minmax(36px,0.15fr) minmax(50px,0.1fr) minmax(180px,1fr) minmax(200px,1.4fr); gap:clamp(10px,1.4vw,26px); align-items:baseline; border-top:1px solid var(--line); padding:clamp(9px,1.3vh,14px) 0;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--accent); letter-spacing:0.14em;">09</span><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--ink3);">Live</span><span style="font-size:var(--body); font-weight:600; letter-spacing:-0.015em;">Go-live Readiness</span><span style="font-size:var(--small); color:var(--ink2);">Are we actually ready to launch?</span></div>
+<div style="display:grid; grid-template-columns:minmax(36px,0.15fr) minmax(50px,0.1fr) minmax(180px,1fr) minmax(200px,1.4fr); gap:clamp(10px,1.4vw,26px); align-items:baseline; border-top:1px solid var(--line); padding:clamp(9px,1.3vh,14px) 0;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--accent); letter-spacing:0.14em;">10</span><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--ink3);">SLA</span><span style="font-size:var(--body); font-weight:600; letter-spacing:-0.015em;">SLA & Performance Review</span><span style="font-size:var(--small); color:var(--ink2);">How do we measure supplier health?</span></div>
+</div>
+</section>
+
+<!-- S01 HEADER: SUPPLIER FIT -->
+<section data-screen-label="S01" style="min-height:100vh; scroll-snap-align:start; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:var(--gap); padding:var(--secy) var(--px); background:var(--pastel);">
+<div data-reveal="" style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3);">Section 01</div>
+<h2 data-reveal="" data-d="70" style="margin:0; font-size:var(--d2); line-height:1.0; letter-spacing:-0.035em; font-weight:600; max-width:18ch; text-wrap:balance;">Supplier fit assessment.</h2>
+<p data-reveal="" data-d="130" style="margin:0; font-size:var(--d3); line-height:1.35; letter-spacing:-0.02em; font-weight:600; color:var(--accent); max-width:36ch;">"Is this the right supplier for us?"</p>
+<p data-reveal="" data-d="180" style="margin:0; font-size:var(--body); line-height:1.6; color:var(--ink2); max-width:54ch;">Before any commercial conversation begins, every supplier must clear a fit assessment. This is not a KYC form — it is a business decision. We are evaluating whether the supplier's inventory, scale, enterprise experience, and operating model match what our employees actually need.</p>
+<div data-reveal="" data-d="240" style="border-left:3px solid var(--accent); padding-left:clamp(14px,1.8vw,24px); max-width:46ch; margin-top:6px;">
+<p style="margin:0; font-size:var(--body); font-weight:600; line-height:1.4; letter-spacing:-0.015em;">Why this matters: A supplier who cannot serve Tier-1 city employees at ₹5,000–15,000/night average is the wrong starting partner regardless of their catalogue size.</p>
+</div>
+</section>
+
+<!-- S01a: SIX SUPPLIER TYPES -->
+<section data-screen-label="S01a" style="min-height:100vh; scroll-snap-align:start; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:var(--gap); padding:var(--secy) var(--px);">
+<div data-reveal="" style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3);">Supplier Fit · Six Supplier Types</div>
+<h2 data-reveal="" data-d="70" style="margin:0; font-size:var(--d2); line-height:1.0; letter-spacing:-0.035em; font-weight:600; max-width:20ch; text-wrap:balance;">Who we are talking to — and why.</h2>
+<div data-reveal="" data-d="140" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:clamp(10px,1vw,16px); max-width:1300px;">
+
+<div style="background:var(--surf); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:12px;">
+<div style="display:flex; justify-content:space-between; align-items:flex-start;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.13em; text-transform:uppercase; color:var(--accent);">OTA</span><span style="font-size:calc(var(--small)*0.9); background:#ede9fe; color:var(--accent); padding:3px 9px; border-radius:20px; font-weight:600;">Priority · High</span></div>
+<span style="font-size:var(--body); font-weight:600; letter-spacing:-0.015em;">Online Travel Aggregator</span>
+<p style="margin:0; font-size:var(--small); color:var(--ink2); line-height:1.55;">MakeMyTrip, Cleartrip, EaseMyTrip. Aggregate flights, hotels and buses in one API. Best for breadth of coverage. Commission is typically 8–12% on net rate. The right starting partner — their inventory already works at enterprise scale.</p>
+<div style="border-top:1px solid var(--line); padding-top:10px; display:flex; flex-direction:column; gap:5px;">
+<div style="display:flex; justify-content:space-between;"><span style="font-size:var(--small); color:var(--ink3);">Why partner</span><span style="font-size:var(--small); font-weight:600;">Widest inventory reach</span></div>
+<div style="display:flex; justify-content:space-between;"><span style="font-size:var(--small); color:var(--ink3);">Risk</span><span style="font-size:var(--small); font-weight:600;">Price parity clauses</span></div>
+</div>
+</div>
+
+<div style="background:var(--surf); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:12px;">
+<div style="display:flex; justify-content:space-between; align-items:flex-start;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.13em; text-transform:uppercase; color:var(--accent);">Hotel Chain</span><span style="font-size:calc(var(--small)*0.9); background:#ede9fe; color:var(--accent); padding:3px 9px; border-radius:20px; font-weight:600;">Priority · High</span></div>
+<span style="font-size:var(--body); font-weight:600; letter-spacing:-0.015em;">Direct Hotel Partnerships</span>
+<p style="margin:0; font-size:var(--small); color:var(--ink2); line-height:1.55;">ITC, Taj, Marriott (5-star) · Lemon Tree, Ginger (mid-tier) · OYO (budget). Direct contracts give better net rates than OTA. We negotiate corporate rates 15–25% below public pricing. Best for frequent-stay employees in metro cities.</p>
+<div style="border-top:1px solid var(--line); padding-top:10px; display:flex; flex-direction:column; gap:5px;">
+<div style="display:flex; justify-content:space-between;"><span style="font-size:var(--small); color:var(--ink3);">Why partner</span><span style="font-size:var(--small); font-weight:600;">Better rates, loyalty points</span></div>
+<div style="display:flex; justify-content:space-between;"><span style="font-size:var(--small); color:var(--ink3);">Risk</span><span style="font-size:var(--small); font-weight:600;">Minimum room-night commitments</span></div>
+</div>
+</div>
+
+<div style="background:var(--surf); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:12px;">
+<div style="display:flex; justify-content:space-between; align-items:flex-start;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.13em; text-transform:uppercase; color:var(--flag);">Holiday Packages</span><span style="font-size:calc(var(--small)*0.9); background:#fff0e6; color:var(--flag); padding:3px 9px; border-radius:20px; font-weight:600;">Priority · Medium</span></div>
+<span style="font-size:var(--body); font-weight:600; letter-spacing:-0.015em;">Tour & Package Operators</span>
+<p style="margin:0; font-size:var(--small); color:var(--ink2); line-height:1.55;">Thomas Cook successors, Cox & Kings, regional operators. Pre-built packages (flight + hotel + transfers + sightseeing) at a fixed price. Commission 10–15% on package value. High employee appeal — zero planning effort, just book and go.</p>
+<div style="border-top:1px solid var(--line); padding-top:10px; display:flex; flex-direction:column; gap:5px;">
+<div style="display:flex; justify-content:space-between;"><span style="font-size:var(--small); color:var(--ink3);">Why partner</span><span style="font-size:var(--small); font-weight:600;">High GMV per booking</span></div>
+<div style="display:flex; justify-content:space-between;"><span style="font-size:var(--small); color:var(--ink3);">Risk</span><span style="font-size:var(--small); font-weight:600;">Seasonal availability</span></div>
+</div>
+</div>
+
+<div style="background:var(--surf); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:12px;">
+<div style="display:flex; justify-content:space-between; align-items:flex-start;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.13em; text-transform:uppercase; color:var(--flag);">Experience Provider</span><span style="font-size:calc(var(--small)*0.9); background:#fff0e6; color:var(--flag); padding:3px 9px; border-radius:20px; font-weight:600;">Priority · Medium</span></div>
+<span style="font-size:var(--body); font-weight:600; letter-spacing:-0.015em;">Activities & Experiences</span>
+<p style="margin:0; font-size:var(--small); color:var(--ink2); line-height:1.55;">Thrillophilia, GetYourGuide India, local trek & adventure companies. Curated activities: hiking, food walks, heritage tours, scuba, pottery. Commission 15–20%. Differentiates us from pure booking tools — employees get memorable travel, not just logistical.</p>
+<div style="border-top:1px solid var(--line); padding-top:10px; display:flex; flex-direction:column; gap:5px;">
+<div style="display:flex; justify-content:space-between;"><span style="font-size:var(--small); color:var(--ink3);">Why partner</span><span style="font-size:var(--small); font-weight:600;">Engagement + differentiation</span></div>
+<div style="display:flex; justify-content:space-between;"><span style="font-size:var(--small); color:var(--ink3);">Risk</span><span style="font-size:var(--small); font-weight:600;">Quality inconsistency</span></div>
+</div>
+</div>
+
+<div style="background:var(--surf); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:12px;">
+<div style="display:flex; justify-content:space-between; align-items:flex-start;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.13em; text-transform:uppercase; color:var(--ink3);">Bus / Train</span><span style="font-size:calc(var(--small)*0.9); background:var(--surf); color:var(--ink3); padding:3px 9px; border-radius:20px; font-weight:600; border:1px solid var(--line);">Priority · Lower</span></div>
+<span style="font-size:var(--body); font-weight:600; letter-spacing:-0.015em;">Ground Transport Aggregators</span>
+<p style="margin:0; font-size:var(--small); color:var(--ink2); line-height:1.55;">redBus, Abhibus (buses) · IRCTC API (trains). Lower average order value (₹300–2,000) but high frequency. Commission 5–8%. Important for Tier-2 city employees or where flight travel is not relevant.</p>
+<div style="border-top:1px solid var(--line); padding-top:10px; display:flex; flex-direction:column; gap:5px;">
+<div style="display:flex; justify-content:space-between;"><span style="font-size:var(--small); color:var(--ink3);">Why partner</span><span style="font-size:var(--small); font-weight:600;">Volume & frequency</span></div>
+<div style="display:flex; justify-content:space-between;"><span style="font-size:var(--small); color:var(--ink3);">Risk</span><span style="font-size:var(--small); font-weight:600;">Low margin per transaction</span></div>
+</div>
+</div>
+
+<div style="background:var(--surf); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:12px;">
+<div style="display:flex; justify-content:space-between; align-items:flex-start;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.13em; text-transform:uppercase; color:var(--ink3);">Visa Services</span><span style="font-size:calc(var(--small)*0.9); background:var(--surf); color:var(--ink3); padding:3px 9px; border-radius:20px; font-weight:600; border:1px solid var(--line);">Priority · Niche</span></div>
+<span style="font-size:var(--body); font-weight:600; letter-spacing:-0.015em;">Visa & Documentation</span>
+<p style="margin:0; font-size:var(--small); color:var(--ink2); line-height:1.55;">VFS Global, iVisa, regional consultancies. High-value (₹5,000–25,000 per application), low frequency. Commission 10–15%. Demand driven by international package buyers. Best bundled with holiday packages, not standalone.</p>
+<div style="border-top:1px solid var(--line); padding-top:10px; display:flex; flex-direction:column; gap:5px;">
+<div style="display:flex; justify-content:space-between;"><span style="font-size:var(--small); color:var(--ink3);">Why partner</span><span style="font-size:var(--small); font-weight:600;">Bundles with intl packages</span></div>
+<div style="display:flex; justify-content:space-between;"><span style="font-size:var(--small); color:var(--ink3);">Risk</span><span style="font-size:var(--small); font-weight:600;">Regulatory complexity</span></div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- S02 HEADER: CATEGORY MAPPING -->
+<section data-screen-label="S02" style="min-height:100vh; scroll-snap-align:start; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:var(--gap); padding:var(--secy) var(--px); background:var(--pastel);">
+<div data-reveal="" style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3);">Section 02</div>
+<h2 data-reveal="" data-d="70" style="margin:0; font-size:var(--d2); line-height:1.0; letter-spacing:-0.035em; font-weight:600; max-width:20ch; text-wrap:balance;">Category mapping.</h2>
+<p data-reveal="" data-d="130" style="margin:0; font-size:var(--d3); line-height:1.35; letter-spacing:-0.02em; font-weight:600; color:var(--accent); max-width:36ch;">"Which travel services will they provide?"</p>
+<p data-reveal="" data-d="180" style="margin:0; font-size:var(--body); line-height:1.6; color:var(--ink2); max-width:54ch;">Category mapping tells us exactly what inventory each supplier brings — and, critically, what they don't. A supplier who covers 5 of 8 categories is not the same as one who covers 8. We need to know the gaps before we go live, not after an employee tries to book and fails.</p>
+<div data-reveal="" data-d="240" style="border-left:3px solid var(--flag); padding-left:clamp(14px,1.8vw,24px); max-width:46ch; margin-top:6px;">
+<p style="margin:0; font-size:var(--body); font-weight:600; line-height:1.4; letter-spacing:-0.015em;">The goal is not 100% coverage from one supplier. The goal is no dead-ends for employees. If Flights are uncovered, we source that separately — not apologise later.</p>
+</div>
+</section>
+
+<!-- S02a: CATEGORY MAP TABLE -->
+<section data-screen-label="S02a" style="min-height:100vh; scroll-snap-align:start; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:var(--gap); padding:var(--secy) var(--px);">
+<div data-reveal="" style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3);">Category Mapping · Eight Travel Categories</div>
+<h2 data-reveal="" data-d="70" style="margin:0; font-size:var(--d2); line-height:1.0; letter-spacing:-0.035em; font-weight:600; max-width:22ch; text-wrap:balance;">What covers what — and at what price.</h2>
+<div data-reveal="" data-d="140" style="max-width:1300px; overflow-x:auto;">
+<table style="width:100%; border-collapse:collapse; font-size:var(--small);">
+<thead><tr style="border-bottom:2px solid var(--ink);">
+<th style="text-align:left; padding:11px 12px 11px 0; font-family:'JetBrains Mono',monospace; font-size:var(--mono); text-transform:uppercase; color:var(--ink3); font-weight:400; width:16%;">Category</th>
+<th style="text-align:left; padding:11px 12px; font-family:'JetBrains Mono',monospace; font-size:var(--mono); text-transform:uppercase; color:var(--ink3); font-weight:400; width:24%;">What employees expect</th>
+<th style="text-align:left; padding:11px 12px; font-family:'JetBrains Mono',monospace; font-size:var(--mono); text-transform:uppercase; color:var(--ink3); font-weight:400; width:18%;">Avg. order value</th>
+<th style="text-align:left; padding:11px 12px; font-family:'JetBrains Mono',monospace; font-size:var(--mono); text-transform:uppercase; color:var(--ink3); font-weight:400; width:13%;">Commission</th>
+<th style="text-align:left; padding:11px 12px; font-family:'JetBrains Mono',monospace; font-size:var(--mono); text-transform:uppercase; color:var(--ink3); font-weight:400; width:12%;">Frequency</th>
+<th style="text-align:left; padding:11px 12px; font-family:'JetBrains Mono',monospace; font-size:var(--mono); text-transform:uppercase; color:var(--ink3); font-weight:400;">Supplier Type</th>
+</tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--line); background:rgba(124,58,237,0.04);">
+<td style="padding:12px 12px 12px 0; font-weight:600; color:var(--accent);">✈ Flights</td>
+<td style="padding:12px 12px; color:var(--ink2);">Domestic + International · seat selection · baggage</td>
+<td style="padding:12px 12px; font-family:'JetBrains Mono',monospace; font-weight:600;">₹3,500–12,000</td>
+<td style="padding:12px 12px; font-family:'JetBrains Mono',monospace; color:var(--accent); font-weight:600;">7–10%</td>
+<td style="padding:12px 12px; color:var(--ink2);">High</td>
+<td style="padding:12px 12px; color:var(--ink2);">OTA · Aggregator</td>
+</tr>
+<tr style="border-bottom:1px solid var(--line); background:rgba(124,58,237,0.04);">
+<td style="padding:12px 12px 12px 0; font-weight:600; color:var(--accent);">🏨 Hotels</td>
+<td style="padding:12px 12px; color:var(--ink2);">Budget to 5-star · business facilities · breakfast incl.</td>
+<td style="padding:12px 12px; font-family:'JetBrains Mono',monospace; font-weight:600;">₹2,500–18,000/night</td>
+<td style="padding:12px 12px; font-family:'JetBrains Mono',monospace; color:var(--accent); font-weight:600;">8–12%</td>
+<td style="padding:12px 12px; color:var(--ink2);">High</td>
+<td style="padding:12px 12px; color:var(--ink2);">Hotel chain · OTA</td>
+</tr>
+<tr style="border-bottom:1px solid var(--line);">
+<td style="padding:12px 12px 12px 0; font-weight:600; color:var(--flag);">🎒 Packages</td>
+<td style="padding:12px 12px; color:var(--ink2);">All-inclusive · domestic + international · guided</td>
+<td style="padding:12px 12px; font-family:'JetBrains Mono',monospace; font-weight:600;">₹15,000–80,000</td>
+<td style="padding:12px 12px; font-family:'JetBrains Mono',monospace; color:var(--flag); font-weight:600;">10–15%</td>
+<td style="padding:12px 12px; color:var(--ink2);">Medium</td>
+<td style="padding:12px 12px; color:var(--ink2);">Tour operator · OTA</td>
+</tr>
+<tr style="border-bottom:1px solid var(--line);">
+<td style="padding:12px 12px 12px 0; font-weight:600; color:var(--flag);">🎯 Activities</td>
+<td style="padding:12px 12px; color:var(--ink2);">Treks · food walks · cultural tours · adventure sports</td>
+<td style="padding:12px 12px; font-family:'JetBrains Mono',monospace; font-weight:600;">₹800–8,000</td>
+<td style="padding:12px 12px; font-family:'JetBrains Mono',monospace; color:var(--flag); font-weight:600;">15–20%</td>
+<td style="padding:12px 12px; color:var(--ink2);">Medium</td>
+<td style="padding:12px 12px; color:var(--ink2);">Experience provider</td>
+</tr>
+<tr style="border-bottom:1px solid var(--line);">
+<td style="padding:12px 12px 12px 0; font-weight:600; color:var(--ink2);">🚌 Buses</td>
+<td style="padding:12px 12px; color:var(--ink2);">Intercity · sleeper · semi-sleeper · AC</td>
+<td style="padding:12px 12px; font-family:'JetBrains Mono',monospace; font-weight:600;">₹300–1,800</td>
+<td style="padding:12px 12px; font-family:'JetBrains Mono',monospace; font-weight:600;">5–8%</td>
+<td style="padding:12px 12px; color:var(--ink2);">High</td>
+<td style="padding:12px 12px; color:var(--ink2);">Bus aggregator</td>
+</tr>
+<tr style="border-bottom:1px solid var(--line);">
+<td style="padding:12px 12px 12px 0; font-weight:600; color:var(--ink2);">🚂 Trains</td>
+<td style="padding:12px 12px; color:var(--ink2);">IRCTC · tatkal · 1A/2A/3A · sleeper</td>
+<td style="padding:12px 12px; font-family:'JetBrains Mono',monospace; font-weight:600;">₹200–2,000</td>
+<td style="padding:12px 12px; font-family:'JetBrains Mono',monospace; font-weight:600;">4–6%</td>
+<td style="padding:12px 12px; color:var(--ink2);">High</td>
+<td style="padding:12px 12px; color:var(--ink2);">OTA · IRCTC API</td>
+</tr>
+<tr style="border-bottom:1px solid var(--line);">
+<td style="padding:12px 12px 12px 0; font-weight:600; color:var(--ink2);">🛂 Visa</td>
+<td style="padding:12px 12px; color:var(--ink2);">Application · document check · tracking</td>
+<td style="padding:12px 12px; font-family:'JetBrains Mono',monospace; font-weight:600;">₹5,000–25,000</td>
+<td style="padding:12px 12px; font-family:'JetBrains Mono',monospace; font-weight:600;">10–15%</td>
+<td style="padding:12px 12px; color:var(--ink2);">Low</td>
+<td style="padding:12px 12px; color:var(--ink2);">Visa specialist</td>
+</tr>
+<tr>
+<td style="padding:12px 12px 12px 0; font-weight:600; color:var(--ink2);">🛋 Lounge</td>
+<td style="padding:12px 12px; color:var(--ink2);">Day pass · annual membership · guest access</td>
+<td style="padding:12px 12px; font-family:'JetBrains Mono',monospace; font-weight:600;">₹500–2,500/visit</td>
+<td style="padding:12px 12px; font-family:'JetBrains Mono',monospace; font-weight:600;">8–12%</td>
+<td style="padding:12px 12px; color:var(--ink2);">Medium</td>
+<td style="padding:12px 12px; color:var(--ink2);">Lounge network · OTA</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div data-reveal="" data-d="240" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:clamp(10px,1vw,14px); max-width:900px; margin-top:6px;">
+<div style="background:rgba(124,58,237,0.07); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:5px;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--accent); text-transform:uppercase; letter-spacing:0.1em;">Launch · Month 1</span><span style="font-size:var(--small); font-weight:600;">Flights + Hotels</span><span style="font-size:calc(var(--small)*0.9); color:var(--ink2);">Without these two it is not a travel benefit. Everything else is a bonus.</span></div>
+<div style="background:rgba(234,88,12,0.07); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:5px;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--flag); text-transform:uppercase; letter-spacing:0.1em;">Quarter 2</span><span style="font-size:var(--small); font-weight:600;">Packages + Activities</span><span style="font-size:calc(var(--small)*0.9); color:var(--ink2);">Drives higher GMV. Employees plan vacations, not just business trips.</span></div>
+<div style="background:var(--surf); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:5px;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--ink3); text-transform:uppercase; letter-spacing:0.1em;">Year 2</span><span style="font-size:var(--small); font-weight:600;">Buses + Trains + Visa + Lounge</span><span style="font-size:calc(var(--small)*0.9); color:var(--ink2);">Completes coverage. Serves Tier-2 cities. Drives frequency.</span></div>
+</div>
+</section>
+
+<!-- S03 HEADER: OPERATIONAL CAPACITY -->
+<section data-screen-label="S03" style="min-height:100vh; scroll-snap-align:start; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:var(--gap); padding:var(--secy) var(--px); background:var(--pastel);">
+<div data-reveal="" style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3);">Section 03</div>
+<h2 data-reveal="" data-d="70" style="margin:0; font-size:var(--d2); line-height:1.0; letter-spacing:-0.035em; font-weight:600; max-width:22ch; text-wrap:balance;">Operational capacity & scalability.</h2>
+<p data-reveal="" data-d="130" style="margin:0; font-size:var(--d3); line-height:1.35; letter-spacing:-0.02em; font-weight:600; color:var(--accent); max-width:36ch;">"Can they support our expected demand?"</p>
+<p data-reveal="" data-d="180" style="margin:0; font-size:var(--body); line-height:1.6; color:var(--ink2); max-width:54ch;">A supplier can look great on paper but collapse operationally at scale. We need to understand their booking throughput, API limits, support coverage, and what happens during peak season — Diwali, December, summer — when every Bajaj employee is simultaneously trying to travel.</p>
+<div data-reveal="" data-d="240" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:clamp(10px,1vw,14px); max-width:800px; margin-top:8px;">
+<div style="background:rgba(255,255,255,0.7); border-radius:14px; padding:16px 18px;"><span style="font-size:var(--statsm); font-weight:600; letter-spacing:-0.04em; line-height:1; color:var(--accent); display:block;">500+</span><span style="font-size:var(--small); color:var(--ink2); margin-top:4px; display:block;">Bookings/day minimum at peak</span></div>
+<div style="background:rgba(255,255,255,0.7); border-radius:14px; padding:16px 18px;"><span style="font-size:var(--statsm); font-weight:600; letter-spacing:-0.04em; line-height:1; color:var(--flag); display:block;">99.9%</span><span style="font-size:var(--small); color:var(--ink2); margin-top:4px; display:block;">API uptime required in contract</span></div>
+<div style="background:rgba(255,255,255,0.7); border-radius:14px; padding:16px 18px;"><span style="font-size:var(--statsm); font-weight:600; letter-spacing:-0.04em; line-height:1; color:var(--accent); display:block;">&lt;2s</span><span style="font-size:var(--small); color:var(--ink2); margin-top:4px; display:block;">Maximum API response time</span></div>
+</div>
+</section>
+
+<!-- S03a: OPS DETAIL -->
+<section data-screen-label="S03a" style="min-height:100vh; scroll-snap-align:start; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:var(--gap); padding:var(--secy) var(--px);">
+<div data-reveal="" style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3);">Operational Capacity · What We Capture & What We Ask</div>
+<h2 data-reveal="" data-d="70" style="margin:0; font-size:var(--d2); line-height:1.0; letter-spacing:-0.035em; font-weight:600; max-width:22ch; text-wrap:balance;">Questions that separate real partners from pitch decks.</h2>
+<div data-reveal="" data-d="140" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:clamp(10px,1vw,16px); max-width:1300px;">
+
+<div style="background:var(--surf); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:12px;">
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); text-transform:uppercase; color:var(--ink3);">Booking Throughput</span>
+<div style="display:flex; flex-direction:column; gap:7px;">
+<div style="border-bottom:1px solid var(--line); padding-bottom:7px;"><span style="font-size:var(--small); font-weight:600;">What we capture</span><p style="margin:4px 0 0; font-size:calc(var(--small)*0.92); color:var(--ink2);">Current monthly bookings · maximum daily capacity · peak season handling plan</p></div>
+<div><span style="font-size:var(--small); font-weight:600; color:var(--accent);">What we ask</span><p style="margin:4px 0 0; font-size:calc(var(--small)*0.92); color:var(--ink2);">"How many bookings per day at current peak?" · "Can that scale 3× during Diwali?" · "Is there a daily transaction cap we'd hit?"</p></div>
+</div>
+</div>
+
+<div style="background:var(--surf); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:12px;">
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); text-transform:uppercase; color:var(--ink3);">API & Tech</span>
+<div style="display:flex; flex-direction:column; gap:7px;">
+<div style="border-bottom:1px solid var(--line); padding-bottom:7px;"><span style="font-size:var(--small); font-weight:600;">What we capture</span><p style="margin:4px 0 0; font-size:calc(var(--small)*0.92); color:var(--ink2);">API rate limits · response time · real-time vs cached pricing · documentation quality</p></div>
+<div><span style="font-size:var(--small); font-weight:600; color:var(--accent);">What we ask</span><p style="margin:4px 0 0; font-size:calc(var(--small)*0.92); color:var(--ink2);">"Is pricing real-time or cached? How often refreshed?" · "What is your rate limit per minute?" · "Do you have a sandbox?"</p></div>
+</div>
+</div>
+
+<div style="background:var(--surf); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:12px;">
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); text-transform:uppercase; color:var(--ink3);">Customer Support</span>
+<div style="display:flex; flex-direction:column; gap:7px;">
+<div style="border-bottom:1px solid var(--line); padding-bottom:7px;"><span style="font-size:var(--small); font-weight:600;">What we capture</span><p style="margin:4px 0 0; font-size:calc(var(--small)*0.92); color:var(--ink2);">Support team size · operating hours · dedicated enterprise desk · escalation matrix</p></div>
+<div><span style="font-size:var(--small); font-weight:600; color:var(--accent);">What we ask</span><p style="margin:4px 0 0; font-size:calc(var(--small)*0.92); color:var(--ink2);">"Do you have a 24/7 emergency line for live trip issues?" · "What is your median resolution time for missed flights?" · "Do enterprise clients get a named account manager?"</p></div>
+</div>
+</div>
+
+<div style="background:var(--surf); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:12px;">
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); text-transform:uppercase; color:var(--ink3);">Business Continuity</span>
+<div style="display:flex; flex-direction:column; gap:7px;">
+<div style="border-bottom:1px solid var(--line); padding-bottom:7px;"><span style="font-size:var(--small); font-weight:600;">What we capture</span><p style="margin:4px 0 0; font-size:calc(var(--small)*0.92); color:var(--ink2);">Downtime process · disaster recovery plan · implementation timeline · geographic redundancy</p></div>
+<div><span style="font-size:var(--small); font-weight:600; color:var(--accent);">What we ask</span><p style="margin:4px 0 0; font-size:calc(var(--small)*0.92); color:var(--ink2);">"What happens to active bookings if your system goes down?" · "What was your longest outage in the past 12 months?" · "How long from signed agreement to platform live?"</p></div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- S04 HEADER: COMMERCIAL -->
+<section data-screen-label="S04" style="min-height:100vh; scroll-snap-align:start; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:var(--gap); padding:var(--secy) var(--px); background:var(--pastel);">
+<div data-reveal="" style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3);">Section 04</div>
+<h2 data-reveal="" data-d="70" style="margin:0; font-size:var(--d2); line-height:1.0; letter-spacing:-0.035em; font-weight:600; max-width:18ch; text-wrap:balance;">Commercial & business model.</h2>
+<p data-reveal="" data-d="130" style="margin:0; font-size:var(--d3); line-height:1.35; letter-spacing:-0.02em; font-weight:600; color:var(--flag); max-width:36ch;">"How will both sides make money?"</p>
+<p data-reveal="" data-d="180" style="margin:0; font-size:var(--body); line-height:1.6; color:var(--ink2); max-width:54ch;">We do not run one commercial model across travel. Different supplier types have different established models — OTAs work on commission, hotels prefer net rates, package operators want revenue share. Understanding the supplier's native model before proposing ours saves weeks of negotiation.</p>
+<div data-reveal="" data-d="240" style="border-left:3px solid var(--flag); padding-left:clamp(14px,1.8vw,24px); max-width:46ch; margin-top:6px;">
+<p style="margin:0; font-size:var(--body); font-weight:600; line-height:1.4; letter-spacing:-0.015em;">We are the merchant of record. Employees pay us. We pay the supplier. Every commercial term must be contractually locked — not a verbal understanding.</p>
+</div>
+</section>
+
+<!-- S04a: COMMERCIAL DETAIL + WATERFALL -->
+<section data-screen-label="S04a" style="min-height:100vh; scroll-snap-align:start; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:var(--gap); padding:var(--secy) var(--px);">
+<div data-reveal="" style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3);">Commercial Model · Five Structures + Price Waterfall</div>
+<h2 data-reveal="" data-d="70" style="margin:0; font-size:var(--d2); line-height:1.0; letter-spacing:-0.035em; font-weight:600; max-width:22ch; text-wrap:balance;">How the commercial structures work in practice.</h2>
+<div data-reveal="" data-d="130" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:clamp(10px,1vw,14px); max-width:1300px;">
+
+<div style="background:var(--surf); border-radius:16px; padding:clamp(16px,1.6vw,24px); display:flex; flex-direction:column; gap:8px;">
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--accent); text-transform:uppercase;">Commission</span>
+<span style="font-size:var(--small); font-weight:600;">% of transaction value</span>
+<span style="font-size:calc(var(--small)*0.92); color:var(--ink2); line-height:1.5;">Supplier earns full price, we take 8–15%. Simple and clean. Works for OTAs and experience providers. Most common model.</span>
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); margin-top:auto; color:var(--accent);">OTAs · Activities</span>
+</div>
+
+<div style="background:var(--surf); border-radius:16px; padding:clamp(16px,1.6vw,24px); display:flex; flex-direction:column; gap:8px;">
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--accent); text-transform:uppercase;">Net Rate</span>
+<span style="font-size:var(--small); font-weight:600;">Buy wholesale, sell at markup</span>
+<span style="font-size:calc(var(--small)*0.92); color:var(--ink2); line-height:1.5;">Supplier gives us ₹4,000/night net. We sell at ₹4,800. We own the margin. Best for hotels where we want pricing control.</span>
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); margin-top:auto; color:var(--accent);">Hotels · direct chains</span>
+</div>
+
+<div style="background:var(--surf); border-radius:16px; padding:clamp(16px,1.6vw,24px); display:flex; flex-direction:column; gap:8px;">
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--flag); text-transform:uppercase;">Revenue Share</span>
+<span style="font-size:var(--small); font-weight:600;">Both sides split booking value</span>
+<span style="font-size:calc(var(--small)*0.92); color:var(--ink2); line-height:1.5;">Supplier sets base. We add margin on top. Revenue split agreed upfront (e.g. 70/30). More complex but aligns incentives well for packages.</span>
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); margin-top:auto; color:var(--flag);">Holiday Packages</span>
+</div>
+
+<div style="background:var(--surf); border-radius:16px; padding:clamp(16px,1.6vw,24px); display:flex; flex-direction:column; gap:8px;">
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--flag); text-transform:uppercase;">Fixed Discount</span>
+<span style="font-size:var(--small); font-weight:600;">Supplier gives employees X% off</span>
+<span style="font-size:calc(var(--small)*0.92); color:var(--ink2); line-height:1.5;">We don't earn commission — we earn employee trust. Lounges and select chains prefer this. Our value is distribution reach.</span>
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); margin-top:auto; color:var(--flag);">Lounges · select chains</span>
+</div>
+
+<div style="background:var(--surf); border-radius:16px; padding:clamp(16px,1.6vw,24px); display:flex; flex-direction:column; gap:8px;">
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--ink3); text-transform:uppercase;">Coupon Share</span>
+<span style="font-size:var(--small); font-weight:600;">Both sides fund the discount</span>
+<span style="font-size:calc(var(--small)*0.92); color:var(--ink2); line-height:1.5;">Employee gets 20% off. Supplier funds 10%, we fund 10%. Drives adoption at launch. Cap quarterly exposure carefully.</span>
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); margin-top:auto; color:var(--ink3);">Launch campaigns</span>
+</div>
+
+</div>
+
+<div data-reveal="" data-d="220" style="background:var(--surf); border-radius:20px; padding:var(--card); max-width:1100px; margin-top:6px;">
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.13em; text-transform:uppercase; color:var(--ink3); display:block; margin-bottom:16px;">Price Waterfall — Example: Domestic Hotel · 2 nights · Commission Model</span>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:clamp(10px,1vw,14px);">
+<div style="display:flex; flex-direction:column; gap:4px; border-right:1px solid var(--line); padding-right:12px;"><span style="font-size:var(--small); color:var(--ink3);">Rack Rate</span><span style="font-size:var(--statsm); font-weight:600; letter-spacing:-0.03em; line-height:1;">₹10,000</span><span style="font-size:calc(var(--small)*0.88); color:var(--ink3);">Public listed price</span></div>
+<div style="display:flex; flex-direction:column; gap:4px; border-right:1px solid var(--line); padding-right:12px;"><span style="font-size:var(--small); color:var(--ink3);">Corporate Rate</span><span style="font-size:var(--statsm); font-weight:600; letter-spacing:-0.03em; line-height:1; color:var(--accent);">₹8,000</span><span style="font-size:calc(var(--small)*0.88); color:var(--ink3);">20% negotiated discount</span></div>
+<div style="display:flex; flex-direction:column; gap:4px; border-right:1px solid var(--line); padding-right:12px;"><span style="font-size:var(--small); color:var(--ink3);">Employee Pays</span><span style="font-size:var(--statsm); font-weight:600; letter-spacing:-0.03em; line-height:1; color:var(--accent);">₹8,000</span><span style="font-size:calc(var(--small)*0.88); color:var(--ink3);">Passed through at corporate rate</span></div>
+<div style="display:flex; flex-direction:column; gap:4px; border-right:1px solid var(--line); padding-right:12px;"><span style="font-size:var(--small); color:var(--ink3);">Our Commission</span><span style="font-size:var(--statsm); font-weight:600; letter-spacing:-0.03em; line-height:1; color:var(--flag);">₹800</span><span style="font-size:calc(var(--small)*0.88); color:var(--ink3);">10% of selling price</span></div>
+<div style="display:flex; flex-direction:column; gap:4px; border-right:1px solid var(--line); padding-right:12px;"><span style="font-size:var(--small); color:var(--ink3);">TDS Deducted</span><span style="font-size:var(--statsm); font-weight:600; letter-spacing:-0.03em; line-height:1;">₹146</span><span style="font-size:calc(var(--small)*0.88); color:var(--ink3);">2% on supplier payment</span></div>
+<div style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:var(--small); color:var(--ink3);">Supplier Gets</span><span style="font-size:var(--statsm); font-weight:600; letter-spacing:-0.03em; line-height:1;">₹7,054</span><span style="font-size:calc(var(--small)*0.88); color:var(--ink3);">Net of commission + TDS · T+15</span></div>
+</div>
+</div>
+</section>
+
+<!-- S05 HEADER: BUSINESS COMMITMENT -->
+<section data-screen-label="S05" style="min-height:100vh; scroll-snap-align:start; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:var(--gap); padding:var(--secy) var(--px); background:var(--pastel);">
+<div data-reveal="" style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3);">Section 05</div>
+<h2 data-reveal="" data-d="70" style="margin:0; font-size:var(--d2); line-height:1.0; letter-spacing:-0.035em; font-weight:600; max-width:18ch; text-wrap:balance;">Business commitment.</h2>
+<p data-reveal="" data-d="130" style="margin:0; font-size:var(--d3); line-height:1.35; letter-spacing:-0.02em; font-weight:600; color:var(--flag); max-width:38ch;">"What do we commit? What do they commit?"</p>
+<p data-reveal="" data-d="180" style="margin:0; font-size:var(--body); line-height:1.6; color:var(--ink2); max-width:54ch;">Not every travel supplier requires an MOQ — but every good supplier wants to know we are serious. We translate seriousness into numbers: GMV commitment, transaction volumes, marketing support, and featured placement. This unlocks better pricing, dedicated support, and preferred inventory access.</p>
+<div data-reveal="" data-d="250" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:clamp(10px,1vw,14px); max-width:800px; margin-top:8px;">
+<div style="background:rgba(255,255,255,0.7); border-radius:14px; padding:16px 18px;"><span style="font-size:var(--statsm); font-weight:600; letter-spacing:-0.04em; line-height:1; color:var(--accent); display:block;">₹20L</span><span style="font-size:var(--small); color:var(--ink2); margin-top:4px; display:block;">Minimum monthly GMV commitment — pilot</span></div>
+<div style="background:rgba(255,255,255,0.7); border-radius:14px; padding:16px 18px;"><span style="font-size:var(--statsm); font-weight:600; letter-spacing:-0.04em; line-height:1; color:var(--flag); display:block;">500</span><span style="font-size:var(--small); color:var(--ink2); margin-top:4px; display:block;">Transactions per month — pilot target</span></div>
+<div style="background:rgba(255,255,255,0.7); border-radius:14px; padding:16px 18px;"><span style="font-size:var(--statsm); font-weight:600; letter-spacing:-0.04em; line-height:1; color:var(--accent); display:block;">2/qtr</span><span style="font-size:var(--small); color:var(--ink2); margin-top:4px; display:block;">Marketing campaigns we run featuring them</span></div>
+</div>
+</section>
+
+<!-- S05a: COMMITMENT TABLE -->
+<section data-screen-label="S05a" style="min-height:100vh; scroll-snap-align:start; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:var(--gap); padding:var(--secy) var(--px);">
+<div data-reveal="" style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3);">Business Commitment · What Both Sides Agree To</div>
+<h2 data-reveal="" data-d="70" style="margin:0; font-size:var(--d2); line-height:1.0; letter-spacing:-0.035em; font-weight:600; max-width:22ch; text-wrap:balance;">The deal is two-sided. Here is the scorecard.</h2>
+<div data-reveal="" data-d="140" style="display:grid; grid-template-columns:1fr 1fr; gap:clamp(14px,1.5vw,24px); max-width:1100px;">
+
+<div style="background:var(--surf); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:12px;">
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.13em; text-transform:uppercase; color:var(--accent);">We commit to them</span>
+<div style="display:flex; flex-direction:column; gap:8px;">
+<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:8px;"><span style="font-size:var(--small); color:var(--ink2);">Monthly GMV</span><span style="font-size:var(--small); font-weight:600; font-family:'JetBrains Mono',monospace;">₹20L (pilot)</span></div>
+<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:8px;"><span style="font-size:var(--small); color:var(--ink2);">Monthly Transactions</span><span style="font-size:var(--small); font-weight:600; font-family:'JetBrains Mono',monospace;">500 / month</span></div>
+<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:8px;"><span style="font-size:var(--small); color:var(--ink2);">Annual GMV Target</span><span style="font-size:var(--small); font-weight:600; font-family:'JetBrains Mono',monospace;">₹2.4 Cr (Year 1)</span></div>
+<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:8px;"><span style="font-size:var(--small); color:var(--ink2);">Marketing Campaigns</span><span style="font-size:var(--small); font-weight:600; font-family:'JetBrains Mono',monospace;">2 per quarter</span></div>
+<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:8px;"><span style="font-size:var(--small); color:var(--ink2);">Featured Placement</span><span style="font-size:var(--small); font-weight:600; font-family:'JetBrains Mono',monospace;">Homepage + push</span></div>
+<div style="display:flex; justify-content:space-between;"><span style="font-size:var(--small); color:var(--ink2);">Account Manager</span><span style="font-size:var(--small); font-weight:600; font-family:'JetBrains Mono',monospace;">Named · dedicated</span></div>
+</div>
+</div>
+
+<div style="background:var(--surf); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:12px;">
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.13em; text-transform:uppercase; color:var(--flag);">They commit to us</span>
+<div style="display:flex; flex-direction:column; gap:8px;">
+<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:8px;"><span style="font-size:var(--small); color:var(--ink2);">Corporate Rate Discount</span><span style="font-size:var(--small); font-weight:600; font-family:'JetBrains Mono',monospace;">15–25% off public</span></div>
+<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:8px;"><span style="font-size:var(--small); color:var(--ink2);">Preferred Inventory Access</span><span style="font-size:var(--small); font-weight:600; font-family:'JetBrains Mono',monospace;">24 hrs before public</span></div>
+<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:8px;"><span style="font-size:var(--small); color:var(--ink2);">Dedicated Support Desk</span><span style="font-size:var(--small); font-weight:600; font-family:'JetBrains Mono',monospace;">Named team · 24/7</span></div>
+<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:8px;"><span style="font-size:var(--small); color:var(--ink2);">Marketing Contribution</span><span style="font-size:var(--small); font-weight:600; font-family:'JetBrains Mono',monospace;">₹1L / quarter</span></div>
+<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:8px;"><span style="font-size:var(--small); color:var(--ink2);">Co-branded Campaigns</span><span style="font-size:var(--small); font-weight:600; font-family:'JetBrains Mono',monospace;">2 per quarter</span></div>
+<div style="display:flex; justify-content:space-between;"><span style="font-size:var(--small); color:var(--ink2);">Blackout Date Disclosure</span><span style="font-size:var(--small); font-weight:600; font-family:'JetBrains Mono',monospace;">60 days advance</span></div>
+</div>
+</div>
+
+</div>
+<div data-reveal="" data-d="220" style="border-top:1px solid var(--line); padding-top:12px; font-family:'JetBrains Mono',monospace; font-size:var(--mono); line-height:1.7; color:var(--ink3); max-width:1000px;">Pilot targets based on Bajaj Finserv's existing employee base in metros. GMV commitment scales 2× in Q2 once adoption is proven. Commitments below ₹20L/month = no dedicated support desk from most Tier-1 OTAs — which is why we anchor there, not lower.</div>
+</section>
+
+<!-- S06: CONTRACT & PAYMENT -->
+<section data-screen-label="S06" style="min-height:100vh; scroll-snap-align:start; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:var(--gap); padding:var(--secy) var(--px); background:var(--pastel);">
+<div data-reveal="" style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3);">Section 06 · Contract & Payment Terms</div>
+<h2 data-reveal="" data-d="70" style="margin:0; font-size:var(--d2); line-height:1.0; letter-spacing:-0.035em; font-weight:600; max-width:20ch; text-wrap:balance;">How money flows — and what happens when it doesn't.</h2>
+<div data-reveal="" data-d="140" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:clamp(10px,1vw,16px); max-width:1300px;">
+
+<div style="background:rgba(255,255,255,0.7); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:12px;">
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); text-transform:uppercase; color:var(--ink3);">Settlement Cycles</span>
+<div style="display:flex; flex-direction:column; gap:7px;">
+<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:7px;"><span style="font-size:var(--small); color:var(--ink2);">Flights & Hotels</span><span style="font-size:var(--small); font-weight:600; color:var(--accent); font-family:'JetBrains Mono',monospace;">T+15</span></div>
+<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:7px;"><span style="font-size:var(--small); color:var(--ink2);">Holiday Packages</span><span style="font-size:var(--small); font-weight:600; color:var(--accent); font-family:'JetBrains Mono',monospace;">T+15</span></div>
+<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:7px;"><span style="font-size:var(--small); color:var(--ink2);">Activities & Experiences</span><span style="font-size:var(--small); font-weight:600; color:var(--flag); font-family:'JetBrains Mono',monospace;">T+7</span></div>
+<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:7px;"><span style="font-size:var(--small); color:var(--ink2);">Invoice Cycle</span><span style="font-size:var(--small); font-weight:600; font-family:'JetBrains Mono',monospace;">Monthly</span></div>
+<div style="display:flex; justify-content:space-between;"><span style="font-size:var(--small); color:var(--ink2);">Refund Adjustment</span><span style="font-size:var(--small); font-weight:600; font-family:'JetBrains Mono',monospace;">Next cycle</span></div>
+</div>
+<p style="margin:0; font-size:calc(var(--small)*0.9); color:var(--ink3); line-height:1.5;">T = date of completed travel / confirmed check-in. All payments net of TDS (2%) and commission. GST invoiced separately at 18%.</p>
+</div>
+
+<div style="background:rgba(255,255,255,0.7); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:12px;">
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); text-transform:uppercase; color:var(--ink3);">Cancellation Policy</span>
+<div style="display:flex; flex-direction:column; gap:7px;">
+<div style="border-bottom:1px solid var(--line); padding-bottom:8px;"><span style="font-size:var(--small); font-weight:600;">Customer cancels &gt;72 hrs</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.92); color:var(--ink2);">Full refund to employee. Cost borne by supplier. Deducted from next settlement.</p></div>
+<div style="border-bottom:1px solid var(--line); padding-bottom:8px;"><span style="font-size:var(--small); font-weight:600;">Customer cancels 24–72 hrs</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.92); color:var(--ink2);">50% refund. Supplier bears cancellation loss per their own policy.</p></div>
+<div style="border-bottom:1px solid var(--line); padding-bottom:8px;"><span style="font-size:var(--small); font-weight:600;">Customer cancels &lt;24 hrs</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.92); color:var(--ink2);">No refund. Supplier retains full payment.</p></div>
+<div><span style="font-size:var(--small); font-weight:600; color:var(--flag);">Supplier cancels (any time)</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.92); color:var(--ink2);">Full refund to employee. Supplier bears full cost + ₹500 inconvenience fee per booking.</p></div>
+</div>
+</div>
+
+<div style="background:rgba(255,255,255,0.7); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:12px;">
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); text-transform:uppercase; color:var(--ink3);">Key Contract Terms</span>
+<div style="display:flex; flex-direction:column; gap:7px;">
+<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:7px;"><span style="font-size:var(--small); color:var(--ink2);">Contract Term</span><span style="font-size:var(--small); font-weight:600;">12 months · auto-renew</span></div>
+<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:7px;"><span style="font-size:var(--small); color:var(--ink2);">Notice Period</span><span style="font-size:var(--small); font-weight:600;">30 days written</span></div>
+<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:7px;"><span style="font-size:var(--small); color:var(--ink2);">Late Payment Penalty</span><span style="font-size:var(--small); font-weight:600;">1.5% per month</span></div>
+<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:7px;"><span style="font-size:var(--small); color:var(--ink2);">Chargeback Ownership</span><span style="font-size:var(--small); font-weight:600;">Platform absorbs · shared &gt;3%</span></div>
+<div style="display:flex; justify-content:space-between;"><span style="font-size:var(--small); color:var(--ink2);">Jurisdiction</span><span style="font-size:var(--small); font-weight:600;">Maharashtra courts</span></div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- S07+08 HEADER: CATALOGUE & INVENTORY -->
+<section data-screen-label="S07" style="min-height:100vh; scroll-snap-align:start; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:var(--gap); padding:var(--secy) var(--px); background:var(--pastel);">
+<div data-reveal="" style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3);">Sections 07 & 08</div>
+<h2 data-reveal="" data-d="70" style="margin:0; font-size:var(--d2); line-height:1.0; letter-spacing:-0.035em; font-weight:600; max-width:18ch; text-wrap:balance;">Catalogue & inventory.</h2>
+<p data-reveal="" data-d="130" style="margin:0; font-size:var(--d3); line-height:1.35; letter-spacing:-0.02em; font-weight:600; color:var(--accent); max-width:40ch;">"What appears on our platform — and is it actually available?"</p>
+<p data-reveal="" data-d="180" style="margin:0; font-size:var(--body); line-height:1.6; color:var(--ink2); max-width:54ch;">Travel inventory is live — a hotel room exists today and may not tomorrow. A flight seat is real-time. Unlike Marketplace (physical goods) or Wellness (appointment slots), travel demands dynamic inventory management. A catalogue entry not backed by live inventory is a broken experience waiting to happen.</p>
+<div data-reveal="" data-d="240" style="border-left:3px solid var(--accent); padding-left:clamp(14px,1.8vw,24px); max-width:46ch; margin-top:6px;">
+<p style="margin:0; font-size:var(--body); font-weight:600; line-height:1.4; letter-spacing:-0.015em;">Phase 1: Manual catalogue + CSV. Phase 2: Webhook for real-time confirmations. Phase 3: Full API with live pricing. We do not wait for Phase 3 to launch.</p>
+</div>
+</section>
+
+<!-- S07a: CATALOGUE + INVENTORY DETAIL -->
+<section data-screen-label="S07a" style="min-height:100vh; scroll-snap-align:start; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:var(--gap); padding:var(--secy) var(--px);">
+<div data-reveal="" style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3);">Catalogue & Inventory · Fields + Integration Phases</div>
+<h2 data-reveal="" data-d="70" style="margin:0; font-size:var(--d2); line-height:1.0; letter-spacing:-0.035em; font-weight:600; max-width:22ch; text-wrap:balance;">Every listing must answer these fields.</h2>
+<div data-reveal="" data-d="140" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:clamp(10px,1vw,16px); max-width:1300px;">
+
+<div style="background:var(--surf); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:12px;">
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); text-transform:uppercase; color:var(--accent);">Catalogue Fields (per SKU)</span>
+<div style="display:flex; flex-direction:column; gap:6px;">
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; border-bottom:1px solid var(--line); padding-bottom:8px;">
+<div><span style="font-size:calc(var(--small)*0.9); color:var(--ink3);">Service Name</span><p style="margin:2px 0 0; font-size:var(--small); font-weight:600;">e.g. "Goa 3N/4D Package"</p></div>
+<div><span style="font-size:calc(var(--small)*0.9); color:var(--ink3);">Destination</span><p style="margin:2px 0 0; font-size:var(--small); font-weight:600;">City / Country / Region</p></div>
+</div>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; border-bottom:1px solid var(--line); padding-bottom:8px;">
+<div><span style="font-size:calc(var(--small)*0.9); color:var(--ink3);">MRP</span><p style="margin:2px 0 0; font-size:var(--small); font-weight:600;">Supplier's public price</p></div>
+<div><span style="font-size:calc(var(--small)*0.9); color:var(--ink3);">Corporate Rate</span><p style="margin:2px 0 0; font-size:var(--small); font-weight:600;">Our negotiated price</p></div>
+</div>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; border-bottom:1px solid var(--line); padding-bottom:8px;">
+<div><span style="font-size:calc(var(--small)*0.9); color:var(--ink3);">Validity Window</span><p style="margin:2px 0 0; font-size:var(--small); font-weight:600;">Booking start + end dates</p></div>
+<div><span style="font-size:calc(var(--small)*0.9); color:var(--ink3);">Blackout Dates</span><p style="margin:2px 0 0; font-size:var(--small); font-weight:600;">Non-bookable peak periods</p></div>
+</div>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+<div><span style="font-size:calc(var(--small)*0.9); color:var(--ink3);">Cancellation Policy</span><p style="margin:2px 0 0; font-size:var(--small); font-weight:600;">Refund tiers by timing</p></div>
+<div><span style="font-size:calc(var(--small)*0.9); color:var(--ink3);">Images</span><p style="margin:2px 0 0; font-size:var(--small); font-weight:600;">Minimum 5 approved assets</p></div>
+</div>
+</div>
+</div>
+
+<div style="background:var(--surf); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:12px;">
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); text-transform:uppercase; color:var(--flag);">Inventory Key Questions</span>
+<div style="display:flex; flex-direction:column; gap:8px;">
+<div style="border-bottom:1px solid var(--line); padding-bottom:7px;"><span style="font-size:var(--small); font-weight:600;">Real-time or cached pricing?</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.92); color:var(--ink2);">Cached = price shown may not match price at booking. API suppliers must confirm refresh frequency.</p></div>
+<div style="border-bottom:1px solid var(--line); padding-bottom:7px;"><span style="font-size:var(--small); font-weight:600;">Is there a seat/room guarantee?</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.92); color:var(--ink2);">Some suppliers show availability they can't guarantee. We require booking confirmation in &lt;30 seconds.</p></div>
+<div style="border-bottom:1px solid var(--line); padding-bottom:7px;"><span style="font-size:var(--small); font-weight:600;">What happens at sold-out?</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.92); color:var(--ink2);">Waitlist? Alternate recommendation? Auto-refund? Supplier must define sold-out handling before go-live.</p></div>
+<div><span style="font-size:var(--small); font-weight:600;">How are blackout dates communicated?</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.92); color:var(--ink2);">We require 60-day advance notice. Last-minute blackouts = ₹500 penalty per affected booking.</p></div>
+</div>
+</div>
+
+<div style="background:var(--surf); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:12px;">
+<span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); text-transform:uppercase; color:var(--ink3);">Three Integration Phases</span>
+<div style="display:flex; flex-direction:column; gap:10px;">
+<div style="border-bottom:1px solid var(--line); padding-bottom:9px; display:flex; gap:10px; align-items:flex-start;">
+<span style="background:#ede9fe; color:var(--accent); border-radius:50%; width:22px; height:22px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0; margin-top:1px;">1</span>
+<div><span style="font-size:var(--small); font-weight:600;">Manual / CSV — Pilot</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.92); color:var(--ink2);">Catalogue uploaded manually. Bookings confirmed via email/portal. Works for &lt;100 bookings/month. Go live in 2 weeks.</p></div>
+</div>
+<div style="border-bottom:1px solid var(--line); padding-bottom:9px; display:flex; gap:10px; align-items:flex-start;">
+<span style="background:#ede9fe; color:var(--accent); border-radius:50%; width:22px; height:22px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0; margin-top:1px;">2</span>
+<div><span style="font-size:var(--small); font-weight:600;">Webhook — Scale</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.92); color:var(--ink2);">Booking events pushed in real-time. Cancellations auto-synced. Covers 100–1,000 bookings/month.</p></div>
+</div>
+<div style="display:flex; gap:10px; align-items:flex-start;">
+<span style="background:#ede9fe; color:var(--accent); border-radius:50%; width:22px; height:22px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0; margin-top:1px;">3</span>
+<div><span style="font-size:var(--small); font-weight:600;">Full API — Full Scale</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.92); color:var(--ink2);">Live pricing, live inventory, instant confirmation, real-time cancellation. Required at &gt;1,000 bookings/month.</p></div>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- S09 HEADER: GO-LIVE READINESS -->
+<section data-screen-label="S09" style="min-height:100vh; scroll-snap-align:start; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:var(--gap); padding:var(--secy) var(--px); background:var(--pastel);">
+<div data-reveal="" style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3);">Section 09</div>
+<h2 data-reveal="" data-d="70" style="margin:0; font-size:var(--d2); line-height:1.0; letter-spacing:-0.035em; font-weight:600; max-width:20ch; text-wrap:balance;">Go-live readiness checklist.</h2>
+<p data-reveal="" data-d="130" style="margin:0; font-size:var(--d3); line-height:1.35; letter-spacing:-0.02em; font-weight:600; color:var(--accent); max-width:38ch;">"Are we actually ready to launch — or just ready to say we launched?"</p>
+<p data-reveal="" data-d="180" style="margin:0; font-size:var(--body); line-height:1.6; color:var(--ink2); max-width:54ch;">Every gate below is binary. Partial is not a pass. A supplier who is 80% through the checklist is not live — they are in progress. We do not launch to employees with open items. The cost of a bad first experience far exceeds the cost of one more week of preparation.</p>
+</section>
+
+<!-- S09a: CHECKLIST -->
+<section data-screen-label="S09a" style="min-height:100vh; scroll-snap-align:start; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:var(--gap); padding:var(--secy) var(--px);">
+<div data-reveal="" style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3);">Go-live Readiness · Twelve Gates</div>
+<h2 data-reveal="" data-d="70" style="margin:0; font-size:var(--d2); line-height:1.0; letter-spacing:-0.035em; font-weight:600; max-width:22ch; text-wrap:balance;">Every gate is binary. All twelve must be green.</h2>
+<div data-reveal="" data-d="140" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:clamp(8px,0.8vw,12px); max-width:1300px;">
+
+<div style="background:var(--surf); border-radius:14px; padding:16px 18px; display:flex; gap:12px; align-items:flex-start;"><span style="color:var(--accent); font-size:18px; flex-shrink:0; margin-top:1px;">✓</span><div><span style="font-size:var(--small); font-weight:600;">Commercial Agreement Signed</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.9); color:var(--ink2);">Commission %, settlement terms, refund ownership — all locked in writing.</p></div></div>
+
+<div style="background:var(--surf); border-radius:14px; padding:16px 18px; display:flex; gap:12px; align-items:flex-start;"><span style="color:var(--accent); font-size:18px; flex-shrink:0; margin-top:1px;">✓</span><div><span style="font-size:var(--small); font-weight:600;">MSA & SOW Signed</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.9); color:var(--ink2);">Legal has signed off. DPA executed. NDA active.</p></div></div>
+
+<div style="background:var(--surf); border-radius:14px; padding:16px 18px; display:flex; gap:12px; align-items:flex-start;"><span style="color:var(--accent); font-size:18px; flex-shrink:0; margin-top:1px;">✓</span><div><span style="font-size:var(--small); font-weight:600;">Integration Tested</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.9); color:var(--ink2);">API or CSV flow working end-to-end. Booking confirmation received in &lt;30 seconds.</p></div></div>
+
+<div style="background:var(--surf); border-radius:14px; padding:16px 18px; display:flex; gap:12px; align-items:flex-start;"><span style="color:var(--accent); font-size:18px; flex-shrink:0; margin-top:1px;">✓</span><div><span style="font-size:var(--small); font-weight:600;">5 Test Transactions Passed</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.9); color:var(--ink2);">Book, confirm, cancel, refund — all tested with real transactions end-to-end.</p></div></div>
+
+<div style="background:var(--surf); border-radius:14px; padding:16px 18px; display:flex; gap:12px; align-items:flex-start;"><span style="color:var(--accent); font-size:18px; flex-shrink:0; margin-top:1px;">✓</span><div><span style="font-size:var(--small); font-weight:600;">Pricing Validated</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.9); color:var(--ink2);">Corporate rates match what was agreed in the commercial. No discrepancies found.</p></div></div>
+
+<div style="background:var(--surf); border-radius:14px; padding:16px 18px; display:flex; gap:12px; align-items:flex-start;"><span style="color:var(--accent); font-size:18px; flex-shrink:0; margin-top:1px;">✓</span><div><span style="font-size:var(--small); font-weight:600;">Catalogue Uploaded</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.9); color:var(--ink2);">All SKUs uploaded with full fields. Images approved. Descriptions complete.</p></div></div>
+
+<div style="background:var(--surf); border-radius:14px; padding:16px 18px; display:flex; gap:12px; align-items:flex-start;"><span style="color:var(--accent); font-size:18px; flex-shrink:0; margin-top:1px;">✓</span><div><span style="font-size:var(--small); font-weight:600;">Blackout Dates Submitted</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.9); color:var(--ink2);">Next 90 days of unavailable dates shared and flagged in the system.</p></div></div>
+
+<div style="background:var(--surf); border-radius:14px; padding:16px 18px; display:flex; gap:12px; align-items:flex-start;"><span style="color:var(--accent); font-size:18px; flex-shrink:0; margin-top:1px;">✓</span><div><span style="font-size:var(--small); font-weight:600;">Support Desk Live</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.9); color:var(--ink2);">Supplier's enterprise support team briefed, contacts shared, hotline active 24/7.</p></div></div>
+
+<div style="background:var(--surf); border-radius:14px; padding:16px 18px; display:flex; gap:12px; align-items:flex-start;"><span style="color:var(--accent); font-size:18px; flex-shrink:0; margin-top:1px;">✓</span><div><span style="font-size:var(--small); font-weight:600;">Finance Setup Complete</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.9); color:var(--ink2);">GST, PAN, bank details verified. TDS deduction agreed. First settlement tested.</p></div></div>
+
+<div style="background:var(--surf); border-radius:14px; padding:16px 18px; display:flex; gap:12px; align-items:flex-start;"><span style="color:var(--accent); font-size:18px; flex-shrink:0; margin-top:1px;">✓</span><div><span style="font-size:var(--small); font-weight:600;">Refund Flow Tested</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.9); color:var(--ink2);">End-to-end refund tested and money returned in the correct timeframe.</p></div></div>
+
+<div style="background:var(--surf); border-radius:14px; padding:16px 18px; display:flex; gap:12px; align-items:flex-start;"><span style="color:var(--accent); font-size:18px; flex-shrink:0; margin-top:1px;">✓</span><div><span style="font-size:var(--small); font-weight:600;">Marketing Assets Received</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.9); color:var(--ink2);">Hero images, banners, copy for first campaign all received and approved.</p></div></div>
+
+<div style="background:#ede9fe; border-radius:14px; padding:16px 18px; display:flex; gap:12px; align-items:flex-start; border:1.5px solid var(--accent);"><span style="color:var(--accent); font-size:18px; flex-shrink:0; margin-top:1px;">→</span><div><span style="font-size:var(--small); font-weight:600; color:var(--accent);">Launch Approved · Go Date Locked</span><p style="margin:3px 0 0; font-size:calc(var(--small)*0.9); color:var(--ink2);">All 11 gates green. Category Manager + Ops lead sign off. Employee comms sent.</p></div></div>
+
+</div>
+</section>
+
+<!-- S10 HEADER: SLA -->
+<section data-screen-label="S10" style="min-height:100vh; scroll-snap-align:start; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:var(--gap); padding:var(--secy) var(--px); background:var(--pastel);">
+<div data-reveal="" style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3);">Section 10</div>
+<h2 data-reveal="" data-d="70" style="margin:0; font-size:var(--d2); line-height:1.0; letter-spacing:-0.035em; font-weight:600; max-width:20ch; text-wrap:balance;">SLA & performance review.</h2>
+<p data-reveal="" data-d="130" style="margin:0; font-size:var(--d3); line-height:1.35; letter-spacing:-0.02em; font-weight:600; color:var(--accent); max-width:38ch;">"How do we know the supplier is performing — and what happens when they are not?"</p>
+<p data-reveal="" data-d="180" style="margin:0; font-size:var(--body); line-height:1.6; color:var(--ink2); max-width:54ch;">Performance review is not an annual ritual. It is a weekly operational discipline and a quarterly commercial decision. If a supplier's booking success rate drops below 97%, we know within a week — not at the next QBR. SLAs are in the contract. Missing them triggers penalties, not conversations.</p>
+</section>
+
+<!-- S10a: SLA SCORECARD -->
+<section data-screen-label="S10a" style="min-height:100vh; scroll-snap-align:start; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:var(--gap); padding:var(--secy) var(--px);">
+<div data-reveal="" style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3);">SLA & Performance · Scorecard + Review Cadence</div>
+<h2 data-reveal="" data-d="70" style="margin:0; font-size:var(--d2); line-height:1.0; letter-spacing:-0.035em; font-weight:600; max-width:22ch; text-wrap:balance;">What good looks like — measured, not assumed.</h2>
+<div data-reveal="" data-d="130" style="max-width:1100px; overflow-x:auto;">
+<table style="width:100%; border-collapse:collapse; font-size:var(--small);">
+<thead><tr style="border-bottom:2px solid var(--ink);">
+<th style="text-align:left; padding:11px 12px 11px 0; font-family:'JetBrains Mono',monospace; font-size:var(--mono); text-transform:uppercase; color:var(--ink3); font-weight:400; width:28%;">KPI</th>
+<th style="text-align:center; padding:11px 12px; font-family:'JetBrains Mono',monospace; font-size:var(--mono); text-transform:uppercase; color:var(--ink3); font-weight:400; width:16%;">Target</th>
+<th style="text-align:center; padding:11px 12px; font-family:'JetBrains Mono',monospace; font-size:var(--mono); text-transform:uppercase; color:var(--ink3); font-weight:400; width:16%;">Review Freq</th>
+<th style="text-align:left; padding:11px 12px; font-family:'JetBrains Mono',monospace; font-size:var(--mono); text-transform:uppercase; color:var(--ink3); font-weight:400;">Consequence if missed</th>
+</tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--line);">
+<td style="padding:11px 12px 11px 0; font-weight:600;">Booking Success Rate</td>
+<td style="text-align:center; padding:11px 12px; font-family:'JetBrains Mono',monospace; color:var(--accent); font-weight:600;">&gt;99%</td>
+<td style="text-align:center; padding:11px 12px; color:var(--ink3);">Weekly</td>
+<td style="padding:11px 12px; color:var(--ink2);">&lt;97%: formal notice · &lt;95%: volume pause</td>
+</tr>
+<tr style="border-bottom:1px solid var(--line);">
+<td style="padding:11px 12px 11px 0; font-weight:600;">API Uptime</td>
+<td style="text-align:center; padding:11px 12px; font-family:'JetBrains Mono',monospace; color:var(--accent); font-weight:600;">99.9%</td>
+<td style="text-align:center; padding:11px 12px; color:var(--ink3);">Daily</td>
+<td style="padding:11px 12px; color:var(--ink2);">&lt;99%: SLA credit · &lt;95%: contract review</td>
+</tr>
+<tr style="border-bottom:1px solid var(--line);">
+<td style="padding:11px 12px 11px 0; font-weight:600;">API Response Time</td>
+<td style="text-align:center; padding:11px 12px; font-family:'JetBrains Mono',monospace; color:var(--accent); font-weight:600;">&lt;2 sec</td>
+<td style="text-align:center; padding:11px 12px; color:var(--ink3);">Daily</td>
+<td style="padding:11px 12px; color:var(--ink2);">&gt;5 sec avg: escalation · &gt;10 sec: emergency</td>
+</tr>
+<tr style="border-bottom:1px solid var(--line);">
+<td style="padding:11px 12px 11px 0; font-weight:600;">Customer Rating</td>
+<td style="text-align:center; padding:11px 12px; font-family:'JetBrains Mono',monospace; color:var(--accent); font-weight:600;">&gt;4.5 / 5</td>
+<td style="text-align:center; padding:11px 12px; color:var(--ink3);">Monthly</td>
+<td style="padding:11px 12px; color:var(--ink2);">&lt;4.2: PIP plan · &lt;4.0: listing suspended</td>
+</tr>
+<tr style="border-bottom:1px solid var(--line);">
+<td style="padding:11px 12px 11px 0; font-weight:600;">Refund TAT</td>
+<td style="text-align:center; padding:11px 12px; font-family:'JetBrains Mono',monospace; color:var(--accent); font-weight:600;">&lt;5 days</td>
+<td style="text-align:center; padding:11px 12px; color:var(--ink3);">Per instance</td>
+<td style="padding:11px 12px; color:var(--ink2);">&gt;7 days: ₹200 late fee per case</td>
+</tr>
+<tr style="border-bottom:1px solid var(--line);">
+<td style="padding:11px 12px 11px 0; font-weight:600;">Cancellation Rate</td>
+<td style="text-align:center; padding:11px 12px; font-family:'JetBrains Mono',monospace; color:var(--accent); font-weight:600;">&lt;2%</td>
+<td style="text-align:center; padding:11px 12px; color:var(--ink3);">Weekly</td>
+<td style="padding:11px 12px; color:var(--ink2);">&gt;3%: formal notice · &gt;5%: volume cap</td>
+</tr>
+<tr style="border-bottom:1px solid var(--line);">
+<td style="padding:11px 12px 11px 0; font-weight:600;">Price Accuracy</td>
+<td style="text-align:center; padding:11px 12px; font-family:'JetBrains Mono',monospace; color:var(--accent); font-weight:600;">100%</td>
+<td style="text-align:center; padding:11px 12px; color:var(--ink3);">Per incident</td>
+<td style="padding:11px 12px; color:var(--ink2);">Each pricing error: ₹2,000 + honour the shown price</td>
+</tr>
+<tr>
+<td style="padding:11px 12px 11px 0; font-weight:600;">Inventory Accuracy</td>
+<td style="text-align:center; padding:11px 12px; font-family:'JetBrains Mono',monospace; color:var(--accent); font-weight:600;">&gt;98%</td>
+<td style="text-align:center; padding:11px 12px; color:var(--ink3);">Weekly</td>
+<td style="padding:11px 12px; color:var(--ink2);">&lt;95%: full catalogue audit required</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div data-reveal="" data-d="230" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:clamp(10px,1vw,14px); max-width:900px; margin-top:6px;">
+<div style="background:var(--surf); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:5px;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--accent); text-transform:uppercase;">Weekly</span><span style="font-size:var(--small); font-weight:600;">Ops review</span><span style="font-size:calc(var(--small)*0.9); color:var(--ink2);">Booking failures · cancellations · support tickets · SLA flags</span></div>
+<div style="background:var(--surf); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:5px;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--flag); text-transform:uppercase;">Monthly</span><span style="font-size:var(--small); font-weight:600;">Business review</span><span style="font-size:calc(var(--small)*0.9); color:var(--ink2);">GMV · commission · ratings · refund % · settlement reconciliation</span></div>
+<div style="background:var(--surf); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:5px;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--accent); text-transform:uppercase;">Quarterly</span><span style="font-size:var(--small); font-weight:600;">QBR</span><span style="font-size:calc(var(--small)*0.9); color:var(--ink2);">Commercial terms · category expansion · new inventory · roadmap alignment</span></div>
+<div style="background:var(--surf); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:5px;"><span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); color:var(--ink3); text-transform:uppercase;">Annual</span><span style="font-size:var(--small); font-weight:600;">Renewal</span><span style="font-size:calc(var(--small)*0.9); color:var(--ink2);">Pricing renegotiation · contract extension · strategic planning for Year 2</span></div>
+</div>
+</section>
+
+<!-- CLOSING -->
+<section data-screen-label="END" style="position:relative; overflow:hidden; min-height:100vh; scroll-snap-align:start; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:var(--gap); padding:var(--secy) var(--px); background:var(--pastel);">
+<div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none; background-image:radial-gradient(rgba(10,10,20,0.13) 1px, transparent 1px); background-size:18px 18px; mask-image:linear-gradient(115deg,transparent 42%,#000 100%); -webkit-mask-image:linear-gradient(115deg,transparent 42%,#000 100%); opacity:0.5;"></div>
+<div data-reveal="" style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3);">WorkPerks · Travel Supplier Framework</div>
+<h2 data-reveal="" data-d="70" style="margin:0; font-size:var(--d1); line-height:0.88; letter-spacing:-0.045em; font-weight:600; max-width:14ch; text-wrap:balance;">Ready to source.</h2>
+<p data-reveal="" data-d="180" style="margin:0; font-size:var(--d3); line-height:1.38; letter-spacing:-0.015em; color:var(--ink2); max-width:40ch; text-wrap:pretty;">Ten sections. Every travel supplier evaluated through the same gate. One category, done properly.</p>
+<div data-reveal="" data-d="260" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:clamp(10px,1vw,14px); max-width:1100px; margin-top:8px;">
+<div style="background:rgba(255,255,255,0.65); border-radius:16px; padding:clamp(14px,1.5vw,22px); display:flex; flex-direction:column; gap:6px;"><span style="font-size:var(--statsm); font-weight:600; letter-spacing:-0.04em; line-height:1; color:var(--accent);">6</span><span style="font-size:var(--small); color:var(--ink2);">supplier types evaluated from OTA to Visa</span></div>
+<div style="background:rgba(255,255,255,0.65); border-radius:16px; padding:clamp(14px,1.5vw,22px); display:flex; flex-direction:column; gap:6px;"><span style="font-size:var(--statsm); font-weight:600; letter-spacing:-0.04em; line-height:1; color:var(--flag);">8</span><span style="font-size:var(--small); color:var(--ink2);">travel categories mapped with commission ranges</span></div>
+<div style="background:rgba(255,255,255,0.65); border-radius:16px; padding:clamp(14px,1.5vw,22px); display:flex; flex-direction:column; gap:6px;"><span style="font-size:var(--statsm); font-weight:600; letter-spacing:-0.04em; line-height:1; color:var(--accent);">12</span><span style="font-size:var(--small); color:var(--ink2);">go-live gates — all binary, all mandatory</span></div>
+<div style="background:rgba(255,255,255,0.65); border-radius:16px; padding:clamp(14px,1.5vw,22px); display:flex; flex-direction:column; gap:6px;"><span style="font-size:var(--statsm); font-weight:600; letter-spacing:-0.04em; line-height:1; color:var(--flag);">T+15</span><span style="font-size:var(--small); color:var(--ink2);">standard settlement for Flights & Hotels</span></div>
+<div style="background:rgba(255,255,255,0.65); border-radius:16px; padding:clamp(14px,1.5vw,22px); display:flex; flex-direction:column; gap:6px;"><span style="font-size:var(--statsm); font-weight:600; letter-spacing:-0.04em; line-height:1; color:var(--accent);">₹20L</span><span style="font-size:var(--small); color:var(--ink2);">pilot GMV to unlock dedicated support desk</span></div>
+<div style="background:rgba(255,255,255,0.65); border-radius:16px; padding:clamp(14px,1.5vw,22px); display:flex; flex-direction:column; gap:6px;"><span style="font-size:var(--statsm); font-weight:600; letter-spacing:-0.04em; line-height:1; color:var(--flag);">99%+</span><span style="font-size:var(--small); color:var(--ink2);">booking success rate required before volume scales</span></div>
+</div>
+</section>
+
+</div></x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  componentDidMount() {
+    this.onScroll = () => {
+      if (!this.bar) return;
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      this.bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ")";
+    };
+    window.addEventListener("scroll", this.onScroll, { passive: true });
+    window.addEventListener("resize", this.onScroll);
+    this.onScroll();
+    this.observe();
+    this.mo = new MutationObserver(() => this.observe());
+    if (this.root) this.mo.observe(this.root, { childList: true, subtree: true });
+  }
+  observe() {
+    if (!this.root) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!this.io) {
+      this.io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const el = e.target;
+          const d = parseInt(el.getAttribute("data-d") || "0", 10);
+          setTimeout(() => { el.style.opacity = "1"; el.style.transform = "none"; }, d);
+          this.io.unobserve(el);
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    }
+    this.root.querySelectorAll("[data-reveal]:not([data-reveal-init])").forEach((el) => {
+      el.setAttribute("data-reveal-init", "1");
+      if (reduce) return;
+      el.style.opacity = "0";
+      el.style.transform = "translateY(20px)";
+      el.style.transition = "opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1)";
+      this.io.observe(el);
+    });
+  }
+  componentWillUnmount() {
+    window.removeEventListener("scroll", this.onScroll);
+    window.removeEventListener("resize", this.onScroll);
+    if (this.io) this.io.disconnect();
+    if (this.mo) this.mo.disconnect();
+  }
+  renderVals() {
+    return { setRoot: (el) => { this.root = el; }, setBar: (el) => { this.bar = el; } };
+  }
+}
+</script>
+</body>
+</html>

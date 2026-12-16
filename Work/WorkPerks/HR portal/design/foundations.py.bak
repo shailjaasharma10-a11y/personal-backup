@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Foundations sheet — no shell. Run: python3 foundations.py"""
+
+import pathlib
+from build import CSS
+
+OUT = pathlib.Path(__file__).parent
+
+BODY = """
+      <div style="max-width: 720px; margin-bottom: 48px">
+        <span class="tag">Reference</span>
+        <h1 class="t-h05" style="margin: 8px 0">Foundations</h1>
+        <p class="t-body" style="color: var(--tx2)">Every value on these artboards is lifted from the installed Carbon packages rather than approximated. Carbon owns the structure — type, spacing, density, contrast, interaction. The client owns the brand.</p>
+      </div>
+
+      <section class="sec">
+        <div class="sec-h"><h2 class="t-h03">Type</h2><span class="t-helper">@carbon/type &middot; IBM Plex Sans</span></div>
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; align-items: baseline; gap: 32px"><span class="mono" style="width: 200px; color: var(--txh)">heading-06 &middot; 42/300</span><span class="t-h06">Fluid figures</span></div>
+          <div style="display: flex; align-items: baseline; gap: 32px"><span class="mono" style="width: 200px; color: var(--txh)">heading-05 &middot; 32/400</span><span class="t-h05">Page titles</span></div>
+          <div style="display: flex; align-items: baseline; gap: 32px"><span class="mono" style="width: 200px; color: var(--txh)">heading-03 &middot; 20/400</span><span class="t-h03">Section headings</span></div>
+          <div style="display: flex; align-items: baseline; gap: 32px"><span class="mono" style="width: 200px; color: var(--txh)">heading-01 &middot; 14/600</span><span class="t-h01">Row titles and labels</span></div>
+          <div style="display: flex; align-items: baseline; gap: 32px"><span class="mono" style="width: 200px; color: var(--txh)">body-01 &middot; 14/400</span><span class="t-body">Everything a person actually reads</span></div>
+          <div style="display: flex; align-items: baseline; gap: 32px"><span class="mono" style="width: 200px; color: var(--txh)">helper-text-01 &middot; 12/400</span><span class="t-helper">Endpoint names, ids, and the reason a thing is the way it is</span></div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-h"><h2 class="t-h03">Colour</h2><span class="t-helper">@carbon/themes white &mdash; brand tokens are the only ones a client overrides</span></div>
+        <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px">
+          <div><div style="height: 64px; background: var(--int); border: 1px solid var(--bs)"></div><div class="t-h01" style="margin-top: 8px">interactive</div><div class="t-helper">Client-owned</div></div>
+          <div><div style="height: 64px; background: #161616"></div><div class="t-h01" style="margin-top: 8px">text-primary</div><div class="t-helper">#161616</div></div>
+          <div><div style="height: 64px; background: #525252"></div><div class="t-h01" style="margin-top: 8px">text-secondary</div><div class="t-helper">#525252</div></div>
+          <div><div style="height: 64px; background: #f4f4f4; border: 1px solid var(--bs)"></div><div class="t-h01" style="margin-top: 8px">layer-01</div><div class="t-helper">#f4f4f4</div></div>
+          <div><div style="height: 64px; background: #e0e0e0"></div><div class="t-h01" style="margin-top: 8px">border-subtle</div><div class="t-helper">#e0e0e0</div></div>
+          <div><div style="height: 64px; background: #da1e28"></div><div class="t-h01" style="margin-top: 8px">support-error</div><div class="t-helper">#da1e28</div></div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-h"><h2 class="t-h03">Components in use</h2><span class="t-helper">Carbon anatomy, exact heights</span></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+          <div>
+            <div class="t-helper" style="margin-bottom: 12px">Button &middot; 48px, padding-inline 15/63</div>
+            <div style="display: flex; gap: 8px">
+              <span class="btn btn-p">Primary</span>
+              <span class="btn btn-t">Tertiary</span>
+              <span class="btn btn-g">Ghost</span>
+              <span class="btn btn-d">Danger</span>
+            </div>
+          </div>
+          <div>
+            <div class="t-helper" style="margin-bottom: 12px">Tag &middot; 24px, radius 16px</div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; max-width: 320px">
+              <span class="tag">symbolic</span>
+              <span class="tag tag-green">money</span>
+              <span class="tag tag-blue">points</span>
+              <span class="tag tag-red">failed</span>
+              <span class="tag tag-mag">Nomination only</span>
+            </div>
+          </div>
+          <div>
+            <div class="t-helper" style="margin-bottom: 12px">Field &middot; 40px, underlined</div>
+            <div class="fld" style="margin: 0; width: 240px">
+              <label>period_key</label>
+              <div class="in">2026-Q3
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 6l4 4 4-4"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-h"><h2 class="t-h03">Where the requirements and the API disagree</h2><span class="t-helper">Read before building</span></div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+          <div class="note note-err" style="display: block">
+            <div class="t-h01">No coverage endpoint</div>
+            <div class="t-body" style="margin-top: 8px">The requirements make coverage the number the programme is judged on. Nothing returns it. It also cannot be rebuilt later without a frozen monthly headcount, so it is a launch dependency, not a phase two.</div>
+          </div>
+          <div class="note note-err" style="display: block">
+            <div class="t-h01">No payroll or perquisite endpoint</div>
+            <div class="t-body" style="margin-top: 8px">The requirements describe a monthly tax file and a hard block at the &#8377;15,000 exemption line. Neither appears anywhere in the API. A whole destination in the earlier structure has no backend behind it.</div>
+          </div>
+          <div class="note note-warn" style="display: block">
+            <div class="t-h01">Flexi is not in the requirements</div>
+            <div class="t-body" style="margin-top: 8px">Plans, pockets, the band &times; pocket grid and enrolments are a full module in the API and absent from the requirements document. It is roughly a third of the HR portal.</div>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 24px">
+          <div class="note note-info" style="display: block">
+            <div class="t-h01">Gate on permissions, never roles</div>
+            <div class="t-body" style="margin-top: 8px">The boot call returns a flat permission list and three module switches. Roles are data and will change; permissions are the contract. The earlier four-role navigation model was wrong.</div>
+          </div>
+          <div class="note note-info" style="display: block">
+            <div class="t-h01">Money is paise, everywhere</div>
+            <div class="t-body" style="margin-top: 8px">Every amount in the API is an integer in paise, against a period bucket of 2026-Q3, 2026-08 or FY2027. Formatting to rupees is a display concern and belongs in one place.</div>
+          </div>
+          <div class="note note-info" style="display: block">
+            <div class="t-h01">Absent, not disabled</div>
+            <div class="t-body" style="margin-top: 8px">A module that is off has no navigation and no editor. There is no greyed-out state to design, and the server refuses the request regardless.</div>
+          </div>
+        </div>
+      </section>
+"""
+
+PAGE = """<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Mono:wght@400&display=swap">
+  <style>%s
+  </style>
+</helmet>
+<div style="--int: {{accent}}; padding: 48px">
+%s
+</div>
+</x-dc>
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#0e6b52","options":["#0e6b52","#0f62fe","#7c3aed","#8a3800"],"section":"Brand"}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#0e6b52' };
+  }
+}
+</script>
+</body>
+</html>
+""" % (CSS, BODY)
+
+(OUT / "Foundations.dc.html").write_text(PAGE, encoding="utf-8")
+print("wrote Foundations.dc.html")

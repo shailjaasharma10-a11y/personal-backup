@@ -1,0 +1,446 @@
+/* ============================================================================
+   First run — the three files that turn an empty portal into a company.
+
+       1. the employee sheet        who works here
+       2. the recognition policy    what may be given, and from whose budget
+       3. the flexi band grid       what each grade is funded
+
+   Order matters and the screen enforces it by reading, not by locking: a
+   policy that names a department budget is meaningless before anybody is in
+   that department, and a band grid funds bands nobody is on. Each step shows
+   what is actually in the portal now, so "done" is a fact rather than a
+   checkbox somebody ticked.
+
+   Same line as policy intake: reading a file is instant, writing is a
+   decision. The sheet is parsed, mapped and checked on screen, and not one
+   row is written until Import is pressed.
+   ========================================================================== */
+(function () {
+  'use strict'
+
+  if (typeof DB === 'undefined' || typeof PAGES === 'undefined' || typeof NAV === 'undefined') return
+
+  var S = { name: '', ready: [], bad: [], busy: false, err: '', done: null, replace: false }
+  var MARK = 'workperks.setup.v1'
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] }) }
+
+  function marks() {
+    try { return JSON.parse(localStorage.getItem(MARK) || '{}') } catch (e) { return {} }
+  }
+  function mark(k, v) {
+    try { var m = marks(); m[k] = v; localStorage.setItem(MARK, JSON.stringify(m)) } catch (e) {}
+  }
+
+  /* ---- reading the sheet --------------------------------------------------
+     A hand-rolled CSV reader, for the same reason the PDF reader is hand-
+     rolled: the portal loads nothing from a CDN. This handles what an HRMS
+     export actually contains — quoted fields, commas and doubled quotes
+     inside them, CRLF line endings, and a trailing newline. It does not
+     handle a quoted field containing a newline, and says so rather than
+     mangling the row. */
+  function parseCsv(text) {
+    var rows = [], row = [], field = '', quoted = false, i = 0
+    text = String(text).replace(/^﻿/, '')        // Excel writes a BOM
+    while (i < text.length) {
+      var c = text.charAt(i)
+      if (quoted) {
+        if (c === '"') {
+          if (text.charAt(i + 1) === '"') { field += '"'; i += 2; continue }
+          quoted = false; i++; continue
+        }
+        field += c; i++; continue
+      }
+      if (c === '"') { quoted = true; i++; continue }
+      if (c === ',') { row.push(field); field = ''; i++; continue }
+      if (c === '\r') { i++; continue }
+      if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; i++; continue }
+      field += c; i++
+    }
+    if (field.length || row.length) { row.push(field); rows.push(row) }
+    return rows.filter(function (r) { return r.some(function (x) { return String(x).trim() }) })
+  }
+
+  /* Column names vary by HRMS. These are the ones this portal needs, each with
+     the spellings seen in the wild; anything else in the file is ignored. */
+  var COLS = {
+    employee_id: ['employee_id', 'employee id', 'emp id', 'empid', 'staff id'],
+    name: ['employee_name', 'name', 'full name', 'employee name'],
+    email: ['work_email', 'email', 'work email', 'official email', 'email id'],
+    department: ['department', 'dept', 'department name'],
+    band: ['band', 'grade', 'band code', 'level'],
+    manager: ['manager_email', 'manager email', 'reports to', 'manager'],
+    doj: ['date_of_joining', 'doj', 'joining date', 'date of joining'],
+    status: ['employment_status', 'status', 'employment status'],
+    location: ['location', 'city', 'work location'],
+    regime: ['tax_regime', 'regime', 'tax regime']
+  }
+
+  function headerMap(header) {
+    var map = {}, seen = header.map(function (h) { return String(h).trim().toLowerCase() })
+    Object.keys(COLS).forEach(function (key) {
+      COLS[key].some(function (name) {
+        var at = seen.indexOf(name)
+        if (at !== -1) { map[key] = at; return true }
+        return false
+      })
+    })
+    return map
+  }
+
+  function byName(list, value) {
+    var v = String(value || '').trim().toLowerCase()
+    return list.filter(function (x) { return String(x.name).toLowerCase() === v })[0] || null
+  }
+  function byCode(list, value) {
+    var v = String(value || '').trim().toUpperCase()
+    return list.filter(function (x) { return String(x.code).toUpperCase() === v })[0] || null
+  }
+
+  /* Statuses this portal can render. Anything else would show as "undefined"
+     on the People screen, so an unknown one is a rejected row, not a guess. */
+  var STATUS = { active: 1, on_leave: 1, notice: 1, exited: 1 }
+  var STATUS_ALIAS = { serving_notice: 'notice', 'serving notice': 'notice', resigned: 'notice',
+    left: 'exited', inactive: 'exited', terminated: 'exited', leave: 'on_leave',
+    'on leave': 'on_leave', working: 'active' }
+
+  function prepare(text) {
+    var rows = parseCsv(text)
+    if (rows.length < 2) return { ready: [], bad: [], err: 'That file has a header and no rows.' }
+
+    var map = headerMap(rows[0])
+    var missing = ['name', 'email', 'department', 'band'].filter(function (k) { return !(k in map) })
+    if (missing.length) {
+      return { ready: [], bad: [], err: 'The sheet is missing a column for ' + missing.join(', ') +
+        '. The header row read: ' + rows[0].join(', ') }
+    }
+
+    var taken = {}
+    ;(table('employee') || []).forEach(function (e) {
+      taken[e.id] = 1
+      if (e.hrms_employee_id) taken['h:' + e.hrms_employee_id] = 1
+      if (e.email) taken['e:' + String(e.email).toLowerCase()] = 1
+    })
+
+    var ready = [], bad = [], sheetEmail = {}, sheetHrms = {}
+    rows.slice(1).forEach(function (r, n) {
+      var line = n + 2                                    // what the spreadsheet calls this row
+      var get = function (k) { return k in map ? String(r[map[k]] == null ? '' : r[map[k]]).trim() : '' }
+      var name = get('name'), email = get('email').toLowerCase()
+      var reject = function (why) { bad.push({ line: line, name: name || email || '(blank)', why: why }) }
+
+      if (!name) return reject('No name.')
+      if (!email || email.indexOf('@') === -1) return reject('No usable email address.')
+      if (sheetEmail[email]) return reject('This email is already on row ' + sheetEmail[email] + ' of this sheet.')
+      if (taken['e:' + email]) return reject('Somebody with this email is already in the portal.')
+
+      var dept = byName(DB.departments || [], get('department'))
+      if (!dept) return reject('No department here is called "' + get('department') + '".')
+
+      var band = byCode(DB.bands || [], get('band'))
+      if (!band) return reject('No band here has the code "' + get('band') + '".')
+
+      var hrms = get('employee_id') || ('BFHL-' + String(100000 + line))
+      if (sheetHrms[hrms]) return reject('Employee id ' + hrms + ' is already on row ' + sheetHrms[hrms] + '.')
+      if (taken['h:' + hrms]) return reject('Employee id ' + hrms + ' already exists in the portal.')
+
+      var status = get('status').toLowerCase() || 'active'
+      status = STATUS_ALIAS[status] || status
+      if (!STATUS[status]) return reject('"' + get('status') + '" is not a status this portal knows.')
+
+      /* The internal id is derived from the HR id so a re-import of the same
+         sheet updates the same people instead of duplicating the company. */
+      var id = 'EMP-' + String(hrms).replace(/[^0-9A-Za-z]/g, '').slice(-6).toUpperCase()
+      var bump = 1
+      while (taken[id]) { id = 'EMP-' + String(hrms).replace(/[^0-9A-Za-z]/g, '').slice(-6).toUpperCase() + '-' + (++bump) }
+      taken[id] = 1
+
+      sheetEmail[email] = line
+      sheetHrms[hrms] = line
+
+      ready.push({
+        id: id, hrms_employee_id: hrms, name: name, email: email,
+        grade: band.code, band_id: band.id, department_id: dept.id,
+        manager_employee_id: null, status: status, vf_customer_id: null,
+        date_of_joining: get('doj') || null,
+        location: get('location') || null,
+        tax_regime: get('regime') || null,
+        _manager_email: get('manager').toLowerCase()          // resolved below
+      })
+    })
+
+    /* Reporting lines, second pass. A manager can appear anywhere in the file,
+       including below the person reporting to them, so this cannot be done in
+       one. A manager who is in neither the sheet nor the portal leaves the
+       line empty rather than pointing at nobody. */
+    var index = {}
+    ;(table('employee') || []).forEach(function (e) { if (e.email) index[String(e.email).toLowerCase()] = e.id })
+    ready.forEach(function (row) { index[row.email] = row.id })
+
+    var orphans = 0
+    ready.forEach(function (row) {
+      if (row._manager_email) {
+        row.manager_employee_id = index[row._manager_email] || null
+        if (!row.manager_employee_id) orphans++
+      }
+      delete row._manager_email
+    })
+
+    return { ready: ready, bad: bad, orphans: orphans, err: '' }
+  }
+
+  /* The data layer is the only thing that reads relations by their schema
+     name; this file goes through the same alias PostgREST exposes. */
+  function table(rel) {
+    if (rel === 'employee') return (DB.employees || [])
+    return []
+  }
+
+  /* ---- writing -----------------------------------------------------------
+     One call for the whole sheet. Half an imported company is worse than none:
+     awards get checked against a list missing its second half and nothing on
+     screen says so. */
+  function importRows() {
+    return fetch('/db/rest/v1/rpc/import_employees', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        p_rows: S.ready, p_replace: !!S.replace,
+        p_me_email: (DB.ctx && DB.ctx.user && DB.ctx.user.email) || ''
+      })
+    }).then(function (r) { return r.json().catch(function () { return null }) })
+      .then(function (out) {
+        var res = Array.isArray(out) ? out[0] : out
+        // Explicit ok:true. A transport failure arrives as PostgREST's error
+        // envelope with no `ok` at all, and testing for ok:false reads that as
+        // success and reports nothing written.
+        if (!res || res.ok !== true) {
+          throw new Error((res && (res.message || res.msg)) || 'The sheet could not be imported.')
+        }
+        return res
+      })
+  }
+
+  window.setupFile = function (input) {
+    var file = input && input.files && input.files[0]
+    if (!file) return
+    S.name = file.name; S.busy = true; S.err = ''; S.ready = []; S.bad = []; S.done = null
+    render()
+    var reader = new FileReader()
+    reader.onload = function () {
+      var out = prepare(String(reader.result))
+      S.busy = false; S.err = out.err
+      S.ready = out.ready; S.bad = out.bad; S.orphans = out.orphans || 0
+      render()
+    }
+    reader.onerror = function () { S.busy = false; S.err = 'That file could not be read.'; render() }
+    reader.readAsText(file)
+  }
+
+  window.setupReplace = function (on) { S.replace = !!on; render() }
+
+  window.setupImport = function () {
+    if (!S.ready.length || S.busy) return
+    S.busy = true; S.err = ''; render()
+    importRows().then(function (res) {
+      // Re-read, so the People screen and the list awards are checked against
+      // are the same list. (Defect D-1 was exactly these two drifting apart.)
+      return fetch('/db/rest/v1/employee?select=*&limit=2000')
+        .then(function (r) { return r.json() })
+        .then(function (staff) {
+          if (Array.isArray(staff) && staff.length) DB.employees = staff
+          if (window.FLEXIPAY) return FLEXIPAY.hydrate().then(function () { return res })
+          return res
+        })
+    }).then(function (res) {
+      S.busy = false; S.done = res
+      mark('employees', { at: Date.now(), file: S.name, total: res.total })
+      if (typeof toast === 'function') {
+        toast('Imported', res.created + ' people added' +
+          (res.updated ? ', ' + res.updated + ' updated' : '') +
+          (res.removed ? ', ' + res.removed + ' replaced' : '') +
+          '. This stays in your browser — nothing was written to your HR system.', 'ok')
+      }
+      render()
+    }).catch(function (e) {
+      S.busy = false
+      S.err = (e && e.message) || 'The sheet could not be imported.'
+      render()
+    })
+  }
+
+  /* ---- what the portal actually holds now --------------------------------- */
+  function policyState() {
+    var awards = (DB.awardTypes || []).filter(function (t) { return t.source === 'policy' }).length
+    var budgets = (DB.budgets || []).filter(function (b) { return b.source === 'policy' }).length
+    return { awards: awards, budgets: budgets, done: awards > 0 }
+  }
+
+  function gridState() {
+    var f = window.FLEXIPAY
+    if (!f || !f.store) return { cells: 0, done: false }
+    var cells = (f.store.allocations || []).filter(function (a) { return a.source === 'policy' }).length
+    return { cells: cells, done: cells > 0 }
+  }
+
+  function peopleState() {
+    var m = marks().employees
+    return { count: (DB.employees || []).length, done: !!m, file: m && m.file }
+  }
+
+  /* ---- the screen --------------------------------------------------------- */
+  PAGES.setup = function () {
+    var people = peopleState(), pol = policyState(), grid = gridState()
+    var at = !people.done ? 0 : !pol.done ? 1 : !grid.done ? 2 : 3
+
+    var head = pageHead('Set up ' + esc((DB.ctx && DB.ctx.client && DB.ctx.client.name) || 'your company'),
+      'Three files, and the portal is your company rather than a demo')
+
+    var strip = steps(['Your people', 'The recognition policy', 'The flexi band grid'], at)
+
+    var note = '<div class="fx-note"><b>Nothing here reaches your HR system.</b> ' +
+      'Everything you upload is read in this browser and kept in this browser. ' +
+      'Each file is shown to you in full before a single row is written.</div>'
+
+    /* --- step one: the sheet --- */
+    var pick = '<div class="pol-drop">' +
+      '<input type="file" id="setupfile" accept=".csv,text/csv,text/plain" onchange="setupFile(this)" hidden>' +
+      '<button class="btn pri" onclick="document.getElementById(\'setupfile\').click()">Choose the employee sheet</button>' +
+      '<span class="pol-hint">A CSV export from your HRMS' +
+      (S.name ? ' · <b>' + esc(S.name) + '</b>' : '') + '</span></div>'
+
+    var one = ''
+    if (S.busy) one = '<div class="card"><div class="skel" style="width:55%"></div></div>'
+    else if (S.err) one = '<div class="msg m-warn"><span class="ic">!</span><div class="b">' +
+      '<div class="t">That sheet could not be read</div><div class="s">' + esc(S.err) + '</div></div></div>'
+    else if (S.done) {
+      one = '<div class="msg m-ok"><span class="ic">&check;</span><div class="b"><div class="t">' +
+        S.done.created + ' people imported</div><div class="s">' +
+        (S.done.updated ? S.done.updated + ' already here were updated. ' : '') +
+        (S.done.removed ? S.done.removed + ' from before were replaced. ' : '') +
+        'Your people list holds ' + S.done.total + '. They are on the People screen now.</div></div></div>' +
+        '<div class="btnrow" style="margin-top:12px"><button class="btn ter" onclick="go(\'people\')">Open People</button></div>'
+    } else if (S.ready.length || S.bad.length) {
+      var byDept = {}, byBand = {}
+      S.ready.forEach(function (r) {
+        var d = (DB.departments || []).filter(function (x) { return x.id === r.department_id })[0]
+        byDept[d ? d.name : r.department_id] = (byDept[d ? d.name : r.department_id] || 0) + 1
+        byBand[r.grade] = (byBand[r.grade] || 0) + 1
+      })
+      var spread = Object.keys(byDept).sort().map(function (k) {
+        return esc(k) + ' ' + byDept[k] }).join(' · ')
+      var grades = Object.keys(byBand).sort().map(function (k) {
+        return esc(k) + ' ' + byBand[k] }).join(' · ')
+
+      one = '<div class="tbl"><table><tbody>' +
+        '<tr><td><b>Ready to import</b></td><td class="r mono">' + S.ready.length + '</td></tr>' +
+        '<tr><td>By department</td><td class="s">' + spread + '</td></tr>' +
+        '<tr><td>By band</td><td class="s">' + grades + '</td></tr>' +
+        (S.orphans ? '<tr><td>Reporting line not found</td><td class="s">' + S.orphans +
+          ' name a manager who is not in this sheet or the portal. They are imported without one.</td></tr>' : '') +
+        (S.bad.length ? '<tr><td><b>Rejected</b></td><td class="r mono">' + S.bad.length + '</td></tr>' : '') +
+        '</tbody></table></div>'
+
+      if (S.bad.length) {
+        one += '<div class="sec">' + sec('Rows not imported', S.bad.length + ' of ' +
+          (S.bad.length + S.ready.length)) + '<div class="tbl"><table><tbody>' +
+          S.bad.slice(0, 12).map(function (b) {
+            return '<tr><td style="width:70px" class="s">Row ' + b.line + '</td><td><b>' + esc(b.name) +
+              '</b></td><td class="s">' + esc(b.why) + '</td></tr>'
+          }).join('') + '</tbody></table></div>' +
+          (S.bad.length > 12 ? '<div class="s" style="margin-top:8px">and ' + (S.bad.length - 12) + ' more.</div>' : '') +
+          '<div class="fx-note" style="margin-top:12px">A rejected row is not a half-imported person. ' +
+          'Fix it in the sheet and upload again — importing the same file twice updates the people it ' +
+          'already brought in rather than duplicating them.</div></div>'
+      }
+
+      one += '<label class="s" style="display:flex;gap:8px;align-items:center;margin-top:14px;cursor:pointer">' +
+        '<input type="checkbox"' + (S.replace ? ' checked' : '') +
+        ' onchange="setupReplace(this.checked)"> Replace the ' + (DB.employees || []).length +
+        ' people already here, rather than adding to them</label>' +
+        '<div class="btnrow" style="margin-top:14px">' +
+        '<button class="btn pri" onclick="setupImport()"' + (S.ready.length ? '' : ' disabled') + '>Import ' +
+        S.ready.length + ' people</button></div>'
+    } else if (people.done) {
+      one = '<div class="msg m-ok"><span class="ic">&check;</span><div class="b"><div class="t">People are in</div>' +
+        '<div class="s">' + people.count + ' on the list' + (people.file ? ', from ' + esc(people.file) : '') +
+        '. Upload another sheet to add more.</div></div></div>'
+    }
+
+    var card1 = '<div class="sec">' + sec('1 · Your people', people.done ? people.count + ' on the list' : 'nothing imported yet') +
+      '<div class="s" style="margin-bottom:12px;color:var(--on-surface-var)">Who works here, what band they are on, ' +
+      'and who they report to. Everything else is checked against this list, so it comes first.</div>' +
+      pick + one + '</div>'
+
+    /* --- steps two and three: both are documents, both go through intake --- */
+    function docCard(n, title, sub, state, blurb, hint) {
+      return '<div class="sec">' + sec(n + ' · ' + title, sub) +
+        '<div class="s" style="margin-bottom:12px;color:var(--on-surface-var)">' + blurb + '</div>' +
+        (state.done
+          ? '<div class="msg m-ok"><span class="ic">&check;</span><div class="b"><div class="t">Applied</div>' +
+            '<div class="s">' + hint + '</div></div></div>'
+          : '<div class="msg m-info"><span class="ic">i</span><div class="b"><div class="t">Not read yet</div>' +
+            '<div class="s">' + hint + '</div></div></div>') +
+        '<div class="btnrow" style="margin-top:12px">' +
+        '<button class="btn ' + (state.done ? 'ter' : 'pri') + '" onclick="go(\'policy\')">' +
+        (state.done ? 'Open policy intake' : 'Upload it') + '</button></div></div>'
+    }
+
+    var card2 = docCard(2, 'The recognition policy',
+      pol.done ? pol.awards + ' awards, ' + pol.budgets + ' budgets' : 'not read yet',
+      'The awards your company gives, what each is worth, which budget pays, and who has to sign.',
+      pol,
+      pol.done
+        ? pol.awards + ' awards and ' + pol.budgets + ' budgets came from the policy document.'
+        : 'Drop the recognition policy into Policy intake. Every number it proposes is shown with the ' +
+          'sentence it came from before anything is written.')
+
+    var card3 = docCard(3, 'The flexi band grid',
+      grid.done ? grid.cells + ' grid cells set by policy' : 'not read yet',
+      'What each band is funded, split across the benefit categories. A separate document because it is ' +
+      'a table, not prose — and it is read as one.',
+      grid,
+      grid.done
+        ? grid.cells + ' cells of the band grid were set from the allowance document.'
+        : 'Drop the band-wise allowance document into the same screen. Each band is checked against the ' +
+          'total the document states for it, and a band that does not add up is refused.')
+
+    var all = at === 3
+      ? '<div class="msg m-ok" style="margin-top:18px"><span class="ic">&check;</span><div class="b">' +
+        '<div class="t">Set up</div><div class="s">People, policy and grid are all in. ' +
+        'The rest of the portal is reading your own numbers now.</div></div></div>' +
+        '<div class="btnrow" style="margin-top:12px">' +
+        '<button class="btn pri" onclick="go(\'home\')">Go to Home</button>' +
+        '<button class="btn ter" onclick="go(\'flexiplan\')">See the band grid</button></div>'
+      : ''
+
+    return head + strip + note + card1 + card2 + card3 + all
+  }
+
+  /* NAV: first item under Setup, because it is where a new company starts. */
+  var group = NAV.filter(function (s) { return s.g === 'Setup' })[0]
+  if (group) group.items.unshift({ k: 'setup', t: 'Set up your company', perm: 'hr.config.write' })
+
+  /* Land here on first sign-in. Not a redirect on every render — once the
+     sheet is in, Home is the right place to be, and being thrown back at a
+     setup screen you have finished is how a demo looks broken. */
+  var origBoot = window.boot
+  if (typeof origBoot === 'function') {
+    window.boot = function () {
+      // boot() is async: it awaits me_context() before PAGE and CTX mean
+      // anything. Reading them synchronously here tested the state of the
+      // previous session, so the redirect fired on the wrong runs.
+      var out = origBoot.apply(this, arguments)
+      Promise.resolve(out).then(function () {
+        try {
+          if (!marks().employees && typeof PAGE !== 'undefined' && PAGE === 'home' &&
+              typeof CTX !== 'undefined' && CTX &&
+              (CTX.permissions || []).indexOf('hr.config.write') !== -1) {
+            go('setup')
+          }
+        } catch (e) {}
+      }).catch(function () {})
+      return out
+    }
+  }
+})()

@@ -1,0 +1,17 @@
+/* ===================================================================================================
+   v125 · a more prominent hero, and the prototype (05 · every screen, as designed) as a showcase on the portal's
+   teal: the six stages listed on the left, the screen large on the right, one title, one row of controls. Boosted.
+   =================================================================================================== */
+
+/* ---------- hero ---------- */
+.x-hero { padding-top: clamp(1rem, 3vw, 2rem); }
+.x-hero-in { min-height: calc(100svh - 56px); grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-content: center; row-gap: 0; }
+.x-hero .x-h1 { font-size: clamp(3.2rem, 6.6vw, 6.4rem); line-height: .96; letter-spacing: -.055em; max-width: 9ch; }
+.x-hero .x-eye-l { font-size: .74rem; }
+.x-hero .x-lead .x-lead-h { font-size: clamp(1.3rem, 1.9vw, 1.7rem); max-width: 22ch; margin-top: 1.6rem; }
+.x-hero .x-lead-s { font-size: 1.12rem; max-width: 30rem; }
+.x-hero .x-hero-in > .x-hero-v { min-height: clamp(420px, 44vw, 640px); }
+.x-hero-v .gx-stack { inset: 7% 5% 9%; }
+.x-hero .x-meta { margin-top: clamp(2.4rem, 5vw, 3.6rem); }
+@media (max-width: 1024px) { .x-hero-in { min-height: 0; grid-template-columns: minmax(0, 1fr); } .x-hero .x-h1 { max-width: none; } }
+

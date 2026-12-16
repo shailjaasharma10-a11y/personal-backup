@@ -1,0 +1,110 @@
+[
+  {
+    "signal": "phone",
+    "label": "Has a phone number",
+    "weight": 22,
+    "mode": "flag",
+    "divisor": null,
+    "cap_at": null,
+    "baseline": null,
+    "note": "The single biggest factor: no number means no outreach.",
+    "active": true,
+    "updated_at": "2026-08-11T08:59:18.497984+00:00"
+  },
+  {
+    "signal": "rating",
+    "label": "Rating above baseline",
+    "weight": 12,
+    "mode": "per_star",
+    "divisor": null,
+    "cap_at": null,
+    "baseline": 3,
+    "note": "12 points per star above 3.0. A 4.5 scores 18.",
+    "active": true,
+    "updated_at": "2026-08-11T08:59:18.497984+00:00"
+  },
+  {
+    "signal": "rating_count",
+    "label": "Review volume",
+    "weight": 1,
+    "mode": "per_unit",
+    "divisor": 40,
+    "cap_at": 15,
+    "baseline": null,
+    "note": "1 point per 40 reviews, capped at 15, so a 5-star/3-review shop cannot outrank a 4.5/2000.",
+    "active": true,
+    "updated_at": "2026-08-11T08:59:18.497984+00:00"
+  },
+  {
+    "signal": "benefit_tagged",
+    "label": "Tagged to a benefit",
+    "weight": 10,
+    "mode": "flag",
+    "divisor": null,
+    "cap_at": null,
+    "baseline": null,
+    "note": "Fits a benefit in our catalogue.",
+    "active": true,
+    "updated_at": "2026-08-11T08:59:18.497984+00:00"
+  },
+  {
+    "signal": "open_days",
+    "label": "Opening hours known",
+    "weight": 8,
+    "mode": "flag",
+    "divisor": null,
+    "cap_at": null,
+    "baseline": null,
+    "note": "Usable operational data.",
+    "active": true,
+    "updated_at": "2026-08-11T08:59:18.497984+00:00"
+  },
+  {
+    "signal": "geo",
+    "label": "Has coordinates",
+    "weight": 5,
+    "mode": "flag",
+    "divisor": null,
+    "cap_at": null,
+    "baseline": null,
+    "note": "Enables distance search.",
+    "active": true,
+    "updated_at": "2026-08-11T08:59:18.497984+00:00"
+  },
+  {
+    "signal": "operational",
+    "label": "Currently operational",
+    "weight": 10,
+    "mode": "flag",
+    "divisor": null,
+    "cap_at": null,
+    "baseline": null,
+    "note": "Google reports the business as open.",
+    "active": true,
+    "updated_at": "2026-08-11T08:59:18.497984+00:00"
+  },
+  {
+    "signal": "not_operational",
+    "label": "Closed or suspended",
+    "weight": -40,
+    "mode": "penalty",
+    "divisor": null,
+    "cap_at": null,
+    "baseline": null,
+    "note": "Closed permanently or temporarily — effectively kills the lead.",
+    "active": true,
+    "updated_at": "2026-08-11T08:59:18.497984+00:00"
+  },
+  {
+    "signal": "website",
+    "label": "Has a website",
+    "weight": 10,
+    "mode": "flag",
+    "divisor": null,
+    "cap_at": null,
+    "baseline": null,
+    "note": "Makes diligence easier before the call.",
+    "active": true,
+    "updated_at": "2026-08-11T09:09:50.943789+00:00"
+  }
+]

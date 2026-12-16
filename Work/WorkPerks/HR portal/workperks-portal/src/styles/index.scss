@@ -1,0 +1,194 @@
+// Carbon is the structural system: layout, density, interaction, accessibility.
+// The brand layer stays client-owned — see src/theme/tenants.ts.
+//
+// $css--font-face is off because we load IBM Plex from the document instead of
+// bundling @ibm/plex; a tenant can substitute its own family via --wp-font-sans
+// without a rebuild.
+@use '@carbon/react' with (
+  $css--font-face: false
+);
+
+:root {
+  // Fallback brand layer. Every value here is overwritten at runtime by
+  // applyTenant() — nothing in the app reads a hard-coded brand colour.
+  --wp-font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --wp-font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
+}
+
+html,
+body {
+  font-family: var(--wp-font-sans);
+}
+
+// Carbon's type styles set font-family explicitly on components. Inheriting it
+// back is what lets a tenant swap the family at runtime from one variable.
+body,
+button,
+input,
+select,
+textarea,
+optgroup,
+.cds--btn,
+.cds--text-input,
+.cds--select-input,
+.cds--dropdown,
+.cds--data-table,
+.cds--header,
+.cds--side-nav {
+  font-family: inherit;
+}
+
+code,
+pre,
+.cds--snippet {
+  font-family: var(--wp-font-mono);
+}
+
+// ---------------------------------------------------------------------------
+// Shell
+// ---------------------------------------------------------------------------
+
+.wp-content {
+  padding: 3rem 2rem 4rem;
+  margin-top: 3rem; // clears the fixed Carbon header
+  margin-left: 16rem; // clears the fixed SideNav
+  min-height: calc(100vh - 3rem);
+  background: var(--cds-background);
+}
+
+@media (max-width: 65rem) {
+  .wp-content {
+    margin-left: 0;
+  }
+}
+
+.wp-page-head {
+  margin-bottom: 2rem;
+  max-width: 40rem;
+}
+
+.wp-page-head h1 {
+  margin-bottom: 0.5rem;
+}
+
+.wp-page-head p {
+  color: var(--cds-text-secondary);
+}
+
+.wp-section {
+  margin-bottom: 3rem;
+}
+
+.wp-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--cds-border-subtle);
+  padding-bottom: 0.5rem;
+}
+
+// ---------------------------------------------------------------------------
+// Home
+// ---------------------------------------------------------------------------
+
+.wp-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1px;
+  background: var(--cds-border-subtle);
+  border: 1px solid var(--cds-border-subtle);
+}
+
+.wp-metric {
+  // Every figure on Home is a link into Reports. It is never a second
+  // calculation of the same number.
+  min-height: 9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.wp-metric-value {
+  font-size: 2.25rem;
+  line-height: 1.2;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.wp-metric-label {
+  color: var(--cds-text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.wp-metric-sub {
+  color: var(--cds-text-helper);
+  margin-top: 0.5rem;
+}
+
+.wp-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border-bottom: 1px solid var(--cds-border-subtle);
+  background: var(--cds-layer-01);
+}
+
+.wp-action-row:hover {
+  background: var(--cds-layer-hover-01);
+}
+
+.wp-action-count {
+  font-size: 1.25rem;
+  margin-right: 1rem;
+  min-width: 3rem;
+  display: inline-block;
+}
+
+.wp-empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--cds-text-secondary);
+  background: var(--cds-layer-01);
+  border: 1px solid var(--cds-border-subtle);
+}
+
+// ---------------------------------------------------------------------------
+// Setup
+// ---------------------------------------------------------------------------
+
+.wp-field {
+  margin-bottom: 1.5rem;
+  max-width: 30rem;
+}
+
+.wp-locked {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--cds-layer-02);
+  border-left: 2px solid var(--cds-border-strong);
+  margin-bottom: 1rem;
+  max-width: 34rem;
+}
+
+.wp-locked-body {
+  flex: 1;
+}
+
+.wp-locked-label {
+  display: block;
+  margin-bottom: 0.125rem;
+}
+
+.wp-locked-value {
+  color: var(--cds-text-secondary);
+}
+
+.wp-tenant-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}

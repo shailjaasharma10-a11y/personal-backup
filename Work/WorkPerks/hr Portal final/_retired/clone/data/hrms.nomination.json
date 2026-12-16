@@ -1,0 +1,38 @@
+[
+  {
+    "id": "NOM-3307",
+    "award_type_id": "AWD-EOM",
+    "nominee_employee_id": "EMP-8821",
+    "nominated_by": "EMP-4410",
+    "period_key": "2026-08",
+    "outcome": "open",
+    "justification": "Carried the Pune launch single-handed while covering two on-call rotations."
+  },
+  {
+    "id": "NOM-3309",
+    "award_type_id": "AWD-EOM",
+    "nominee_employee_id": "EMP-5150",
+    "nominated_by": "EMP-4410",
+    "period_key": "2026-08",
+    "outcome": "shortlisted",
+    "justification": "Cut failed payment transactions by half in one quarter."
+  },
+  {
+    "id": "NOM-3312",
+    "award_type_id": "AWD-EOM",
+    "nominee_employee_id": "EMP-6120",
+    "nominated_by": "EMP-6001",
+    "period_key": "2026-08",
+    "outcome": "open",
+    "justification": "Held the Pune warehouse together through the strike week."
+  },
+  {
+    "id": "NOM-3315",
+    "award_type_id": "AWD-EOM",
+    "nominee_employee_id": "EMP-7010",
+    "nominated_by": "EMP-9001",
+    "period_key": "2026-08",
+    "outcome": "open",
+    "justification": "Highest client retention in the region three years running."
+  }
+]

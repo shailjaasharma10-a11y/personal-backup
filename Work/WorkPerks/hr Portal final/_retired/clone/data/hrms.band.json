@@ -1,0 +1,38 @@
+[
+  {
+    "id": "BND-A1",
+    "code": "A1",
+    "label": "Analyst",
+    "rank": 10
+  },
+  {
+    "id": "BND-A2",
+    "code": "A2",
+    "label": "Senior Analyst",
+    "rank": 21
+  },
+  {
+    "id": "BND-M1",
+    "code": "M1",
+    "label": "Manager I",
+    "rank": 30
+  },
+  {
+    "id": "BND-M2",
+    "code": "M2",
+    "label": "Manager II",
+    "rank": 40
+  },
+  {
+    "id": "BND-M3",
+    "code": "M3",
+    "label": "Manager III",
+    "rank": 50
+  },
+  {
+    "id": "BND-D1",
+    "code": "D1",
+    "label": "Director",
+    "rank": 60
+  }
+]

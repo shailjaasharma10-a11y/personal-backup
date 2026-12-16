@@ -1,0 +1,46 @@
+[
+  {
+    "id": "RUL-31",
+    "grantor_role": "manager",
+    "grantor_min_band_id": "BND-M1",
+    "award_type_id": "AWD-SPOT",
+    "recipient_scope": "direct_reports",
+    "recipient_max_band_id": "BND-M3",
+    "max_per_period": 4,
+    "requires_approval": true,
+    "approver_role": "hr_admin"
+  },
+  {
+    "id": "RUL-32",
+    "grantor_role": "anyone",
+    "grantor_min_band_id": null,
+    "award_type_id": "AWD-KUDOS",
+    "recipient_scope": "client",
+    "recipient_max_band_id": null,
+    "max_per_period": null,
+    "requires_approval": false,
+    "approver_role": null
+  },
+  {
+    "id": "RUL-33",
+    "grantor_role": "manager",
+    "grantor_min_band_id": "BND-M2",
+    "award_type_id": "AWD-STAR",
+    "recipient_scope": "department",
+    "recipient_max_band_id": "BND-M2",
+    "max_per_period": 10,
+    "requires_approval": false,
+    "approver_role": null
+  },
+  {
+    "id": "RUL-34",
+    "grantor_role": "chief_of_staff",
+    "grantor_min_band_id": null,
+    "award_type_id": "AWD-EOM",
+    "recipient_scope": "client",
+    "recipient_max_band_id": null,
+    "max_per_period": null,
+    "requires_approval": true,
+    "approver_role": "chief_of_staff"
+  }
+]

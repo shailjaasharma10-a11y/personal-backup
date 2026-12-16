@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Reset · Rest</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Circadian Calm palette */
+  --bg:      #09081A;
+  --s0:      #0D0C22;
+  --s1:      #11102A;
+  --s2:      #171530;
+  --s3:      #1E1C3A;
+  --s4:      #252244;
+
+  --lav:     #8B7FD4;
+  --lavl:    rgba(139,127,212,.13);
+  --lavb:    rgba(139,127,212,.26);
+  --lavv:    #A99DE0;
+  --lavsoft: #C4BDE8;
+
+  --indigo:  #5C52A0;
+  --violet:  #3D3480;
+
+  --sage:    #4E9E8A;
+  --sagel:   rgba(78,158,138,.11);
+  --sageb:   rgba(78,158,138,.24);
+
+  --gold:    #C8A455;
+  --goldl:   rgba(200,164,85,.11);
+  --goldb:   rgba(200,164,85,.24);
+
+  --t0:      #EDE8FA;   /* brightest text */
+  --t1:      #C4BCE0;
+  --t2:      #7C7498;
+  --t3:      #3E3A58;
+
+  --bdr:     rgba(139,127,212,.10);
+  --bdr2:    rgba(139,127,212,.05);
+
+  --sh1: 0 2px 12px rgba(0,0,0,.36), 0 1px 3px rgba(0,0,0,.22);
+  --sh2: 0 6px 28px rgba(0,0,0,.46), 0 2px 8px rgba(0,0,0,.28);
+
+  --r18: 18px; --r14: 14px; --r10: 10px;
+}
+
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent }
+html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); font-family:'Montserrat',sans-serif; -webkit-font-smoothing:antialiased; color:var(--t0) }
+::-webkit-scrollbar { display:none }
+
+/* ─── STAGE ─── */
+.stage {
+  width:100%; height:100%; display:flex; align-items:center; justify-content:center; position:relative;
+  background:
+    radial-gradient(ellipse 65% 55% at 14% 6%, rgba(92,82,160,.22), transparent 52%),
+    radial-gradient(ellipse 55% 50% at 85% 92%, rgba(45,90,140,.16), transparent 50%),
+    var(--bg);
+}
+.stage::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background-image: radial-gradient(rgba(139,127,212,.06) 1px, transparent 1px);
+  background-size:28px 28px;
+}
+
+/* ─── PHONE ─── */
+.pw { position:relative }
+.pglow { position:absolute; inset:-28px; background:radial-gradient(ellipse, rgba(110,92,200,.15), transparent 68%); pointer-events:none }
+.phone {
+  position:relative; z-index:1; width:320px;
+  background:linear-gradient(170deg, #1A1830 0%, #0D0C20 52%, #080716 100%);
+  border-radius:52px; padding:13px 11px 17px;
+  box-shadow:
+    0 0 0 1px rgba(139,127,212,.20),
+    0 0 0 8px #060512,
+    0 0 0 9.5px rgba(139,127,212,.10),
+    0 36px 72px rgba(0,0,0,.68),
+    0 72px 130px rgba(0,0,0,.32),
+    inset 0 1px 0 rgba(255,255,255,.08);
+  animation: rise 1.1s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes rise { from { opacity:0; transform:translateY(36px) scale(.96) } to { opacity:1; transform:none } }
+.pvol { position:absolute; top:72px; left:-3.5px; width:3px; height:26px; background:#08061A; border-radius:2px 0 0 2px; box-shadow:0 34px 0 #08061A }
+.ppwr { position:absolute; top:100px; right:-3.5px; width:3px; height:48px; background:#08061A; border-radius:0 2px 2px 0 }
+.dyn {
+  position:absolute; top:13px; left:50%; transform:translateX(-50%);
+  width:96px; height:28px; z-index:20; background:#030210;
+  border-radius:0 0 20px 20px; display:flex; align-items:center; justify-content:center; gap:7px;
+  box-shadow:0 4px 12px rgba(0,0,0,.8);
+}
+.dcam { width:9px; height:9px; border-radius:50%; background:#020108; border:1px solid rgba(139,127,212,.06) }
+.dpill { width:30px; height:9px; border-radius:5px; background:#020108; border:1px solid rgba(139,127,212,.05) }
+.screen { width:100%; height:662px; border-radius:40px; overflow:hidden; position:relative; background:var(--s1) }
+.hbar { width:88px; height:3px; background:rgba(139,127,212,.14); border-radius:99px; margin:8px auto 0 }
+
+/* ─── APP SHELL ─── */
+.app { width:100%; height:100%; display:flex; flex-direction:column; overflow:hidden }
+
+/* ─── TOPBAR ─── */
+.topbar {
+  flex-shrink:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+  padding:13px 18px 11px;
+  background:rgba(9,8,26,.90); backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--bdr2);
+}
+.logo { display:flex; align-items:center; gap:8px }
+.logo-mark {
+  width:26px; height:26px; border-radius:8px;
+  background:linear-gradient(135deg, var(--lav), var(--indigo));
+  display:flex; align-items:center; justify-content:center; font-size:13px;
+  box-shadow:0 2px 10px rgba(139,127,212,.32);
+}
+.logo-lm { animation:lmpulse 4.5s ease-in-out infinite }
+@keyframes lmpulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+.logo-text { font-size:15px; font-weight:700; color:var(--t0); letter-spacing:-.01em }
+.logo-text span { color:var(--lavv); font-weight:400 }
+.topbar-r { display:flex; align-items:center; gap:8px }
+.hx-badge {
+  font-size:6px; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--lavv); background:var(--lavl); border:1px solid var(--lavb); border-radius:20px; padding:3px 9px;
+}
+.bell-btn {
+  width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,.04); border:1px solid var(--bdr);
+  display:flex; align-items:center; justify-content:center; font-size:13px; position:relative; cursor:pointer; transition:.18s;
+}
+.bell-btn:active { background:rgba(255,255,255,.09) }
+.ndot { position:absolute; top:5px; right:5px; width:5px; height:5px; border-radius:50%; background:var(--lav); border:1.5px solid var(--s1) }
+
+/* ─── PANELS ─── */
+.screens { flex:1; position:relative; overflow:hidden }
+.panel { position:absolute; inset:0; overflow-y:auto; overflow-x:hidden; padding-bottom:70px; opacity:0; transform:translateY(6px); transition:opacity .24s ease, transform .24s ease; pointer-events:none }
+.panel.active { opacity:1; transform:none; pointer-events:auto }
+.sub { position:absolute; inset:0; overflow-y:auto; padding-bottom:24px; opacity:0; transform:translateX(100%); transition:opacity .26s ease, transform .32s cubic-bezier(.16,1,.3,1); pointer-events:none; background:var(--s1); z-index:100 }
+.sub.open { opacity:1; transform:none; pointer-events:auto }
+
+/* ─── BOTTOM NAV ─── */
+.bnav {
+  flex-shrink:0; z-index:50; display:flex; align-items:stretch; justify-content:space-around;
+  padding:0 4px 12px; background:rgba(9,8,26,.96); backdrop-filter:blur(24px); border-top:1px solid var(--bdr2);
+}
+.ni { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; padding:9px 4px 2px; border:none; background:transparent; cursor:pointer; transition:all .2s; position:relative }
+.ni:active { transform:scale(.88) }
+.nii { font-size:17px; transition:transform .2s } .ni.on .nii { transform:scale(1.08) }
+.nil { font-size:6px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--t2); transition:color .2s } .ni.on .nil { color:var(--lavv) }
+.ni-pip { position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:18px; height:2px; border-radius:99px; background:var(--lav); opacity:0; transition:opacity .2s } .ni.on .ni-pip { opacity:1 }
+
+/* ─── BACK HEADER ─── */
+.bhdr {
+  display:flex; align-items:center; gap:10px; padding:12px 16px 10px;
+  background:rgba(9,8,26,.92); backdrop-filter:blur(22px); border-bottom:1px solid var(--bdr2);
+  position:sticky; top:0; z-index:10;
+}
+.bbtn {
+  width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,.05); border:1px solid var(--bdr);
+  display:flex; align-items:center; justify-content:center; font-size:13px; cursor:pointer; color:var(--t1); flex-shrink:0; transition:.16s;
+}
+.bbtn:active { transform:scale(.88) }
+.bttl { font-size:13.5px; font-weight:700; color:var(--t0); letter-spacing:-.01em }
+.bsub { margin-left:auto; font-size:6px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--t2) }
+
+/* ════════════════════════════════════
+   CHALLENGES
+════════════════════════════════════ */
+.ch-hdr {
+  padding:16px 18px 12px; display:flex; align-items:flex-end; justify-content:space-between;
+}
+.ch-title { font-size:26px; font-weight:700; color:var(--t0); line-height:1.1; letter-spacing:-.02em }
+.ch-title em { font-style:italic; font-weight:300; color:var(--lavv) }
+.ch-meta { text-align:right }
+.ch-cnt { font-size:11px; font-weight:700; color:var(--t0) }
+.ch-sub { font-size:7px; font-weight:500; color:var(--t2); margin-top:2px; letter-spacing:.03em }
+
+/* ── HERO card ── */
+.hero-card {
+  margin:0 14px 14px; border-radius:var(--r18); overflow:hidden; position:relative;
+  height:214px; cursor:pointer; box-shadow:var(--sh2); transition:transform .22s;
+}
+.hero-card:active { transform:scale(.988) }
+.hc-img { position:absolute; inset:0; background-size:cover; background-position:center; transition:transform .55s ease }
+.hero-card:active .hc-img { transform:scale(1.025) }
+/* Dark tint that's heavier than raw photo, keeps it sleep-UI friendly */
+.hc-scrim {
+  position:absolute; inset:0;
+  background:linear-gradient(170deg,
+    rgba(9,8,26,.45) 0%,
+    rgba(9,8,26,.22) 38%,
+    rgba(9,8,26,.82) 100%);
+}
+/* Subtle lavender glow overlay */
+.hc-glow {
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse 80% 60% at 10% 0%, rgba(92,82,160,.28), transparent 55%);
+  pointer-events:none;
+}
+
+/* status pills top */
+.hc-top { position:absolute; top:12px; left:12px; right:12px; display:flex; align-items:center; justify-content:space-between }
+.pill {
+  display:flex; align-items:center; gap:5px;
+  background:rgba(139,127,212,.18); backdrop-filter:blur(14px);
+  border:1px solid rgba(139,127,212,.32); border-radius:20px;
+  padding:4px 10px; font-size:6px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+}
+.pill-live { color:var(--lavsoft); animation:pillpulse 2.2s ease-in-out infinite }
+@keyframes pillpulse { 0%,100%{opacity:1} 50%{opacity:.48} }
+.pill-live-dot { width:5px; height:5px; border-radius:50%; background:#7ED4B0 }
+.pill-wk { color:rgba(255,255,255,.72); background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18) }
+
+/* content bottom */
+.hc-body { position:absolute; bottom:0; left:0; right:0; padding:14px 14px 14px }
+.hc-cat { font-size:7px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.44); margin-bottom:5px }
+.hc-title-text {
+  font-size:22px; font-weight:700; color:#fff; line-height:1.2; letter-spacing:-.02em; margin-bottom:11px;
+}
+.hc-title-text em { font-style:italic; font-weight:300; color:var(--lavsoft) }
+.hc-foot { display:flex; align-items:flex-end; justify-content:space-between; gap:10px }
+.hc-meta-col { flex:1 }
+.hc-pb-row { display:flex; align-items:center; gap:8px; margin-bottom:5px }
+.hc-pb { flex:1; height:2px; background:rgba(255,255,255,.16); border-radius:99px; overflow:hidden }
+.hc-pbf {
+  height:100%; border-radius:99px;
+  background:linear-gradient(90deg, var(--lav), var(--lavsoft));
+  transition:width 2s cubic-bezier(.16,1,.3,1); position:relative; overflow:hidden;
+}
+.hc-pbf::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,transparent,rgba(255,255,255,.46),transparent); animation:sw 2.5s ease-in-out infinite }
+@keyframes sw { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
+.hc-pct { font-size:7px; font-weight:700; color:rgba(255,255,255,.65); white-space:nowrap }
+.hc-streak { font-size:7.5px; font-weight:500; color:rgba(255,255,255,.5); display:flex; align-items:center; gap:5px }
+.hc-streak strong { color:rgba(255,255,255,.78); font-weight:700 }
+.hc-btn {
+  flex-shrink:0;
+  background:linear-gradient(135deg, var(--lav), var(--indigo));
+  color:#fff; border:none; border-radius:22px;
+  padding:10px 18px; font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700;
+  cursor:pointer; box-shadow:0 4px 16px rgba(139,127,212,.38); transition:.18s; white-space:nowrap; letter-spacing:.02em;
+}
+.hc-btn:active { transform:scale(.92) }
+
+/* ── ENROLLED scroll row ── */
+.row-hdr { padding:0 18px 8px; display:flex; align-items:center; justify-content:space-between }
+.row-hdr-t { font-size:6.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--t2) }
+.row-hdr-link { font-size:7px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--lavv); cursor:pointer }
+.card-row { display:flex; gap:8px; padding:0 14px 2px; overflow-x:auto; scrollbar-width:none }
+
+.en-card {
+  flex-shrink:0; width:150px; border-radius:var(--r14); overflow:hidden; position:relative;
+  height:176px; cursor:pointer; box-shadow:var(--sh1); transition:transform .2s;
+}
+.en-card:active { transform:scale(.965) }
+.en-img { position:absolute; inset:0; background-size:cover; background-position:center; transition:transform .4s }
+.en-card:active .en-img { transform:scale(1.03) }
+.en-scrim {
+  position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(9,8,26,.12) 0%, rgba(9,8,26,.52) 48%, rgba(9,8,26,.88) 100%);
+}
+.en-glow {
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse 100% 80% at 0% 0%, rgba(92,82,160,.22), transparent 50%);
+  pointer-events:none;
+}
+.en-status { position:absolute; top:9px; left:9px }
+.ens { font-size:5.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:2.5px 7px; border-radius:12px; backdrop-filter:blur(10px) }
+.ens-live { background:rgba(126,212,176,.2); border:1px solid rgba(126,212,176,.42); color:#A0EDD0 }
+.ens-done { background:rgba(200,164,85,.2); border:1px solid rgba(200,164,85,.42); color:#E8CC7A }
+.en-body { position:absolute; bottom:0; left:0; right:0; padding:10px 10px 11px }
+.en-cat { font-size:6px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.38); margin-bottom:3px }
+.en-ttl { font-size:15px; font-weight:700; color:#fff; line-height:1.2; letter-spacing:-.02em; margin-bottom:7px }
+.en-ttl em { font-style:italic; font-weight:300; color:var(--lavsoft) }
+.en-pb { height:1.5px; background:rgba(255,255,255,.16); border-radius:99px; overflow:hidden; margin-bottom:5px }
+.en-pbf { height:100%; border-radius:99px; transition:width 2s cubic-bezier(.16,1,.3,1) }
+.en-pv { background:linear-gradient(90deg,var(--lav),var(--lavsoft)) }
+.en-pg { background:linear-gradient(90deg,var(--gold),#8EB870) }
+.en-bot { display:flex; align-items:center; justify-content:space-between }
+.en-str { font-size:7px; font-weight:600; color:rgba(255,255,255,.55) }
+.en-pct { font-size:7px; font-weight:700; color:rgba(255,255,255,.72) }
+
+/* ── AVAILABLE ── */
+.av-hdr { padding:14px 18px 10px; display:flex; align-items:baseline; justify-content:space-between }
+.av-title { font-size:16px; font-weight:700; color:var(--t0); letter-spacing:-.01em }
+.av-see { font-size:7px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--lavv); cursor:pointer }
+
+.av-list { padding:0 14px; display:flex; flex-direction:column; gap:7px }
+.av-card {
+  background:var(--s2); border:1px solid var(--bdr); border-radius:var(--r14);
+  display:flex; align-items:stretch; overflow:hidden; box-shadow:var(--sh1); cursor:pointer; transition:all .18s;
+}
+.av-card:active { transform:scale(.975); border-color:var(--lavb) }
+.av-photo { width:68px; flex-shrink:0; background-size:cover; background-position:center; position:relative }
+.av-photo::after { content:''; position:absolute; inset:0; background:linear-gradient(to right, transparent 55%, rgba(23,21,48,.5)) }
+.av-body { flex:1; padding:11px 10px }
+.av-name { font-size:12.5px; font-weight:700; color:var(--t0); margin-bottom:3px; letter-spacing:-.02em }
+.av-desc { font-size:8px; font-weight:400; color:var(--t2); line-height:1.45; margin-bottom:6px }
+.av-tags { display:flex; gap:3px }
+.av-tag { font-size:5.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; padding:2px 7px; border-radius:8px }
+.avtv { background:var(--lavl); color:var(--lavv) }
+.avts { background:var(--sagel); color:var(--sage) }
+.avtg { background:var(--goldl); color:var(--gold) }
+.av-right { padding:11px 13px 11px 0; display:flex; flex-direction:column; align-items:flex-end; justify-content:space-between; flex-shrink:0 }
+.av-days { text-align:center }
+.av-dv { font-size:20px; font-weight:700; color:var(--t0); line-height:1 }
+.av-dl { font-size:6px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--t2) }
+.av-join {
+  background:transparent; border:1.5px solid var(--lavb); color:var(--lavv); border-radius:18px;
+  padding:5px 12px; font-family:'Montserrat',sans-serif; font-size:8.5px; font-weight:700;
+  cursor:pointer; transition:.16s; white-space:nowrap; letter-spacing:.03em;
+}
+.av-join:active { background:var(--lavl) }
+
+/* ════════════════════════════════════
+   HUB
+════════════════════════════════════ */
+.hub-hero {
+  margin:12px 14px 0; border-radius:var(--r18); overflow:hidden;
+  position:relative; height:138px; box-shadow:var(--sh2);
+}
+.hub-img { position:absolute; inset:0; background-size:cover; background-position:center }
+.hub-scrim { position:absolute; inset:0; background:linear-gradient(145deg, rgba(9,8,26,.60) 0%, rgba(9,8,26,.25) 48%, rgba(9,8,26,.72) 100%) }
+.hub-glow { position:absolute; inset:0; background:radial-gradient(ellipse 80% 70% at 8% 5%, rgba(92,82,160,.30), transparent 55%); pointer-events:none }
+.hub-content { position:absolute; inset:0; padding:14px; display:flex; flex-direction:column; justify-content:space-between }
+.hub-top { display:flex; align-items:flex-start; justify-content:space-between }
+.hub-ttl { font-size:18px; font-weight:700; color:#fff; line-height:1.15; letter-spacing:-.02em }
+.hub-ttl em { font-style:italic; font-weight:300; color:var(--lavsoft) }
+.hub-meta { font-size:7px; font-weight:500; color:rgba(255,255,255,.44); margin-top:2px; letter-spacing:.03em }
+.hub-streak {
+  background:rgba(139,127,212,.18); backdrop-filter:blur(12px);
+  border:1px solid rgba(139,127,212,.36); border-radius:22px; padding:5px 10px; text-align:center;
+}
+.hstr-n { font-size:18px; font-weight:700; color:var(--lavsoft); line-height:1; display:block }
+.hstr-l { font-size:5.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.4); display:block }
+.hub-pb-wrap { }
+.hub-pr { display:flex; justify-content:space-between; margin-bottom:3px }
+.hub-pr span { font-size:6.5px; font-weight:600; color:rgba(255,255,255,.42) }
+.hub-pr strong { font-size:6.5px; font-weight:700; color:rgba(255,255,255,.75) }
+.hub-pb { height:2px; background:rgba(255,255,255,.14); border-radius:99px; overflow:hidden }
+.hub-pbf { height:100%; width:0; border-radius:99px; background:linear-gradient(90deg, var(--lav), var(--lavsoft)); transition:width 2s cubic-bezier(.16,1,.3,1) }
+
+/* Up Next */
+.upnext {
+  margin:8px 14px 0; display:flex; align-items:center; gap:10px;
+  background:var(--s2); border:1px solid var(--bdr); border-left:3px solid var(--lav);
+  border-radius:var(--r14); padding:11px 12px; box-shadow:var(--sh1); cursor:pointer; transition:.18s;
+}
+.upnext:active { transform:scale(.98) }
+.up-pip { width:6px; height:6px; border-radius:50%; background:var(--sage); flex-shrink:0; animation:pip 2.2s infinite }
+@keyframes pip { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.2;transform:scale(.45)} }
+.up-text { flex:1; min-width:0 }
+.up-label { font-size:6px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--lavv); margin-bottom:2px; display:flex; align-items:center; gap:4px }
+.up-ttl { font-size:13.5px; font-weight:700; color:var(--t0); margin-bottom:1px }
+.up-sub { font-size:7.5px; font-weight:400; color:var(--t2) }
+.up-btn {
+  flex-shrink:0; background:linear-gradient(135deg, var(--lav), var(--indigo)); color:#fff; border:none;
+  border-radius:22px; padding:9px 15px; font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700;
+  cursor:pointer; box-shadow:0 3px 12px rgba(139,127,212,.34); transition:.16s; white-space:nowrap;
+}
+.up-btn:active { transform:scale(.9) }
+
+/* Feature grid */
+.feat-sec { padding:9px 14px 0 }
+.feat-lbl { font-size:6px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--t2); margin-bottom:8px }
+.fgrid { display:grid; grid-template-columns:1fr 1fr; gap:7px }
+.fcard {
+  background:var(--s2); border:1px solid var(--bdr); border-radius:var(--r14);
+  padding:13px 12px 22px; cursor:pointer; transition:all .2s; position:relative; overflow:hidden; box-shadow:var(--sh1);
+}
+.fcard::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent, var(--lavb), transparent); opacity:0; transition:.2s }
+.fcard:active { transform:scale(.95); border-color:var(--lavb) }
+.fcard:active::before { opacity:1 }
+.fc-top { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:8px }
+.fc-ico { font-size:21px }
+.fc-badge { font-size:5.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; padding:2.5px 7px; border-radius:8px }
+.fbv { background:var(--lavl); color:var(--lavv); border:1px solid var(--lavb) }
+.fbs { background:var(--sagel); color:var(--sage); border:1px solid var(--sageb) }
+.fbg { background:var(--goldl); color:var(--gold); border:1px solid var(--goldb) }
+.fc-name { font-size:11.5px; font-weight:700; color:var(--t0); margin-bottom:3px; line-height:1.2 }
+.fc-sub { font-size:7.5px; font-weight:400; color:var(--t2); line-height:1.35 }
+.fc-arr { position:absolute; bottom:9px; right:11px; font-size:14px; color:var(--t2); transition:.18s }
+.fcard:active .fc-arr { color:var(--lavv); transform:translateX(2px) }
+
+/* Mood */
+.moodc { margin:7px 14px 0; background:var(--s2); border:1px solid var(--bdr); border-radius:var(--r14); padding:11px 13px; box-shadow:var(--sh1) }
+.mood-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px }
+.mood-lbl { font-size:12px; font-weight:700; color:var(--t0) }
+.mood-hint { font-size:6px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--t2) }
+.mrow { display:flex; gap:5px }
+.mb { flex:1; background:rgba(139,127,212,.07); border:1px solid var(--bdr); border-radius:10px; padding:7px 2px; font-size:19px; cursor:pointer; text-align:center; line-height:1; transition:.18s }
+.mb.s { background:var(--lavl); border-color:var(--lavb); transform:scale(1.1); box-shadow:0 3px 12px rgba(139,127,212,.22) }
+
+/* ════════════════════════════════════
+   RESULTS
+════════════════════════════════════ */
+.res-hero { margin:12px 14px 0; border-radius:var(--r18); overflow:hidden; position:relative; height:158px; box-shadow:var(--sh2) }
+.res-img { position:absolute; inset:0; background-size:cover; background-position:center }
+.res-scrim { position:absolute; inset:0; background:linear-gradient(145deg, rgba(9,8,26,.62), rgba(9,8,26,.28) 50%, rgba(9,8,26,.78)) }
+.res-glow { position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 10% 5%, rgba(92,82,160,.30), transparent 50%); pointer-events:none }
+.res-body { position:absolute; inset:0; padding:14px; display:flex; flex-direction:column; justify-content:space-between }
+.res-done {
+  display:inline-flex; align-items:center; gap:4px; align-self:flex-start;
+  background:rgba(200,164,85,.20); backdrop-filter:blur(10px);
+  border:1px solid rgba(200,164,85,.42); border-radius:20px;
+  padding:3.5px 10px; font-size:6px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#E8CC7A;
+}
+.res-foot { display:flex; align-items:flex-end; justify-content:space-between }
+.res-ttl { font-size:20px; font-weight:700; color:#fff; line-height:1.15; letter-spacing:-.02em }
+.res-ttl em { font-style:italic; font-weight:300; color:var(--lavsoft) }
+.res-sub { font-size:7.5px; font-weight:500; color:rgba(255,255,255,.45); margin-top:3px }
+.res-rank-box {
+  background:rgba(139,127,212,.16); backdrop-filter:blur(12px);
+  border:1px solid rgba(139,127,212,.32); border-radius:12px; padding:8px 12px; text-align:center;
+}
+.res-rn { font-size:22px; font-weight:700; color:var(--lavsoft); line-height:1 }
+.res-ro { font-size:6px; font-weight:600; color:rgba(255,255,255,.4); margin-top:1px }
+
+/* Champions */
+.pod-sec { padding:10px 14px 0 }
+.pod-lbl { font-size:6px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--t2); margin-bottom:9px }
+.podrow { display:flex; gap:7px }
+.pod { flex:1; border-radius:var(--r14); overflow:hidden; box-shadow:var(--sh1); cursor:pointer; transition:.18s; background:var(--s2); border:1px solid var(--bdr) }
+.pod:active { transform:scale(.96) }
+.pod-img { height:70px; background-size:cover; background-position:center top; position:relative }
+.pod-img::after { content:''; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(9,8,26,.08), rgba(9,8,26,.72)) }
+.pod-medal { position:absolute; bottom:5px; left:50%; transform:translateX(-50%); font-size:15px; z-index:1 }
+.pod-info { padding:7px 8px }
+.pod-rnk { font-size:5.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin-bottom:2px }
+.podg .pod-rnk { color:var(--gold) } .pods .pod-rnk { color:var(--t2) } .podb .pod-rnk { color:#B08044 }
+.pod-nm { font-size:10.5px; font-weight:700; color:var(--t0); margin-bottom:1px }
+.pod-sc { font-size:6.5px; color:var(--t2) }
+
+/* Stats */
+.stats-wrap { padding:9px 14px 0 }
+.stats-card {
+  background:var(--s2); border:1px solid var(--bdr); border-radius:var(--r14); padding:13px 13px;
+  box-shadow:var(--sh1); position:relative; overflow:hidden;
+}
+.stats-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--lav),var(--gold),var(--sage)) }
+.sc-done { display:inline-flex; align-items:center; gap:3px; background:var(--sagel); border:1px solid var(--sageb); border-radius:20px; padding:2.5px 9px; font-size:6px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--sage); margin-bottom:10px }
+.sc-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px }
+.sc-ttl { font-size:17px; font-weight:700; color:var(--t0); line-height:1.2; letter-spacing:-.01em }
+.sc-ttl em { font-style:italic; font-weight:300; color:var(--lavv) }
+.sc-sub { font-size:7.5px; color:var(--t2); margin-top:2px }
+.sc-hl { color:var(--sage); font-weight:600 }
+.rkbox { background:rgba(200,164,85,.1); border:1px solid rgba(200,164,85,.22); border-radius:10px; padding:8px 11px; text-align:center; flex-shrink:0 }
+.rkn { font-size:22px; font-weight:700; color:var(--gold); line-height:1 }
+.rkof { font-size:6px; font-weight:600; letter-spacing:.08em; color:var(--t2); margin-top:1px }
+.blbl { display:flex; justify-content:space-between; margin-bottom:3px }
+.blbl span { font-size:7px; font-weight:600; color:var(--t2) } .blbl strong { color:var(--lavv); font-weight:700 }
+.btrack { height:2px; background:rgba(139,127,212,.12); border-radius:99px; overflow:hidden; margin-bottom:10px }
+.bfill { height:100%; background:linear-gradient(90deg,var(--lav),var(--lavv)); border-radius:99px }
+.sgrid { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-bottom:10px }
+.sgc { background:rgba(139,127,212,.07); border:1px solid var(--bdr2); border-radius:9px; padding:8px 9px }
+.sgv { font-size:16px; font-weight:700; color:var(--t0); margin-bottom:1px }
+.sgv.u { color:var(--sage) } .sgv.d { color:var(--lavv) }
+.sgl { font-size:6px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--t2) }
+.cert-row { display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--sagel); border:1px solid var(--sageb); border-radius:11px; padding:10px 12px; margin-top:8px }
+.cert-t { font-size:11px; font-weight:700; color:var(--sage) }
+.cert-s { font-size:7px; color:var(--t2); margin-top:1px }
+.cert-btn { flex-shrink:0; background:var(--sage); color:#fff; border:none; border-radius:18px; padding:8px 14px; font-family:'Montserrat',sans-serif; font-size:9.5px; font-weight:700; cursor:pointer; box-shadow:0 3px 10px rgba(78,158,138,.28); transition:.16s }
+.cert-btn:active { transform:scale(.93) }
+
+/* ════════════════════════════════════
+   SUB SCREENS
+════════════════════════════════════ */
+.sbody { padding:16px }
+.mwsec { margin-bottom:14px }
+.mwlbl { font-size:6px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--lavv); margin-bottom:7px }
+.mwtile { background:var(--s2); border:1px solid var(--bdr); border-radius:var(--r14); padding:13px; box-shadow:var(--sh1) }
+.mwt-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:4px }
+.mwt-name { font-size:13px; font-weight:700; color:var(--t0) }
+.mwt-ico { font-size:20px }
+.mwt-sub { font-size:8.5px; color:var(--t2); line-height:1.55 }
+.slpgrid { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:9px }
+.slpbtn { background:rgba(139,127,212,.07); border:1px solid var(--bdr); border-radius:11px; padding:10px 7px; text-align:center; cursor:pointer; transition:.18s }
+.slpbtn.s { background:var(--lavl); border-color:var(--lavb) }
+.slpbtn:active { transform:scale(.95) }
+.slpv { font-size:18px; font-weight:700; color:var(--t0); line-height:1 }
+.slpl { font-size:6px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--t2); margin-top:2px }
+.jtxt { width:100%; background:rgba(139,127,212,.07); border:1px solid var(--bdr); border-radius:11px; padding:10px 12px; font-family:'Montserrat',sans-serif; font-size:12px; color:var(--t0); resize:none; outline:none; margin-top:8px; min-height:70px; line-height:1.6 }
+.jtxt::placeholder { color:var(--t2) } .jtxt:focus { border-color:var(--lavb) }
+.jbtn { width:100%; margin-top:7px; background:linear-gradient(135deg,var(--lav),var(--indigo)); color:#fff; border:none; border-radius:11px; padding:12px; font-family:'Montserrat',sans-serif; font-size:12px; font-weight:700; cursor:pointer; box-shadow:0 4px 14px rgba(139,127,212,.3); transition:.16s }
+.jbtn:active { transform:scale(.97) }
+
+/* Scan */
+.scanwrap { display:flex; flex-direction:column; align-items:center; padding:16px 0 12px }
+.ring { width:126px; height:126px; position:relative }
+.ring svg { width:100%; height:100%; transform:rotate(-90deg) }
+.rbg { fill:none; stroke:rgba(139,127,212,.13); stroke-width:8 }
+.rfg { fill:none; stroke:url(#rg); stroke-width:8; stroke-linecap:round; stroke-dasharray:345; stroke-dashoffset:345; transition:stroke-dashoffset 2s cubic-bezier(.16,1,.3,1) }
+.rctr { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center }
+.rv { font-size:30px; font-weight:700; color:var(--t0); line-height:1 }
+.rl2 { font-size:6px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--t2) }
+.smets { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-bottom:13px }
+.smet { background:var(--s2); border:1px solid var(--bdr); border-radius:11px; padding:10px 7px; text-align:center; box-shadow:var(--sh1) }
+.smv { font-size:18px; font-weight:700; color:var(--t0); line-height:1 }
+.smv.g { color:var(--sage) } .smv.w { color:var(--lavv) } .smv.o { color:var(--gold) }
+.sml { font-size:6px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--t2); margin-top:3px }
+.scancta { width:100%; background:linear-gradient(135deg,var(--lav),var(--indigo)); color:#fff; border:none; border-radius:12px; padding:14px; font-family:'Montserrat',sans-serif; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 4px 16px rgba(139,127,212,.3); transition:.16s }
+.scancta:active { transform:scale(.97) }
+
+/* Webinar */
+.wbn-hero { border-radius:var(--r14); overflow:hidden; margin-bottom:12px }
+.wbn-bg { height:104px; background:linear-gradient(135deg,#140C28,#1C0C38,#141228); display:flex; align-items:center; justify-content:center; position:relative }
+.wbn-lv { position:absolute; top:10px; left:12px; display:flex; align-items:center; gap:5px; font-size:6px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:rgba(196,189,232,.8) }
+.wbn-dot { width:5px; height:5px; border-radius:50%; background:var(--lavv); animation:pillpulse 1.6s infinite }
+.wbn-ico { font-size:42px }
+.wbn-body { background:var(--s2); border:1px solid var(--bdr); border-top:none; border-radius:0 0 var(--r14) var(--r14); padding:12px 13px }
+.wbn-name { font-size:16px; font-weight:700; color:var(--t0); margin-bottom:1px }
+.wbn-role { font-size:8.5px; color:var(--t2); margin-bottom:8px }
+.wbn-tags { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:10px }
+.wbn-tag { font-size:6px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; padding:2.5px 8px; border-radius:9px; background:var(--lavl); color:var(--lavv); border:1px solid var(--lavb) }
+.wbn-join { width:100%; background:linear-gradient(135deg,var(--lav),var(--indigo)); color:#fff; border:none; border-radius:11px; padding:12px; font-family:'Montserrat',sans-serif; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 4px 14px rgba(139,127,212,.3); transition:.16s; margin-bottom:10px }
+.wbn-join:active { transform:scale(.97) }
+.wbn-ql { font-size:6.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--t2); margin-bottom:5px }
+.wbn-qa { display:flex; gap:6px }
+.wbn-qa input { flex:1; background:rgba(139,127,212,.07); border:1px solid var(--bdr); border-radius:9px; padding:9px 11px; font-family:'Montserrat',sans-serif; font-size:11.5px; color:var(--t0); outline:none }
+.wbn-qa input::placeholder { color:var(--t2) } .wbn-qa input:focus { border-color:var(--lavb) }
+.wbn-send { background:var(--lavl); border:1.5px solid var(--lavb); color:var(--lavv); border-radius:9px; padding:9px 13px; font-family:'Montserrat',sans-serif; font-size:10.5px; font-weight:700; cursor:pointer; transition:.16s }
+.wbn-send:active { transform:scale(.9) }
+
+/* Recovery */
+.rl-cat { margin-bottom:15px }
+.rl-lbl { font-size:6px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--lavv); margin-bottom:7px }
+.rl-scroll { display:flex; gap:7px; overflow-x:auto; scrollbar-width:none; padding-bottom:4px }
+.rl-card { flex-shrink:0; width:118px; border-radius:var(--r10); overflow:hidden; box-shadow:var(--sh1); cursor:pointer; transition:.18s; background:var(--s2); border:1px solid var(--bdr) }
+.rl-card:active { transform:scale(.95) }
+.rl-thumb { height:72px; background-size:cover; background-position:center; position:relative }
+.rl-thumb::after { content:''; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(9,8,26,.06), rgba(9,8,26,.64)) }
+.rl-pts { position:absolute; top:6px; right:6px; z-index:2; background:rgba(200,164,85,.2); border:1px solid rgba(200,164,85,.42); border-radius:8px; padding:2px 6px; font-size:5.5px; font-weight:700; color:var(--gold) }
+.rl-body { padding:8px 9px }
+.rl-title { font-size:10.5px; font-weight:700; color:var(--t0); margin-bottom:1px; line-height:1.2 }
+.rl-dur { font-size:6.5px; color:var(--t2) }
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="pw">
+  <div class="pglow"></div>
+  <div class="phone">
+    <div class="pvol"></div><div class="ppwr"></div>
+    <div class="dyn"><div class="dcam"></div><div class="dpill"></div></div>
+    <div class="screen">
+      <div class="app">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+          <div class="logo">
+            <div class="logo-mark"><span class="logo-lm">🌙</span></div>
+            <div class="logo-text">reset<span>·rest</span></div>
+          </div>
+          <div class="topbar-r">
+            <span class="hx-badge">Hexaware</span>
+            <div class="bell-btn">🔔<div class="ndot"></div></div>
+          </div>
+        </header>
+
+        <div class="screens">
+
+          <!-- ══ P0: CHALLENGES ══ -->
+          <div class="panel active" id="p0">
+            <div class="ch-hdr">
+              <div class="ch-title">My<br><em>Challenges</em></div>
+              <div class="ch-meta">
+                <div class="ch-cnt">3 Active</div>
+                <div class="ch-sub">3 open to join</div>
+              </div>
+            </div>
+
+            <!-- HERO CARD: Reset to Rest -->
+            <div class="hero-card" onclick="navTo(1)">
+              <div class="hc-img" style="background-image:url('https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=700&q=80&auto=format&fit=crop')"></div>
+              <div class="hc-scrim"></div>
+              <div class="hc-glow"></div>
+              <div class="hc-top">
+                <div class="pill pill-live"><div class="pill-live-dot"></div>Live Now</div>
+                <div class="pill pill-wk">Week 3 / 6</div>
+              </div>
+              <div class="hc-body">
+                <div class="hc-cat">Sleep Recovery · 42 Days</div>
+                <div class="hc-title-text">Reset <em>to Rest</em></div>
+                <div class="hc-foot">
+                  <div class="hc-meta-col">
+                    <div class="hc-pb-row">
+                      <div class="hc-pb"><div class="hc-pbf" id="p1pb" style="width:0"></div></div>
+                      <span class="hc-pct">52%</span>
+                    </div>
+                    <div class="hc-streak"><strong>🔥 14-day streak</strong> · Stress Recovery</div>
+                  </div>
+                  <button class="hc-btn" onclick="event.stopPropagation();navTo(1)">Continue →</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- SMALL ENROLLED ROW -->
+            <div class="row-hdr">
+              <span class="row-hdr-t">Also Enrolled</span>
+              <span class="row-hdr-link">See all</span>
+            </div>
+            <div class="card-row">
+
+              <div class="en-card">
+                <div class="en-img" style="background-image:url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80&auto=format&fit=crop')"></div>
+                <div class="en-scrim"></div><div class="en-glow"></div>
+                <div class="en-status"><span class="ens ens-live">● Week 2</span></div>
+                <div class="en-body">
+                  <div class="en-cat">Daily Steps · 28d</div>
+                  <div class="en-ttl">Move <em>More</em></div>
+                  <div class="en-pb"><div class="en-pbf en-pv" id="p2pb" style="width:0"></div></div>
+                  <div class="en-bot"><span class="en-str">⚡ 6d streak</span><span class="en-pct">38%</span></div>
+                </div>
+              </div>
+
+              <div class="en-card" onclick="navTo(2)">
+                <div class="en-img" style="background-image:url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&q=80&auto=format&fit=crop')"></div>
+                <div class="en-scrim"></div><div class="en-glow"></div>
+                <div class="en-status"><span class="ens ens-done">✓ Complete</span></div>
+                <div class="en-body">
+                  <div class="en-cat">Mindfulness · 30d</div>
+                  <div class="en-ttl">Mind <em>Reset</em></div>
+                  <div class="en-pb"><div class="en-pbf en-pg" id="p3pb" style="width:0"></div></div>
+                  <div class="en-bot"><span class="en-str">🏆 Rank #22</span><span class="en-pct">100%</span></div>
+                </div>
+              </div>
+
+              <div class="en-card" style="opacity:.38">
+                <div class="en-img" style="background-image:url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&q=80&auto=format&fit=crop')"></div>
+                <div class="en-scrim"></div>
+                <div class="en-status"><span class="ens" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.55)">Upcoming</span></div>
+                <div class="en-body">
+                  <div class="en-cat">Nutrition · 42d</div>
+                  <div class="en-ttl">Nourish <em>&amp; Thrive</em></div>
+                  <div class="en-pb"><div class="en-pbf" style="background:rgba(255,255,255,.2);width:0%"></div></div>
+                  <div class="en-bot"><span class="en-str">Starts Mar 15</span><span class="en-pct" style="opacity:.4">—</span></div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- AVAILABLE -->
+            <div class="av-hdr">
+              <div class="av-title">Open to Join</div>
+              <span class="av-see">Browse →</span>
+            </div>
+            <div class="av-list">
+              <div class="av-card">
+                <div class="av-photo" style="background-image:url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=200&q=80&auto=format&fit=crop')"></div>
+                <div class="av-body">
+                  <div class="av-name">Team Vitality Sprint</div>
+                  <div class="av-desc">3-week cross-BU group challenge with live leaderboard</div>
+                  <div class="av-tags"><span class="av-tag avtv">Team</span><span class="av-tag avts">Active</span></div>
+                </div>
+                <div class="av-right">
+                  <div class="av-days"><div class="av-dv">21</div><div class="av-dl">days</div></div>
+                  <button class="av-join">Join +</button>
+                </div>
+              </div>
+              <div class="av-card">
+                <div class="av-photo" style="background-image:url('https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=200&q=80&auto=format&fit=crop')"></div>
+                <div class="av-body">
+                  <div class="av-name">Focus &amp; Flow</div>
+                  <div class="av-desc">Build deep-work habits and reduce digital fatigue</div>
+                  <div class="av-tags"><span class="av-tag avtg">Focus</span><span class="av-tag avts">30d</span></div>
+                </div>
+                <div class="av-right">
+                  <div class="av-days"><div class="av-dv">30</div><div class="av-dl">days</div></div>
+                  <button class="av-join">Join +</button>
+                </div>
+              </div>
+            </div>
+            <div style="height:8px"></div>
+          </div><!-- /p0 -->
+
+          <!-- ══ P1: HUB ══ -->
+          <div class="panel" id="p1">
+            <div class="hub-hero">
+              <div class="hub-img" style="background-image:url('https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=700&q=80&auto=format&fit=crop')"></div>
+              <div class="hub-scrim"></div><div class="hub-glow"></div>
+              <div class="hub-content">
+                <div class="hub-top">
+                  <div>
+                    <div class="hub-ttl">Reset <em>to Rest</em></div>
+                    <div class="hub-meta">Week 3 of 6 · Jan 06 – Feb 16</div>
+                  </div>
+                  <div class="hub-streak"><span class="hstr-n">🔥 14</span><span class="hstr-l">Day Streak</span></div>
+                </div>
+                <div class="hub-pb-wrap">
+                  <div class="hub-pr"><span>Progress</span><strong>52% Complete</strong></div>
+                  <div class="hub-pb"><div class="hub-pbf" id="hpf"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="upnext" onclick="openSub('sub-recovery')">
+              <span class="up-pip"></span>
+              <div class="up-text">
+                <div class="up-label">Up Next · Tonight</div>
+                <div class="up-ttl">🧘 Yoga for Sleep</div>
+                <div class="up-sub">9 PM Wind-Down · 12 min · +10 pts</div>
+              </div>
+              <button class="up-btn">Start →</button>
+            </div>
+
+            <div class="feat-sec">
+              <div class="feat-lbl">Features</div>
+              <div class="fgrid">
+                <div class="fcard" onclick="openSub('sub-mental')">
+                  <div class="fc-top"><span class="fc-ico">🧠</span><span class="fc-badge fbv">Core</span></div>
+                  <div class="fc-name">Mental Wellness</div><div class="fc-sub">Sleep · Mood · Journal</div>
+                  <span class="fc-arr">›</span>
+                </div>
+                <div class="fcard" onclick="openSub('sub-scan')">
+                  <div class="fc-top"><span class="fc-ico">🔬</span><span class="fc-badge fbs">Scan</span></div>
+                  <div class="fc-name">AI Health Scan</div><div class="fc-sub">HRV · Stress · Pulse</div>
+                  <span class="fc-arr">›</span>
+                </div>
+                <div class="fcard" onclick="openSub('sub-webinar')">
+                  <div class="fc-top"><span class="fc-ico">🎙️</span><span class="fc-badge fbg">Live</span></div>
+                  <div class="fc-name">Webinar</div><div class="fc-sub">Dr. Priya Sharma</div>
+                  <span class="fc-arr">›</span>
+                </div>
+                <div class="fcard" onclick="openSub('sub-recovery')">
+                  <div class="fc-top"><span class="fc-ico">🎬</span><span class="fc-badge fbs">Videos</span></div>
+                  <div class="fc-name">Recovery Library</div><div class="fc-sub">Yoga · Stretch</div>
+                  <span class="fc-arr">›</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="moodc">
+              <div class="mood-top"><span class="mood-lbl">Today's Mood</span><span class="mood-hint">Tap to log</span></div>
+              <div class="mrow">
+                <button class="mb" onclick="mood(this)">😴</button>
+                <button class="mb" onclick="mood(this)">😟</button>
+                <button class="mb" onclick="mood(this)">😐</button>
+                <button class="mb" onclick="mood(this)">😊</button>
+                <button class="mb" onclick="mood(this)">🤩</button>
+              </div>
+            </div>
+            <div style="height:8px"></div>
+          </div><!-- /p1 -->
+
+          <!-- ══ P2: RESULTS ══ -->
+          <div class="panel" id="p2">
+            <div class="res-hero">
+              <div class="res-img" style="background-image:url('https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=700&q=80&auto=format&fit=crop')"></div>
+              <div class="res-scrim"></div><div class="res-glow"></div>
+              <div class="res-body">
+                <span class="res-done">✅ Challenge Complete · Day 42</span>
+                <div class="res-foot">
+                  <div>
+                    <div class="res-ttl">Master of <em>Consistency</em></div>
+                    <div class="res-sub">Stress Recovery · Target Reached</div>
+                  </div>
+                  <div class="res-rank-box"><div class="res-rn">#14</div><div class="res-ro">of 450</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pod-sec">
+              <div class="pod-lbl">Challenge Champions</div>
+              <div class="podrow">
+                <div class="pod podg">
+                  <div class="pod-img" style="background-image:url('https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80&auto=format&fit=crop')"><div class="pod-medal">🥇</div></div>
+                  <div class="pod-info"><div class="pod-rnk">1st Place</div><div class="pod-nm">Ananya K.</div><div class="pod-sc">42/42 · +24%</div></div>
+                </div>
+                <div class="pod pods">
+                  <div class="pod-img" style="background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80&auto=format&fit=crop')"><div class="pod-medal">🥈</div></div>
+                  <div class="pod-info"><div class="pod-rnk">2nd Place</div><div class="pod-nm">Rahul M.</div><div class="pod-sc">40/42 · +21%</div></div>
+                </div>
+                <div class="pod podb">
+                  <div class="pod-img" style="background-image:url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80&auto=format&fit=crop')"><div class="pod-medal">🥉</div></div>
+                  <div class="pod-info"><div class="pod-rnk">3rd Place</div><div class="pod-nm">Divya S.</div><div class="pod-sc">39/42 · +19%</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stats-wrap">
+              <div class="stats-card">
+                <div class="sc-done">✅ Your Performance</div>
+                <div class="sc-top">
+                  <div><div class="sc-ttl">Master of <em>Consistency</em></div><div class="sc-sub">Stress Recovery · <span class="sc-hl">Target Reached</span></div></div>
+                  <div class="rkbox"><div style="font-size:5.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t2);margin-bottom:1px">Rank</div><div class="rkn">#14</div><div class="rkof">of 450</div></div>
+                </div>
+                <div class="blbl"><span>Completion</span><strong>100%</strong></div>
+                <div class="btrack"><div class="bfill" style="width:100%"></div></div>
+                <div class="sgrid">
+                  <div class="sgc"><div class="sgv">🔥 38</div><div class="sgl">Final Streak</div></div>
+                  <div class="sgc"><div class="sgv u">↑ 22%</div><div class="sgl">Sleep Quality</div></div>
+                  <div class="sgc"><div class="sgv d">↓ 31%</div><div class="sgl">Stress Score</div></div>
+                  <div class="sgc"><div class="sgv">840</div><div class="sgl">Points Earned</div></div>
+                </div>
+              </div>
+              <div class="cert-row"><div><div class="cert-t">🎓 Certificate Unlocked</div><div class="cert-s">85% daily compliance achieved</div></div><button class="cert-btn">⬇ Download</button></div>
+            </div>
+            <div style="height:8px"></div>
+          </div><!-- /p2 -->
+
+          <!-- ══ SUB: MENTAL ══ -->
+          <div class="sub" id="sub-mental">
+            <div class="bhdr"><button class="bbtn" onclick="closeSub('sub-mental')">←</button><span class="bttl">🧠 Mental Wellness</span><span class="bsub">Core</span></div>
+            <div class="sbody">
+              <div class="mwsec"><div class="mwlbl">Sleep Log</div><div class="mwtile"><div class="mwt-top"><span class="mwt-name">Last Night's Sleep</span><span class="mwt-ico">🌙</span></div><div class="mwt-sub">Tap the duration that best matches.</div><div class="slpgrid"><div class="slpbtn" onclick="selS(this)"><div class="slpv">&lt;5h</div><div class="slpl">Too Short</div></div><div class="slpbtn" onclick="selS(this)"><div class="slpv">5–6h</div><div class="slpl">Light</div></div><div class="slpbtn" onclick="selS(this)"><div class="slpv">6–7h</div><div class="slpl">Good</div></div><div class="slpbtn" onclick="selS(this)"><div class="slpv">7h+</div><div class="slpl">Full</div></div></div></div></div>
+              <div class="mwsec"><div class="mwlbl">Mood Check-in</div><div class="mwtile"><div class="mwt-top"><span class="mwt-name">How are you feeling?</span><span class="mwt-ico">💭</span></div><div class="mrow" style="margin-top:8px"><button class="mb" onclick="mood(this)">😴</button><button class="mb" onclick="mood(this)">😟</button><button class="mb" onclick="mood(this)">😐</button><button class="mb" onclick="mood(this)">😊</button><button class="mb" onclick="mood(this)">🤩</button></div></div></div>
+              <div class="mwsec"><div class="mwlbl">Bedtime To-Do List</div><div class="mwtile"><div class="mwt-top"><span class="mwt-name">Offload your mind</span><span class="mwt-ico">✍️</span></div><div class="mwt-sub">Write tasks & worries to clear your head before sleep.</div><textarea class="jtxt" placeholder="What's on your mind tonight?"></textarea><button class="jbtn">Save & Clear My Mind</button></div></div>
+            </div>
+          </div>
+
+          <!-- ══ SUB: SCAN ══ -->
+          <div class="sub" id="sub-scan">
+            <div class="bhdr"><button class="bbtn" onclick="closeSub('sub-scan')">←</button><span class="bttl">🔬 AI Health Scan</span><span class="bsub">Biometrics</span></div>
+            <div class="sbody">
+              <div class="scanwrap"><div class="ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#8B7FD4"/><stop offset="100%" style="stop-color:#C4BDE8"/></linearGradient></defs><circle class="rbg" cx="60" cy="60" r="55"/><circle class="rfg" id="rfg" cx="60" cy="60" r="55"/></svg><div class="rctr"><div class="rv">72</div><div class="rl2">BPM</div></div></div></div>
+              <div class="smets"><div class="smet"><div class="smv g">62</div><div class="sml">HRV ms</div></div><div class="smet"><div class="smv w">38</div><div class="sml">Stress %</div></div><div class="smet"><div class="smv o">97%</div><div class="sml">SpO₂</div></div></div>
+              <button class="scancta" id="scanBtn" onclick="doScan()">📷 &nbsp;Scan My Health Now</button>
+            </div>
+          </div>
+
+          <!-- ══ SUB: WEBINAR ══ -->
+          <div class="sub" id="sub-webinar">
+            <div class="bhdr"><button class="bbtn" onclick="closeSub('sub-webinar')">←</button><span class="bttl">🎙️ Live Webinar</span><span class="bsub">Week 3</span></div>
+            <div class="sbody">
+              <div class="wbn-hero"><div class="wbn-bg"><div class="wbn-lv"><div class="wbn-dot"></div>LIVE NOW</div><div class="wbn-ico">🧑‍⚕️</div></div><div class="wbn-body"><div class="wbn-name">Dr. Priya Sharma</div><div class="wbn-role">Psychiatrist · Sleep & Stress Recovery</div><div class="wbn-tags"><span class="wbn-tag">Week 3 · Midpoint</span><span class="wbn-tag">45 min</span><span class="wbn-tag">Q&A Open</span></div><button class="wbn-join">Join Live Session →</button><div class="wbn-ql">Ask a question</div><div class="wbn-qa"><input type="text" placeholder="What's keeping you up at night?"/><button class="wbn-send">Send</button></div></div></div>
+            </div>
+          </div>
+
+          <!-- ══ SUB: RECOVERY ══ -->
+          <div class="sub" id="sub-recovery">
+            <div class="bhdr"><button class="bbtn" onclick="closeSub('sub-recovery')">←</button><span class="bttl">🎬 Recovery Library</span><span class="bsub">Legacy</span></div>
+            <div class="sbody">
+              <div class="rl-cat"><div class="rl-lbl">Yoga for Sleep</div><div class="rl-scroll">
+                <div class="rl-card"><div class="rl-thumb" style="background-image:url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=300&q=80&auto=format&fit=crop')"><div class="rl-pts">+10 pts</div></div><div class="rl-body"><div class="rl-title">9 PM Wind-Down</div><div class="rl-dur">12 min · Tonight</div></div></div>
+                <div class="rl-card"><div class="rl-thumb" style="background-image:url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=300&q=80&auto=format&fit=crop')"><div class="rl-pts">+10 pts</div></div><div class="rl-body"><div class="rl-title">Deep Rest Flow</div><div class="rl-dur">18 min · Relax</div></div></div>
+                <div class="rl-card"><div class="rl-thumb" style="background-image:url('https://images.unsplash.com/photo-1593811167562-9cef47bfc4a7?w=300&q=80&auto=format&fit=crop')"><div class="rl-pts">+10 pts</div></div><div class="rl-body"><div class="rl-title">Body Scan Reset</div><div class="rl-dur">10 min · Guided</div></div></div>
+              </div></div>
+              <div class="rl-cat"><div class="rl-lbl">Stretch & Recover</div><div class="rl-scroll">
+                <div class="rl-card"><div class="rl-thumb" style="background-image:url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300&q=80&auto=format&fit=crop')"><div class="rl-pts">+10 pts</div></div><div class="rl-body"><div class="rl-title">Morning Activate</div><div class="rl-dur">8 min · Energise</div></div></div>
+                <div class="rl-card"><div class="rl-thumb" style="background-image:url('https://images.unsplash.com/photo-1518611012118-696072aa579a?w=300&q=80&auto=format&fit=crop')"><div class="rl-pts">+10 pts</div></div><div class="rl-body"><div class="rl-title">Desk Detox</div><div class="rl-dur">15 min · Posture</div></div></div>
+              </div></div>
+              <div class="rl-cat"><div class="rl-lbl">Breathwork</div><div class="rl-scroll">
+                <div class="rl-card"><div class="rl-thumb" style="background-image:url('https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=300&q=80&auto=format&fit=crop')"><div class="rl-pts">+10 pts</div></div><div class="rl-body"><div class="rl-title">4-7-8 Technique</div><div class="rl-dur">5 min · Sleep Prep</div></div></div>
+                <div class="rl-card"><div class="rl-thumb" style="background-image:url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=300&q=80&auto=format&fit=crop')"><div class="rl-pts">+10 pts</div></div><div class="rl-body"><div class="rl-title">Box Breathing</div><div class="rl-dur">7 min · Calm</div></div></div>
+              </div></div>
+            </div>
+          </div>
+
+        </div><!-- /screens -->
+
+        <nav class="bnav">
+          <button class="ni on" id="nb0" onclick="navTo(0)"><span class="nii">🎯</span><span class="nil">Challenges</span><span class="ni-pip"></span></button>
+          <button class="ni" id="nb1" onclick="navTo(1)"><span class="nii">⚡</span><span class="nil">Hub</span><span class="ni-pip"></span></button>
+          <button class="ni" id="nb2" onclick="navTo(2)"><span class="nii">🏆</span><span class="nil">Results</span><span class="ni-pip"></span></button>
+        </nav>
+
+      </div>
+    </div>
+    <div class="hbar"></div>
+  </div>
+</div>
+</div>
+
+<script>
+function navTo(n){
+  [0,1,2].forEach(i=>{document.getElementById('p'+i).classList.toggle('active',i===n);document.getElementById('nb'+i).classList.toggle('on',i===n)});
+  document.querySelectorAll('.sub').forEach(s=>s.classList.remove('open'));
+  if(n===1)setTimeout(()=>{const p=document.getElementById('hpf');if(p)p.style.width='52%'},200);
+}
+function openSub(id){
+  document.getElementById(id)?.classList.add('open');
+  if(id==='sub-scan')setTimeout(()=>{const r=document.getElementById('rfg');if(r)r.style.strokeDashoffset=345-345*.72},280);
+}
+function closeSub(id){document.getElementById(id)?.classList.remove('open')}
+function mood(b){b.closest('.mrow').querySelectorAll('.mb').forEach(x=>x.classList.remove('s'));b.classList.add('s')}
+function selS(b){b.closest('.slpgrid').querySelectorAll('.slpbtn').forEach(x=>x.classList.remove('s'));b.classList.add('s')}
+function doScan(){
+  const btn=document.getElementById('scanBtn');
+  btn.textContent='⏳  Scanning biometrics…';btn.style.opacity='.5';
+  setTimeout(()=>{btn.textContent='✅  Scan Complete — Results Updated';btn.style.background='linear-gradient(135deg,#4E9E8A,#4A90A4)';btn.style.opacity='1'},2200);
+}
+window.addEventListener('load',()=>setTimeout(()=>{
+  [['p1pb','52%'],['p2pb','38%'],['p3pb','100%']].forEach(([id,w])=>{const el=document.getElementById(id);if(el)el.style.width=w});
+},700));
+</script>
+</body>
+</html>

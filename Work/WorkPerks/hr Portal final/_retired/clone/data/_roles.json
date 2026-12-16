@@ -1,0 +1,25 @@
+{
+  "hr_owner": [
+    "reward.grant",
+    "reward.approve",
+    "hr.config.read",
+    "hr.config.write",
+    "people.read",
+    "reports.read",
+    "access.grant"
+  ],
+  "hr_admin": [
+    "reward.grant",
+    "reward.approve",
+    "hr.config.read",
+    "hr.config.write",
+    "people.read",
+    "reports.read"
+  ],
+  "manager": [
+    "reward.grant",
+    "people.read",
+    "reports.read"
+  ],
+  "none": []
+}

@@ -1,0 +1,64 @@
+/* ===================================================================================================
+   v74 · motion and interaction only. Nothing here changes layout, colour or type at rest: every rule is a
+   reveal state, a transition, or the fixed reading ruler. Rauno for motion grammar, Genie for the ink reveal.
+   =================================================================================================== */
+:root { --v-e: cubic-bezier(.22, 1, .36, 1); }
+
+/* headlines rise line by line out of a mask */
+html.anim .v-split .v-w { display: inline-block; overflow: clip; vertical-align: baseline; padding-bottom: .12em; margin-bottom: -.12em; }
+html.anim .v-split .v-w > span { display: inline-block; translate: 0 112%; transition: translate .85s var(--v-e); transition-delay: calc(var(--l, 0) * 85ms); }
+html.anim .v-split.v-go .v-w > span { translate: none; }
+
+/* section numbers roll up */
+html.anim .x-rail .x-rn .v-roll { display: inline-block; overflow: clip; vertical-align: top; }
+html.anim .x-rail .x-rn .v-roll > span { display: inline-block; translate: 0 105%; transition: translate .9s var(--v-e); }
+html.anim .x-rail .x-rn.v-go .v-roll > span { translate: none; }
+
+/* ink: words darken as the statement crosses the viewport */
+html.anim .v-inking .v-iw { color: rgba(21, 61, 61, .3); transition: color .35s ease-out; }
+html.anim .v-inking .v-iw.on { color: inherit; }
+html.anim .x-band .v-inking .v-iw { color: rgba(255, 255, 255, .35); }
+html.anim .x-band .v-inking .v-iw.on { color: inherit; }
+
+/* screenshots open from a clipped frame */
+html.anim .v-clip { clip-path: inset(7% 5% 7% 5% round 24px); transition: clip-path 1.15s var(--v-e); }
+html.anim .v-clip.v-in { clip-path: inset(0 0 0 0 round 0); }
+html.anim .v-clip.v-done { clip-path: none; transition: none; }
+
+/* hero stats: the existing dividers draw in */
+@media (min-width: 901px) {
+  html.anim .v-hs .x-hs-clients, html.anim .v-hs .x-hs-c + .x-hs-c { position: relative; border-left-color: transparent; }
+  html.anim .v-hs .x-hs-clients::before, html.anim .v-hs .x-hs-c + .x-hs-c::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 1px; background: var(--hair); transform: scaleY(0); transform-origin: 50% 0; transition: transform 1s var(--v-e) .15s; }
+  html.anim .v-hs .x-hs-c + .x-hs-c::before { transition-delay: .45s; }
+  html.anim .v-hs.v-on .x-hs-clients::before, html.anim .v-hs.v-on .x-hs-c + .x-hs-c::before { transform: none; }
+}
+
+/* reading ruler (desktop, fixed overlay): ticks per part, a marker that travels, names on hover */
+.v-ruler { display: none; }
+@media (min-width: 1280px) and (min-height: 620px) {
+  .v-ruler { --p: 0; display: block; position: fixed; z-index: 40; left: 18px; top: 50%; width: 30px; height: min(54vh, 460px); translate: 0 -50%; opacity: 0; pointer-events: none; transition: opacity .45s var(--v-e); color: var(--teal); }
+  .v-ruler.v-show { opacity: 1; pointer-events: auto; }
+  .v-ruler ol { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+  .v-ruler li { position: absolute; left: 0; top: calc(var(--y, 0) * 100%); }
+  .v-ruler a { position: relative; display: block; width: 26px; height: 12px; margin-top: -6px; color: inherit; text-decoration: none; border-radius: 3px; }
+  .v-ruler a::before { content: ""; position: absolute; left: 0; top: 5.5px; width: 18px; height: 1px; background: currentColor; opacity: .3; transform: scaleX(.39); transform-origin: 0 50%; transition: transform .3s var(--v-e), opacity .3s; }
+  .v-ruler .v-maj a::before { transform: scaleX(.72); opacity: .55; }
+  .v-ruler li.on a::before { opacity: .9; }
+  .v-ruler a:hover::before, .v-ruler a:focus-visible::before { transform: none; opacity: 1; }
+  .v-ruler a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  .v-ruler a span { position: absolute; left: 28px; top: 50%; translate: -4px -50%; padding: 5px 9px; border-radius: 999px; background: var(--teal); color: #fff; font: 500 12px/1 var(--sans); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s, translate .25s var(--v-e); }
+  .v-ruler a:hover span, .v-ruler a:focus-visible span { opacity: 1; translate: 0 -50%; }
+  .v-mk { position: absolute; left: -3px; top: calc(var(--p) * 100%); width: 22px; height: 2px; margin-top: -1px; border-radius: 2px; background: var(--green); }
+  .v-lab { position: absolute; left: 28px; top: calc(var(--p) * 100%); translate: 0 -50%; font: 600 11px/1 var(--sans); letter-spacing: .06em; color: var(--green); font-variant-numeric: tabular-nums; transition: opacity .2s; }
+  .v-ruler:hover .v-lab, .v-ruler:focus-within .v-lab { opacity: 0; }
+  .v-ruler.v-dk { color: #fff; } .v-ruler.v-dk .v-mk { background: var(--mint); } .v-ruler.v-dk .v-lab { color: var(--mint); }
+  .v-ruler.v-dk a span { background: #fff; color: var(--teal); }
+}
+
+/* reduced motion: everything in place, nothing moves */
+@media (prefers-reduced-motion: reduce) {
+  .v-split .v-w > span, .x-rail .x-rn .v-roll > span { translate: none !important; transition: none !important; }
+  .v-inking .v-iw { color: inherit !important; }
+  .v-clip { clip-path: none !important; }
+  .v-ruler, .v-ruler * { transition: none !important; }
+}

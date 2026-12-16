@@ -1,0 +1,5 @@
+employee_id,employee_name,work_email,department,band,manager_email,date_of_joining,employment_status,location
+NC-1,Asha Rao,asha.rao@bfhl.in,Finance,L3,,2022-01-10,active,Pune
+NC-2,Vivek Jain,vivek.jain@bfhl.in,Finance,L2,asha.rao@bfhl.in,2023-03-01,active,Pune
+NC-3,Meena Iyer,meena.iyer@bfhl.in,Marketing,L2,asha.rao@bfhl.in,2024-06-15,active,Mumbai
+NC-4,Rohit Das,rohit.das@bfhl.in,Engineering,A1,,2025-02-01,active,Bengaluru

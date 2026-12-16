@@ -1,0 +1,56 @@
+:root {
+  /* Sarvam.ai Inspired Palette */
+  --sarvam-primary: #4338ca;
+  /* Indigo 700 */
+  --sarvam-secondary: #7c3aed;
+  /* Violet 600 */
+  --sarvam-accent: #f59e0b;
+  /* Amber 500 */
+  --sarvam-surface: #ffffff;
+  --sarvam-text-main: #0f172a;
+  /* Slate 900 */
+  --sarvam-text-muted: #64748b;
+  /* Slate 500 */
+
+  /* Gradients */
+  --gradient-sarvam-main: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 50%, #fff7ed 100%);
+  --gradient-sarvam-glow: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
+  --gradient-text-clip: linear-gradient(90deg, #4f46e5, #9333ea);
+
+  /* Shadows & Glows */
+  --shadow-inner-glow: inset 0 0 8px rgba(255, 255, 255, 0.6), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-float: 0 8px 12px -4px rgba(0, 0, 0, 0.06), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+
+  /* Animations */
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body {
+  background: var(--gradient-sarvam-main);
+  background-attachment: fixed;
+  /* Parallax-like feel */
+  color: var(--sarvam-text-main);
+}
+
+.sarvam-btn-primary {
+  background: white;
+  color: var(--sarvam-primary);
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  box-shadow: var(--shadow-inner-glow);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.sarvam-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px -2px rgba(0, 0, 0, 0.08), inset 0 0 8px rgba(255, 255, 255, 0.7);
+}
+
+.text-gradient {
+  background: var(--gradient-text-clip);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

@@ -1,0 +1,167 @@
+[
+  {
+    "id": "f0b6f840-95e2-4cc1-9c0c-962232f04c32",
+    "supplier_id": "00000000-0000-4000-8000-000000000006",
+    "author_name": "Sanya Kapoor",
+    "author_initials": "SK",
+    "action": "Site visit completed",
+    "detail": "Confirmed boutique standard.",
+    "is_quote": false,
+    "is_system": false,
+    "created_at": "2026-07-25T05:30:40.251+00:00"
+  },
+  {
+    "id": "aeca607e-362a-451d-9f0d-bb967705daa7",
+    "supplier_id": "00000000-0000-4000-8000-000000000001",
+    "author_name": "System",
+    "author_initials": "S",
+    "action": "Record submitted",
+    "detail": "Gym completed all six onboarding steps",
+    "is_quote": false,
+    "is_system": false,
+    "created_at": "2026-07-26T05:50:40.251+00:00"
+  },
+  {
+    "id": "756164a4-eda3-4315-ba82-88457d0473eb",
+    "supplier_id": "00000000-0000-4000-8000-000000000001",
+    "author_name": "Verification Engine",
+    "author_initials": "SYS",
+    "action": "Verification passed automatically",
+    "detail": "PAN, GSTIN and bank account all confirmed",
+    "is_quote": false,
+    "is_system": true,
+    "created_at": "2026-07-26T05:54:40.251+00:00"
+  },
+  {
+    "id": "723c0707-60b4-450b-a08a-424150f3789a",
+    "supplier_id": "00000000-0000-4000-8000-000000000004",
+    "author_name": "Arjun M",
+    "author_initials": "AM",
+    "action": "Site visit completed",
+    "detail": "Facility verified as top grade. Ready for rate negotiation.",
+    "is_quote": false,
+    "is_system": false,
+    "created_at": "2026-07-26T10:45:40.251+00:00"
+  },
+  {
+    "id": "0e8912ac-dff7-4693-8fca-c4c3f1fc154f",
+    "supplier_id": "00000000-0000-4000-8000-000000000007",
+    "author_name": "Arjun M",
+    "author_initials": "AM",
+    "action": "Document review initiated",
+    "detail": "Reviewing insurance endorsement for 24h operational coverage.",
+    "is_quote": false,
+    "is_system": false,
+    "created_at": "2026-07-27T08:30:40.251+00:00"
+  },
+  {
+    "id": "5465a9f6-64d2-4015-be5b-0244e0182c13",
+    "supplier_id": "00000000-0000-4000-8000-000000000001",
+    "author_name": "Sanya Kapoor",
+    "author_initials": "SK",
+    "action": "Started document review",
+    "detail": "3 of 4 documents verified",
+    "is_quote": false,
+    "is_system": false,
+    "created_at": "2026-07-27T09:40:40.251+00:00"
+  },
+  {
+    "id": "1df870f4-1542-43fc-8a7f-ed88b50f942f",
+    "supplier_id": "00000000-0000-4000-8000-000000000001",
+    "author_name": "Sanya Kapoor",
+    "author_initials": "SK",
+    "action": "Note added",
+    "detail": "Insurance certificate looks valid, confirming wording with legal before sign-off. Trade licence still pending from the gym — chased on WhatsApp.",
+    "is_quote": true,
+    "is_system": false,
+    "created_at": "2026-07-27T09:44:40.251+00:00"
+  },
+  {
+    "id": "9f07165f-3f25-4b9a-923d-330c8336ea27",
+    "supplier_id": "00000000-0000-4000-8000-000000000003",
+    "author_name": "Sanya Kapoor",
+    "author_initials": "SK",
+    "action": "Flagged missing document",
+    "detail": "Shop & Establishment licence missing from initial upload.",
+    "is_quote": false,
+    "is_system": false,
+    "created_at": "2026-07-27T11:30:40.251+00:00"
+  },
+  {
+    "id": "86913ba6-19fb-4edb-b04c-ebca36cb4575",
+    "supplier_id": "00000000-0000-4000-8000-000000000008",
+    "author_name": "System",
+    "author_initials": "S",
+    "action": "Record submitted",
+    "detail": "Pending assignment to category manager.",
+    "is_quote": false,
+    "is_system": false,
+    "created_at": "2026-07-28T09:15:40.251+00:00"
+  },
+  {
+    "id": "f34541ad-df9f-4e14-8a72-ca94ceafcf36",
+    "supplier_id": "00000000-0000-4000-8000-000000000005",
+    "author_name": "System",
+    "author_initials": "S",
+    "action": "Record submitted",
+    "detail": "Initial registration received.",
+    "is_quote": false,
+    "is_system": false,
+    "created_at": "2026-07-28T10:00:40.251+00:00"
+  },
+  {
+    "id": "dbd9ebac-7ea0-41cb-8284-cc64eebe07d2",
+    "supplier_id": "00000000-0000-4000-8000-000000000002",
+    "author_name": "System",
+    "author_initials": "S",
+    "action": "Record submitted",
+    "detail": "Application received via self-serve portal",
+    "is_quote": false,
+    "is_system": false,
+    "created_at": "2026-07-28T11:00:40.251+00:00"
+  },
+  {
+    "id": "6100a1c9-efe7-49b3-a613-a44a02914053",
+    "supplier_id": "00000000-0000-4000-8000-00000000000e",
+    "author_name": "Sanya Kapoor",
+    "author_initials": "SK",
+    "action": "Compliance reminder sent",
+    "detail": "Reminder dispatched for Fire NOC.",
+    "is_quote": false,
+    "is_system": false,
+    "created_at": "2026-07-29T11:20:46.333+00:00"
+  },
+  {
+    "id": "0c51029d-ef0b-41e6-89c1-23a4006c705e",
+    "supplier_id": "00000000-0000-4000-8000-000000000006",
+    "author_name": "Sanya Kapoor",
+    "author_initials": "SK",
+    "action": "Commercial terms sent",
+    "detail": "Tiered rate card shared with partner for signature",
+    "is_quote": false,
+    "is_system": false,
+    "created_at": "2026-07-29T11:40:13.834903+00:00"
+  },
+  {
+    "id": "20466909-ed89-47b2-8585-d401fbb9d572",
+    "supplier_id": "00000000-0000-4000-8000-000000000009",
+    "author_name": "Partner",
+    "author_initials": "PT",
+    "action": "Session listing added",
+    "detail": "Power Yoga",
+    "is_quote": false,
+    "is_system": false,
+    "created_at": "2026-07-30T04:23:47.830051+00:00"
+  },
+  {
+    "id": "266896f8-0ba8-4a1f-9100-6e1924f02fea",
+    "supplier_id": "00000000-0000-4000-8000-00000000000c",
+    "author_name": "Sanya Kapoor",
+    "author_initials": "SK",
+    "action": "Compliance reminder sent",
+    "detail": "Reminder dispatched for Public liability insurance.",
+    "is_quote": false,
+    "is_system": false,
+    "created_at": "2026-07-30T04:28:49.738804+00:00"
+  }
+]

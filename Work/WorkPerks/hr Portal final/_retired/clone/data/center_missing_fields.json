@@ -1,0 +1,4430 @@
+[
+  {
+    "center_id": "SEED-C-GYM-07",
+    "center_name": "Clan fitness club | Best gym in Baner, Pune",
+    "provider_id": "SEED-GYM-07",
+    "kind": "gym",
+    "field_key": "floor_area",
+    "label": "Floor area",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-07",
+    "center_name": "Toddlers Nursery | Inclusive Preschool | NIBM Kondhwa",
+    "provider_id": "SEED-DAYCARE-07",
+    "kind": "daycare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-THOMASCOOKINDI-MUMB",
+    "center_name": "Thomas Cook India Mumbai",
+    "provider_id": "PRV-THOMASCOOKINDI",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-BOAT-BANG",
+    "center_name": "boAt Bangalore",
+    "provider_id": "PRV-BOAT",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-PHARMEASY-BANG",
+    "center_name": "PharmEasy Bangalore",
+    "provider_id": "PRV-PHARMEASY",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-MAGICBRICKS-PUNE",
+    "center_name": "MagicBricks Pune",
+    "provider_id": "PRV-MAGICBRICKS",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-02",
+    "center_name": "Kangaroo Kids International Preschool in Kokane Chowk - Pimple Saudagar, Pune",
+    "provider_id": "SEED-DAYCARE-02",
+    "kind": "daycare",
+    "field_key": "staff_ratio",
+    "label": "Staff to child ratio",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-01",
+    "center_name": "Apollo Clinic - Viman Nagar, Pune",
+    "provider_id": "SEED-CLINIC-01",
+    "kind": "clinic",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-LAB-06",
+    "center_name": "Diagnopein Diagnostic Center - Viman Nagar",
+    "provider_id": "SEED-LAB-06",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-01",
+    "center_name": "Om Sai Packers And Movers",
+    "provider_id": "SEED-MOVER-01",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-ANVAYAA-MUMB",
+    "center_name": "Anvayaa Mumbai",
+    "provider_id": "PRV-ANVAYAA",
+    "kind": "eldercare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-SANTAFE-BLR",
+    "center_name": "Santa Fe Relocation Bangalore",
+    "provider_id": "PRV-SANTAFEREL",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-EMERITUS-PUNE",
+    "center_name": "Emeritus Pune",
+    "provider_id": "PRV-EMERITUS",
+    "kind": "campus",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-MUSCLEBLAZE-BANG",
+    "center_name": "MuscleBlaze Bangalore",
+    "provider_id": "PRV-MUSCLEBLAZE",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-05",
+    "center_name": "Little Millennium Preschool - Wagheshwar, Pune",
+    "provider_id": "SEED-DAYCARE-05",
+    "kind": "daycare",
+    "field_key": "first_aid_certified",
+    "label": "First-aid certified staff on site",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-05",
+    "center_name": "Indian fitness club pimple Saudagar",
+    "provider_id": "SEED-STUDIO-05",
+    "kind": "studio",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-NOBROKER-PUNE",
+    "center_name": "NoBroker Pune",
+    "provider_id": "PRV-NOBROKER",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-06",
+    "center_name": "The Art of Living",
+    "provider_id": "SEED-GYM-06",
+    "kind": "gym",
+    "field_key": "showers",
+    "label": "Showers & changing rooms",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-KITESSENIORCAR-BANG",
+    "center_name": "KITES Senior Care Bangalore",
+    "provider_id": "PRV-KITESSENIORCAR",
+    "kind": "eldercare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-DRSTORE-BANG",
+    "center_name": "Dr Store Bangalore",
+    "provider_id": "PRV-DRSTORE",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-06",
+    "center_name": "Kidzee Preschool - Hinjawadi Phase 1",
+    "provider_id": "SEED-DAYCARE-06",
+    "kind": "daycare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-OPTIMUMNUTRITI-MUMB",
+    "center_name": "Optimum Nutrition India Mumbai",
+    "provider_id": "PRV-OPTIMUMNUTRITI",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-EMERITUS-BANG",
+    "center_name": "Emeritus Bangalore",
+    "provider_id": "PRV-EMERITUS",
+    "kind": "campus",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-OYO-PUNE",
+    "center_name": "OYO Pune",
+    "provider_id": "PRV-OYO",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-08",
+    "center_name": "Foundree Preschool & Daycare - Pimple Saudagar, Pune",
+    "provider_id": "SEED-DAYCARE-08",
+    "kind": "daycare",
+    "field_key": "nap_facility",
+    "label": "Nap / sleep room",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-05",
+    "center_name": "ADO LOGISTICS PACKERS & MOVERS",
+    "provider_id": "SEED-MOVER-05",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-CITYFURNISH-MUMB",
+    "center_name": "CityFurnish Mumbai",
+    "provider_id": "PRV-CITYFURNISH",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-IRCTC-MUMB",
+    "center_name": "IRCTC Mumbai",
+    "provider_id": "PRV-IRCTC",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FITPASS-BANG",
+    "center_name": "FITPASS Bangalore",
+    "provider_id": "PRV-FITPASS",
+    "kind": "gym",
+    "field_key": "trainer_count",
+    "label": "Certified trainers on staff",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FITNESSFIRSTIN-BANG",
+    "center_name": "Fitness First India Bangalore",
+    "provider_id": "PRV-FITNESSFIRSTIN",
+    "kind": "gym",
+    "field_key": "floor_area",
+    "label": "Floor area",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FOOTPRINTSCHIL-PUNE",
+    "center_name": "Footprints Childcare Pune",
+    "provider_id": "PRV-FOOTPRINTSCHIL",
+    "kind": "daycare",
+    "field_key": "nap_facility",
+    "label": "Nap / sleep room",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-TREEBO-MUMB",
+    "center_name": "Treebo Mumbai",
+    "provider_id": "PRV-TREEBO",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-08",
+    "center_name": "ABS FITNESS - MAGARPATTA CITY. GYM. PUNE",
+    "provider_id": "SEED-GYM-08",
+    "kind": "gym",
+    "field_key": "floor_area",
+    "label": "Floor area",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-08",
+    "center_name": "Foundree Preschool & Daycare - Pimple Saudagar, Pune",
+    "provider_id": "SEED-DAYCARE-08",
+    "kind": "daycare",
+    "field_key": "age_to_months",
+    "label": "Maximum age accepted",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-KLAY-PUNE",
+    "center_name": "KLAY Pune",
+    "provider_id": "PRV-KLAY",
+    "kind": "daycare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-03",
+    "center_name": "Jumpstart Preschool - Baner",
+    "provider_id": "SEED-DAYCARE-03",
+    "kind": "daycare",
+    "field_key": "meals_included",
+    "label": "Meals provided",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-04",
+    "center_name": "Jumpstart Preschool - Magarpatta",
+    "provider_id": "SEED-DAYCARE-04",
+    "kind": "daycare",
+    "field_key": "first_aid_certified",
+    "label": "First-aid certified staff on site",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-01",
+    "center_name": "Petals Kids Preschool & DayCare Balewadi",
+    "provider_id": "SEED-DAYCARE-01",
+    "kind": "daycare",
+    "field_key": "meals_included",
+    "label": "Meals provided",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-PROEVES-PUNE",
+    "center_name": "ProEves Pune",
+    "provider_id": "PRV-PROEVES",
+    "kind": "daycare",
+    "field_key": "nap_facility",
+    "label": "Nap / sleep room",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-HEALTHKART-BANG",
+    "center_name": "HealthKart Bangalore",
+    "provider_id": "PRV-HEALTHKART",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-08",
+    "center_name": "Foundree Preschool & Daycare - Pimple Saudagar, Pune",
+    "provider_id": "SEED-DAYCARE-08",
+    "kind": "daycare",
+    "field_key": "age_from_months",
+    "label": "Minimum age accepted",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-CULTFIT-MUMB",
+    "center_name": "cult.fit Mumbai",
+    "provider_id": "PRV-CULT",
+    "kind": "gym",
+    "field_key": "trainer_count",
+    "label": "Certified trainers on staff",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-06",
+    "center_name": "The Art of Living",
+    "provider_id": "SEED-GYM-06",
+    "kind": "gym",
+    "field_key": "trainer_count",
+    "label": "Certified trainers on staff",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-WANDERON-MUMB",
+    "center_name": "WanderOn Mumbai",
+    "provider_id": "PRV-WANDERON",
+    "kind": "venue",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-KITESSENIORCAR-MUMB",
+    "center_name": "KITES Senior Care Mumbai",
+    "provider_id": "PRV-KITESSENIORCAR",
+    "kind": "eldercare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-BIGSMALL-MUMB",
+    "center_name": "Bigsmall Mumbai",
+    "provider_id": "PRV-BIGSMALL",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-08",
+    "center_name": "Foundree Preschool & Daycare - Pimple Saudagar, Pune",
+    "provider_id": "SEED-DAYCARE-08",
+    "kind": "daycare",
+    "field_key": "staff_ratio",
+    "label": "Staff to child ratio",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-RETAIL-03",
+    "center_name": "MedPlus Shastrinagar",
+    "provider_id": "SEED-RETAIL-03",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-TALENTEDGE-MUMB",
+    "center_name": "Talentedge Mumbai",
+    "provider_id": "PRV-TALENTEDGE",
+    "kind": "campus",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-01",
+    "center_name": "NanaShree Fitness Club",
+    "provider_id": "SEED-STUDIO-01",
+    "kind": "studio",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-NUTRIWORLD-PUNE",
+    "center_name": "Nutriworld Pune",
+    "provider_id": "PRV-NUTRIWORLD",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-RENTOMOJO-BANG",
+    "center_name": "Rentomojo Bangalore",
+    "provider_id": "PRV-RENTOMOJO",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-UPGRAD-BANG",
+    "center_name": "upGrad Bangalore",
+    "provider_id": "PRV-UPGRAD",
+    "kind": "campus",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-04",
+    "center_name": "Jumpstart Preschool - Magarpatta",
+    "provider_id": "SEED-DAYCARE-04",
+    "kind": "daycare",
+    "field_key": "license_number",
+    "label": "Childcare licence number",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-WANDERON-BANG",
+    "center_name": "WanderOn Bangalore",
+    "provider_id": "PRV-WANDERON",
+    "kind": "venue",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-PORTER-PUNE",
+    "center_name": "Porter Pune",
+    "provider_id": "PRV-PORTER",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-ITILITE-PUNE",
+    "center_name": "ITILITE Pune",
+    "provider_id": "PRV-ITILITE",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-08",
+    "center_name": "AR 32 Signature Smiles Executive Poly Dental Care Centre ( Dentist in Kharadi ) - HQ - Branch 3",
+    "provider_id": "SEED-CLINIC-08",
+    "kind": "clinic",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-FABHOTELS-PUNE",
+    "center_name": "FabHotels Pune",
+    "provider_id": "PRV-FABHOTELS",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-04",
+    "center_name": "Jumpstart Preschool - Magarpatta",
+    "provider_id": "SEED-DAYCARE-04",
+    "kind": "daycare",
+    "field_key": "cctv_access",
+    "label": "Live CCTV for parents",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-01",
+    "center_name": "Om Sai Packers And Movers",
+    "provider_id": "SEED-MOVER-01",
+    "kind": "mover",
+    "field_key": "fleet_size",
+    "label": "Trucks in fleet",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-MOVER-05",
+    "center_name": "ADO LOGISTICS PACKERS & MOVERS",
+    "provider_id": "SEED-MOVER-05",
+    "kind": "mover",
+    "field_key": "packing_material",
+    "label": "Packing material included",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-GYM-04",
+    "center_name": "The Ladies Club",
+    "provider_id": "SEED-GYM-04",
+    "kind": "gym",
+    "field_key": "activities",
+    "label": "Activities offered",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-PORTEAMEDICAL-BANG",
+    "center_name": "Portea Medical Bangalore",
+    "provider_id": "PRV-PORTEAMEDICAL",
+    "kind": "eldercare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-TATA1MG-MUMB",
+    "center_name": "Tata 1mg Mumbai",
+    "provider_id": "PRV-TATA1MG",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-08",
+    "center_name": "Katha Studio | Evolv Fitness | Zumba | Dance | Strength | Nutrition",
+    "provider_id": "SEED-STUDIO-08",
+    "kind": "studio",
+    "field_key": "activities",
+    "label": "Activities offered",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-GYM-07",
+    "center_name": "Clan fitness club | Best gym in Baner, Pune",
+    "provider_id": "SEED-GYM-07",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FABHOTELS-MUMB",
+    "center_name": "FabHotels Mumbai",
+    "provider_id": "PRV-FABHOTELS",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-04",
+    "center_name": "The Ladies Club",
+    "provider_id": "SEED-GYM-04",
+    "kind": "gym",
+    "field_key": "equipment",
+    "label": "Equipment available",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-05",
+    "center_name": "Indian Nursing Bureau & Home Healthcare Services | Elderly Care Services In Pune | Patient Caretaker Services In Pune",
+    "provider_id": "SEED-ELDERCARE-05",
+    "kind": "eldercare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-RENTOMOJO-MUMB",
+    "center_name": "Rentomojo Mumbai",
+    "provider_id": "PRV-RENTOMOJO",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-01",
+    "center_name": "Decathlon Sports - SGS Mall, Camp Pune",
+    "provider_id": "SEED-GYM-01",
+    "kind": "gym",
+    "field_key": "trainer_count",
+    "label": "Certified trainers on staff",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-EASEMYTRIP-PUNE",
+    "center_name": "EaseMyTrip Pune",
+    "provider_id": "PRV-EASEMYTRIP",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-KINDLE-MUMB",
+    "center_name": "Kindle Mumbai",
+    "provider_id": "PRV-KINDLE",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-07",
+    "center_name": "Naina Yoga - Best Online Yoga Trainer Pune, Teacher, Classes, Yoga Instructor, Corporate Yoga, Health & Nutrition Trainer",
+    "provider_id": "SEED-STUDIO-07",
+    "kind": "studio",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-PHARMEASY-PUNE",
+    "center_name": "PharmEasy Pune",
+    "provider_id": "PRV-PHARMEASY",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-LAB-06",
+    "center_name": "Diagnopein Diagnostic Center - Viman Nagar",
+    "provider_id": "SEED-LAB-06",
+    "kind": "lab",
+    "field_key": "home_collection",
+    "label": "Home sample collection",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-AUDIBLE-PUNE",
+    "center_name": "Audible Pune",
+    "provider_id": "PRV-AUDIBLE",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-01",
+    "center_name": "Om Sai Packers And Movers",
+    "provider_id": "SEED-MOVER-01",
+    "kind": "mover",
+    "field_key": "packing_material",
+    "label": "Packing material included",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-MAGICBRICKS-MUMB",
+    "center_name": "MagicBricks Mumbai",
+    "provider_id": "PRV-MAGICBRICKS",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FABRENTO-MUMB",
+    "center_name": "Fabrento Mumbai",
+    "provider_id": "PRV-FABRENTO",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-ALLIEDLEMUIR-BANG",
+    "center_name": "Allied Lemuir Bangalore",
+    "provider_id": "PRV-ALLIEDLEMUIR",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-06",
+    "center_name": "Hatha Yoga Institute",
+    "provider_id": "SEED-STUDIO-06",
+    "kind": "studio",
+    "field_key": "activities",
+    "label": "Activities offered",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-04",
+    "center_name": "Sampurna Swasthya Yog Kendra - Best Yoga Classes in PCMC",
+    "provider_id": "SEED-STUDIO-04",
+    "kind": "studio",
+    "field_key": "activities",
+    "label": "Activities offered",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-CROMA-PUNE",
+    "center_name": "Croma Pune",
+    "provider_id": "PRV-CROMA",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-MAKEMYTRIPMYBI-PUNE",
+    "center_name": "MakeMyTrip myBiz Pune",
+    "provider_id": "PRV-MAKEMYTRIPMYBI",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-02",
+    "center_name": "Kangaroo Kids International Preschool in Kokane Chowk - Pimple Saudagar, Pune",
+    "provider_id": "SEED-DAYCARE-02",
+    "kind": "daycare",
+    "field_key": "age_to_months",
+    "label": "Maximum age accepted",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-MOVER-05",
+    "center_name": "ADO LOGISTICS PACKERS & MOVERS",
+    "provider_id": "SEED-MOVER-05",
+    "kind": "mover",
+    "field_key": "fleet_size",
+    "label": "Trucks in fleet",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-02",
+    "center_name": "Kangaroo Kids International Preschool in Kokane Chowk - Pimple Saudagar, Pune",
+    "provider_id": "SEED-DAYCARE-02",
+    "kind": "daycare",
+    "field_key": "nap_facility",
+    "label": "Nap / sleep room",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-05",
+    "center_name": "Qtest Diagnostics Lab & Dental | Pathology Lab | Sonography Centre | Dental lab in Kharadi",
+    "provider_id": "SEED-CLINIC-05",
+    "kind": "clinic",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-05",
+    "center_name": "Little Millennium Preschool - Wagheshwar, Pune",
+    "provider_id": "SEED-DAYCARE-05",
+    "kind": "daycare",
+    "field_key": "license_number",
+    "label": "Childcare licence number",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-MAKEMYTRIPMYBI-BANG",
+    "center_name": "MakeMyTrip myBiz Bangalore",
+    "provider_id": "PRV-MAKEMYTRIPMYBI",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FLIPKART-PUNE",
+    "center_name": "Flipkart Pune",
+    "provider_id": "PRV-FLIPKART",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-KLAY-BANG",
+    "center_name": "KLAY Bangalore",
+    "provider_id": "PRV-KLAY",
+    "kind": "daycare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-CITYFURNISH-PUNE",
+    "center_name": "CityFurnish Pune",
+    "provider_id": "PRV-CITYFURNISH",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FLIPKART-BANG",
+    "center_name": "Flipkart Bangalore",
+    "provider_id": "PRV-FLIPKART",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-02",
+    "center_name": "Kangaroo Kids International Preschool in Kokane Chowk - Pimple Saudagar, Pune",
+    "provider_id": "SEED-DAYCARE-02",
+    "kind": "daycare",
+    "field_key": "age_from_months",
+    "label": "Minimum age accepted",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-ITILITE-MUMB",
+    "center_name": "ITILITE Mumbai",
+    "provider_id": "PRV-ITILITE",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-05",
+    "center_name": "Little Millennium Preschool - Wagheshwar, Pune",
+    "provider_id": "SEED-DAYCARE-05",
+    "kind": "daycare",
+    "field_key": "cctv_access",
+    "label": "Live CCTV for parents",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-07",
+    "center_name": "Glitter",
+    "provider_id": "SEED-CLINIC-07",
+    "kind": "clinic",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-THOMASCOOKINDI-PUNE",
+    "center_name": "Thomas Cook India Pune",
+    "provider_id": "PRV-THOMASCOOKINDI",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-DRLALPATHLABS-BANG",
+    "center_name": "Dr Lal PathLabs Bangalore",
+    "provider_id": "PRV-DRLALPATHLABS",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-08",
+    "center_name": "ABS FITNESS - MAGARPATTA CITY. GYM. PUNE",
+    "provider_id": "SEED-GYM-08",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-LAB-06",
+    "center_name": "Diagnopein Diagnostic Center - Viman Nagar",
+    "provider_id": "SEED-LAB-06",
+    "kind": "lab",
+    "field_key": "nabl_accredited",
+    "label": "NABL accredited",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-FOOTPRINTSCHIL-MUMB",
+    "center_name": "Footprints Childcare Mumbai",
+    "provider_id": "PRV-FOOTPRINTSCHIL",
+    "kind": "daycare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-HEALTHKART-MUMB",
+    "center_name": "HealthKart Mumbai",
+    "provider_id": "PRV-HEALTHKART",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-PORTER-MUMB",
+    "center_name": "Porter Mumbai",
+    "provider_id": "PRV-PORTER",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-KLAY-VIMAN",
+    "center_name": "KLAY Viman Nagar",
+    "provider_id": "PRV-KLAY",
+    "kind": "daycare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-MAKEMYTRIP-MUMB",
+    "center_name": "MakeMyTrip Mumbai",
+    "provider_id": "PRV-MAKEMYTRIP",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-01",
+    "center_name": "Decathlon Sports - SGS Mall, Camp Pune",
+    "provider_id": "SEED-GYM-01",
+    "kind": "gym",
+    "field_key": "showers",
+    "label": "Showers & changing rooms",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-PORTRONICS-BANG",
+    "center_name": "Portronics Bangalore",
+    "provider_id": "PRV-PORTRONICS",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-CHUMBAK-BANG",
+    "center_name": "Chumbak Bangalore",
+    "provider_id": "PRV-CHUMBAK",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FITNESSFIRSTIN-BANG",
+    "center_name": "Fitness First India Bangalore",
+    "provider_id": "PRV-FITNESSFIRSTIN",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-PORTEAMEDICAL-MUMB",
+    "center_name": "Portea Medical Mumbai",
+    "provider_id": "PRV-PORTEAMEDICAL",
+    "kind": "eldercare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-CULTFIT-PUNE",
+    "center_name": "cult.fit Pune",
+    "provider_id": "PRV-CULT",
+    "kind": "gym",
+    "field_key": "trainer_count",
+    "label": "Certified trainers on staff",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-THEYARD",
+    "center_name": "The Yard Strength Club",
+    "provider_id": "PRV-THEYARD",
+    "kind": "gym",
+    "field_key": "floor_area",
+    "label": "Floor area",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-01",
+    "center_name": "Petals Kids Preschool & DayCare Balewadi",
+    "provider_id": "SEED-DAYCARE-01",
+    "kind": "daycare",
+    "field_key": "cctv_access",
+    "label": "Live CCTV for parents",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FURLENCO-BANG",
+    "center_name": "Furlenco Bangalore",
+    "provider_id": "PRV-FURLENCO",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-03",
+    "center_name": "Jumpstart Preschool - Baner",
+    "provider_id": "SEED-DAYCARE-03",
+    "kind": "daycare",
+    "field_key": "cctv_access",
+    "label": "Live CCTV for parents",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-07",
+    "center_name": "Toddlers Nursery | Inclusive Preschool | NIBM Kondhwa",
+    "provider_id": "SEED-DAYCARE-07",
+    "kind": "daycare",
+    "field_key": "age_to_months",
+    "label": "Maximum age accepted",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-PORTRONICS-PUNE",
+    "center_name": "Portronics Pune",
+    "provider_id": "PRV-PORTRONICS",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-RETAIL-01",
+    "center_name": "MedVista Pharmacy and Wellness",
+    "provider_id": "SEED-RETAIL-01",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-LAB-05",
+    "center_name": "Vijaya PH Diagnostic Centre Kalyani Nagar - Pathology & Radiology Lab | Full Body Checkup",
+    "provider_id": "SEED-LAB-05",
+    "kind": "lab",
+    "field_key": "nabl_accredited",
+    "label": "NABL accredited",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-MUSCLEBLAZE-MUMB",
+    "center_name": "MuscleBlaze Mumbai",
+    "provider_id": "PRV-MUSCLEBLAZE",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-THYROCARE-BANG",
+    "center_name": "Thyrocare Bangalore",
+    "provider_id": "PRV-THYROCARE",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-07",
+    "center_name": "Toddlers Nursery | Inclusive Preschool | NIBM Kondhwa",
+    "provider_id": "SEED-DAYCARE-07",
+    "kind": "daycare",
+    "field_key": "nap_facility",
+    "label": "Nap / sleep room",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-06",
+    "center_name": "Kidzee Preschool - Hinjawadi Phase 1",
+    "provider_id": "SEED-DAYCARE-06",
+    "kind": "daycare",
+    "field_key": "age_from_months",
+    "label": "Minimum age accepted",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-THOMASCOOKINDI-BANG",
+    "center_name": "Thomas Cook India Bangalore",
+    "provider_id": "PRV-THOMASCOOKINDI",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-07",
+    "center_name": "Toddlers Nursery | Inclusive Preschool | NIBM Kondhwa",
+    "provider_id": "SEED-DAYCARE-07",
+    "kind": "daycare",
+    "field_key": "age_from_months",
+    "label": "Minimum age accepted",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-06",
+    "center_name": "Kidzee Preschool - Hinjawadi Phase 1",
+    "provider_id": "SEED-DAYCARE-06",
+    "kind": "daycare",
+    "field_key": "nap_facility",
+    "label": "Nap / sleep room",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-SOTC-PUNE",
+    "center_name": "SOTC Pune",
+    "provider_id": "PRV-SOTC",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-REDCLIFFE-PUNE",
+    "center_name": "Redcliffe Labs Pune",
+    "provider_id": "PRV-REDCLIFFE",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-AUDIBLE-MUMB",
+    "center_name": "Audible Mumbai",
+    "provider_id": "PRV-AUDIBLE",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-KITESSENIORCAR-PUNE",
+    "center_name": "KITES Senior Care Pune",
+    "provider_id": "PRV-KITESSENIORCAR",
+    "kind": "eldercare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FITPASS-PUNE",
+    "center_name": "FITPASS Pune",
+    "provider_id": "PRV-FITPASS",
+    "kind": "gym",
+    "field_key": "trainer_count",
+    "label": "Certified trainers on staff",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-02",
+    "center_name": "Just Fit Studio",
+    "provider_id": "SEED-STUDIO-02",
+    "kind": "studio",
+    "field_key": "activities",
+    "label": "Activities offered",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-FITNESSFIRSTIN-MUMB",
+    "center_name": "Fitness First India Mumbai",
+    "provider_id": "PRV-FITNESSFIRSTIN",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-06",
+    "center_name": "Kidzee Preschool - Hinjawadi Phase 1",
+    "provider_id": "SEED-DAYCARE-06",
+    "kind": "daycare",
+    "field_key": "age_to_months",
+    "label": "Maximum age accepted",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-LAB-04",
+    "center_name": "Redcliffe Labs - Pune (NABL Accredited) | Full Body Checkup in Pune | Diagnostic Centre in Pune",
+    "provider_id": "SEED-LAB-04",
+    "kind": "lab",
+    "field_key": "nabl_accredited",
+    "label": "NABL accredited",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-06",
+    "center_name": "Gulmohar Care Home | Premium Old Age Home & Senior Living | Post-Operative Care & Rehabilitation",
+    "provider_id": "SEED-ELDERCARE-06",
+    "kind": "eldercare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-INDEVICE-MUMB",
+    "center_name": "Indevice Mumbai",
+    "provider_id": "PRV-INDEVICE",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-05",
+    "center_name": "YC'S Power House - Available on cult.fit | Best gym in Hinjewadi, Pune",
+    "provider_id": "SEED-GYM-05",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-01",
+    "center_name": "Petals Kids Preschool & DayCare Balewadi",
+    "provider_id": "SEED-DAYCARE-01",
+    "kind": "daycare",
+    "field_key": "license_number",
+    "label": "Childcare licence number",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-GYM-02",
+    "center_name": "Sky Fitness & Wellness",
+    "provider_id": "SEED-GYM-02",
+    "kind": "gym",
+    "field_key": "floor_area",
+    "label": "Floor area",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-03",
+    "center_name": "Jumpstart Preschool - Baner",
+    "provider_id": "SEED-DAYCARE-03",
+    "kind": "daycare",
+    "field_key": "license_number",
+    "label": "Childcare licence number",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-CULTFIT-BANG",
+    "center_name": "cult.fit Bangalore",
+    "provider_id": "PRV-CULT",
+    "kind": "gym",
+    "field_key": "floor_area",
+    "label": "Floor area",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-TREEBO-PUNE",
+    "center_name": "Treebo Pune",
+    "provider_id": "PRV-TREEBO",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-ALLIEDLEMUIR-PUNE",
+    "center_name": "Allied Lemuir Pune",
+    "provider_id": "PRV-ALLIEDLEMUIR",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-CULT-BANER",
+    "center_name": "cult.fit Baner",
+    "provider_id": "PRV-CULT",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-OPTIMUMNUTRITI-PUNE",
+    "center_name": "Optimum Nutrition India Pune",
+    "provider_id": "PRV-OPTIMUMNUTRITI",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-INDEVICE-PUNE",
+    "center_name": "Indevice Pune",
+    "provider_id": "PRV-INDEVICE",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-03",
+    "center_name": "Aero Fitness & Academy",
+    "provider_id": "SEED-STUDIO-03",
+    "kind": "studio",
+    "field_key": "activities",
+    "label": "Activities offered",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-FOOTPRINTSCHIL-PUNE",
+    "center_name": "Footprints Childcare Pune",
+    "provider_id": "PRV-FOOTPRINTSCHIL",
+    "kind": "daycare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-RETAIL-05",
+    "center_name": "MedPlus Kalyani Nagar Gold Adlabs Theater",
+    "provider_id": "SEED-RETAIL-05",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-STORYTEL-PUNE",
+    "center_name": "Storytel Pune",
+    "provider_id": "PRV-STORYTEL",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-08",
+    "center_name": "Foundree Preschool & Daycare - Pimple Saudagar, Pune",
+    "provider_id": "SEED-DAYCARE-08",
+    "kind": "daycare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-LAB-05",
+    "center_name": "Vijaya PH Diagnostic Centre Kalyani Nagar - Pathology & Radiology Lab | Full Body Checkup",
+    "provider_id": "SEED-LAB-05",
+    "kind": "lab",
+    "field_key": "home_collection",
+    "label": "Home sample collection",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-GYM-03",
+    "center_name": "YC'S POWERHOUSE GYM",
+    "provider_id": "SEED-GYM-03",
+    "kind": "gym",
+    "field_key": "floor_area",
+    "label": "Floor area",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-SRL-PUNE",
+    "center_name": "SRL Diagnostics Pune",
+    "provider_id": "PRV-SRL",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-VIDALHRA-PUNE",
+    "center_name": "Vidal HRA Pune",
+    "provider_id": "PRV-VIDALHRA",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-OYO-BANG",
+    "center_name": "OYO Bangalore",
+    "provider_id": "PRV-OYO",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FITPASS-MUMB",
+    "center_name": "FITPASS Mumbai",
+    "provider_id": "PRV-FITPASS",
+    "kind": "gym",
+    "field_key": "trainer_count",
+    "label": "Certified trainers on staff",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FERNSNPETALS-PUNE",
+    "center_name": "Ferns N Petals Pune",
+    "provider_id": "PRV-FERNSNPETALS",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-BEASTMODE",
+    "center_name": "Beast Mode Gym",
+    "provider_id": "PRV-BEASTMODE",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-AGARWALPACKERS-PUNE",
+    "center_name": "Agarwal Packers & Movers Pune",
+    "provider_id": "PRV-AGARWAL",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-HOUSINGCOM-MUMB",
+    "center_name": "Housing.com Mumbai",
+    "provider_id": "PRV-HOUSINGCOM",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-MAKEMYTRIP-BANG",
+    "center_name": "MakeMyTrip Bangalore",
+    "provider_id": "PRV-MAKEMYTRIP",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-06",
+    "center_name": "The Art of Living",
+    "provider_id": "SEED-GYM-06",
+    "kind": "gym",
+    "field_key": "equipment",
+    "label": "Equipment available",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-FURLENCO-MUMB",
+    "center_name": "Furlenco Mumbai",
+    "provider_id": "PRV-FURLENCO",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FERNSNPETALS-BANG",
+    "center_name": "Ferns N Petals Bangalore",
+    "provider_id": "PRV-FERNSNPETALS",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-LAB-02",
+    "center_name": "NM Medical",
+    "provider_id": "SEED-LAB-02",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-06",
+    "center_name": "The Art of Living",
+    "provider_id": "SEED-GYM-06",
+    "kind": "gym",
+    "field_key": "activities",
+    "label": "Activities offered",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-KALEIDOSCOPE-MUMB",
+    "center_name": "Kaleidoscope Mumbai",
+    "provider_id": "PRV-KALEIDOSCOPE",
+    "kind": "venue",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-PROEVES-PUNE",
+    "center_name": "ProEves Pune",
+    "provider_id": "PRV-PROEVES",
+    "kind": "daycare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-INGRAMMICRO-BANG",
+    "center_name": "Ingram Micro Bangalore",
+    "provider_id": "PRV-INGRAMMICRO",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-JAROEDUCATION-PUNE",
+    "center_name": "Jaro Education Pune",
+    "provider_id": "PRV-JAROEDUCATION",
+    "kind": "campus",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-06",
+    "center_name": "Apollo Clinic - Kharadi, Pune",
+    "provider_id": "SEED-CLINIC-06",
+    "kind": "clinic",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-KLAY-PUNE",
+    "center_name": "KLAY Pune",
+    "provider_id": "PRV-KLAY",
+    "kind": "daycare",
+    "field_key": "nap_facility",
+    "label": "Nap / sleep room",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-LAB-04",
+    "center_name": "Redcliffe Labs - Pune (NABL Accredited) | Full Body Checkup in Pune | Diagnostic Centre in Pune",
+    "provider_id": "SEED-LAB-04",
+    "kind": "lab",
+    "field_key": "home_collection",
+    "label": "Home sample collection",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-EMOHA-BANG",
+    "center_name": "Emoha Bangalore",
+    "provider_id": "PRV-EMOHA",
+    "kind": "eldercare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-LAB-02",
+    "center_name": "NM Medical",
+    "provider_id": "SEED-LAB-02",
+    "kind": "lab",
+    "field_key": "nabl_accredited",
+    "label": "NABL accredited",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-05",
+    "center_name": "Little Millennium Preschool - Wagheshwar, Pune",
+    "provider_id": "SEED-DAYCARE-05",
+    "kind": "daycare",
+    "field_key": "meals_included",
+    "label": "Meals provided",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-PHARMEASY-MUMB",
+    "center_name": "PharmEasy Mumbai",
+    "provider_id": "PRV-PHARMEASY",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-LEOPACKERS-MUMB",
+    "center_name": "Leo Packers Mumbai",
+    "provider_id": "PRV-LEOPACKERS",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-CULTFIT-BANG",
+    "center_name": "cult.fit Bangalore",
+    "provider_id": "PRV-CULT",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FABHOTELS-BANG",
+    "center_name": "FabHotels Bangalore",
+    "provider_id": "PRV-FABHOTELS",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-KALEIDOSCOPE-PUNE",
+    "center_name": "Kaleidoscope Pune",
+    "provider_id": "PRV-KALEIDOSCOPE",
+    "kind": "venue",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-02",
+    "center_name": "Sky Fitness & Wellness",
+    "provider_id": "SEED-GYM-02",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-WRITERRELOCATI-PUNE",
+    "center_name": "Writer Relocations Pune",
+    "provider_id": "PRV-WRITERRELOCATI",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-05",
+    "center_name": "YC'S Power House - Available on cult.fit | Best gym in Hinjewadi, Pune",
+    "provider_id": "SEED-GYM-05",
+    "kind": "gym",
+    "field_key": "floor_area",
+    "label": "Floor area",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-SARVAYOGA-PUNE",
+    "center_name": "Sarva Yoga Pune",
+    "provider_id": "PRV-SARVAYOGA",
+    "kind": "studio",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FITNESSFIRSTIN-MUMB",
+    "center_name": "Fitness First India Mumbai",
+    "provider_id": "PRV-FITNESSFIRSTIN",
+    "kind": "gym",
+    "field_key": "floor_area",
+    "label": "Floor area",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-01",
+    "center_name": "Decathlon Sports - SGS Mall, Camp Pune",
+    "provider_id": "SEED-GYM-01",
+    "kind": "gym",
+    "field_key": "activities",
+    "label": "Activities offered",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-NOBROKER-MUMB",
+    "center_name": "NoBroker Mumbai",
+    "provider_id": "PRV-NOBROKER",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-01",
+    "center_name": "Decathlon Sports - SGS Mall, Camp Pune",
+    "provider_id": "SEED-GYM-01",
+    "kind": "gym",
+    "field_key": "equipment",
+    "label": "Equipment available",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-VIDALHRA-BANG",
+    "center_name": "Vidal HRA Bangalore",
+    "provider_id": "PRV-VIDALHRA",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-08",
+    "center_name": "24 HOUR Elderly Care Nursing service",
+    "provider_id": "SEED-ELDERCARE-08",
+    "kind": "eldercare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-THEYARD",
+    "center_name": "The Yard Strength Club",
+    "provider_id": "PRV-THEYARD",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-TEAMBONDINGIND-BANG",
+    "center_name": "Team Bonding India Bangalore",
+    "provider_id": "PRV-TEAMBONDINGIND",
+    "kind": "venue",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-01",
+    "center_name": "Om Sai Packers And Movers",
+    "provider_id": "SEED-MOVER-01",
+    "kind": "mover",
+    "field_key": "coverage",
+    "label": "Coverage area",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-MAKEMYTRIPMYBI-MUMB",
+    "center_name": "MakeMyTrip myBiz Mumbai",
+    "provider_id": "PRV-MAKEMYTRIPMYBI",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-04",
+    "center_name": "The Ladies Club",
+    "provider_id": "SEED-GYM-04",
+    "kind": "gym",
+    "field_key": "trainer_count",
+    "label": "Certified trainers on staff",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-BOXIGO-PUNE",
+    "center_name": "Boxigo Pune",
+    "provider_id": "PRV-BOXIGO",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-02",
+    "center_name": "Kangaroo Kids International Preschool in Kokane Chowk - Pimple Saudagar, Pune",
+    "provider_id": "SEED-DAYCARE-02",
+    "kind": "daycare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-KLAY-BANG",
+    "center_name": "KLAY Bangalore",
+    "provider_id": "PRV-KLAY",
+    "kind": "daycare",
+    "field_key": "nap_facility",
+    "label": "Nap / sleep room",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-LAB-02",
+    "center_name": "NM Medical",
+    "provider_id": "SEED-LAB-02",
+    "kind": "lab",
+    "field_key": "home_collection",
+    "label": "Home sample collection",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-03",
+    "center_name": "Jumpstart Preschool - Baner",
+    "provider_id": "SEED-DAYCARE-03",
+    "kind": "daycare",
+    "field_key": "first_aid_certified",
+    "label": "First-aid certified staff on site",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-BEASTMODE",
+    "center_name": "Beast Mode Gym",
+    "provider_id": "PRV-BEASTMODE",
+    "kind": "gym",
+    "field_key": "floor_area",
+    "label": "Floor area",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-04",
+    "center_name": "Jumpstart Preschool - Magarpatta",
+    "provider_id": "SEED-DAYCARE-04",
+    "kind": "daycare",
+    "field_key": "meals_included",
+    "label": "Meals provided",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-01",
+    "center_name": "Petals Kids Preschool & DayCare Balewadi",
+    "provider_id": "SEED-DAYCARE-01",
+    "kind": "daycare",
+    "field_key": "first_aid_certified",
+    "label": "First-aid certified staff on site",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-07",
+    "center_name": "Toddlers Nursery | Inclusive Preschool | NIBM Kondhwa",
+    "provider_id": "SEED-DAYCARE-07",
+    "kind": "daycare",
+    "field_key": "staff_ratio",
+    "label": "Staff to child ratio",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-MOVER-05",
+    "center_name": "ADO LOGISTICS PACKERS & MOVERS",
+    "provider_id": "SEED-MOVER-05",
+    "kind": "mover",
+    "field_key": "coverage",
+    "label": "Coverage area",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-AGARWALPACKERS-MUMB",
+    "center_name": "Agarwal Packers & Movers Mumbai",
+    "provider_id": "PRV-AGARWAL",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-CULT-KALYANI",
+    "center_name": "cult.fit Kalyani Nagar",
+    "provider_id": "PRV-CULT",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-BOXIGO-MUMB",
+    "center_name": "Boxigo Mumbai",
+    "provider_id": "PRV-BOXIGO",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-LAB-04",
+    "center_name": "Redcliffe Labs - Pune (NABL Accredited) | Full Body Checkup in Pune | Diagnostic Centre in Pune",
+    "provider_id": "SEED-LAB-04",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FITNESSFIRSTIN-PUNE",
+    "center_name": "Fitness First India Pune",
+    "provider_id": "PRV-FITNESSFIRSTIN",
+    "kind": "gym",
+    "field_key": "trainer_count",
+    "label": "Certified trainers on staff",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-MUSCLEBLAZE-PUNE",
+    "center_name": "MuscleBlaze Pune",
+    "provider_id": "PRV-MUSCLEBLAZE",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-DRSTORE-MUMB",
+    "center_name": "Dr Store Mumbai",
+    "provider_id": "PRV-DRSTORE",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-EMOHA-PUNE",
+    "center_name": "Emoha Pune",
+    "provider_id": "PRV-EMOHA",
+    "kind": "eldercare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FOOTPRINTSCHIL-MUMB",
+    "center_name": "Footprints Childcare Mumbai",
+    "provider_id": "PRV-FOOTPRINTSCHIL",
+    "kind": "daycare",
+    "field_key": "nap_facility",
+    "label": "Nap / sleep room",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-06",
+    "center_name": "Kidzee Preschool - Hinjawadi Phase 1",
+    "provider_id": "SEED-DAYCARE-06",
+    "kind": "daycare",
+    "field_key": "staff_ratio",
+    "label": "Staff to child ratio",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-LEOPACKERS-PUNE",
+    "center_name": "Leo Packers Pune",
+    "provider_id": "PRV-LEOPACKERS",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-LAB-05",
+    "center_name": "Vijaya PH Diagnostic Centre Kalyani Nagar - Pathology & Radiology Lab | Full Body Checkup",
+    "provider_id": "SEED-LAB-05",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-04",
+    "center_name": "The Ladies Club",
+    "provider_id": "SEED-GYM-04",
+    "kind": "gym",
+    "field_key": "showers",
+    "label": "Showers & changing rooms",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-NUTRIWORLD-MUMB",
+    "center_name": "Nutriworld Mumbai",
+    "provider_id": "PRV-NUTRIWORLD",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-03",
+    "center_name": "YC'S POWERHOUSE GYM",
+    "provider_id": "SEED-GYM-03",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-08",
+    "center_name": "Associated Cargo Movers and Packers Pvt Ltd",
+    "provider_id": "SEED-MOVER-08",
+    "kind": "mover",
+    "field_key": "fleet_size",
+    "label": "Trucks in fleet",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-FERNSNPETALS-MUMB",
+    "center_name": "Ferns N Petals Mumbai",
+    "provider_id": "PRV-FERNSNPETALS",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FABRENTO-BANG",
+    "center_name": "Fabrento Bangalore",
+    "provider_id": "PRV-FABRENTO",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-NOBROKER-BANG",
+    "center_name": "NoBroker Bangalore",
+    "provider_id": "PRV-NOBROKER",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-OPTIMUMNUTRITI-BANG",
+    "center_name": "Optimum Nutrition India Bangalore",
+    "provider_id": "PRV-OPTIMUMNUTRITI",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FOOTPRINTSCHIL-BANG",
+    "center_name": "Footprints Childcare Bangalore",
+    "provider_id": "PRV-FOOTPRINTSCHIL",
+    "kind": "daycare",
+    "field_key": "nap_facility",
+    "label": "Nap / sleep room",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-VIDALHRA-MUMB",
+    "center_name": "Vidal HRA Mumbai",
+    "provider_id": "PRV-VIDALHRA",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-TREEBO-BANG",
+    "center_name": "Treebo Bangalore",
+    "provider_id": "PRV-TREEBO",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-CLEARTRIPFORBU-PUNE",
+    "center_name": "Cleartrip for Business Pune",
+    "provider_id": "PRV-CLEARTRIPFORBU",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-YATRAFORBUSINE-BANG",
+    "center_name": "Yatra for Business Bangalore",
+    "provider_id": "PRV-YATRAFORBUSINE",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-LAB-01",
+    "center_name": "Vijaya PH Diagnostic Centre",
+    "provider_id": "SEED-LAB-01",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-01",
+    "center_name": "Petals Kids Preschool & DayCare Balewadi",
+    "provider_id": "SEED-DAYCARE-01",
+    "kind": "daycare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-AGARWALPACKERS-BANG",
+    "center_name": "Agarwal Packers & Movers Bangalore",
+    "provider_id": "PRV-AGARWAL",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-06",
+    "center_name": "The Art of Living",
+    "provider_id": "SEED-GYM-06",
+    "kind": "gym",
+    "field_key": "floor_area",
+    "label": "Floor area",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-03",
+    "center_name": "Jumpstart Preschool - Baner",
+    "provider_id": "SEED-DAYCARE-03",
+    "kind": "daycare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-AGARWAL-WH",
+    "center_name": "Agarwal Storage — Chakan",
+    "provider_id": "PRV-AGARWAL",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-URBANCOMPANY-BANG",
+    "center_name": "Urban Company Bangalore",
+    "provider_id": "PRV-URBANCOMPANY",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-IRCTC-PUNE",
+    "center_name": "IRCTC Pune",
+    "provider_id": "PRV-IRCTC",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-IGP-MUMB",
+    "center_name": "IGP Mumbai",
+    "provider_id": "PRV-IGP",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-RETAIL-02",
+    "center_name": "Wellmeds Pharmacy Baner Pashan Balewadi Aundh Pune – Medicines, Supplements & Home Delivery",
+    "provider_id": "SEED-RETAIL-02",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-CULTFIT-MUMB",
+    "center_name": "cult.fit Mumbai",
+    "provider_id": "PRV-CULT",
+    "kind": "gym",
+    "field_key": "floor_area",
+    "label": "Floor area",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-02",
+    "center_name": "Kangaroo Kids International Preschool in Kokane Chowk - Pimple Saudagar, Pune",
+    "provider_id": "SEED-DAYCARE-02",
+    "kind": "daycare",
+    "field_key": "first_aid_certified",
+    "label": "First-aid certified staff on site",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-METROPOLIS-PUNE",
+    "center_name": "Metropolis Pune",
+    "provider_id": "PRV-METROPOLIS",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-PROEVES-MUMB",
+    "center_name": "ProEves Mumbai",
+    "provider_id": "PRV-PROEVES",
+    "kind": "daycare",
+    "field_key": "nap_facility",
+    "label": "Nap / sleep room",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-PROEVES-BANG",
+    "center_name": "ProEves Bangalore",
+    "provider_id": "PRV-PROEVES",
+    "kind": "daycare",
+    "field_key": "nap_facility",
+    "label": "Nap / sleep room",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-ITILITE-BANG",
+    "center_name": "ITILITE Bangalore",
+    "provider_id": "PRV-ITILITE",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-07",
+    "center_name": "Clan fitness club | Best gym in Baner, Pune",
+    "provider_id": "SEED-GYM-07",
+    "kind": "gym",
+    "field_key": "showers",
+    "label": "Showers & changing rooms",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-05",
+    "center_name": "Little Millennium Preschool - Wagheshwar, Pune",
+    "provider_id": "SEED-DAYCARE-05",
+    "kind": "daycare",
+    "field_key": "staff_ratio",
+    "label": "Staff to child ratio",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-GYM-03",
+    "center_name": "YC'S POWERHOUSE GYM",
+    "provider_id": "SEED-GYM-03",
+    "kind": "gym",
+    "field_key": "activities",
+    "label": "Activities offered",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-TATA1MG-PUNE",
+    "center_name": "Tata 1mg Pune",
+    "provider_id": "PRV-TATA1MG",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-HEALTHIANS-BANG",
+    "center_name": "Healthians Bangalore",
+    "provider_id": "PRV-HEALTHIANS",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-03",
+    "center_name": "YC'S POWERHOUSE GYM",
+    "provider_id": "SEED-GYM-03",
+    "kind": "gym",
+    "field_key": "equipment",
+    "label": "Equipment available",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-AGARWAL-PUNE",
+    "center_name": "Agarwal Packers — Pune Hub",
+    "provider_id": "PRV-AGARWAL",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-08",
+    "center_name": "ABS FITNESS - MAGARPATTA CITY. GYM. PUNE",
+    "provider_id": "SEED-GYM-08",
+    "kind": "gym",
+    "field_key": "trainer_count",
+    "label": "Certified trainers on staff",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FITNESSFIRSTIN-BANG",
+    "center_name": "Fitness First India Bangalore",
+    "provider_id": "PRV-FITNESSFIRSTIN",
+    "kind": "gym",
+    "field_key": "trainer_count",
+    "label": "Certified trainers on staff",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-UPGRAD-PUNE",
+    "center_name": "upGrad Pune",
+    "provider_id": "PRV-UPGRAD",
+    "kind": "campus",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-04",
+    "center_name": "Dr Surbhi Bhatia",
+    "provider_id": "SEED-CLINIC-04",
+    "kind": "clinic",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-FITPASS-BANG",
+    "center_name": "FITPASS Bangalore",
+    "provider_id": "PRV-FITPASS",
+    "kind": "gym",
+    "field_key": "floor_area",
+    "label": "Floor area",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-EASEMYTRIP-BANG",
+    "center_name": "EaseMyTrip Bangalore",
+    "provider_id": "PRV-EASEMYTRIP",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-NOBROKERMOVE-MUMB",
+    "center_name": "NoBroker Move Mumbai",
+    "provider_id": "PRV-NOBROKERMOVE",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-LAB-08",
+    "center_name": "Diagnopein Diagnostic Center",
+    "provider_id": "SEED-LAB-08",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-02",
+    "center_name": "Sky Fitness & Wellness",
+    "provider_id": "SEED-GYM-02",
+    "kind": "gym",
+    "field_key": "equipment",
+    "label": "Equipment available",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-GYM-02",
+    "center_name": "Sky Fitness & Wellness",
+    "provider_id": "SEED-GYM-02",
+    "kind": "gym",
+    "field_key": "activities",
+    "label": "Activities offered",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-IGP-PUNE",
+    "center_name": "IGP Pune",
+    "provider_id": "PRV-IGP",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-08",
+    "center_name": "Foundree Preschool & Daycare - Pimple Saudagar, Pune",
+    "provider_id": "SEED-DAYCARE-08",
+    "kind": "daycare",
+    "field_key": "cctv_access",
+    "label": "Live CCTV for parents",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-ANVAYAA-BANG",
+    "center_name": "Anvayaa Bangalore",
+    "provider_id": "PRV-ANVAYAA",
+    "kind": "eldercare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-06",
+    "center_name": "Kidzee Preschool - Hinjawadi Phase 1",
+    "provider_id": "SEED-DAYCARE-06",
+    "kind": "daycare",
+    "field_key": "meals_included",
+    "label": "Meals provided",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-REDCLIFFE-MUMB",
+    "center_name": "Redcliffe Labs Mumbai",
+    "provider_id": "PRV-REDCLIFFE",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-HEALTHKART-PUNE",
+    "center_name": "HealthKart Pune",
+    "provider_id": "PRV-HEALTHKART",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-ANVAYAA-PUNE",
+    "center_name": "Anvayaa Pune",
+    "provider_id": "PRV-ANVAYAA",
+    "kind": "eldercare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-YATRA-MUMB",
+    "center_name": "Yatra Mumbai",
+    "provider_id": "PRV-YATRA",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-CHUMBAK-PUNE",
+    "center_name": "Chumbak Pune",
+    "provider_id": "PRV-CHUMBAK",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-TATA1MG-BANG",
+    "center_name": "Tata 1mg Bangalore",
+    "provider_id": "PRV-TATA1MG",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-KINDLE-PUNE",
+    "center_name": "Kindle Pune",
+    "provider_id": "PRV-KINDLE",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-WRITERRELOCATI-MUMB",
+    "center_name": "Writer Relocations Mumbai",
+    "provider_id": "PRV-WRITERRELOCATI",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-RETAIL-07",
+    "center_name": "Apollo Pharmacy Viman Nagar Clinic Pharmacy",
+    "provider_id": "SEED-RETAIL-07",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-WANDERON-PUNE",
+    "center_name": "WanderOn Pune",
+    "provider_id": "PRV-WANDERON",
+    "kind": "venue",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-08",
+    "center_name": "Associated Cargo Movers and Packers Pvt Ltd",
+    "provider_id": "SEED-MOVER-08",
+    "kind": "mover",
+    "field_key": "packing_material",
+    "label": "Packing material included",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-GYM-07",
+    "center_name": "Clan fitness club | Best gym in Baner, Pune",
+    "provider_id": "SEED-GYM-07",
+    "kind": "gym",
+    "field_key": "trainer_count",
+    "label": "Certified trainers on staff",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-04",
+    "center_name": "Jumpstart Preschool - Magarpatta",
+    "provider_id": "SEED-DAYCARE-04",
+    "kind": "daycare",
+    "field_key": "staff_ratio",
+    "label": "Staff to child ratio",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-GYM-01",
+    "center_name": "Decathlon Sports - SGS Mall, Camp Pune",
+    "provider_id": "SEED-GYM-01",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-THEYOGAINSTITU-BANG",
+    "center_name": "The Yoga Institute Bangalore",
+    "provider_id": "PRV-THEYOGAINSTITU",
+    "kind": "studio",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-04",
+    "center_name": "New India Packers And Movers",
+    "provider_id": "SEED-MOVER-04",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-07",
+    "center_name": "Toddlers Nursery | Inclusive Preschool | NIBM Kondhwa",
+    "provider_id": "SEED-DAYCARE-07",
+    "kind": "daycare",
+    "field_key": "meals_included",
+    "label": "Meals provided",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-RETAIL-08",
+    "center_name": "Manmohan Medicals",
+    "provider_id": "SEED-RETAIL-08",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-TALENTEDGE-PUNE",
+    "center_name": "Talentedge Pune",
+    "provider_id": "PRV-TALENTEDGE",
+    "kind": "campus",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-08",
+    "center_name": "ABS FITNESS - MAGARPATTA CITY. GYM. PUNE",
+    "provider_id": "SEED-GYM-08",
+    "kind": "gym",
+    "field_key": "showers",
+    "label": "Showers & changing rooms",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-08",
+    "center_name": "Foundree Preschool & Daycare - Pimple Saudagar, Pune",
+    "provider_id": "SEED-DAYCARE-08",
+    "kind": "daycare",
+    "field_key": "license_number",
+    "label": "Childcare licence number",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-MOVER-07",
+    "center_name": "Ashoka Packers and Movers",
+    "provider_id": "SEED-MOVER-07",
+    "kind": "mover",
+    "field_key": "coverage",
+    "label": "Coverage area",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-MOVER-08",
+    "center_name": "Associated Cargo Movers and Packers Pvt Ltd",
+    "provider_id": "SEED-MOVER-08",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-04",
+    "center_name": "Palash Care, Elderly Care & Recovery Center",
+    "provider_id": "SEED-ELDERCARE-04",
+    "kind": "eldercare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-SARVAYOGA-MUMB",
+    "center_name": "Sarva Yoga Mumbai",
+    "provider_id": "PRV-SARVAYOGA",
+    "kind": "studio",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-PORTEAMEDICAL-PUNE",
+    "center_name": "Portea Medical Pune",
+    "provider_id": "PRV-PORTEAMEDICAL",
+    "kind": "eldercare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-03",
+    "center_name": "Home Healthcare Service in Pune | Best home nursing service in Pune Kharadi",
+    "provider_id": "SEED-ELDERCARE-03",
+    "kind": "eldercare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-BOXIGO-BANG",
+    "center_name": "Boxigo Bangalore",
+    "provider_id": "PRV-BOXIGO",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-AMAZON-BANG",
+    "center_name": "Amazon Bangalore",
+    "provider_id": "PRV-AMAZON",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-THRILLOPHILIA-PUNE",
+    "center_name": "Thrillophilia Pune",
+    "provider_id": "PRV-THRILLOPHILIA",
+    "kind": "venue",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-08",
+    "center_name": "Foundree Preschool & Daycare - Pimple Saudagar, Pune",
+    "provider_id": "SEED-DAYCARE-08",
+    "kind": "daycare",
+    "field_key": "first_aid_certified",
+    "label": "First-aid certified staff on site",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-LEOPACKERS-BANG",
+    "center_name": "Leo Packers Bangalore",
+    "provider_id": "PRV-LEOPACKERS",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-04",
+    "center_name": "New India Packers And Movers",
+    "provider_id": "SEED-MOVER-04",
+    "kind": "mover",
+    "field_key": "packing_material",
+    "label": "Packing material included",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-CITYFURNISH-BANG",
+    "center_name": "CityFurnish Bangalore",
+    "provider_id": "PRV-CITYFURNISH",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-CHUMBAK-MUMB",
+    "center_name": "Chumbak Mumbai",
+    "provider_id": "PRV-CHUMBAK",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FITPASS-BANG",
+    "center_name": "FITPASS Bangalore",
+    "provider_id": "PRV-FITPASS",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-KALEIDOSCOPE-BANG",
+    "center_name": "Kaleidoscope Bangalore",
+    "provider_id": "PRV-KALEIDOSCOPE",
+    "kind": "venue",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-06",
+    "center_name": "Welcome Packers and Movers in Hinjewadi",
+    "provider_id": "SEED-MOVER-06",
+    "kind": "mover",
+    "field_key": "coverage",
+    "label": "Coverage area",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-04",
+    "center_name": "Jumpstart Preschool - Magarpatta",
+    "provider_id": "SEED-DAYCARE-04",
+    "kind": "daycare",
+    "field_key": "age_from_months",
+    "label": "Minimum age accepted",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-03",
+    "center_name": "Aero Fitness & Academy",
+    "provider_id": "SEED-STUDIO-03",
+    "kind": "studio",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-STORYTEL-MUMB",
+    "center_name": "Storytel Mumbai",
+    "provider_id": "PRV-STORYTEL",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-IRCTC-BANG",
+    "center_name": "IRCTC Bangalore",
+    "provider_id": "PRV-IRCTC",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-HEALTHIANS-PUNE",
+    "center_name": "Healthians Pune",
+    "provider_id": "PRV-HEALTHIANS",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-04",
+    "center_name": "Jumpstart Preschool - Magarpatta",
+    "provider_id": "SEED-DAYCARE-04",
+    "kind": "daycare",
+    "field_key": "nap_facility",
+    "label": "Nap / sleep room",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-WRITER-FULL",
+    "center_name": "Writer Relocations — Pune Hub",
+    "provider_id": "PRV-WRITERRELOCATI",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-LAB-08",
+    "center_name": "Diagnopein Diagnostic Center",
+    "provider_id": "SEED-LAB-08",
+    "kind": "lab",
+    "field_key": "nabl_accredited",
+    "label": "NABL accredited",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-WRITERRELOCATI-BANG",
+    "center_name": "Writer Relocations Bangalore",
+    "provider_id": "PRV-WRITERRELOCATI",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-STORYTEL-BANG",
+    "center_name": "Storytel Bangalore",
+    "provider_id": "PRV-STORYTEL",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-MAKEMYTRIP-PUNE",
+    "center_name": "MakeMyTrip Pune",
+    "provider_id": "PRV-MAKEMYTRIP",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-CULTFIT-MUMB",
+    "center_name": "cult.fit Mumbai",
+    "provider_id": "PRV-CULT",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-03",
+    "center_name": "Jyoti Cargo Packers & Movers",
+    "provider_id": "SEED-MOVER-03",
+    "kind": "mover",
+    "field_key": "coverage",
+    "label": "Coverage area",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-BOAT-PUNE",
+    "center_name": "boAt Pune",
+    "provider_id": "PRV-BOAT",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-LAB-01",
+    "center_name": "Vijaya PH Diagnostic Centre",
+    "provider_id": "SEED-LAB-01",
+    "kind": "lab",
+    "field_key": "home_collection",
+    "label": "Home sample collection",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-04",
+    "center_name": "Jumpstart Preschool - Magarpatta",
+    "provider_id": "SEED-DAYCARE-04",
+    "kind": "daycare",
+    "field_key": "age_to_months",
+    "label": "Maximum age accepted",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-DRSTORE-PUNE",
+    "center_name": "Dr Store Pune",
+    "provider_id": "PRV-DRSTORE",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-CROMA-BANG",
+    "center_name": "Croma Bangalore",
+    "provider_id": "PRV-CROMA",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-06",
+    "center_name": "The Art of Living",
+    "provider_id": "SEED-GYM-06",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-JAROEDUCATION-MUMB",
+    "center_name": "Jaro Education Mumbai",
+    "provider_id": "PRV-JAROEDUCATION",
+    "kind": "campus",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-OYO-MUMB",
+    "center_name": "OYO Mumbai",
+    "provider_id": "PRV-OYO",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-INGRAMMICRO-MUMB",
+    "center_name": "Ingram Micro Mumbai",
+    "provider_id": "PRV-INGRAMMICRO",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-THRILLOPHILIA-MUMB",
+    "center_name": "Thrillophilia Mumbai",
+    "provider_id": "PRV-THRILLOPHILIA",
+    "kind": "venue",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-SOTC-MUMB",
+    "center_name": "SOTC Mumbai",
+    "provider_id": "PRV-SOTC",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-05",
+    "center_name": "Little Millennium Preschool - Wagheshwar, Pune",
+    "provider_id": "SEED-DAYCARE-05",
+    "kind": "daycare",
+    "field_key": "age_from_months",
+    "label": "Minimum age accepted",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-TEAMBONDINGIND-PUNE",
+    "center_name": "Team Bonding India Pune",
+    "provider_id": "PRV-TEAMBONDINGIND",
+    "kind": "venue",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-02",
+    "center_name": "Kangaroo Kids International Preschool in Kokane Chowk - Pimple Saudagar, Pune",
+    "provider_id": "SEED-DAYCARE-02",
+    "kind": "daycare",
+    "field_key": "cctv_access",
+    "label": "Live CCTV for parents",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-DRLALPATHLABS-MUMB",
+    "center_name": "Dr Lal PathLabs Mumbai",
+    "provider_id": "PRV-DRLALPATHLABS",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-KINDLE-BANG",
+    "center_name": "Kindle Bangalore",
+    "provider_id": "PRV-KINDLE",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-01",
+    "center_name": "Decathlon Sports - SGS Mall, Camp Pune",
+    "provider_id": "SEED-GYM-01",
+    "kind": "gym",
+    "field_key": "floor_area",
+    "label": "Floor area",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-PORTER-BANG",
+    "center_name": "Porter Bangalore",
+    "provider_id": "PRV-PORTER",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-02",
+    "center_name": "Just Fit Studio",
+    "provider_id": "SEED-STUDIO-02",
+    "kind": "studio",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-LAB-08",
+    "center_name": "Diagnopein Diagnostic Center",
+    "provider_id": "SEED-LAB-08",
+    "kind": "lab",
+    "field_key": "home_collection",
+    "label": "Home sample collection",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-GYM-05",
+    "center_name": "YC'S Power House - Available on cult.fit | Best gym in Hinjewadi, Pune",
+    "provider_id": "SEED-GYM-05",
+    "kind": "gym",
+    "field_key": "activities",
+    "label": "Activities offered",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-MOVER-02",
+    "center_name": "OMX Packers And Movers",
+    "provider_id": "SEED-MOVER-02",
+    "kind": "mover",
+    "field_key": "coverage",
+    "label": "Coverage area",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-02",
+    "center_name": "Kangaroo Kids International Preschool in Kokane Chowk - Pimple Saudagar, Pune",
+    "provider_id": "SEED-DAYCARE-02",
+    "kind": "daycare",
+    "field_key": "license_number",
+    "label": "Childcare licence number",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-05",
+    "center_name": "Little Millennium Preschool - Wagheshwar, Pune",
+    "provider_id": "SEED-DAYCARE-05",
+    "kind": "daycare",
+    "field_key": "nap_facility",
+    "label": "Nap / sleep room",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-SARVAYOGA-BANG",
+    "center_name": "Sarva Yoga Bangalore",
+    "provider_id": "PRV-SARVAYOGA",
+    "kind": "studio",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-05",
+    "center_name": "YC'S Power House - Available on cult.fit | Best gym in Hinjewadi, Pune",
+    "provider_id": "SEED-GYM-05",
+    "kind": "gym",
+    "field_key": "equipment",
+    "label": "Equipment available",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-SAFEXPRESS-MUMB",
+    "center_name": "Safexpress Mumbai",
+    "provider_id": "PRV-SAFEXPRESS",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-04",
+    "center_name": "New India Packers And Movers",
+    "provider_id": "SEED-MOVER-04",
+    "kind": "mover",
+    "field_key": "fleet_size",
+    "label": "Trucks in fleet",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-YATRA-PUNE",
+    "center_name": "Yatra Pune",
+    "provider_id": "PRV-YATRA",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-LAB-01",
+    "center_name": "Vijaya PH Diagnostic Centre",
+    "provider_id": "SEED-LAB-01",
+    "kind": "lab",
+    "field_key": "nabl_accredited",
+    "label": "NABL accredited",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-KLAY-MUMB",
+    "center_name": "KLAY Mumbai",
+    "provider_id": "PRV-KLAY",
+    "kind": "daycare",
+    "field_key": "nap_facility",
+    "label": "Nap / sleep room",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-NOBROKERMOVE-PUNE",
+    "center_name": "NoBroker Move Pune",
+    "provider_id": "PRV-NOBROKERMOVE",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-05",
+    "center_name": "Little Millennium Preschool - Wagheshwar, Pune",
+    "provider_id": "SEED-DAYCARE-05",
+    "kind": "daycare",
+    "field_key": "age_to_months",
+    "label": "Maximum age accepted",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-HEALTHIANS-MUMB",
+    "center_name": "Healthians Mumbai",
+    "provider_id": "PRV-HEALTHIANS",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-01",
+    "center_name": "Petals Kids Preschool & DayCare Balewadi",
+    "provider_id": "SEED-DAYCARE-01",
+    "kind": "daycare",
+    "field_key": "nap_facility",
+    "label": "Nap / sleep room",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-07",
+    "center_name": "Ashoka Packers and Movers",
+    "provider_id": "SEED-MOVER-07",
+    "kind": "mover",
+    "field_key": "packing_material",
+    "label": "Packing material included",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-AMAZON-MUMB",
+    "center_name": "Amazon Mumbai",
+    "provider_id": "PRV-AMAZON",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-06",
+    "center_name": "Welcome Packers and Movers in Hinjewadi",
+    "provider_id": "SEED-MOVER-06",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-03",
+    "center_name": "Jumpstart Preschool - Baner",
+    "provider_id": "SEED-DAYCARE-03",
+    "kind": "daycare",
+    "field_key": "nap_facility",
+    "label": "Nap / sleep room",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-06",
+    "center_name": "Kidzee Preschool - Hinjawadi Phase 1",
+    "provider_id": "SEED-DAYCARE-06",
+    "kind": "daycare",
+    "field_key": "license_number",
+    "label": "Childcare licence number",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-IGP-BANG",
+    "center_name": "IGP Bangalore",
+    "provider_id": "PRV-IGP",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-RELIANCEDIGITA-BANG",
+    "center_name": "Reliance Digital Bangalore",
+    "provider_id": "PRV-RELIANCEDIGITA",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FOOTPRINTSCHIL-BANG",
+    "center_name": "Footprints Childcare Bangalore",
+    "provider_id": "PRV-FOOTPRINTSCHIL",
+    "kind": "daycare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-06",
+    "center_name": "Hatha Yoga Institute",
+    "provider_id": "SEED-STUDIO-06",
+    "kind": "studio",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-08",
+    "center_name": "Associated Cargo Movers and Packers Pvt Ltd",
+    "provider_id": "SEED-MOVER-08",
+    "kind": "mover",
+    "field_key": "coverage",
+    "label": "Coverage area",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-LAB-03",
+    "center_name": "Diagnopein Diagnostic Center - Wadgaon Sheri",
+    "provider_id": "SEED-LAB-03",
+    "kind": "lab",
+    "field_key": "nabl_accredited",
+    "label": "NABL accredited",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-04",
+    "center_name": "Sampurna Swasthya Yog Kendra - Best Yoga Classes in PCMC",
+    "provider_id": "SEED-STUDIO-04",
+    "kind": "studio",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-03",
+    "center_name": "Jumpstart Preschool - Baner",
+    "provider_id": "SEED-DAYCARE-03",
+    "kind": "daycare",
+    "field_key": "age_to_months",
+    "label": "Maximum age accepted",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-07",
+    "center_name": "Toddlers Nursery | Inclusive Preschool | NIBM Kondhwa",
+    "provider_id": "SEED-DAYCARE-07",
+    "kind": "daycare",
+    "field_key": "cctv_access",
+    "label": "Live CCTV for parents",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-01",
+    "center_name": "Petals Kids Preschool & DayCare Balewadi",
+    "provider_id": "SEED-DAYCARE-01",
+    "kind": "daycare",
+    "field_key": "age_to_months",
+    "label": "Maximum age accepted",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-GYM-02",
+    "center_name": "Sky Fitness & Wellness",
+    "provider_id": "SEED-GYM-02",
+    "kind": "gym",
+    "field_key": "showers",
+    "label": "Showers & changing rooms",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-HOUSINGCOM-PUNE",
+    "center_name": "Housing.com Pune",
+    "provider_id": "PRV-HOUSINGCOM",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-06",
+    "center_name": "Kidzee Preschool - Hinjawadi Phase 1",
+    "provider_id": "SEED-DAYCARE-06",
+    "kind": "daycare",
+    "field_key": "cctv_access",
+    "label": "Live CCTV for parents",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-PORTRONICS-MUMB",
+    "center_name": "Portronics Mumbai",
+    "provider_id": "PRV-PORTRONICS",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-08",
+    "center_name": "ABS FITNESS - MAGARPATTA CITY. GYM. PUNE",
+    "provider_id": "SEED-GYM-08",
+    "kind": "gym",
+    "field_key": "activities",
+    "label": "Activities offered",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-MOVER-03",
+    "center_name": "Jyoti Cargo Packers & Movers",
+    "provider_id": "SEED-MOVER-03",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-08",
+    "center_name": "ABS FITNESS - MAGARPATTA CITY. GYM. PUNE",
+    "provider_id": "SEED-GYM-08",
+    "kind": "gym",
+    "field_key": "equipment",
+    "label": "Equipment available",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-FITNESSFIRSTIN-PUNE",
+    "center_name": "Fitness First India Pune",
+    "provider_id": "PRV-FITNESSFIRSTIN",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-08",
+    "center_name": "Foundree Preschool & Daycare - Pimple Saudagar, Pune",
+    "provider_id": "SEED-DAYCARE-08",
+    "kind": "daycare",
+    "field_key": "meals_included",
+    "label": "Meals provided",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-YATRA-BANG",
+    "center_name": "Yatra Bangalore",
+    "provider_id": "PRV-YATRA",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-07",
+    "center_name": "Toddlers Nursery | Inclusive Preschool | NIBM Kondhwa",
+    "provider_id": "SEED-DAYCARE-07",
+    "kind": "daycare",
+    "field_key": "license_number",
+    "label": "Childcare licence number",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-FITPASS-MUMB",
+    "center_name": "FITPASS Mumbai",
+    "provider_id": "PRV-FITPASS",
+    "kind": "gym",
+    "field_key": "floor_area",
+    "label": "Floor area",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-BIGSMALL-PUNE",
+    "center_name": "Bigsmall Pune",
+    "provider_id": "PRV-BIGSMALL",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-01",
+    "center_name": "Petals Kids Preschool & DayCare Balewadi",
+    "provider_id": "SEED-DAYCARE-01",
+    "kind": "daycare",
+    "field_key": "age_from_months",
+    "label": "Minimum age accepted",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-03",
+    "center_name": "Jumpstart Preschool - Baner",
+    "provider_id": "SEED-DAYCARE-03",
+    "kind": "daycare",
+    "field_key": "age_from_months",
+    "label": "Minimum age accepted",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-PROEVES-MUMB",
+    "center_name": "ProEves Mumbai",
+    "provider_id": "PRV-PROEVES",
+    "kind": "daycare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-PROEVES-BANG",
+    "center_name": "ProEves Bangalore",
+    "provider_id": "PRV-PROEVES",
+    "kind": "daycare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-CLEARTRIPFORBU-BANG",
+    "center_name": "Cleartrip for Business Bangalore",
+    "provider_id": "PRV-CLEARTRIPFORBU",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-03",
+    "center_name": "YC'S POWERHOUSE GYM",
+    "provider_id": "SEED-GYM-03",
+    "kind": "gym",
+    "field_key": "trainer_count",
+    "label": "Certified trainers on staff",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FITPASS-PUNE",
+    "center_name": "FITPASS Pune",
+    "provider_id": "PRV-FITPASS",
+    "kind": "gym",
+    "field_key": "floor_area",
+    "label": "Floor area",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-02",
+    "center_name": "Talyan Home Nursing & First Aid Training Centre in pune",
+    "provider_id": "SEED-ELDERCARE-02",
+    "kind": "eldercare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-SAFEXPRESS-PUNE",
+    "center_name": "Safexpress Pune",
+    "provider_id": "PRV-SAFEXPRESS",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-CLEARTRIPFORBU-MUMB",
+    "center_name": "Cleartrip for Business Mumbai",
+    "provider_id": "PRV-CLEARTRIPFORBU",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-CLEARTRIP-PUNE",
+    "center_name": "Cleartrip Pune",
+    "provider_id": "PRV-CLEARTRIP",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-YATRAFORBUSINE-PUNE",
+    "center_name": "Yatra for Business Pune",
+    "provider_id": "PRV-YATRAFORBUSINE",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-02",
+    "center_name": "Sky Fitness & Wellness",
+    "provider_id": "SEED-GYM-02",
+    "kind": "gym",
+    "field_key": "trainer_count",
+    "label": "Certified trainers on staff",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-RETAIL-04",
+    "center_name": "Neulife Homeopathic Pharmacy - Kalyani Nagar",
+    "provider_id": "SEED-RETAIL-04",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FABRENTO-PUNE",
+    "center_name": "Fabrento Pune",
+    "provider_id": "PRV-FABRENTO",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-CULTFIT-BANG",
+    "center_name": "cult.fit Bangalore",
+    "provider_id": "PRV-CULT",
+    "kind": "gym",
+    "field_key": "trainer_count",
+    "label": "Certified trainers on staff",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-RELIANCEDIGITA-PUNE",
+    "center_name": "Reliance Digital Pune",
+    "provider_id": "PRV-RELIANCEDIGITA",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-URBANCOMPANY-PUNE",
+    "center_name": "Urban Company Pune",
+    "provider_id": "PRV-URBANCOMPANY",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-01",
+    "center_name": "NanaShree Fitness Club",
+    "provider_id": "SEED-STUDIO-01",
+    "kind": "studio",
+    "field_key": "activities",
+    "label": "Activities offered",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-EMERITUS-MUMB",
+    "center_name": "Emeritus Mumbai",
+    "provider_id": "PRV-EMERITUS",
+    "kind": "campus",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-LAB-03",
+    "center_name": "Diagnopein Diagnostic Center - Wadgaon Sheri",
+    "provider_id": "SEED-LAB-03",
+    "kind": "lab",
+    "field_key": "home_collection",
+    "label": "Home sample collection",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-MAGICBRICKS-BANG",
+    "center_name": "MagicBricks Bangalore",
+    "provider_id": "PRV-MAGICBRICKS",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-REDINGTON-MUMB",
+    "center_name": "Redington Mumbai",
+    "provider_id": "PRV-REDINGTON",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-LAB-07",
+    "center_name": "S S DIAGNOSTIC CENTRE",
+    "provider_id": "SEED-LAB-07",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-BIGSMALL-BANG",
+    "center_name": "Bigsmall Bangalore",
+    "provider_id": "PRV-BIGSMALL",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-SAFEXPRESS-BANG",
+    "center_name": "Safexpress Bangalore",
+    "provider_id": "PRV-SAFEXPRESS",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-07",
+    "center_name": "Ashoka Packers and Movers",
+    "provider_id": "SEED-MOVER-07",
+    "kind": "mover",
+    "field_key": "fleet_size",
+    "label": "Trucks in fleet",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-07",
+    "center_name": "Naina Yoga - Best Online Yoga Trainer Pune, Teacher, Classes, Yoga Instructor, Corporate Yoga, Health & Nutrition Trainer",
+    "provider_id": "SEED-STUDIO-07",
+    "kind": "studio",
+    "field_key": "activities",
+    "label": "Activities offered",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-CULTFIT-PUNE",
+    "center_name": "cult.fit Pune",
+    "provider_id": "PRV-CULT",
+    "kind": "gym",
+    "field_key": "floor_area",
+    "label": "Floor area",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-THEYARD",
+    "center_name": "The Yard Strength Club",
+    "provider_id": "PRV-THEYARD",
+    "kind": "gym",
+    "field_key": "trainer_count",
+    "label": "Certified trainers on staff",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-03",
+    "center_name": "YC'S POWERHOUSE GYM",
+    "provider_id": "SEED-GYM-03",
+    "kind": "gym",
+    "field_key": "showers",
+    "label": "Showers & changing rooms",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-CLEARTRIP-BANG",
+    "center_name": "Cleartrip Bangalore",
+    "provider_id": "PRV-CLEARTRIP",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-UPGRAD-MUMB",
+    "center_name": "upGrad Mumbai",
+    "provider_id": "PRV-UPGRAD",
+    "kind": "campus",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-08",
+    "center_name": "Katha Studio | Evolv Fitness | Zumba | Dance | Strength | Nutrition",
+    "provider_id": "SEED-STUDIO-08",
+    "kind": "studio",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-07",
+    "center_name": "Clan fitness club | Best gym in Baner, Pune",
+    "provider_id": "SEED-GYM-07",
+    "kind": "gym",
+    "field_key": "equipment",
+    "label": "Equipment available",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-GYM-04",
+    "center_name": "The Ladies Club",
+    "provider_id": "SEED-GYM-04",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-02",
+    "center_name": "OMX Packers And Movers",
+    "provider_id": "SEED-MOVER-02",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-07",
+    "center_name": "Clan fitness club | Best gym in Baner, Pune",
+    "provider_id": "SEED-GYM-07",
+    "kind": "gym",
+    "field_key": "activities",
+    "label": "Activities offered",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-LAB-07",
+    "center_name": "S S DIAGNOSTIC CENTRE",
+    "provider_id": "SEED-LAB-07",
+    "kind": "lab",
+    "field_key": "nabl_accredited",
+    "label": "NABL accredited",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-DRLALPATHLABS-PUNE",
+    "center_name": "Dr Lal PathLabs Pune",
+    "provider_id": "PRV-DRLALPATHLABS",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FITNESSFIRSTIN-PUNE",
+    "center_name": "Fitness First India Pune",
+    "provider_id": "PRV-FITNESSFIRSTIN",
+    "kind": "gym",
+    "field_key": "floor_area",
+    "label": "Floor area",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-JAROEDUCATION-BANG",
+    "center_name": "Jaro Education Bangalore",
+    "provider_id": "PRV-JAROEDUCATION",
+    "kind": "campus",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-INDEVICE-BANG",
+    "center_name": "Indevice Bangalore",
+    "provider_id": "PRV-INDEVICE",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-06",
+    "center_name": "Welcome Packers and Movers in Hinjewadi",
+    "provider_id": "SEED-MOVER-06",
+    "kind": "mover",
+    "field_key": "fleet_size",
+    "label": "Trucks in fleet",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-CLEARTRIP-MUMB",
+    "center_name": "Cleartrip Mumbai",
+    "provider_id": "PRV-CLEARTRIP",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-REDINGTON-BANG",
+    "center_name": "Redington Bangalore",
+    "provider_id": "PRV-REDINGTON",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-REDINGTON-PUNE",
+    "center_name": "Redington Pune",
+    "provider_id": "PRV-REDINGTON",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-YATRAFORBUSINE-MUMB",
+    "center_name": "Yatra for Business Mumbai",
+    "provider_id": "PRV-YATRAFORBUSINE",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-02",
+    "center_name": "OMX Packers And Movers",
+    "provider_id": "SEED-MOVER-02",
+    "kind": "mover",
+    "field_key": "packing_material",
+    "label": "Packing material included",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-EASEMYTRIP-MUMB",
+    "center_name": "EaseMyTrip Mumbai",
+    "provider_id": "PRV-EASEMYTRIP",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FITPASS-MUMB",
+    "center_name": "FITPASS Mumbai",
+    "provider_id": "PRV-FITPASS",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-THEYOGAINSTITU-PUNE",
+    "center_name": "The Yoga Institute Pune",
+    "provider_id": "PRV-THEYOGAINSTITU",
+    "kind": "studio",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-RELIANCEDIGITA-MUMB",
+    "center_name": "Reliance Digital Mumbai",
+    "provider_id": "PRV-RELIANCEDIGITA",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-URBANCOMPANY-MUMB",
+    "center_name": "Urban Company Mumbai",
+    "provider_id": "PRV-URBANCOMPANY",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-INGRAMMICRO-PUNE",
+    "center_name": "Ingram Micro Pune",
+    "provider_id": "PRV-INGRAMMICRO",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-03",
+    "center_name": "Jyoti Cargo Packers & Movers",
+    "provider_id": "SEED-MOVER-03",
+    "kind": "mover",
+    "field_key": "fleet_size",
+    "label": "Trucks in fleet",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-THEYOGAINSTITU-MUMB",
+    "center_name": "The Yoga Institute Mumbai",
+    "provider_id": "PRV-THEYOGAINSTITU",
+    "kind": "studio",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-BEASTMODE",
+    "center_name": "Beast Mode Gym",
+    "provider_id": "PRV-BEASTMODE",
+    "kind": "gym",
+    "field_key": "trainer_count",
+    "label": "Certified trainers on staff",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-HOUSINGCOM-BANG",
+    "center_name": "Housing.com Bangalore",
+    "provider_id": "PRV-HOUSINGCOM",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-ALLIEDLEMUIR-MUMB",
+    "center_name": "Allied Lemuir Mumbai",
+    "provider_id": "PRV-ALLIEDLEMUIR",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-01",
+    "center_name": "Angels Nurses Bureau - Pune Branch",
+    "provider_id": "SEED-ELDERCARE-01",
+    "kind": "eldercare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-05",
+    "center_name": "YC'S Power House - Available on cult.fit | Best gym in Hinjewadi, Pune",
+    "provider_id": "SEED-GYM-05",
+    "kind": "gym",
+    "field_key": "showers",
+    "label": "Showers & changing rooms",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-02",
+    "center_name": "Kangaroo Kids International Preschool in Kokane Chowk - Pimple Saudagar, Pune",
+    "provider_id": "SEED-DAYCARE-02",
+    "kind": "daycare",
+    "field_key": "meals_included",
+    "label": "Meals provided",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-IRONYARD",
+    "center_name": "Iron Yard Fitness",
+    "provider_id": "PRV-IRONYARD",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FURLENCO-PUNE",
+    "center_name": "Furlenco Pune",
+    "provider_id": "PRV-FURLENCO",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-AMAZON-PUNE",
+    "center_name": "Amazon Pune",
+    "provider_id": "PRV-AMAZON",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-04",
+    "center_name": "Jumpstart Preschool - Magarpatta",
+    "provider_id": "SEED-DAYCARE-04",
+    "kind": "daycare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-NUTRIWORLD-BANG",
+    "center_name": "Nutriworld Bangalore",
+    "provider_id": "PRV-NUTRIWORLD",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-CULTFIT-PUNE",
+    "center_name": "cult.fit Pune",
+    "provider_id": "PRV-CULT",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-03",
+    "center_name": "Jyoti Cargo Packers & Movers",
+    "provider_id": "SEED-MOVER-03",
+    "kind": "mover",
+    "field_key": "packing_material",
+    "label": "Packing material included",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-03",
+    "center_name": "Jumpstart Preschool - Baner",
+    "provider_id": "SEED-DAYCARE-03",
+    "kind": "daycare",
+    "field_key": "staff_ratio",
+    "label": "Staff to child ratio",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-01",
+    "center_name": "Petals Kids Preschool & DayCare Balewadi",
+    "provider_id": "SEED-DAYCARE-01",
+    "kind": "daycare",
+    "field_key": "staff_ratio",
+    "label": "Staff to child ratio",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-EMOHA-MUMB",
+    "center_name": "Emoha Mumbai",
+    "provider_id": "PRV-EMOHA",
+    "kind": "eldercare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-07",
+    "center_name": "Indian Nursing Bureau & Home Health Care Services, pune",
+    "provider_id": "SEED-ELDERCARE-07",
+    "kind": "eldercare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-RENTOMOJO-PUNE",
+    "center_name": "Rentomojo Pune",
+    "provider_id": "PRV-RENTOMOJO",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FLIPKART-MUMB",
+    "center_name": "Flipkart Mumbai",
+    "provider_id": "PRV-FLIPKART",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-LAB-07",
+    "center_name": "S S DIAGNOSTIC CENTRE",
+    "provider_id": "SEED-LAB-07",
+    "kind": "lab",
+    "field_key": "home_collection",
+    "label": "Home sample collection",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-NOBROKERMOVE-BANG",
+    "center_name": "NoBroker Move Bangalore",
+    "provider_id": "PRV-NOBROKERMOVE",
+    "kind": "warehouse",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-04",
+    "center_name": "The Ladies Club",
+    "provider_id": "SEED-GYM-04",
+    "kind": "gym",
+    "field_key": "floor_area",
+    "label": "Floor area",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-TALENTEDGE-BANG",
+    "center_name": "Talentedge Bangalore",
+    "provider_id": "PRV-TALENTEDGE",
+    "kind": "campus",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-07",
+    "center_name": "Toddlers Nursery | Inclusive Preschool | NIBM Kondhwa",
+    "provider_id": "SEED-DAYCARE-07",
+    "kind": "daycare",
+    "field_key": "first_aid_certified",
+    "label": "First-aid certified staff on site",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-02",
+    "center_name": "Vitalife Clinic Wakad",
+    "provider_id": "SEED-CLINIC-02",
+    "kind": "clinic",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-KLAY-MUMB",
+    "center_name": "KLAY Mumbai",
+    "provider_id": "PRV-KLAY",
+    "kind": "daycare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-THYROCARE-MUMB",
+    "center_name": "Thyrocare Mumbai",
+    "provider_id": "PRV-THYROCARE",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-04",
+    "center_name": "New India Packers And Movers",
+    "provider_id": "SEED-MOVER-04",
+    "kind": "mover",
+    "field_key": "coverage",
+    "label": "Coverage area",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-03",
+    "center_name": "Vitalife Clinic",
+    "provider_id": "SEED-CLINIC-03",
+    "kind": "clinic",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-SOTC-BANG",
+    "center_name": "SOTC Bangalore",
+    "provider_id": "PRV-SOTC",
+    "kind": "hotel",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-06",
+    "center_name": "Kidzee Preschool - Hinjawadi Phase 1",
+    "provider_id": "SEED-DAYCARE-06",
+    "kind": "daycare",
+    "field_key": "first_aid_certified",
+    "label": "First-aid certified staff on site",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-MOVER-07",
+    "center_name": "Ashoka Packers and Movers",
+    "provider_id": "SEED-MOVER-07",
+    "kind": "mover",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-TEAMBONDINGIND-MUMB",
+    "center_name": "Team Bonding India Mumbai",
+    "provider_id": "PRV-TEAMBONDINGIND",
+    "kind": "venue",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-MOVER-06",
+    "center_name": "Welcome Packers and Movers in Hinjewadi",
+    "provider_id": "SEED-MOVER-06",
+    "kind": "mover",
+    "field_key": "packing_material",
+    "label": "Packing material included",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "CTR-FITPASS-PUNE",
+    "center_name": "FITPASS Pune",
+    "provider_id": "PRV-FITPASS",
+    "kind": "gym",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-05",
+    "center_name": "Little Millennium Preschool - Wagheshwar, Pune",
+    "provider_id": "SEED-DAYCARE-05",
+    "kind": "daycare",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-FITNESSFIRSTIN-MUMB",
+    "center_name": "Fitness First India Mumbai",
+    "provider_id": "PRV-FITNESSFIRSTIN",
+    "kind": "gym",
+    "field_key": "trainer_count",
+    "label": "Certified trainers on staff",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-AUDIBLE-BANG",
+    "center_name": "Audible Bangalore",
+    "provider_id": "PRV-AUDIBLE",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-THRILLOPHILIA-BANG",
+    "center_name": "Thrillophilia Bangalore",
+    "provider_id": "PRV-THRILLOPHILIA",
+    "kind": "venue",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-RETAIL-06",
+    "center_name": "MedPlus Pharmacy",
+    "provider_id": "SEED-RETAIL-06",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-THYROCARE-PUNE",
+    "center_name": "Thyrocare Pune",
+    "provider_id": "PRV-THYROCARE",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-GYM-05",
+    "center_name": "YC'S Power House - Available on cult.fit | Best gym in Hinjewadi, Pune",
+    "provider_id": "SEED-GYM-05",
+    "kind": "gym",
+    "field_key": "trainer_count",
+    "label": "Certified trainers on staff",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-BOAT-MUMB",
+    "center_name": "boAt Mumbai",
+    "provider_id": "PRV-BOAT",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "CTR-CROMA-MUMB",
+    "center_name": "Croma Mumbai",
+    "provider_id": "PRV-CROMA",
+    "kind": "retail",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-05",
+    "center_name": "Indian fitness club pimple Saudagar",
+    "provider_id": "SEED-STUDIO-05",
+    "kind": "studio",
+    "field_key": "activities",
+    "label": "Activities offered",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-MOVER-02",
+    "center_name": "OMX Packers And Movers",
+    "provider_id": "SEED-MOVER-02",
+    "kind": "mover",
+    "field_key": "fleet_size",
+    "label": "Trucks in fleet",
+    "requirement": "mandatory"
+  },
+  {
+    "center_id": "SEED-C-LAB-03",
+    "center_name": "Diagnopein Diagnostic Center - Wadgaon Sheri",
+    "provider_id": "SEED-LAB-03",
+    "kind": "lab",
+    "field_key": "wheelchair_access",
+    "label": "Wheelchair accessible",
+    "requirement": "recommended"
+  }
+]

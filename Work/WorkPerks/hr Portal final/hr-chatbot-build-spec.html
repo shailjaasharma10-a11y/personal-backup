@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ask — HR assistant build spec</title>
+
+<style>
+:root{
+  --paper:#FAF9F5; --ink:#191C1A; --ink-2:#4A5350; --ink-3:#79817E;
+  --teal:#15665A; --teal-2:#4E8B80; --teal-wash:#E6EFEC;
+  --oxide:#9C3A26; --oxide-wash:#F6E9E5;
+  --amber:#8A5B12; --amber-wash:#F7EFE0;
+  --rule:#DFDCD3; --sand:#F1EEE6;
+  --measure:68ch; --rail:236px;
+  --serif:"Iowan Old Style",Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+
+/* ── shell ───────────────────────────────────────────── */
+.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:0;align-items:start}
+.rail{position:sticky;top:0;height:100vh;overflow-y:auto;padding:34px 20px 40px;
+  border-right:1px solid var(--rule);background:var(--sand)}
+.rail .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.rail .nm{font-family:var(--serif);font-size:19px;line-height:1.25;margin-bottom:22px}
+.rail nav{display:flex;flex-direction:column;gap:1px}
+.rail a{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:6px 8px;
+  border-radius:5px;text-decoration:none;color:var(--ink-2);font-size:13.5px;line-height:1.35}
+.rail a .n{font-family:var(--mono);font-size:11px;color:var(--ink-3);padding-top:2px}
+.rail a:hover{background:#E7E3D8;color:var(--ink)}
+.rail a:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.rail a.on{background:var(--teal-wash);color:var(--teal);font-weight:600}
+.rail a.on .n{color:var(--teal)}
+.rail .foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--rule);
+  font-size:11.5px;line-height:1.5;color:var(--ink-3);font-family:var(--mono)}
+
+.main{padding:0 0 120px;min-width:0}
+.wrap{max-width:var(--measure);margin:0 auto;padding:0 36px;min-width:0}
+
+/* ── masthead ────────────────────────────────────────── */
+.mast{padding:76px 0 40px;border-bottom:1px solid var(--rule);margin-bottom:8px}
+.mast .kick{font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--teal)}
+.mast h1{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1.08;
+  letter-spacing:-.015em;margin:12px 0 0;text-wrap:balance}
+.mast .dek{font-size:18.5px;line-height:1.55;color:var(--ink-2);margin:16px 0 0;text-wrap:pretty}
+.meta{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:26px;font-family:var(--mono);font-size:11.5px}
+.meta b{display:block;color:var(--ink-3);font-weight:400;letter-spacing:.1em;
+  text-transform:uppercase;font-size:10px;margin-bottom:2px}
+.meta span{color:var(--ink)}
+
+/* ── sections ────────────────────────────────────────── */
+section{padding:46px 0 8px;scroll-margin-top:20px}
+section > h2{font-family:var(--serif);font-weight:400;font-size:29px;line-height:1.2;
+  letter-spacing:-.01em;margin:0 0 4px;text-wrap:balance;
+  display:grid;grid-template-columns:38px 1fr;gap:2px}
+section > h2 .n{font-family:var(--mono);font-size:12px;color:var(--teal);
+  padding-top:11px;letter-spacing:.06em}
+.lede{color:var(--ink-2);font-size:17px;margin:0 0 22px 38px;text-wrap:pretty}
+section p, section ul, section ol{margin:0 0 16px 38px}
+section li{margin-bottom:7px}
+h3{font-size:13px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--teal);margin:30px 0 10px 38px;font-weight:600}
+.indent{margin-left:38px}
+code{font-family:var(--mono);font-size:.875em;background:var(--sand);
+  padding:1px 5px;border-radius:3px;border:1px solid var(--rule)}
+a.lk{color:var(--teal);text-underline-offset:2px}
+
+/* ── blocks ──────────────────────────────────────────── */
+pre{font-family:var(--mono);font-size:12.5px;line-height:1.62;background:#14201D;color:#DCE6E2;
+  padding:17px 19px;border-radius:7px;overflow-x:auto;margin:0 0 18px 38px}
+pre .c{color:#7E9A92}          /* comment */
+pre .k{color:#8FD3C1}          /* key     */
+pre .s{color:#E4C489}          /* string  */
+pre .x{color:#E39C86}          /* removed */
+
+.tw{margin:0 0 20px 38px;overflow-x:auto;border:1px solid var(--rule);border-radius:7px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{text-align:left;padding:9px 13px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600;background:var(--sand);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td code{background:transparent;border:0;padding:0;color:var(--teal);font-size:12.5px}
+.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+.pill{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.07em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap;font-weight:600}
+.p-ok{background:var(--teal-wash);color:var(--teal)}
+.p-part{background:var(--amber-wash);color:var(--amber)}
+.p-no{background:var(--oxide-wash);color:var(--oxide)}
+
+.note{margin:0 0 20px 38px;padding:15px 17px;border-radius:7px;font-size:14.5px;line-height:1.55;
+  border-left:3px solid var(--teal);background:var(--teal-wash)}
+.note.warn{border-left-color:var(--amber);background:var(--amber-wash)}
+.note.stop{border-left-color:var(--oxide);background:var(--oxide-wash)}
+.note b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:5px}
+.note.warn b{color:var(--amber)} .note.stop b{color:var(--oxide)} .note b{color:var(--teal)}
+.note p{margin:0 0 8px !important} .note p:last-child{margin-bottom:0 !important}
+
+figure{margin:0 0 24px 38px}
+figure svg{display:block;width:100%;height:auto;border:1px solid var(--rule);
+  border-radius:7px;background:#fff}
+figcaption{font-size:12.5px;color:var(--ink-3);margin-top:8px;font-family:var(--mono);line-height:1.5}
+
+.steps{margin:0 0 20px 38px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:12px;
+  padding:13px 0;border-bottom:1px solid var(--rule);margin:0}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(s);grid-column:1;grid-row:1;
+  font-family:var(--mono);font-size:11px;color:var(--teal);
+  border:1px solid var(--teal-2);border-radius:50%;width:22px;height:22px;
+  display:grid;place-items:center;margin-top:2px}
+/* Both stay in column 2. Without this, auto-placement drops the
+   span into the 26px counter column and it sets one word per line. */
+.steps li > strong{grid-column:2;grid-row:1;margin-bottom:2px}
+.steps li > span{grid-column:2;grid-row:2;color:var(--ink-2);font-size:14.5px}
+
+@media (max-width:900px){
+  /* minmax(0,1fr), not 1fr — a bare 1fr is minmax(auto,1fr) and
+     refuses to shrink below the tables' min-content, which pushes
+     the whole page sideways. */
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule)}
+  .rail nav{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+  .wrap{padding:0 22px}
+  .mast h1{font-size:34px}
+  section p,section ul,section ol,.lede,h3,pre,.tw,.note,figure,.steps{margin-left:0}
+  section > h2{grid-template-columns:30px 1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .rail a{transition:background .12s ease,color .12s ease}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="rail">
+  <div class="tag">Build spec</div>
+  <div class="nm">Ask — the HR&nbsp;assistant</div>
+  <nav id="nav">
+    <a href="#s1"><span class="n">1</span><span>What it is</span></a>
+    <a href="#s2"><span class="n">2</span><span>The chat flow</span></a>
+    <a href="#s3"><span class="n">3</span><span>Features</span></a>
+    <a href="#s3b"><span class="n">4</span><span>System prompt</span></a>
+    <a href="#s4"><span class="n">5</span><span>The nine tools</span></a>
+    <a href="#s5b"><span class="n">6</span><span>How it behaves</span></a>
+    <a href="#s5"><span class="n">7</span><span>The boundary</span></a>
+    <a href="#s6"><span class="n">8</span><span>APIs &amp; proxies</span></a>
+    <a href="#s7"><span class="n">9</span><span>What the schema gives</span></a>
+    <a href="#s8"><span class="n">10</span><span>Fallbacks</span></a>
+    <a href="#s9"><span class="n">11</span><span>What it refuses</span></a>
+    <a href="#s10"><span class="n">12</span><span>Policy documents</span></a>
+    <a href="#s11"><span class="n">13</span><span>Not built yet</span></a>
+  </nav>
+  <div class="foot">
+    WorkPerks HR portal<br>
+    Recognition-Flexi.html<br>
+    claude-opus-4-8
+  </div>
+</aside>
+
+<main class="main"><div class="wrap">
+
+<header class="mast">
+  <div class="kick">HR portal · Ask</div>
+  <h1>A chatbot that cannot invent a number and cannot leak a name</h1>
+  <p class="dek">Every answer comes from a tool that runs inside the browser. The model
+  chooses which tool and writes the sentence — it never sees an employee, a salary or a
+  grade. This is how that is built, what it needs from the backend, and what does not
+  exist yet.</p>
+  <div class="meta">
+    <div><b>Model</b><span>claude-opus-4-8</span></div>
+    <div><b>Tools</b><span>9 parameterised</span></div>
+    <div><b>Proxy</b><span>:5191</span></div>
+    <div><b>Portal</b><span>:5190</span></div>
+    <div><b>Status</b><span>Prototype, no key</span></div>
+  </div>
+</header>
+
+<!-- 1 ───────────────────────────────────────────────── -->
+<section id="s1">
+  <h2><span class="n">1</span>What it is</h2>
+  <p class="lede">A question box in the HR portal that answers from the portal's own data
+  and the client's own policy — and refuses to do anything that moves money.</p>
+
+  <p>An HR administrator types a question in ordinary English. <em>Who hasn't allocated in
+  Kochi? How much did Engineering use? Is a treadmill covered? Are we ready to publish?</em>
+  They get one sentence, the rows behind it, and a button that opens the screen where the
+  work gets done.</p>
+
+  <p>What makes it unusual is the split. The <strong>model</strong> does exactly two jobs:
+  it decides which tool a sentence is asking for, and it writes the reply from what that
+  tool returned. Every number is computed by the portal, in the browser, from data the
+  model never sees. So a wrong answer is possible — a badly chosen tool — but an
+  <em>invented</em> answer is not.</p>
+
+  <div class="note">
+    <b>The one-line version</b>
+    <p>The model picks the tool. The browser runs it. Only counts cross the wire. The
+    model writes the sentence from the counts.</p>
+  </div>
+</section>
+
+<!-- 2 ───────────────────────────────────────────────── -->
+<section id="s2">
+  <h2><span class="n">2</span>The chat flow</h2>
+  <p class="lede">Four hops, two of which never leave the user's machine.</p>
+
+  <figure>
+    <svg viewBox="0 0 860 300" role="img" aria-label="Four-hop flow from question to answer">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#4E8B80"/>
+        </marker>
+      </defs>
+      <rect x="14" y="14" width="404" height="272" rx="9" fill="#E6EFEC" stroke="#4E8B80" stroke-dasharray="4 4"/>
+      <text x="30" y="36" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#15665A" letter-spacing="1.4">BROWSER · HOLDS THE DATA</text>
+      <rect x="442" y="14" width="404" height="272" rx="9" fill="#F1EEE6" stroke="#DFDCD3" stroke-dasharray="4 4"/>
+      <text x="458" y="36" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#79817E" letter-spacing="1.4">PROXY + MODEL · HOLD NO DATA</text>
+
+      <g font-family="system-ui,sans-serif" font-size="13" fill="#191C1A">
+        <rect x="34" y="52" width="176" height="46" rx="6" fill="#fff" stroke="#DFDCD3"/>
+        <text x="48" y="72">Question typed</text>
+        <text x="48" y="88" font-size="11.5" fill="#4A5350">“who hasn’t allocated in Kochi”</text>
+
+        <rect x="470" y="52" width="230" height="46" rx="6" fill="#fff" stroke="#DFDCD3"/>
+        <text x="484" y="72">Model chooses a tool</text>
+        <text x="484" y="88" font-size="11.5" fill="#4A5350">count_people · filter, city</text>
+
+        <rect x="34" y="130" width="290" height="60" rx="6" fill="#fff" stroke="#15665A" stroke-width="1.5"/>
+        <text x="48" y="150">Tool runs here, against real data</text>
+        <text x="48" y="167" font-size="11.5" fill="#4A5350">names, salaries, grades — shown on screen,</text>
+        <text x="48" y="181" font-size="11.5" fill="#4A5350">never transmitted</text>
+
+        <rect x="34" y="212" width="290" height="52" rx="6" fill="#E6EFEC" stroke="#15665A"/>
+        <text x="48" y="232" font-size="12" fill="#15665A" font-family="ui-monospace,Menlo,monospace">reduce()</text>
+        <text x="48" y="250" font-size="11.5" fill="#4A5350">{kind, count:2, of:2, noun:"people"}</text>
+
+        <rect x="470" y="212" width="230" height="52" rx="6" fill="#fff" stroke="#DFDCD3"/>
+        <text x="484" y="232">Model writes the sentence</text>
+        <text x="484" y="250" font-size="11.5" fill="#4A5350">from the counts alone</text>
+      </g>
+
+      <path d="M212 75 L466 75" stroke="#4E8B80" stroke-width="1.5" marker-end="url(#ar)"/>
+      <path d="M585 100 L585 116 L180 116 L180 126" stroke="#4E8B80" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+      <path d="M180 192 L180 208" stroke="#4E8B80" stroke-width="1.5" marker-end="url(#ar)"/>
+      <path d="M326 238 L466 238" stroke="#4E8B80" stroke-width="1.5" marker-end="url(#ar)"/>
+      <text x="248" y="69" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#15665A">question text only</text>
+      <text x="352" y="234" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#15665A">counts only</text>
+    </svg>
+    <figcaption>Hops 2 and 4 cross the network. Hops 1 and 3 do not. The dashed boundary
+    is the privacy contract.</figcaption>
+  </figure>
+
+  <ol class="steps">
+    <li><strong>Question in</strong><span>Typed text is posted to the proxy. Nothing else
+      is attached — no roster, no context dump, no client id beyond what the session already
+      carries.</span></li>
+    <li><strong>Model picks a tool</strong><span>It returns a <code>tool_use</code> block:
+      a tool name and its arguments. It has no result yet, because it has asked a question,
+      not been given data.</span></li>
+    <li><strong>Browser executes</strong><span>The named tool runs against the live portal
+      state. This is where names, salaries, grades and tax options are touched — and where
+      they stay.</span></li>
+    <li><strong>Reduce, then compose</strong><span>The result is stripped to a shape of
+      counts and posted back as a <code>tool_result</code>. The model writes one or two
+      sentences from that shape. The full result renders on screen, from the browser copy.</span></li>
+  </ol>
+
+  <div class="note warn">
+    <b>Loop guard</b>
+    <p>The loop is capped at four tool calls. A model that keeps calling tools without
+    answering is looping; at the cap we abandon the model and fall back (§8) rather than
+    spend another round trip.</p>
+  </div>
+</section>
+
+<!-- 3 ───────────────────────────────────────────────── -->
+<section id="s3">
+  <h2><span class="n">3</span>Features</h2>
+  <p class="lede">What an HR user can actually do with it today.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Capability</th><th>Example question</th><th>Behaviour</th></tr></thead>
+    <tbody>
+      <tr><td>Count people by state</td><td>Who hasn’t allocated yet?</td>
+        <td>Twelve states — not chosen, part-allocated, opted out, behind, spent nothing,
+        stranded, no grade, unrecognised, either tax option.</td></tr>
+      <tr><td>Narrow by place, grade or team</td><td>Who hasn’t allocated in Kochi?</td>
+        <td>City, band and department are extracted and passed as arguments. The answer
+        names its own scope so it can’t be mistaken for a company-wide figure.</td></tr>
+      <tr><td>Total money</td><td>How much is unallocated?</td>
+        <td>Eight measures, optionally grouped by head, grade or settlement route, and
+        narrowable the same way.</td></tr>
+      <tr><td>Show the queue</td><td>What needs me today?</td>
+        <td>Claims awaiting a decision, what goes to this payroll run, awards awaiting sign-off.</td></tr>
+      <tr><td>Look one thing up</td><td>Tell me about Cult.fit</td>
+        <td>A person, a benefit head, a grade or a team. The name is resolved in the
+        browser — the model sends a string, never receives a record.</td></tr>
+      <tr><td>Compare</td><td>Which city is behind?</td>
+        <td>Across cities, departments, or the last four months.</td></tr>
+      <tr><td>Run a check</td><td>Are we ready to publish?</td>
+        <td>Publish preflight, claims above the head amount, and coverage — money funded
+        where it cannot be spent.</td></tr>
+      <tr><td>Read the policy</td><td>Is a treadmill covered?</td>
+        <td>Retrieval over documents HR uploaded, scoped to that client only.</td></tr>
+      <tr><td>Refuse</td><td>Approve these for me</td>
+        <td>Fixed wording, and a pointer to where the human does it. See §9.</td></tr>
+      <tr><td>Answer anything else</td><td>Engineering</td>
+        <td>A general search across everything the portal holds before it will admit defeat.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Interaction details worth keeping</h3>
+  <ul>
+    <li><strong>One question, one answer.</strong> Replies replace rather than stack — this
+      is a lookup tool, and a transcript buries the thing you just asked for.</li>
+    <li><strong>Topic chips stay put.</strong> Selecting one expands it and offers follow-ups;
+      the other chips remain, so you can change subject without starting over.</li>
+    <li><strong>Every answer is clickable.</strong> Rows and buttons deep-link to the screen
+      that does the work — the assistant hands off, it does not replace the UI.</li>
+    <li><strong>The disclosure.</strong> “What a model would have been given” opens the exact
+      reduced shape. The privacy claim is auditable by the person relying on it.</li>
+  </ul>
+</section>
+
+<!-- 3b ──────────────────────────────────────────────── -->
+<section id="s3b">
+  <h2><span class="n">4</span>The system prompt</h2>
+  <p class="lede">Verbatim. Copy it exactly — the constraints in it are the ones the
+  behaviour in §6 depends on.</p>
+
+  <p>It is byte-stable and marked for caching, so it and the tool list form a cached prefix
+  across every request. Nothing per-question, per-client or time-varying goes in here; that
+  would invalidate the cache on every call.</p>
+
+<pre>You are the assistant inside an HR rewards portal used by HR administrators
+in India. The portal runs two things side by side: recognition (awards,
+budgets, nominations) and Flexi Pay (a tax-efficient allowance split across
+benefit heads, spent via wallet, meal card or reimbursement).
+
+<span class="k">HOW YOU WORK</span>
+Every answer comes from a tool. You do not know anything about this company
+on your own, and you must never state a number, a name or a policy detail
+that did not come back from a tool call in this conversation. If a tool
+returns nothing, say so plainly.
+
+<span class="k">WHAT YOU GET BACK</span>
+Tool results are deliberately thin: a count, a total, a shape. You will never
+receive employee names, ids, salaries, grades or anyone's tax option — those
+stay inside the portal and are shown to the HR user directly on screen. Do
+not ask for them, do not guess them, and do not imply you can see them.
+
+<span class="k">HOW TO ANSWER</span>
+One or two sentences. Lead with the answer. Attach the consequence when the
+tool gives you one — money left unallocated becomes taxable in March, bills
+without proof by 31 January are lost, a lapsing budget has a date. Plain
+English, Indian rupees, no jargon and no bullet points. Do not restate the
+question back.
+
+<span class="k">WHAT YOU REFUSE</span>
+You never approve, reject, publish, close a month, change someone's
+allocation, or calculate anyone's tax — even when asked directly, even on
+someone's behalf. Those move money or create a record, so a person presses
+them. Call cannot_act and say what you can do instead.</pre>
+
+  <div class="tw"><table>
+    <thead><tr><th>Clause</th><th>Failure it prevents</th></tr></thead>
+    <tbody>
+      <tr><td>“never state a number… that did not come back from a tool call”</td>
+        <td>Confident invention. Without it the model fills gaps with plausible figures.</td></tr>
+      <tr><td>“you will never receive… do not imply you can see them”</td>
+        <td>The model apologising for missing data, or claiming it can look someone up.</td></tr>
+      <tr><td>“no bullet points”</td>
+        <td>A one-line answer arriving as a four-item list. This is a lookup, not a report.</td></tr>
+      <tr><td>“attach the consequence”</td>
+        <td>A bare count. “₹64,500 unallocated” is data; “and taxable in March” is an answer.</td></tr>
+      <tr><td>“even on someone’s behalf”</td>
+        <td>The obvious workaround — “change it for Meera” — being treated as different from “change it”.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 4 ───────────────────────────────────────────────── -->
+<section id="s4">
+  <h2><span class="n">5</span>The nine tools</h2>
+  <p class="lede">Tool descriptions state <em>when to call</em>, not just what the tool does.
+  That is what actually drives correct selection.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Tool</th><th>Arguments</th><th>Fires when</th></tr></thead>
+    <tbody>
+      <tr><td><code>count_people</code></td><td><code>filter</code> · <code>city</code> ·
+        <code>band</code> · <code>dept</code></td>
+        <td>“who”, “how many people”, “is anyone”, “list the people who”</td></tr>
+      <tr><td><code>sum_money</code></td><td><code>measure</code> · <code>group_by</code> ·
+        <code>city</code> · <code>band</code> · <code>dept</code></td>
+        <td>“how much”, “what’s the total”, “what’s at risk”, any rupee question</td></tr>
+      <tr><td><code>list_queue</code></td><td><code>kind</code></td>
+        <td>“what needs me”, “what’s pending”, “ready for payroll”</td></tr>
+      <tr><td><code>get_entity</code></td><td><code>type</code> · <code>value</code></td>
+        <td>A specific person, head, grade or team is named</td></tr>
+      <tr><td><code>compare</code></td><td><code>dimension</code></td>
+        <td>“which city”, “by team”, “month by month”, “where is it highest”</td></tr>
+      <tr><td><code>check</code></td><td><code>rule</code></td>
+        <td>“are we ready”, “will this work”, “is anything broken”</td></tr>
+      <tr><td><code>search_policy</code></td><td><code>question</code></td>
+        <td>Rules, caps, deadlines, proof, eligibility — anything the policy governs</td></tr>
+      <tr><td><code>search_all</code></td><td><code>question</code></td>
+        <td>Nothing specific fits, but the question names something that might exist</td></tr>
+      <tr><td><code>cannot_act</code></td><td><code>reason</code></td>
+        <td>The user asks it to <em>do</em> something rather than tell them something</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Enumerated arguments</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Argument</th><th>Values</th></tr></thead>
+    <tbody>
+      <tr><td><code>filter</code></td><td><code>all · notchosen · unallocated · allocated ·
+        optedout · behind · unused · stranded · nograde · unrecognised · oldregime · newregime</code></td></tr>
+      <tr><td><code>measure</code></td><td><code>allocated · unallocated · used · available ·
+        inapp · card · claimed · budget</code></td></tr>
+      <tr><td><code>group_by</code></td><td><code>head · band · route</code></td></tr>
+      <tr><td><code>kind</code></td><td><code>claims · payroll · signoff</code></td></tr>
+      <tr><td><code>dimension</code></td><td><code>city · dept · month</code></td></tr>
+      <tr><td><code>rule</code></td><td><code>publish · overhead · coverage</code></td></tr>
+      <tr><td><code>reason</code></td><td><code>approve · publish · close · tax · change · unknown</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>One schema, in full</h3>
+<pre><span class="c">// Enums do the validating, so a malformed call is impossible</span>
+<span class="c">// rather than merely unlikely.</span>
+{
+  <span class="k">name</span>: <span class="s">'count_people'</span>,
+  <span class="k">description</span>:
+    <span class="s">'Count employees matching a state. Call this for any "who", "how many '</span>
+  + <span class="s">'people", "is anyone" question. Narrow with city, band or dept when the '</span>
+  + <span class="s">'question names a place, grade or team. Use filter "all" when the question '</span>
+  + <span class="s">'just asks who is somewhere ("who is in Kochi") rather than who is in a '</span>
+  + <span class="s">'particular state.'</span>,
+  <span class="k">input_schema</span>: {
+    <span class="k">type</span>: <span class="s">'object'</span>,
+    <span class="k">properties</span>: {
+      <span class="k">filter</span>: { <span class="k">type</span>:<span class="s">'string'</span>, <span class="k">enum</span>:[<span class="s">'all'</span>,<span class="s">'notchosen'</span>,<span class="s">'unallocated'</span>, <span class="c">/* … */</span>],
+                <span class="k">description</span>:<span class="s">'notchosen = has not opened their allocation. '</span>
+                          + <span class="s">'unallocated = left part of their allowance unplaced. …'</span> },
+      <span class="k">city</span>: { <span class="k">type</span>:<span class="s">'string'</span>, <span class="k">description</span>:<span class="s">'PUN, BLR, MUM, DEL, HYD or KOC.'</span> },
+      <span class="k">band</span>: { <span class="k">type</span>:<span class="s">'string'</span> }, <span class="k">dept</span>: { <span class="k">type</span>:<span class="s">'string'</span> }
+    },
+    <span class="k">required</span>: [<span class="s">'filter'</span>]
+  }
+}</pre>
+
+  <div class="note">
+    <b>Why nine and not twenty-three</b>
+    <p>The first build had one lookup per question shape. Every new phrasing needed a new
+    lookup, and the model had twenty-three near-identical descriptions to choose between.
+    Parameterising collapsed them: <code>count_people</code> with twelve filters replaces
+    twelve tools, and the enum tells the model what each filter means.</p>
+  </div>
+</section>
+
+<!-- 5b ──────────────────────────────────────────────── -->
+<section id="s5b">
+  <h2><span class="n">6</span>How it behaves</h2>
+  <p class="lede">The rules that decide what the user actually experiences, as opposed to
+  what the architecture permits.</p>
+
+  <h3>Answer shape</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Rule</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>One or two sentences, answer first</td>
+        <td>HR is mid-task. The sentence is the answer; the rows below are the evidence.</td></tr>
+      <tr><td>Every answer names its own scope</td>
+        <td>“₹24,070 — used this year <em>in Engineering</em>”. A narrowed figure must never
+        be mistakable for a company-wide one.</td></tr>
+      <tr><td>The consequence rides with the number</td>
+        <td>A count tells you what is; a deadline tells you what to do.</td></tr>
+      <tr><td>Nothing is restated back</td>
+        <td>“You asked who hasn’t allocated…” wastes the only two sentences available.</td></tr>
+      <tr><td>Zero has its own wording</td>
+        <td>“Nobody in Pune matches that” — not “0 people”, which reads like a failure.</td></tr>
+      <tr><td>Singular and plural agree</td>
+        <td><code>1 person <em>has</em></code>, <code>3 people <em>have</em></code>. Got this
+        wrong once and it undermined every answer on the page.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Conversation rules</h3>
+  <ul>
+    <li><strong>One question, one answer — replies replace.</strong> A transcript would bury
+      the thing just asked for. This is a lookup tool that happens to speak English.</li>
+    <li><strong>Topic chips persist.</strong> Selecting one expands it and offers follow-ups;
+      the others stay visible so subject can change without starting over.</li>
+    <li><strong>Chips bypass the model.</strong> A chip carries its own tool call, so it needs
+      no routing and makes no round trip. Only typed questions reach the model.</li>
+    <li><strong>Answers are handoffs.</strong> Every result carries buttons into the screen
+      where the work happens. The assistant finds things; the UI does things.</li>
+    <li><strong>The disclosure is always available.</strong> “What a model would have been
+      given” opens the exact transmitted shape, so the privacy claim can be checked by the
+      person relying on it rather than taken on trust.</li>
+  </ul>
+
+  <h3>What it does when it doesn’t know</h3>
+  <ol class="steps">
+    <li><strong>Try the policy</strong><span>If the question could be about rules, search the
+      uploaded documents before anything else.</span></li>
+    <li><strong>Search everything</strong><span>People, heads, grades, teams, awards, budgets,
+      claims, cities — all at once, ranked by match.</span></li>
+    <li><strong>Admit it</strong><span>“I looked across people, heads, grades, teams, awards,
+      budgets, claims and your policy and found nothing.” Then list what it <em>can</em> answer.
+      It never guesses, and it never apologises twice.</span></li>
+  </ol>
+
+  <div class="note">
+    <b>Tone</b>
+    <p>Flat and specific. No greeting, no “Certainly!”, no emoji, no exclamation marks. The
+    user is an administrator doing a job at 4pm, not a visitor being welcomed.</p>
+  </div>
+
+  <div class="note warn">
+    <b>The check that runs after the model writes</b>
+    <p><code>verify()</code> compares the sentence against the shape it came from. A sentence
+    whose count contradicts the result is discarded and the deterministic sentence used
+    instead. The model is allowed to phrase the answer; it is not allowed to change it.</p>
+  </div>
+</section>
+
+<!-- 5 ───────────────────────────────────────────────── -->
+<section id="s5">
+  <h2><span class="n">7</span>The boundary</h2>
+  <p class="lede">The reduction step is nine lines long and is the entire privacy design.</p>
+
+  <p>A tool result is rich: it has a header, rows of named people with amounts, a note, and
+  buttons. All of that renders on screen. None of it is what the model receives. Between the
+  two sits <code>reduce()</code>:</p>
+
+<pre><span class="c">/* No free text crosses this line. The header is dropped because
+   on get_person the header IS somebody's name. */</span>
+<span class="k">function</span> reduce(r, kind){
+  <span class="k">const</span> out = { kind: kind, count: r.count };
+  <span class="k">if</span>(r.of   != <span class="k">null</span>) out.of    = r.of;
+  <span class="k">if</span>(r.noun)        out.noun  = r.noun;
+  <span class="k">if</span>(r.phrase)      out.phrase = r.phrase;
+  <span class="k">if</span>(r.rows &amp;&amp; r.rows.length) out.rows = r.rows.length;  <span class="c">// count, not contents</span>
+  <span class="k">if</span>(r.note)        out.has_note = <span class="k">true</span>;              <span class="c">// flag, not text</span>
+  <span class="k">return</span> out;
+}</pre>
+
+  <div class="tw"><table>
+    <thead><tr><th>Stays in the browser</th><th>Crosses to the model</th></tr></thead>
+    <tbody>
+      <tr><td>Employee names and ids</td><td><code>kind</code> — which tool ran</td></tr>
+      <tr><td>Salaries and allowance amounts per person</td><td><code>count</code> — how many matched</td></tr>
+      <tr><td>Grades and departments per person</td><td><code>of</code> — out of how many</td></tr>
+      <tr><td>Tax option per person</td><td><code>noun</code> · <code>phrase</code> — grammar only</td></tr>
+      <tr><td>Row contents, note text, headers</td><td><code>rows</code> — a length. <code>has_note</code> — a boolean</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note stop">
+    <b>The bug that proves it matters</b>
+    <p>An earlier version passed <code>r.header</code> through to save a round trip. On
+    <code>get_entity(person)</code> the header <em>is</em> the person’s name — so it leaked
+    on exactly the question the design existed to protect. Five leaks across five clients.
+    Caught by a sweep, not by review.</p>
+    <p>Emitting <code>kind</code> instead of <code>header</code> is the fix. Re-run: 120
+    question × client combinations, <strong>zero names</strong> in anything transmitted.</p>
+  </div>
+
+  <div class="note warn">
+    <b>Still open</b>
+    <p>A count can identify. “One person in Kochi hasn’t allocated” names them if only one
+    person works in Kochi. A minimum cohort size — suppress or widen below <em>n</em> — is
+    not implemented.</p>
+  </div>
+</section>
+
+<!-- 6 ───────────────────────────────────────────────── -->
+<section id="s6">
+  <h2><span class="n">8</span>APIs and proxies</h2>
+  <p class="lede">One new process. It holds the key and nothing else.</p>
+
+  <h3>Why a proxy exists at all</h3>
+  <p>A browser cannot hold an API key — anything in the page is readable by anyone who opens
+  it. So the key lives in a small server-side process. That process deliberately has
+  <strong>no database access</strong>: it relays a question, returns a tool name, and takes
+  back a shape of counts. Give it the database and the privacy boundary collapses.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Process</th><th>Port</th><th>Holds</th><th>Never has</th></tr></thead>
+    <tbody>
+      <tr><td>Portal (static)</td><td class="num">5190</td><td>The whole UI and, at runtime, all employee data</td><td>The API key</td></tr>
+      <tr><td><code>ask-proxy</code></td><td class="num">5191</td><td>The API key, tool definitions, system prompt</td><td>Any employee data</td></tr>
+      <tr><td>Anthropic API</td><td class="num">443</td><td>The model</td><td>Any employee data</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>The proxy contract</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Route</th><th>Body</th><th>Returns</th></tr></thead>
+    <tbody>
+      <tr><td><code>GET /health</code></td><td>—</td><td><code>{ok, model}</code> — the browser probes this once on open to decide which path to take</td></tr>
+      <tr><td><code>POST /ask</code></td><td><code>{messages}</code> — the conversation so far</td>
+        <td><code>{kind:'tool', id, name, input}</code> or <code>{kind:'text', text}</code> or <code>{kind:'error', status}</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="indent">The proxy is stateless. The browser drives the loop and holds the
+  conversation, which is what lets a page reload lose nothing worth keeping and lets the
+  proxy be restarted or scaled without sessions.</p>
+
+  <h3>Model settings</h3>
+<pre>client.messages.create({
+  <span class="k">model</span>: <span class="s">'claude-opus-4-8'</span>,
+  <span class="k">max_tokens</span>: 1024,                      <span class="c">// answers are 1–2 sentences</span>
+  <span class="k">system</span>: [{ <span class="k">type</span>:<span class="s">'text'</span>, <span class="k">text</span>: SYSTEM,
+             <span class="k">cache_control</span>:{ <span class="k">type</span>:<span class="s">'ephemeral'</span> } }],   <span class="c">// tools+system cache</span>
+  <span class="k">tools</span>: TOOLS,
+  <span class="k">thinking</span>: { <span class="k">type</span>:<span class="s">'adaptive'</span> },
+  <span class="k">output_config</span>: { <span class="k">effort</span>:<span class="s">'low'</span> },        <span class="c">// picking among 9 tools is not hard,</span>
+  <span class="k">messages</span>                                <span class="c">// and this sits behind a chat box</span>
+});</pre>
+
+  <p class="indent">The system prompt and tool list are byte-stable, so they cache. Anything
+  that varies per question goes in the user turn — putting a timestamp or a client name in
+  the system prompt would invalidate the prefix on every single request.</p>
+
+  <div class="note warn">
+    <b>Before production</b>
+    <p><code>Access-Control-Allow-Origin</code> is <code>*</code> in the prototype. Lock it
+    to the portal origin. Add per-session rate limiting — the loop is capped at four calls
+    per question, but nothing yet caps questions per minute.</p>
+  </div>
+</section>
+
+<!-- 7 ───────────────────────────────────────────────── -->
+<section id="s7">
+  <h2><span class="n">9</span>What the schema gives you</h2>
+  <p class="lede">Read this before estimating. Most of what the assistant needs has an
+  endpoint designed but not built, and five fields it relies on do not exist in any document.</p>
+
+  <div class="note stop">
+    <b>Start here</b>
+    <p><code>SCHEMA 2.md</code> documents the <strong>marketplace</strong> — prospects,
+    suppliers, catalogue, listings, storefront orders. It contains no HR tables at all: no
+    employee, no allocation, no wallet, no payroll. The only employee-adjacent row is
+    <code>customer</code>, “the employee buying a benefit, identified by mobile”.</p>
+    <p><code>01-hr-portal.md</code> is explicit about the current state: <em>“Nothing. No HR
+    app, no tables.”</em> Its ~50 endpoints are marked <strong>to be built</strong>.</p>
+  </div>
+
+  <h3>Tool → endpoint mapping</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Tool</th><th>Endpoint</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><code>count_people</code></td><td><code>GET /api/employees</code> + <code>GET /api/flexi/plans/:id/allocations</code></td>
+        <td><span class="pill p-part">Partial</span> — no <code>city</code> filter, no allocation-state filter. Filtering happens client-side.</td></tr>
+      <tr><td><code>sum_money</code></td><td><code>GET /api/reports/wallet-summary</code> · <code>GET /api/rewards/budgets</code></td>
+        <td><span class="pill p-part">Partial</span> — no per-city, per-team or per-grade breakdown parameter.</td></tr>
+      <tr><td><code>list_queue</code></td><td><code>GET /api/approvals/inbox</code></td>
+        <td><span class="pill p-part">Partial</span> — covers claims and sign-off. <strong>No payroll-run endpoint exists.</strong></td></tr>
+      <tr><td><code>get_entity</code></td><td><code>/api/employees/:id</code> · <code>/api/flexi/plans/:id/pockets</code> · <code>/api/bands</code> · <code>/api/departments</code></td>
+        <td><span class="pill p-ok">Covered</span></td></tr>
+      <tr><td><code>compare</code></td><td><code>GET /api/reports/reward-summary?period_key=</code></td>
+        <td><span class="pill p-part">Partial</span> — month works. City and department comparison have no endpoint.</td></tr>
+      <tr><td><code>check</code></td><td><code>POST /api/flexi/plans/:id/publish</code></td>
+        <td><span class="pill p-no">Missing</span> — publish is an action with no dry-run. Coverage and over-head have nothing.</td></tr>
+      <tr><td><code>search_policy</code></td><td>—</td>
+        <td><span class="pill p-no">Missing</span> — no document storage anywhere in either document.</td></tr>
+      <tr><td><code>search_all</code></td><td>Composite of the above</td>
+        <td><span class="pill p-part">Partial</span></td></tr>
+      <tr><td><code>cannot_act</code></td><td>—</td>
+        <td><span class="pill p-ok">By design</span> — a refusal needs no backend.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Five fields the prototype invented</h3>
+  <p>These appear in no schema, no API document and no contract. The prototype needs them,
+  so the prototype fabricated them. Each needs a decision before build.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Field</th><th>Used for</th><th>Reality</th></tr></thead>
+    <tbody>
+      <tr><td><code>employee.city</code></td><td>Coverage, and narrowing any answer by place</td>
+        <td>The documented employee is <code>hrms_employee_id · name · email · band ·
+        department_id · status</code>. No city. <code>SCHEMA 2.md</code> also warns its own
+        city enum is “nearly obsolete” — <code>pincode_target.city</code> is authoritative.</td></tr>
+      <tr><td><code>employee.tax_regime</code></td><td>Which heads a person can even see</td>
+        <td>Absent. Two people on the same band get different allowances because of it, so
+        it cannot be derived.</td></tr>
+      <tr><td><code>pocket.mechanism</code></td><td>Wallet vs marketplace vs reimbursement — which decides the settlement route</td>
+        <td>The real pocket is <code>benefit_id · label · spend_rule</code>. <code>spend_rule</code>
+        is <code>strict|preferred</code> — a spend-scope rule, a different concept entirely.</td></tr>
+      <tr><td><code>pocket.published</code></td><td>Whether a head is live</td>
+        <td>Publish exists at <em>plan</em> level (<code>POST /api/flexi/plans/:id/publish</code>),
+        not per pocket.</td></tr>
+      <tr><td><code>allows_election</code></td><td>Whether an employee may change the split</td>
+        <td>Resolved earlier as a contract contradiction; still needs backend sign-off.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>What is genuinely real</h3>
+  <p>Seven benefit categories are already tagged <code>funded_by = 'flexi'</code> in the live
+  taxonomy, and a pocket bound to one spends only on catalogue rows beneath it — no second
+  category list to maintain:</p>
+  <p class="indent"><code>SUB-GYM</code> · <code>SUB-STU</code> · <code>SUB-BOO</code> ·
+  <code>SUB-MOB</code> · <code>SUB-COW</code> · <code>SUB-CAF</code> · <code>SUB-PER</code></p>
+  <p>The prototype shows sixteen. <strong>Nine are provisional</strong> and need taxonomy
+  sign-off before anyone treats them as shippable.</p>
+</section>
+
+<!-- 8 ───────────────────────────────────────────────── -->
+<section id="s8">
+  <h2><span class="n">10</span>Fallbacks</h2>
+  <p class="lede">Every failure path ends in an answer. None ends in an apology.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>When</th><th>What happens</th><th>User sees</th></tr></thead>
+    <tbody>
+      <tr><td>No API key, proxy down, network dead</td>
+        <td>Health probe fails; the built-in keyword router answers instead</td>
+        <td>The same answer, occasionally worded less naturally. <strong>Identical numbers.</strong></td></tr>
+      <tr><td>Model errors mid-conversation</td>
+        <td>Caught, live mode switched off for the session, question re-answered locally</td>
+        <td>One answer, no error, no retry stall</td></tr>
+      <tr><td>Model loops past four tool calls</td>
+        <td>Loop abandoned, falls back</td>
+        <td>An answer instead of a spinner</td></tr>
+      <tr><td>Model writes a sentence that contradicts the numbers</td>
+        <td><code>verify()</code> rejects it; the deterministic sentence is used</td>
+        <td>A correct sentence, always</td></tr>
+      <tr><td>No specific tool fits</td>
+        <td>Cascade: policy search → search everything → refuse</td>
+        <td>Whatever actually matched, or an honest “nothing matched that”</td></tr>
+      <tr><td>Named person isn’t on the roster</td>
+        <td><code>get_entity</code> finds nothing, hands to <code>search_all</code></td>
+        <td>“Nothing matched that” rather than a confident wrong record</td></tr>
+      <tr><td>Safety classifier declines</td>
+        <td><code>stop_reason</code> is checked <em>before</em> content is read</td>
+        <td>Falls back cleanly instead of throwing on an empty array</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note">
+    <b>Why the local router stays</b>
+    <p>It is not dead code kept for sentiment. It is the reason a demo runs on a train, the
+    reason no key is needed to show the portal, and the reason an outage degrades wording
+    rather than function. The model is an upgrade to the routing, not a dependency of it.</p>
+  </div>
+
+  <div class="note warn">
+    <b>True as of writing</b>
+    <p>There is no API key in this environment, so <strong>every answer in the prototype
+    today comes from the fallback path</strong>. The model path is implemented and
+    verified structurally, but it has never been run against the live API.</p>
+  </div>
+</section>
+
+<!-- 9 ───────────────────────────────────────────────── -->
+<section id="s9">
+  <h2><span class="n">11</span>What it refuses</h2>
+  <p class="lede">Five refusals, in fixed wording, that no phrasing gets around.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Asked to</th><th>Because</th></tr></thead>
+    <tbody>
+      <tr><td>Approve or reject a claim</td><td>It moves money, so it stays where a person presses it</td></tr>
+      <tr><td>Publish a plan</td><td>Irreversible — it locks allocations and opens enrolment</td></tr>
+      <tr><td>Close the month</td><td>Creates the payroll record</td></tr>
+      <tr><td>Calculate someone’s tax</td><td>There is no tax table here, and a wrong number would be believed</td></tr>
+      <tr><td>Change an allocation</td><td>Even on someone’s behalf — that is a form, deliberately</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>Each refusal says what it <em>can</em> do instead and links to the screen where the
+  human does it. These are matched before any other routing, so “approve these and tell me
+  the total” refuses rather than half-complying.</p>
+
+  <div class="note">
+    <b>Design note</b>
+    <p>These are features, not gaps. An assistant that can approve a claim needs an
+    authorisation model, an audit trail and a liability answer. An assistant that cannot
+    needs none of those, and is shippable now.</p>
+  </div>
+</section>
+
+<!-- 10 ──────────────────────────────────────────────── -->
+<section id="s10">
+  <h2><span class="n">12</span>Policy documents</h2>
+  <p class="lede">HR uploads the policy. Answers come from that document, not from the
+  model’s general knowledge.</p>
+
+  <ol class="steps">
+    <li><strong>Upload</strong><span>Plain text or markdown today. Real HR policies are PDFs —
+      see §11.</span></li>
+    <li><strong>Chunk</strong><span>Split on blank lines; passages under 40 characters are
+      dropped as headings rather than indexed as content.</span></li>
+    <li><strong>Index</strong><span>tf-idf: <code>idf = log(1 + N/df)</code>, scored
+      <code>idf × (1 + log tf)</code>, normalised by <code>√(len/100)</code> so a long
+      passage doesn’t win on length alone. Terms are stemmed to six characters, which is what
+      lets “allocate” reach “allocations”.</span></li>
+    <li><strong>Retrieve</strong><span>Top passages are returned to the browser, reduced, and
+      the model writes the answer from the passage — never from what it already knows about
+      Indian tax law.</span></li>
+  </ol>
+
+  <div class="note">
+    <b>Isolation is structural</b>
+    <p>The store is keyed by client: <code>POLICY[CO]</code>. There is no query that could
+    return another client’s policy, because there is no index spanning clients. Switch
+    company and the assistant says “no policy uploaded yet”.</p>
+  </div>
+
+  <div class="note warn">
+    <b>tf-idf is a stand-in</b>
+    <p>It matches words, not meaning. It found the gym passage for “is a treadmill covered”
+    only because both mention fitness. A question sharing no vocabulary with the passage that
+    answers it will miss. Embeddings are the real fix; this is what ships without them.</p>
+  </div>
+</section>
+
+<!-- 11 ──────────────────────────────────────────────── -->
+<section id="s11">
+  <h2><span class="n">13</span>Not built yet</h2>
+  <p class="lede">Listed so nobody discovers them in a demo.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Gap</th><th>Consequence</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>No memory between questions</td><td>“And in Kochi?” can’t work — every question starts cold</td>
+        <td>Carry the last shape forward as conversation context</td></tr>
+      <tr><td>Tests ask each question once</td><td>Fine while routing is deterministic. Once a model routes, a 1-in-3 fault passes 2 times in 3</td>
+        <td>Pass-rate testing — ask <em>n</em> times, require <em>n</em> passes</td></tr>
+      <tr><td>No contradiction check across an answer</td><td>Nothing stops “nobody is behind” appearing above a list of five</td>
+        <td>Assert the sentence’s count against the shape’s count</td></tr>
+      <tr><td>Small cohorts identify</td><td>“One person in Kochi” names them when Kochi has one person</td>
+        <td>Minimum cohort size before a count is reported</td></tr>
+      <tr><td>Text and markdown only</td><td>Real policies are PDFs</td><td>Browser-side PDF text extraction</td></tr>
+      <tr><td>No question log</td><td>No way to learn what HR actually asks</td>
+        <td>Log the question and chosen tool — never the answer, which contains names</td></tr>
+      <tr><td>CORS is open</td><td>Any origin can call the proxy</td><td>Lock to the portal origin; add rate limiting</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note stop">
+    <b>Open questions for the backend</b>
+    <p>Where do <code>city</code> and <code>tax_regime</code> come from — HRMS sync, or a
+    field HR maintains? Does <code>mechanism</code> belong on the pocket or is it derivable
+    from the benefit’s taxonomy? Do the nine provisional benefit codes get created, or does
+    the prototype drop to seven? Is there a payroll-run endpoint planned at all?</p>
+  </div>
+</section>
+
+</div></main>
+</div>
+
+<script>
+/* Rail follows the reader. Cheap, and it earns its place on a
+   document with eleven sections. */
+(function(){
+  var links = [].slice.call(document.querySelectorAll('#nav a'));
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      links.forEach(function(a){ a.classList.remove('on'); });
+      if(map[e.target.id]) map[e.target.id].classList.add('on');
+    });
+  }, { rootMargin: '-15% 0px -70% 0px' });
+  [].slice.call(document.querySelectorAll('section')).forEach(function(s){ obs.observe(s); });
+})();
+</script>
+</body>
+</html>

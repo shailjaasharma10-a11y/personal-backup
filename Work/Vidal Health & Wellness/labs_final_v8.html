@@ -1,0 +1,362 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.w{display:flex;justify-content:center;padding:20px 0;background:var(--color-background-tertiary)}
+.ph{width:375px;font-family:-apple-system,sans-serif;background:#f7f8fa;border-radius:44px;overflow:hidden;border:9px solid #111;box-shadow:0 32px 80px rgba(0,0,0,0.4)}
+.bd{max-height:760px;overflow-y:auto;scrollbar-width:none;background:#f7f8fa}
+.bd::-webkit-scrollbar{display:none}
+.s{background:#fff;margin-bottom:1px}
+.p{padding:16px}
+.th{font-size:14px;font-weight:700;color:#0d1b2a;letter-spacing:-.2px}
+.ts{font-size:10px;color:#9aa3b2}
+.tl{font-size:11px;color:#1a56a4;font-weight:600;cursor:pointer}
+.hr{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:0 16px 2px}
+.hr::-webkit-scrollbar{display:none}
+.bb{background:#1a56a4;border:none;border-radius:9px;padding:8px 14px;color:#fff;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
+.bg{background:#fff;border:1.5px solid #1a56a4;border-radius:9px;padding:7px 14px;color:#1a56a4;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
+.blob{border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bdg{display:inline-flex;align-items:center;border-radius:4px;padding:2px 6px;font-size:9px;font-weight:600}
+.dg{background:#dcfce7;color:#166534}.da{background:#fef3c7;color:#92400e}.db{background:#dbeafe;color:#1e40af}
+.tbr{display:flex;border-bottom:1px solid #eaecf4;background:#fff}
+.tbi{flex:1;text-align:center;padding:12px 0;font-size:13px;font-weight:600;color:#9aa3b2;cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px;user-select:none}
+.tbi.on{color:#1a56a4;border-bottom-color:#1a56a4}
+.mr{display:flex;gap:6px;padding:11px 16px;overflow-x:auto;scrollbar-width:none}
+.mr::-webkit-scrollbar{display:none}
+.mc{display:flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;background:#f4f6fb;cursor:pointer;white-space:nowrap;user-select:none}
+.mc.on{background:#e8f0fe}
+.mc span{font-size:11px;font-weight:500;color:#6b7280}
+.mc.on span{font-weight:600;color:#1a56a4}
+.mc-dot{width:6px;height:6px;border-radius:50%;background:#d1d5db;flex-shrink:0}
+.mc.on .mc-dot{background:#1a56a4}
+.lc{padding:5px 12px;border-radius:20px;font-size:11px;cursor:pointer;white-space:nowrap;user-select:none}
+.lc.on{background:#1a56a4;color:#fff}.lc.off{background:#f4f6fb;color:#6b7280}
+.tc{min-width:190px;border-radius:12px;border:1px solid #f0f2f5;background:#fff;padding:13px;flex-shrink:0;cursor:pointer}
+.pc{min-width:210px;border-radius:14px;overflow:hidden;border:1px solid #f0f2f5;background:#fff;flex-shrink:0;cursor:pointer}
+.pi{height:96px;position:relative;display:flex;align-items:flex-end;padding:10px}
+.xc{border:1px solid #f0f2f5;border-radius:12px;padding:12px;cursor:pointer;background:#fff}
+.no-res{padding:16px;text-align:center;color:#9aa3b2;font-size:12px}
+.gap{height:8px;background:#f7f8fa}
+
+/* Search overlay */
+.search-overlay{position:absolute;top:0;left:0;right:0;background:#fff;z-index:100;padding:14px 16px;box-shadow:0 4px 20px rgba(0,0,0,0.1);display:none}
+</style>
+
+<div class="w"><div class="ph" style="position:relative">
+
+<!-- STATUS BAR -->
+<div style="background:#1a56a4;padding:13px 22px 0;display:flex;justify-content:space-between">
+  <span style="color:#fff;font-size:12px;font-weight:600">9:41</span>
+  <div style="display:flex;gap:5px;align-items:center">
+    <svg width="15" height="10" viewBox="0 0 16 10"><rect x="0" y="4" width="2.5" height="6" rx="1" fill="rgba(255,255,255,0.45)"/><rect x="4.5" y="2.5" width="2.5" height="7.5" rx="1" fill="rgba(255,255,255,0.65)"/><rect x="9" y="0" width="2.5" height="10" rx="1" fill="white"/></svg>
+    <span style="color:#fff;font-size:10px;font-weight:600">5G</span>
+  </div>
+</div>
+
+<!-- HEADER — search icon in top right, no search bar -->
+<div style="background:#1a56a4;padding:10px 16px 14px">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+    <div style="display:flex;align-items:center;gap:11px">
+      <div style="display:flex;flex-direction:column;gap:4px;cursor:pointer">
+        <div style="width:18px;height:2px;background:rgba(255,255,255,0.9);border-radius:2px"></div>
+        <div style="width:13px;height:2px;background:rgba(255,255,255,0.9);border-radius:2px"></div>
+        <div style="width:18px;height:2px;background:rgba(255,255,255,0.9);border-radius:2px"></div>
+      </div>
+      <div>
+        <div style="font-size:9px;color:rgba(255,255,255,0.55);letter-spacing:.6px">Labs</div>
+        <div style="display:flex;align-items:center;gap:4px">
+          <svg width="10" height="12" viewBox="0 0 12 14" fill="none"><path d="M6 0C3.8 0 2 1.8 2 4c0 3 4 8 4 8s4-5 4-8C10 1.8 8.2 0 6 0z" fill="rgba(255,255,255,0.75)"/></svg>
+          <span style="color:rgba(255,255,255,0.9);font-size:12px;font-weight:500">Pune – 411014 ↓</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <!-- Search icon — now in header -->
+      <div onclick="toggleSearch()" style="width:34px;height:34px;background:rgba(255,255,255,0.15);border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="white" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <!-- Cart -->
+      <div style="position:relative;cursor:pointer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke="white" stroke-width="1.7" stroke-linejoin="round"/><line x1="3" y1="6" x2="21" y2="6" stroke="white" stroke-width="1.7"/><path d="M16 10a4 4 0 01-8 0" stroke="white" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <div style="position:absolute;top:-4px;right:-4px;width:14px;height:14px;background:#ff5722;border-radius:50%;border:1.5px solid #1a56a4;display:flex;align-items:center;justify-content:center"><span style="color:#fff;font-size:7.5px;font-weight:700">2</span></div>
+      </div>
+      <!-- Profile -->
+      <div style="width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.45);display:flex;align-items:center;justify-content:center;cursor:pointer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="white" stroke-width="1.7"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="white" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+  </div>
+  <div style="background:rgba(255,255,255,0.14);border-radius:7px;padding:5px 10px;display:flex;align-items:center;gap:6px;cursor:pointer">
+    <div style="width:16px;height:16px;background:rgba(255,255,255,0.9);border-radius:3px;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 24 24" fill="#1a56a4"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg></div>
+    <span style="color:#fff;font-size:11px;font-weight:600">BFHL HEALTH PRIME</span>
+    <svg width="8" height="5" viewBox="0 0 10 6" style="margin-left:auto"><path d="M1 1l4 4 4-4" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
+  </div>
+</div>
+
+<!-- SEARCH OVERLAY — slides in from top when search icon tapped -->
+<div class="search-overlay" id="searchOverlay">
+  <div style="display:flex;align-items:center;gap:10px">
+    <div style="display:flex;align-items:center;flex:1;background:#f4f6fb;border:1.5px solid #e0e6f0;border-radius:12px;padding:10px 14px;gap:9px">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#9aa3b2" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="#9aa3b2" stroke-width="2" stroke-linecap="round"/></svg>
+      <span style="color:#b0b8c9;font-size:13px">Search for lab tests...</span>
+    </div>
+    <div onclick="toggleSearch()" style="font-size:12px;font-weight:600;color:#1a56a4;cursor:pointer;white-space:nowrap">Cancel</div>
+  </div>
+</div>
+
+<div class="bd">
+
+<!-- ① PHC CARD — Option A dark gradient, FIRST thing after header -->
+<div style="margin:12px 16px;border-radius:18px;overflow:hidden;cursor:pointer;background:linear-gradient(135deg,#0f2e6e 0%,#1a56a4 60%,#2471d4 100%);padding:18px 18px 16px;position:relative">
+  <div style="position:absolute;top:-30px;right:-30px;width:140px;height:140px;background:rgba(255,255,255,0.06);border-radius:50%"></div>
+  <div style="position:absolute;bottom:-40px;right:20px;width:100px;height:100px;background:rgba(255,255,255,0.04);border-radius:50%"></div>
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;position:relative">
+    <div style="flex:1">
+      <div style="display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.15);border-radius:5px;padding:3px 9px;margin-bottom:11px">
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M22 11V12a10 10 0 11-5.9-9.1" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/><polyline points="22 4 12 14.01 9 11.01" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span style="font-size:9px;color:#4ade80;font-weight:700;letter-spacing:.4px">COVERED IN PLAN</span>
+      </div>
+      <div style="font-size:17px;font-weight:800;color:#fff;line-height:1.25;margin-bottom:5px">Preventive Health<br>Checkup</div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.6);margin-bottom:14px">Bone Health &amp; <span style="color:#93c5fd;font-weight:600">30 more tests</span> · Nandita + Dependents</div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="display:flex;align-items:center;gap:5px;background:rgba(255,210,63,0.18);border-radius:7px;padding:6px 10px">
+          <span style="font-size:13px">🎟</span>
+          <span style="font-size:11px;font-weight:700;color:#fde68a">3 Units</span>
+        </div>
+        <button style="flex:1;background:rgba(255,255,255,0.95);border:none;border-radius:9px;padding:9px 0;font-size:12px;font-weight:700;color:#1a56a4;cursor:pointer">Book Now</button>
+      </div>
+    </div>
+    <div style="width:70px;height:70px;background:rgba(255,255,255,0.12);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:12px;font-size:32px">👨‍👩‍👧</div>
+  </div>
+</div>
+
+<!-- ② UPLOAD PRESCRIPTION -->
+<div class="s p" style="margin:0 0 1px">
+  <div onclick="showUploadFeedback()" style="display:flex;align-items:center;gap:12px;background:#eef4ff;border:1px solid #dce8f8;border-radius:12px;padding:12px 14px;cursor:pointer">
+    <div style="width:32px;height:32px;background:#1a56a4;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div style="flex:1">
+      <div style="font-size:12px;font-weight:700;color:#1a56a4">Upload Prescription</div>
+      <div style="font-size:10px;color:#7a9cc5;margin-top:1px">We'll find the right lab tests for you</div>
+    </div>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="#1a56a4" stroke-width="2" stroke-linecap="round"/></svg>
+  </div>
+  <div id="uploadDone" style="display:none;margin-top:10px;background:#e8f5e9;border:1px solid #bbf7d0;border-radius:9px;padding:9px 13px;align-items:center;gap:8px">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M22 11V12a10 10 0 11-5.9-9.1" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round"/><polyline points="22 4 12 14.01 9 11.01" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span style="font-size:11px;color:#166534;font-weight:600">Prescription uploaded! Finding your tests.</span>
+  </div>
+</div>
+
+<!-- ③ QUICK ACTIONS — 4 icons, no title -->
+<div class="s p" style="padding:14px 16px">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
+    <div style="text-align:center;cursor:pointer">
+      <div class="blob" style="width:50px;height:50px;background:#fff0f0;margin:0 auto 6px;position:relative">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3c0 0-5 7-5 11a5 5 0 0010 0C17 10 12 3 12 3z" stroke="#e53935" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <div style="position:absolute;top:-3px;right:-3px;background:#22c55e;border-radius:3px;padding:1px 3px"><span style="color:#fff;font-size:6.5px;font-weight:700">40%</span></div>
+      </div>
+      <div style="font-size:9px;font-weight:600;color:#374151;line-height:1.35">Blood tests<br>at home</div>
+    </div>
+    <div style="text-align:center;cursor:pointer">
+      <div class="blob" style="width:50px;height:50px;background:#eef4ff;margin:0 auto 6px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="#1a56a4" stroke-width="1.7"/><path d="M8 12h8M12 8v8" stroke="#1a56a4" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </div>
+      <div style="font-size:9px;font-weight:600;color:#374151;line-height:1.35">Full body<br>packages</div>
+    </div>
+    <div style="text-align:center;cursor:pointer">
+      <div class="blob" style="width:50px;height:50px;background:#f5f0ff;margin:0 auto 6px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="2" width="16" height="20" rx="2" stroke="#7c3aed" stroke-width="1.7"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div style="font-size:9px;font-weight:600;color:#374151;line-height:1.35">X-Rays &amp;<br>Scans</div>
+    </div>
+    <div style="text-align:center;cursor:pointer">
+      <div class="blob" style="width:50px;height:50px;background:#edfff3;margin:0 auto 6px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.7 2 6 4.7 6 8c0 4.5 6 12 6 12s6-7.5 6-12c0-3.3-2.7-6-6-6z" stroke="#16a34a" stroke-width="1.7"/><circle cx="12" cy="8" r="2" stroke="#16a34a" stroke-width="1.4"/></svg>
+      </div>
+      <div style="font-size:9px;font-weight:600;color:#374151;line-height:1.35">Labs near<br>you</div>
+    </div>
+  </div>
+</div>
+
+<div class="gap"></div>
+
+<!-- ④ RECENTLY VIEWED -->
+<div class="s" style="padding:14px 0 12px">
+  <div style="display:flex;align-items:baseline;justify-content:space-between;padding:0 16px;margin-bottom:12px">
+    <span class="th">Recently Viewed</span>
+  </div>
+  <div class="hr">
+    <div class="tc">
+      <span class="bdg dg" style="margin-bottom:8px">3593+ booked</span>
+      <div style="font-size:12px;font-weight:700;color:#0d1b2a;margin-bottom:1px">Full Body Checkup – Premium</div>
+      <div style="font-size:10px;color:#9aa3b2;margin-bottom:10px">Dr Lal PathLabs · +31 Labs</div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div><span style="font-size:14px;font-weight:800;color:#0d1b2a">₹1,430</span><span style="font-size:9px;color:#c0c6d4;text-decoration:line-through;margin-left:4px">₹2,200</span></div>
+        <button class="bb" style="padding:7px 12px">Book Now</button>
+      </div>
+    </div>
+    <div class="tc">
+      <span class="bdg da" style="margin-bottom:8px">2100+ booked</span>
+      <div style="font-size:12px;font-weight:700;color:#0d1b2a;margin-bottom:1px">Iron Studies</div>
+      <div style="font-size:10px;color:#9aa3b2;margin-bottom:10px">Kamal Diagnostics</div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div><span style="font-size:14px;font-weight:800;color:#0d1b2a">₹400</span><span style="font-size:9px;color:#c0c6d4;text-decoration:line-through;margin-left:4px">₹700</span></div>
+        <button class="bb" style="padding:7px 12px">Book Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="gap"></div>
+
+<!-- ⑤ EXPLORE FOR YOUR FAMILY -->
+<div class="s">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px 12px">
+    <span class="th">Explore for Your Family</span>
+    <div onclick="toggleSearch()" style="width:32px;height:32px;background:#f4f6fb;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#1a56a4" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="#1a56a4" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+  <div class="tbr" id="MT">
+    <div class="tbi on" onclick="swTab('packages')">Packages</div>
+    <div class="tbi" onclick="swTab('tests')">Tests</div>
+  </div>
+  <div class="mr" id="MC">
+    <div class="mc on" onclick="swMem(this,'Pratibha')"><div class="mc-dot"></div><span>Pratibha</span></div>
+    <div class="mc" onclick="swMem(this,'Shailja')"><div class="mc-dot"></div><span>Shailja</span></div>
+    <div class="mc" onclick="swMem(this,'Naveen')"><div class="mc-dot"></div><span>Naveen</span></div>
+  </div>
+</div>
+
+<!-- ⑥ BOOK TEST AGAIN -->
+<div class="s" style="padding:14px 0 12px;margin-top:1px">
+  <div style="display:flex;align-items:baseline;justify-content:space-between;padding:0 16px;margin-bottom:3px">
+    <span class="th" style="font-size:13px">Book Test Again</span><span class="tl">View All</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:4px;padding:0 16px;margin-bottom:11px">
+    <svg width="10" height="10" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#c0c6d4" stroke-width="1.8"/><path d="M12 7v5l3 3" stroke="#c0c6d4" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span style="font-size:10px;color:#c0c6d4" id="DL">20 days since you last booked</span>
+  </div>
+  <div class="hr" id="AG"></div>
+  <div id="AG_e" class="no-res" style="display:none">No results</div>
+</div>
+
+<!-- ⑦ LABS NEAR YOU -->
+<div class="s p" style="padding-top:14px;margin-top:1px">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+    <span class="th" style="font-size:13px">Labs Near You</span><span class="tl">Map ↗</span>
+  </div>
+  <div style="display:flex;gap:6px;margin-bottom:13px" id="LC">
+    <div class="lc on" onclick="swLoc(this)">All</div>
+    <div class="lc off" onclick="swLoc(this)">Radiology</div>
+    <div class="lc off" onclick="swLoc(this)">Pathology</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px" id="LB"></div>
+</div>
+
+<!-- ⑧ RECOMMENDED -->
+<div class="s" style="padding:14px 0 14px;margin-top:1px">
+  <div style="display:flex;align-items:baseline;justify-content:space-between;padding:0 16px;margin-bottom:12px">
+    <span class="th" style="font-size:13px">Recommended for Family</span><span class="tl">View All</span>
+  </div>
+  <div class="hr" id="RC"></div>
+  <div id="RC_e" class="no-res" style="display:none">No results</div>
+</div>
+
+<!-- NEED HELP -->
+<div class="gap"></div>
+<div class="s p">
+  <div class="th" style="font-size:13px;margin-bottom:12px">Need help?</div>
+  <div style="display:flex;gap:10px">
+    <div onclick="showUploadFeedback()" style="flex:1;display:flex;align-items:center;gap:8px;border:1px solid #eaecf4;border-radius:10px;padding:11px 12px;cursor:pointer">
+      <div class="blob" style="width:30px;height:30px;background:#eef4ff"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke="#1a56a4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span style="font-size:11px;font-weight:600;color:#1a56a4">Upload Rx</span>
+    </div>
+    <div style="flex:1;display:flex;align-items:center;gap:8px;border:1px solid #eaecf4;border-radius:10px;padding:11px 12px;cursor:pointer">
+      <div class="blob" style="width:30px;height:30px;background:#edfff3"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.72A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z" stroke="#16a34a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span style="font-size:11px;font-weight:600;color:#16a34a">Call Us</span>
+    </div>
+  </div>
+</div>
+<div style="height:12px;background:#f7f8fa"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div style="background:#fff;border-top:1px solid #f0f2f5;padding:10px 4px 20px;display:grid;grid-template-columns:repeat(5,1fr)">
+  <div style="text-align:center;cursor:pointer"><div style="font-size:20px;margin-bottom:2px">🏠</div><div style="font-size:8px;color:#9aa3b2">Home</div></div>
+  <div style="text-align:center;cursor:pointer"><div style="font-size:20px;margin-bottom:2px">🔬</div><div style="font-size:8px;color:#1a56a4;font-weight:700">Labs</div><div style="width:16px;height:2px;background:#1a56a4;border-radius:2px;margin:2px auto 0"></div></div>
+  <div style="text-align:center;cursor:pointer"><div style="font-size:20px;margin-bottom:2px">💊</div><div style="font-size:8px;color:#9aa3b2">Medicine</div></div>
+  <div style="text-align:center;cursor:pointer"><div style="font-size:20px;margin-bottom:2px">🧘</div><div style="font-size:8px;color:#9aa3b2">Wellness</div></div>
+  <div style="text-align:center;cursor:pointer"><div style="font-size:20px;margin-bottom:2px">👤</div><div style="font-size:8px;color:#9aa3b2">Profile</div></div>
+</div>
+
+</div></div>
+
+<script>
+var tab='packages',mem='Pratibha';
+var D={
+  packages:{
+    Pratibha:{days:'20 days since you last booked',
+      ag:[{t:'Aarogyam Full Body Platinum',s:'Arthritis & 144 more',l:'Thyrocare',p:'₹8,499',m:'₹12,000',b:'🔥 5600+ booked',c:'dg',g:'linear-gradient(135deg,#0f2027,#2c5364)',e:'🧬'},
+          {t:'Annual Health Check',s:'Allergy CO & more',l:'Redcliffe Labs',p:'₹1,899',m:'₹3,200',b:'⭐ 4100+ booked',c:'da',g:'linear-gradient(135deg,#1a1a2e,#0f3460)',e:'🫀'}],
+      rc:[{t:'Aarogyam Female',s:'Cardiac Risk & 100 more',l:'Thyrocare',p:'₹2,799',m:'₹5,000',b:'💎 2800+ booked',c:'db',g:'linear-gradient(135deg,#b92b27,#6a0f49)',e:'🩸'},
+          {t:'Diabetes Care Pack',s:'HbA1c & 20 more',l:'Dr Lal PathLabs',p:'₹1,200',m:'₹2,100',b:'🔥 3100+ booked',c:'dg',g:'linear-gradient(135deg,#134e5e,#71b280)',e:'🧬'}]},
+    Shailja:{days:'45 days since you last booked',
+      ag:[{t:'Thyroid Profile',s:'T3, T4, TSH',l:'Thyrocare',p:'₹650',m:'₹1,200',b:'🔥 7100+ booked',c:'dg',g:'linear-gradient(135deg,#360033,#0b8793)',e:'🦋'},
+          {t:'Women Hormone Pack',s:'FSH, LH & 14 more',l:'Metropolis',p:'₹2,100',m:'₹3,800',b:'⭐ 1900+ booked',c:'da',g:'linear-gradient(135deg,#4a0e8f,#9c27b0)',e:'🌸'}],
+      rc:[{t:"Women's Wellness Pack",s:'Hormones & 30 more',l:'Thyrocare',p:'₹1,299',m:'₹2,400',b:'🔥 4200+ booked',c:'dg',g:'linear-gradient(135deg,#870000,#190a05)',e:'🧬'},
+          {t:'Vitamin Deficiency',s:'Vit D, B12 & more',l:'SRL Diagnostics',p:'₹899',m:'₹1,600',b:'⭐ 2600+ booked',c:'da',g:'linear-gradient(135deg,#0f2027,#2c5364)',e:'🔬'}]},
+    Naveen:{days:'12 days since you last booked',
+      ag:[{t:'Cardiac Care Pack',s:'Troponin & 18 more',l:'Apollo Diagnostics',p:'₹3,200',m:'₹5,600',b:'💎 3800+ booked',c:'db',g:'linear-gradient(135deg,#200122,#6f0000)',e:'🫀'},
+          {t:'Senior Citizen Pack',s:'80 parameters',l:'Dr Lal PathLabs',p:'₹1,999',m:'₹3,500',b:'🔥 5200+ booked',c:'dg',g:'linear-gradient(135deg,#1a3a6e,#2471d4)',e:'🧬'}],
+      rc:[{t:'Prostate Health Pack',s:'PSA & 10 more',l:'Thyrocare',p:'₹1,100',m:'₹2,000',b:'⭐ 1400+ booked',c:'da',g:'linear-gradient(135deg,#16213e,#0f3460)',e:'🔬'},
+          {t:'Diabetes Management',s:'HbA1c, Glucose & more',l:'Redcliffe Labs',p:'₹850',m:'₹1,500',b:'🔥 6100+ booked',c:'dg',g:'linear-gradient(135deg,#134e5e,#71b280)',e:'🩸'}]}},
+  tests:{
+    Pratibha:{days:'8 days since your last test',
+      ag:[{t:'Thyroid Stimulating Hormone',s:'TSH · Prakash Labs +6',p:'₹900',m:'₹1,800',b:'11435+ booked',c:'dg'},
+          {t:'Random Blood Sugar',s:'Also known as RBS',p:'₹80',m:'₹160',b:'8200+ booked',c:'db'},
+          {t:'Calcium Total',s:'Also known as Ca',p:'₹220',m:'₹440',b:'6100+ booked',c:'da'}],
+      rc:[{t:'Vitamin D Total',s:'25-OH Vitamin D',p:'₹1,200',m:'₹2,200',b:'9400+ booked',c:'dg'},
+          {t:'HbA1c (Glycated Hb)',s:'Diabetes monitoring',p:'₹350',m:'₹650',b:'7200+ booked',c:'db'},
+          {t:'Lipid Profile',s:'Cholesterol panel',p:'₹650',m:'₹1,100',b:'5300+ booked',c:'da'}]},
+    Shailja:{days:'30 days since your last test',
+      ag:[{t:'Complete Blood Count',s:'CBC with differential',p:'₹250',m:'₹480',b:'14200+ booked',c:'dg'},
+          {t:'Urine Routine',s:'Urine R/M',p:'₹120',m:'₹240',b:'6800+ booked',c:'da'}],
+      rc:[{t:'Iron Deficiency Panel',s:'Serum Iron & Ferritin',p:'₹550',m:'₹1,000',b:'4100+ booked',c:'db'},
+          {t:'FSH & LH',s:'Hormone test',p:'₹780',m:'₹1,400',b:'2900+ booked',c:'dg'}]},
+    Naveen:{days:'5 days since your last test',
+      ag:[{t:'PSA (Prostate Specific Ag)',s:'Cancer screening',p:'₹980',m:'₹1,800',b:'3300+ booked',c:'db'},
+          {t:'Fasting Blood Glucose',s:'FBG blood sugar',p:'₹60',m:'₹120',b:'12100+ booked',c:'dg'}],
+      rc:[{t:'Creatinine Serum',s:'Kidney function',p:'₹180',m:'₹340',b:'8800+ booked',c:'dg'},
+          {t:'Uric Acid',s:'Gout screening',p:'₹200',m:'₹380',b:'5400+ booked',c:'da'}]}}
+};
+var labs=[
+  {n:'Lifespan Diagnostics',s:'Pathology · ECG',d:'0.13 km',h:'Mon–Sat 9AM–7PM'},
+  {n:'Apollo Health & Lifestyle',s:'Multi-speciality',d:'0.8 km',h:'Mon–Sun 7AM–9PM'},
+  {n:'Dr Bumb Nursing Home',s:'Pathology',d:'1.2 km',h:'Mon–Sat 10AM–6PM'},
+  {n:'Redcliffe Labs',s:'Radiology · Pathology',d:'1.5 km',h:'Mon–Sun 8AM–8PM'}
+];
+function pkgH(d){return '<div class="pc"><div class="pi" style="background:'+d.g+'"><span style="font-size:36px;position:absolute;right:10px;top:8px">'+d.e+'</span><span class="bdg '+d.c+'" style="z-index:1;font-size:8.5px">'+d.b+'</span></div><div style="padding:11px"><div style="font-size:11.5px;font-weight:700;color:#0d1b2a;margin-bottom:2px">'+d.t+'</div><div style="font-size:9.5px;color:#1a56a4;margin-bottom:2px">'+d.s+'</div><div style="font-size:9.5px;color:#9aa3b2;margin-bottom:9px">'+d.l+'</div><div style="display:flex;align-items:center;justify-content:space-between"><div><span style="font-size:14px;font-weight:800;color:#0d1b2a">'+d.p+'</span><span style="font-size:9px;color:#c0c6d4;text-decoration:line-through;margin-left:4px">'+d.m+'</span></div><button class="bb" style="padding:7px 12px;font-size:10px">Book Now</button></div></div></div>';}
+function tstH(d){return '<div class="tc"><span class="bdg '+d.c+'" style="margin-bottom:7px;display:inline-flex;font-size:8.5px">'+d.b+'</span><div style="font-size:11.5px;font-weight:700;color:#0d1b2a;margin-bottom:2px">'+d.t+'</div><div style="font-size:9.5px;color:#9aa3b2;margin-bottom:9px">'+d.s+'</div><div style="display:flex;align-items:center;justify-content:space-between"><div><span style="font-size:14px;font-weight:800;color:#0d1b2a">'+d.p+'</span><span style="font-size:9px;color:#c0c6d4;text-decoration:line-through;margin-left:4px">'+d.m+'</span></div><button class="bb" style="padding:6px 10px;font-size:10px">Add</button></div></div>';}
+function labH(d){return '<div class="xc"><div class="blob" style="width:34px;height:34px;background:#eef4ff;margin-bottom:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V7l7-4 7 4v14" stroke="#1a56a4" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="#1a56a4" stroke-width="1.5" stroke-linejoin="round"/></svg></div><div style="font-size:11px;font-weight:700;color:#0d1b2a;margin-bottom:3px">'+d.n+'</div><div style="font-size:9px;color:#6b7280;margin-bottom:2px">'+d.s+'</div><div style="font-size:9px;color:#9aa3b2;margin-bottom:2px">📍 '+d.d+'</div><div style="font-size:9px;color:#9aa3b2;margin-bottom:10px">🕐 '+d.h+'</div><button class="bg" style="width:100%;padding:6px;font-size:10px">Book Test</button></div>';}
+function render(){
+  var src=D[tab][mem];var isPkg=tab==='packages';
+  document.getElementById('DL').textContent=src.days;
+  document.getElementById('AG').innerHTML=src.ag.map(isPkg?pkgH:tstH).join('');
+  document.getElementById('AG_e').style.display='none';
+  document.getElementById('LB').innerHTML=labs.map(labH).join('');
+  document.getElementById('RC').innerHTML=src.rc.map(isPkg?pkgH:tstH).join('');
+  document.getElementById('RC_e').style.display='none';
+}
+function swTab(t){tab=t;document.querySelectorAll('#MT .tbi').forEach(function(el,i){el.classList.toggle('on',(i===0&&t==='packages')||(i===1&&t==='tests'));});render();}
+function swMem(el,m){mem=m;document.querySelectorAll('#MC .mc').forEach(function(c){c.classList.remove('on');});el.classList.add('on');render();}
+function swLoc(el){document.querySelectorAll('#LC .lc').forEach(function(c){c.classList.remove('on');c.classList.add('off');});el.classList.remove('off');el.classList.add('on');}
+function showUploadFeedback(){var d=document.getElementById('uploadDone');d.style.display='flex';setTimeout(function(){d.style.display='none';},2500);}
+var searchOpen=false;
+function toggleSearch(){
+  searchOpen=!searchOpen;
+  var o=document.getElementById('searchOverlay');
+  o.style.display=searchOpen?'block':'none';
+}
+render();
+</script>

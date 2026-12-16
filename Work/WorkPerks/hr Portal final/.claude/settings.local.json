@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd *)",
+      "Bash(awk '/^[[:space:]]*:root[[:space:]]*\\\\{/,/^[[:space:]]*\\\\}/' Recognition-DemoFinal.html)",
+      "Bash(awk '{print $1}')",
+      "Bash(awk ' *)",
+      "Bash(awk '$1>2400')"
+    ]
+  }
+}

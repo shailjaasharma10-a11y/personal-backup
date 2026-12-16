@@ -1,0 +1,98 @@
+[
+  {
+    "id": "GRT-1180",
+    "award_type_id": "AWD-SPOT",
+    "recipient_employee_id": "EMP-8821",
+    "granted_by": "EMP-4410",
+    "amount": 2500,
+    "status": "issued",
+    "citation": "Shipped the migration a week early.",
+    "certificate_id": "CRT-2201",
+    "budget_id": "BDG-ENG-Q3",
+    "issued_at": "2026-08-19T07:42:00Z"
+  },
+  {
+    "id": "GRT-1174",
+    "award_type_id": "AWD-KUDOS",
+    "recipient_employee_id": "EMP-5199",
+    "granted_by": "EMP-8821",
+    "amount": null,
+    "status": "issued",
+    "citation": "Stayed with the on-call bridge until it was actually fixed.",
+    "certificate_id": "CRT-2198",
+    "budget_id": null,
+    "issued_at": "2026-08-18T11:02:00Z"
+  },
+  {
+    "id": "GRT-1169",
+    "award_type_id": "AWD-SPOT",
+    "recipient_employee_id": "EMP-7010",
+    "granted_by": "EMP-7001",
+    "amount": 2500,
+    "status": "rejected",
+    "citation": "Great job",
+    "certificate_id": null,
+    "budget_id": "BDG-SLS-Q3",
+    "issued_at": null
+  },
+  {
+    "id": "GRT-1181",
+    "award_type_id": "AWD-SPOT",
+    "recipient_employee_id": "EMP-5150",
+    "granted_by": "EMP-4410",
+    "amount": 2500,
+    "status": "pending_approval",
+    "citation": "Cut failed payment transactions by half in one quarter.",
+    "certificate_id": null,
+    "budget_id": "BDG-ENG-Q3",
+    "issued_at": null
+  },
+  {
+    "id": "GRT-1184",
+    "award_type_id": "AWD-SPOT",
+    "recipient_employee_id": "EMP-6120",
+    "granted_by": "EMP-6001",
+    "amount": 2500,
+    "status": "pending_approval",
+    "citation": "Held the Pune warehouse together through the strike week.",
+    "certificate_id": null,
+    "budget_id": "BDG-OPS-Q3",
+    "issued_at": null
+  },
+  {
+    "id": "GRT-1186",
+    "award_type_id": "AWD-SPOT",
+    "recipient_employee_id": "EMP-5199",
+    "granted_by": "EMP-8821",
+    "amount": 2500,
+    "status": "pending_approval",
+    "citation": "Stayed on the on-call bridge until the root cause was fixed.",
+    "certificate_id": null,
+    "budget_id": "BDG-ENG-Q3",
+    "issued_at": null
+  },
+  {
+    "id": "GRT-1189",
+    "award_type_id": "AWD-EOM",
+    "recipient_employee_id": "EMP-8821",
+    "granted_by": "EMP-4410",
+    "amount": 10000,
+    "status": "pending_approval",
+    "citation": "Carried the Pune launch while covering two on-call rotations.",
+    "certificate_id": null,
+    "budget_id": "BDG-ENG-Q3",
+    "issued_at": null
+  },
+  {
+    "id": "GRT-1191",
+    "award_type_id": "AWD-SPOT",
+    "recipient_employee_id": "EMP-6135",
+    "granted_by": "EMP-6001",
+    "amount": 2500,
+    "status": "pending_approval",
+    "citation": "Ran the quarterly stock count single-handed after two left.",
+    "certificate_id": null,
+    "budget_id": "BDG-OPS-Q3",
+    "issued_at": null
+  }
+]

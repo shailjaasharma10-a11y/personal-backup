@@ -1,0 +1,7 @@
+{
+  "name": "VidalHealth Intelligence Surface",
+  "description": "A high-fidelity healthcare OS entry point with progressive care resolution and biometric-grade intent handling.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

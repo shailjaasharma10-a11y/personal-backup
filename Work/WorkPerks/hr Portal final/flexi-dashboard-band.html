@@ -1,0 +1,187 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Flexi Pay — dashboard band</title>
+<!--
+  The Flexi Pay dashboard band, standalone.
+
+  Drop the CSS in, render the markup directly below your top row of
+  stat cards, and feed it the six numbers in FLEXI_DATA. Everything
+  else is presentation.
+
+  Two panes, deliberately:
+    left  — has the money been PLACED on a head?  (allocation)
+    right — has the money been SPENT?             (usage)
+  They are different failures. A person can allocate everything and
+  spend none of it. Collapsing them into one "utilisation" figure is
+  the most common way this module gets built wrong.
+
+  Each pane ends in an alert strip that always says something — the
+  warning when there is one, the all-clear when there isn't. A strip
+  that disappears when things are fine makes the good state look
+  identical to the not-yet-loaded state.
+-->
+<style>
+:root{
+  /* Recognition keeps the product's own primary. Flexi gets its own
+     hue so the two modules are never mistaken for each other. */
+  --primary:#0b57d0;
+  --tert:#5b3ea8; --tert-container:#efe7fb;   /* the Flexi purple */
+  --surface:#ffffff; --on-surface:#1f1f1f; --on-surface-var:#5c5f5e;
+  --sc-low:#f4f3f7; --sc-highest:#e6e3ee;
+  --warn:#a8560c; --warn-container:#fdefdc;
+  --ok:#146c43;   --ok-container:#e2f2e8;
+  --card:#c3b5ea;                              /* meal-card segment */
+  --outline-var:#e3e2e6;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:32px;background:#faf9fd;color:var(--on-surface);
+  font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+
+/* ── the band ─────────────────────────────────────────── */
+.fxframe{background:var(--tert-container);border-radius:20px;padding:4px}
+.fxhead{display:flex;align-items:center;gap:14px;padding:11px 16px 13px;flex-wrap:wrap}
+.fxhead .ttl{font-size:17px;font-weight:500;color:var(--tert)}
+.fxhead .sub{flex:1;min-width:0;font-size:13px;color:#5c4d80}
+.fxhead .acts{display:flex;gap:8px}
+.fxhead button{height:32px;padding:0 14px;border-radius:16px;cursor:pointer;
+  font:500 13px/1 inherit;background:rgba(255,255,255,.72);
+  border:1px solid transparent;color:var(--tert)}
+.fxhead button:hover{background:#fff}
+.fxhead button:focus-visible{outline:2px solid var(--tert);outline-offset:2px}
+
+.fxpanes{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+@media(max-width:860px){.fxpanes{grid-template-columns:1fr}}
+
+.fxpane{background:var(--surface);border-radius:16px;padding:18px 20px 16px;
+  display:flex;flex-direction:column;min-width:0}
+.fxpane .k{font-size:11px;line-height:16px;font-weight:500;letter-spacing:.5px;
+  text-transform:uppercase;color:var(--on-surface-var)}
+.fxpane .big{font-size:28px;line-height:34px;margin-top:5px;display:flex;
+  align-items:baseline;gap:10px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.fxpane .big small{font-size:13px;line-height:18px;color:var(--on-surface-var)}
+
+.fxbar{display:flex;height:8px;border-radius:4px;overflow:hidden;
+  background:var(--sc-highest);margin:14px 0 0}
+.fxbar i{display:block;height:100%}
+.fxlegend{display:flex;gap:16px;flex-wrap:wrap;margin:11px 0 16px;font-size:12px;
+  line-height:16px;color:var(--on-surface-var)}
+.fxlegend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.fxlegend i{width:8px;height:8px;border-radius:2px;flex:none}
+
+/* margin-top:auto pins the strip to the bottom, so both panes end
+   level however much legend content sits above them. */
+.fxalert{margin-top:auto;padding:10px 13px;border-radius:11px;
+  font-size:13px;line-height:18px;background:var(--sc-low);color:var(--on-surface-var)}
+.fxalert.warn{background:var(--warn-container);color:var(--warn);font-weight:500}
+.fxalert.ok{background:var(--ok-container);color:var(--ok)}
+</style>
+
+<div id="band"></div>
+
+<script>
+/* ── the six numbers this needs, all in minor units (paise) ──── */
+const FLEXI_DATA = {
+  client:  'Acme Corp',
+  plan:    'FY27 flexible benefits',
+  allocated:   29100000,   /* placed on a head            */
+  unallocated:  6450000,   /* placed nowhere → taxable    */
+  inApp:        3027000,   /* spent via wallet            */
+  onCard:       2695000,   /* spent via meal card         */
+  claimed:       590000,   /* reimbursed through payroll  */
+  claimsWaiting:      3,
+  yearElapsed:     0.39    /* 0–1, for the pacing line    */
+};
+
+/* ₹3.55L / ₹64,500 — Indian grouping, because that is what the
+   reader recognises. Never show raw paise. */
+function money(paise){
+  const r = paise / 100;
+  if (r >= 100000) return '₹' + (r / 100000).toFixed(2).replace(/\.00$/,'') + 'L';
+  return '₹' + r.toLocaleString('en-IN');
+}
+const pct = (part, whole) => whole ? Math.round(part / whole * 100) : 0;
+
+function renderBand(d){
+  const pool  = d.allocated + d.unallocated;
+  const spent = d.inApp + d.onCard + d.claimed;
+  const apc   = pct(d.allocated, pool);
+  const seg   = (w, c) => `<i style="width:${w}%;background:${c}"></i>`;
+
+  return `
+  <div class="fxframe">
+    <div class="fxhead">
+      <div class="ttl">Flexi Pay</div>
+      <div class="sub">${d.client} · ${d.plan}</div>
+      <div class="acts">
+        <button onclick="go('allocations')">Allocations</button>
+        <button onclick="go('claims')">Claims${d.claimsWaiting ? ' · ' + d.claimsWaiting : ''}</button>
+      </div>
+    </div>
+
+    <div class="fxpanes">
+      <!-- LEFT · has the money been placed? -->
+      <div class="fxpane">
+        <div class="k">Allocated to heads</div>
+        <div class="big">${pool ? apc + '%' : '—'}
+          <small>${pool ? 'of ' + money(pool) : 'no amounts set'}</small></div>
+        <div class="fxbar">
+          ${seg(apc, 'var(--tert)')}${seg(100 - apc, 'var(--warn)')}
+        </div>
+        <div class="fxlegend">
+          <span><i style="background:var(--tert)"></i>Allocated ${money(d.allocated)}</span>
+          <span><i style="background:var(--warn)"></i>Unallocated ${money(d.unallocated)}</span>
+        </div>
+        <div class="fxalert ${d.unallocated ? 'warn' : 'ok'}">
+          ${d.unallocated
+            ? money(d.unallocated) + ' is taxable in March unless they allocate it'
+            : 'Everyone has placed their whole allowance'}
+        </div>
+      </div>
+
+      <!-- RIGHT · has the money been spent, and by which route? -->
+      <div class="fxpane">
+        <div class="k">Used this year</div>
+        <div class="big">${pool ? money(spent) : '—'}
+          <small>${pool ? Math.round(d.yearElapsed * 100) + '% through the year'
+                        : 'nothing to spend yet'}</small></div>
+        <div class="fxbar">
+          ${seg(pct(d.inApp,  pool), 'var(--tert)')}
+          ${seg(pct(d.onCard, pool), 'var(--card)')}
+          ${seg(pct(d.claimed,pool), 'var(--warn)')}
+        </div>
+        <div class="fxlegend">
+          <span><i style="background:var(--tert)"></i>In the app ${money(d.inApp)}</span>
+          <span><i style="background:var(--card)"></i>On a card ${money(d.onCard)}</span>
+          <span><i style="background:var(--warn)"></i>Claimed ${money(d.claimed)}</span>
+        </div>
+        <div class="fxalert ${d.claimsWaiting ? 'warn' : 'ok'}">
+          ${d.claimsWaiting
+            ? d.claimsWaiting + (d.claimsWaiting === 1 ? ' claim is' : ' claims are') + ' waiting on you'
+            : 'Everything used so far settled itself'}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+document.getElementById('band').innerHTML = renderBand(FLEXI_DATA);
+
+/* ── mounting it in a real dashboard ──────────────────────────
+   Insert before the main grid rather than appending, so allowances
+   sit beside recognition instead of below it. Fall back to
+   appending if that anchor ever moves — a band in the wrong place
+   beats no band at all.
+
+     const mark = '<div class="home-grid">';
+     return html.indexOf(mark) > -1
+       ? html.replace(mark, band + mark)
+       : html + band;
+
+   And gate the whole module on the client's entitlement. Absent,
+   not disabled — a client without Flexi should see no nav group,
+   no screens and no band, rather than greyed-out ones:
+
+     if (!ctx.modules.flexi) { removeNavGroup('Flexi'); return; }
+   ------------------------------------------------------------ */
+function go(k){ console.log('navigate →', k); }
+</script>

@@ -1,0 +1,163 @@
+/* ===================================================================================================
+   v79 · design layer, after ClearPath. Same sections, same content, same palette (cream #FAF7F2, teal #153D3D,
+   green and mint). What changes is the voice of the surfaces:
+   - Display type is a warm serif (Newsreader); everything that is read or operated stays in Archivo.
+   - A headline's second clause steps back to a quieter tone, the way ClearPath pairs ink with sage.
+   - Narrative sits on the cream itself, separated by hairlines; white surfaces are kept for things you
+     operate or inspect (screenshots, steppers, the flow player, the company cards). No tinted boxes in boxes.
+   - Controls are pills; state changes take 0.3s on one curve.
+   =================================================================================================== */
+:root {
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --tone: #5C8A7B;          /* the quiet clause and large numerals on cream: a teal–green between --teal and --mint */
+  --tone-dk: var(--mint);   /* the same role on the teal bands */
+  --line: rgba(21, 61, 61, .12);
+  --surf: #FFFFFF;
+  --r-s: 14px; --r-l: 22px;
+}
+
+/* ---------- type roles ---------- */
+.x-h1, .x-h2, .x-pbig, .x-hmw2 > p:last-child, .x-reflect, .x-rn, .x-ls h3, .x-pf-txt h3, .x-rf-txt h3, .ed-dec2 h3, .x-step h3 {
+  font-family: var(--serif); font-variation-settings: normal; font-optical-sizing: auto; }
+.x-h2 { font-size: clamp(38px, 4.4vw, 66px) !important; line-height: 1.02 !important; font-weight: 400 !important; letter-spacing: -0.022em !important; text-wrap: balance; }
+.x-h2 .cp-tone { display: block; color: var(--tone); }
+.x-band .x-h2 .cp-tone { color: var(--tone-dk); }
+.x-sub { max-width: 54ch; font-size: 17px !important; line-height: 1.6 !important; }
+.x-pf-txt h3, .x-rf-txt h3, .ed-dec2 h3 { font-weight: 400 !important; letter-spacing: -0.015em !important; font-size: clamp(26px, 2.3vw, 34px) !important; line-height: 1.1 !important; }
+.x-step h3 { font-weight: 400 !important; font-size: clamp(28px, 2.6vw, 38px) !important; letter-spacing: -0.018em; }
+
+/* small tracked labels: one style for every eyebrow, block label and caption key */
+.x-eye, .x-bl, .x-pf-k, .x-hs-k, .x-meta dt, .x-p3 span, .ed-efi-r dt, .ed-dec2-g dt, .x-pf-th small, .x-rf-ex small, .x-fact > p:first-child {
+  font-family: var(--sans) !important; font-weight: 600 !important; font-size: 11.5px !important; letter-spacing: .11em !important; text-transform: uppercase; }
+
+/* ---------- hero ---------- */
+.x-hero { background: radial-gradient(90% 70% at 78% 30%, #24564F 0%, var(--teal) 62%) !important; }
+.x-h1 { font-size: clamp(64px, 8.2vw, 132px) !important; line-height: .92 !important; font-weight: 400 !important; letter-spacing: -0.035em !important; text-transform: none !important; }
+.x-h1 .ln { overflow: visible !important; padding-bottom: 0 !important; }
+.x-h1 .x-ind { color: var(--mint); font-style: italic; }
+.x-lead-h { font-weight: 400 !important; font-size: clamp(20px, 1.7vw, 25px) !important; letter-spacing: -0.01em !important; }
+.x-meta { border-top-color: rgba(255, 255, 255, .14) !important; }
+.x-meta > div + div { border-left-color: rgba(255, 255, 255, .14) !important; }
+/* the step cards rest in their fan; hover or focus lifts the one under the pointer */
+.x-hero .ed-card { transition: translate .45s var(--v-e), box-shadow .45s var(--v-e), opacity .45s var(--v-s) !important; }
+.x-hero .ed-card:hover, .x-hero .ed-card:focus-visible { translate: 0 -10px; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .55); }
+.x-chip { box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .45) !important; font-weight: 500 !important; }
+
+/* hero stats: ClearPath's number + two-line caption, in the teal */
+.x-hs-72, .x-hs-big, .x-hs-mid, .x-big { font-variant-numeric: tabular-nums; }
+.x-hs-big, .x-hs-72 { font-weight: 500 !important; letter-spacing: -0.04em !important; }
+.x-hs-l, .x-hs-sub { color: var(--muted) !important; }
+.x-hs-co { font-family: var(--serif); font-weight: 400 !important; font-size: 24px !important; letter-spacing: -0.01em !important; }
+
+/* ---------- section rail ---------- */
+.x-rn { font-size: clamp(56px, 5.6vw, 84px) !important; font-weight: 300 !important; line-height: .9 !important; letter-spacing: -0.03em !important; color: var(--tone) !important; }
+.x-band .x-rn { color: var(--tone-dk) !important; }
+.x-rname { color: var(--teal) !important; }
+.x-band .x-rname { color: #fff !important; }
+.x-rix a { transition: color .3s var(--v-s) !important; }
+
+/* block labels: a hairline, a quiet letter, the label, and the evidence type as an outline pill */
+.x-bl { border-top-color: var(--line) !important; color: var(--teal) !important; gap: 12px !important; padding-top: 18px !important; }
+.x-bl > span { width: auto !important; height: auto !important; background: none !important; color: var(--green) !important; font: 400 italic 17px/1 var(--serif) !important; letter-spacing: 0 !important; }
+.x-band .x-bl { color: #fff !important; border-color: rgba(255, 255, 255, .14) !important; }
+.x-band .x-bl > span { color: var(--tone-dk) !important; }
+.ed-st { font-size: 10.5px !important; padding: 6px 10px !important; letter-spacing: .1em !important; }
+.ed-st-shipped, .ed-st-interactive { background: var(--teal) !important; }
+
+/* ---------- surfaces ---------- */
+/* narrative panels dissolve into the page; only inspectable things keep a surface */
+.x-panel:not(.x-white) { background: transparent !important; padding: 0 !important; border-radius: 0 !important; }
+.x-panel.x-white, .x-pf, .x-rf { background: var(--surf) !important; border-radius: var(--r-l) !important; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -48px rgba(21, 61, 61, .35) !important; }
+.x-pf, .x-rf { padding: clamp(20px, 3vw, 44px) !important; }
+.mk-plate { background: #EFEBE3 !important; border-radius: var(--r-s) !important; }
+.x-white .mk-plate, .x-pf .mk-plate, .x-rf .mk-plate { background: #F4F2EC !important; }
+.mk-win { border-radius: 10px !important; box-shadow: 0 0 0 1px rgba(21, 61, 61, .1), 0 22px 44px -30px rgba(21, 61, 61, .4) !important; }
+.x-card { border-radius: var(--r-l) !important; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -50px rgba(21, 61, 61, .4) !important; }
+.x-band .x-card { box-shadow: 0 30px 60px -40px rgba(0, 0, 0, .5) !important; }
+
+/* ---------- 02 · the original portal and its findings ---------- */
+.x-issues { gap: 0 !important; border-top: 1px solid var(--line) !important; }
+.x-issues li { background: transparent !important; border-radius: 0 !important; border-bottom: 1px solid var(--line) !important; padding: 18px 6px !important; font-size: 16px !important; }
+.x-issues li:hover { color: var(--teal); }
+.x-issues li.hot { background: transparent !important; color: var(--teal) !important; transform: translateX(8px) !important; }
+.x-issues li .pin { transition: background-color .3s var(--v-s), color .3s var(--v-s), box-shadow .3s var(--v-s); }
+.x-issues li.hot .pin { background: var(--teal) !important; color: #fff !important; }
+
+/* the problem statement: no tinted card; a centred statement that inks in, its key phrases in the green */
+.x-prob-p { background: none !important; padding: clamp(24px, 4vw, 56px) 0 0 !important; border-radius: 0 !important; overflow: visible !important; }
+.x-prob-p::before { display: none !important; }
+.x-pbig { font-weight: 400 !important; font-size: clamp(32px, 3.6vw, 54px) !important; line-height: 1.1 !important; letter-spacing: -0.018em !important; max-width: 24ch !important; }
+.x-mk { background: none !important; padding: 0 !important; font-weight: inherit !important; font-style: italic; color: var(--green) !important; }
+.x-p3 { gap: 0 !important; border-top: 1px solid var(--line); }
+.x-p3 li + li a { border-left: 1px solid var(--line); }
+.x-p3 a { background: transparent !important; border-radius: 0 !important; padding: 22px 24px 6px !important; transition: background-color .3s var(--v-s) !important; }
+.x-p3 li:first-child a { padding-left: 0 !important; }
+.x-p3 a:hover, .x-p3 a:focus-visible { background: transparent !important; transform: none !important; }
+.x-p3 a:hover b, .x-p3 a:focus-visible b { color: var(--green); }
+.x-p3 b { transition: color .3s var(--v-s); font-weight: 400 !important; font-size: 16px !important; }
+.x-p3 em { transition: translate .3s var(--v-e); }
+.x-p3 a:hover em, .x-p3 a:focus-visible em { translate: 4px 0; }
+.x-hmw2 > p:last-child { font-size: clamp(26px, 2.5vw, 36px) !important; line-height: 1.18 !important; font-weight: 400; letter-spacing: -0.015em !important; font-style: italic; }
+.x-hmw2, .x-appr { border-color: var(--line) !important; padding: 28px 0 !important; }
+
+/* ---------- 03 · the band ---------- */
+.x-band { background: var(--teal) !important; }
+.x-req li > span { font: 400 italic 22px/1 var(--serif) !important; color: var(--tone-dk) !important; }
+.x-req li { border-color: rgba(255, 255, 255, .12) !important; }
+.ed-tabs-l [role=tab] { transition: color .3s var(--v-s), background-color .3s var(--v-s) !important; }
+
+/* ---------- 04 · process, rule flow, comparison ---------- */
+.x-pf-s span, .x-rn-s { font-variant-numeric: tabular-nums; }
+.x-pf-ar { transition: background-color .3s var(--v-s), color .3s var(--v-s), box-shadow .3s var(--v-s), opacity .3s var(--v-s) !important; }
+.x-pf-ar:not(:disabled):hover { background: var(--teal) !important; color: #fff !important; }
+.x-pf-ar:disabled { opacity: .35; }
+.x-pf-q { border-radius: var(--r-s) !important; box-shadow: 0 0 0 1px var(--line) !important; }
+.x-rf-ex > div, .x-pf-th li { border-radius: var(--r-s) !important; }
+.x-cmp .mk-win { border-radius: var(--r-s) !important; }
+.x-cmp-c { border-radius: 999px !important; transition: background-color .3s var(--v-s), color .3s var(--v-s), box-shadow .3s var(--v-s) !important; }
+.ed-tabs-l { border-color: var(--line) !important; }
+
+/* ---------- 05 · experience ---------- */
+.x-step { padding-top: 6px; }
+.x-fl-play, .x-zbtn, .x-fp-x, .x-gal-o { transition: background-color .3s var(--v-s), color .3s var(--v-s), box-shadow .3s var(--v-s) !important; }
+
+/* ---------- 06 · numbers ---------- */
+.x-big { font-weight: 500 !important; letter-spacing: -0.045em !important; }
+.x-co-n { font-family: var(--serif) !important; font-weight: 400 !important; font-size: 26px !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--teal) !important; }
+
+/* ---------- 07 · lessons and the closing line ---------- */
+.x-ls { gap: 0 clamp(24px, 3vw, 48px) !important; }
+.x-ls > li.x-card { background: transparent !important; box-shadow: none !important; border-radius: 0 !important; padding: 28px 0 32px !important; border-top: 1px solid var(--line) !important; transition: border-color .3s var(--v-s) !important; }
+.x-ls > li.x-card:hover { transform: none !important; background: transparent !important; box-shadow: none !important; border-top-color: var(--teal) !important; }
+.x-ls > li > span { font: 400 italic 30px/1 var(--serif) !important; color: var(--tone) !important; }
+.x-ls h3 { font-weight: 400 !important; font-size: clamp(24px, 2.1vw, 30px) !important; line-height: 1.12 !important; letter-spacing: -0.015em !important; }
+.x-ls p { font-size: 15.5px !important; line-height: 1.55 !important; max-width: 40ch; }
+.x-reflect { font-weight: 400 !important; font-size: clamp(32px, 3.4vw, 52px) !important; line-height: 1.12 !important; letter-spacing: -0.018em !important; max-width: 24ch !important; }
+.x-reflect::before { content: "“"; display: block; height: .5em; color: var(--tone); }
+.ed-foot { border-color: var(--line) !important; }
+
+/* ---------- focus: one visible ring everywhere ---------- */
+:where(a, button, [role=tab], [tabindex="0"]):focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.x-band :where(a, button, [role=tab], [tabindex="0"]):focus-visible { outline-color: var(--mint); }
+
+@media (max-width: 900px) {
+  .x-p3 { grid-template-columns: 1fr !important; }
+  .x-p3 li + li a { border-left: 0; border-top: 1px solid var(--line); }
+  .x-p3 a, .x-p3 li:first-child a { padding: 18px 0 !important; }
+  .x-ls { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 640px) {
+  .x-h1 { font-size: clamp(54px, 15vw, 72px) !important; }
+  .x-h2 { font-size: clamp(34px, 9.4vw, 44px) !important; }
+  .x-pbig, .x-reflect { font-size: clamp(28px, 7.6vw, 36px) !important; }
+  .x-pf, .x-rf { padding: 16px !important; border-radius: 18px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .x-hero .ed-card, .x-issues li, .x-p3 em { transition: none !important; } }
+
+/* the audit's findings bar: on the cream, one hairline row, the focused finding marked by its rule */
+@media (min-width: 721px) and (min-height: 501px) { .x-why .x-issues { background: var(--bg) !important; } }
+.x-why .x-issues { gap: 0 clamp(12px, 1.6vw, 24px) !important; border-top: 0 !important; }
+.x-why .x-issues li { border-bottom: 0 !important; border-top: 2px solid var(--line) !important; padding: 14px 0 12px !important; transition: border-color .3s var(--v-s), color .3s var(--v-s), opacity .7s var(--v-e), translate .7s var(--v-e) !important; }
+.x-why .x-issues li.hot { transform: none !important; border-top-color: var(--teal) !important; }
+/* the three problem threads follow the statement promptly */
+html.anim .x-prob-p.lit .x-p3 li:nth-child(1) { transition-delay: .25s !important; } html.anim .x-prob-p.lit .x-p3 li:nth-child(2) { transition-delay: .37s !important; } html.anim .x-prob-p.lit .x-p3 li:nth-child(3) { transition-delay: .49s !important; }

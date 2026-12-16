@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InsurePlus</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --soft: #777777;
+  --faint: #bbbbbb;
+  --line: #ebebeb;
+  --hover: #f8f8f8;
+  --green: #16a34a;
+  --orange: #ea580c;
+  --blue: #2563eb;
+  --red: #dc2626;
+}
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px 100px;
+}
+.nav {
+  width: 100%; max-width: 560px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 28px 0;
+}
+.nav-logo { font-size: 14px; font-weight: 500; color: var(--text); letter-spacing: -0.02em; }
+.nav-av {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--text); color: white;
+  font-size: 10px; font-weight: 500;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.greeting {
+  width: 100%; max-width: 560px;
+  padding: 52px 0 44px;
+  transition: all 0.35s ease;
+}
+.greeting.gone { padding: 16px 0 12px; opacity: 0; pointer-events: none; height: 0; overflow: hidden; }
+.g-time { font-size: 13px; font-weight: 400; color: var(--faint); margin-bottom: 10px; }
+.g-title { font-size: 28px; font-weight: 300; color: var(--text); letter-spacing: -0.03em; line-height: 1.25; }
+.g-title strong { font-weight: 500; }
+.bar-wrap { width: 100%; max-width: 560px; position: relative; }
+.bar {
+  width: 100%; display: flex; align-items: center;
+  border-bottom: 1.5px solid var(--faint);
+  padding: 12px 0; gap: 8px;
+  transition: border-color 0.2s;
+}
+.bar.active { border-color: var(--text); }
+.bar-field { flex: 1; position: relative; display: flex; align-items: center; }
+.bar-input {
+  width: 100%; border: none; outline: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 19px; font-weight: 300;
+  color: var(--text); letter-spacing: -0.02em;
+  caret-color: var(--text); background: transparent;
+}
+.bar-input::placeholder { color: var(--faint); }
+.bar-ghost {
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  font-size: 19px; font-weight: 300;
+  color: var(--faint); pointer-events: none;
+  white-space: nowrap; letter-spacing: -0.02em;
+  user-select: none;
+}
+.bar-x {
+  font-size: 13px; color: var(--faint); cursor: pointer;
+  padding: 4px; border: none; background: none;
+  font-family: inherit; display: none; transition: color 0.1s;
+}
+.bar-x:hover { color: var(--text); }
+.bar-x.on { display: block; }
+.result { width: 100%; max-width: 560px; margin-top: 36px; }
+
+/* system prompt line */
+.s-line {
+  font-size: 14px; font-weight: 400; color: var(--soft);
+  margin-bottom: 22px; letter-spacing: -0.01em;
+  animation: up 0.18s ease both;
+}
+.s-line strong { color: var(--text); font-weight: 500; }
+@keyframes up { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
+
+/* suggestion rows */
+.sug-list { display: flex; flex-direction: column; }
+.sug {
+  display: flex; align-items: center; gap: 14px;
+  padding: 13px 8px; border-radius: 6px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer; transition: background 0.08s;
+  animation: up 0.18s ease both;
+}
+.sug:last-child { border-bottom: none; }
+.sug:hover { background: var(--hover); }
+.sug:nth-child(1){animation-delay:.03s}
+.sug:nth-child(2){animation-delay:.07s}
+.sug:nth-child(3){animation-delay:.11s}
+.sug-bar { width: 2px; height: 20px; border-radius: 2px; flex-shrink: 0; }
+.bg { background: var(--green); }
+.bo { background: var(--orange); }
+.bb { background: var(--blue); }
+.br { background: var(--red); }
+.bn { background: var(--faint); }
+.sug-body { flex: 1; }
+.sug-main { font-size: 14.5px; font-weight: 400; color: var(--text); letter-spacing: -0.01em; line-height: 1.3; }
+.sug-sub { font-size: 12px; color: var(--soft); margin-top: 2px; }
+.sug-arr { font-size: 14px; color: var(--faint); flex-shrink: 0; }
+
+/* dominant */
+.dom { padding: 0 0 22px; border-bottom: 1px solid var(--line); margin-bottom: 22px; animation: up 0.18s ease both; }
+.dom-eyebrow {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--faint);
+  margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+}
+.dom-eyebrow-dot { width: 5px; height: 5px; border-radius: 50%; }
+.dom-name { font-size: 21px; font-weight: 400; letter-spacing: -0.025em; color: var(--text); margin-bottom: 6px; line-height: 1.25; }
+.dom-meta { font-size: 13px; color: var(--soft); line-height: 1.6; margin-bottom: 14px; }
+.dom-meta .sep { color: var(--faint); margin: 0 2px; }
+.tag { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px; }
+.tg { background: #f0fdf4; color: var(--green); }
+.to { background: #fff7ed; color: var(--orange); }
+.tb { background: #eff6ff; color: var(--blue); }
+.tr { background: #fef2f2; color: var(--red); }
+.tn { background: #f5f5f5; color: var(--soft); }
+.dom-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* buttons */
+.btn {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px; font-weight: 400;
+  padding: 7px 15px; border-radius: 6px;
+  border: 1px solid var(--line);
+  background: transparent; color: var(--text);
+  cursor: pointer; letter-spacing: -0.01em;
+  transition: all 0.1s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--text); }
+.btn.p { background: var(--text); border-color: var(--text); color: white; }
+.btn.p:hover { opacity: 0.85; }
+.btn.d { border-color: #fca5a5; color: var(--red); }
+.btn.d:hover { background: #fef2f2; }
+.btn.s { background: #f0fdf4; border-color: #86efac; color: var(--green); }
+.btn[disabled] { opacity: 0.3; cursor: not-allowed; }
+
+/* booking */
+.booking { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); animation: up 0.18s ease both; }
+.bk-lbl { font-size: 11px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--faint); margin-bottom: 12px; }
+.bk-dates { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; margin-bottom: 18px; }
+.bk-dates::-webkit-scrollbar { display: none; }
+.bk-date {
+  flex-shrink: 0; text-align: center; padding: 9px 0;
+  width: 48px; border-radius: 8px; border: 1px solid var(--line);
+  cursor: pointer; transition: all 0.12s;
+}
+.bk-date:hover { border-color: var(--text); }
+.bk-date.on { background: var(--text); border-color: var(--text); }
+.bk-date .dd { font-size: 10px; color: var(--soft); margin-bottom: 3px; }
+.bk-date .dn { font-size: 15px; font-weight: 500; color: var(--text); line-height: 1; }
+.bk-date .da { font-size: 9px; color: var(--green); margin-top: 3px; }
+.bk-date.on .dd, .bk-date.on .dn { color: white; }
+.bk-date.on .da { color: rgba(255,255,255,0.55); }
+.bk-date.fl .da { color: var(--faint); }
+.bk-times { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+.bk-time {
+  font-family: 'Inter', sans-serif; font-size: 13px;
+  padding: 7px 14px; border-radius: 6px;
+  border: 1px solid var(--line);
+  background: transparent; color: var(--text);
+  cursor: pointer; transition: all 0.1s;
+}
+.bk-time:hover { border-color: var(--text); }
+.bk-time.on { background: var(--text); border-color: var(--text); color: white; }
+.bk-time.na { opacity: 0.25; cursor: not-allowed; text-decoration: line-through; pointer-events: none; }
+.bk-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 14px; border-top: 1px solid var(--line);
+}
+.bk-sum { font-size: 13px; color: var(--soft); line-height: 1.5; }
+.bk-sum strong { color: var(--text); font-weight: 500; }
+
+/* success */
+.ok { padding: 22px 0; animation: up 0.18s ease both; }
+.ok-tick { font-size: 18px; margin-bottom: 10px; }
+.ok-head { font-size: 20px; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 6px; }
+.ok-body { font-size: 13.5px; color: var(--soft); line-height: 1.6; margin-bottom: 6px; }
+.ok-ref { font-size: 11px; color: var(--faint); margin-bottom: 18px; }
+.ok-next { font-size: 13px; color: var(--soft); margin-bottom: 10px; }
+
+/* claim */
+.cl { padding: 0 0 22px; border-bottom: 1px solid var(--line); margin-bottom: 22px; animation: up 0.18s ease both; }
+.cl-id { font-size: 11.5px; color: var(--faint); margin-bottom: 6px; }
+.cl-type { font-size: 21px; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 5px; }
+.cl-hosp { font-size: 13px; color: var(--soft); margin-bottom: 14px; }
+.cl-amt { font-size: 28px; font-weight: 300; letter-spacing: -0.03em; margin-bottom: 4px; }
+.cl-set { font-size: 13px; color: var(--green); margin-bottom: 14px; }
+
+/* policy */
+.pol { padding: 0 0 22px; animation: up 0.18s ease both; }
+.pol-name { font-size: 21px; font-weight: 400; letter-spacing: -0.025em; margin-bottom: 16px; }
+.pol-row { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.pol-row:last-of-type { border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.pol-row .lbl { color: var(--soft); }
+.pol-bar { height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; margin: 14px 0 5px; }
+.pol-fill { height: 100%; background: var(--blue); border-radius: 2px; }
+.pol-blbl { display: flex; justify-content: space-between; font-size: 11px; color: var(--faint); }
+
+/* history */
+.hist { width: 100%; max-width: 560px; margin-top: 50px; }
+.hist-lbl { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); margin-bottom: 14px; }
+.hi {
+  display: flex; align-items: center; gap: 13px;
+  padding: 12px 0; border-bottom: 1px solid var(--line);
+  cursor: pointer; transition: opacity 0.1s;
+}
+.hi:hover { opacity: 0.65; }
+.hi:last-child { border-bottom: none; }
+.hi-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+.hg { background: var(--green); }
+.ho { background: var(--orange); }
+.hb { background: var(--blue); }
+.hi-t { flex: 1; }
+.hi-main { font-size: 13.5px; color: var(--soft); letter-spacing: -0.01em; }
+.hi-date { font-size: 12px; color: var(--faint); margin-top: 2px; }
+.hi-exp {
+  display: none; padding: 8px 0 14px 18px;
+  font-size: 13px; color: var(--soft); line-height: 1.6;
+  border-bottom: 1px solid var(--line);
+  animation: up 0.16s ease both;
+}
+.hi-exp.open { display: block; }
+.hi-exp-acts { display: flex; gap: 8px; margin-top: 10px; }
+
+/* emergency */
+.em { padding: 18px 0 22px; border-bottom: 1px solid #fca5a5; margin-bottom: 22px; animation: up 0.15s ease both; }
+.em-sig { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 500; color: var(--red); margin-bottom: 12px; }
+.em-p { width: 7px; height: 7px; border-radius: 50%; background: var(--red); animation: pl 0.9s infinite; }
+@keyframes pl { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.5);opacity:0.4} }
+.em-head { font-size: 21px; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 14px; }
+
+/* recent */
+.rec-lbl { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); margin-bottom: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <div class="nav-logo">InsurePlus</div>
+    <div class="nav-av">SK</div>
+  </nav>
+
+  <div class="greeting" id="G">
+    <div class="g-time">Good morning, Shantanu</div>
+    <div class="g-title">What do you<br><strong>need today?</strong></div>
+  </div>
+
+  <div class="bar-wrap">
+    <div class="bar" id="BAR">
+      <div class="bar-field">
+        <input id="I" class="bar-input" type="text"
+          placeholder="Search anything…"
+          autocomplete="off" spellcheck="false"/>
+        <span class="bar-ghost" id="GH"></span>
+      </div>
+      <button class="bar-x" id="X" onclick="reset()">✕</button>
+    </div>
+  </div>
+
+  <div class="result" id="R"></div>
+  <div class="hist" id="H" style="display:none">
+    <div class="hist-lbl">Recent</div>
+    <div id="HL"></div>
+  </div>
+</div>
+
+<script>
+const DOCS=[
+  {id:'d1',name:'Dr. Priya Mehta',  spec:'Cardiologist',       hosp:'Apollo Hospitals', loc:'Bandra, Mumbai',       fee:'₹800',  next:'Today',     exp:'18 yrs',cov:true, sl:['09:30','10:00','10:30','11:30','14:00','15:30']},
+  {id:'d2',name:'Dr. Arjun Rao',    spec:'Orthopaedic Surgeon',hosp:'Apollo Spectra',    loc:'Koramangala, Bengaluru',fee:'₹600', next:'Tomorrow',  exp:'12 yrs',cov:true, sl:['09:00','09:30','12:00','14:30','16:00']},
+  {id:'d3',name:'Dr. Sunita Kapoor',spec:'Dermatologist',      hosp:'Fortis Healthcare',loc:'Vasant Kunj, Delhi',   fee:'₹500',  next:'Today',     exp:'9 yrs', cov:false,sl:['11:00','12:30','15:00','17:00']},
+  {id:'d4',name:'Dr. Rohit Verma',  spec:'Neurologist',        hosp:'Apollo Hospitals', loc:'Hyderabad',            fee:'₹1,200',next:'Thu 20 Feb', exp:'21 yrs',cov:true, sl:['10:00','11:00','14:30']},
+];
+const CLAIMS=[
+  {id:'CL-2025-0031',type:'Surgery',         hosp:'Apollo Spectra',   st:'Pending Docs', date:'3 Feb',  amt:'₹1,15,000',set:null},
+  {id:'CL-2025-0044',type:'Diagnostic',       hosp:'SRL Diagnostics', st:'Approved',     date:'9 Feb',  amt:'₹6,800',  set:'₹6,500'},
+  {id:'CL-2024-0761',type:'OPD Consultation', hosp:'Fortis Healthcare',st:'Under Review', date:'28 Jan', amt:'₹8,200',  set:null},
+];
+const POL={name:'Gold Family Plan',sum:'₹10,00,000',rem:'₹7,23,400',used:28,renewal:'31 Mar 2025',premium:'₹18,200/yr'};
+const APTS=[
+  {id:'a1',doc:'Dr. Priya Mehta',spec:'Cardiologist',    date:'18 Feb, 10:30 AM',hosp:'Apollo, Bandra'},
+  {id:'a2',doc:'Dr. Arjun Rao',  spec:'Orthopaedic',     date:'24 Feb, 09:00 AM',hosp:'Apollo Spectra, Bengaluru'},
+];
+const GHOSTS=[
+  ['apollo ',  'book a doctor at Apollo'],['apollo','apollo — what are you looking for?'],
+  ['fort',     'fortis healthcare'],['dr.','Dr. Mehta, Dr. Rao…'],
+  ['dr ','search by doctor name'],['dr','Dr. Mehta, Dr. Rao, Dr. Kapoor…'],
+  ['cardio',   'cardiologist — which city?'],['claim','claims — status or submit'],
+  ['policy',   'your gold family plan'],['test','book a diagnostic test'],
+  ['mri',      'MRI — brain, spine or knee?'],['blood','blood tests — CBC, lipid, HbA1c'],
+  ['cancel',   'cancel — which appointment?'],['reschedu','reschedule Dr. Mehta or Dr. Rao?'],
+  ['my app',   'your upcoming appointments'],['emergen','finding nearest emergency options…'],
+  ['chest',    'emergency support available'],
+];
+let S={q:'',panel:null,date:'18',time:null};
+const $I=document.getElementById('I'),$GH=document.getElementById('GH'),
+      $BAR=document.getElementById('BAR'),$R=document.getElementById('R'),
+      $X=document.getElementById('X'),$G=document.getElementById('G'),
+      $H=document.getElementById('H');
+
+function ghost(q){
+  const ql=q.toLowerCase();
+  for(const[k,v] of GHOSTS){
+    if(k.startsWith(ql)&&k!==ql){$GH.textContent=v;return;}
+  }
+  $GH.textContent='';
+}
+
+function bkPanel(doc,pid){
+  const DT=[{d:'Mon',n:'17',a:'5'},{d:'Tue',n:'18',a:'3'},{d:'Wed',n:'19',a:'6'},{d:'Thu',n:'20',a:'2'},{d:'Fri',n:'21',a:'4'},{d:'Sat',n:'22',a:null}];
+  const NA=['11:30','14:00'];
+  const sd=S.date||'18',st=S.time;
+  const rdy=sd&&st;
+  return`<div class="booking" id="bk-${pid}">
+    <div class="bk-lbl">Select a date</div>
+    <div class="bk-dates">${DT.map(d=>`<div class="bk-date ${d.n===sd?'on':''} ${!d.a?'fl':''}" onclick="pD('${d.n}','${pid}')"><div class="dd">${d.d}</div><div class="dn">${d.n}</div><div class="da">${d.a?d.a+' left':'full'}</div></div>`).join('')}</div>
+    <div class="bk-lbl">${sd?`Available — Feb ${sd}`:'Choose a date first'}</div>
+    <div class="bk-times">${doc.sl.map(t=>`<button class="bk-time ${NA.includes(t)?'na':''} ${t===st?'on':''}" onclick="${NA.includes(t)?'':` pT('${t}','${pid}')`}">${t}</button>`).join('')}</div>
+    <div class="bk-foot">
+      <div class="bk-sum">${rdy?`<strong>Feb ${sd} · ${st}</strong><br>${doc.hosp}`:sd?'Now pick a time':'Select a date'}</div>
+      <button class="btn p" onclick="confBk('${doc.id}','${pid}')" ${rdy?'':'disabled'}>Confirm</button>
+    </div>
+  </div>`;
+}
+function oBk(docId,pid){if(S.panel===pid){S.panel=null;S.date='18';S.time=null;render(S.q);return;}S.panel=pid;S.date='18';S.time=null;render(S.q);}
+function pD(n,pid){S.date=n;S.time=null;render(S.q);}
+function pT(t,pid){S.time=t;render(S.q);}
+function confBk(docId,pid){
+  const doc=DOCS.find(d=>d.id===docId);
+  const ref='APT-'+Math.random().toString(36).substr(2,6).toUpperCase();
+  S.panel=null;
+  $R.innerHTML=`<div class="ok"><div class="ok-tick">✓</div><div class="ok-head">Appointment confirmed</div><div class="ok-body">${doc.name} · ${doc.spec}<br>Feb ${S.date||'18'}, ${S.time||'10:00'} · ${doc.hosp}</div><div class="ok-ref">${ref} · SMS sent</div><div class="ok-next">What next?</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn" onclick="go('reschedule Dr Mehta')">Reschedule</button><button class="btn" onclick="go('my appointments')">My appointments</button><button class="btn" onclick="go('policy coverage')">Coverage check</button></div></div>`;
+}
+function doCancel(id){
+  $R.innerHTML=`<div class="ok"><div class="ok-head" style="color:var(--red)">Appointment cancelled</div><div class="ok-body">No cancellation fee. Your slot has been released.</div><div class="ok-next">What next?</div><div style="display:flex;gap:8px;"><button class="btn" onclick="go('book cardiologist')">Book new</button><button class="btn" onclick="go('my appointments')">My appointments</button></div></div>`;
+}
+window.oBk=oBk;window.pD=pD;window.pT=pT;window.confBk=confBk;window.doCancel=doCancel;
+
+function render(q){
+  const ql=q.toLowerCase().trim();
+  if(!ql){$R.innerHTML='';return;}
+
+  if(/emergency|chest pain|sos|urgent care/.test(ql)){
+    $R.innerHTML=`<div class="em"><div class="em-sig"><div class="em-p"></div>Emergency detected</div><div class="em-head">Let's get you help immediately.</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn p" style="background:var(--red);border-color:var(--red);" onclick="go('nearest ER')">Nearest ER</button><button class="btn" onclick="go('urgent teleconsult')">Urgent teleconsult</button><button class="btn d">Call 112</button></div></div>`;
+    return;
+  }
+
+  if(/^apollo[\s.]*$/.test(ql)){
+    $R.innerHTML=`<div class="s-line">You searched <strong>Apollo</strong> — what are you looking for?</div><div class="sug-list"><div class="sug" onclick="go('Apollo doctor cardiologist')"><div class="sug-bar bg"></div><div class="sug-body"><div class="sug-main">Book a doctor at Apollo</div><div class="sug-sub">Specialists available today</div></div><div class="sug-arr">→</div></div><div class="sug" onclick="go('cashless Apollo coverage')"><div class="sug-bar bb"></div><div class="sug-body"><div class="sug-main">Check coverage at Apollo</div><div class="sug-sub">Cashless · in-network</div></div><div class="sug-arr">→</div></div><div class="sug" onclick="go('Apollo lab test')"><div class="sug-bar bo"></div><div class="sug-body"><div class="sug-main">Book a diagnostic test</div><div class="sug-sub">Apollo Diagnostics · home collection available</div></div><div class="sug-arr">→</div></div></div>`;
+    return;
+  }
+  if(/^fort/.test(ql)){
+    $R.innerHTML=`<div class="s-line">What are you looking for at <strong>Fortis</strong>?</div><div class="sug-list"><div class="sug" onclick="go('Fortis doctor')"><div class="sug-bar bg"></div><div class="sug-body"><div class="sug-main">Find a doctor at Fortis</div><div class="sug-sub">Specialists available this week</div></div><div class="sug-arr">→</div></div><div class="sug" onclick="go('Fortis cashless policy')"><div class="sug-bar bb"></div><div class="sug-body"><div class="sug-main">Is Fortis cashless with my policy?</div><div class="sug-sub">Check your network coverage</div></div><div class="sug-arr">→</div></div></div>`;
+    return;
+  }
+  if(/^dr\.?\s*$/.test(ql)||/^dr\.?\s*m(e|eh|eht|ehta)?$/.test(ql)){
+    $R.innerHTML=`<div class="s-line">Searching for <strong>Dr. Mehta</strong>?</div><div class="sug-list"><div class="sug" onclick="go('book Dr Mehta cardiologist')"><div class="sug-bar bg"></div><div class="sug-body"><div class="sug-main">Book an appointment</div><div class="sug-sub">Available today · Apollo, Bandra · ₹800</div></div><div class="sug-arr">→</div></div><div class="sug" onclick="go('reschedule Dr Mehta')"><div class="sug-bar bo"></div><div class="sug-body"><div class="sug-main">Reschedule existing booking</div><div class="sug-sub">18 Feb, 10:30 AM · Apollo, Bandra</div></div><div class="sug-arr">→</div></div></div>`;
+    return;
+  }
+  if(/^cardio/.test(ql)&&ql.length<16){
+    $R.innerHTML=`<div class="s-line">Finding a <strong>Cardiologist</strong> — where?</div><div class="sug-list"><div class="sug" onclick="go('cardiologist Apollo Mumbai')"><div class="sug-bar bg"></div><div class="sug-body"><div class="sug-main">Apollo Hospitals, Mumbai</div><div class="sug-sub">Dr. Priya Mehta · Available today · ₹800 · Covered</div></div><div class="sug-arr">→</div></div><div class="sug" onclick="go('cardiologist covered only')"><div class="sug-bar bb"></div><div class="sug-body"><div class="sug-main">Show only covered doctors</div><div class="sug-sub">In-network · no out-of-pocket cost</div></div><div class="sug-arr">→</div></div></div>`;
+    return;
+  }
+  if(/^mri/.test(ql)){
+    $R.innerHTML=`<div class="s-line">Which <strong>MRI</strong> are you looking for?</div><div class="sug-list"><div class="sug" onclick="go('MRI Brain covered')"><div class="sug-bar bb"></div><div class="sug-body"><div class="sug-main">MRI Brain</div><div class="sug-sub">With or without contrast · from ₹5,999 · Covered</div></div><div class="sug-arr">→</div></div><div class="sug" onclick="go('MRI Spine covered')"><div class="sug-bar bb"></div><div class="sug-body"><div class="sug-main">MRI Spine</div><div class="sug-sub">Cervical or lumbar · Covered</div></div><div class="sug-arr">→</div></div><div class="sug" onclick="go('MRI Knee covered')"><div class="sug-bar bb"></div><div class="sug-body"><div class="sug-main">MRI Knee</div><div class="sug-sub">Sports injury, joint pain · Covered</div></div><div class="sug-arr">→</div></div></div>`;
+    return;
+  }
+  if(/^claim$/.test(ql)){
+    $R.innerHTML=`<div class="s-line">What would you like to do with claims?</div><div class="sug-list"><div class="sug" onclick="go('my claims')"><div class="sug-bar bo"></div><div class="sug-body"><div class="sug-main">View all my claims</div><div class="sug-sub">Status, settlement, documents</div></div><div class="sug-arr">→</div></div><div class="sug" onclick="go('submit new claim')"><div class="sug-bar bo"></div><div class="sug-body"><div class="sug-main">Submit a new claim</div><div class="sug-sub">Hospitalisation, OPD, pharmacy</div></div><div class="sug-arr">→</div></div><div class="sug" onclick="go('is my treatment covered')"><div class="sug-bar bb"></div><div class="sug-body"><div class="sug-main">Is my treatment covered?</div><div class="sug-sub">Check before admission or procedure</div></div><div class="sug-arr">→</div></div></div>`;
+    return;
+  }
+  if(/my appoint|upcoming|tomorrow's booking/.test(ql)){
+    let h=`<div class="s-line">Your upcoming appointments</div><div class="sug-list">`;
+    APTS.forEach(a=>{const pid='rs-'+a.id;h+=`<div class="sug" style="align-items:flex-start;padding-top:14px;padding-bottom:14px;"><div class="sug-bar bg" style="margin-top:3px;"></div><div class="sug-body"><div class="sug-main">${a.doc}</div><div class="sug-sub">${a.spec} · ${a.date} · ${a.hosp}</div></div><div style="display:flex;gap:6px;flex-shrink:0;"><button class="btn" style="font-size:12px;padding:5px 10px;" onclick="oBk('d1','${pid}');event.stopPropagation()">Reschedule</button><button class="btn d" style="font-size:12px;padding:5px 10px;" onclick="doCancel('${a.id}');event.stopPropagation()">Cancel</button></div></div>${S.panel===pid?bkPanel(DOCS[0],pid):''}`;});
+    h+=`</div>`;$R.innerHTML=h;return;
+  }
+  if(/reschedule|cancel/.test(ql)){
+    const isCan=/cancel/.test(ql);
+    let h=`<div class="s-line">${isCan?'Which appointment to cancel?':'Which appointment to reschedule?'}</div><div class="sug-list">`;
+    APTS.forEach(a=>{const pid='mg-'+a.id;h+=`<div class="sug" style="align-items:flex-start;padding-top:14px;padding-bottom:14px;"><div class="sug-bar bo" style="margin-top:3px;"></div><div class="sug-body"><div class="sug-main">${a.doc}</div><div class="sug-sub">${a.date} · ${a.hosp}</div></div><div style="flex-shrink:0;">${isCan?`<button class="btn d" style="font-size:12px;padding:5px 10px;" onclick="doCancel('${a.id}');event.stopPropagation()">Cancel</button>`:`<button class="btn" style="font-size:12px;padding:5px 10px;" onclick="oBk('d1','${pid}');event.stopPropagation()">Reschedule</button>`}</div></div>${(!isCan&&S.panel===pid)?bkPanel(DOCS[0],pid):''}`;});
+    h+=`</div>`;$R.innerHTML=h;return;
+  }
+  if(/claim|reimburse/.test(ql)){
+    const sc={'Approved':'tg','Under Review':'to','Pending Docs':'tr'};
+    let h=`<div class="s-line">Your claims</div>`;
+    CLAIMS.slice(0,2).forEach(c=>{h+=`<div class="cl"><div class="cl-id">${c.id}</div><div class="cl-type">${c.type}</div><div class="cl-hosp">${c.hosp} · ${c.date}</div><div class="cl-amt">${c.amt}</div>${c.set?`<div class="cl-set">Settled ${c.set}</div>`:''}<span class="tag ${sc[c.st]||'tn'}">${c.st}</span><div class="dom-acts" style="margin-top:14px;">${c.st==='Pending Docs'?`<button class="btn p" onclick="go('upload docs ${c.id}')">Upload documents</button>`:c.st==='Under Review'?`<button class="btn" onclick="go('track ${c.id}')">Track status</button>`:`<button class="btn" onclick="go('download receipt ${c.id}')">Download receipt</button>`}</div></div>`;});
+    $R.innerHTML=h;return;
+  }
+  if(/policy|premium|renew|sum insured|cover/.test(ql)){
+    const p=POL;
+    $R.innerHTML=`<div class="pol"><div class="pol-name">${p.name}</div><div class="pol-row"><span class="lbl">Sum insured</span><span>${p.sum}</span></div><div class="pol-row"><span class="lbl">Remaining</span><span style="color:var(--green)">${p.rem}</span></div><div class="pol-row"><span class="lbl">Premium</span><span>${p.premium}</span></div><div class="pol-row"><span class="lbl">Renewal</span><span style="color:var(--orange)">${p.renewal}</span></div><div class="pol-bar"><div class="pol-fill" style="width:${p.used}%"></div></div><div class="pol-blbl"><span>${p.used}% used</span><span>${100-p.used}% remaining</span></div><div class="dom-acts" style="margin-top:16px;"><button class="btn" onclick="go('network hospitals')">Network hospitals</button><button class="btn" onclick="go('my claims')">View claims</button><button class="btn p s" onclick="go('renew policy')">Renew</button></div></div>`;
+    return;
+  }
+
+  const m=DOCS.filter(d=>d.name.toLowerCase().includes(ql)||d.spec.toLowerCase().includes(ql)||d.hosp.toLowerCase().includes(ql)||(ql.includes('cover')&&d.cov)||(ql.includes('today')&&d.next==='Today'));
+  if(m.length){
+    const top=m[0],pid='bk-'+top.id,op=S.panel===pid;
+    let h=`<div class="dom"><div class="dom-eyebrow"><div class="dom-eyebrow-dot" style="background:var(--green)"></div>Doctor</div><div class="dom-name">${top.name}</div><div class="dom-meta">${top.spec}<span class="sep">·</span>${top.hosp}<span class="sep">·</span>${top.loc}</div><div class="dom-meta" style="margin-top:-6px;">${top.fee}<span class="sep">·</span>${top.exp}<span class="tag ${top.cov?'tg':'tr'}" style="margin-left:2px;">${top.cov?'Covered':'Not covered'}</span><span class="tag tn" style="margin-left:2px;">${top.next}</span></div><div class="dom-acts"><button class="btn p" onclick="oBk('${top.id}','${pid}')">${op?'Close':'Book appointment'}</button>${!top.cov?`<button class="btn" onclick="go('covered ${top.spec}')">Find covered</button>`:''}</div></div>${op?bkPanel(top,pid):''}`;
+    if(m.length>1&&/more|all|alternative/.test(ql)){
+      h+=`<div class="sug-list">`;
+      m.slice(1,4).forEach(doc=>{const p2='bk-'+doc.id;h+=`<div class="sug"><div class="sug-bar bg"></div><div class="sug-body"><div class="sug-main">${doc.name}</div><div class="sug-sub">${doc.spec} · ${doc.hosp} · ${doc.fee} · <span style="color:var(${doc.cov?'--green':'--red'})">${doc.cov?'Covered':'Not covered'}</span></div></div><div class="sug-arr"><button class="btn" style="font-size:12px;padding:4px 10px;" onclick="oBk('${doc.id}','${p2}')">Book</button></div></div>${S.panel===p2?bkPanel(doc,p2):''}`;});
+      h+=`</div>`;
+    }
+    $R.innerHTML=h;return;
+  }
+
+  $R.innerHTML=`<div class="s-line">Nothing found for <strong>${q}</strong></div><div class="sug-list"><div class="sug" onclick="go('teleconsult now')"><div class="sug-bar bg"></div><div class="sug-body"><div class="sug-main">Teleconsult available now</div><div class="sug-sub">See a doctor online in 10 minutes</div></div><div class="sug-arr">→</div></div><div class="sug" onclick="go('covered doctors')"><div class="sug-bar bb"></div><div class="sug-body"><div class="sug-main">Search covered doctors</div><div class="sug-sub">In-network · no co-pay</div></div><div class="sug-arr">→</div></div></div>`;
+}
+
+function renderEmpty(){
+  $R.innerHTML=`<div class="rec-lbl">Recent</div><div class="sug-list"><div class="sug" onclick="go('Dr. Priya Mehta cardiologist')"><div class="sug-bar bg"></div><div class="sug-body"><div class="sug-main">Dr. Priya Mehta</div><div class="sug-sub">Cardiologist · Apollo, Bandra · Tomorrow 10:30 AM</div></div><div class="sug-arr">→</div></div><div class="sug" onclick="go('claim CL-2025-0031')"><div class="sug-bar bo"></div><div class="sug-body"><div class="sug-main">Claim CL-2025-0031</div><div class="sug-sub">Surgery · Pending documents</div></div><div class="sug-arr">→</div></div><div class="sug" onclick="go('policy coverage')"><div class="sug-bar bb"></div><div class="sug-body"><div class="sug-main">Gold Family Plan</div><div class="sug-sub">₹7,23,400 remaining · Renews Mar 2025</div></div><div class="sug-arr">→</div></div></div>`;
+}
+
+function renderHist(){
+  $H.style.display='block';
+  const items=[
+    {id:'h1',dot:'hg',t:'Dr. Priya Mehta',d:'Completed · 12 Feb 2025',det:'Cardiology · Apollo, Bandra · ₹800',acts:[{t:'Book follow-up',q:'book Dr Mehta follow-up'}]},
+    {id:'h2',dot:'ho',t:'Claim CL-2025-0031',d:'Pending docs · 3 Feb 2025',det:'Surgery · Apollo Spectra · ₹1,15,000 · Upload discharge summary',acts:[{t:'Upload documents',q:'upload docs CL-2025-0031'}]},
+    {id:'h3',dot:'hb',t:'Gold Family Plan',d:'Active · Renews 31 Mar 2025',det:'₹10,00,000 insured · ₹7,23,400 remaining · 3 members',acts:[{t:'Renew now',q:'renew policy'}]},
+    {id:'h4',dot:'hg',t:'Dr. Arjun Rao',d:'Upcoming · 24 Feb, 09:00 AM',det:'Orthopaedic · Apollo Spectra · ₹600',acts:[{t:'Reschedule',q:'reschedule Dr Rao'},{t:'Cancel',q:'cancel Dr Rao'}]},
+  ];
+  document.getElementById('HL').innerHTML=items.map(i=>`<div><div class="hi" onclick="tH('${i.id}')"><div class="hi-dot ${i.dot}"></div><div class="hi-t"><div class="hi-main">${i.t}</div><div class="hi-date">${i.d}</div></div></div><div class="hi-exp" id="he-${i.id}"><div>${i.det}</div><div class="hi-exp-acts">${i.acts.map(a=>`<button class="btn" style="font-size:12px;padding:5px 10px;" onclick="go('${a.q}')">${a.t}</button>`).join('')}</div></div></div>`).join('');
+}
+function tH(id){const el=document.getElementById('he-'+id);const w=el.classList.contains('open');document.querySelectorAll('.hi-exp').forEach(e=>e.classList.remove('open'));if(!w)el.classList.add('open');}
+window.tH=tH;
+
+function go(q){
+  $I.value=q;S.q=q;
+  $X.classList.add('on');
+  $G.classList.add('gone');
+  $BAR.classList.add('active');
+  ghost(q);render(q);renderHist();
+  $I.focus();
+}
+window.go=go;
+
+function reset(){
+  $I.value='';S.q='';S.panel=null;S.date='18';S.time=null;
+  $GH.textContent='';$X.classList.remove('on');
+  $BAR.classList.remove('active');
+  $G.classList.remove('gone');
+  $R.innerHTML='';$H.style.display='none';
+  $I.focus();
+}
+window.reset=reset;
+
+let tmr;
+$I.addEventListener('input',e=>{
+  const q=e.target.value;S.q=q;
+  ghost(q);$X.classList.toggle('on',q.length>0);
+  if(!q){reset();return;}
+  $G.classList.add('gone');$BAR.classList.add('active');
+  clearTimeout(tmr);tmr=setTimeout(()=>{render(q);renderHist();},55);
+});
+$I.addEventListener('focus',()=>{$BAR.classList.add('active');if(!S.q)renderEmpty();});
+$I.addEventListener('blur',()=>{setTimeout(()=>{if(!S.q)$BAR.classList.remove('active');},150);});
+$I.addEventListener('keydown',e=>{
+  if(e.key==='Escape')reset();
+  if(e.key==='Tab'&&$GH.textContent){e.preventDefault();go($GH.textContent);}
+});
+$R.addEventListener('mousedown',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();$I.focus();$I.select();if(!S.q)renderEmpty();}});
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+/* ===================================================================================================
+   v87 · the entrance system from the effects skill. One curve, opacity 0 → 1; copy and mixed groups rise 12px
+   (8px on phones), media scales 0.98 → 1 without moving; hero 0.8s with no delay, scroll groups 1s with 0.1s
+   after entering view; only the process stages stagger, and not on phones. No blur, rotation or sideways travel.
+   =================================================================================================== */
+:root { --fx-e: cubic-bezier(.22, 1, .36, 1); --fx-y: 12px; }
+@media (max-width: 640px) { :root { --fx-y: 8px; } }
+
+html.anim .fx { opacity: 0; translate: 0 var(--fx-y); transition: opacity 1s var(--fx-e) calc(.1s + var(--fx-s, 0s)), translate 1s var(--fx-e) calc(.1s + var(--fx-s, 0s)); }
+html.anim .fx.fx-m { translate: none; scale: .98; transition: opacity 1s var(--fx-e) calc(.1s + var(--fx-s, 0s)), scale 1s var(--fx-e) calc(.1s + var(--fx-s, 0s)); }
+html.anim .fx.fx-h { transition-duration: .8s; transition-delay: 0s; }
+html.anim .fx.fx-on { opacity: 1; translate: none; scale: 1; }
+@media (max-width: 640px) { html.anim .fx { --fx-s: 0s !important; } }
+
+/* the old per-element sequences are now part of their groups: they show their end state */
+html.anim .x-hs-r, html.anim .x-hs .x-hs-r { opacity: 1 !important; transform: none !important; translate: none !important; transition: none !important; }
+html.anim .ed-annot:not(.pins-in) .pin, html.anim .ed-annot .pin { transition-delay: 0s !important; }
+html.anim .x-waf i.on, html.anim .x-dots i.on, html.anim .x-waf i, html.anim .x-dots i { transition: none !important; }
+html.anim .x-mbar span::before { transition: none !important; transform: none !important; }
+html.anim .x-req li, html.anim .x-req.in li { transition: none !important; opacity: 1 !important; transform: none !important; translate: none !important; }
+.x-mk, html.anim .x-mk { transition: none !important; }
+html.anim .ed-main img, html.anim .mk-screen img { opacity: 1 !important; filter: none !important; transform: none !important; transition: none !important; }
+
+/* feedback: hover 1.01 and press 0.99 where a control had none; press only where it already answers hover */
+.fx-press, .fx-tap { transition: scale .25s var(--fx-e); }
+@media (hover: hover) { .fx-press:hover { scale: 1.01; } }
+.fx-press:active, .fx-tap:active { scale: .99; }
+.gx-l:active { opacity: .8; }
+

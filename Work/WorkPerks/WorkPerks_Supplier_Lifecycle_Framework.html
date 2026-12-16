@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>WorkPerks Supplier Lifecycle</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0A0A14;--ink2:#2D2D3A;--ink3:#5C5C72;
+  --line:#D0D5F0;--surf:#EDF0FF;--bg:#EEF2FF;
+  --acc:#7C3AED;--acc2:#ede9fe;--acc3:#5b21b6;
+  --org:#EA580C;--org2:#fff0e6;--org3:#c2410c;
+  --body:15px;--small:13px;--mono:11px;
+  --r:18px;--gap:12px;
+}
+html{background:var(--bg);color:var(--ink);font-family:"Instrument Sans",sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh}
+
+/* ── PAGE SHELL ── */
+.page{max-width:1440px;margin:0 auto;padding:clamp(32px,5vw,72px) clamp(20px,5vw,80px)}
+
+/* ── MASTHEAD ── */
+.masthead{display:flex;flex-direction:column;gap:16px;margin-bottom:56px}
+.mast-eyebrow{font-family:"JetBrains Mono",monospace;font-size:var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);display:flex;align-items:center;gap:10px}
+.mast-eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--acc);display:inline-block;animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.mast-title{font-size:clamp(36px,5.5vw,80px);font-weight:600;letter-spacing:-.04em;line-height:.92;max-width:14ch}
+.mast-sub{font-size:clamp(15px,1.2vw,19px);color:var(--ink2);max-width:52ch;line-height:1.55;margin-top:4px}
+.mast-pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.pill{display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:100px;font-size:var(--small);font-weight:600}
+.pill-gym{background:var(--acc2);color:var(--acc3)}
+.pill-mnp{background:var(--org2);color:var(--org3)}
+.pill-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.pill-gym .pill-dot{background:var(--acc)}
+.pill-mnp .pill-dot{background:var(--org)}
+
+/* ── STAGE BLOCK ── */
+.stage{margin-bottom:clamp(40px,6vh,72px)}
+.stage-header{display:grid;grid-template-columns:clamp(220px,18vw,280px) 1fr;gap:0;align-items:stretch;border-radius:var(--r) var(--r) 0 0;overflow:hidden;border:1px solid var(--line);border-bottom:none}
+.stage-num{background:var(--ink);color:#fff;padding:24px 28px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.stage-num-label{font-family:"JetBrains Mono",monospace;font-size:var(--mono);letter-spacing:.15em;text-transform:uppercase;opacity:.5}
+.stage-num-n{font-size:clamp(38px,4vw,64px);font-weight:600;letter-spacing:-.05em;line-height:1;color:#fff}
+.stage-title-block{background:var(--surf);padding:24px 28px;display:flex;flex-direction:column;gap:5px;justify-content:center;border-left:1px solid var(--line)}
+.stage-name{font-size:clamp(18px,2vw,26px);font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.stage-q{font-size:var(--small);color:var(--ink3);font-style:italic;margin-top:2px}
+.stage-output{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-family:"JetBrains Mono",monospace;font-size:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);background:var(--acc2);padding:4px 10px;border-radius:6px;font-weight:500}
+
+/* ── COMPARISON GRID ── */
+.comp-grid{display:grid;grid-template-columns:clamp(220px,18vw,280px) 1fr 1fr;border:1px solid var(--line);border-top:none;border-radius:0 0 var(--r) var(--r);overflow:hidden}
+.col-label{background:var(--surf);border-right:1px solid var(--line);padding:0}
+.col-gym{background:#fff;border-right:1px solid var(--line)}
+.col-mnp{background:#fff}
+
+/* column headers */
+.col-head{padding:14px 20px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line);font-weight:600;font-size:var(--small);position:sticky;top:0;z-index:2}
+.col-head-gym{background:var(--acc2);color:var(--acc3)}
+.col-head-mnp{background:var(--org2);color:var(--org3)}
+.col-head-blank{background:var(--surf)}
+
+/* rows */
+.row{display:contents}
+.row:hover .cell{background:rgba(124,58,237,.03)}
+.cell{padding:16px 20px;border-bottom:1px solid var(--line);font-size:var(--small);line-height:1.55;vertical-align:top;display:flex;flex-direction:column;gap:4px}
+.cell:last-child{border-bottom:none}
+.row:last-child .cell{border-bottom:none}
+.cell-label{padding:16px 20px;border-bottom:1px solid var(--line);background:var(--surf);font-family:"JetBrains Mono",monospace;font-size:var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--ink3);font-weight:500;display:flex;align-items:flex-start;border-right:1px solid var(--line)}
+.row:last-child .cell-label{border-bottom:none}
+
+/* values */
+.val{color:var(--ink);line-height:1.5}
+.val strong{font-weight:600;color:var(--ink);display:block;margin-bottom:1px}
+.val em{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:var(--mono);color:var(--acc)}
+.val .org-mono{color:var(--org)}
+.badge{display:inline-flex;padding:2px 8px;border-radius:4px;font-family:"JetBrains Mono",monospace;font-size:calc(var(--mono) - 1px);font-weight:500;margin-top:3px}
+.badge-g{background:var(--acc2);color:var(--acc3)}
+.badge-o{background:var(--org2);color:var(--org3)}
+.badge-n{background:var(--surf);color:var(--ink3);border:1px solid var(--line)}
+.tag-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+
+/* checklist */
+.checklist{display:flex;flex-direction:column;gap:5px}
+.check-item{display:flex;align-items:flex-start;gap:8px;font-size:var(--small)}
+.check-item::before{content:"✓";color:var(--acc);font-weight:700;flex-shrink:0;margin-top:1px}
+.check-item-o::before{color:var(--org)}
+
+/* kpi grid */
+.kpi-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.kpi-box{background:var(--acc2);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.kpi-box-o{background:var(--org2)}
+.kpi-val{font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:500;color:var(--acc3);line-height:1}
+.kpi-val-o{color:var(--org3)}
+.kpi-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin-top:1px}
+
+/* divider stage connector */
+.stage-connector{display:flex;justify-content:flex-start;padding-left:clamp(220px,18vw,280px);margin:-4px 0 -4px 0}
+.stage-connector-inner{width:2px;height:28px;background:linear-gradient(to bottom,var(--line),var(--acc));margin-left:32px;border-radius:2px}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="mast-eyebrow">WorkPerks · Supplier Lifecycle Framework</div>
+  <h1 class="mast-title">Supplier Lifecycle Framework</h1>
+  <p class="mast-sub">Nine stages from discovery to exit — populated with real data across two supplier examples from Wellness and Lifestyle verticals.</p>
+  <div class="mast-pills">
+    <div class="pill pill-gym"><span class="pill-dot"></span>Wellness · Gym Partner — Cult.fit</div>
+    <div class="pill pill-mnp"><span class="pill-dot"></span>Lifestyle · Movers & Packers — NoBroker Move</div>
+  </div>
+</div>
+
+<!-- STAGE 1: DISCOVER & ENGAGE -->
+<div class="stage">
+<div class="stage-header">
+  <div class="stage-num"><div class="stage-num-label">Stage</div><div class="stage-num-n">01</div></div>
+  <div class="stage-title-block">
+    <div class="stage-name">Discover & Engage</div>
+    <div class="stage-q">How do we identify and evaluate the right supplier?</div>
+    <div class="stage-output">↳ Output: Supplier shortlisted</div>
+  </div>
+</div>
+<div class="comp-grid">
+  <div class="col-head col-head-blank"></div>
+  <div class="col-head col-head-gym"><span style="width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block"></span>Cult.fit — Wellness / Gym</div>
+  <div class="col-head col-head-mnp"><span style="width:8px;height:8px;border-radius:50%;background:var(--org);display:inline-block"></span>NoBroker Move — Lifestyle / M&P</div>
+
+  <div class="cell-label">Supplier Profile</div>
+  <div class="cell val"><strong>Cult.fit (formerly CureFit)</strong> Pan-India gym chain with 500+ centres. App-driven membership model. B2B corporate arm active since 2019. Backed by Accel, Temasek.</div>
+  <div class="cell val"><strong>NoBroker Move</strong> Tech-enabled relocation brand under NoBroker. 30+ cities. 500+ trained packing crews. Rs 150 Cr+ annual GMV on moving services.</div>
+
+  <div class="cell-label">Category Fit</div>
+  <div class="cell val"><div class="tag-row"><span class="badge badge-g">Gym Access</span><span class="badge badge-g">Group Classes</span><span class="badge badge-g">Digital Fitness</span></div>Wellness vertical · Tier-1 priority · High employee demand</div>
+  <div class="cell val"><div class="tag-row"><span class="badge badge-o">Packing</span><span class="badge badge-o">Transport</span><span class="badge badge-o">Storage</span><span class="badge badge-o">Insurance</span></div>Lifestyle vertical · Relocation benefit · High satisfaction driver</div>
+
+  <div class="cell-label">Geographic Coverage</div>
+  <div class="cell val"><strong>25 cities</strong><em>Mumbai, Pune, Bangalore, Delhi, Hyderabad, Chennai, Kolkata + 18 more</em> Covers 90%+ of Bajaj Finserv employee base</div>
+  <div class="cell val"><strong>30 cities</strong><em>All Tier-1 + key Tier-2: Lucknow, Jaipur, Ahmedabad, Chandigarh</em> Relevant because employee relocations happen pan-India</div>
+
+  <div class="cell-label">Product / Service</div>
+  <div class="cell val">Monthly gym membership · unlimited group classes (yoga, HIIT, boxing) · digital app access · nutritionist sessions · on-site physiotherapy</div>
+  <div class="cell val">Local shifting · intercity moving · packing & unpacking · storage (7–30 days) · vehicle transport · insurance up to ₹5L · unpacking at destination</div>
+
+  <div class="cell-label">Enterprise Experience</div>
+  <div class="cell val">Corporate clients: Infosys, Swiggy, Razorpay, PhonePe. Handles 10,000+ corporate memberships. Dedicated B2B portal. Custom invoice & reporting.</div>
+  <div class="cell val">Relocation vendor for Wipro, HDFC Bank, Deloitte India. 2,000+ intercity moves/month. White-label move management portal. HR integration available.</div>
+
+  <div class="cell-label">Capacity & Scalability</div>
+  <div class="cell val">Can onboard 5,000 new members/month. App-based booking — no manual inventory. Can add capacity (new centres) in 90 days for high-demand cities.</div>
+  <div class="cell val">500+ crews across 30 cities. Peak capacity: 200 moves/day. 48-hr booking confirmation. Seasonal flex (April–June / Oct–Nov peak).</div>
+
+  <div class="cell-label">Competitive Differentiation</div>
+  <div class="cell val">Only national gym brand with digital + physical hybrid. Single membership works across all cities — useful for employees who travel. NPS 68 (industry avg 42).</div>
+  <div class="cell val">Transparent pricing with upfront quote — no surprise charges. GPS-tracked trucks. Before/after photo documentation. 72-hr damage claim resolution.</div>
+
+  <div class="cell-label">Risk Assessment</div>
+  <div class="cell val"><div class="tag-row"><span class="badge badge-n">Medium</span></div>Membership cancellation window (30 days notice). Gym closure risk in some cities. Centre quality variance across Tier-2. Refund processing ~15 days.</div>
+  <div class="cell val"><div class="tag-row"><span class="badge badge-n">Low-Medium</span></div>Damage claims during transit. Crew quality variance in smaller cities. Peak-season booking crunch (April–May). Insurance claim processing 5–7 days.</div>
+
+  <div class="cell-label">Initial Commercials</div>
+  <div class="cell val"><em>₹799–1,499/month</em> per employee depending on plan. Corporate bulk: 15% off standard rates. Co-pay model: employer subsidises 50–80%.</div>
+  <div class="cell val"><em>₹4,000–18,000</em> per move depending on distance + volume. Corporate discount: 20% off app pricing. Employer can subsidise partially or fully.</div>
+</div>
+</div>
+
+<!-- CONNECTOR -->
+<div class="stage-connector"><div class="stage-connector-inner"></div></div>
+
+<!-- STAGE 2: COMMERCIAL EVALUATION -->
+<div class="stage">
+<div class="stage-header">
+  <div class="stage-num"><div class="stage-num-label">Stage</div><div class="stage-num-n">02</div></div>
+  <div class="stage-title-block">
+    <div class="stage-name">Commercial Evaluation</div>
+    <div class="stage-q">Do the commercials work for both parties?</div>
+    <div class="stage-output">↳ Output: Commercials agreed</div>
+  </div>
+</div>
+<div class="comp-grid">
+  <div class="col-head col-head-blank"></div>
+  <div class="col-head col-head-gym"><span style="width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block"></span>Cult.fit — Wellness / Gym</div>
+  <div class="col-head col-head-mnp"><span style="width:8px;height:8px;border-radius:50%;background:var(--org);display:inline-block"></span>NoBroker Move — Lifestyle / M&P</div>
+
+  <div class="cell-label">Revenue Model</div>
+  <div class="cell val"><strong>Subscription pass-through</strong> Employee pays subsidised membership via WorkPerks wallet. Employer tops up. Cult.fit charges us monthly per active member.</div>
+  <div class="cell val"><strong>Per-transaction commission</strong> Employee books and pays via WorkPerks. We receive 12% commission from NoBroker Move on each confirmed booking.</div>
+
+  <div class="cell-label">Commission / Margin</div>
+  <div class="cell val"><em>15% revenue share</em> on gross membership fee collected. WorkPerks retains ₹180–225/member/month on a ₹1,200 avg plan. No per-class commission.</div>
+  <div class="cell val"><em>12% commission</em> on invoice value per move. Avg move value ₹9,000 → WorkPerks earns ₹1,080/booking. Storage and insurance: 10% separately.</div>
+
+  <div class="cell-label">Pricing Model</div>
+  <div class="cell val">Corporate bulk rate: <em>₹999/month/member</em> (Standard ₹1,499). Employer absorbs ₹700, employee co-pays ₹299. Plan tiers: Basic / Plus / Elite.</div>
+  <div class="cell val">Fixed quote per move (no variable surprises). Corporate rate: <em>20% below app price</em>. Local move avg: ₹6,500. Intercity avg: ₹18,000–35,000.</div>
+
+  <div class="cell-label">MOQ / GMV Commitment</div>
+  <div class="cell val">Minimum <em>500 active members</em> at launch (Pilot). Scale to 2,000 by Month 6. Monthly GMV commitment: ₹5L (500 × ₹999). Ramp period: 90 days.</div>
+  <div class="cell val">No hard MOQ. Soft commitment: <em>50 moves/month</em> minimum to retain preferred pricing. Annual GMV target: ₹54L (50 × ₹9,000 avg × 12 months).</div>
+
+  <div class="cell-label">Marketing Contribution</div>
+  <div class="cell val">Cult.fit contributes <em>₹50,000/quarter</em> in co-marketing credits. Includes free trial passes (100/quarter) for new corporate sign-ups.</div>
+  <div class="cell val">NoBroker Move contributes <em>₹25,000/quarter</em>. Includes branded packing boxes with WorkPerks co-branding for all corporate moves.</div>
+
+  <div class="cell-label">Promotional Funding</div>
+  <div class="cell val">Cult.fit funds 1-month free trial for first 200 employees. WorkPerks co-funds 10% discount coupon for employees who refer colleagues (₹10,000 cap/quarter).</div>
+  <div class="cell val">First-move 15% discount funded entirely by NoBroker Move (activation offer). WorkPerks to promote via app banner and push notification.</div>
+
+  <div class="cell-label">Exclusivity</div>
+  <div class="cell val"><span class="badge badge-n">Non-exclusive</span> Cult.fit works with other corporate platforms. We retain right to add other gym partners. No category exclusivity.</div>
+  <div class="cell val"><span class="badge badge-n">Non-exclusive</span> NoBroker Move works with other HR benefit platforms. We retain right to add competing M&P vendors.</div>
+
+  <div class="cell-label">Commercial Negotiation</div>
+  <div class="cell val">Negotiated 15% commission (up from their standard 10%) in exchange for 500-member pilot commitment + homepage placement + co-branded EDM campaign.</div>
+  <div class="cell val">Negotiated 12% commission (up from 8%) in exchange for: featured listing, quarterly newsletter feature, and HR-team demo session to 50+ Bajaj HR managers.</div>
+
+  <div class="cell-label">Business Approvals</div>
+  <div class="cell val"><div class="checklist"><div class="check-item">Category Manager sign-off — Wellness vertical</div><div class="check-item">Finance approval on subsidy model (₹700/member/month)</div><div class="check-item">CHRO approval on benefit policy update</div></div></div>
+  <div class="cell val"><div class="checklist"><div class="check-item-o check-item">Category Manager sign-off — Lifestyle vertical</div><div class="check-item-o check-item">Finance approval on commission payout model</div><div class="check-item-o check-item">Policy team: relocation benefit eligibility criteria</div></div></div>
+</div>
+</div>
+<div class="stage-connector"><div class="stage-connector-inner"></div></div>
+
+<!-- STAGE 3: CONTRACT & ONBOARDING -->
+<div class="stage">
+<div class="stage-header">
+  <div class="stage-num"><div class="stage-num-label">Stage</div><div class="stage-num-n">03</div></div>
+  <div class="stage-title-block">
+    <div class="stage-name">Contract & Onboarding</div>
+    <div class="stage-q">How do we formally onboard the supplier?</div>
+    <div class="stage-output">↳ Output: Supplier onboarded</div>
+  </div>
+</div>
+<div class="comp-grid">
+  <div class="col-head col-head-blank"></div>
+  <div class="col-head col-head-gym"><span style="width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block"></span>Cult.fit — Wellness / Gym</div>
+  <div class="col-head col-head-mnp"><span style="width:8px;height:8px;border-radius:50%;background:var(--org);display:inline-block"></span>NoBroker Move — Lifestyle / M&P</div>
+
+  <div class="cell-label">MSA</div>
+  <div class="cell val">Master Service Agreement signed with Cult Health Pvt. Ltd. Term: 12 months, auto-renew. Governing law: Karnataka. Signed by VP Legal + Cult.fit CEO.</div>
+  <div class="cell val">MSA with NoBroker.com Pvt. Ltd. (parent entity). Term: 12 months. Governing law: Maharashtra. Signed by WorkPerks GM + NoBroker CFO.</div>
+
+  <div class="cell-label">NDA</div>
+  <div class="cell val">Mutual NDA covering pricing data, employee data, platform usage metrics. 3-year confidentiality window. E-signed via DocuSign on 12 Feb 2025.</div>
+  <div class="cell val">Mutual NDA. Key clauses: employee move data not to be used for marketing. 3-year window. Signed 18 Mar 2025 via DocuSign.</div>
+
+  <div class="cell-label">Legal Review</div>
+  <div class="cell val">Reviewed by Bajaj Finserv Legal. Key edits: data processing addendum (DPDP Act compliance), liability cap at 3× monthly fees, IP ownership clause.</div>
+  <div class="cell val">Legal review flagged: cargo liability cap (enhanced to ₹5L per move from default ₹2L), subcontractor accountability clause added, insurance certificate required annually.</div>
+
+  <div class="cell-label">GST & Bank Verification</div>
+  <div class="cell val"><em>GSTIN: 29AACCN7325Q1ZQ</em> (Karnataka) Verified against GST portal. Bank: HDFC Bank, Whitefield branch. Verified via penny drop. SAC: 999311 (Fitness services).</div>
+  <div class="cell val"><em>GSTIN: 27AADCN8721M1ZR</em> (Maharashtra) Bank: ICICI Bank, Andheri branch. SAC: 996791 (Cargo packing & transport). Verified penny drop complete.</div>
+
+  <div class="cell-label">KYC</div>
+  <div class="cell val">Certificate of Incorporation, MOA, PAN card, GST certificate, last 2-year audited P&L, Board Resolution authorising contract signatory.</div>
+  <div class="cell val">Certificate of Incorporation, PAN, GST, cargo license (Motor Vehicles Act), 2-year ITR, Board Resolution. Insurance policy copy (cargo + public liability).</div>
+
+  <div class="cell-label">Vendor Registration</div>
+  <div class="cell val">Registered in SAP Ariba as Vendor ID: WP-WEL-0042. Category: Wellness Services. Payment terms: 15 days. Auto-payment enabled post-invoice approval.</div>
+  <div class="cell val">Registered in SAP Ariba as Vendor ID: WP-LIF-0017. Category: Relocation Services. Payment terms: 7 days post move completion + invoice.</div>
+
+  <div class="cell-label">Primary Contacts</div>
+  <div class="cell val"><strong>Cult.fit side:</strong> Rohit Sharma (B2B Head) · rohit.s@cultfit.com · +91-98200-XXXXX<br><strong>WorkPerks side:</strong> Priya Nair (Wellness Category Manager)</div>
+  <div class="cell val"><strong>NoBroker Move:</strong> Arjun Mehta (Corporate Relations) · arjun.m@nobroker.in · +91-97300-XXXXX<br><strong>WorkPerks side:</strong> Kavya Iyer (Lifestyle Category Manager)</div>
+
+  <div class="cell-label">Escalation Matrix</div>
+  <div class="cell val">L1: Rohit Sharma (ops issues, &lt;24hr) → L2: Ankit Gupta, VP Partnerships (commercial, &lt;48hr) → L3: Cult.fit COO (critical, &lt;72hr)</div>
+  <div class="cell val">L1: Arjun Mehta (ops issues, &lt;24hr) → L2: Vinay Rao, Head of Corporate (commercial, &lt;48hr) → L3: NoBroker CEO (critical, &lt;72hr)</div>
+</div>
+</div>
+<div class="stage-connector"><div class="stage-connector-inner"></div></div>
+
+<!-- STAGE 4: INTEGRATION & CATALOGUE -->
+<div class="stage">
+<div class="stage-header">
+  <div class="stage-num"><div class="stage-num-label">Stage</div><div class="stage-num-n">04</div></div>
+  <div class="stage-title-block">
+    <div class="stage-name">Integration & Catalogue Setup</div>
+    <div class="stage-q">How do we make the supplier available on our platform?</div>
+    <div class="stage-output">↳ Output: Platform ready</div>
+  </div>
+</div>
+<div class="comp-grid">
+  <div class="col-head col-head-blank"></div>
+  <div class="col-head col-head-gym"><span style="width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block"></span>Cult.fit — Wellness / Gym</div>
+  <div class="col-head col-head-mnp"><span style="width:8px;height:8px;border-radius:50%;background:var(--org);display:inline-block"></span>NoBroker Move — Lifestyle / M&P</div>
+
+  <div class="cell-label">Integration Model</div>
+  <div class="cell val"><span class="badge badge-g">API</span> Cult.fit corporate API v2.1. SSO via WorkPerks employee ID → Cult.fit member creation automatic. Real-time membership status. Webhook for cancellations.</div>
+  <div class="cell val"><span class="badge badge-o">Portal</span> NoBroker Move partner portal for booking intake. Employee submits move request via WorkPerks → auto-forwarded to portal. Quote returned in 4 hours. No API yet (Phase 2 roadmap: Q3 2025).</div>
+
+  <div class="cell-label">Catalogue Upload</div>
+  <div class="cell val">3 plan tiers uploaded: Basic (gym only), Plus (gym + classes), Elite (gym + classes + digital + nutrition). Each plan has city-level availability flag.</div>
+  <div class="cell val">4 service types: Local Move, Intercity Move, Storage, Vehicle Transport. Each has origin-destination matrix pricing. Upload format: CSV via partner portal.</div>
+
+  <div class="cell-label">Pricing Upload</div>
+  <div class="cell val">Corporate rate card uploaded: ₹799 / ₹999 / ₹1,299 (Basic/Plus/Elite). Updated quarterly. Price lock for 12 months per contract. No surge pricing.</div>
+  <div class="cell val">Dynamic pricing by distance band and volume. Rate card covers 30-city matrix. Local: ₹4,500–8,000. Intercity: ₹15,000–45,000. Refreshed monthly.</div>
+
+  <div class="cell-label">Images</div>
+  <div class="cell val">Cult.fit provided: hero gym image per city, class images (10 types), trainer photos, app screenshots. All 1200×800px, approved by WorkPerks brand team.</div>
+  <div class="cell val">NoBroker Move provided: packing process photos, truck fleet, before/after documentation images. GPS tracking app screenshot. 8 approved assets total.</div>
+
+  <div class="cell-label">Redemption Flow</div>
+  <div class="cell val">Employee selects plan → WorkPerks deducts co-pay from wallet → Cult.fit API creates membership → QR code sent to employee → scan at gym reception.</div>
+  <div class="cell val">Employee submits move date + addresses → WorkPerks forwards to portal → NoBroker Move assigns crew + sends confirmation → employee pays remaining via app.</div>
+
+  <div class="cell-label">Cancellation Policy</div>
+  <div class="cell val">Membership: cancel before 5th of month = full refund for that month. Post 5th = no refund. Auto-cancels on employee exit from employer.</div>
+  <div class="cell val">Cancel 72+ hrs before move: full refund. 24–72 hrs: 50% refund. &lt;24 hrs: no refund. Supplier cancels: full refund + ₹500 compensation.</div>
+
+  <div class="cell-label">Refund Policy</div>
+  <div class="cell val">Refunds processed to WorkPerks wallet within 7 business days. Wallet credit auto-applied to next month. Cash refund on request: 15 business days.</div>
+  <div class="cell val">Refund to original payment method within 5 business days. Damage claims processed separately (within 72 hrs of move completion).</div>
+</div>
+</div>
+<div class="stage-connector"><div class="stage-connector-inner"></div></div>
+
+<!-- STAGE 5: GO-LIVE -->
+<div class="stage">
+<div class="stage-header">
+  <div class="stage-num"><div class="stage-num-label">Stage</div><div class="stage-num-n">05</div></div>
+  <div class="stage-title-block">
+    <div class="stage-name">Go-Live</div>
+    <div class="stage-q">Are we ready to launch?</div>
+    <div class="stage-output">↳ Output: Live on platform</div>
+  </div>
+</div>
+<div class="comp-grid">
+  <div class="col-head col-head-blank"></div>
+  <div class="col-head col-head-gym"><span style="width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block"></span>Cult.fit — Wellness / Gym</div>
+  <div class="col-head col-head-mnp"><span style="width:8px;height:8px;border-radius:50%;background:var(--org);display:inline-block"></span>NoBroker Move — Lifestyle / M&P</div>
+
+  <div class="cell-label">Go-Live Checklist</div>
+  <div class="cell">
+    <div class="checklist">
+      <div class="check-item">Commercial signed (15 Feb 2025)</div>
+      <div class="check-item">Legal cleared (22 Feb 2025)</div>
+      <div class="check-item">API integrated + sandbox tested</div>
+      <div class="check-item">Catalogue uploaded (3 plans, 25 cities)</div>
+      <div class="check-item">Pricing validated against contract</div>
+      <div class="check-item">5 end-to-end test memberships passed</div>
+      <div class="check-item">Finance: TDS config, invoice template</div>
+      <div class="check-item">Support: Cult.fit B2B helpline briefed</div>
+      <div class="check-item">Marketing: launch email + app banner ready</div>
+      <div class="check-item">Launch approved by Category Head</div>
+    </div>
+  </div>
+  <div class="cell">
+    <div class="checklist">
+      <div class="check-item-o check-item">Commercial signed (20 Mar 2025)</div>
+      <div class="check-item-o check-item">Legal cleared (28 Mar 2025)</div>
+      <div class="check-item-o check-item">Portal integration + test submission done</div>
+      <div class="check-item-o check-item">Catalogue: 4 service types, 30 cities</div>
+      <div class="check-item-o check-item">Pricing: spot-checked 5 city pairs</div>
+      <div class="check-item-o check-item">3 test move requests completed</div>
+      <div class="check-item-o check-item">Finance: commission payout flow tested</div>
+      <div class="check-item-o check-item">Support: NoBroker corporate desk briefed</div>
+      <div class="check-item-o check-item">Marketing: push notification + banner live</div>
+      <div class="check-item-o check-item">Launch approved by Category Head</div>
+    </div>
+  </div>
+
+  <div class="cell-label">Launch Date</div>
+  <div class="cell val"><em>1 March 2025</em> Soft launch to 500 pilot employees across Mumbai + Bangalore. Full rollout: 1 April 2025.</div>
+  <div class="cell val"><em>5 April 2025</em> Available to all employees nationally from day one. No phased rollout — service is geography-triggered by employee need.</div>
+
+  <div class="cell-label">Launch Communication</div>
+  <div class="cell val">CHRO email blast to all employees. WorkPerks in-app banner. Payslip insert with QR code. 3-day flash offer: free 1-month trial for first 200 sign-ups.</div>
+  <div class="cell val">WorkPerks in-app push notification. Relocation policy update email from HR team. FAQ page added to WorkPerks help centre.</div>
+</div>
+</div>
+<div class="stage-connector"><div class="stage-connector-inner"></div></div>
+
+<!-- STAGE 6: OPERATIONS -->
+<div class="stage">
+<div class="stage-header">
+  <div class="stage-num"><div class="stage-num-label">Stage</div><div class="stage-num-n">06</div></div>
+  <div class="stage-title-block">
+    <div class="stage-name">Operations</div>
+    <div class="stage-q">How does the supplier operate day-to-day?</div>
+    <div class="stage-output">↳ Output: Business running smoothly</div>
+  </div>
+</div>
+<div class="comp-grid">
+  <div class="col-head col-head-blank"></div>
+  <div class="col-head col-head-gym"><span style="width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block"></span>Cult.fit — Wellness / Gym</div>
+  <div class="col-head col-head-mnp"><span style="width:8px;height:8px;border-radius:50%;background:var(--org);display:inline-block"></span>NoBroker Move — Lifestyle / M&P</div>
+
+  <div class="cell-label">Booking Process</div>
+  <div class="cell val">Employee selects plan on WorkPerks → API creates Cult.fit membership → QR code delivered to app within 2 minutes. No human touchpoint required.</div>
+  <div class="cell val">Employee fills move request form (dates, addresses, items list) → submitted to NoBroker portal → surveyor calls within 4 hours → confirmed quote sent.</div>
+
+  <div class="cell-label">Order Fulfilment</div>
+  <div class="cell val">Fully automated. Employee scans QR at any Cult.fit centre. Class booking via Cult.fit app. Zero ops involvement from WorkPerks post-membership creation.</div>
+  <div class="cell val">Crew assigned 48 hours before move. Pre-move call from team lead. Packing day: 3–6 crew. GPS tracking shared with employee. Delivery confirmation photo sent.</div>
+
+  <div class="cell-label">Inventory Management</div>
+  <div class="cell val">No physical inventory. Class slot availability managed by Cult.fit in real-time. WorkPerks membership count updated via API daily. Active member report: weekly.</div>
+  <div class="cell val">Crew calendar managed by NoBroker Move. WorkPerks sees booking slot availability via portal. Peak dates (April–May, Oct–Nov) require 2-week advance booking.</div>
+
+  <div class="cell-label">Customer Support</div>
+  <div class="cell val">Tier 1: WorkPerks in-app chat (general queries). Tier 2: Cult.fit B2B helpline 9am–9pm (membership issues). Tier 3: Rohit Sharma direct (escalations).</div>
+  <div class="cell val">Tier 1: WorkPerks in-app chat. Tier 2: NoBroker Move corporate desk 8am–8pm (booking/crew issues). Tier 3: Arjun Mehta direct (damage claims, major issues).</div>
+
+  <div class="cell-label">Incident Management</div>
+  <div class="cell val">API downtime → auto-fallback: membership created manually within 4 hrs. Centre closure → employee offered nearest centre or 30-day credit. SLA: acknowledged &lt;2 hrs.</div>
+  <div class="cell val">Crew no-show → new crew dispatched within 3 hrs or rescheduled within 24 hrs + ₹500 credit. Damage: claim form filed same day, assessed in 72 hrs.</div>
+
+  <div class="cell-label">SLAs</div>
+  <div class="cell val">Membership activation: &lt;5 min · API uptime: 99.5% · Support response: &lt;4 hrs · Refund processing: 7 days · Cancellation confirmation: &lt;2 hrs</div>
+  <div class="cell val">Quote turnaround: &lt;4 hrs · Booking confirmation: &lt;24 hrs · Crew assignment: 48 hrs pre-move · Damage assessment: 72 hrs · Refund: 5 days</div>
+
+  <div class="cell-label">Peak Season</div>
+  <div class="cell val">January (New Year resolutions) and September (post-monsoon): 3× normal sign-up volume. Cult.fit adds class slots. WorkPerks pre-informs via app banner.</div>
+  <div class="cell val">April–June (summer transfers) and October–November (Diwali moves): 2.5× normal volume. NoBroker Move pre-commits additional crews. Advance booking required.</div>
+</div>
+</div>
+<div class="stage-connector"><div class="stage-connector-inner"></div></div>
+
+<!-- STAGE 7: BILLING & SETTLEMENT -->
+<div class="stage">
+<div class="stage-header">
+  <div class="stage-num"><div class="stage-num-label">Stage</div><div class="stage-num-n">07</div></div>
+  <div class="stage-title-block">
+    <div class="stage-name">Billing & Settlement</div>
+    <div class="stage-q">How does money flow?</div>
+    <div class="stage-output">↳ Output: Payments completed</div>
+  </div>
+</div>
+<div class="comp-grid">
+  <div class="col-head col-head-blank"></div>
+  <div class="col-head col-head-gym"><span style="width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block"></span>Cult.fit — Wellness / Gym</div>
+  <div class="col-head col-head-mnp"><span style="width:8px;height:8px;border-radius:50%;background:var(--org);display:inline-block"></span>NoBroker Move — Lifestyle / M&P</div>
+
+  <div class="cell-label">Invoice Cycle</div>
+  <div class="cell val">Monthly. Cult.fit raises invoice on 1st of each month for previous month's active members. WorkPerks verifies against our API member count. Discrepancy window: 3 working days.</div>
+  <div class="cell val">Per transaction. NoBroker Move raises invoice within 24 hours of move completion. WorkPerks cross-checks against portal booking ID. Batch reconciliation: weekly.</div>
+
+  <div class="cell-label">Settlement Cycle</div>
+  <div class="cell val"><em>T+15</em> from invoice date. NEFT to Cult.fit's registered bank account. Auto-payment via SAP Ariba post Finance approval. Reference format: WP-CULT-YYYYMM.</div>
+  <div class="cell val"><em>T+7</em> from invoice date. NEFT per move invoice. Batched if &gt;5 invoices in a week. Reference: WP-NBM-[BookingID]. Faster cycle reflects per-job nature.</div>
+
+  <div class="cell-label">GST Treatment</div>
+  <div class="cell val">Cult.fit charges 18% GST on membership fee. WorkPerks claims input tax credit. Employee's co-pay portion: GST included, no separate employee invoice.</div>
+  <div class="cell val">NoBroker Move charges 18% GST on moving services. WorkPerks claims ITC on commission-eligible portion. Employee pays GST-inclusive price.</div>
+
+  <div class="cell-label">TDS</div>
+  <div class="cell val"><em>2% TDS</em> deducted at source (Section 194C — contract payments). Cult.fit issues Form 26AS quarterly. WorkPerks issues TDS certificate (Form 16A) by due date.</div>
+  <div class="cell val"><em>2% TDS</em> under Section 194C. Applied on the move value net of GST. NoBroker Move TDS reconciliation: quarterly with Finance team.</div>
+
+  <div class="cell-label">Refund Adjustments</div>
+  <div class="cell val">Refunds (cancellations) deducted from the following month's invoice. Negative invoice raised if refunds exceed gross in a month (rare — credit carried forward).</div>
+  <div class="cell val">Refunds deducted from the next weekly batch settlement. Damage claim payouts handled separately — direct to employee wallet within 72 hrs of approval.</div>
+
+  <div class="cell-label">Reconciliation</div>
+  <div class="cell val">Monthly reconciliation sheet: active members (WorkPerks API count) vs Cult.fit billing count. Variance &gt;5%: escalated to Rohit Sharma within 24 hrs.</div>
+  <div class="cell val">Weekly: portal booking IDs vs WorkPerks ledger. Monthly: commission earned vs settled. Discrepancy threshold: ±₹1,000 per week (below = auto-approved).</div>
+</div>
+</div>
+<div class="stage-connector"><div class="stage-connector-inner"></div></div>
+
+<!-- STAGE 8: PERFORMANCE MANAGEMENT -->
+<div class="stage">
+<div class="stage-header">
+  <div class="stage-num"><div class="stage-num-label">Stage</div><div class="stage-num-n">08</div></div>
+  <div class="stage-title-block">
+    <div class="stage-name">Performance Management</div>
+    <div class="stage-q">Is the supplier performing well?</div>
+    <div class="stage-output">↳ Output: Suppliers reviewed & actioned</div>
+  </div>
+</div>
+<div class="comp-grid">
+  <div class="col-head col-head-blank"></div>
+  <div class="col-head col-head-gym"><span style="width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block"></span>Cult.fit — Wellness / Gym</div>
+  <div class="col-head col-head-mnp"><span style="width:8px;height:8px;border-radius:50%;background:var(--org);display:inline-block"></span>NoBroker Move — Lifestyle / M&P</div>
+
+  <div class="cell-label">KPIs (Targets)</div>
+  <div class="cell">
+    <div class="kpi-mini">
+      <div class="kpi-box"><div class="kpi-val">₹6L/mo</div><div class="kpi-lbl">GMV target</div></div>
+      <div class="kpi-box"><div class="kpi-val">600</div><div class="kpi-lbl">Active members</div></div>
+      <div class="kpi-box"><div class="kpi-val">&lt;3%</div><div class="kpi-lbl">Cancellation rate</div></div>
+      <div class="kpi-box"><div class="kpi-val">&gt;4.4</div><div class="kpi-lbl">Avg rating / 5</div></div>
+      <div class="kpi-box"><div class="kpi-val">&gt;60</div><div class="kpi-lbl">NPS score</div></div>
+      <div class="kpi-box"><div class="kpi-val">99.5%</div><div class="kpi-lbl">API uptime</div></div>
+    </div>
+  </div>
+  <div class="cell">
+    <div class="kpi-mini">
+      <div class="kpi-box kpi-box-o"><div class="kpi-val kpi-val-o">₹4.5L/mo</div><div class="kpi-lbl">GMV target</div></div>
+      <div class="kpi-box kpi-box-o"><div class="kpi-val kpi-val-o">50/mo</div><div class="kpi-lbl">Moves target</div></div>
+      <div class="kpi-box kpi-box-o"><div class="kpi-val kpi-val-o">&lt;2%</div><div class="kpi-lbl">Damage claim rate</div></div>
+      <div class="kpi-box kpi-box-o"><div class="kpi-val kpi-val-o">&gt;4.3</div><div class="kpi-lbl">Avg rating / 5</div></div>
+      <div class="kpi-box kpi-box-o"><div class="kpi-val kpi-val-o">72 hrs</div><div class="kpi-lbl">Damage resolution</div></div>
+      <div class="kpi-box kpi-box-o"><div class="kpi-val kpi-val-o">&lt;4 hrs</div><div class="kpi-lbl">Quote turnaround</div></div>
+    </div>
+  </div>
+
+  <div class="cell-label">Review Cadence</div>
+  <div class="cell val"><strong>Weekly (Ops):</strong> API uptime, membership activations, cancellation count<br><strong>Monthly (Business):</strong> GMV, revenue share, NPS, complaint log<br><strong>Quarterly (QBR):</strong> Strategic review with Cult.fit B2B Head</div>
+  <div class="cell val"><strong>Weekly (Ops):</strong> Moves completed, crew SLA compliance, damage claims<br><strong>Monthly (Business):</strong> GMV, commission, rating trend<br><strong>Quarterly (QBR):</strong> City expansion, crew quality, pricing review</div>
+
+  <div class="cell-label">Current Performance (Q1 FY26)</div>
+  <div class="cell val"><div class="tag-row"><span class="badge badge-g">On Track</span></div>512 active members (vs 600 target). GMV: ₹5.1L. Cancellation: 2.1%. Rating: 4.5. API uptime: 99.7%. Complaint rate: 0.8%.</div>
+  <div class="cell val"><div class="tag-row"><span class="badge badge-o">Needs Attention</span></div>38 moves (vs 50 target). GMV: ₹3.4L. Damage claims: 3.2% (above 2% threshold). Rating: 4.1. Quote TAT avg: 5.5 hrs (above 4-hr SLA).</div>
+
+  <div class="cell-label">Corrective Action</div>
+  <div class="cell val">None required. Membership growth plan: add 3 new city expansions (Pune outer, Noida, Ahmedabad) in Q2 to close gap to 600-member target.</div>
+  <div class="cell val">Formal improvement notice issued 15 Apr 2025. Arjun Mehta to submit Corrective Action Plan (CAP) by 30 Apr 2025 covering: crew training, quote process, damage protocol.</div>
+</div>
+</div>
+<div class="stage-connector"><div class="stage-connector-inner"></div></div>
+
+<!-- STAGE 9: RENEWAL / EXPANSION / EXIT -->
+<div class="stage">
+<div class="stage-header">
+  <div class="stage-num"><div class="stage-num-label">Stage</div><div class="stage-num-n">09</div></div>
+  <div class="stage-title-block">
+    <div class="stage-name">Renewal / Expansion / Exit</div>
+    <div class="stage-q">What happens after launch?</div>
+    <div class="stage-output">↳ Output: Partnership renewed, expanded, or exited</div>
+  </div>
+</div>
+<div class="comp-grid">
+  <div class="col-head col-head-blank"></div>
+  <div class="col-head col-head-gym"><span style="width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block"></span>Cult.fit — Wellness / Gym</div>
+  <div class="col-head col-head-mnp"><span style="width:8px;height:8px;border-radius:50%;background:var(--org);display:inline-block"></span>NoBroker Move — Lifestyle / M&P</div>
+
+  <div class="cell-label">Contract Renewal</div>
+  <div class="cell val">Auto-renews 1 Mar 2026. 60-day renegotiation window opens 1 Jan 2026. Expected: extend 12 months with revised GMV target (1,200 members) and commission bump to 17%.</div>
+  <div class="cell val">Auto-renews 5 Apr 2026. Renewal conditional on CAP compliance. If &lt;50 moves/month by Aug 2025 and damage rate not below 2% — renewal under review.</div>
+
+  <div class="cell-label">Commercial Renegotiation</div>
+  <div class="cell val">Target: increase commission from 15% → 17% based on GMV performance. Also renegotiate: Elite plan pricing, nutritionist session cap (currently 2/month → 4/month).</div>
+  <div class="cell val">Pricing to be renegotiated if moves scale past 100/month — expect 14% commission at that volume. Storage pricing to be added to catalogue in Q3 2025.</div>
+
+  <div class="cell-label">New Categories / Expansion</div>
+  <div class="cell val">Expansion plan: add Cult.fit Sports (badminton courts, swimming) in Q2. Add 5 new cities (Kochi, Jaipur, Indore, Bhopal, Lucknow) by Q3 2025.</div>
+  <div class="cell val">Add storage service (pending pilot success). Add vehicle transport category Q3 2025. Expand to 5 new cities: Tier-2 focus (Nagpur, Vadodara, Coimbatore).</div>
+
+  <div class="cell-label">Performance Improvement Plan</div>
+  <div class="cell val">Not applicable — performance on track. Review trigger: if membership cancellation rate exceeds 5% for 2 consecutive months, PIP initiated with 30-day cure period.</div>
+  <div class="cell val"><strong>Active PIP (Apr 2025):</strong> Damage rate → below 2% by 31 May 2025. Quote TAT → below 4 hrs by 15 May 2025. Crew retraining: 100% of active crews by 30 Apr 2025.</div>
+
+  <div class="cell-label">Suspension Criteria</div>
+  <div class="cell val">Customer rating below 3.8 for 30 days · API uptime below 95% · 3+ unresolved complaints in a month · Non-payment of refunds &gt;15 days</div>
+  <div class="cell val">Damage claim rate above 5% · 2 consecutive missed SLA months post-PIP · Crew misconduct incident (immediate) · Non-compliance with cargo regulations</div>
+
+  <div class="cell-label">Offboarding / Exit</div>
+  <div class="cell val">30-day notice. Active memberships honoured through expiry. Employees notified 21 days before exit. Alternative gym supplier activated simultaneously. API access revoked on exit date.</div>
+  <div class="cell val">30-day notice. Pending move requests fulfilled within notice period. No new bookings accepted after notice date. Portal access revoked. Final settlement within 30 days of last move.</div>
+
+  <div class="cell-label">Exit Checklist</div>
+  <div class="cell">
+    <div class="checklist">
+      <div class="check-item">30-day written notice sent</div>
+      <div class="check-item">All active memberships serviced through expiry</div>
+      <div class="check-item">Employee communication sent (21 days before)</div>
+      <div class="check-item">Replacement supplier activated</div>
+      <div class="check-item">Final settlement invoice cleared</div>
+      <div class="check-item">API credentials revoked</div>
+      <div class="check-item">Data deletion confirmation received</div>
+      <div class="check-item">Vendor closed in SAP Ariba</div>
+    </div>
+  </div>
+  <div class="cell">
+    <div class="checklist">
+      <div class="check-item-o check-item">30-day written notice sent</div>
+      <div class="check-item-o check-item">All pending moves fulfilled</div>
+      <div class="check-item-o check-item">Open damage claims resolved</div>
+      <div class="check-item-o check-item">Portal access revoked</div>
+      <div class="check-item-o check-item">Final commission settlement cleared</div>
+      <div class="check-item-o check-item">Employee notifications sent</div>
+      <div class="check-item-o check-item">Data deletion confirmed</div>
+      <div class="check-item-o check-item">Vendor closed in SAP Ariba</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<div style="margin-top:64px;padding-top:32px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+  <div style="font-family:'JetBrains Mono',monospace;font-size:var(--mono);color:var(--ink3);letter-spacing:.12em;text-transform:uppercase;">WorkPerks · Supplier Lifecycle Framework · FY 2025–26</div>
+  <div style="display:flex;gap:12px;">
+    <div class="pill pill-gym" style="font-size:11px"><span class="pill-dot"></span>Cult.fit · Wellness Vertical</div>
+    <div class="pill pill-mnp" style="font-size:11px"><span class="pill-dot"></span>NoBroker Move · Lifestyle Vertical</div>
+  </div>
+</div>
+
+</div><!-- /page -->
+</body>
+</html>

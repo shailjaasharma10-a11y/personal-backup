@@ -1,0 +1,95 @@
+[
+  {
+    "id": "APR-771",
+    "subject_type": "reward_grant",
+    "subject_id": "GRT-1181",
+    "requested_by": "EMP-4410",
+    "summary": "Spot award ₹2,500.00 to Kavya Iyer",
+    "steps": [
+      {
+        "step": 1,
+        "approver_employee_id": "EMP-1002",
+        "status": "approved",
+        "acted_by": "EMP-1002",
+        "acted_at": "2026-08-16T16:40:00Z",
+        "note": "Well earned."
+      },
+      {
+        "step": 2,
+        "approver_role": "hr_admin",
+        "status": "pending"
+      }
+    ],
+    "current_step": 2,
+    "created_at": "2026-08-24T22:10:54.435Z",
+    "ageDays": 6
+  },
+  {
+    "id": "APR-774",
+    "subject_type": "reward_grant",
+    "subject_id": "GRT-1184",
+    "requested_by": "EMP-6001",
+    "summary": "Spot award ₹2,500.00 to Ritu Bansal",
+    "steps": [
+      {
+        "step": 1,
+        "approver_role": "hr_admin",
+        "status": "pending"
+      }
+    ],
+    "current_step": 1,
+    "created_at": "2026-08-26T22:10:54.435Z",
+    "ageDays": 4
+  },
+  {
+    "id": "APR-776",
+    "subject_type": "reward_grant",
+    "subject_id": "GRT-1186",
+    "requested_by": "EMP-8821",
+    "summary": "Spot award ₹2,500.00 to Sameer Joshi",
+    "steps": [
+      {
+        "step": 1,
+        "approver_role": "hr_admin",
+        "status": "pending"
+      }
+    ],
+    "current_step": 1,
+    "created_at": "2026-08-27T22:10:54.435Z",
+    "ageDays": 3
+  },
+  {
+    "id": "APR-779",
+    "subject_type": "reward_grant",
+    "subject_id": "GRT-1189",
+    "requested_by": "EMP-4410",
+    "summary": "Employee of the month ₹10,000.00 to Rahul Menon",
+    "steps": [
+      {
+        "step": 1,
+        "approver_role": "chief_of_staff",
+        "status": "pending"
+      }
+    ],
+    "current_step": 1,
+    "created_at": "2026-08-28T22:10:54.435Z",
+    "ageDays": 2
+  },
+  {
+    "id": "APR-781",
+    "subject_type": "reward_grant",
+    "subject_id": "GRT-1191",
+    "requested_by": "EMP-6001",
+    "summary": "Spot award ₹2,500.00 to Deepa Menon",
+    "steps": [
+      {
+        "step": 1,
+        "approver_role": "hr_admin",
+        "status": "pending"
+      }
+    ],
+    "current_step": 1,
+    "created_at": "2026-08-29T22:10:54.435Z",
+    "ageDays": 1
+  }
+]

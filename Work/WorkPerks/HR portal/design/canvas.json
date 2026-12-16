@@ -1,0 +1,141 @@
+{
+  "pages": [
+    {
+      "id": "screens",
+      "name": "Portal screens"
+    },
+    {
+      "id": "foundations",
+      "name": "Foundations"
+    }
+  ],
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "title": "Home",
+      "page": "screens",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1064
+    },
+    {
+      "file": "Approvals.dc.html",
+      "page": "screens",
+      "x": 1600,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+    },
+    {
+      "file": "Rewards.dc.html",
+      "page": "screens",
+      "x": 3200,
+      "y": 0,
+      "w": 1440,
+      "h": 1426
+    },
+    {
+      "file": "Budgets.dc.html",
+      "page": "screens",
+      "x": 0,
+      "y": 1596,
+      "w": 1440,
+      "h": 1092
+    },
+    {
+      "file": "Flexi.dc.html",
+      "page": "screens",
+      "x": 1600,
+      "y": 1596,
+      "w": 1440,
+      "h": 1253
+    },
+    {
+      "file": "People.dc.html",
+      "page": "screens",
+      "x": 3200,
+      "y": 1596,
+      "w": 1440,
+      "h": 1022
+    },
+    {
+      "file": "Reports.dc.html",
+      "page": "screens",
+      "x": 0,
+      "y": 3019,
+      "w": 1440,
+      "h": 1496
+    },
+    {
+      "file": "Setup.dc.html",
+      "page": "screens",
+      "x": 1600,
+      "y": 3019,
+      "w": 1440,
+      "h": 1094
+    },
+    {
+      "file": "Foundations.dc.html",
+      "page": "foundations",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1495
+    }
+  ],
+  "annotations": [
+    {
+      "id": "how-to-read",
+      "page": "screens",
+      "x": -560,
+      "y": 0,
+      "w": 480,
+      "text": "The screens carry no API vocabulary.\n\nEndpoint paths, field names and module flags describe how a screen is fed, not what an HR admin does with it. Printing them on the surface makes a product read as documentation, so they live out here in the margin instead — where you can weigh them without them being furniture.\n\nEverything below is the plumbing behind the screens to the right."
+    },
+    {
+      "id": "nav-gating",
+      "page": "screens",
+      "x": -560,
+      "y": 300,
+      "w": 480,
+      "text": "The nav is built, not listed.\n\nIt comes from the boot call — the flat permission list and the three module switches — and never from a role name. Roles are data; permissions are the contract.\n\nA module that is off is absent. There is no greyed-out state to design, which is why the rail shows destinations and counts and nothing else."
+    },
+    {
+      "id": "approval-chains",
+      "page": "screens",
+      "x": -560,
+      "y": 640,
+      "w": 480,
+      "text": "Approvers are the org chart, not a setting.\n\nA step names a role or a band threshold; resolution walks the reporting line up from whoever raised the request. Reorganise in the HRMS and every chain changes with it — there is no approver list to maintain in Setup.\n\nThe cost of that: a person with no manager on record produces a request nobody can sign. It is not rejected, it is stuck — so the queue has to say so out loud, which is the third row on Approvals."
+    },
+    {
+      "id": "flexi-note",
+      "page": "screens",
+      "x": -560,
+      "y": 1596,
+      "w": 480,
+      "text": "Flexi is not in the requirements document at all.\n\nPlans, pockets, the band × pocket grid and enrolments are a full module in the API — roughly a third of the HR portal — and the spec never mentions them.\n\nWorth confirming who owns that gap before build starts."
+    },
+    {
+      "id": "gaps-note",
+      "page": "screens",
+      "x": -560,
+      "y": 3019,
+      "w": 480,
+      "text": "Two numbers the requirements ask for have no source.\n\nCoverage — distinct people recognised over everyone eligible — and the whole payroll / ₹15,000 perquisite path. Neither exists anywhere in the API.\n\nCoverage cannot be rebuilt after the fact without a headcount frozen each month, so it is a launch dependency, not a phase two. That is why it is drawn on Reports as an absence rather than quietly left off."
+    },
+    {
+      "id": "money",
+      "page": "screens",
+      "x": -560,
+      "y": 3399,
+      "w": 480,
+      "text": "Money is held exactly, and formatted once.\n\nAmounts are integers behind the scenes, never decimals, so rounding cannot drift across a quarter of grants. Turning them into ₹76.3L or ₹1,02,500 is a display decision made in one place for the whole portal.\n\nIndian digit grouping throughout — lakhs and crores, not thousands."
+    }
+  ],
+  "launch": {
+    "view": "canvas",
+    "page": "screens"
+  }
+}

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkPerks — how the wallet works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A0A0A; --ink-2:#3D3D3D; --muted:#8B8B8B; --faint:#B4B4B4;
+  --rule:#E6E6E4; --page:#FFFFFF; --neutral:#F4F4F2;
+
+  /* COLOUR = WHAT STATE THE MONEY IS IN. one meaning, whole deck. */
+  --w:#F0F0EE; --wd:#55554F; --ws:#C3C3BB;   /* waiting at the company */
+  --y:#E7EFE7; --yd:#2E4A33; --ys:#7FA98A;   /* in your wallet         */
+  --r:#F4EEE1; --rd:#5B4413; --rs:#C9AE79;   /* set aside for a booking*/
+  --s:#ECEAF6; --sd:#39316E; --ss:#9A93C9;   /* spent                  */
+  --b:#E5EDF6; --bd:#1B3F63; --bs:#7FA3C4;   /* given back             */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--page);color:var(--ink);
+     -webkit-font-smoothing:antialiased;scroll-snap-type:y mandatory;overflow-y:scroll;height:100vh}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.slide{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;
+       padding:6.5vh 5vw 5vh;position:relative}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.2em;
+         text-transform:uppercase;color:var(--faint);margin-bottom:1.3rem}
+h1{font-size:clamp(34px,4.6vw,66px);font-weight:700;letter-spacing:-.04em;line-height:1.02;max-width:20ch}
+h2{font-size:clamp(26px,3vw,42px);font-weight:700;letter-spacing:-.035em;line-height:1.05;max-width:24ch}
+.dek{font-size:clamp(15px,1.15vw,19px);color:var(--muted);max-width:56ch;line-height:1.5;margin-top:1rem}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:3vh 0 0}
+.foot{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--faint);
+      border-top:1px solid var(--rule);padding-top:.9rem;margin-top:2rem}
+
+/* the mono chip that maps plain english -> the word in the spec */
+.term{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;
+      color:var(--muted);background:var(--neutral);border:1px solid var(--rule);
+      padding:3px 7px;border-radius:3px;white-space:nowrap}
+
+/* ---------- cover ---------- */
+.cover{justify-content:center}
+.cover h1{font-size:clamp(44px,7.2vw,104px);max-width:16ch}
+.rulebar{display:flex;height:12px;width:min(760px,80vw);margin:2.6rem 0 2rem;border:1px solid var(--rule)}
+.rulebar span{flex:1}
+
+/* ---------- generic grid ---------- */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+
+.card{border:1px solid var(--rule);border-radius:6px;padding:20px 18px;background:var(--page);
+      display:flex;flex-direction:column;gap:9px}
+.card .kicker{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;
+              text-transform:uppercase;color:var(--muted)}
+.card h3{font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.card p{font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.card .amt{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:500}
+
+/* state colouring */
+.st-w{background:var(--w);border-color:var(--ws)} .st-w h3,.st-w .amt{color:var(--wd)} .st-w .kicker{color:var(--wd);opacity:.7}
+.st-y{background:var(--y);border-color:var(--ys)} .st-y h3,.st-y .amt{color:var(--yd)} .st-y .kicker{color:var(--yd);opacity:.7}
+.st-r{background:var(--r);border-color:var(--rs)} .st-r h3,.st-r .amt{color:var(--rd)} .st-r .kicker{color:var(--rd);opacity:.7}
+.st-s{background:var(--s);border-color:var(--ss)} .st-s h3,.st-s .amt{color:var(--sd)} .st-s .kicker{color:var(--sd);opacity:.7}
+.st-b{background:var(--b);border-color:var(--bs)} .st-b h3,.st-b .amt{color:var(--bd)} .st-b .kicker{color:var(--bd);opacity:.7}
+.st-w p{color:var(--wd)} .st-y p{color:var(--yd)} .st-r p{color:var(--rd)} .st-s p{color:var(--sd)} .st-b p{color:var(--bd)}
+
+/* ---------- the signature: the money bar ---------- */
+.moneybar{display:flex;width:100%;height:76px;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.moneybar .seg{display:flex;flex-direction:column;justify-content:center;padding:0 14px;
+               border-right:1px solid rgba(0,0,0,.09);min-width:0}
+.moneybar .seg:last-child{border-right:0}
+.moneybar .seg b{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:500;display:block}
+.moneybar .seg span{font-size:12px;line-height:1.25;margin-top:3px;opacity:.75;
+                    overflow:hidden;text-overflow:ellipsis}
+.sg-w{background:var(--w);color:var(--wd)} .sg-y{background:var(--y);color:var(--yd)}
+.sg-r{background:var(--r);color:var(--rd)} .sg-s{background:var(--s);color:var(--sd)}
+.sg-b{background:var(--b);color:var(--bd)}
+.barcap{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;
+        font-size:11px;color:var(--muted);margin-top:8px;letter-spacing:.05em}
+
+/* ---------- step flow ---------- */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch}
+.step{border:1px solid var(--rule);border-left:0;padding:18px 16px;display:flex;flex-direction:column;gap:8px}
+.step:first-child{border-left:1px solid var(--rule);border-radius:6px 0 0 6px}
+.step:last-child{border-radius:0 6px 6px 0}
+.step .n{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--faint)}
+.step h4{font-size:16.5px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.step p{font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+.step .bal{font-family:'JetBrains Mono',monospace;font-size:12.5px;margin-top:auto;padding-top:10px;
+           border-top:1px dashed var(--rule);color:var(--muted)}
+
+/* ---------- jars ---------- */
+.jars{display:flex;gap:22px;align-items:flex-end;height:300px}
+.jar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.jar .fill{border:1px solid;border-radius:5px 5px 0 0;display:flex;align-items:flex-start;
+           justify-content:center;padding-top:12px;font-family:'JetBrains Mono',monospace;
+           font-size:14px;font-weight:500}
+.jar .base{border-top:2px solid var(--ink);padding-top:9px}
+.jar .base strong{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.jar .base span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+
+/* ---------- table ---------- */
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+   color:var(--muted);text-align:left;padding:0 14px 10px;border-bottom:1px solid var(--ink);font-weight:400}
+td{padding:13px 14px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.45;color:var(--ink-2)}
+td:first-child{color:var(--ink);font-weight:600}
+tr td.out{font-family:'JetBrains Mono',monospace;font-size:12.5px;white-space:nowrap}
+.pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:500;border:1px solid}
+.p-y{background:var(--y);border-color:var(--ys);color:var(--yd)}
+.p-s{background:var(--s);border-color:var(--ss);color:var(--sd)}
+.p-b{background:var(--b);border-color:var(--bs);color:var(--bd)}
+
+/* ---------- no-go boxes ---------- */
+.nogo{border:1px solid var(--rule);border-radius:6px;padding:22px 18px;position:relative;overflow:hidden;
+      background:repeating-linear-gradient(135deg,#FCFCFB 0 9px,#F4F4F2 9px 18px)}
+.nogo h3{font-size:18px;font-weight:600;letter-spacing:-.02em;color:var(--muted);
+         text-decoration:line-through;text-decoration-thickness:1.5px;margin-bottom:8px}
+.nogo p{font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+
+/* ---------- timeline ---------- */
+.tl{border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr);margin-top:10px}
+.tl div{padding:16px 16px 0;border-right:1px solid var(--rule);position:relative}
+.tl div:last-child{border-right:0}
+.tl div::before{content:"";position:absolute;top:-5px;left:16px;width:9px;height:9px;border-radius:50%;
+                background:var(--ink)}
+.tl .when{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--muted);
+          text-transform:uppercase}
+.tl h4{font-size:16px;font-weight:600;margin:7px 0 6px;letter-spacing:-.02em}
+.tl p{font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+
+/* ---------- two-col list ---------- */
+.list{display:flex;flex-direction:column;gap:0}
+.list .row{display:grid;grid-template-columns:1.1fr 1.4fr;gap:24px;padding:15px 0;
+           border-bottom:1px solid var(--rule);align-items:baseline}
+.list .row:first-child{border-top:1px solid var(--ink)}
+.list .row strong{font-size:16px;font-weight:600;letter-spacing:-.02em}
+.list .row p{font-size:14px;line-height:1.5;color:var(--ink-2)}
+
+/* ---------- nav ---------- */
+#rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;
+      gap:7px;z-index:50}
+#rail a{width:7px;height:7px;border-radius:50%;background:var(--rule);display:block;transition:background .2s}
+#rail a:hover,#rail a.on{background:var(--ink)}
+#count{position:fixed;left:5vw;bottom:3.2vh;font-family:'JetBrains Mono',monospace;font-size:11px;
+       letter-spacing:.14em;color:var(--faint);z-index:50}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+@media (max-width:900px){
+  .g3,.g4,.g5,.flow{grid-template-columns:1fr 1fr}
+  .g2{grid-template-columns:1fr}
+  .step,.step:first-child,.step:last-child{border:1px solid var(--rule);border-radius:6px}
+  .jars{height:220px;gap:10px}
+  .tl{grid-template-columns:1fr 1fr}
+  .list .row{grid-template-columns:1fr;gap:6px}
+  .moneybar{height:auto;flex-direction:column}
+  .moneybar .seg{border-right:0;border-bottom:1px solid rgba(0,0,0,.09);padding:12px 14px}
+  #rail{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav id="rail" aria-label="Slides"></nav>
+<div id="count">01 / 16</div>
+
+<!-- 01 -->
+<section class="slide cover">
+  <div class="eyebrow">WorkPerks &nbsp;·&nbsp; T2 wallet engine &nbsp;·&nbsp; explainer</div>
+  <h1>How the money actually moves.</h1>
+  <div class="rulebar">
+    <span style="background:var(--w)"></span>
+    <span style="background:var(--y)"></span>
+    <span style="background:var(--r)"></span>
+    <span style="background:var(--s)"></span>
+    <span style="background:var(--b)"></span>
+  </div>
+  <p class="dek">Sixteen slides, no jargon. Every colour in this deck means one thing and keeps meaning it: what state the money is in right now.</p>
+  <div class="foot">Scroll, or use ↓ ↑ &nbsp;·&nbsp; built from the wallet engine spec, phases 0&ndash;8</div>
+</section>
+
+<!-- 02 -->
+<section class="slide">
+  <div class="eyebrow">The whole thing in one breath</div>
+  <h1>The company puts money aside for you. You book something. It goes down.</h1>
+  <div class="body">
+    <div class="grid g3">
+      <div class="card"><div class="kicker">Nobody does this</div><h3>Upload a bill</h3><p>There is no claim form, no receipt, no reimbursement queue. The booking is the claim.</p></div>
+      <div class="card"><div class="kicker">Nobody does this</div><h3>Chase anyone</h3><p>You never wait for approval to get your own money back. Your side always settles first.</p></div>
+      <div class="card"><div class="kicker">Nobody does this</div><h3>Keep the leftovers</h3><p>Whatever nobody spends goes back to the company. It is never counted as our revenue.</p></div>
+    </div>
+    <p class="dek" style="margin-top:2.4rem;max-width:70ch">This deck is only about the money. Not what you see in the app, not how a booking gets confirmed, not when a gym gets paid. Just: whose money is it, where is it right now, and where can it go next.</p>
+  </div>
+  <div class="foot">02 &nbsp;·&nbsp; scope</div>
+</section>
+
+<!-- 03 -->
+<section class="slide">
+  <div class="eyebrow">The colour key for the rest of the deck</div>
+  <h1>Money can only ever be in one of five states.</h1>
+  <div class="body">
+    <div class="grid g5">
+      <div class="card st-w"><div class="kicker">State 1</div><h3>Waiting at the company</h3><p>Budgeted for you, not handed over yet.</p><span class="term">EMPLOYER_FUNDING</span></div>
+      <div class="card st-y"><div class="kicker">State 2</div><h3>In your wallet</h3><p>Yours to spend right now, on that one thing.</p><span class="term">EMPLOYEE_WALLET</span></div>
+      <div class="card st-r"><div class="kicker">State 3</div><h3>Set aside for a booking</h3><p>Still yours. Just not spendable twice.</p><span class="term">Hold</span></div>
+      <div class="card st-s"><div class="kicker">State 4</div><h3>Spent</h3><p>Gone from you, now owed to the gym.</p><span class="term">SUPPLIER_PAYABLE</span></div>
+      <div class="card st-b"><div class="kicker">State 5</div><h3>Given back</h3><p>Returned to the company, or returned to you.</p><span class="term">EXPIRY / REFUND_CLEARING</span></div>
+    </div>
+    <p class="dek" style="margin-top:2.4rem;max-width:74ch">Every rupee is always in exactly one of these. There is no sixth box, and there is no way out of this set &mdash; which is slide 13.</p>
+  </div>
+  <div class="foot">03 &nbsp;·&nbsp; five states &nbsp;·&nbsp; five accounts</div>
+</section>
+
+<!-- 04 -->
+<section class="slide">
+  <div class="eyebrow">How money gets in</div>
+  <h1>Two files a month. Not a live connection.</h1>
+  <div class="body">
+    <div class="grid g2">
+      <div class="card"><div class="kicker">File one · required</div><h3>Payroll</h3><p>Says what you declared and how much sits against each thing &mdash; ₹24,000 gym, ₹18,000 travel. We do not recalculate this. Payroll's number <em>is</em> the number.</p><span class="term">Pool 1 entitlement</span></div>
+      <div class="card"><div class="kicker">File two · nice to have</div><h3>HR system</h3><p>Says your grade, city, team, and whether you joined, moved or left. If it never arrives, you still get your payroll money &mdash; you just get a generic catalogue instead of a tailored one.</p><span class="term">Pool 2 lookup + cohort</span></div>
+    </div>
+    <h2 style="margin-top:3.2rem;font-size:clamp(20px,2vw,28px)">When a file is late, that is the company's problem, not yours.</h2>
+    <div class="grid g3" style="margin-top:1.2rem">
+      <div class="card st-y"><div class="kicker">Under ~5 weeks</div><h3>Current</h3><p>You see your balance. The company sees "live".</p></div>
+      <div class="card st-y"><div class="kicker">5 to 9 weeks</div><h3>One cycle missed</h3><p>You see your balance, unchanged. The company sees "as of 12 June" instead of "live".</p></div>
+      <div class="card st-y"><div class="kicker">Beyond that</div><h3>Overdue</h3><p>You see your balance, still unchanged. The company gets a warning banner and their own team gets a ticket.</p></div>
+    </div>
+    <p class="dek" style="margin-top:1.6rem;max-width:74ch">Notice all three employee cards are the same colour and say the same thing. That is deliberate. A late HR file never blocks anyone from booking.</p>
+  </div>
+  <div class="foot">04 &nbsp;·&nbsp; the ~5 and ~9 week marks are our own guess &mdash; nobody has told us a real payroll calendar yet</div>
+</section>
+
+<!-- 05 -->
+<section class="slide">
+  <div class="eyebrow">The shape of a wallet</div>
+  <h1>It is not one pile. It is separate jars.</h1>
+  <div class="body">
+    <div class="jars">
+      <div class="jar">
+        <div class="fill st-y" style="height:62%;background:var(--y);border-color:var(--ys);color:var(--yd)">₹24,000</div>
+        <div class="base"><strong>Gym</strong><span>Classes, memberships, trainers</span></div>
+      </div>
+      <div class="jar">
+        <div class="fill" style="height:46%;background:var(--y);border-color:var(--ys);color:var(--yd)">₹18,000</div>
+        <div class="base"><strong>Travel</strong><span>Whatever travel is allowed to cover</span></div>
+      </div>
+      <div class="jar">
+        <div class="fill" style="height:26%;background:var(--y);border-color:var(--ys);color:var(--yd)">₹10,000</div>
+        <div class="base"><strong>Health checks</strong><span>Tests, consults, screenings</span></div>
+      </div>
+      <div class="jar">
+        <div class="fill" style="height:16%;background:var(--y);border-color:var(--ys);color:var(--yd)">₹6,000</div>
+        <div class="base"><strong>Therapy</strong><span>Counselling sessions</span></div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:2.4rem">
+      <div class="card st-s"><h3>A gym booking can only take from the gym jar.</h3><p>Even if travel is full and gym is empty, travel cannot pay for it. The jars never lend to each other.</p></div>
+      <div class="card"><h3>Why bother?</h3><p>Because each jar has its own tax treatment. Mixing them into one balance would quietly break the tax position for everyone. So we never build the single number in the first place &mdash; the app can show a total, but the system stores jars.</p><span class="term">one LedgerAccount per head</span></div>
+    </div>
+  </div>
+  <div class="foot">05 &nbsp;·&nbsp; jar names here are placeholders until the real list of heads is signed off</div>
+</section>
+
+<!-- 06 -->
+<section class="slide">
+  <div class="eyebrow">Two kinds of money, side by side</div>
+  <h1>Some of it is your salary. Some of it is the company's gift.</h1>
+  <div class="body">
+    <div class="grid g2">
+      <div class="card st-y" style="padding:26px 24px">
+        <div class="kicker">Pool 1</div>
+        <h3 style="font-size:26px">Your own salary, set aside</h3>
+        <p>You chose this yourself at declaration time. It is already your money.</p>
+        <p><strong>If you don't spend it:</strong> it goes back to the company at year end, and payroll taxes it to you. So there is a real cost to leaving it unused.</p>
+        <p><strong>Who decides the amount:</strong> you, through payroll.</p>
+      </div>
+      <div class="card st-w" style="padding:26px 24px">
+        <div class="kicker">Pool 2</div>
+        <h3 style="font-size:26px">The company's extra budget</h3>
+        <p>Handed out by grade band and category. You never declared it; the company just funded it.</p>
+        <p><strong>If you don't spend it:</strong> it goes back to the company and we report it to them as a miss on our side. Not taxed to you. Never kept by us.</p>
+        <p><strong>Who decides the amount:</strong> the HR admin, in their console.</p>
+      </div>
+    </div>
+    <p class="dek" style="margin-top:2rem;max-width:74ch">This distinction matters exactly twice in the whole system: which jar pays first when you book something, and what happens to leftovers. Everywhere else, money is money.</p>
+  </div>
+  <div class="foot">06 &nbsp;·&nbsp; pool 1 vs pool 2</div>
+</section>
+
+<!-- 07 -->
+<section class="slide">
+  <div class="eyebrow">One booking, start to finish</div>
+  <h1>A ₹800 yoga class, from tap to done.</h1>
+  <div class="body">
+    <div class="flow">
+      <div class="step">
+        <div class="n">BEFORE</div>
+        <h4>You have ₹24,000</h4>
+        <p>Sitting in the gym jar, all of it spendable.</p>
+        <div class="bal">spendable ₹24,000</div>
+      </div>
+      <div class="step" style="background:var(--r)">
+        <div class="n" style="color:var(--rd);opacity:.6">YOU TAP BOOK</div>
+        <h4 style="color:var(--rd)">₹800 is set aside</h4>
+        <p style="color:var(--rd)">Not taken. Just fenced off so you can't spend it twice while the studio decides.</p>
+        <div class="bal" style="color:var(--rd);border-color:var(--rs)">spendable ₹23,200</div>
+      </div>
+      <div class="step">
+        <div class="n">STUDIO SAYS YES</div>
+        <h4>Nothing happens</h4>
+        <p>Confirmation changes nothing about the money. The ₹800 stays set aside.</p>
+        <div class="bal">spendable ₹23,200</div>
+      </div>
+      <div class="step" style="background:var(--s)">
+        <div class="n" style="color:var(--sd);opacity:.6">YOU ATTEND</div>
+        <h4 style="color:var(--sd)">Now it is spent</h4>
+        <p style="color:var(--sd)">Only now does ₹800 actually leave your jar and become money we owe the studio.</p>
+        <div class="bal" style="color:var(--sd);border-color:var(--ss)">balance ₹23,200</div>
+      </div>
+      <div class="step">
+        <div class="n">LATER</div>
+        <h4>The studio gets paid</h4>
+        <p>On whatever cycle commercial ops agrees. Your side was already finished.</p>
+        <div class="bal">balance ₹23,200</div>
+      </div>
+    </div>
+    <p class="dek" style="margin-top:2.4rem;max-width:74ch">Note where the money actually moves: at attendance, not at booking, and not at payment. Everything else on this row is bookkeeping around that one moment.</p>
+  </div>
+  <div class="foot">07 &nbsp;·&nbsp; hold → capture</div>
+</section>
+
+<!-- 08 -->
+<section class="slide">
+  <div class="eyebrow">The single most important idea here</div>
+  <h1>Set aside is not the same as spent.</h1>
+  <div class="body">
+    <div class="moneybar">
+      <div class="seg sg-s" style="flex:9"><b>₹9,000</b><span>already spent this year</span></div>
+      <div class="seg sg-r" style="flex:2"><b>₹2,000</b><span>set aside for bookings not yet attended</span></div>
+      <div class="seg sg-y" style="flex:13"><b>₹13,000</b><span>you can spend this right now</span></div>
+    </div>
+    <div class="barcap"><span>GYM JAR &nbsp;·&nbsp; ₹24,000 DECLARED</span><span>SPENDABLE TODAY: ₹13,000</span></div>
+
+    <div class="grid g2" style="margin-top:3rem">
+      <div class="card"><h3>Two numbers, always</h3><p>The jar's real balance is ₹15,000 &mdash; the spent ₹9,000 is genuinely gone. But what you can spend today is ₹13,000, because ₹2,000 is promised to bookings you haven't attended yet.</p><span class="term">ledger balance vs available balance</span></div>
+      <div class="card"><h3>A set-aside ends one of two ways. Never both, never a third.</h3><p><span class="pill p-s">Attended</span> becomes spent &mdash; the only way money actually leaves.<br><br><span class="pill p-y">Anything else</span> goes straight back to spendable. Cancelled, venue closed, you didn't show, studio never replied, system fell over. All the same: you get it back.</p></div>
+    </div>
+    <p class="dek" style="margin-top:1.8rem;max-width:78ch">Almost every hard case later in this deck is solved by this one choice. If we deducted at booking instead, we would owe people refunds constantly, and every cancellation would become a mess.</p>
+  </div>
+  <div class="foot">08 &nbsp;·&nbsp; the hold is the load-bearing idea</div>
+</section>
+
+<!-- 09 -->
+<section class="slide">
+  <div class="eyebrow">When one jar isn't enough</div>
+  <h1>A ₹5,000 booking, a ₹3,000 jar.</h1>
+  <div class="body">
+    <div class="moneybar" style="height:88px">
+      <div class="seg sg-y" style="flex:3"><b>₹3,000</b><span>your salary money pays first, because it expires and it's already yours</span></div>
+      <div class="seg sg-w" style="flex:1.5"><b>₹1,500</b><span>company budget covers what's left</span></div>
+      <div class="seg" style="flex:.5;background:repeating-linear-gradient(135deg,#FCFCFB 0 8px,#F0F0EE 8px 16px);color:var(--ink-2)"><b>₹500</b><span>you pay this yourself, like any normal online purchase</span></div>
+    </div>
+    <div class="barcap"><span>TOTAL PRICE ₹5,000</span><span>WALLET COVERS ₹4,500</span></div>
+
+    <div class="grid g3" style="margin-top:3rem">
+      <div class="card"><div class="kicker">Order</div><h3>Salary money goes first</h3><p>It expires and it's taxed if unused, so spending it first is always better for you. The company can flip this order per category if they want.</p></div>
+      <div class="card"><div class="kicker">Boundary</div><h3>Still only from the right jar</h3><p>A ₹5,000 gym booking draws from gym in both pools. Travel is untouched no matter how full it is.</p></div>
+      <div class="card"><div class="kicker">Line in the sand</div><h3>The last ₹500 is not wallet money</h3><p>It's your card, your checkout, and the wallet ledger does not record it at all. That's how we keep the promise that pool money never shows you a price to confirm.</p></div>
+    </div>
+  </div>
+  <div class="foot">09 &nbsp;·&nbsp; split payment</div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="eyebrow">When things go wrong</div>
+  <h1>Almost every answer is "you get it back".</h1>
+  <div class="body">
+    <table>
+      <thead><tr><th style="width:26%">What happened</th><th style="width:22%">Your balance</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>You cancelled early</td><td class="out"><span class="pill p-y">Fully back</span></td><td>Nothing was ever spent. The set-aside just releases.</td></tr>
+        <tr><td>You cancelled late</td><td class="out"><span class="pill p-y">Fully back</span></td><td>We have not invented a cancellation fee. If a gym contract ever defines one, it comes out of that same jar and you're told before it happens &mdash; never a separate bill.</td></tr>
+        <tr><td>The venue cancelled</td><td class="out"><span class="pill p-y">Fully back</span></td><td>Never your cost. Whatever it costs us commercially is our conversation with them.</td></tr>
+        <tr><td>You didn't turn up</td><td class="out"><span class="pill p-y">Fully back</span></td><td>A no-show is treated as us failing to deliver, not you owing something. This one is non-negotiable in the design.</td></tr>
+        <tr><td>6-session pack, you did 2</td><td class="out"><span class="pill p-s">2/6 spent</span></td><td>Each session deducts its own share as you attend it. The other 4 stay set aside until you use them or the pack lapses &mdash; then they come back.</td></tr>
+        <tr><td>The session was bad, they redo it free</td><td class="out"><span class="pill p-y">Net zero</span></td><td>The first one is credited back, the replacement is charged normally. You pay once. Reporting still counts one session delivered.</td></tr>
+        <tr><td>They cancelled <em>after</em> you'd attended</td><td class="out"><span class="pill p-y">Back immediately</span></td><td>You are credited straight away. Whether we can claw it back from the gym depends on whether we've paid them yet &mdash; that's ops chasing them, not you waiting.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot">10 &nbsp;·&nbsp; the "late" cancellation window and how long a pack stays valid are both our own numbers &mdash; no supplier contracts exist yet to check them against</div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="eyebrow">Money nobody used</div>
+  <h1>It goes back. It never quietly becomes ours.</h1>
+  <div class="body">
+    <div class="tl">
+      <div><div class="when">60 days out</div><h4>First nudge</h4><p>"You have ₹13,000 unused in gym, expiring 31 March."</p></div>
+      <div><div class="when">30 days out</div><h4>Second nudge</h4><p>Same message, more urgent framing.</p></div>
+      <div><div class="when">7 days out</div><h4>Last call</h4><p>Final warning per jar.</p></div>
+      <div><div class="when">Year end</div><h4>Whatever's left leaves</h4><p>No freeze period before this. You can book right up to the last minute.</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:2.8rem">
+      <div class="card st-b"><div class="kicker">Salary money · Pool 1</div><h3>Back to the company, then taxed to you</h3><p>We hand payroll the number. Payroll does the tax. We do not withhold anything ourselves.</p></div>
+      <div class="card st-b"><div class="kicker">Company money · Pool 2</div><h3>Back to the company, reported as our miss</h3><p>We tell the client exactly how much of their budget we failed to get used. It is never presented as revenue and never hidden in a footnote.</p></div>
+    </div>
+    <p class="dek" style="margin-top:1.8rem;max-width:74ch">Anything already set aside for a booking survives the cutoff untouched. Only genuinely spendable money leaves.</p>
+  </div>
+  <div class="foot">11 &nbsp;·&nbsp; the 60/30/7 rhythm is our own suggestion, not a validated one</div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="eyebrow">The case everyone asks about</div>
+  <h1>Booked in March. Attended in April.</h1>
+  <div class="body">
+    <div class="moneybar" style="height:96px">
+      <div class="seg sg-r" style="flex:1"><b>28 MAR</b><span>You book a ₹800 class. ₹800 is set aside.</span></div>
+      <div class="seg sg-b" style="flex:1"><b>31 MAR</b><span>Year end. The sweep takes what was spendable and leaves the ₹800 alone.</span></div>
+      <div class="seg sg-r" style="flex:1"><b>01 APR</b><span>New year starts. Your ₹800 is still sitting there, still set aside.</span></div>
+      <div class="seg sg-s" style="flex:1"><b>04 APR</b><span>You attend. ₹800 is spent, normally, no special handling.</span></div>
+    </div>
+    <div class="grid g2" style="margin-top:3rem">
+      <div class="card"><h3>Nothing special had to be built for this</h3><p>Because year-end only ever takes spendable money, and set-aside money isn't spendable, the booking just survives. No exception rule, no patch.</p></div>
+      <div class="card st-r"><h3>The version we could <em>not</em> solve this cleanly</h3><p>If a booking is attended, the year closes, the unused money is swept and reported to payroll as taxable &mdash; and <em>then</em> the gym says it never happened. Now the fix touches last year's tax filing. We've written a mechanical rule so nothing breaks, and flagged it as needing a real human decision.</p></div>
+    </div>
+  </div>
+  <div class="foot">12 &nbsp;·&nbsp; the second card is the biggest open question in the whole design &mdash; see slide 16</div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <div class="eyebrow">Where money can never go</div>
+  <h1>Four things this system is incapable of doing.</h1>
+  <div class="body">
+    <div class="grid g4">
+      <div class="nogo"><h3>Cash it out</h3><p>No bank transfer, no UPI, no converting balance to money in your account. This is the exact line that would turn us into a regulated payment product.</p></div>
+      <div class="nogo"><h3>Send it to someone</h3><p>Not to a colleague, not to family, not to a third party. Balances never move sideways.</p></div>
+      <div class="nogo"><h3>Top it up yourself</h3><p>Only payroll and the company can put money in. You cannot add your own.</p></div>
+      <div class="nogo"><h3>Edit a balance directly</h3><p>Nobody, including our own support team, can set a balance to a number. Every change has a named reason and a named cause.</p></div>
+    </div>
+    <p class="dek" style="margin-top:2.6rem;max-width:78ch"><strong style="color:var(--ink)">The important word is "incapable", not "switched off".</strong> There is no setting that turns these on. There is no place in the design where the other end of the transaction could be a bank account, so building one would mean redesigning the ledger, not flipping a flag. You can verify that by reading the schema, which is the point.</p>
+  </div>
+  <div class="foot">13 &nbsp;·&nbsp; closed loop</div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <div class="eyebrow">Corrections</div>
+  <h1>Nothing is ever edited. Mistakes get a new line.</h1>
+  <div class="body">
+    <div class="list">
+      <div class="row"><strong>Every line is permanent</strong><p>Once written, a line in the ledger is never changed or deleted. A wrong entry gets a second, opposite entry next to it, linked to the first. The history stays readable forever.</p></div>
+      <div class="row"><strong>Every line says why it exists</strong><p>Who or what caused it &mdash; a payroll file row, a booking, an HR change, a named admin &mdash; and when. There is no such thing as a line that just appeared.</p></div>
+      <div class="row"><strong>The same file twice does nothing</strong><p>If payroll drops the same file again by accident, nothing doubles. If they send a <em>corrected</em> file with different amounts, that's treated as a fresh declaration and adjusts the difference &mdash; it never loads twice.</p></div>
+      <div class="row"><strong>Two bookings can't spend the same rupee</strong><p>If two requests hit the same jar at the same moment, one wins and the other gets a clear "that money isn't there anymore", not a vague error.</p></div>
+      <div class="row"><strong>Everything is logged from day one</strong><p>Even though nothing reads that log yet. Skipping it now would mean it never exists later, and gym visits, doctor appointments and therapy sessions are sensitive data &mdash; how long we keep those records is a decision we have deliberately handed to platform architecture rather than guessed at.</p></div>
+    </div>
+  </div>
+  <div class="foot">14 &nbsp;·&nbsp; append-only ledger</div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <div class="eyebrow">Being honest about the numbers</div>
+  <h1>The rules are solid. The numbers are placeholders.</h1>
+  <div class="body">
+    <div class="grid g2">
+      <div class="card st-y" style="padding:26px 24px">
+        <div class="kicker">Settled — these came from the brief</div>
+        <h3 style="font-size:22px">Not up for debate</h3>
+        <p>Set aside is not spent. Jars never mix. Unused money goes back. A no-show never costs you. Nothing can leave the loop. Nothing gets edited.</p>
+        <p style="margin-top:.4rem">These are structural. Changing one means redesigning the ledger.</p>
+      </div>
+      <div class="card st-r" style="padding:26px 24px">
+        <div class="kicker">Made up by us — need a real decision</div>
+        <h3 style="font-size:22px">Every specific number in this deck</h3>
+        <p>How long a booking stays set aside before it lapses. When a balance counts as stale. How long a leaving employee's confirmed booking is honoured. How far ahead the expiry warnings go. What counts as a late cancellation. How long a session pack stays valid.</p>
+        <p style="margin-top:.4rem">None of these are wrong. None of them are checked either &mdash; there are no supplier contracts and no real payroll feeds to check them against yet.</p>
+      </div>
+    </div>
+    <p class="dek" style="margin-top:2.2rem;max-width:78ch">Expect the right-hand column to move once real contracts land. Nothing in the left-hand column should move at all.</p>
+  </div>
+  <div class="foot">15 &nbsp;·&nbsp; what's real vs what's a placeholder</div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <div class="eyebrow">What we need from the room</div>
+  <h1>Five people, five answers.</h1>
+  <div class="body">
+    <table>
+      <thead><tr><th style="width:22%">Who</th><th style="width:34%">What we need</th><th>Why it's blocking</th></tr></thead>
+      <tbody>
+        <tr><td>Tax counsel</td><td>If a booking is refunded <em>after</em> we've already reported that money to payroll as taxable, does last year's number get corrected?</td><td>The single biggest unresolved question here. It is a tax call, not an engineering one, and if it happens before someone decides, it becomes a real filing problem.</td></tr>
+        <tr><td>Tax counsel</td><td>Who is legally the seller on a booking, and can we claim input credit on the supplier's GST?</td><td>Worth roughly 5 points of margin. The ledger works either way &mdash; tax details attach afterwards &mdash; but the answer changes invoicing and margin reporting.</td></tr>
+        <tr><td>Product</td><td>Sign-off on every number in the right-hand column of slide 15.</td><td>Until then this is internally consistent, not validated.</td></tr>
+        <tr><td>Commercial ops</td><td>How often suppliers actually get paid, and whether a cancellation fee exists at all.</td><td>We've built the mechanism and left the fee at zero rather than invent one. It stays zero until a contract says otherwise.</td></tr>
+        <tr><td>Platform architecture</td><td>How long we keep records of gym visits, doctor appointments and therapy sessions, and how consent and deletion work.</td><td>Sensitive personal data. Deliberately not guessed at anywhere in this design.</td></tr>
+      </tbody>
+    </table>
+    <p class="dek" style="margin-top:2rem;max-width:78ch">Also still open: whether any payroll vendor offers a live feed instead of a monthly file. The design assumes a file either way, so this changes speed, not shape.</p>
+  </div>
+  <div class="foot">16 &nbsp;·&nbsp; end</div>
+</section>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var rail = document.getElementById('rail');
+  var count = document.getElementById('count');
+
+  slides.forEach(function(s,i){
+    s.id = 's'+(i+1);
+    var a = document.createElement('a');
+    a.href = '#s'+(i+1);
+    a.setAttribute('aria-label','Slide '+(i+1));
+    rail.appendChild(a);
+  });
+  var dots = Array.prototype.slice.call(rail.children);
+
+  function pad(n){ return (n<10?'0':'')+n; }
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var i = slides.indexOf(e.target);
+      dots.forEach(function(d,j){ d.classList.toggle('on', j===i); });
+      count.textContent = pad(i+1)+' / '+pad(slides.length);
+    });
+  }, {threshold:0.55});
+  slides.forEach(function(s){ io.observe(s); });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'PageDown' && e.key !== 'PageUp') return;
+    e.preventDefault();
+    var cur = 0, best = Infinity;
+    slides.forEach(function(s,i){
+      var d = Math.abs(s.getBoundingClientRect().top);
+      if(d < best){ best = d; cur = i; }
+    });
+    var next = (e.key === 'ArrowDown' || e.key === 'PageDown') ? cur+1 : cur-1;
+    if(next < 0 || next >= slides.length) return;
+    slides[next].scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

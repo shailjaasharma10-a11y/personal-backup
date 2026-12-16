@@ -1,0 +1,36 @@
+/* ===================================================================================================
+   v88 · the problem chapter, the process band and the requirement specification, in v78's own look.
+   =================================================================================================== */
+/* 02 · the problem: a pale green field, square-edged, the statement large but held to a readable measure */
+.x-prob-p { margin-top: 4px; border-radius: 4px !important; background: #E8F2E2 !important; padding: clamp(28px, 4vw, 56px) clamp(28px, 4.4vw, 64px) !important; }
+.x-prob-p::before { top: 0 !important; bottom: 0 !important; border-radius: 0 !important; }
+.x-prob-p .x-pbig { max-width: 30ch !important; font-size: clamp(28px, 3vw, 46px) !important; line-height: 1.14 !important; }
+.x-hmw2 { margin-top: clamp(36px, 4.4vw, 60px) !important; padding: 24px 0 !important; }
+.x-hmw2 > p:last-child { max-width: 32ch; font-size: clamp(24px, 2.4vw, 34px) !important; line-height: 1.22 !important; font-weight: 500 !important; letter-spacing: -0.02em !important; color: var(--teal); }
+
+/* 03 · the process: four numbered stages on thin rules */
+.gx-ps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 36px); }
+.gx-ps li { padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .22); }
+.gx-ps span { display: block; font: 300 clamp(40px, 3.8vw, 58px)/.9 var(--sans); font-variation-settings: "wdth" 120; letter-spacing: -0.04em; color: var(--mint); }
+.gx-ps b { display: block; margin-top: 14px; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: #fff; }
+.gx-ps p { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, .78); }
+@media (max-width: 900px) { .gx-ps { grid-template-columns: 1fr 1fr; row-gap: 28px; } }
+@media (max-width: 520px) { .gx-ps { grid-template-columns: 1fr; } }
+
+/* the five requirements: an editorial specification */
+.x-band .x-req { border-top-color: rgba(255, 255, 255, .28) !important; }
+.x-req li { grid-template-columns: 44px minmax(0, 1fr) auto !important; padding: 18px 0 !important; }
+.x-req li > span { font-size: 12.5px !important; letter-spacing: .04em; }
+.x-req b { font-size: 18px !important; letter-spacing: -0.01em; }
+.x-req p { max-width: 60ch; font-size: 15px !important; }
+.x-req em { text-align: right; }
+@media (max-width: 640px) { .x-req li { grid-template-columns: 34px minmax(0, 1fr) !important; } .x-req em { grid-column: 2; text-align: left; } }
+.x-band .x-note { margin-top: 18px; max-width: 64ch; font-size: 15px; }
+
+/* the chapter index on phones: a compact row under the chapter number */
+@media (max-width: 900px) {
+  .x-rail .x-rix { display: flex !important; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 0 !important; padding: 0 !important; border: 0 !important; }
+  .x-rail .x-rix li { margin: 0 !important; }
+  .x-rail .x-rix a { padding: 6px 0 !important; font-size: 13px !important; }
+  .x-rail .x-rix a::before { left: 0 !important; right: 0 !important; top: auto !important; bottom: 0 !important; width: auto !important; height: 2px !important; }
+}

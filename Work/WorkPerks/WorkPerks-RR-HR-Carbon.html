@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkPerks · Rewards &amp; Recognition — HR portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============ Carbon v11 tokens · g10 theme ============ */
+:root{
+  --blue-10:#edf5ff; --blue-20:#d0e2ff; --blue-40:#78a9ff; --blue-60:#0f62fe; --blue-70:#0043ce; --blue-80:#002d9c;
+  --g-10:#f4f4f4; --g-20:#e0e0e0; --g-30:#c6c6c6; --g-40:#a8a8a8; --g-50:#8d8d8d;
+  --g-60:#6f6f6f; --g-70:#525252; --g-80:#393939; --g-90:#262626; --g-100:#161616;
+  --red-10:#fff1f1; --red-30:#ffd7d9; --red-60:#da1e28; --red-70:#a2191f;
+  --green-10:#defbe6; --green-30:#a7f0ba; --green-50:#24a148; --green-60:#198038;
+  --yellow-10:#fcf4d6; --yellow-30:#f1c21b; --orange-40:#ff832b; --gold-20:#ddb propagate;
+  --purple-10:#f6f2ff; --purple-60:#8a3ffc; --teal-10:#d9fbfb; --teal-60:#009d9a;
+  --magenta-10:#fff0f7; --magenta-60:#d02670; --cyan-10:#e5f6ff; --cyan-60:#0072c3;
+
+  --bg:#f4f4f4; --layer:#ffffff; --layer-hover:#e8e8e8; --layer-accent:#e0e0e0;
+  --field:#f4f4f4; --field-layer:#ffffff;
+  --border-subtle:#e0e0e0; --border-strong:#8d8d8d; --border-inverse:#161616;
+  --text:#161616; --text-2:#525252; --text-help:#6f6f6f; --text-on-color:#ffffff; --text-disabled:#c6c6c6;
+  --link:#0f62fe; --focus:#0f62fe;
+  --shell:48px; --nav:256px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:'IBM Plex Sans',-apple-system,system-ui,sans-serif;font-size:14px;line-height:1.43;letter-spacing:.16px;
+  -webkit-font-smoothing:antialiased}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:0}
+button,input,select,textarea{font-family:inherit;font-size:inherit;letter-spacing:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--link)}
+*:focus{outline:none}
+*:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+
+/* type scale */
+.label-01{font-size:12px;line-height:16px;letter-spacing:.32px;color:var(--text-2)}
+.helper{font-size:12px;line-height:16px;letter-spacing:.32px;color:var(--text-help)}
+.body-02{font-size:16px;line-height:24px;letter-spacing:0}
+.h-01{font-size:14px;font-weight:600;line-height:18px;letter-spacing:.16px}
+.h-03{font-size:20px;font-weight:400;line-height:28px;letter-spacing:0}
+.h-04{font-size:28px;font-weight:400;line-height:36px;letter-spacing:0}
+.h-05{font-size:32px;font-weight:400;line-height:40px;letter-spacing:0}
+.fluid{font-size:42px;font-weight:300;line-height:50px;letter-spacing:0}
+
+/* ============ UI shell ============ */
+.hdr{position:fixed;top:0;left:0;right:0;height:var(--shell);background:var(--g-100);
+  display:flex;align-items:center;z-index:8000;border-bottom:1px solid var(--g-80)}
+.hdr .name{color:#fff;padding:0 16px;font-size:14px;line-height:48px;white-space:nowrap}
+.hdr .name b{font-weight:600}
+.hdr .name span{color:var(--g-30)}
+.hdr .spacer{flex:1}
+.hdr .act{height:48px;padding:0 16px;color:#fff;display:flex;align-items:center;gap:8px;font-size:14px;border-left:1px solid var(--g-80)}
+.hdr .act:hover{background:var(--g-80)}
+.hdr .act.on{background:var(--g-80)}
+.hdr select{background:transparent;color:#fff;border:0;font-size:14px}
+.hdr select option{color:#161616}
+
+.nav{position:fixed;top:var(--shell);left:0;bottom:0;width:var(--nav);background:var(--layer);
+  border-right:1px solid var(--border-subtle);overflow-y:auto;z-index:7000;padding-bottom:32px}
+.navcat{padding:16px 16px 8px;font-size:12px;font-weight:600;letter-spacing:.32px;color:var(--text-2);text-transform:uppercase}
+.navcat i{display:block;font-style:normal;font-weight:400;text-transform:none;letter-spacing:.32px;color:var(--text-help);margin-top:2px}
+.navitem{display:flex;align-items:center;gap:8px;min-height:32px;padding:6px 16px;
+  font-size:14px;color:var(--text);border-left:3px solid transparent;cursor:pointer}
+.navitem:hover{background:var(--layer-hover)}
+.navitem.sel{background:var(--layer-accent);border-left-color:var(--blue-60);font-weight:600}
+.navitem .cnt{margin-left:auto;font-size:12px;color:var(--text-2)}
+.navitem.dis{color:var(--text-disabled);cursor:not-allowed}
+.navitem.dis:hover{background:none}
+
+.main{margin:var(--shell) 0 0 var(--nav);padding:32px 32px 96px;max-width:1312px}
+@media (max-width:1055px){ .nav{transform:translateX(-100%);transition:.11s} .nav.open{transform:none} .main{margin-left:0;padding:24px 16px 80px} }
+
+/* ============ page head ============ */
+.crumb{font-size:14px;color:var(--text-2);margin-bottom:8px}
+.crumb b{color:var(--text)}
+.phead{margin-bottom:32px}
+.phead h1{margin:0 0 8px}
+.phead p{margin:0;color:var(--text-2);max-width:640px;font-size:16px;line-height:24px}
+.sect{margin-top:40px}
+.sect>h2{margin:0 0 4px}
+.sect>.sub{color:var(--text-2);margin-bottom:16px;font-size:14px}
+
+/* ============ tile ============ */
+.tile{background:var(--layer);padding:16px}
+.tile.clk{cursor:pointer}
+.tile.clk:hover{background:var(--layer-hover)}
+.tile .big{font-size:42px;font-weight:300;line-height:50px;letter-spacing:0;margin-top:8px}
+.grid{display:grid;gap:1px;background:var(--border-subtle)}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+.col{flex:1;min-width:280px}
+
+/* ============ tag ============ */
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:12px;
+  font-size:12px;line-height:16px;letter-spacing:.32px;white-space:nowrap}
+.t-blue{background:var(--blue-20);color:var(--blue-80)}
+.t-gray{background:var(--g-20);color:var(--g-90)}
+.t-green{background:var(--green-30);color:#044317}
+.t-red{background:var(--red-30);color:#750e13}
+.t-purple{background:#e8daff;color:#491d8b}
+.t-teal{background:#9ef0f0;color:#004144}
+.t-magenta{background:#ffd6e8;color:#740937}
+.t-cyan{background:#bae6ff;color:#003a6d}
+.t-warm{background:#fddc69;color:#483700}
+.tag.sm{height:18px;font-size:11px}
+
+/* ============ buttons ============ */
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:32px;
+  min-height:48px;padding:14px 16px;font-size:14px;letter-spacing:.16px;border:1px solid transparent;
+  transition:background .11s;max-width:320px}
+.btn.sm{min-height:32px;padding:6px 12px;gap:16px}
+.btn.pri{background:var(--blue-60);color:#fff}
+.btn.pri:hover{background:var(--blue-70)}
+.btn.sec{background:var(--g-80);color:#fff}
+.btn.sec:hover{background:var(--g-70)}
+.btn.ter{border-color:var(--blue-60);color:var(--blue-60);background:transparent}
+.btn.ter:hover{background:var(--blue-60);color:#fff}
+.btn.ghost{color:var(--blue-60);background:transparent}
+.btn.ghost:hover{background:var(--g-20)}
+.btn.danger{background:var(--red-60);color:#fff}
+.btn.danger:hover{background:var(--red-70)}
+.btn:disabled{background:var(--g-30)!important;color:var(--text-disabled)!important;border-color:transparent!important;cursor:not-allowed}
+.btnset{display:flex;flex-wrap:wrap;gap:1px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* ============ fields ============ */
+.f{display:block;margin-bottom:24px}
+.f>.label-01{margin-bottom:8px;display:block}
+input[type=text],input[type=number],input[type=email],select,textarea{
+  width:100%;height:40px;padding:0 16px;background:var(--field);border:0;border-bottom:1px solid var(--border-strong);
+  font-size:14px;letter-spacing:.16px;color:var(--text)}
+textarea{height:auto;min-height:96px;padding:11px 16px;resize:vertical;line-height:20px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 18px,calc(100% - 15px) 18px;background-size:5px 5px;background-repeat:no-repeat}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--focus);outline-offset:-2px}
+input.err,textarea.err{outline:2px solid var(--red-60);outline-offset:-2px}
+.ferr{display:flex;gap:8px;align-items:center;color:var(--red-60);font-size:12px;margin-top:4px}
+
+/* ============ data table ============ */
+table{width:100%;border-collapse:collapse;background:var(--layer)}
+thead th{background:var(--layer-accent);text-align:left;font-size:14px;font-weight:600;letter-spacing:.16px;
+  height:40px;padding:0 16px;color:var(--text);border-bottom:0}
+tbody td{height:48px;padding:8px 16px;border-bottom:1px solid var(--border-subtle);
+  font-size:14px;color:var(--text);vertical-align:middle}
+tbody tr:hover td{background:var(--layer-hover)}
+tbody tr.sel td{background:var(--blue-10)}
+.tbltitle{background:var(--layer);padding:16px}
+.tbltitle h3{margin:0;font-size:20px;font-weight:400}
+.tbltitle p{margin:4px 0 0;font-size:14px;color:var(--text-2)}
+
+/* ============ inline notification ============ */
+.notif{display:flex;gap:16px;padding:16px;border-left:3px solid;margin:16px 0;align-items:flex-start}
+.notif .nb{flex:1}
+.notif .nt{font-weight:600;font-size:14px}
+.notif .ns{font-size:14px;color:var(--text-2);margin-top:2px}
+.notif .ic{font-family:'IBM Plex Mono';font-weight:600;flex:none;width:16px;text-align:center}
+.n-err{background:var(--red-10);border-color:var(--red-60)}  .n-err .ic{color:var(--red-60)}
+.n-warn{background:var(--yellow-10);border-color:var(--yellow-30)} .n-warn .ic{color:#8e6a00}
+.n-ok{background:var(--green-10);border-color:var(--green-50)}   .n-ok .ic{color:var(--green-60)}
+.n-info{background:var(--blue-10);border-color:var(--blue-70)}   .n-info .ic{color:var(--blue-70)}
+.n-gap{background:var(--purple-10);border-color:var(--purple-60)} .n-gap .ic{color:var(--purple-60)}
+
+/* ============ tabs ============ */
+.tabs{display:flex;border-bottom:1px solid var(--border-subtle);overflow-x:auto;margin-bottom:24px}
+.tabs button{height:40px;padding:0 16px;font-size:14px;color:var(--text-2);white-space:nowrap;
+  border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button:hover{color:var(--text);border-bottom-color:var(--g-30)}
+.tabs button.on{color:var(--text);font-weight:600;border-bottom-color:var(--blue-60)}
+
+/* ============ accordion ============ */
+.acc{border-top:1px solid var(--border-subtle);background:var(--layer)}
+.acc:last-of-type{border-bottom:1px solid var(--border-subtle)}
+.acc>summary{list-style:none;display:flex;align-items:center;gap:16px;min-height:40px;padding:8px 16px;cursor:pointer;font-size:14px}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary:hover{background:var(--layer-hover)}
+.acc>summary:before{content:"›";font-size:20px;color:var(--text);transition:transform .11s;display:inline-block;width:10px}
+.acc[open]>summary:before{transform:rotate(90deg)}
+.acc .accb{padding:8px 16px 24px 42px;max-width:900px}
+
+/* ============ structured list ============ */
+.slist{background:var(--layer)}
+.slitem{display:flex;gap:16px;padding:16px;border-bottom:1px solid var(--border-subtle);align-items:flex-start}
+.slitem:last-child{border-bottom:0}
+.slitem.clk{cursor:pointer}
+.slitem.clk:hover{background:var(--layer-hover)}
+.slitem.sel{background:var(--blue-10);box-shadow:inset 3px 0 0 var(--blue-60)}
+
+/* ============ progress indicator ============ */
+.prog{display:flex;gap:0;margin-bottom:24px;overflow-x:auto}
+.pstep{display:flex;align-items:flex-start;gap:8px;padding-right:24px;min-width:120px;position:relative}
+.pstep .circ{width:16px;height:16px;border-radius:50%;border:1px solid var(--border-strong);flex:none;margin-top:2px;
+  display:grid;place-items:center;font-size:10px}
+.pstep.done .circ{background:var(--blue-60);border-color:var(--blue-60);color:#fff}
+.pstep.now .circ{border:2px solid var(--blue-60)}
+.pstep .pl{font-size:14px;color:var(--text-2)}
+.pstep.now .pl{color:var(--text);font-weight:600}
+.pstep:after{content:"";position:absolute;left:16px;right:8px;top:9px;height:1px;background:var(--border-subtle)}
+.pstep:last-child:after{display:none}
+
+/* ============ meter / bars ============ */
+.meter{height:8px;background:var(--g-20);display:flex;overflow:hidden}
+.meter i{display:block;height:100%}
+.mk{display:flex;gap:16px;margin-top:8px;font-size:12px;letter-spacing:.32px;color:var(--text-2);flex-wrap:wrap}
+.sw{width:8px;height:8px;display:inline-block;margin-right:6px}
+
+/* coverage grid */
+.cov{display:grid;grid-template-columns:repeat(40,1fr);gap:2px}
+.cov i{aspect-ratio:1;background:var(--g-20)}
+.cov i.on{background:var(--blue-60)}
+
+/* tree */
+.tnode{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border-subtle);background:var(--layer)}
+.tnode.lvl1{padding-left:48px}
+.tnode.lvl1:before{content:"";position:absolute;margin-left:-24px;width:12px;height:1px;background:var(--g-30)}
+
+/* modal */
+#scrim{position:fixed;inset:0;background:rgba(22,22,22,.5);display:none;z-index:9000}
+#scrim.on{display:block}
+.modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(640px,92vw);max-height:86vh;
+  background:var(--layer);z-index:9100;display:none;flex-direction:column}
+.modal.on{display:flex}
+.modal .mh{padding:16px 16px 8px}
+.modal .mh .label-01{margin-bottom:4px}
+.modal .mb{padding:0 16px 24px;overflow-y:auto;flex:1}
+.modal .mf{display:flex;gap:1px}
+.modal .mf .btn{flex:1;max-width:none;justify-content:flex-start}
+
+/* toast */
+#toast{position:fixed;top:60px;right:16px;width:min(360px,90vw);z-index:9500;display:flex;flex-direction:column;gap:8px}
+.toastitem{background:var(--g-100);color:#fff;padding:16px;border-left:3px solid var(--blue-60);animation:tin .18s}
+.toastitem.ok{border-left-color:var(--green-50)} .toastitem.bad{border-left-color:var(--red-60)}
+.toastitem .tt{font-weight:600;font-size:14px} .toastitem .ts{font-size:14px;color:var(--g-30);margin-top:4px}
+@keyframes tin{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.skel{background:linear-gradient(90deg,var(--g-20) 25%,var(--g-10) 50%,var(--g-20) 75%);
+  background-size:400% 100%;animation:sk 1.4s infinite;height:12px}
+@keyframes sk{0%{background-position:100% 0}100%{background-position:0 0}}
+.empty{background:var(--layer);padding:48px 16px;text-align:center}
+.empty h3{margin:0 0 8px;font-weight:400;font-size:20px}
+.empty p{margin:0 auto 16px;color:var(--text-2);max-width:44ch}
+.gapbadge{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:9px;background:#e8daff;color:#491d8b;font-size:11px;letter-spacing:.32px;margin-left:6px}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <button class="act" onclick="document.querySelector('.nav').classList.toggle('open')" style="border-left:0" aria-label="Menu">☰</button>
+  <div class="name"><b>WorkPerks</b> <span>/ Rewards &amp; Recognition</span></div>
+  <div class="spacer"></div>
+  <div class="act" id="scen"></div>
+  <div class="act" id="whoami"></div>
+</header>
+<nav class="nav" id="nav"></nav>
+<main class="main" id="main"></main>
+<div id="toast"></div>
+<div id="scrim" onclick="closeModal()"></div>
+<div class="modal" id="modal"></div>
+<script>
+/* =========================================================
+   Data layer — API-shaped. Money is integer paise, always.
+   Swap MOCK for a live adapter; nothing above this line changes.
+   ========================================================= */
+const paise = r => r*100;
+const fmt = p => p==null ? '—' : '₹'+(p/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtShort = p => p==null ? '—' : p>=10000000 ? '₹'+(p/10000000).toFixed(2)+'L' : '₹'+Math.round(p/100).toLocaleString('en-IN');
+const esc = s => String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const uuid = () => 'idem-'+Math.random().toString(36).slice(2)+Date.now().toString(36);
+const el = id => document.getElementById(id);
+
+const DB = {
+  ctx:{ user:{id:'USR-HR-014',name:'Anita Rao',email:'anita@acme.com'},
+        client:{id:'CLI-ACME',name:'Acme Corp',city:'Pune'},
+        permissions:['hr.config.read','hr.config.write','reward.grant','reward.nominate','reward.approve'],
+        modules:{flexi:true,rewards:true,voucherify:false} },
+  bands:[{id:'BND-A1',code:'A1',label:'Analyst',rank:10},{id:'BND-A2',code:'A2',label:'Senior Analyst',rank:21},
+         {id:'BND-M1',code:'M1',label:'Manager I',rank:30},{id:'BND-M2',code:'M2',label:'Manager II',rank:40},
+         {id:'BND-M3',code:'M3',label:'Manager III',rank:50},{id:'BND-D1',code:'D1',label:'Director',rank:60}],
+  departments:[{id:'DEP-ENG',name:'Engineering',code:'ENG',parent_id:null,employee_count:38},
+   {id:'DEP-PLT',name:'Platform',code:'PLT',parent_id:'DEP-ENG',employee_count:14},
+   {id:'DEP-DAT',name:'Data',code:'DAT',parent_id:'DEP-ENG',employee_count:9},
+   {id:'DEP-SLS',name:'Sales',code:'SLS',parent_id:null,employee_count:22},
+   {id:'DEP-OPS',name:'Operations',code:'OPS',parent_id:null,employee_count:17},
+   {id:'DEP-HR',name:'People Ops',code:'HR',parent_id:null,employee_count:6},
+   {id:'DEP-DS',name:'Data Science',code:'DS',parent_id:'DEP-ENG',employee_count:0}],
+  employees:[
+   E('EMP-8821','ACME-44192','Rahul Menon','M3','BND-M3','DEP-PLT','EMP-4410','active'),
+   E('EMP-4410','ACME-20077','Sneha Kulkarni','M3','BND-M3','DEP-ENG','EMP-1002','active'),
+   E('EMP-1002','ACME-10001','Vikram Shah','D1','BND-D1','DEP-ENG',null,'active'),
+   E('EMP-5150','ACME-31220','Kavya Iyer','M2','BND-M2','DEP-DAT','EMP-4410','active'),
+   E('EMP-5199','ACME-31905','Sameer Joshi','A1','BND-A1','DEP-PLT','EMP-8821','active'),
+   E('EMP-6120','ACME-40110','Ritu Bansal','Band 4B',null,'DEP-OPS','EMP-6001','active'),
+   E('EMP-6135','ACME-40188','Deepa Menon','Band 4B',null,'DEP-OPS','EMP-6001','active'),
+   E('EMP-6001','ACME-22001','Anil Kumar','M2','BND-M2','DEP-OPS','EMP-1002','active'),
+   E('EMP-7010','ACME-50044','Faiz Ahmed','A2','BND-A2','DEP-SLS','EMP-7001','active'),
+   E('EMP-7001','ACME-21500','Priya Nair','M2','BND-M2','DEP-SLS','EMP-1002','exited'),
+   E('EMP-7044','ACME-50190','Meera Shah','A1','BND-A1','DEP-SLS','EMP-7001','on_leave'),
+   E('EMP-9001','ACME-60010','Arjun Rao','M1','BND-M1','DEP-SLS','EMP-9002','active'),
+   E('EMP-9002','ACME-60011','Nisha Verma','M2','BND-M2','DEP-SLS','EMP-9001','active') /* cycle with 9001 */
+  ],
+  programmes:[{id:'PRG-FY27',name:'Acme Applause FY27',period:'annual',effective_from:'2026-04-01',effective_to:'2027-03-31',points_rate:100}],
+  awardTypes:[
+   {id:'AWD-SPOT',code:'SPOT',label:'Spot award',value_kind:'money',value_amount:paise(2500),points:null,certificate_template_id:'TPL-SPOT',requires_nomination:false,icon:'zap',grants:41},
+   {id:'AWD-EOM',code:'EOM',label:'Employee of the month',value_kind:'money',value_amount:paise(10000),points:null,certificate_template_id:'TPL-EOM',requires_nomination:true,icon:'trophy',grants:8},
+   {id:'AWD-KUDOS',code:'KUDOS',label:'Kudos',value_kind:'symbolic',value_amount:null,points:null,certificate_template_id:'TPL-CLASSIC',requires_nomination:false,icon:'heart',grants:412},
+   {id:'AWD-STAR',code:'STAR',label:'Star points',value_kind:'points',value_amount:null,points:500,certificate_template_id:null,requires_nomination:false,icon:'star',grants:96},
+   {id:'AWD-DRAFT',code:'LONGSVC',label:'Long service',value_kind:'money',value_amount:null,points:null,certificate_template_id:null,requires_nomination:false,icon:'medal',grants:0}
+  ],
+  budgets:[
+   {id:'BDG-CLI-Q3',scope:'client',scope_id:null,amount:paise(1200000),award_count:null,period:'quarterly',period_key:'2026-Q3',owner_employee_id:'EMP-1002',spent:paise(180000),awards_used:31},
+   {id:'BDG-ENG-Q3',scope:'department',scope_id:'DEP-ENG',amount:paise(600000),award_count:null,period:'quarterly',period_key:'2026-Q3',owner_employee_id:'EMP-4410',spent:paise(564000),awards_used:44},
+   {id:'BDG-SLS-Q3',scope:'department',scope_id:'DEP-SLS',amount:paise(400000),award_count:null,period:'quarterly',period_key:'2026-Q3',owner_employee_id:'EMP-7001',spent:paise(96000),awards_used:12},
+   {id:'BDG-MGR-4410-Q3',scope:'manager',scope_id:'EMP-4410',amount:null,award_count:12,period:'quarterly',period_key:'2026-Q3',owner_employee_id:'EMP-4410',spent:0,awards_used:11},
+   {id:'BDG-OPS-Q3',scope:'department',scope_id:'DEP-OPS',amount:paise(200000),award_count:null,period:'quarterly',period_key:'2026-Q3',owner_employee_id:'EMP-6001',spent:paise(41000),awards_used:6}
+  ],
+  rules:[
+   {id:'RUL-31',grantor_role:'manager',grantor_min_band_id:'BND-M1',award_type_id:'AWD-SPOT',recipient_scope:'direct_reports',recipient_max_band_id:'BND-M3',max_per_period:4,requires_approval:true,approver_role:'hr_admin'},
+   {id:'RUL-32',grantor_role:'anyone',grantor_min_band_id:null,award_type_id:'AWD-KUDOS',recipient_scope:'client',recipient_max_band_id:null,max_per_period:null,requires_approval:false,approver_role:null},
+   {id:'RUL-33',grantor_role:'manager',grantor_min_band_id:'BND-M2',award_type_id:'AWD-STAR',recipient_scope:'department',recipient_max_band_id:'BND-M2',max_per_period:10,requires_approval:false,approver_role:null},
+   {id:'RUL-34',grantor_role:'chief_of_staff',grantor_min_band_id:null,award_type_id:'AWD-EOM',recipient_scope:'client',recipient_max_band_id:null,max_per_period:null,requires_approval:true,approver_role:'chief_of_staff'}
+  ],
+  grants:[
+   {id:'GRT-1180',award_type_id:'AWD-SPOT',recipient_employee_id:'EMP-8821',granted_by:'EMP-4410',amount:paise(2500),status:'issued',citation:'Shipped the migration a week early.',certificate_id:'CRT-2201',budget_id:'BDG-ENG-Q3',issued_at:'2026-08-19T07:42:00Z'},
+   {id:'GRT-1174',award_type_id:'AWD-KUDOS',recipient_employee_id:'EMP-5199',granted_by:'EMP-8821',amount:null,status:'issued',citation:'Stayed with the on-call bridge until it was actually fixed.',certificate_id:'CRT-2198',budget_id:null,issued_at:'2026-08-18T11:02:00Z'},
+   {id:'GRT-1169',award_type_id:'AWD-SPOT',recipient_employee_id:'EMP-7010',granted_by:'EMP-7001',amount:paise(2500),status:'rejected',citation:'Great job',certificate_id:null,budget_id:'BDG-SLS-Q3',issued_at:null}
+  ],
+  approvals:[
+   A('APR-771','GRT-1181','EMP-4410','Spot award ₹2,500.00 to Kavya Iyer',6,[{step:1,approver_employee_id:'EMP-1002',status:'approved',acted_by:'EMP-1002',acted_at:'2026-08-16T16:40:00Z',note:'Well earned.'},{step:2,approver_role:'hr_admin',status:'pending'}],2),
+   A('APR-774','GRT-1184','EMP-6001','Spot award ₹2,500.00 to Ritu Bansal',4,[{step:1,approver_role:'hr_admin',status:'pending'}],1),
+   A('APR-776','GRT-1186','EMP-8821','Spot award ₹2,500.00 to Sameer Joshi',3,[{step:1,approver_role:'hr_admin',status:'pending'}],1),
+   A('APR-779','GRT-1189','EMP-4410','Employee of the month ₹10,000.00 to Rahul Menon',2,[{step:1,approver_role:'chief_of_staff',status:'pending'}],1),
+   A('APR-781','GRT-1191','EMP-6001','Spot award ₹2,500.00 to Deepa Menon',1,[{step:1,approver_role:'hr_admin',status:'pending'}],1)
+  ],
+  nominations:[
+   {id:'NOM-3307',award_type_id:'AWD-EOM',nominee_employee_id:'EMP-8821',nominated_by:'EMP-4410',period_key:'2026-08',outcome:'open',justification:'Carried the Pune launch single-handed while covering two on-call rotations.'},
+   {id:'NOM-3309',award_type_id:'AWD-EOM',nominee_employee_id:'EMP-5150',nominated_by:'EMP-4410',period_key:'2026-08',outcome:'shortlisted',justification:'Cut failed payment transactions by half in one quarter.'},
+   {id:'NOM-3312',award_type_id:'AWD-EOM',nominee_employee_id:'EMP-6120',nominated_by:'EMP-6001',period_key:'2026-08',outcome:'open',justification:'Held the Pune warehouse together through the strike week.'},
+   {id:'NOM-3315',award_type_id:'AWD-EOM',nominee_employee_id:'EMP-7010',nominated_by:'EMP-9001',period_key:'2026-08',outcome:'open',justification:'Highest client retention in the region three years running.'}
+  ],
+  templates:[
+   {id:'TPL-SPOT',client_id:'CLI-ACME',name:'Acme spot award',orientation:'landscape',page_size:'A4',version:3,active:true,body_html:"<div class='cert'><img src='{{client_logo}}'/><h1>{{award_label}}</h1><p>Awarded to {{recipient_name}} — {{citation}}</p><p>{{grantor_name}} · {{issued_on}} · {{serial}}</p></div>"},
+   {id:'TPL-EOM',client_id:'CLI-ACME',name:'Acme employee of the month',orientation:'portrait',page_size:'A4',version:1,active:true,body_html:"<div><h1>{{award_label}}</h1><p>{{recipient_name}}</p><p>{{citation}}</p><p>{{serial}}</p></div>"},
+   {id:'TPL-CLASSIC',client_id:null,name:'Classic laurel (stock)',orientation:'landscape',page_size:'A4',version:1,active:true,body_html:"<div><h1>{{award_label}}</h1><p>{{recipient_name}}</p></div>"},
+   {id:'TPL-BAD',client_id:'CLI-ACME',name:'Festival card (draft)',orientation:'landscape',page_size:'A4',version:1,active:false,body_html:"<div><p>Dear {{recipent_name}}, {{citaton}}</p></div>"}
+  ],
+  certificates:[
+   {id:'CRT-2201',grant_id:'GRT-1180',template_id:'TPL-SPOT',template_version:3,serial:'WPC-2026-08-004417',issued_at:'2026-08-19T07:42:00Z',revoked_at:null,rendered_values:{recipient_name:'Rahul Menon',award_label:'Spot award',citation:'Shipped the migration a week early.',grantor_name:'Sneha Kulkarni',issued_on:'2026-08-19'}},
+   {id:'CRT-2198',grant_id:'GRT-1174',template_id:'TPL-CLASSIC',template_version:1,serial:'WPC-2026-08-004402',issued_at:'2026-08-18T11:02:00Z',revoked_at:null,rendered_values:{recipient_name:'Sameer Joshi',award_label:'Kudos',citation:'Stayed with the on-call bridge until it was actually fixed.',grantor_name:'Rahul Menon',issued_on:'2026-08-18'}},
+   {id:'CRT-2150',grant_id:'GRT-1102',template_id:'TPL-SPOT',template_version:2,serial:'WPC-2026-07-003991',issued_at:'2026-07-30T09:10:00Z',revoked_at:'2026-08-02T10:11:00Z',rendered_values:{recipient_name:'Sneha Kulkani',award_label:'Spot award',citation:'Name misspelled — reissued.',grantor_name:'Vikram Shah',issued_on:'2026-07-30'}}
+  ],
+  importBatch:{batch_id:'IMB-2033',status:'completed',total:214,processed:214,created:9,updated:202,errors:[
+   {row:41,hrms_employee_id:'ACME-40110',error:'department_code "OPSX" does not resolve'},
+   {row:88,hrms_employee_id:'ACME-50190',error:'email already used by ACME-50188'},
+   {row:157,hrms_employee_id:'',error:'hrms_employee_id is required'}]},
+  syncRuns:[{id:'RUN-9912',started_at:'2026-08-21T02:00:00Z',status:'failed',added:0,updated:0,errors:['adapter timeout after 30s']},
+            {id:'RUN-9908',started_at:'2026-08-20T02:00:00Z',status:'completed',added:3,updated:211,errors:[]}],
+  eligible:4180, recognisedFY:2424, coverageTarget:50,
+  audit:[]
+};
+function E(id,hid,name,grade,band_id,dept,mgr,status){
+  return {id,hrms_employee_id:hid,name,email:name.toLowerCase().replace(/ /g,'.')+'@acme.com',grade,
+    band_id,department_id:dept,manager_employee_id:mgr,status,vf_customer_id:null};
+}
+function A(id,subject_id,requested_by,summary,ageDays,steps,current_step){
+  return {id,subject_type:'reward_grant',subject_id,requested_by,summary,steps,current_step,
+    created_at:new Date(Date.now()-ageDays*864e5).toISOString(),ageDays};
+}
+/* lookups */
+const EMP=id=>DB.employees.find(e=>e.id===id);
+const BAND=id=>DB.bands.find(b=>b.id===id);
+const DEPT=id=>DB.departments.find(d=>d.id===id);
+const AT=id=>DB.awardTypes.find(a=>a.id===id);
+const BUD=id=>DB.budgets.find(b=>b.id===id);
+const remaining = b => b.amount==null ? null : b.amount-b.spent;
+const awardsRemaining = b => b.award_count==null ? null : b.award_count-b.awards_used;
+const bandOf = e => e.band_id ? BAND(e.band_id) : null;
+function managerChain(id,seen){
+  seen=seen||new Set(); const out=[]; let cur=EMP(id);
+  while(cur && cur.manager_employee_id){
+    if(seen.has(cur.manager_employee_id)) return {chain:out,cycle:true};
+    seen.add(cur.manager_employee_id); const m=EMP(cur.manager_employee_id);
+    if(!m) break; out.push(m); cur=m;
+  }
+  return {chain:out,cycle:false};
+}
+/* =========================================================
+   Scenario switches — force the failure paths
+   ========================================================= */
+const SCEN = {rewardsOff:false, syncFailed:true, forceBudgetExhausted:false, forceStageConflict:false,
+  forceServerError:false, readOnlyUser:false, rateLimited:false};
+function apiError(code,message,details){ return {error:{code,message,details:details||{}}}; }
+</script>
+<script>
+/* =========================================================
+   mockAdapter — same envelope, codes and latency as the API
+   ========================================================= */
+const MOCK = {
+  async call(fn){ await new Promise(r=>setTimeout(r,120+Math.random()*180));
+    if(SCEN.forceServerError) return apiError('internal','Something went wrong on our side.',{ref:'REF-'+Math.floor(Math.random()*99999)});
+    if(SCEN.rateLimited) return apiError('rate_limited','Too many requests.',{retry_after:18});
+    return fn(); },
+
+  meContext(){ return {data:{...DB.ctx, modules:{...DB.ctx.modules, rewards:!SCEN.rewardsOff},
+    permissions: SCEN.readOnlyUser ? ['hr.config.read'] : DB.ctx.permissions}}; },
+
+  /* POST /api/rewards/grants */
+  grant({award_type_id,recipient_employee_id,citation,budget_id,idem}){
+    const t=AT(award_type_id), r=EMP(recipient_employee_id);
+    if(!idem) return apiError('validation_failed','Idempotency-Key header is required.',{fields:{'Idempotency-Key':'required'}});
+    if(!t) return apiError('not_found','Award type not found.');
+    if(!r || r.status==='exited') return apiError('not_found','Recipient not found.');
+    if(!citation || !citation.trim()) return apiError('validation_failed','A reason is required.',{fields:{citation:'required'}});
+    if(t.requires_nomination) return apiError('validation_failed','This award only issues through a nomination.',{fields:{award_type_id:'nomination_only'}});
+    if(t.value_kind==='money' && t.value_amount==null) return apiError('validation_failed','This award type has no value set.',{fields:{value_amount:'missing on award type'}});
+    const rule=DB.rules.find(x=>x.award_type_id===award_type_id);
+    if(!rule) return apiError('permission_denied','No rule authorises this award for this recipient.');
+    if(rule.recipient_max_band_id){
+      const cap=BAND(rule.recipient_max_band_id), b=bandOf(r);
+      if(!b) return apiError('permission_denied','This person has no level, so no band-scoped rule can reach them.',{reason:'band_null'});
+      if(b.rank>cap.rank) return apiError('permission_denied','The rule reaches '+cap.code+' and below. '+r.name+' is '+b.code+'.');
+    }
+    let bud=null;
+    if(t.value_kind==='money'){
+      const order=['manager','department','client'];
+      const pool = budget_id ? [BUD(budget_id)] : DB.budgets
+        .filter(b=>b.period_key==='2026-Q3')
+        .sort((a,b)=>order.indexOf(a.scope)-order.indexOf(b.scope));
+      bud = pool.find(b=>b && (b.amount==null ? awardsRemaining(b)>0 : remaining(b)>=t.value_amount));
+      if(SCEN.forceBudgetExhausted) bud=null;
+      if(!bud){ const best=DB.budgets.filter(b=>b.amount!=null).sort((a,b)=>remaining(b)-remaining(a))[0];
+        return apiError('budget_exhausted',`${best.id} has ${fmt(remaining(best))} left; this award needs ${fmt(t.value_amount)}.`,
+          {budget_id:best.id,remaining:remaining(best),required:t.value_amount}); }
+    }
+    const gid='GRT-'+(1200+DB.grants.length);
+    if(rule.requires_approval){
+      const aid='APR-'+(800+DB.approvals.length);
+      DB.grants.unshift({id:gid,award_type_id,recipient_employee_id,granted_by:DB.ctx.user.id,
+        amount:t.value_amount,status:'pending_approval',citation,certificate_id:null,budget_id:bud?bud.id:null,issued_at:null});
+      DB.approvals.unshift(A(aid,gid,DB.ctx.user.id,`${t.label} ${t.value_kind==='money'?fmt(t.value_amount):''} to ${r.name}`.trim(),0,
+        [{step:1,approver_role:rule.approver_role,status:'pending'}],1));
+      if(bud && t.value_kind==='money'){ bud.spent+=t.value_amount; bud.awards_used++; }
+      audit('Award submitted',`${t.label} → ${r.name}`);
+      return {data:{id:gid,status:'pending_approval',approval_request_id:aid},_http:202};
+    }
+    let cert=null;
+    if(t.certificate_template_id){ cert='CRT-'+(2300+DB.certificates.length);
+      DB.certificates.unshift({id:cert,grant_id:gid,template_id:t.certificate_template_id,template_version:1,
+        serial:'WPC-2026-08-'+String(5000+DB.certificates.length),issued_at:new Date().toISOString(),revoked_at:null,
+        rendered_values:{recipient_name:r.name,award_label:t.label,citation,grantor_name:DB.ctx.user.name,issued_on:'2026-08-21'}}); }
+    if(bud){ bud.spent+= (t.value_amount||0); bud.awards_used++; }
+    DB.grants.unshift({id:gid,award_type_id,recipient_employee_id,granted_by:DB.ctx.user.id,
+      amount:t.value_amount,status:'issued',citation,certificate_id:cert,budget_id:bud?bud.id:null,issued_at:new Date().toISOString()});
+    t.grants++;
+    audit('Award issued',`${t.label} → ${r.name}`);
+    return {data:{id:gid,status:'issued',amount:t.value_amount,budget_id:bud?bud.id:null,certificate_id:cert,issued_at:new Date().toISOString()},_http:201};
+  },
+
+  approve(id,note){
+    const a=DB.approvals.find(x=>x.id===id);
+    if(!a) return apiError('not_found','No such request.');
+    if(SCEN.forceStageConflict) return apiError('stage_conflict','This request has already been decided.',{current_stage:'approved'});
+    const g=DB.grants.find(x=>x.id===a.subject_id);
+    const t=g?AT(g.award_type_id):null;
+    if(SCEN.forceBudgetExhausted) return apiError('budget_exhausted','The budget emptied while this was pending. The step stays pending.',{budget_id:'BDG-ENG-Q3',remaining:0,required:t?t.value_amount:0});
+    const st=a.steps.find(s=>s.step===a.current_step);
+    st.status='approved'; st.acted_by=DB.ctx.user.id; st.acted_at=new Date().toISOString(); st.note=note||null;
+    const next=a.steps.find(s=>s.status==='pending');
+    if(next){ a.current_step=next.step; audit('Approval step approved',a.summary);
+      return {data:{id:a.id,status:'in_progress',current_step:next.step}}; }
+    let cert=null;
+    if(g){ g.status='issued'; g.issued_at=new Date().toISOString();
+      if(t&&t.certificate_template_id){ cert='CRT-'+(2300+DB.certificates.length);
+        const r=EMP(g.recipient_employee_id);
+        DB.certificates.unshift({id:cert,grant_id:g.id,template_id:t.certificate_template_id,template_version:1,
+          serial:'WPC-2026-08-'+String(5000+DB.certificates.length),issued_at:new Date().toISOString(),revoked_at:null,
+          rendered_values:{recipient_name:r.name,award_label:t.label,citation:g.citation,grantor_name:EMP(g.granted_by)?.name||'HR',issued_on:'2026-08-21'}});
+        g.certificate_id=cert; } }
+    DB.approvals=DB.approvals.filter(x=>x.id!==id);
+    audit('Approval completed',a.summary);
+    return {data:{id:a.id,status:'approved',current_step:null,subject_result:{grant_id:a.subject_id,certificate_id:cert}}};
+  },
+
+  reject(id,reason){
+    if(!reason||!reason.trim()) return apiError('validation_failed','A reason is required.',{fields:{reason:'required'}});
+    const a=DB.approvals.find(x=>x.id===id); if(!a) return apiError('not_found','No such request.');
+    const g=DB.grants.find(x=>x.id===a.subject_id);
+    if(g){ g.status='rejected'; const b=BUD(g.budget_id); if(b&&g.amount){b.spent-=g.amount;b.awards_used--;} }
+    DB.approvals=DB.approvals.filter(x=>x.id!==id);
+    audit('Approval rejected',a.summary+' — '+reason);
+    return {data:{id,status:'rejected',rejected_at:new Date().toISOString()}};
+  },
+
+  decide(id,outcome,note){
+    const n=DB.nominations.find(x=>x.id===id); if(!n) return apiError('not_found','No such nomination.');
+    if(n.outcome==='won'||n.outcome==='rejected') return apiError('stage_conflict','Already decided.',{current_stage:n.outcome});
+    if(outcome==='won'){
+      const t=AT(n.award_type_id);
+      const bud=DB.budgets.filter(b=>b.amount!=null&&b.period_key==='2026-Q3').find(b=>remaining(b)>=t.value_amount);
+      if(!bud||SCEN.forceBudgetExhausted) return apiError('budget_exhausted','No budget can fund this award — the decision was not recorded.',{required:t.value_amount,remaining:0});
+      bud.spent+=t.value_amount; bud.awards_used++;
+      const gid='GRT-'+(1200+DB.grants.length), cert='CRT-'+(2300+DB.certificates.length);
+      const r=EMP(n.nominee_employee_id);
+      DB.grants.unshift({id:gid,award_type_id:n.award_type_id,recipient_employee_id:n.nominee_employee_id,granted_by:DB.ctx.user.id,
+        amount:t.value_amount,status:'issued',citation:n.justification,certificate_id:cert,budget_id:bud.id,issued_at:new Date().toISOString()});
+      DB.certificates.unshift({id:cert,grant_id:gid,template_id:t.certificate_template_id,template_version:1,
+        serial:'WPC-2026-08-'+String(5000+DB.certificates.length),issued_at:new Date().toISOString(),revoked_at:null,
+        rendered_values:{recipient_name:r.name,award_label:t.label,citation:n.justification,grantor_name:DB.ctx.user.name,issued_on:'2026-08-21'}});
+      n.outcome='won'; n.grant_id=gid; n.certificate_id=cert; n.note=note;
+      audit('Nomination won',`${r.name} · ${t.label}`);
+      return {data:{id,outcome:'won',grant_id:gid,certificate_id:cert,decided_by:DB.ctx.user.id}};
+    }
+    n.outcome=outcome; n.note=note; audit('Nomination '+outcome,n.id);
+    return {data:{id,outcome}};
+  },
+
+  revokeCert(id,reason){
+    if(!reason||!reason.trim()) return apiError('validation_failed','A reason is required.',{fields:{reason:'required'}});
+    const c=DB.certificates.find(x=>x.id===id); if(!c) return apiError('not_found','No such certificate.');
+    if(c.revoked_at) return apiError('stage_conflict','Already revoked.',{current_stage:'revoked'});
+    c.revoked_at=new Date().toISOString(); audit('Certificate revoked',id+' — '+reason);
+    return {data:{id,revoked_at:c.revoked_at}};
+  },
+
+  deleteDept(id){
+    const d=DEPT(id); if(!d) return apiError('not_found','No such department.');
+    const kids=DB.departments.filter(x=>x.parent_id===id).length;
+    if(d.employee_count>0) return apiError('department_not_empty',`${d.employee_count} employees are still attached to ${d.name}.`,{employee_count:d.employee_count});
+    if(kids) return apiError('department_not_empty',`${d.name} still has child departments.`,{child_count:kids});
+    DB.departments=DB.departments.filter(x=>x.id!==id); return {data:{deleted:true,id}};
+  },
+
+  createBand(code,label,rank){
+    if(!code||!label||!(rank>0)) return apiError('validation_failed','Check the fields.',{fields:{rank:!(rank>0)?'must be a positive integer':undefined}});
+    if(DB.bands.some(b=>b.code===code)) return apiError('already_exists','That code is already used.',{conflict:'code'});
+    if(DB.bands.some(b=>b.rank===rank)) return apiError('already_exists','That rank is already used.',{conflict:'rank'});
+    const b={id:'BND-'+code,code,label,rank}; DB.bands.push(b); DB.bands.sort((x,y)=>x.rank-y.rank);
+    audit('Band created',code); return {data:b};
+  },
+
+  editAwardType(id,patch){
+    const t=AT(id); if(!t) return apiError('not_found','No such award type.');
+    if((patch.code&&patch.code!==t.code)||(patch.value_kind&&patch.value_kind!==t.value_kind)){
+      if(t.grants>0) return apiError('stage_conflict','Grants already reference this type — retire it and create a new one instead.',{current_stage:'in_use'}); }
+    if(patch.value_kind==='money'&&patch.value_amount==null) return apiError('validation_failed','A money award needs a value.',{fields:{value_amount:'required when value_kind is money'}});
+    if(patch.value_kind==='symbolic'&&patch.value_amount!=null) return apiError('validation_failed','A symbolic award cannot carry a value.',{fields:{value_amount:'must be empty'}});
+    if(patch.value_kind==='points'&&!DB.programmes.some(p=>p.points_rate)) return apiError('validation_failed','No active programme has a points rate.',{fields:{points:'needs a programme points_rate'}});
+    Object.assign(t,patch); audit('Award type edited',t.code); return {data:t};
+  },
+
+  saveTemplate(name,body){
+    const known=['recipient_name','award_label','citation','grantor_name','issued_on','client_logo','serial'];
+    const found=[...body.matchAll(/\{\{(\w+)\}\}/g)].map(m=>m[1]);
+    const bad=found.filter(f=>!known.includes(f));
+    if(bad.length) return apiError('validation_failed','Unknown merge tokens.',{tokens:bad});
+    if(DB.templates.some(t=>t.name===name)) return apiError('already_exists','A template with that name already exists.');
+    const t={id:'TPL-'+Math.floor(Math.random()*900+100),client_id:'CLI-ACME',name,orientation:'landscape',page_size:'A4',version:1,active:true,body_html:body};
+    DB.templates.unshift(t); audit('Template created',name); return {data:t};
+  }
+};
+function audit(action,detail){ DB.audit.unshift({id:'AUD-'+(90000+DB.audit.length),action,detail,by:DB.ctx.user.name,
+  at:new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}); }
+
+/* =========================================================
+   Envelope handling — one place
+   ========================================================= */
+const IDEM = {};
+async function api(fn,args){
+  const res = await MOCK.call(()=>MOCK[fn](...args));
+  return res;
+}
+function isErr(r){ return r && r.error; }
+const ERRTEXT = {
+  validation_failed:['Check the highlighted fields','error'],
+  not_authenticated:['Your session has expired','error'],
+  permission_denied:['You do not have permission','error'],
+  module_disabled:['Not part of this client’s plan','info'],
+  not_found:['Not found','error'],
+  already_exists:['That already exists','error'],
+  stage_conflict:['Already decided','warn'],
+  insufficient_balance:['Not enough balance','error'],
+  budget_exhausted:['Budget cannot cover this','error'],
+  approval_required:['Sent for approval','info'],
+  department_not_empty:['Department is not empty','error'],
+  rate_limited:['Too many requests','warn'],
+  internal:['Something went wrong','error']
+};
+function errNotif(e){
+  const [title,kind]=ERRTEXT[e.code]||['Something went wrong','error'];
+  const cls={error:'n-err',warn:'n-warn',info:'n-info'}[kind];
+  let extra='';
+  if(e.details){
+    if(e.details.remaining!=null) extra=`<div class="mono helper" style="margin-top:8px">remaining ${fmt(e.details.remaining)} · required ${fmt(e.details.required)} · short by ${fmt(e.details.required-e.details.remaining)}</div>`;
+    if(e.details.ref) extra=`<div class="mono helper" style="margin-top:8px">Quote this in a bug report: ${e.details.ref}</div>`;
+    if(e.details.retry_after) extra=`<div class="mono helper" style="margin-top:8px">Try again in ${e.details.retry_after}s</div>`;
+    if(e.details.tokens) extra=`<div class="mono helper" style="margin-top:8px">Unknown: ${e.details.tokens.map(t=>'{{'+t+'}}').join(' · ')}</div>`;
+    if(e.details.conflict) extra=`<div class="mono helper" style="margin-top:8px">Conflicting field: ${e.details.conflict}</div>`;
+  }
+  return `<div class="notif ${cls}"><span class="ic">!</span><div class="nb"><div class="nt">${title}</div>
+   <div class="ns">${esc(e.message)}</div>${extra}
+   <div class="mono helper" style="margin-top:8px;opacity:.7">${e.code}</div></div></div>`;
+}
+function toast(title,sub,kind){
+  const d=document.createElement('div'); d.className='toastitem '+(kind||'');
+  d.innerHTML=`<div class="tt">${title}</div>${sub?`<div class="ts">${sub}</div>`:''}`;
+  el('toast').appendChild(d); setTimeout(()=>d.remove(),6000);
+}
+function openModal(h){ el('modal').innerHTML=h; el('modal').classList.add('on'); el('scrim').classList.add('on'); }
+function closeModal(){ el('modal').classList.remove('on'); el('scrim').classList.remove('on'); }
+</script>
+<script>
+/* ================= navigation ================= */
+const NAV=[
+ {g:'Work',s:'changes on its own · you clear it',items:[
+  {k:'overview',t:'Overview'},
+  {k:'approvals',t:'Approvals',n:()=>DB.approvals.length},
+  {k:'give',t:'Give an award',perm:'reward.grant'},
+  {k:'nominations',t:'Nominations',n:()=>DB.nominations.filter(x=>x.outcome==='open').length},
+  {k:'wall',t:'Recognition wall',gap:1},
+  {k:'corrections',t:'Corrections',gap:1}]},
+ {g:'Programme',s:'the client owns it',items:[
+  {k:'programmes',t:'Programmes'},
+  {k:'awardtypes',t:'Award types'},
+  {k:'budgets',t:'Budgets'},
+  {k:'rules',t:'Granting rules'},
+  {k:'people',t:'People'},
+  {k:'reports',t:'Reports'}]},
+ {g:'Setup',s:'set once at go-live',items:[
+  {k:'org',t:'Organisation',perm:'hr.config.write'},
+  {k:'certs',t:'Certificates & branding',perm:'hr.config.write'},
+  {k:'connections',t:'Connections',perm:'hr.config.write'},
+  {k:'modules',t:'Modules'},
+  {k:'changes',t:'Record of changes',gap:1}]}
+];
+let CTX=null, PAGE='overview', TAB={}, SEL={}, BUSY=false;
+
+function can(p){ return CTX && CTX.permissions.includes(p); }
+function drawShell(){
+  el('whoami').innerHTML=`<span>${CTX.user.name}</span> <span style="color:var(--g-40)">· ${CTX.client.name}</span>`;
+  el('scen').innerHTML=`<button class="act" style="border:0;padding:0" onclick="scenPanel()">Scenarios ▾</button>`;
+  let h='';
+  if(!CTX.modules.rewards){
+    h=`<div style="padding:24px 16px"><div class="notif n-info" style="margin:0"><span class="ic">i</span>
+      <div class="nb"><div class="nt">Rewards is switched off</div><div class="ns">The section is absent, not disabled. Turn it on in Scenarios.</div></div></div></div>`;
+    el('nav').innerHTML=h; return;
+  }
+  NAV.forEach(sec=>{
+    const items=sec.items.filter(i=>!i.perm||can(i.perm));
+    if(!items.length) return;
+    h+=`<div class="navcat">${sec.g}<i>${sec.s}</i></div>`;
+    items.forEach(i=>{ const n=i.n?i.n():null;
+      h+=`<div class="navitem ${PAGE===i.k?'sel':''}" tabindex="0" onclick="go('${i.k}')" onkeydown="if(event.key==='Enter')go('${i.k}')">
+        <span>${i.t}</span>${i.gap?'<span class="gapbadge">gap</span>':''}${n?`<span class="cnt">${n}</span>`:''}</div>`; });
+  });
+  if(CTX.modules.flexi) h+=`<div class="navcat">Flexi</div><div class="navitem dis"><span>Plans &amp; pockets</span><span class="gapbadge">not this build</span></div>`;
+  el('nav').innerHTML=h;
+}
+function go(k){ PAGE=k; window.scrollTo(0,0); document.querySelector('.nav').classList.remove('open'); render(); }
+async function render(){ drawShell(); el('main').innerHTML=PAGES[PAGE]?PAGES[PAGE]():''; }
+function head(crumb,title,sub){ return `<div class="crumb">${crumb}</div><div class="phead"><h1 class="h-04">${title}</h1><p>${sub}</p></div>`; }
+function gapNote(endpoint,why){ return `<div class="notif n-gap"><span class="ic">◇</span><div class="nb">
+  <div class="nt">No endpoint for this yet</div>
+  <div class="ns">${why} Proposed: <span class="mono">${endpoint}</span> — running on mock data, registered in GAPS.md.</div></div></div>`; }
+function tag(t,c){ return `<span class="tag t-${c}">${t}</span>`; }
+function kindTag(k){ return {money:tag('money','blue'),points:tag('points','teal'),symbolic:tag('symbolic','purple')}[k]; }
+
+function scenPanel(){
+  const rows=[['rewardsOff','Rewards module off','the whole section disappears from the rail'],
+   ['syncFailed','People sync failing','a loud banner outranks every number'],
+   ['forceBudgetExhausted','Budgets exhausted','422 on grant, on final approval, on a won nomination'],
+   ['forceStageConflict','Someone already decided','409 stage_conflict on approve'],
+   ['forceServerError','Server error','500 with a copyable ref on every call'],
+   ['rateLimited','Rate limited','429 with Retry-After'],
+   ['readOnlyUser','Read-only user','hr.config.read only — no give, no setup']];
+  openModal(`<div class="mh"><div class="label-01">Prototype</div><h2 class="h-03">Scenarios</h2>
+   <p class="helper" style="margin:8px 0 0">Force the failure paths. Everything below is a real error code from the API reference.</p></div>
+   <div class="mb"><div class="slist">${rows.map(r=>`<label class="slitem clk" style="align-items:center">
+     <input type="checkbox" ${SCEN[r[0]]?'checked':''} onchange="SCEN['${r[0]}']=this.checked;boot()" style="width:auto;height:auto">
+     <div style="flex:1"><div class="h-01">${r[1]}</div><div class="helper">${r[2]}</div></div></label>`).join('')}</div></div>
+   <div class="mf"><button class="btn sec" onclick="closeModal()">Close</button></div>`);
+}
+
+/* ================= pages ================= */
+const PAGES={
+
+overview(){
+  const kids=DB.budgets.filter(b=>b.amount!=null);
+  const alloc=kids.reduce((a,b)=>a+b.amount,0), spent=kids.reduce((a,b)=>a+b.spent,0);
+  const pct=Math.round(DB.recognisedFY/DB.eligible*100);
+  const nullBand=DB.employees.filter(e=>!e.band_id).length;
+  const hotBudgets=kids.filter(b=>b.spent/b.amount>0.9);
+  const stuck=DB.approvals.filter(a=>{const s=a.steps.find(x=>x.status==='pending');
+    return s&&s.approver_role==='chief_of_staff';});
+  const acts=[];
+  if(DB.approvals.length) acts.push([DB.approvals.length,'Approvals waiting',`oldest has sat ${Math.max(...DB.approvals.map(a=>a.ageDays))} days`,'approvals']);
+  if(DB.importBatch.errors.length) acts.push([DB.importBatch.errors.length,'Rows the last import could not place','fix the file and re-run','people']);
+  if(nullBand) acts.push([nullBand,'People with no level','every band-scoped rule skips them','people']);
+  if(hotBudgets.length) acts.push([hotBudgets.length,'Budgets over 90% used','and 48% of the quarter has gone','budgets']);
+  if(stuck.length) acts.push([stuck.length,'Approvals with no one to sign','the role resolves to nobody','approvals']);
+
+  return head('Work','Overview','Nothing is configured here. It shows what needs a decision, then sends you somewhere else.')
+  + (SCEN.syncFailed ? `<div class="notif n-err"><span class="ic">!</span><div class="nb">
+      <div class="nt">People data has not synced since 21 Aug, 02:00</div>
+      <div class="ns">Adapter timeout after 30s. New joiners are missing, so every number below is quietly wrong.</div>
+      <div style="margin-top:12px"><button class="btn ghost sm" onclick="go('connections')">Open Connections</button></div></div></div>`:'')
+  + `<div class="grid g4" style="margin-bottom:32px">
+      <div class="tile"><div class="label-01">Coverage this year <span class="gapbadge">gap</span></div><div class="big">${pct}%</div>
+        <div class="helper">${DB.recognisedFY.toLocaleString('en-IN')} of ${DB.eligible.toLocaleString('en-IN')} eligible</div></div>
+      <div class="tile"><div class="label-01">Budget used</div><div class="big">${Math.round(spent/alloc*100)}%</div>
+        <div class="helper">${fmtShort(spent)} of ${fmtShort(alloc)} · Q3</div></div>
+      <div class="tile"><div class="label-01">Awaiting sign-off</div><div class="big">${DB.approvals.length}</div>
+        <div class="helper">from /approvals/inbox</div></div>
+      <div class="tile"><div class="label-01">People with no level</div><div class="big" style="color:${nullBand?'var(--red-60)':'inherit'}">${nullBand}</div>
+        <div class="helper">grade string matched no band</div></div></div>`
+  + `<div class="sect"><h2 class="h-03">Needs a decision</h2><div class="sub">Sorted by how long it has waited. When this is empty, close the tab.</div>
+     ${acts.length?`<div class="slist">${acts.map(a=>`<div class="slitem clk" onclick="go('${a[3]}')">
+      <div class="mono" style="font-size:28px;line-height:32px;min-width:56px;color:var(--blue-60)">${a[0]}</div>
+      <div style="flex:1"><div class="h-01">${a[1]}</div><div class="helper">${a[2]}</div></div>
+      <div style="color:var(--blue-60)">→</div></div>`).join('')}</div>`
+     :`<div class="empty"><h3>Nothing is waiting</h3><p>The thing worth a look instead is Engineering — 94% of its budget is gone and 48% of the quarter is.</p>
+       <button class="btn ter" onclick="go('budgets')">Open Budgets<span>→</span></button></div>`}</div>`
+  + `<div class="sect"><h2 class="h-03">Coverage</h2><div class="sub">Distinct people recognised over everyone eligible. One square is ten people.</div>
+     ${gapNote('GET /api/reports/coverage','Nothing in the API computes this, and there is no frozen headcount snapshot to divide by.')}
+     <div class="tile"><div class="cov">${Array.from({length:418},(_,i)=>`<i class="${i<Math.round(DB.recognisedFY/10)?'on':''}"></i>`).join('')}</div>
+     <div class="helper" style="margin-top:12px">${(DB.eligible-DB.recognisedFY).toLocaleString('en-IN')} people have had nothing this year. Target is ${DB.coverageTarget}%.</div></div></div>`
+  + `<div class="sect"><h2 class="h-03">Latest awards</h2>
+     <table><thead><tr><th>Award</th><th>Recipient</th><th>Given by</th><th>Value</th><th>Status</th></tr></thead><tbody>
+     ${DB.grants.slice(0,6).map(g=>{const t=AT(g.award_type_id),r=EMP(g.recipient_employee_id);
+      return `<tr><td>${t.label}</td><td>${r?r.name:'—'}</td><td>${EMP(g.granted_by)?.name||'HR'}</td>
+      <td class="mono">${g.amount!=null?fmt(g.amount):'—'}</td>
+      <td>${g.status==='issued'?tag('issued','green'):g.status==='pending_approval'?tag('pending approval','warm'):tag('rejected','red')}</td></tr>`}).join('')}
+     </tbody></table></div>`;
+},
+
+approvals(){
+  const q=[...DB.approvals].sort((a,b)=>b.ageDays-a.ageDays);
+  if(!q.length) return head('Work','Approvals','One at a time, oldest first.')
+   +`<div class="empty"><h3>Queue clear</h3><p>Nothing has waited since you last looked. Coverage is the thing worth checking instead.</p>
+     <button class="btn ter" onclick="go('reports')">Open Reports<span>→</span></button></div>`;
+  const i=Math.min(SEL.appr||0,q.length-1), a=q[i];
+  const g=DB.grants.find(x=>x.id===a.subject_id);
+  const t=g?AT(g.award_type_id):AT('AWD-SPOT');
+  const req=EMP(a.requested_by);
+  const step=a.steps.find(s=>s.status==='pending');
+  const chain=managerChain(a.requested_by);
+  const resolved = step.approver_employee_id ? EMP(step.approver_employee_id)
+    : chain.chain.find(m=>bandOf(m)&&bandOf(m).rank>=40);
+  const bud=g&&g.budget_id?BUD(g.budget_id):null;
+  return head('Work','Approvals','Everything you need to decide is on the card. The chain is not configured here — it walks the reporting line.')
+  + `<div class="prog">${q.map((x,k)=>`<div class="pstep ${k<i?'done':k===i?'now':''}"><span class="circ">${k<i?'✓':''}</span>
+     <span class="pl">${x.id}</span></div>`).join('')}</div>`
+  + `<div class="tile" style="padding:24px">
+      <div style="display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap">
+        <div style="flex:1;min-width:260px"><div class="label-01">${a.id} · requested ${a.ageDays} days ago</div>
+        <h2 class="h-03" style="margin:8px 0">${esc(a.summary)}</h2>
+        <div class="helper">Raised by ${req?req.name:a.requested_by} · subject ${a.subject_id}</div></div>
+        <div style="text-align:right"><div class="label-01">Value</div>
+        <div class="mono" style="font-size:32px;line-height:40px">${t.value_kind==='money'?fmt(t.value_amount):t.value_kind==='points'?t.points+' pts':'—'}</div>
+        <div>${kindTag(t.value_kind)}</div></div></div>
+      ${g?`<p class="body-02" style="border-left:3px solid var(--blue-60);padding-left:16px;margin:24px 0">${esc(g.citation)}
+       ${g.citation.length<60?'<br><span class="tag t-warm" style="margin-top:8px">thin — '+g.citation.length+' characters</span>':''}</p>`:''}
+      <div class="grid g4" style="margin:24px 0;background:var(--border-subtle)">
+        <div class="tile"><div class="label-01">Award type</div><div style="margin-top:8px">${t.label}</div></div>
+        <div class="tile"><div class="label-01">Budget after</div><div class="mono" style="margin-top:8px;color:${bud&&remaining(bud)<paise(50000)?'var(--red-60)':'inherit'}">${bud?(bud.amount==null?awardsRemaining(bud)+' awards':fmt(remaining(bud))):'—'}</div></div>
+        <div class="tile"><div class="label-01">Step ${a.current_step} of ${a.steps.length}</div><div style="margin-top:8px">${step.approver_role||'named person'}</div></div>
+        <div class="tile"><div class="label-01">Resolves to</div><div style="margin-top:8px">${resolved?resolved.name:'<span style="color:var(--red-60)">nobody</span>'}</div></div>
+      </div>
+      ${!resolved?`<div class="notif n-err"><span class="ic">!</span><div class="nb"><div class="nt">Nobody holds this role in the reporting line</div>
+        <div class="ns">The walk from ${req?req.name:'the requester'} up <span class="mono">manager_employee_id</span> found no one matching <span class="mono">${step.approver_role}</span>. This request is stuck and will sit here silently until the chain is fixed.</div></div></div>`:''}
+      ${a.steps.filter(s=>s.status==='approved').map(s=>`<div class="notif n-ok" style="margin:8px 0"><span class="ic">✓</span><div class="nb">
+        <div class="nt">Step ${s.step} approved by ${EMP(s.acted_by)?.name||s.acted_by}</div><div class="ns">${esc(s.note||'')}</div></div></div>`).join('')}
+      <div id="apr-err"></div>
+      <div class="btnset" style="margin-top:24px">
+        <button class="btn pri" onclick="doApprove('${a.id}')" ${!resolved?'disabled':''}>Approve<span>A</span></button>
+        <button class="btn danger" onclick="askReject('${a.id}')">Reject<span>R</span></button>
+        <button class="btn sec" onclick="SEL.appr=${(i+1)%q.length};render()">Skip<span>→</span></button>
+      </div></div>`
+  + `<div class="sect"><h2 class="h-03">The rest of the queue</h2>
+     <table><thead><tr><th>Request</th><th>Summary</th><th>Waiting</th><th>Step</th></tr></thead><tbody>
+     ${q.map((x,k)=>`<tr class="${k===i?'sel':''}" onclick="SEL.appr=${k};render()" style="cursor:pointer">
+      <td class="mono">${x.id}</td><td>${esc(x.summary)}</td>
+      <td class="mono">${x.ageDays}d</td><td>${x.current_step} of ${x.steps.length}</td></tr>`).join('')}
+     </tbody></table></div>`;
+},
+
+give(){
+  const tabs=[['one','One person'],['many','Many people'],['soon','Scheduled']];
+  const tb=TAB.give||'one';
+  let body='';
+  if(tb==='one'){
+    const tid=SEL.gt||'AWD-SPOT', t=AT(tid);
+    const rid=SEL.gr||'EMP-5199', r=EMP(rid);
+    const rule=DB.rules.find(x=>x.award_type_id===tid);
+    const bud=DB.budgets.filter(b=>b.period_key==='2026-Q3')
+      .sort((a,b)=>['manager','department','client'].indexOf(a.scope)-['manager','department','client'].indexOf(b.scope))
+      .find(b=>t.value_kind!=='money'?true:(b.amount==null?awardsRemaining(b)>0:remaining(b)>=(t.value_amount||0)));
+    const cand=DB.employees.filter(e=>e.status==='active');
+    body=`<div class="row" style="align-items:flex-start">
+    <div class="col" style="max-width:520px">
+      <label class="f"><span class="label-01">Award type</span>
+        <select onchange="SEL.gt=this.value;render()">${DB.awardTypes.filter(a=>!a.requires_nomination).map(a=>
+          `<option value="${a.id}" ${a.id===tid?'selected':''}>${a.label} — ${a.value_kind}${a.value_kind==='money'&&a.value_amount?' '+fmt(a.value_amount):''}</option>`).join('')}</select>
+        <div class="helper" style="margin-top:4px">Nomination-only types are not listed — they issue through Nominations.</div></label>
+      <label class="f"><span class="label-01">Who receives it</span>
+        <select onchange="SEL.gr=this.value;render()">${cand.map(e=>{const b=bandOf(e);
+          return `<option value="${e.id}" ${e.id===rid?'selected':''}>${e.name} — ${b?b.code:'no level'} · ${DEPT(e.department_id)?.name}</option>`}).join('')}</select></label>
+      <label class="f"><span class="label-01">Why — printed on the certificate as {{citation}}</span>
+        <textarea id="cit" placeholder="What did they do, and what difference did it make?"></textarea>
+        <div class="helper" style="margin-top:4px">Required. “Great job” is what a rejected award looks like.</div></label>
+      <div id="give-err"></div>
+      <div class="btnset"><button class="btn pri" onclick="doGrant('${tid}','${rid}')">
+        ${t.value_kind==='money'? (rule&&rule.requires_approval?'Send for approval':'Give '+fmt(t.value_amount)) : 'Give it'}<span>→</span></button></div>
+    </div>
+    <div class="col" style="max-width:420px">
+      <div class="tile"><div class="label-01">Before you submit</div>
+       <table style="background:none;margin-top:12px"><tbody>
+        <tr><td style="padding-left:0">Kind</td><td style="text-align:right;padding-right:0">${kindTag(t.value_kind)}</td></tr>
+        <tr><td style="padding-left:0">Value</td><td class="mono" style="text-align:right;padding-right:0">${t.value_kind==='money'?(t.value_amount?fmt(t.value_amount):'<span style="color:var(--red-60)">not set</span>'):t.value_kind==='points'?t.points+' pts':'no money'}</td></tr>
+        <tr><td style="padding-left:0">Budget resolved</td><td style="text-align:right;padding-right:0">${t.value_kind==='money'?(bud?bud.id:'<span style="color:var(--red-60)">none with headroom</span>'):'not needed'}</td></tr>
+        <tr><td style="padding-left:0">Their level</td><td style="text-align:right;padding-right:0">${bandOf(r)?bandOf(r).code:'<span style="color:var(--red-60)">none</span>'}</td></tr>
+        <tr><td style="padding-left:0">What happens</td><td style="text-align:right;padding-right:0">${rule?(rule.requires_approval?'Goes to '+rule.approver_role:'Issues immediately'):'<span style="color:var(--red-60)">no rule</span>'}</td></tr>
+       </tbody></table></div>
+      ${t.value_kind==='money'&&t.value_amount&&bud&&bud.amount!=null?`
+      <div class="tile" style="margin-top:1px"><div class="label-01">${bud.id} headroom</div>
+        <div class="meter" style="margin-top:12px"><i style="width:${bud.spent/bud.amount*100}%;background:var(--blue-60)"></i>
+        <i style="width:${t.value_amount/bud.amount*100}%;background:var(--blue-40)"></i></div>
+        <div class="mk"><span><i class="sw" style="background:var(--blue-60)"></i>spent ${fmtShort(bud.spent)}</span>
+        <span><i class="sw" style="background:var(--blue-40)"></i>this award</span>
+        <span style="margin-left:auto">${fmtShort(remaining(bud)-t.value_amount)} left after</span></div></div>`:''}
+      <div class="notif n-info" style="margin-top:16px"><span class="ic">i</span><div class="nb">
+       <div class="nt">The value is fixed on the award type</div>
+       <div class="ns">The API stores one <span class="mono">value_amount</span> per type — there is no range, no per-level override and no giver-chooses. Changing it is an edit to the type, and applies to future awards only.</div></div></div>
+      ${!bandOf(r)?`<div class="notif n-warn"><span class="ic">!</span><div class="nb"><div class="nt">${r.name} has no level</div>
+       <div class="ns">Their grade string is “${r.grade}” and it matched no band. Any rule with a level ceiling will refuse this.</div>
+       <div style="margin-top:12px"><button class="btn ghost sm" onclick="go('org')">Fix the ladder</button></div></div></div>`:''}
+    </div></div>`;
+  }
+  if(tb==='many') body=gapNote('POST /api/rewards/grants/bulk','Only <span class="mono">employees/import</span> is bulk today. Mirror its shape: 202, a batch id, per-row errors.')
+    +`<div class="tile"><div class="label-01">Paste rows</div>
+     <textarea style="margin-top:12px;font-family:'IBM Plex Mono';font-size:12px">EMP-5199, SPOT, Rebuilt the deploy pipeline over the quarter
+EMP-6135, SPOT, Ran the Pune audit single-handed
+EMP-6120, SPOT, Great job
+EMP-9999, SPOT, Unknown person</textarea>
+     <div class="btnset" style="margin-top:16px"><button class="btn pri" onclick="toast('Checked against the roster','2 rows would go · 2 held back. One bad row never blocks the rest.')">Check against the roster<span>→</span></button></div></div>`;
+  if(tb==='soon') body=gapNote('GET /api/rewards/schedules','No calendar, festival dates, blackout dates or anniversary runs exist. This is the highest-volume path in year one and it has no giver, no note and no approver.')
+    +`<table><thead><tr><th>Send</th><th>Who</th><th>Goes</th><th></th></tr></thead><tbody>
+      <tr><td>Work anniversaries<div class="helper">automatic · no giver, no citation</div></td><td>2 people</td><td>tomorrow, 09:00</td><td><button class="btn ghost sm" onclick="toast('2 rows','Kavya Iyer hits 5 years; Sameer Joshi hits 2.')">Check rows</button></td></tr>
+      <tr><td>Diwali — West<div class="helper">symbolic card</div></td><td>1,204 people</td><td>in 34 days</td><td><button class="btn ghost sm" onclick="toast('Preview','Rendered with a real roster name, never placeholder text.')">Preview</button></td></tr>
+      <tr><td>Diwali — South<div class="helper">different date by region</div></td><td>892 people</td><td>in 36 days</td><td><button class="btn ghost sm" onclick="toast('Per location','Pongal is not Diwali. Dates are per location, not per client.')">Preview</button></td></tr>
+     </tbody></table>`;
+  return head('Work','Give an award','HR gives on someone’s behalf. Managers give in the employee app, never here.')
+   +`<div class="tabs">${tabs.map(t=>`<button class="${tb===t[0]?'on':''}" onclick="TAB.give='${t[0]}';render()">${t[1]}${t[0]!=='one'?' <span class="gapbadge">gap</span>':''}</button>`).join('')}</div>${body}`;
+},
+
+nominations(){
+  const open=DB.nominations.filter(n=>n.outcome!=='rejected');
+  const byDept={};
+  open.forEach(n=>{const d=DEPT(EMP(n.nominee_employee_id).department_id); byDept[d.name]=(byDept[d.name]||0)+1;});
+  return head('Work','Nominations','Employee of the month · 2026-08. Deciding “won” issues the award and renders the certificate in one call.')
+  +`<div class="grid g4" style="margin-bottom:24px">${Object.entries(byDept).map(([d,c])=>
+     `<div class="tile"><div class="label-01">${d}</div><div class="big" style="color:${c<2?'var(--red-60)':'inherit'}">${c}</div>
+      <div class="helper">${c<2?'thin — nudge before it closes':'entries in'}</div></div>`).join('')}</div>`
+  +`<div class="slist">${DB.nominations.map(n=>{const nom=EMP(n.nominee_employee_id),by=EMP(n.nominated_by);
+     const jury = n.nominated_by==='EMP-9001';
+     return `<div class="slitem">
+      <div style="flex:1"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="h-01">${nom.name}</span>
+        ${n.outcome==='won'?tag('won','green'):n.outcome==='shortlisted'?tag('shortlisted','blue'):n.outcome==='rejected'?tag('not selected','gray'):tag('open','warm')}
+        <span class="helper mono">${n.id}</span></div>
+       <div class="helper" style="margin-top:2px">${DEPT(nom.department_id).name} · put forward by ${by.name}</div>
+       <p style="margin:8px 0 0">${esc(n.justification)}</p>
+       ${jury?`<div class="notif n-warn" style="margin:12px 0 0"><span class="ic">!</span><div class="nb"><div class="nt">${by.name} sits on the jury</div>
+         <div class="ns">Their vote is excluded on this entry. Nobody votes on someone they nominated.</div></div></div>`:''}
+       ${n.grant_id?`<div class="helper mono" style="margin-top:8px">→ ${n.grant_id} · ${n.certificate_id}</div>`:''}</div>
+      <div class="btnrow" style="flex-direction:column;align-items:stretch;min-width:150px">
+       ${n.outcome==='won'||n.outcome==='rejected'?'':`
+       <button class="btn sm pri" onclick="doDecide('${n.id}','won')">Award it<span>→</span></button>
+       <button class="btn sm ter" onclick="doDecide('${n.id}','shortlisted')">Shortlist<span></span></button>
+       <button class="btn sm ghost" onclick="doDecide('${n.id}','rejected')">Not selected<span></span></button>`}</div></div>`}).join('')}</div>`
+  +`<div id="nom-err"></div>
+    <div class="notif n-info" style="margin-top:24px"><span class="ic">i</span><div class="nb">
+    <div class="nt">If no budget can fund a win, the decision is not recorded</div>
+    <div class="ns">The API returns <span class="mono">422 budget_exhausted</span> and leaves the nomination open. Turn on “Budgets exhausted” in Scenarios and try.</div></div></div>`;
+},
+
+programmes(){
+  return head('Programme','Programmes','The recognition window and the points economics. Award types hang off this.')
+  +`<div class="slist">${DB.programmes.map(p=>`<div class="slitem">
+    <div style="flex:1"><div class="h-01">${p.name} <span class="helper mono">${p.id}</span></div>
+    <div class="helper" style="margin-top:4px">${p.period} · ${p.effective_from} to ${p.effective_to}</div></div>
+    <div style="text-align:right"><div class="label-01">Points rate</div>
+    <div class="mono" style="font-size:20px">${fmt(p.points_rate)}</div><div class="helper">per point</div></div></div>`).join('')}</div>
+   <div class="notif n-info"><span class="ic">i</span><div class="nb"><div class="nt">One rate for the whole programme</div>
+    <div class="ns"><span class="mono">points_rate</span> lives on the programme, not the award type — so a point cannot be worth different amounts in different awards. An overlapping active window is <span class="mono">409 already_exists</span>.</div></div></div>
+   <div class="btnrow" style="margin-top:24px"><button class="btn ter" onclick="toast('Not in this build','Creating a programme is POST /api/rewards/programmes.')">Create a programme<span>+</span></button></div>`;
+},
+
+awardtypes(){
+  const sel=SEL.at||'AWD-SPOT', t=AT(sel);
+  const rules=DB.rules.filter(r=>r.award_type_id===sel);
+  return head('Programme','Award types','What an award <i>is</i>. Value, who may give it and whether it needs a nomination all live here.')
+  +`<div class="row" style="align-items:flex-start">
+   <div class="col" style="max-width:340px"><div class="slist">${DB.awardTypes.map(a=>`
+     <div class="slitem clk ${a.id===sel?'sel':''}" onclick="SEL.at='${a.id}';render()">
+      <div style="flex:1"><div class="h-01">${a.label}</div>
+       <div class="helper mono" style="margin-top:2px">${a.code} · ${a.grants} granted</div>
+       <div style="margin-top:8px;display:flex;gap:4px;flex-wrap:wrap">${kindTag(a.value_kind)}
+        ${a.requires_nomination?tag('nomination','magenta'):''}
+        ${a.value_kind==='money'&&a.value_amount==null?tag('no value set','red'):''}</div></div></div>`).join('')}</div></div>
+   <div class="col"><div class="tile" style="padding:24px">
+     <div class="label-01">${t.id}</div><h2 class="h-03" style="margin:8px 0 16px">${t.label}</h2>
+     <div class="grid g3" style="background:var(--border-subtle);margin-bottom:24px">
+      <div class="tile"><div class="label-01">Kind</div><div style="margin-top:8px">${kindTag(t.value_kind)}</div></div>
+      <div class="tile"><div class="label-01">Worth</div><div class="mono" style="margin-top:8px">${t.value_kind==='money'?(t.value_amount?fmt(t.value_amount):'—'):t.value_kind==='points'?t.points+' pts':'nothing'}</div></div>
+      <div class="tile"><div class="label-01">Certificate</div><div style="margin-top:8px">${t.certificate_template_id||'none'}</div></div></div>
+     ${t.grants>0?`<div class="notif n-warn"><span class="ic">!</span><div class="nb">
+       <div class="nt">${t.grants.toLocaleString('en-IN')} awards already reference this type</div>
+       <div class="ns"><span class="mono">code</span> and <span class="mono">value_kind</span> are locked. Changing either is <span class="mono">409 stage_conflict</span> — retire it and create a new one. A new <span class="mono">value_amount</span> applies to future awards only.</div></div></div>`:''}
+     ${t.value_kind==='money'&&t.value_amount==null?`<div class="notif n-err"><span class="ic">!</span><div class="nb">
+       <div class="nt">This type cannot be given</div><div class="ns">A money award with no <span class="mono">value_amount</span> is <span class="mono">400 validation_failed</span> at grant time. Set a value or change the kind.</div></div></div>`:''}
+     <div class="label-01" style="margin:24px 0 8px">Who may give it</div>
+     ${rules.length?`<table><thead><tr><th>Rule</th><th>Giver</th><th>Reaches</th><th>Cap</th><th>Sign-off</th></tr></thead><tbody>
+      ${rules.map(r=>`<tr><td class="mono">${r.id}</td><td>${r.grantor_role}${r.grantor_min_band_id?' ≥ '+BAND(r.grantor_min_band_id).code:''}</td>
+       <td>${r.recipient_scope.replace('_',' ')}${r.recipient_max_band_id?' ≤ '+BAND(r.recipient_max_band_id).code:''}</td>
+       <td>${r.max_per_period?r.max_per_period+' / period':'—'}</td>
+       <td>${r.requires_approval?tag(r.approver_role,'blue'):tag('none','gray')}</td></tr>`).join('')}</tbody></table>`
+      :`<div class="notif n-err"><span class="ic">!</span><div class="nb"><div class="nt">No rule authorises this type</div>
+        <div class="ns">Every grant is <span class="mono">403 permission_denied</span> until a rule exists.</div></div></div>`}
+     <div class="btnset" style="margin-top:24px">
+      <button class="btn pri" onclick="tryEditKind('${t.id}','symbolic')">Change kind to symbolic<span>→</span></button>
+      <button class="btn ter" onclick="go('rules')">Open Granting rules<span>→</span></button></div>
+   </div></div></div>`;
+},
+
+budgets(){
+  const money=DB.budgets.filter(b=>b.amount!=null), cnt=DB.budgets.filter(b=>b.amount==null);
+  const alloc=money.reduce((a,b)=>a+b.amount,0), spent=money.reduce((a,b)=>a+b.spent,0);
+  return head('Programme','Budgets','Three scopes: client, department, manager. A pot may cap money, a count of awards, or both — but never neither.')
+  +`<div class="tile" style="margin-bottom:1px"><div class="label-01">Q3 2026 · all money pots</div>
+    <div class="meter" style="margin-top:16px;height:16px"><i style="width:${spent/alloc*100}%;background:var(--blue-60)"></i></div>
+    <div class="mk"><span><i class="sw" style="background:var(--blue-60)"></i>Spent ${fmt(spent)}</span>
+     <span><i class="sw" style="background:var(--g-20)"></i>Remaining ${fmt(alloc-spent)}</span>
+     <span style="margin-left:auto">Allocated ${fmt(alloc)}</span></div></div>`
+  +`<div class="sect"><h2 class="h-03">Money pots</h2>
+    <table><thead><tr><th>Pot</th><th>Scope</th><th>Owner</th><th>Headroom</th><th>Used</th></tr></thead><tbody>
+    ${money.map(b=>{const own=EMP(b.owner_employee_id),pc=Math.round(b.spent/b.amount*100);
+     return `<tr><td class="mono">${b.id}</td>
+      <td>${b.scope}${b.scope_id?' · '+(DEPT(b.scope_id)?.name||EMP(b.scope_id)?.name):''}</td>
+      <td>${own?own.name:'—'} ${own&&own.status==='exited'?tag('exited','red'):''}</td>
+      <td><div class="meter" style="width:120px"><i style="width:${pc}%;background:${pc>90?'var(--red-60)':'var(--blue-60)'}"></i></div>
+       <div class="helper mono" style="margin-top:4px">${fmtShort(remaining(b))} left</div></td>
+      <td class="mono">${pc}%</td></tr>`}).join('')}
+    </tbody></table></div>`
+  +`<div class="sect"><h2 class="h-03">Count pots</h2><div class="sub">“Twelve spot awards a quarter” is a budget, not a footnote. These have no rupee cap at all.</div>
+    ${cnt.map(b=>`<div class="tile"><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+     <div style="flex:1"><div class="h-01">${EMP(b.scope_id)?.name} <span class="helper mono">${b.id}</span></div>
+      <div class="helper">manager scope · ${b.period_key}</div></div>
+     <div class="mono" style="font-size:28px">${b.awards_used} / ${b.award_count}</div></div>
+     <div class="meter" style="margin-top:12px"><i style="width:${b.awards_used/b.award_count*100}%;background:${awardsRemaining(b)<=1?'var(--red-60)':'var(--blue-60)'}"></i></div>
+     <div class="helper" style="margin-top:8px">${awardsRemaining(b)} award${awardsRemaining(b)===1?'':'s'} left this quarter. No money cap — showing ₹0 here would be wrong.</div></div>`).join('')}</div>`
+  +`<div class="notif n-warn" style="margin-top:24px"><span class="ic">!</span><div class="nb">
+    <div class="nt">BDG-SLS-Q3 has an owner who has left</div>
+    <div class="ns">Priya Nair is <span class="mono">exited</span>, so nobody receives the low-balance signal for Sales.</div></div></div>`
+  +`<div class="sect"><h2 class="h-03">Lapsed <span class="gapbadge">gap</span></h2>
+    ${gapNote('GET /api/reports/lapsed','Money given but never received. <span class="mono">wallet-summary</span> reports lapsed for Flexi only — rewards has no balance object to lapse from.')}</div>`;
+},
+
+rules(){
+  const gr=SEL.chg||'EMP-4410', rc=SEL.chr||'EMP-8821';
+  const chain=managerChain(gr);
+  return head('Programme','Granting rules','Who may give what, to whom, and whether it needs a signature. The server evaluates these on every award.')
+  +`<table><thead><tr><th>Rule</th><th>Giver</th><th>Award</th><th>Reaches</th><th>Cap</th><th>Sign-off</th></tr></thead><tbody>
+    ${DB.rules.map(r=>`<tr><td class="mono">${r.id}</td>
+     <td>${r.grantor_role}${r.grantor_min_band_id?' ≥ '+BAND(r.grantor_min_band_id).code:''}</td>
+     <td>${AT(r.award_type_id).label}</td>
+     <td>${r.recipient_scope.replace('_',' ')}${r.recipient_max_band_id?' ≤ '+BAND(r.recipient_max_band_id).code:''}</td>
+     <td>${r.max_per_period?r.max_per_period+' / period':'—'}</td>
+     <td>${r.requires_approval?tag(r.approver_role,'blue'):tag('none','gray')}</td></tr>`).join('')}
+    </tbody></table>`
+  +`<div class="sect"><h2 class="h-03">Where an approval will land</h2>
+    <div class="sub">There is no chain to configure. The API walks <span class="mono">manager_employee_id</span> upward from the giver until it finds someone matching the role. Test it against two real people.</div>
+    <div class="tile">
+     <div class="row"><label class="f col"><span class="label-01">Giver</span>
+      <select onchange="SEL.chg=this.value;render()">${DB.employees.map(e=>`<option value="${e.id}" ${e.id===gr?'selected':''}>${e.name}</option>`).join('')}</select></label>
+      <label class="f col"><span class="label-01">Recipient</span>
+      <select onchange="SEL.chr=this.value;render()">${DB.employees.map(e=>`<option value="${e.id}" ${e.id===rc?'selected':''}>${e.name}</option>`).join('')}</select></label></div>
+     <div class="prog" style="margin:8px 0 0">
+      <div class="pstep done"><span class="circ">✓</span><span class="pl">${EMP(gr).name}<br><span class="helper">gives</span></span></div>
+      ${chain.chain.map((m,i)=>{const b=bandOf(m);
+       return `<div class="pstep ${i===0?'now':''}"><span class="circ">${i+1}</span><span class="pl">${m.name}<br>
+        <span class="helper">${b?b.code+' · rank '+b.rank:'no level'}</span></span></div>`}).join('')}
+      ${!chain.chain.length?`<div class="pstep"><span class="circ">!</span><span class="pl" style="color:var(--red-60)">nobody above</span></div>`:''}
+     </div>
+     ${chain.cycle?`<div class="notif n-err"><span class="ic">!</span><div class="nb"><div class="nt">The reporting line loops</div>
+      <div class="ns">${EMP(gr).name} and their manager report to each other. The walk stops and logs it rather than looping — but no approver is ever found, so anything they submit sits forever.</div></div></div>`:''}
+     ${!chain.chain.length&&!chain.cycle?`<div class="notif n-warn"><span class="ic">!</span><div class="nb"><div class="nt">No manager above this person</div>
+      <div class="ns">Any rule requiring sign-off will produce a stuck request.</div></div></div>`:''}
+    </div></div>`;
+},
+
+people(){
+  const q=(SEL.pq||'').toLowerCase();
+  const flt=SEL.pf||'all';
+  let list=DB.employees.filter(e=>!q||e.name.toLowerCase().includes(q)||e.hrms_employee_id.toLowerCase().includes(q));
+  if(flt==='noband') list=list.filter(e=>!e.band_id);
+  if(flt==='exited') list=list.filter(e=>e.status==='exited');
+  const sel=SEL.pe||list[0]?.id, p=EMP(sel);
+  const ch=p?managerChain(p.id):{chain:[],cycle:false};
+  const noBand=DB.employees.filter(e=>!e.band_id).length;
+  return head('Programme','People','Synced from the HRMS, never authored here. HR layers corrections on top; the HRMS stays the source of truth.')
+  +(noBand?`<div class="notif n-warn"><span class="ic">!</span><div class="nb"><div class="nt">${noBand} people have no level</div>
+    <div class="ns">Their grade strings matched no band, so <span class="mono">band</span> is null and every level-scoped rule skips them. Map the grade on the ladder or correct the person.</div>
+    <div class="btnrow" style="margin-top:12px"><button class="btn ghost sm" onclick="SEL.pf='noband';render()">Show them</button>
+    <button class="btn ghost sm" onclick="go('org')">Open the ladder</button></div></div></div>`:'')
+  +`<div class="btnrow" style="margin:24px 0 16px">
+    <input type="text" placeholder="Search name or HRMS id" value="${esc(SEL.pq||'')}" oninput="SEL.pq=this.value" onchange="render()" style="max-width:320px">
+    ${[['all','Everyone'],['noband','No level'],['exited','Left']].map(f=>`<button class="btn sm ${flt===f[0]?'sec':'ghost'}" onclick="SEL.pf='${f[0]}';render()">${f[1]}<span></span></button>`).join('')}
+    <button class="btn sm ter" style="margin-left:auto" onclick="importPanel()">Import roster<span>↑</span></button></div>`
+  +`<div class="row" style="align-items:flex-start">
+    <div class="col" style="max-width:380px"><div class="slist" style="max-height:520px;overflow:auto">
+     ${list.length?list.map(e=>{const b=bandOf(e);
+      return `<div class="slitem clk ${e.id===sel?'sel':''}" onclick="SEL.pe='${e.id}';render()">
+       <div style="flex:1"><div class="h-01">${e.name}</div>
+        <div class="helper mono">${e.hrms_employee_id} · ${DEPT(e.department_id)?.code}</div></div>
+       <div style="text-align:right">${b?tag(b.code,'gray'):tag('no level','red')}
+        ${e.status!=='active'?'<div style="margin-top:4px">'+tag(e.status.replace('_',' '),'warm')+'</div>':''}</div></div>`}).join('')
+      :`<div class="empty"><h3>Nobody matches</h3><p>Try a different search, or clear the filter.</p></div>`}</div></div>
+    <div class="col">${p?`<div class="tile" style="padding:24px">
+      <div class="label-01">${p.id}</div><h2 class="h-03" style="margin:8px 0">${p.name}</h2>
+      <div class="helper">${p.email}</div>
+      <div class="grid g3" style="background:var(--border-subtle);margin:20px 0">
+       <div class="tile"><div class="label-01">Grade, raw from HRMS</div><div class="mono" style="margin-top:8px">${p.grade}</div></div>
+       <div class="tile"><div class="label-01">Resolved level</div><div style="margin-top:8px">${bandOf(p)?bandOf(p).code+' · rank '+bandOf(p).rank:'<span style="color:var(--red-60)">none</span>'}</div></div>
+       <div class="tile"><div class="label-01">Status</div><div style="margin-top:8px">${p.status.replace('_',' ')}</div></div></div>
+      <div class="label-01" style="margin-bottom:8px">Reporting line</div>
+      ${ch.chain.length?`<div class="prog">${ch.chain.map((m,i)=>`<div class="pstep ${i===0?'now':''}"><span class="circ">${i+1}</span><span class="pl">${m.name}</span></div>`).join('')}</div>`
+        :`<div class="helper">No manager above this person.</div>`}
+      ${ch.cycle?`<div class="notif n-err"><span class="ic">!</span><div class="nb"><div class="nt">The chain loops here</div>
+       <div class="ns">The walk truncates rather than looping. Approvals raised by this person can never resolve.</div></div></div>`:''}
+      <div class="label-01" style="margin:24px 0 8px">Their awards</div>
+      ${DB.grants.filter(g=>g.recipient_employee_id===p.id).length?
+       `<table><tbody>${DB.grants.filter(g=>g.recipient_employee_id===p.id).map(g=>`<tr>
+        <td>${AT(g.award_type_id).label}</td><td class="mono">${g.amount!=null?fmt(g.amount):'—'}</td>
+        <td>${g.status==='issued'?tag('issued','green'):tag(g.status.replace('_',' '),'warm')}</td></tr>`).join('')}</tbody></table>`
+       :`<div class="helper">Nothing yet.</div>`}
+      <div class="notif n-gap" style="margin-top:24px"><span class="ic">◇</span><div class="nb">
+       <div class="nt">No balance to show</div>
+       <div class="ns">Awards debit a budget; nothing credits this person. <span class="mono">wallet-summary</span> is Flexi-only, so there is no expiry, no lapse and no “spend it” for rewards.</div></div></div>
+      <div class="btnrow" style="margin-top:16px"><button class="btn ter" onclick="SEL.gr='${p.id}';go('give')">Give an award<span>→</span></button>
+       <button class="btn ghost" onclick="toast('PATCH /api/employees/'+'${p.id}','Local override — fix a typo, map a level by hand, mark a leaver early. Identity fields are not writable.')">Correct this record<span></span></button></div>
+     </div>`:''}</div></div>`;
+},
+
+reports(){
+  const tabs=[['type','Awards by type'],['budget','Budget utilisation'],['coverage','Coverage'],['gaps','Recognition gaps'],['tax','Tax exposure'],['exports','Exports']];
+  const tb=TAB.rep||'type';
+  let body='';
+  if(tb==='type'){
+    body=`<table><thead><tr><th>Award type</th><th>Kind</th><th>Awards</th><th>Total value</th></tr></thead><tbody>
+     ${DB.awardTypes.filter(t=>t.grants).map(t=>`<tr><td>${t.label}</td><td>${kindTag(t.value_kind)}</td>
+      <td class="mono">${t.grants}</td><td class="mono">${t.value_kind==='money'&&t.value_amount?fmt(t.value_amount*t.grants):t.value_kind==='points'?(t.points*t.grants).toLocaleString('en-IN')+' pts':'—'}</td></tr>`).join('')}
+     </tbody></table>
+     <div class="notif n-info"><span class="ic">i</span><div class="nb"><div class="nt">This is real</div>
+      <div class="ns"><span class="mono">GET /api/reports/reward-summary</span> returns exactly this shape, plus <span class="mono">pending_approvals</span>.</div></div></div>`;
+  } else if(tb==='budget'){
+    body=`<table><thead><tr><th>Pot</th><th>Scope</th><th>Allocated</th><th>Spent</th><th>Utilisation</th></tr></thead><tbody>
+     ${DB.budgets.map(b=>`<tr><td class="mono">${b.id}</td><td>${b.scope}</td>
+      <td class="mono">${b.amount!=null?fmt(b.amount):b.award_count+' awards'}</td>
+      <td class="mono">${b.amount!=null?fmt(b.spent):b.awards_used+' used'}</td>
+      <td class="mono">${b.amount!=null?Math.round(b.spent/b.amount*100):Math.round(b.awards_used/b.award_count*100)}%</td></tr>`).join('')}
+     </tbody></table>`;
+  } else if(tb==='coverage'){
+    body=gapNote('GET /api/reports/coverage','Distinct recipients over a frozen monthly headcount. Neither the calculation nor the snapshot exists — and this is the only number that cannot be rebuilt later.')
+    +`<div class="tile"><div class="row"><div style="min-width:180px"><div class="label-01">This financial year</div>
+      <div class="fluid">${Math.round(DB.recognisedFY/DB.eligible*100)}%</div>
+      <div class="helper">${DB.recognisedFY.toLocaleString('en-IN')} of ${DB.eligible.toLocaleString('en-IN')}</div></div>
+      <div style="flex:1;min-width:280px"><div class="cov">${Array.from({length:418},(_,i)=>`<i class="${i<Math.round(DB.recognisedFY/10)?'on':''}"></i>`).join('')}</div></div></div></div>
+     <table style="margin-top:24px"><thead><tr><th>Split</th><th>Recognised</th><th>Eligible</th><th>Coverage</th></tr></thead><tbody>
+      <tr><td>Engineering</td><td class="mono">1,106</td><td class="mono">1,690</td><td class="mono">65%</td></tr>
+      <tr><td>Sales</td><td class="mono">918</td><td class="mono">1,402</td><td class="mono">65%</td></tr>
+      <tr><td>Operations</td><td class="mono">400</td><td class="mono">1,088</td><td class="mono" style="color:var(--red-60)">37%</td></tr>
+      <tr><td>People Ops</td><td class="mono">4</td><td class="mono">6</td><td class="helper">too few people to show a percentage</td></tr>
+     </tbody></table>`;
+  } else if(tb==='gaps'){
+    body=gapNote('GET /api/reports/recognition-gaps','Never-recognised and the manager scorecard. No endpoint counts distinct recipients per manager.')
+    +`<div class="grid g2" style="background:var(--border-subtle)">
+     ${['EMP-4410','EMP-6001','EMP-7001'].map(m=>{const mg=EMP(m),team=DB.employees.filter(e=>e.manager_employee_id===m);
+      const given=team.filter(e=>DB.grants.some(g=>g.recipient_employee_id===e.id&&g.status==='issued'));
+      return `<div class="tile"><div class="h-01">${mg.name}</div>
+       <div class="helper">${team.length} in the team · ${given.length} recognised</div>
+       <div class="meter" style="margin-top:12px"><i style="width:${team.length?given.length/team.length*100:0}%;background:${given.length?'var(--blue-60)':'var(--red-60)'}"></i></div>
+       ${!given.length?`<div style="margin-top:12px">${tag('has never given','red')}</div>`:''}</div>`}).join('')}</div>`;
+  } else if(tb==='tax'){
+    body=gapNote('GET /api/reports/tax-exposure','Nothing tax-related exists anywhere in the API — no counter on an employee, no taxable flag on a grant, and no perquisite export kind.')
+    +`<div class="empty"><h3>The tax layer is off</h3>
+      <p>Every strategy document assumes a ₹15,000 perquisite limit with a per-person counter. The backend has no field for it. Turn it on behind a flag once the contract exists.</p></div>`;
+  } else {
+    body=`<div class="tile"><div class="label-01">Start an export</div>
+     <div class="btnrow" style="margin-top:16px">${['reward_grants','approvals','enrolments','wallet_ledger'].map(k=>
+      `<button class="btn sm ter" onclick="toast('202 accepted','EXP-5590 queued. Poll GET /api/reports/exports/EXP-5590 until it is ready.')">${k}<span>↓</span></button>`).join('')}</div>
+     <div class="notif n-warn" style="margin-top:24px"><span class="ic">!</span><div class="nb">
+      <div class="nt">There is no payroll or perquisite export kind</div>
+      <div class="ns">The four kinds above are everything the API offers. A monthly taxable-value file for payroll would be a fifth.</div></div></div></div>`;
+  }
+  return head('Programme','Reports','Two of these tabs are real. Four are gaps, and they are the four HR is actually measured on.')
+   +`<div class="tabs">${tabs.map(t=>`<button class="${tb===t[0]?'on':''}" onclick="TAB.rep='${t[0]}';render()">${t[1]}${['coverage','gaps','tax'].includes(t[0])?' <span class="gapbadge">gap</span>':''}</button>`).join('')}</div>${body}`;
+},
+
+org(){
+  const tb=TAB.org||'dept';
+  let body='';
+  if(tb==='dept'){
+    const roots=DB.departments.filter(d=>!d.parent_id);
+    body=`<div style="background:var(--layer)">${roots.map(r=>`
+      <div class="tnode"><div style="flex:1"><span class="h-01">${r.name}</span> <span class="helper mono">${r.code}</span></div>
+       <div class="helper">${r.employee_count} people</div>
+       <button class="btn sm ghost" onclick="doDeleteDept('${r.id}')">Delete<span></span></button></div>
+      ${DB.departments.filter(c=>c.parent_id===r.id).map(c=>`
+       <div class="tnode lvl1"><div style="flex:1">${c.name} <span class="helper mono">${c.code}</span></div>
+        <div class="helper">${c.employee_count} people</div>
+        <button class="btn sm ghost" onclick="doDeleteDept('${c.id}')">Delete<span></span></button></div>`).join('')}`).join('')}</div>
+      <div id="dept-err"></div>
+      <div class="notif n-info"><span class="ic">i</span><div class="nb"><div class="nt">No cascade, no force flag</div>
+       <div class="ns">Delete only works on a department with no people and no children. Re-parenting moves the whole subtree — and any budget scoped to it moves too.</div></div></div>`;
+  } else {
+    const tight=DB.bands.filter((b,i)=>i>0&&b.rank-DB.bands[i-1].rank<5);
+    body=`<table><thead><tr><th>Rank</th><th>Code</th><th>Level</th><th>Rules that key on it</th></tr></thead><tbody>
+     ${DB.bands.map(b=>{const used=DB.rules.filter(r=>r.grantor_min_band_id===b.id||r.recipient_max_band_id===b.id).length;
+      return `<tr><td class="mono">${b.rank}</td><td class="mono">${b.code}</td><td>${b.label}</td>
+       <td>${used?used+' rule'+(used>1?'s':''):'<span class="helper">none</span>'}</td></tr>`}).join('')}
+     </tbody></table>
+     ${tight.length?`<div class="notif n-warn"><span class="ic">!</span><div class="nb">
+      <div class="nt">${tight.map(b=>b.code).join(', ')} sits too close to the level below</div>
+      <div class="ns">Leave gaps of ten so a level can be inserted later without renumbering the ladder.</div></div></div>`:''}
+     <div class="tile" style="margin-top:24px"><div class="label-01">Add a level</div>
+      <div class="row" style="margin-top:16px">
+       <label class="f col" style="min-width:120px"><span class="label-01">Code</span><input type="text" id="bc" value="M4"></label>
+       <label class="f col" style="min-width:160px"><span class="label-01">Name</span><input type="text" id="bl" value="Senior Director"></label>
+       <label class="f col" style="min-width:120px"><span class="label-01">Rank</span><input type="number" id="br" value="50"></label></div>
+      <div id="band-err"></div>
+      <div class="btnset"><button class="btn pri" onclick="doAddBand()">Add level<span>+</span></button></div>
+      <div class="helper" style="margin-top:12px">Rank 50 is already taken by M3 — that is <span class="mono">409 already_exists</span> with <span class="mono">details.conflict: "rank"</span>. Try it.</div></div>
+     <div class="notif n-info"><span class="ic">i</span><div class="nb"><div class="nt">Rank is load-bearing</div>
+      <div class="ns">“May reward at or below their own level” is an integer comparison on <span class="mono">rank</span>. Re-ranking silently re-scopes every rule. There is no delete — a retired level keeps its row because employees and history reference it.</div></div></div>`;
+  }
+  return head('Setup','Organisation','Departments and the level ladder. Both are HR-editable, and both change what every rule reaches.')
+   +`<div class="tabs">${[['dept','Departments'],['bands','Levels']].map(t=>`<button class="${tb===t[0]?'on':''}" onclick="TAB.org='${t[0]}';render()">${t[1]}</button>`).join('')}</div>${body}`;
+},
+
+certs(){
+  const sel=SEL.tpl||'TPL-SPOT', t=DB.templates.find(x=>x.id===sel);
+  const known=['recipient_name','award_label','citation','grantor_name','issued_on','client_logo','serial'];
+  const found=[...t.body_html.matchAll(/\{\{(\w+)\}\}/g)].map(m=>m[1]);
+  const bad=found.filter(f=>!known.includes(f));
+  return head('Setup','Certificates & branding','Templates are HTML with merge tokens. An issued certificate is frozen — it pins its version and its values.')
+  +`<div class="row" style="align-items:flex-start">
+   <div class="col" style="max-width:320px"><div class="slist">${DB.templates.map(x=>`
+     <div class="slitem clk ${x.id===sel?'sel':''}" onclick="SEL.tpl='${x.id}';render()">
+      <div style="flex:1"><div class="h-01">${x.name}</div>
+       <div class="helper mono">${x.id} · v${x.version}</div>
+       <div style="margin-top:6px">${x.client_id?tag('yours','blue'):tag('stock library','gray')}
+        ${x.active?'':tag('inactive','gray')}</div></div></div>`).join('')}</div></div>
+   <div class="col"><div class="tile" style="padding:24px">
+     <h2 class="h-03">${t.name}</h2>
+     <div class="helper" style="margin:8px 0 20px">${t.orientation} · ${t.page_size} · version ${t.version}</div>
+     ${!t.client_id?`<div class="notif n-info"><span class="ic">i</span><div class="nb"><div class="nt">Stock library template</div>
+      <div class="ns"><span class="mono">client_id: null</span> — every client sees it, nobody can edit it. Uploading an asset here is <span class="mono">403 permission_denied</span>.</div></div></div>`:''}
+     ${bad.length?`<div class="notif n-err"><span class="ic">!</span><div class="nb"><div class="nt">Unknown merge tokens</div>
+      <div class="ns">${bad.map(b=>'<span class="mono">{{'+b+'}}</span>').join(' · ')} would print literally on someone’s award. Saving this is <span class="mono">400 validation_failed</span> with <span class="mono">details.tokens</span>.</div></div></div>`:''}
+     <div class="label-01">Body</div>
+     <div class="mono" style="background:var(--g-10);padding:16px;margin-top:8px;font-size:12px;line-height:20px;white-space:pre-wrap">${esc(t.body_html)}</div>
+     <div class="label-01" style="margin:24px 0 8px">Available tokens</div>
+     <div style="display:flex;gap:4px;flex-wrap:wrap">${known.map(k=>tag('{{'+k+'}}','gray')).join('')}</div>
+     <div class="btnset" style="margin-top:24px">
+      <button class="btn pri" onclick="tplPanel()">New template<span>+</span></button>
+      <button class="btn ter" onclick="toast('Version bumped to v'+(t.version+1),'Certificates already issued keep the asset they rendered with.')" ${!t.client_id?'disabled':''}>Upload a logo<span>↑</span></button></div>
+   </div>
+   <div class="sect"><h2 class="h-03">Issued certificates</h2>
+    <table><thead><tr><th>Serial</th><th>Recipient</th><th>Award</th><th>Version</th><th>Status</th><th></th></tr></thead><tbody>
+    ${DB.certificates.map(c=>`<tr><td class="mono">${c.serial}</td><td>${c.rendered_values.recipient_name}</td>
+     <td>${c.rendered_values.award_label}</td><td class="mono">v${c.template_version}</td>
+     <td>${c.revoked_at?tag('revoked','red'):tag('valid','green')}</td>
+     <td>${c.revoked_at?'':`<button class="btn sm ghost" onclick="askRevoke('${c.id}')">Revoke<span></span></button>`}</td></tr>`).join('')}
+    </tbody></table>
+    <div class="notif n-warn"><span class="ic">!</span><div class="nb"><div class="nt">Revoking is not reversing</div>
+     <div class="ns">It stamps <span class="mono">revoked_at</span>, makes serial verification answer “revoked”, and leaves the PDF in place as evidence. <b>No money moves.</b> Reversing the award is a separate call — and that endpoint does not exist yet.</div></div></div></div>
+   </div></div>`;
+},
+
+connections(){
+  return head('Setup','Connections','Read people in, export out. Nothing ever writes back to the client’s systems.')
+  +`<div class="tile"><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+    <div style="flex:1"><div class="h-01">PeopleStrong</div><div class="helper">Nightly pull · employee master, manager chain, grade, department, last working day</div></div>
+    ${SCEN.syncFailed?tag('last run failed','red'):tag('healthy','green')}</div></div>
+   <div class="sect"><h2 class="h-03">Sync runs</h2>
+    <table><thead><tr><th>Run</th><th>Started</th><th>Added</th><th>Updated</th><th>Result</th></tr></thead><tbody>
+    ${DB.syncRuns.map((r,i)=>`<tr><td class="mono">${r.id}</td><td class="mono">${r.started_at.slice(0,16).replace('T',' ')}</td>
+     <td class="mono">${r.added}</td><td class="mono">${r.updated}</td>
+     <td>${i===0&&SCEN.syncFailed?tag('failed · '+r.errors[0],'red'):tag('completed','green')}</td></tr>`).join('')}
+    </tbody></table></div>
+   <div class="sect"><h2 class="h-03">What we read</h2>
+    <div class="tile"><div style="display:flex;gap:4px;flex-wrap:wrap">
+     ${['hrms_employee_id','name','email','grade','bu','team','department_code','manager_hrms_employee_id','status'].map(f=>tag(f,'gray')).join('')}</div>
+     <div class="helper" style="margin-top:16px">Only these. Not salary, not performance ratings, not anything else. No integration holds write permission.</div></div></div>
+   <div class="sect"><h2 class="h-03">Payroll <span class="gapbadge">gap</span></h2>
+    ${gapNote('GET /api/reports/exports (kind: payroll_perquisite)','A monthly taxable-value file, its cut-off date per entity, and the rows payroll sends back unmatched.')}</div>
+   <div class="sect"><h2 class="h-03">Dates &amp; automatic sends <span class="gapbadge">gap</span></h2>
+    ${gapNote('GET /api/rewards/schedules','Festival dates per location, anniversary runs, blackout dates, lead time.')}</div>`;
+},
+
+modules(){
+  return head('Setup','Modules','Commercial capabilities, not settings. An HR admin can see them and cannot change them.')
+  +`<div class="slist">${Object.entries(CTX.modules).map(([k,v])=>`<div class="slitem">
+    <div style="flex:1"><div class="h-01" style="text-transform:capitalize">${k}</div>
+     <div class="helper">${k==='flexi'?'Flexible benefits — plans, pockets, enrolments':k==='rewards'?'Recognition — programmes, award types, budgets, grants':'Voucher stack via Voucherify'}</div></div>
+    ${v?tag('on','green'):tag('off','gray')}</div>`).join('')}</div>
+   <div class="notif n-info"><span class="ic">i</span><div class="nb"><div class="nt">Changing these needs client.modules.write</div>
+    <div class="ns">An ops-side permission that no HR admin holds. Rendering a switch here would just produce <span class="mono">403 permission_denied</span>, so there isn’t one.</div></div></div>
+   <div class="notif n-warn"><span class="ic">!</span><div class="nb"><div class="nt">Switching a module off does not delete its data</div>
+    <div class="ns">Endpoints return <span class="mono">403 module_disabled</span> and the section disappears. Switch it back on and everything is as it was.</div></div></div>`;
+},
+
+wall(){
+  return head('Work','Recognition wall','Where an award is seen — in the app, on a screen in reception, in the channel people already use.')
+  +gapNote('GET/POST /api/rewards/wall-posts','No post, reaction, comment, visibility or private-award object exists anywhere in the API. This is an entire destination with nothing behind it.')
+  +`<div class="row" style="align-items:flex-start"><div class="col">
+   ${DB.grants.filter(g=>g.status==='issued').map(g=>{const r=EMP(g.recipient_employee_id),by=EMP(g.granted_by);
+    return `<div class="tile" style="margin-bottom:1px"><div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap">
+     <span class="h-01">${by?by.name:'HR'}</span><span class="helper">recognised</span><span class="h-01">${r?r.name:''}</span>
+     ${tag(AT(g.award_type_id).label,'blue')}</div>
+     <p style="margin:12px 0">${esc(g.citation)}</p>
+     <div class="helper" style="display:flex;gap:16px;align-items:center">♡ 12 · amount not shown
+      <button class="btn sm ghost" style="margin-left:auto" onclick="toast('Reason required','Hiding a post removes the mirrored copy from Teams too — otherwise moderation is theatre.')">Hide<span></span></button></div></div>`}).join('')}
+   </div><div class="col" style="max-width:380px">
+    <div class="label-01">Reception screen</div>
+    <div style="background:var(--g-100);color:#fff;padding:32px;margin-top:8px">
+     <div class="label-01" style="color:var(--g-50)">Acme Corp · recognised today</div>
+     <div class="h-05" style="color:#fff;margin:16px 0 8px">${EMP(DB.grants[0].recipient_employee_id)?.name||'—'}</div>
+     <p style="color:var(--g-30);margin:0">${esc(DB.grants[0].citation)}</p>
+     <div style="margin-top:24px;display:flex;gap:8px;flex-wrap:wrap">${['no login','paired by code','never shows amounts'].map(x=>`<span class="tag t-gray">${x}</span>`).join('')}</div></div>
+    <div class="notif n-gap" style="margin-top:16px"><span class="ic">◇</span><div class="nb">
+     <div class="nt">Unauthenticated surface</div><div class="ns">Route <span class="mono">/screen/:pairingCode</span>. It has no account and cannot be signed into. Needs a stated legal basis before it ships.</div></div></div>
+   </div></div>`;
+},
+
+corrections(){
+  return head('Work','Corrections','The riskiest actions in the product, in one place. Every one needs a reason.')
+  +gapNote('POST /api/rewards/grants/:id/reverse','Reversing an award, writing one off, freezing a balance and extending an expiry all have no endpoint. <span class="mono">certificates/:id/revoke</span> exists but explicitly does not claw back money.')
+  +`<div class="grid g3" style="background:var(--border-subtle)">
+    <div class="tile"><div class="label-01">Not yet spent</div><div class="h-01" style="margin:8px 0">Reverse an award</div>
+     <p class="helper">Budget released, record reversed, post removed, certificate voided — all four or none.</p>
+     <button class="btn sm ter" style="margin-top:12px" onclick="toast('No endpoint','This is the single largest gap: nothing in the API can undo a grant.')">Try it<span>→</span></button></div>
+    <div class="tile"><div class="label-01">Partly spent</div><div class="h-01" style="margin:8px 0">Write it off</div>
+     <p class="helper">Cannot be undone. The money is gone and the person did nothing wrong.</p></div>
+    <div class="tile"><div class="label-01">Certificate only</div><div class="h-01" style="margin:8px 0">Revoke</div>
+     <p class="helper">This one is real. Stamps <span class="mono">revoked_at</span>, no money moves.</p>
+     <button class="btn sm ter" style="margin-top:12px" onclick="go('certs')">Open certificates<span>→</span></button></div></div>`;
+},
+
+changes(){
+  return head('Setup','Record of changes','Every mutation, with the row before and after. A correction is a new entry beside the original, never an edit.')
+  +gapNote('GET /api/hr/audit','<span class="mono">/api/audit</span> exists but is keyed on <span class="mono">ops_user_id</span> and <span class="mono">account_id</span> — it is the ops-side trail. There is no client-scoped audit.')
+  +(DB.audit.length?`<table><thead><tr><th>Entry</th><th>Action</th><th>Detail</th><th>By</th><th>When</th></tr></thead><tbody>
+    ${DB.audit.map(a=>`<tr><td class="mono">${a.id}</td><td>${a.action}</td><td>${esc(a.detail)}</td><td>${a.by}</td><td class="mono">${a.at}</td></tr>`).join('')}
+    </tbody></table>`
+   :`<div class="empty"><h3>Nothing recorded yet</h3><p>Approve something, reject something or add a level, and it appears here permanently.</p>
+     <button class="btn ter" onclick="go('approvals')">Open Approvals<span>→</span></button></div>`)
+},
+
+};
+</script>
+<script>
+/* ================= actions ================= */
+async function doApprove(id){
+  if(BUSY) return; BUSY=true;
+  const r=await api('approve',[id,null]); BUSY=false;
+  if(isErr(r)){ const t=el('apr-err'); if(t) t.innerHTML=errNotif(r.error);
+    if(r.error.code==='budget_exhausted') toast('Not approved','The step stays pending — free budget and try again.','bad');
+    else if(r.error.code==='stage_conflict'){ toast('Already decided','Someone got there first.','bad'); }
+    return; }
+  if(r.data.status==='in_progress'){ toast('Step approved','Moves to step '+r.data.current_step+'.','ok'); }
+  else { const c=r.data.subject_result.certificate_id;
+    toast('Approved','Award issued'+(c?', certificate '+c+' rendered':'')+'.','ok'); }
+  SEL.appr=0; render();
+}
+function askReject(id){
+  openModal(`<div class="mh"><div class="label-01">${id}</div><h2 class="h-03">Reject this award</h2></div>
+   <div class="mb"><p class="helper" style="margin:0 0 16px">A reason is mandatory — the person who raised it always learns why.</p>
+    <label class="f"><span class="label-01">Reason</span><textarea id="rej" placeholder="Say what needs to change."></textarea></label>
+    <div id="rej-err"></div></div>
+   <div class="mf"><button class="btn sec" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="doReject('${id}')">Reject</button></div>`);
+  setTimeout(()=>el('rej').focus(),50);
+}
+async function doReject(id){
+  const v=el('rej').value;
+  const r=await api('reject',[id,v]);
+  if(isErr(r)){ el('rej-err').innerHTML=errNotif(r.error); el('rej').classList.add('err'); return; }
+  closeModal(); toast('Rejected','The requester has the reason, and the budget has its money back.','ok'); SEL.appr=0; render();
+}
+async function doGrant(tid,rid){
+  const cit=el('cit')?el('cit').value:'';
+  const key=IDEM[tid+rid]||(IDEM[tid+rid]=uuid());
+  const r=await api('grant',[{award_type_id:tid,recipient_employee_id:rid,citation:cit,idem:key}]);
+  const box=el('give-err');
+  if(isErr(r)){ box.innerHTML=errNotif(r.error);
+    if(r.error.details&&r.error.details.fields&&r.error.details.fields.citation) el('cit').classList.add('err');
+    if(r.error.code==='budget_exhausted') box.innerHTML+=`<div class="btnset"><button class="btn ter" onclick="SEL.gt='AWD-KUDOS';render()">Give Kudos instead — no budget, no sign-off<span>→</span></button></div>`;
+    if(r.error.code==='permission_denied') box.innerHTML+=`<div class="btnset"><button class="btn ter" onclick="SEL.gt='AWD-KUDOS';render()">Give Kudos instead — the rule reaches everyone<span>→</span></button></div>`;
+    return; }
+  delete IDEM[tid+rid];
+  if(r._http===202) toast('Sent for approval','202 · '+r.data.approval_request_id+' is now in the inbox.','ok');
+  else toast('Award issued','201 · '+r.data.id+(r.data.budget_id?' · debited '+r.data.budget_id:'')+(r.data.certificate_id?' · '+r.data.certificate_id:''),'ok');
+  go(r._http===202?'approvals':'overview');
+}
+async function doDecide(id,outcome){
+  const r=await api('decide',[id,outcome,null]);
+  const box=el('nom-err');
+  if(isErr(r)){ box.innerHTML=errNotif(r.error);
+    if(r.error.code==='budget_exhausted') toast('Not recorded','The nomination is still open. Free budget and decide again.','bad');
+    return; }
+  if(outcome==='won') toast('Awarded','One call issued '+r.data.grant_id+' and rendered '+r.data.certificate_id+'.','ok');
+  else toast('Nomination '+outcome,'','ok');
+  render();
+}
+function askRevoke(id){
+  openModal(`<div class="mh"><div class="label-01">${id}</div><h2 class="h-03">Revoke this certificate</h2></div>
+   <div class="mb"><div class="notif n-warn" style="margin-top:0"><span class="ic">!</span><div class="nb">
+     <div class="nt">This does not claw back money</div><div class="ns">The PDF stays as evidence, serial verification answers “revoked”, and the award itself is untouched.</div></div></div>
+    <label class="f"><span class="label-01">Reason — audit only, not shown publicly</span><textarea id="rv"></textarea></label>
+    <div id="rv-err"></div></div>
+   <div class="mf"><button class="btn sec" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="doRevoke('${id}')">Revoke</button></div>`);
+}
+async function doRevoke(id){
+  const r=await api('revokeCert',[id,el('rv').value]);
+  if(isErr(r)){ el('rv-err').innerHTML=errNotif(r.error); return; }
+  closeModal(); toast('Revoked','Serial verification now answers “revoked”. No money moved.','ok'); render();
+}
+async function doDeleteDept(id){
+  const r=await api('deleteDept',[id]);
+  const box=el('dept-err');
+  if(isErr(r)){ box.innerHTML=errNotif(r.error); return; }
+  box.innerHTML=''; toast('Deleted','','ok'); render();
+}
+async function doAddBand(){
+  const r=await api('createBand',[el('bc').value,el('bl').value,parseInt(el('br').value,10)]);
+  const box=el('band-err');
+  if(isErr(r)){ box.innerHTML=errNotif(r.error); return; }
+  toast('Level added','Every at-or-below rule is now evaluated against the new ladder.','ok'); render();
+}
+async function tryEditKind(id,kind){
+  const r=await api('editAwardType',[id,{value_kind:kind}]);
+  if(isErr(r)){ openModal(`<div class="mh"><h2 class="h-03">Cannot change this</h2></div>
+    <div class="mb">${errNotif(r.error)}<p class="helper">Retiring the type and creating a new one keeps every past award pointing at the meaning it had when it was given.</p></div>
+    <div class="mf"><button class="btn sec" onclick="closeModal()">Close</button></div>`); return; }
+  toast('Award type updated','','ok'); render();
+}
+function importPanel(){
+  const b=DB.importBatch;
+  openModal(`<div class="mh"><div class="label-01">${b.batch_id}</div><h2 class="h-03">Import roster</h2></div>
+   <div class="mb">
+    <div class="notif n-info" style="margin-top:0"><span class="ic">i</span><div class="nb"><div class="nt">Import is upsert, never delete</div>
+     <div class="ns">A row missing from the file is left untouched. A leaver is a row with <span class="mono">status: exited</span> — there is no “remove missing” mode, because a truncated export would exit the whole company.</div></div></div>
+    <div class="grid g3" style="background:var(--border-subtle);margin:16px 0">
+     <div class="tile"><div class="label-01">Rows</div><div class="big" style="font-size:28px;line-height:32px">${b.total}</div></div>
+     <div class="tile"><div class="label-01">Created</div><div class="big" style="font-size:28px;line-height:32px">${b.created}</div></div>
+     <div class="tile"><div class="label-01">Held back</div><div class="big" style="font-size:28px;line-height:32px;color:var(--red-60)">${b.errors.length}</div></div></div>
+    <div class="label-01" style="margin-bottom:8px">Every bad row, individually</div>
+    <table><thead><tr><th>Row</th><th>HRMS id</th><th>Problem</th></tr></thead><tbody>
+     ${b.errors.map(e=>`<tr><td class="mono">${e.row}</td><td class="mono">${e.hrms_employee_id||'—'}</td><td>${e.error}</td></tr>`).join('')}
+    </tbody></table>
+    <p class="helper" style="margin-top:12px">${b.total-b.errors.length} rows landed. One bad row never blocks the rest — fix these three and re-run just them.</p></div>
+   <div class="mf"><button class="btn sec" onclick="closeModal()">Close</button></div>`);
+}
+function tplPanel(){
+  openModal(`<div class="mh"><h2 class="h-03">New certificate template</h2></div>
+   <div class="mb"><label class="f"><span class="label-01">Name</span><input type="text" id="tn" value="Acme festival card"></label>
+    <label class="f"><span class="label-01">Body — HTML with merge tokens</span>
+     <textarea id="tb" style="font-family:'IBM Plex Mono';font-size:12px">&lt;div&gt;&lt;h1&gt;{{award_label}}&lt;/h1&gt;&lt;p&gt;Dear {{recipent_name}}, {{citation}}&lt;/p&gt;&lt;p&gt;{{serial}}&lt;/p&gt;&lt;/div&gt;</textarea>
+     <div class="helper" style="margin-top:4px">That body has a typo in it on purpose. Save it and see what the API does.</div></label>
+    <div id="tpl-err"></div></div>
+   <div class="mf"><button class="btn sec" onclick="closeModal()">Cancel</button><button class="btn pri" onclick="doSaveTpl()">Create</button></div>`);
+}
+async function doSaveTpl(){
+  const r=await api('saveTemplate',[el('tn').value, el('tb').value]);
+  if(isErr(r)){ el('tpl-err').innerHTML=errNotif(r.error); el('tb').classList.add('err'); return; }
+  closeModal(); toast('Template created','Version 1, active.','ok'); render();
+}
+/* keyboard */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') return closeModal();
+  if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
+  if(PAGE!=='approvals'||!DB.approvals.length) return;
+  const q=[...DB.approvals].sort((a,b)=>b.ageDays-a.ageDays);
+  const a=q[Math.min(SEL.appr||0,q.length-1)];
+  if(e.key==='a'||e.key==='A') doApprove(a.id);
+  if(e.key==='r'||e.key==='R') askReject(a.id);
+});
+/* ================= boot ================= */
+async function boot(){
+  el('main').innerHTML=`<div style="max-width:600px"><div class="skel" style="width:180px;margin-bottom:16px"></div>
+   <div class="skel" style="height:36px;width:320px;margin-bottom:12px"></div><div class="skel" style="width:100%"></div></div>`;
+  const r=await MOCK.call(()=>MOCK.meContext());
+  if(isErr(r)){ el('main').innerHTML=`<div style="max-width:640px">${errNotif(r.error)}
+    <button class="btn ter" onclick="SCEN.forceServerError=false;SCEN.rateLimited=false;boot()">Clear the scenario and retry<span>→</span></button></div>`;
+    el('nav').innerHTML=''; el('whoami').innerHTML=''; el('scen').innerHTML=`<button class="act" style="border:0;padding:0" onclick="scenPanel()">Scenarios ▾</button>`; return; }
+  CTX=r.data;
+  if(!CTX.modules.rewards) PAGE='overview';
+  if(!can('reward.grant')&&PAGE==='give') PAGE='overview';
+  if(!can('hr.config.write')&&['org','certs','connections'].includes(PAGE)) PAGE='overview';
+  if(!CTX.modules.rewards){ drawShell();
+    el('main').innerHTML=head('','Rewards is switched off',
+      'The client does not have this capability. Every rewards endpoint returns 403 module_disabled, so the feature is absent rather than disabled — there is nothing to grey out.')
+      +`<div class="empty"><h3>Nothing to show</h3><p>Turn Rewards back on in Scenarios to bring the section back exactly as it was. Switching a module off never deletes its data.</p>
+        <button class="btn ter" onclick="scenPanel()">Open Scenarios<span>→</span></button></div>`; return; }
+  render();
+}
+boot();
+</script></body></html>

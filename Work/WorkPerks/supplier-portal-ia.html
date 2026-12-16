@@ -1,0 +1,605 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier Portal — Information Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F0F0F; --ink2:#3F3F46; --ink3:#8A8A8A;
+  --mint:#E3EDE6; --mint-ink:#0F6E56;
+  --sand:#F6EDE2; --sand-ink:#8A5218;
+  --lilac:#EBE9F5; --lilac-ink:#3C3489;
+  --rule:#E5E5E5; --paper:#FFFFFF;
+  --disp:'Inter Tight',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#D8D8D6;font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased}
+#viewport{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+#stage{width:1280px;height:720px;transform-origin:center center;background:var(--paper);position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;padding:64px 72px 56px;display:none;flex-direction:column}
+.slide.on{display:flex}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:26px}
+h1{font-family:var(--disp);font-weight:700;font-size:62px;line-height:1.02;letter-spacing:-.035em}
+h1.sm{font-size:48px}
+.sub{font-family:var(--disp);font-weight:400;font-size:27px;line-height:1.3;letter-spacing:-.02em;color:var(--ink2);margin-top:16px;max-width:960px}
+.bodycopy{font-size:17px;line-height:1.55;color:var(--ink2);max-width:900px}
+.fill{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.foot{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--ink3);border-top:1px solid var(--rule);padding-top:14px;margin-top:22px}
+
+.cards{display:flex;gap:18px;align-items:stretch}
+.card{background:var(--mint);border-radius:24px;padding:30px 32px;flex:1;display:flex;flex-direction:column;min-width:0}
+.card.sand{background:var(--sand)} .card.lilac{background:var(--lilac)} .card.plain{background:#F4F4F3}
+.card h3{font-family:var(--disp);font-weight:700;font-size:29px;letter-spacing:-.025em}
+.card .count{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint-ink)}
+.card.sand .count{color:var(--sand-ink)} .card.lilac .count{color:var(--lilac-ink)} .card.plain .count{color:var(--ink3)}
+.cardhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:#fff;border-radius:999px;padding:8px 15px;font-size:14.5px;line-height:1.25;color:var(--ink)}
+.chip .dim{color:var(--ink3)}
+.chip.ghost{background:transparent;border:1px dashed #C9C9C7;color:var(--ink3)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{background:#F4F4F3;border-radius:20px;padding:24px 26px}
+.tile.mint{background:var(--mint)} .tile.sand{background:var(--sand)} .tile.lilac{background:var(--lilac)}
+.tile h4{font-family:var(--disp);font-weight:700;font-size:22px;letter-spacing:-.02em;margin-bottom:8px}
+.tile p{font-size:15px;line-height:1.45;color:var(--ink2)}
+.tile .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);display:block;margin-bottom:10px}
+
+.flow{display:flex;align-items:stretch;gap:0}
+.step{background:#F4F4F3;border-radius:18px;padding:22px 22px;flex:1;min-width:0}
+.step.mint{background:var(--mint)} .step.sand{background:var(--sand)} .step.lilac{background:var(--lilac)}
+.step .n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ink3);display:block;margin-bottom:9px}
+.step h5{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.02em;margin-bottom:6px}
+.step p{font-size:14px;line-height:1.4;color:var(--ink2)}
+.arw{flex:0 0 40px;display:grid;place-items:center;color:#B9B9B6;font-size:20px}
+
+.layers{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.layer{border-radius:20px;padding:22px 28px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.layer h5{font-family:var(--disp);font-weight:700;font-size:21px;letter-spacing:-.02em;margin-bottom:5px}
+.layer p{font-size:14.5px;color:var(--ink2)}
+.layer .rt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);white-space:nowrap}
+
+.fan{display:flex;align-items:center;gap:34px}
+.fanrows{display:flex;flex-direction:column;gap:9px;flex:1}
+.fanrow{background:var(--mint);border-radius:14px;padding:15px 22px;display:flex;justify-content:space-between;align-items:center}
+.fanrow.lilac{background:var(--lilac)}
+.fanrow strong{font-family:var(--disp);font-weight:700;font-size:18px;letter-spacing:-.02em}
+.fanrow span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.fanroot{background:#F4F4F3;border-radius:20px;padding:26px 28px;width:250px;flex:0 0 250px}
+.fanroot h4{font-family:var(--disp);font-weight:700;font-size:26px;letter-spacing:-.025em;line-height:1.1}
+
+.qcols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.qcol{background:#F4F4F3;border-radius:20px;padding:24px 26px}
+.qcol.mint{background:var(--mint)} .qcol.lilac{background:var(--lilac)}
+.qcol h5{font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:-.02em;margin-bottom:4px}
+.qcol .cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:14px}
+.qcol ol{list-style:none;counter-reset:q}
+.qcol li{counter-increment:q;font-size:14px;line-height:1.45;color:var(--ink2);padding-left:26px;position:relative;margin-bottom:7px}
+.qcol li::before{content:counter(q,decimal-leading-zero);position:absolute;left:0;font-family:var(--mono);font-size:10.5px;color:var(--ink3);top:3px}
+.qcol li b{color:var(--ink);font-weight:500}
+
+.navrows{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.navrow{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:9px}
+.navrow strong{font-family:var(--disp);font-weight:700;font-size:17px;letter-spacing:-.015em;flex:0 0 168px}
+.navrow span{font-size:14px;color:var(--ink2);line-height:1.4}
+
+.pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:#F4F4F3;border-radius:999px;padding:9px 16px;color:var(--ink2)}
+.pill.mint{background:var(--mint);color:var(--mint-ink)}
+.pill.sand{background:var(--sand);color:var(--sand-ink)}
+.pill.lilac{background:var(--lilac);color:var(--lilac-ink)}
+.pipe .sep{color:#C9C9C7}
+
+.bigstat{display:flex;gap:56px;align-items:flex-start}
+.stat .v{font-family:var(--disp);font-weight:700;font-size:88px;letter-spacing:-.045em;line-height:.9}
+.stat .l{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-top:12px}
+
+#hud{position:fixed;bottom:18px;right:20px;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:#5A5A57}
+#hud button{border:1px solid #BDBDBA;background:rgba(255,255,255,.75);border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:14px;color:#3F3F46;line-height:1}
+#hud button:hover{background:#fff}
+#hud button:focus-visible,#stage:focus-visible{outline:2px solid #0F0F0F;outline-offset:2px}
+</style>
+
+<div id="viewport"><div id="stage" tabindex="0">
+
+<section class="slide on">
+  <div class="eyebrow">Bajaj Finserv Health · supply platform</div>
+  <div class="fill">
+    <h1>Supplier portal.</h1>
+    <p class="sub">One onboarding system for wellness, lifestyle and marketplace — 21 categories, six kinds of supplier, one architecture.</p>
+  </div>
+  <div class="foot">Information architecture for review · not visual design</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">The ask</div>
+  <div class="fill">
+    <h1 class="sm">What this is, and what it isn't.</h1>
+    <div class="grid3" style="margin-top:42px">
+      <div class="tile"><span class="tag">Scope</span><h4>The whole portal</h4><p>Not wellness alone. The structure has to hold every category we intend to source.</p></div>
+      <div class="tile mint"><span class="tag">This deck</span><h4>Architecture and flow</h4><p>What we ask, in what order, who reviews it, and how the data is shaped.</p></div>
+      <div class="tile"><span class="tag">Not yet</span><h4>Screens</h4><p>No visual design until the structure below is signed off.</p></div>
+    </div>
+  </div>
+  <div class="foot">Sequence: narrow the problem → propose the model → validate → flow → structure</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">The catalogue</div>
+  <h1 class="sm">Three cohorts, 20 categories.</h1>
+  <p class="sub" style="font-size:22px">Marketplace stands on its own — it sells products, everything else sells services.</p>
+  <div class="fill" style="justify-content:flex-start;padding-top:26px">
+    <div class="cards" style="height:100%">
+      <div class="card">
+        <div class="cardhead"><h3>Wellness</h3><span class="count">8 · service</span></div>
+        <div class="chips">
+          <span class="chip">Fitness &amp; Movement</span><span class="chip">Mental &amp; Emotional Wellbeing</span>
+          <span class="chip">Nutrition</span><span class="chip">Sleep, Stress &amp; Recovery</span>
+          <span class="chip">Preventive Health &amp; Screening</span><span class="chip">Engagement, Challenges &amp; Community</span>
+          <span class="chip">Family, Maternity &amp; Life Support</span><span class="chip">AI &amp; Smart Guidance</span>
+        </div>
+      </div>
+      <div class="card sand">
+        <div class="cardhead"><h3>Lifestyle</h3><span class="count">12 · service</span></div>
+        <div class="chips">
+          <span class="chip">Experiences</span><span class="chip">Events</span><span class="chip">Local Discovery</span>
+          <span class="chip">Travel</span><span class="chip">Everyday Services</span><span class="chip">Shopping &amp; Offers</span>
+          <span class="chip">Living</span><span class="chip">Family &amp; Kids</span><span class="chip">Financial Life</span>
+          <span class="chip">Mobility</span><span class="chip">Volunteering</span><span class="chip">Recognition</span>
+        </div>
+      </div>
+      <div class="card lilac">
+        <div class="cardhead"><h3>Marketplace</h3><span class="count">Independent · product</span></div>
+        <div class="chips">
+          <span class="chip">Fitness gear &amp; equipment</span><span class="chip">Wellness products &amp; supplements</span>
+          <span class="chip">Health devices &amp; wearables</span><span class="chip">Gift vouchers &amp; e-codes</span>
+          <span class="chip">Corporate gifting &amp; merch</span><span class="chip">Home &amp; everyday essentials</span>
+          <span class="chip ghost">sub-categories proposed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Marketplace sub-categories need sign-off before build</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Why marketplace is separate</div>
+  <div class="fill">
+    <h1 class="sm">Services need slots. Products need stock.</h1>
+    <div class="grid2" style="margin-top:44px">
+      <div class="tile mint">
+        <span class="tag">Wellness + lifestyle</span><h4>A service supplier</h4>
+        <p>Declares where they are, when they're open, how many people they can take, and who delivers it. Fulfilment happens at a place and a time.</p>
+        <div class="pipe" style="margin-top:18px"><span class="pill mint">Location</span><span class="pill mint">Hours</span><span class="pill mint">Capacity</span><span class="pill mint">Slots</span></div>
+      </div>
+      <div class="tile lilac">
+        <span class="tag">Marketplace</span><h4>A product supplier</h4>
+        <p>Declares what's in the box, what it costs, how many are left, and how fast it ships. Fulfilment happens through a courier.</p>
+        <div class="pipe" style="margin-top:18px"><span class="pill lilac">SKU</span><span class="pill lilac">HSN</span><span class="pill lilac">Stock</span><span class="pill lilac">Dispatch</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Below the statutory layer, these two forms share almost nothing</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Scope</div>
+  <h1 class="sm">Not every category needs a supplier.</h1>
+  <div class="fill" style="justify-content:flex-start;padding-top:34px">
+    <div class="bigstat" style="margin-bottom:34px">
+      <div class="stat"><div class="v">15</div><div class="l">Sourced — route into the portal</div></div>
+      <div class="stat"><div class="v">5</div><div class="l">Built or fed — no supplier form</div></div>
+      <div class="stat"><div class="v">+1</div><div class="l">Marketplace, entirely sourced</div></div>
+    </div>
+    <div class="cards">
+      <div class="card plain" style="flex:0 0 44%">
+        <div class="cardhead"><h3 style="font-size:23px">Built in-house</h3><span class="count">Platform-native</span></div>
+        <div class="chips">
+          <span class="chip">AI &amp; Smart Guidance</span><span class="chip">Engagement, Challenges &amp; Community</span><span class="chip">Recognition</span>
+        </div>
+      </div>
+      <div class="card plain">
+        <div class="cardhead"><h3 style="font-size:23px">Arrives as a feed or contract</h3><span class="count">No self-serve</span></div>
+        <div class="chips">
+          <span class="chip">Shopping &amp; Offers <span class="dim">· affiliate feed</span></span>
+          <span class="chip">Financial Life <span class="dim">· partner integration</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Open: are Recognition and Volunteering genuinely native, or supplier-sourced?</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">The trap</div>
+  <div class="fill">
+    <h1>21 categories<br>≠ 21 forms.</h1>
+    <p class="sub">Building a form per category means 21 things to maintain, and a gym and a yoga studio filling in near-identical fields twice. The grouping that matters isn't the category — it's what kind of business the supplier actually is.</p>
+  </div>
+  <div class="foot">Group by supplier, not by shelf</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">The model</div>
+  <h1 class="sm">Six supplier archetypes cover everything.</h1>
+  <div class="fill" style="justify-content:flex-start;padding-top:32px">
+    <div class="grid6">
+      <div class="tile mint"><span class="tag">Service · live</span><h4>Facility</h4><p>Gyms, studios, clinics, salons, turfs, venues</p></div>
+      <div class="tile mint"><span class="tag">Service · live</span><h4>Practitioner</h4><p>Therapists, dieticians, coaches, advisors</p></div>
+      <div class="tile mint"><span class="tag">Service · live</span><h4>Event organiser</h4><p>Camps, workshops, races, volunteering drives</p></div>
+      <div class="tile sand"><span class="tag">Service · via partner</span><h4>Aggregator</h4><p>Travel, mobility, ticketing, insurance</p></div>
+      <div class="tile sand"><span class="tag">Service · via screen</span><h4>Digital provider</h4><p>Apps, programmes, assessments, content</p></div>
+      <div class="tile lilac"><span class="tag">Product</span><h4>Merchant</h4><p>Sellers, brands, voucher issuers</p></div>
+    </div>
+  </div>
+  <div class="foot">A gym chain is facility + practitioner + merchant — archetype is a multi-select, not a radio</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Why we need the fork</div>
+  <h1 class="sm">One category. Five supplier types.</h1>
+  <div class="fill">
+    <div class="fan">
+      <div class="fanroot"><h4>Fitness &amp; Movement</h4><p style="font-size:14px;color:var(--ink3);margin-top:10px;font-family:var(--mono);letter-spacing:.06em">one category</p></div>
+      <div class="fanrows">
+        <div class="fanrow"><strong>Gym chain</strong><span>Facility</span></div>
+        <div class="fanrow"><strong>Personal trainer</strong><span>Practitioner</span></div>
+        <div class="fanrow"><strong>Marathon organiser</strong><span>Event organiser</span></div>
+        <div class="fanrow"><strong>Fitness app</strong><span>Digital provider</span></div>
+        <div class="fanrow lilac"><strong>Equipment seller</strong><span>Merchant</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Category selection can't configure the form. One more question is needed — and it isn't derivable from anything else.</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Field structure</div>
+  <h1 class="sm">Three layers, not one flat form.</h1>
+  <div class="fill">
+    <div class="layers">
+      <div class="layer" style="background:#F4F4F3;width:100%">
+        <div><h5>Universal</h5><p>Entity, PAN, GST, bank, contact, agreement</p></div>
+        <span class="rt">100% of suppliers</span>
+      </div>
+      <div class="layer" style="background:var(--mint);width:88%">
+        <div><h5>Archetype</h5><p>Facility: capacity and hours · practitioner: credentials and modes</p></div>
+        <span class="rt">Built six times</span>
+      </div>
+      <div class="layer" style="background:var(--lilac);width:70%">
+        <div><h5>Category</h5><p>FSSAI for food · council registration for clinical · HSN for goods</p></div>
+        <span class="rt">Thin by design</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Width shows how many suppliers ever see the layer</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Reference · District by Zomato</div>
+  <h1 class="sm">Five steps. All of them statutory.</h1>
+  <div class="fill" style="justify-content:flex-start;padding-top:30px">
+    <div class="flow" style="margin-bottom:30px">
+      <div class="step"><span class="n">01</span><h5>Create profile</h5><p>Name, email, verify</p></div><div class="arw">→</div>
+      <div class="step"><span class="n">02</span><h5>PAN details</h5></div><div class="arw">→</div>
+      <div class="step"><span class="n">03</span><h5>GST details</h5></div><div class="arw">→</div>
+      <div class="step"><span class="n">04</span><h5>Bank details</h5></div><div class="arw">→</div>
+      <div class="step"><span class="n">05</span><h5>Agreement</h5></div>
+    </div>
+    <div class="grid3">
+      <div class="tile"><h4>Catalogue comes later</h4><p>Nothing about what they sell is asked before the vendor is inside.</p></div>
+      <div class="tile"><h4>One cluster per screen</h4><p>Three fields maximum. No scroll, no accordion.</p></div>
+      <div class="tile"><h4>Verify before you proceed</h4><p>Email has its own verify button — the step can't complete unverified.</p></div>
+    </div>
+  </div>
+  <div class="foot">Persistent numbered rail, future steps greyed — a visible promise of how long this takes</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Reference · Scenes by Swiggy</div>
+  <h1 class="sm">Two steps. Grouped into cards.</h1>
+  <div class="fill" style="justify-content:flex-start;padding-top:30px">
+    <div class="flow" style="margin-bottom:30px;max-width:620px">
+      <div class="step sand"><span class="n">Step 1/2</span><h5>Basic details</h5><p>Vendor, GST, bank, point of contact</p></div><div class="arw">→</div>
+      <div class="step"><span class="n">Step 2/2</span><h5>KYC</h5></div>
+    </div>
+    <div class="grid3">
+      <div class="tile sand"><h4>Conditional reveal, in plain words</h4><p>“Do you have a GSTIN?” as a yes/no that opens the field. Our pattern for every conditional question.</p></div>
+      <div class="tile sand"><h4>A credibility question</h4><p>“Filed the last 2 years' ITR?” collects no document. It's a signal for the reviewer.</p></div>
+      <div class="tile sand"><h4>Contact is its own entity</h4><p>The company is one thing, the human who signs is another — and it says why it needs the email.</p></div>
+    </div>
+  </div>
+  <div class="foot">City is a dropdown, not free text — you can only onboard where you operate</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">The gap</div>
+  <h1 class="sm">Neither of them has to ask what kind of vendor you are.</h1>
+  <div class="fill">
+    <p class="bodycopy" style="font-size:19px;margin-bottom:34px">A venue vendor is a venue vendor. Their form can be linear because there is only one shape of supplier behind it. We don't get that. So the fork isn't a feature we're adding on top of their model — it's the cost of being a multi-category platform, and the one structural thing we have to solve that they never did.</p>
+    <div class="grid2">
+      <div class="tile"><span class="tag">What we take</span><h4>Their leanness</h4><p>Statutory only at the door. Auto-fetch wherever a number can fill a field. Card grouping inside stepped progression.</p></div>
+      <div class="tile mint"><span class="tag">What we add</span><h4>One question, five configurations</h4><p>The fork answer sets the listing form, the model depth, the compliance rows, the dashboard sections, and the review queue.</p></div>
+    </div>
+  </div>
+  <div class="foot">Get this wrong and it's either one unusable form or six portals to maintain</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">The reframe</div>
+  <div class="fill">
+    <h1 class="sm">Onboarding and listing are<br>two different questions.</h1>
+    <div class="grid2" style="margin-top:44px">
+      <div class="tile"><span class="tag">Onboarding</span><h4>Can we legally pay you?</h4><p>Identical for all six archetypes. Fifteen fields. Owned by finance and compliance.</p></div>
+      <div class="tile mint"><span class="tag">Listing</span><h4>What are you selling?</h4><p>Forked by archetype. Repeated per listing. Owned by the category team.</p></div>
+    </div>
+  </div>
+  <div class="foot">Conflating them is what turned a 15-field form into a 100-question interrogation</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">The correction</div>
+  <h1 class="sm">There isn't one approval. There are two.</h1>
+  <div class="fill">
+    <div class="grid2">
+      <div class="tile sand">
+        <span class="tag">Gate 1</span><h4>Verification</h4>
+        <p>Is the PAN real, the GSTIN active, the bank account payable? Automated, minutes, no human judgment. Failing is a hard stop with a reason.</p>
+      </div>
+      <div class="tile sand">
+        <span class="tag">Gate 2</span><h4>Commercial</h4>
+        <p>Do we want this supply, at this rate, in this city? Human, category manager. Failing is a negotiation, not a rejection.</p>
+      </div>
+    </div>
+    <p class="bodycopy" style="font-size:19px;margin-top:32px"><b style="color:var(--ink);font-weight:500">Gate 2 is unanswerable without a listing.</b> So one listing sits before approval — catalogue expansion unlocks after. The supplier proves what they sell without building a catalogue on spec.</p>
+  </div>
+  <div class="foot">Revised after working through how the review actually happens</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">End to end</div>
+  <h1 class="sm">Sign up, verify, list once, get approved, scale.</h1>
+  <div class="fill">
+    <div class="flow">
+      <div class="step"><span class="n">01</span><h5>Sign up</h5><p>15 fields, 3 screens</p></div><div class="arw">→</div>
+      <div class="step sand"><span class="n">Gate 1</span><h5>Verify</h5><p>Automated, minutes</p></div><div class="arw">→</div>
+      <div class="step mint"><span class="n">02</span><h5>First listing</h5><p>One, not the catalogue</p></div><div class="arw">→</div>
+      <div class="step sand"><span class="n">Gate 2</span><h5>Commercial</h5><p>Category manager</p></div><div class="arw">→</div>
+      <div class="step lilac"><span class="n">03</span><h5>Live</h5><p>Bulk-add unlocks</p></div>
+    </div>
+  </div>
+  <div class="foot">Two entry paths on the same model — self-serve for single outlets, ops-assisted for chains and aggregators</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Onboarding</div>
+  <h1 class="sm">Sixteen fields on the happy path.</h1>
+  <div class="fill" style="justify-content:flex-start;padding-top:26px">
+    <div class="qcols">
+      <div class="qcol">
+        <h5>Basic details</h5><div class="cap">Screen 1</div>
+        <ol>
+          <li><b>What do you supply?</b> chips, multi-select</li>
+          <li>Which categories?</li>
+          <li>Which cities? dropdown</li>
+          <li>Do you have a GSTIN?</li>
+          <li>GSTIN <b>→ fills name + address</b></li>
+          <li>Brand name, if different</li>
+        </ol>
+      </div>
+      <div class="qcol">
+        <h5>KYC &amp; bank</h5><div class="cap">Screen 2</div>
+        <ol>
+          <li>PAN <b>→ fills name</b></li>
+          <li>Upload PAN card</li>
+          <li>Bank account number</li>
+          <li>IFSC <b>→ fills bank + branch</b></li>
+          <li>Beneficiary name</li>
+          <li>Account type</li>
+          <li>Upload cancelled cheque</li>
+        </ol>
+      </div>
+      <div class="qcol">
+        <h5>Contact &amp; agreement</h5><div class="cap">Screen 3</div>
+        <ol>
+          <li>Point of contact name</li>
+          <li>Phone → OTP</li>
+          <li>Email → OTP, agreement lands here</li>
+          <li>Authorised to sign?</li>
+          <li>Filed ITR, last 2 years?</li>
+          <li>Supplied to a corporate before?</li>
+          <li>Review and e-sign</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Three auto-fetches remove eight fields both reference platforms still type out by hand</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">First listing</div>
+  <h1 class="sm">Six to nine questions, forked.</h1>
+  <div class="fill" style="justify-content:flex-start;padding-top:26px">
+    <div class="qcols">
+      <div class="qcol mint">
+        <h5>Facility</h5><div class="cap">Gym, studio, clinic</div>
+        <ol>
+          <li>Outlet name</li><li>Address → map pin</li><li>Operating hours</li>
+          <li>What are you listing?</li><li>Price and unit</li><li>Slot length</li>
+          <li>Capacity per slot</li><li>Photos, minimum 3</li>
+        </ol>
+      </div>
+      <div class="qcol mint">
+        <h5>Practitioner</h5><div class="cap">Therapist, coach, dietician</div>
+        <ol>
+          <li>Qualification + upload</li><li>Council number <b>· clinical only</b></li><li>Specialisations</li>
+          <li>Service name</li><li>Mode — online, in-person, both</li><li>Session length and price</li>
+          <li>Weekly availability</li><li>Profile photo</li>
+        </ol>
+      </div>
+      <div class="qcol lilac">
+        <h5>Merchant</h5><div class="cap">One SKU to start</div>
+        <ol>
+          <li>Product name</li><li>Category</li><li>HSN code</li><li>MRP and offer price</li>
+          <li>Variants, optional</li><li>Stock quantity</li><li>Dispatch time</li>
+          <li>Return window</li><li>Images, minimum 3</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Event organiser and digital provider follow the same shape · aggregators have no self-serve listing</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Compliance</div>
+  <div class="fill">
+    <h1 class="sm">Licences expire. That's a state, not a form field.</h1>
+    <p class="sub" style="font-size:22px">Fire NOC, FSSAI, insurance, council registration — none of it blocks signup. It lives on the dashboard with an expiry date and a reminder at 60 days, and ops chases what's missing.</p>
+    <div class="pipe" style="margin-top:38px">
+      <span class="pill mint">Shop &amp; establishment</span><span class="pill mint">Fire NOC</span>
+      <span class="pill mint">Public liability</span><span class="pill mint">Council registration</span>
+      <span class="pill lilac">FSSAI / BIS / ISI</span><span class="pill lilac">Brand authorisation</span>
+      <span class="pill sand">ISO 27001 / SOC 2</span><span class="pill sand">Signed DPA</span>
+    </div>
+  </div>
+  <div class="foot">Neither reference platform tracks this — it's the difference between a form and a portal</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Data model</div>
+  <h1 class="sm">Five levels. Set once, or edited forever.</h1>
+  <div class="fill">
+    <div class="layers">
+      <div class="layer" style="background:#F4F4F3;width:100%"><div><h5>Supplier account</h5><p>PAN, GST, bank, agreement, point of contact, credibility flags</p></div><span class="rt">Set at onboarding</span></div>
+      <div class="layer" style="background:#F4F4F3;width:92%"><div><h5>Brand</h5><p>Display name, logo, description, category tags</p></div><span class="rt">Set at onboarding</span></div>
+      <div class="layer" style="background:var(--mint);width:84%"><div><h5>Outlet or practitioner</h5><p>Address, map pin, hours, capacity, credentials, licences</p></div><span class="rt">Edited continuously</span></div>
+      <div class="layer" style="background:var(--mint);width:76%"><div><h5>Listing</h5><p>Service or SKU, price, duration, photos, terms</p></div><span class="rt">Edited continuously</span></div>
+      <div class="layer" style="background:var(--mint);width:68%"><div><h5>Availability</h5><p>Slots for services, stock for products</p></div><span class="rt">Edited continuously</span></div>
+    </div>
+  </div>
+  <div class="foot">Bank details and contracts live at the account level — a 40-branch chain onboards once</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Data model</div>
+  <h1 class="sm">Levels collapse by archetype.</h1>
+  <div class="fill">
+    <div class="grid3">
+      <div class="tile mint"><span class="tag">2 levels</span><h4>Practitioner</h4><p>Their own brand, their own outlet. Account → listing. Three levels never render.</p></div>
+      <div class="tile lilac"><span class="tag">3 levels</span><h4>Merchant</h4><p>No outlet at all. Account → brand → SKU → stock.</p></div>
+      <div class="tile mint"><span class="tag">5 levels</span><h4>Facility chain</h4><p>The only archetype that uses the full depth.</p></div>
+    </div>
+    <p class="bodycopy" style="font-size:19px;margin-top:34px">Same schema throughout. The supplier never sees a level that doesn't apply to them — the fork answer decides which ones render.</p>
+  </div>
+  <div class="foot">One model, five shapes</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Navigation</div>
+  <h1 class="sm">A wizard before approval. A dashboard after.</h1>
+  <div class="fill" style="justify-content:flex-start;padding-top:26px">
+    <p class="bodycopy" style="margin-bottom:26px">Pre-approval there is no navigation at all — linear, resumable, progress visible. A nav bar full of empty sections is a bad first impression.</p>
+    <div class="navrows">
+      <div class="navrow"><strong>Home</strong><span>Bookings today, pending actions, earnings</span></div>
+      <div class="navrow"><strong>Catalogue</strong><span>Listings, add, bulk upload, pause</span></div>
+      <div class="navrow"><strong>Availability</strong><span>Slot calendar, or stock</span></div>
+      <div class="navrow"><strong>Locations &amp; team</strong><span>Hidden for archetypes without outlets</span></div>
+      <div class="navrow"><strong>Orders</strong><span>History, cancellations, no-shows</span></div>
+      <div class="navrow"><strong>Payments</strong><span>Settlements, invoices, TDS, rate card</span></div>
+      <div class="navrow"><strong>Compliance</strong><span>Checklist, expiry tracking, re-uploads</span></div>
+      <div class="navrow"><strong>Profile</strong><span>Entity, contact, bank — re-verified on edit</span></div>
+    </div>
+  </div>
+  <div class="foot">Compliance as a permanent section is the structural payoff of the whole model</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Lifecycle</div>
+  <h1 class="sm">Statuses, and what sends you back.</h1>
+  <div class="fill">
+    <div class="pipe" style="margin-bottom:44px">
+      <span class="pill">Draft</span><span class="sep">→</span>
+      <span class="pill">Submitted</span><span class="sep">→</span>
+      <span class="pill sand">Verified</span><span class="sep">→</span>
+      <span class="pill">Listing added</span><span class="sep">→</span>
+      <span class="pill sand">In review</span><span class="sep">→</span>
+      <span class="pill">Changes requested</span><span class="sep">→</span>
+      <span class="pill lilac">Live</span><span class="sep">·</span>
+      <span class="pill">Paused</span><span class="sep">·</span>
+      <span class="pill">Suspended</span><span class="sep">·</span>
+      <span class="pill">Delisted</span>
+    </div>
+    <h1 class="sm" style="font-size:34px;margin-bottom:22px">Three edits force a return through Gate 1.</h1>
+    <div class="grid3">
+      <div class="tile"><h4>Bank account</h4><p>Penny-drop again</p></div>
+      <div class="tile"><h4>GSTIN</h4><p>Re-fetch and re-verify</p></div>
+      <div class="tile"><h4>Signatory</h4><p>Fresh e-sign</p></div>
+    </div>
+  </div>
+  <div class="foot">Everything else the supplier edits freely</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Open decisions</div>
+  <h1 class="sm">Three calls I need from you.</h1>
+  <div class="fill">
+    <div class="grid3">
+      <div class="tile"><span class="tag">01 · Org shape</span><h4>Who owns Gate 2?</h4><p>One central ops queue, or a category manager per cohort? It changes whether the review screen is one queue or three.</p></div>
+      <div class="tile"><span class="tag">02 · Supply strategy</span><h4>Do aggregators self-serve?</h4><p>Or is every aggregator a BD contract with ops entering the record? I've assumed the latter.</p></div>
+      <div class="tile"><span class="tag">03 · Effort</span><h4>Chains — self-serve or assisted?</h4><p>Same data model either way. Different person doing the typing.</p></div>
+    </div>
+  </div>
+  <div class="foot">All three are business decisions, not design ones</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Next</div>
+  <div class="fill">
+    <h1 class="sm">If this holds, here's what follows.</h1>
+    <div class="grid2" style="margin-top:40px">
+      <div class="tile mint"><span class="tag">Design</span><h4>Wireframe the spine</h4><p>Three onboarding screens and the fork interaction, then two listing forks as proof the pattern scales.</p></div>
+      <div class="tile"><span class="tag">Needs input</span><h4>Field validation with ops and finance</h4><p>Confirm the statutory set, the auto-fetch integrations, and who staffs the review queue.</p></div>
+    </div>
+  </div>
+  <div class="foot">Thank you</div>
+</section>
+
+</div></div>
+
+<div id="hud">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span id="count">1 / 24</span>
+  <button id="next" aria-label="Next slide">›</button>
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var stage=document.getElementById('stage');
+  var count=document.getElementById('count');
+  var i=0;
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i);});
+    count.textContent=(i+1)+' / '+slides.length;
+  }
+  function fit(){
+    var s=Math.min(window.innerWidth/1280,(window.innerHeight-70)/720);
+    stage.style.transform='scale('+s+')';
+  }
+  document.getElementById('prev').onclick=function(){show(i-1);stage.focus();};
+  document.getElementById('next').onclick=function(){show(i+1);stage.focus();};
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(i+1);}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1);}
+    if(e.key==='Home'){show(0);} if(e.key==='End'){show(slides.length-1);}
+  });
+  window.addEventListener('resize',fit);
+  fit();show(0);stage.focus();
+})();
+</script>

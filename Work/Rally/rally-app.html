@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rally — Sports Community</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "system-ui", "sans-serif"],
+            display: ["Poppins", "system-ui", "sans-serif"],
+          },
+          colors: {
+            "brand-primary": "var(--c-primary)",
+            "brand-primary-light": "var(--c-primary-light)",
+            "brand-ink": "var(--c-ink)",
+            "brand-paper": "var(--c-paper)",
+            "brand-muted": "var(--c-muted)",
+            "brand-surface": "var(--c-surface)",
+            "brand-border": "var(--c-border)",
+            "brand-onyx": "#1A1D1A",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --c-primary: #5A7247;
+      --c-primary-light: #F2F5EF;
+      --c-ink: #1A1D1A;
+      --c-paper: #FFFFFF;
+      --c-muted: #8B9485;
+      --c-surface: #F9FAF9;
+      --c-border: #E8ECE5;
+    }
+    .dark {
+      --c-primary: #9DB587;
+      --c-primary-light: #232B20;
+      --c-ink: #F3F5F7;
+      --c-paper: #1C1F24;
+      --c-muted: #9BA1AA;
+      --c-surface: #121418;
+      --c-border: #2C313A;
+    }
+    body { font-family: "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    .font-display { font-family: "Poppins", system-ui, sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Tab + overlay transitions */
+    .screen { display: none; }
+    .screen.active { display: flex; }
+    .overlay {
+      transform: translateX(100%);
+      transition: transform .32s cubic-bezier(.4,0,.2,1);
+    }
+    .overlay.open { transform: translateX(0); }
+    .fade-up { animation: fadeUp .4s ease both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .press:active { transform: scale(.97); }
+    /* Bottom sheets — explicit hide/show (Tailwind CDN translate-y-full was unreliable here) */
+    .sheet { transform: translateY(110%); transition: transform .32s cubic-bezier(.4,0,.2,1); }
+    .sheet.open { transform: translateY(0); }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-[#0B0D10] transition-colors duration-500">
+
+  <div class="min-h-screen flex items-center justify-center p-4 sm:p-8">
+    <!-- External theme toggle -->
+    <button id="extToggle" aria-label="Toggle theme"
+      class="fixed top-5 right-5 z-[100] w-12 h-12 rounded-full flex items-center justify-center backdrop-blur-xl border border-white/20 bg-white/10 text-white shadow-[0_8px_30px_rgba(0,0,0,0.25)] active:scale-95 transition-transform">
+      <i data-lucide="moon" class="w-5 h-5"></i>
+    </button>
+
+    <!-- Phone mockup -->
+    <div id="phone"
+      class="relative w-full max-w-[420px] h-[100dvh] sm:h-[850px] overflow-hidden sm:rounded-[48px] bg-brand-paper ring-1 ring-black/5 dark:ring-white/10 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.45)] sm:border-[10px] sm:border-black">
+
+      <!-- Notch -->
+      <div class="hidden sm:block absolute top-0 inset-x-0 h-6 bg-brand-onyx rounded-b-3xl w-40 mx-auto z-[60]"></div>
+
+      <!-- ============ HOME SCREEN ============ -->
+      <section data-screen="home" class="screen active flex-col absolute inset-0 bg-brand-surface">
+        <div class="flex-1 overflow-y-auto no-scrollbar pb-32 bg-gradient-to-b from-brand-primary/25 via-brand-surface to-brand-surface">
+          <!-- Header -->
+          <div class="px-6 pt-12 pb-6">
+            <div class="flex justify-between items-center mb-1">
+              <h2 class="text-[28px] font-black text-brand-ink tracking-tighter leading-none font-display">Welcome back!</h2>
+              <div class="flex items-center gap-2.5">
+                <button data-darktoggle class="w-9 h-9 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center text-brand-ink press transition-transform">
+                  <i data-darkicon data-lucide="moon" class="w-4 h-4"></i>
+                </button>
+                <div class="w-10 h-10 rounded-full bg-brand-surface overflow-hidden border-2 border-brand-paper shadow-sm">
+                  <img src="https://api.dicebear.com/7.x/notionists/svg?seed=Andhika" class="w-full h-full" alt="Profile" />
+                </div>
+              </div>
+            </div>
+            <p class="text-[14px] text-brand-muted font-medium">Find your next game, Andhika.</p>
+          </div>
+
+          <div class="space-y-8 fade-up">
+            <!-- Suggested hero carousel -->
+            <section>
+              <div class="px-6 mb-3 flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-brand-primary"></i>
+                <h4 class="font-bold text-brand-ink text-[17px] tracking-tight leading-none">Suggested for you</h4>
+              </div>
+              <div id="heroStack" class="relative h-[260px] overflow-hidden"></div>
+              <div id="heroDots" class="flex justify-center gap-2 mt-3"></div>
+            </section>
+
+            <!-- Upcoming Events -->
+            <section class="px-6">
+              <h4 class="font-bold text-brand-ink text-[17px] tracking-tight mb-4">Upcoming Events</h4>
+              <div id="upcomingList" class="space-y-3"></div>
+            </section>
+
+            <!-- Host an event CTA -->
+            <section class="px-6">
+              <button id="hostEventCard" class="w-full text-left bg-brand-onyx rounded-[22px] p-4 flex items-center gap-4 press transition-transform shadow-[0_8px_30px_rgb(0,0,0,0.18)]">
+                <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-white shrink-0">
+                  <i data-lucide="calendar-plus" class="w-5 h-5"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h4 class="font-black text-white text-[16px] leading-tight">Host an event</h4>
+                  <p class="text-[12px] text-white/60 font-medium mt-0.5">Bring your team together — set it up in a minute</p>
+                </div>
+                <div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white shrink-0">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </div>
+              </button>
+            </section>
+
+            <!-- Joined Communities -->
+            <section>
+              <div class="flex justify-between items-end mb-4 px-6">
+                <h4 class="font-bold text-brand-ink text-[17px] tracking-tight">Joined Communities</h4>
+                <button class="text-[12px] font-bold text-brand-primary">View All</button>
+              </div>
+              <div id="communityRow" class="flex gap-4 overflow-x-auto no-scrollbar px-6 snap-x pb-4"></div>
+            </section>
+
+            <!-- What's happening -->
+            <section class="px-6">
+              <div class="flex justify-between items-end mb-4">
+                <h4 class="font-bold text-brand-ink text-[17px] tracking-tight">What's happening around you</h4>
+                <button class="text-[12px] font-bold text-brand-primary">Filter</button>
+              </div>
+              <div id="activityList" class="space-y-4"></div>
+            </section>
+
+            <!-- Browse tiles -->
+            <section class="px-6">
+              <h4 class="font-bold text-brand-ink text-[17px] tracking-tight mb-4">Browse All Activities</h4>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="bg-brand-paper dark:bg-white/[0.06] dark:backdrop-blur-xl rounded-2xl border border-brand-border dark:border-white/10 p-3 flex items-center gap-3 press transition-transform cursor-pointer">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl bg-brand-primary-light text-brand-primary shrink-0">🏆</div>
+                  <span class="font-bold text-[13px] text-brand-ink">Tournaments</span>
+                </div>
+                <div class="bg-brand-paper dark:bg-white/[0.06] dark:backdrop-blur-xl rounded-2xl border border-brand-border dark:border-white/10 p-3 flex items-center gap-3 press transition-transform cursor-pointer">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl bg-[#E8F3F1] text-[#2D5A42] shrink-0">🏸</div>
+                  <span class="font-bold text-[13px] text-brand-ink">Drop-in Games</span>
+                </div>
+                <div class="bg-brand-paper dark:bg-white/[0.06] dark:backdrop-blur-xl rounded-2xl border border-brand-border dark:border-white/10 p-3 flex items-center gap-3 press transition-transform cursor-pointer">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl bg-[#FFF4E5] text-[#A67C52] shrink-0">🧘</div>
+                  <span class="font-bold text-[13px] text-brand-ink">Classes</span>
+                </div>
+                <div class="bg-brand-paper dark:bg-white/[0.06] dark:backdrop-blur-xl rounded-2xl border border-brand-border dark:border-white/10 p-3 flex items-center gap-3 press transition-transform cursor-pointer">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl bg-[#F3F0FF] text-[#6B4EFE] shrink-0">🎉</div>
+                  <span class="font-bold text-[13px] text-brand-ink">Socials</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Activity feed -->
+            <section class="px-6">
+              <h4 class="font-bold text-brand-ink text-[17px] tracking-tight mb-4">Activity Feed</h4>
+              <div id="feedList" class="space-y-3 pb-4"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ACTIVITY (Leaderboard) ============ -->
+      <section data-screen="leaderboard" class="screen flex-col absolute inset-0 bg-brand-surface">
+        <div class="flex-1 overflow-y-auto no-scrollbar pt-12 px-6 pb-32">
+          <h1 class="text-2xl font-black text-brand-ink font-display mb-1">Activity</h1>
+          <p class="text-brand-muted text-sm font-medium mb-6">This month's leaderboard</p>
+          <div id="leaderList" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ============ COACH (Chat) ============ -->
+      <section data-screen="chat" class="screen flex-col absolute inset-0 bg-brand-surface">
+        <div class="flex-1 overflow-y-auto no-scrollbar pt-12 px-6 pb-32 flex flex-col">
+          <h1 class="text-2xl font-black text-brand-ink font-display">AI Assistant</h1>
+          <p class="text-brand-muted text-sm font-medium mb-6">Your personal coach</p>
+          <div class="space-y-3 flex-1">
+            <div class="max-w-[80%] bg-brand-paper dark:bg-white/[0.06] dark:backdrop-blur-xl border border-brand-border dark:border-white/10 rounded-2xl rounded-tl-md p-3.5 text-[14px] text-brand-ink font-medium shadow-sm">
+              Hey Andhika! Ready for your next match? You're on a 23-day streak 🔥
+            </div>
+            <div class="max-w-[80%] ml-auto bg-brand-primary text-white rounded-2xl rounded-tr-md p-3.5 text-[14px] font-medium shadow-sm">
+              Find me an intermediate badminton game this week.
+            </div>
+            <div class="max-w-[80%] bg-brand-paper dark:bg-white/[0.06] dark:backdrop-blur-xl border border-brand-border dark:border-white/10 rounded-2xl rounded-tl-md p-3.5 text-[14px] text-brand-ink font-medium shadow-sm">
+              Found it — "Badminton Doubles" today at 6 PM, Downtown Arena. 2 spots left. Want me to RSVP?
+            </div>
+          </div>
+          <div class="mt-4 flex items-center gap-2 bg-brand-paper dark:bg-white/[0.06] dark:backdrop-blur-xl border border-brand-border dark:border-white/10 rounded-full px-4 py-2.5 shadow-sm">
+            <input placeholder="Ask your coach…" class="flex-1 bg-transparent outline-none text-[14px] text-brand-ink placeholder:text-brand-muted" />
+            <button class="w-9 h-9 rounded-full bg-brand-primary text-white flex items-center justify-center"><i data-lucide="arrow-up" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ DISCOVER ============ -->
+      <section data-screen="discover" class="screen flex-col absolute inset-0 bg-brand-surface">
+        <div class="pt-12 px-6 pb-3 bg-brand-surface z-10">
+          <h1 class="text-2xl font-black text-brand-ink font-display mb-4">Discover</h1>
+          <div class="flex items-center gap-2 bg-brand-paper dark:bg-white/[0.06] dark:backdrop-blur-xl border border-brand-border dark:border-white/10 rounded-full px-4 py-3 shadow-sm">
+            <i data-lucide="search" class="w-4 h-4 text-brand-muted"></i>
+            <input placeholder="Search games, events, people…" class="flex-1 bg-transparent outline-none text-[14px] text-brand-ink placeholder:text-brand-muted" />
+          </div>
+          <div id="discoverTabs" class="flex gap-2 mt-4 overflow-x-auto no-scrollbar -mx-1 px-1"></div>
+        </div>
+        <div class="flex-1 overflow-y-auto no-scrollbar px-6 pb-32">
+          <div id="discoverContent" class="pt-2"></div>
+        </div>
+      </section>
+
+      <!-- ============ PROFILE ============ -->
+      <section data-screen="profile" class="screen flex-col absolute inset-0 bg-brand-surface">
+        <div class="flex-1 overflow-y-auto no-scrollbar pb-32">
+          <div class="px-6 pt-12 pb-6 flex flex-col items-center bg-brand-paper relative z-10 shadow-sm border-b border-brand-border">
+            <div class="w-full flex justify-between items-center absolute top-12 left-0 px-6">
+              <h1 class="text-xl font-bold text-brand-ink">Profile</h1>
+              <button class="p-2 rounded-full border border-brand-border hover:bg-brand-surface transition-colors"><i data-lucide="settings" class="w-5 h-5 text-brand-ink"></i></button>
+            </div>
+            <div class="relative mb-3 mt-12">
+              <div class="w-28 h-28 rounded-full bg-brand-primary-light flex items-center justify-center overflow-hidden border-4 border-brand-paper shadow-md">
+                <img src="https://api.dicebear.com/7.x/notionists/svg?seed=Andhika&backgroundColor=F2F5EF" class="w-full h-full object-cover" alt="Profile" />
+              </div>
+              <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-brand-primary text-white text-[11px] font-bold px-4 py-1.5 rounded-full border-2 border-brand-paper whitespace-nowrap shadow-sm">🔥 23 Streaks</div>
+            </div>
+            <h2 class="text-2xl font-black text-brand-ink uppercase tracking-tighter mt-2 text-center leading-tight font-display">ANDHIKA GONZALES</h2>
+            <p class="text-[13px] text-brand-muted font-medium mt-1">Level 4 · Senior Host</p>
+            <div class="flex gap-2 mt-4">
+              <span class="px-3 py-1.5 bg-brand-surface border border-brand-border rounded-full text-[13px] font-semibold text-brand-ink shadow-sm">🎾 Tennis</span>
+              <span class="px-3 py-1.5 bg-brand-surface border border-brand-border rounded-full text-[13px] font-semibold text-brand-ink shadow-sm">🏀 Basketball</span>
+            </div>
+            <div class="flex justify-between w-full mt-8 bg-brand-surface rounded-[24px] p-6 border border-brand-border">
+              <div class="flex flex-col items-center"><span class="text-3xl font-black text-brand-ink">23</span><span class="text-[10px] text-brand-muted font-bold uppercase tracking-widest mt-1">Coaching</span></div>
+              <div class="w-px h-12 bg-brand-border"></div>
+              <div class="flex flex-col items-center"><span class="text-3xl font-black text-brand-primary">126</span><span class="text-[10px] text-brand-muted font-bold uppercase tracking-widest mt-1">Matches</span></div>
+              <div class="w-px h-12 bg-brand-border"></div>
+              <div class="flex flex-col items-center"><span class="text-3xl font-black text-brand-ink">78%</span><span class="text-[10px] text-brand-muted font-bold uppercase tracking-widest mt-1">Win Rate</span></div>
+            </div>
+            <button class="w-full mt-6 py-4 bg-brand-onyx text-white font-bold rounded-full shadow-lg hover:bg-black transition-colors">Edit Profile</button>
+          </div>
+          <div class="px-4 py-8 space-y-6">
+            <div>
+              <h3 class="text-lg font-bold text-brand-ink px-2 mb-3">Appearance</h3>
+              <button data-darktoggle class="w-full flex items-center justify-between bg-brand-paper dark:bg-white/[0.06] dark:backdrop-blur-xl p-4 rounded-[20px] border border-brand-border dark:border-white/10 shadow-sm press transition-transform">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center text-brand-ink"><i data-darkicon data-lucide="moon" class="w-5 h-5"></i></div>
+                  <div class="text-left">
+                    <p class="font-bold text-[14px] text-brand-ink">Dark Mode</p>
+                    <p data-darklabel class="text-[11px] text-brand-muted font-medium">Off</p>
+                  </div>
+                </div>
+                <span data-darkswitch class="w-12 h-7 rounded-full p-1 flex transition-colors bg-brand-border justify-start">
+                  <span class="w-5 h-5 rounded-full bg-white shadow-sm"></span>
+                </span>
+              </button>
+            </div>
+            <h3 class="text-lg font-bold text-brand-ink px-2">Your Clubs</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-brand-paper dark:bg-white/[0.06] dark:backdrop-blur-xl p-4 rounded-[20px] border border-brand-border dark:border-white/10 shadow-sm flex flex-col items-center text-center">
+                <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center text-2xl mb-3">🏀</div>
+                <h4 class="font-bold text-[14px] text-brand-ink">Hoops Squad</h4>
+                <p class="text-[11px] text-brand-muted font-medium mt-1">24 Members</p>
+              </div>
+              <div class="bg-brand-paper dark:bg-white/[0.06] dark:backdrop-blur-xl p-4 rounded-[20px] border border-brand-border dark:border-white/10 shadow-sm flex flex-col items-center text-center">
+                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-2xl mb-3">🏃</div>
+                <h4 class="font-bold text-[14px] text-brand-ink">Morning Run</h4>
+                <p class="text-[11px] text-brand-muted font-medium mt-1">12 Members</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EVENT DETAIL OVERLAY ============ -->
+      <div id="eventOverlay" class="overlay absolute inset-0 z-[70] bg-brand-surface flex flex-col"></div>
+
+      <!-- ============ COMMUNITY OVERLAY ============ -->
+      <div id="communityOverlay" class="overlay absolute inset-0 z-[70] bg-brand-surface flex flex-col"></div>
+
+      <!-- ============ CREATE EVENT OVERLAY ============ -->
+      <div id="createOverlay" class="overlay absolute inset-0 z-[72] bg-brand-surface flex flex-col"></div>
+
+      <!-- ============ PLAYERS SHEET ============ -->
+      <div id="playerBackdrop" class="absolute inset-0 bg-brand-onyx/50 backdrop-blur-[2px] z-[74] hidden"></div>
+      <div id="playerSheet" class="sheet absolute bottom-0 inset-x-0 bg-brand-paper rounded-t-[32px] border-t border-brand-border shadow-[0_-8px_40px_rgba(0,0,0,0.25)] z-[75] flex flex-col p-6 pb-8 max-h-[80%]">
+        <div class="w-12 h-1.5 bg-brand-border rounded-full mx-auto mb-4"></div>
+        <button id="playerClose" class="absolute top-4 right-6 p-2 text-brand-muted hover:text-brand-ink rounded-full transition-colors"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <div class="mb-4">
+          <h2 id="playerSheetTitle" class="text-[20px] font-black text-brand-ink font-display leading-tight"></h2>
+          <p id="playerSheetSub" class="text-brand-muted text-[12px] font-medium mt-1"></p>
+        </div>
+        <div id="playerList" class="overflow-y-auto no-scrollbar space-y-2.5 -mx-1 px-1"></div>
+      </div>
+
+      <!-- ============ ONBOARDING (covers everything until login) ============ -->
+      <div id="onboarding" class="absolute inset-0 z-[80] bg-brand-onyx overflow-hidden">
+
+        <!-- 1. Brand splash -->
+        <div data-ob="brand_splash" class="ob-screen absolute inset-0 flex flex-col items-center justify-center bg-brand-onyx overflow-hidden">
+          <div class="absolute inset-0 z-0 overflow-hidden">
+            <video autoplay muted loop playsinline class="absolute min-w-full min-h-full object-cover opacity-50" src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"></video>
+            <div class="absolute inset-0 bg-brand-onyx/40"></div>
+          </div>
+          <div class="flex flex-col items-center relative z-10 fade-up">
+            <div class="w-28 h-28 bg-white/10 backdrop-blur-md rounded-[32px] border border-white/20 flex items-center justify-center shadow-2xl mb-8"><span class="text-6xl drop-shadow-md">🎾</span></div>
+            <h1 class="font-display font-black text-[64px] tracking-tighter text-white drop-shadow-2xl leading-none mb-4">Rally</h1>
+            <p class="text-white/80 font-bold tracking-[0.25em] uppercase text-[12px]">Corporate Engagement</p>
+          </div>
+          <div class="absolute bottom-16 flex gap-2 z-10">
+            <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+            <span class="w-2 h-2 rounded-full bg-white animate-pulse" style="animation-delay:.2s"></span>
+            <span class="w-2 h-2 rounded-full bg-white animate-pulse" style="animation-delay:.4s"></span>
+          </div>
+          <button data-ob-skip class="absolute top-14 right-6 z-10 text-white/70 text-sm font-medium hover:text-white">Skip intro</button>
+        </div>
+
+        <!-- 2. Splash carousel + login -->
+        <div data-ob="splash" class="ob-screen absolute inset-0 hidden flex-col bg-brand-onyx overflow-hidden">
+          <img id="splashBg" class="absolute inset-0 w-full h-full object-cover opacity-80" alt="" />
+          <div id="splashScrim" class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black/90 transition-colors duration-500"></div>
+          <div id="splashContent" class="relative z-10 flex flex-col h-full justify-between pb-12 pt-16 px-8">
+            <div class="flex justify-between items-center w-full">
+              <div class="w-8"></div>
+              <button id="splashSkip" class="text-white/80 font-medium text-sm tracking-wide hover:text-white">Skip</button>
+            </div>
+            <div class="flex flex-col items-center text-center mt-auto mb-12 fade-up">
+              <div id="splashTagWrap" class="bg-black/30 backdrop-blur-md border border-white/10 px-4 py-1.5 rounded-full flex items-center gap-2 mb-4">
+                <div class="flex -space-x-2"><div class="w-5 h-5 rounded-full bg-brand-primary border border-white/20"></div><div class="w-5 h-5 rounded-full bg-white border border-white/20"></div></div>
+                <span id="splashTag" class="text-[10px] font-bold tracking-widest text-white uppercase"></span>
+              </div>
+              <h1 id="splashTitle" class="text-[44px] font-black tracking-tighter text-white leading-[1.05] whitespace-pre-line drop-shadow-lg"></h1>
+              <p id="splashDesc" class="text-[14px] font-medium text-white/80 max-w-[280px] mx-auto leading-relaxed mt-3 drop-shadow-md"></p>
+            </div>
+            <div class="flex flex-col items-center gap-8 w-full">
+              <div id="splashDots" class="flex gap-2"></div>
+              <div id="splashCtaSingle" class="w-full">
+                <button id="splashContinue" class="w-full py-4 bg-white text-brand-ink font-bold text-[15px] rounded-full shadow-xl hover:bg-gray-50 transition-all flex items-center justify-center">Continue</button>
+              </div>
+              <div id="splashCtaLogin" class="w-full space-y-3 hidden">
+                <button data-openlogin class="w-full py-4 bg-white text-brand-ink font-bold text-[15px] rounded-full shadow-xl hover:bg-gray-50 transition-all flex items-center justify-center gap-3"><i data-lucide="mail" class="w-5 h-5"></i>Login with Email Address</button>
+                <button data-openlogin class="w-full py-4 bg-white text-brand-ink font-bold text-[15px] rounded-full shadow-xl hover:bg-gray-50 transition-all flex items-center justify-center gap-3"><i data-lucide="smartphone" class="w-5 h-5"></i>Login with Phone Number</button>
+              </div>
+            </div>
+          </div>
+          <!-- Login sheet -->
+          <div id="loginSheet" class="sheet absolute inset-x-0 bottom-0 bg-brand-paper rounded-t-[40px] z-20 px-8 pt-8 pb-12 flex flex-col h-[72%]">
+            <button id="loginBack" class="absolute -top-16 left-6 text-white bg-black/20 p-2 rounded-full backdrop-blur-sm"><i data-lucide="arrow-left" class="w-5 h-5"></i></button>
+            <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-brand-paper px-6 py-2 rounded-[20px] shadow-sm font-display font-black text-3xl tracking-tighter text-brand-ink">Rally</div>
+            <div class="text-center mt-6 mb-8">
+              <h2 class="text-2xl font-bold text-brand-ink mb-2">Welcome Back!</h2>
+              <p class="text-brand-muted text-[13px] font-medium leading-relaxed max-w-[280px] mx-auto">Log in to keep the rally going, find matches, book courts, and meet players near you.</p>
+            </div>
+            <div class="space-y-4 mb-4">
+              <div>
+                <label class="text-[13px] font-bold text-brand-ink mb-1.5 block">Corporate Email</label>
+                <input type="text" value="andhika@company.com" class="w-full bg-brand-surface border border-transparent focus:border-brand-primary px-4 py-3.5 rounded-2xl text-[14px] font-medium text-brand-ink outline-none transition-colors" />
+              </div>
+              <div>
+                <label class="text-[13px] font-bold text-brand-ink mb-1.5 block">Password</label>
+                <input type="password" value="password1234" class="w-full bg-brand-surface border border-transparent focus:border-brand-primary px-4 py-3.5 rounded-2xl text-[14px] font-medium text-brand-ink outline-none transition-colors" />
+              </div>
+              <div class="flex justify-end"><button class="text-[12px] font-bold text-brand-muted">Forgot Password?</button></div>
+            </div>
+            <button id="loginSubmit" class="w-full py-4 bg-brand-primary text-white font-bold text-lg rounded-2xl shadow-lg shadow-brand-primary/30 hover:opacity-90 transition-opacity mb-4 mt-auto">Login</button>
+            <p class="text-center text-[12px] font-medium text-brand-muted">Need access? <button class="font-bold text-brand-primary">Contact HR</button></p>
+          </div>
+        </div>
+
+        <!-- 3. Interest swipe -->
+        <div data-ob="interests" class="ob-screen absolute inset-0 hidden flex-col bg-brand-paper pt-14 pb-7 px-5 overflow-hidden">
+          <div class="px-1 mb-4">
+            <p class="text-[11px] font-bold tracking-[0.2em] text-brand-muted uppercase mb-2">Step 1 of 2 • Your Vibe</p>
+            <h1 class="text-[26px] font-black text-brand-ink tracking-tight leading-tight mb-1.5">Swipe to build your feed</h1>
+            <p class="text-brand-muted text-[14px] font-medium leading-relaxed">Swipe right or tap <span class="text-brand-primary font-bold">More</span> on what you love. Left to pass.</p>
+          </div>
+          <div id="interestProgress" class="flex gap-1.5 mb-4 px-1"></div>
+          <div id="interestStack" class="relative flex-1 mb-3"></div>
+          <button id="interestSkip" class="w-full py-3 text-brand-muted font-bold text-[14px] press transition-transform">Skip for now</button>
+        </div>
+
+        <!-- 4. Connect device -->
+        <div data-ob="connect" class="ob-screen absolute inset-0 hidden flex-col bg-brand-surface text-brand-ink overflow-hidden">
+          <div class="absolute inset-0 pointer-events-none opacity-40">
+            <div class="absolute top-0 right-0 w-80 h-80 rounded-full bg-brand-primary-light blur-[100px]"></div>
+          </div>
+          <div id="connectBase" class="flex-1 flex flex-col justify-between pt-16 pb-8 px-6 z-10">
+            <div class="text-center mt-2">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-brand-primary bg-brand-primary-light px-3.5 py-1.5 rounded-full inline-block mb-3 border border-brand-primary/10">Step 2 of 2 • Health Hub</span>
+              <h1 class="text-3xl font-black text-brand-ink tracking-tight leading-tight font-display">Enable Live Tracking</h1>
+              <p class="text-brand-muted text-[14px] font-medium leading-relaxed mt-2.5 max-w-[320px] mx-auto">Connect Rally to log your real-world activities, track metrics, and climb the leaderboards.</p>
+            </div>
+            <div class="flex-1 flex flex-col items-center justify-center py-6">
+              <div class="relative w-56 h-56 flex items-center justify-center">
+                <div class="absolute w-44 h-44 rounded-full bg-brand-primary-light blur-xl animate-pulse"></div>
+                <div class="absolute w-40 h-40 rounded-full border border-brand-primary/10 bg-brand-surface"></div>
+                <div class="relative w-28 h-28 bg-brand-paper rounded-[28px] border border-brand-border shadow-md flex flex-col items-center justify-center gap-1">
+                  <span class="text-[7px] text-brand-primary font-black uppercase tracking-wider">Rally Live</span>
+                  <i data-lucide="activity" class="w-6 h-6 text-brand-primary"></i>
+                  <span class="text-[11px] font-extrabold text-brand-ink">10,482</span>
+                  <span class="text-[6px] text-brand-muted font-bold tracking-widest uppercase">STEPS</span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-4 space-y-3 z-10">
+              <button data-connect="apple" class="w-full py-4 px-5 bg-brand-primary text-white font-extrabold text-base rounded-full shadow-lg shadow-brand-primary/25 hover:opacity-95 transition-opacity flex items-center justify-between">
+                <span class="flex items-center gap-3"><span class="w-7 h-7 bg-white/10 rounded-full flex items-center justify-center"><i data-lucide="heart" class="w-4 h-4 fill-current"></i></span>Sync Apple Health</span>
+                <i data-lucide="arrow-right" class="w-5 h-5 text-white/80"></i>
+              </button>
+              <button data-connect="ble" class="w-full py-4 px-5 bg-brand-paper border border-brand-border text-brand-ink font-extrabold text-base rounded-full shadow-sm flex items-center justify-between">
+                <span class="flex items-center gap-3"><span class="w-7 h-7 bg-brand-primary-light rounded-full flex items-center justify-center text-brand-primary"><i data-lucide="cpu" class="w-4 h-4"></i></span>Scan Bluetooth Devices</span>
+                <i data-lucide="arrow-right" class="w-5 h-5 text-brand-muted"></i>
+              </button>
+              <button id="connectSkip" class="w-full text-center py-2 text-xs font-extrabold text-brand-muted uppercase tracking-wider">Skip Connection &gt;</button>
+            </div>
+          </div>
+          <!-- success -->
+          <div id="connectSuccess" class="absolute inset-0 z-20 hidden flex-col justify-between pt-16 pb-8 px-6 bg-brand-surface text-center">
+            <div class="flex-1 flex flex-col items-center justify-center fade-up">
+              <div class="w-24 h-24 bg-brand-primary text-white rounded-full flex items-center justify-center shadow-xl shadow-brand-primary/20 mb-8"><i data-lucide="check" class="w-12 h-12"></i></div>
+              <h1 class="text-3xl font-black text-brand-ink tracking-tight font-display mb-3">All Systems Connected!</h1>
+              <p class="text-brand-muted text-[15px] font-medium leading-relaxed max-w-[310px] mx-auto mb-8">Your health data is now synchronized. Rally will automatically fetch your active loops to count toward company milestones.</p>
+              <div class="w-full max-w-[320px] bg-brand-paper border border-brand-border rounded-[24px] p-5 shadow-sm text-left">
+                <div class="flex items-center justify-between border-b border-brand-border pb-3 mb-3">
+                  <span class="text-[11px] font-extrabold text-brand-muted tracking-wider uppercase">Synced Metrics</span>
+                  <span class="text-[10px] font-bold text-brand-primary bg-brand-primary-light px-2.5 py-1 rounded-full uppercase">Live Stream</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="bg-brand-surface border border-brand-border/60 p-3 rounded-2xl"><span class="text-[10px] font-bold text-brand-muted uppercase block">Steps Today</span><span class="text-lg font-black text-brand-ink mt-1.5 block">10,482</span><span class="text-[9px] text-brand-primary font-bold mt-1.5 block">✓ Verified</span></div>
+                  <div class="bg-brand-surface border border-brand-border/60 p-3 rounded-2xl"><span class="text-[10px] font-bold text-brand-muted uppercase block">Caloric Burn</span><span class="text-lg font-black text-brand-ink mt-1.5 block">412 kcal</span><span class="text-[9px] text-brand-primary font-bold mt-1.5 block">✓ Verified</span></div>
+                </div>
+              </div>
+            </div>
+            <button id="enterRally" class="w-full py-4 bg-brand-primary text-white font-extrabold text-base rounded-full shadow-lg shadow-brand-primary/20 flex items-center justify-center gap-2">Let's Enter Rally!<i data-lucide="arrow-right" class="w-5 h-5"></i></button>
+          </div>
+          <!-- bottom sheet -->
+          <div id="connectSheetBackdrop" class="absolute inset-0 bg-brand-onyx/40 z-30 hidden"></div>
+          <div id="connectSheet" class="sheet absolute bottom-0 inset-x-0 bg-brand-paper rounded-t-[32px] border-t border-brand-border shadow-[0_-8px_30px_rgba(26,29,26,0.12)] z-40 flex flex-col p-6 pb-8">
+            <div class="w-12 h-1.5 bg-brand-border rounded-full mx-auto mb-5"></div>
+            <button id="connectSheetClose" class="absolute top-4 right-6 p-2 text-brand-muted hover:text-brand-ink rounded-full transition-colors"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <div class="mb-5"><h2 id="sheetTitle" class="text-xl font-black text-brand-ink font-display"></h2><p id="sheetDesc" class="text-brand-muted text-xs font-medium mt-1 leading-normal"></p></div>
+            <div id="sheetBody" class="min-h-[180px] max-h-[280px] overflow-y-auto no-scrollbar py-1"></div>
+            <div id="sheetActions" class="border-t border-brand-border pt-4 mt-4 flex gap-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ BOTTOM NAV ============ -->
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2.5 z-50">
+        <div class="bg-brand-paper/90 backdrop-blur-xl border border-black/5 dark:border-white/10 rounded-full px-3 py-2.5 flex items-center gap-1 shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
+          <button data-nav="home" class="nav-btn flex items-center justify-center rounded-full transition-all duration-300 bg-brand-onyx dark:bg-brand-primary text-white px-4 py-2.5"><i data-lucide="home" class="w-[22px] h-[22px]"></i></button>
+          <button data-nav="leaderboard" class="nav-btn flex items-center justify-center rounded-full transition-all duration-300 text-brand-muted p-2.5"><i data-lucide="activity" class="w-[22px] h-[22px]"></i></button>
+          <button data-nav="chat" class="nav-btn flex items-center justify-center rounded-full transition-all duration-300 text-brand-muted p-2.5"><i data-lucide="message-circle" class="w-[22px] h-[22px]"></i></button>
+          <button data-nav="profile" class="nav-btn flex items-center justify-center rounded-full transition-all duration-300 text-brand-muted p-2.5"><i data-lucide="user" class="w-[22px] h-[22px]"></i></button>
+        </div>
+        <button data-nav="discover" class="nav-btn w-[52px] h-[52px] rounded-full flex items-center justify-center shadow-[0_8px_30px_rgba(0,0,0,0.18)] transition-all duration-300 active:scale-95 bg-brand-onyx dark:bg-brand-primary text-white"><i data-lucide="search" class="w-[22px] h-[22px]"></i></button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // ---------------- DATA ----------------
+    const suggestions = [
+      { id:"tennis-league", name:"Tennis League", category:"Because you love Racquet Sports", corp:"Acme Corp", description:"Competitive summer league. Advanced players welcome.", cta:"Join Community", route:"community", img:"https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?q=80&w=600&auto=format&fit=crop", members:487, avatars:["https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=80&auto=format&fit=crop","https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=80&auto=format&fit=crop","https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=80&auto=format&fit=crop","https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=80&auto=format&fit=crop"] },
+      { id:"company-stepathon", name:"Company Stepathon", category:"Trending Challenge", corp:"Acme Corp", description:"Step up for your team! 100k step challenge this month.", cta:"Join Challenge", route:"challenge", img:"https://images.unsplash.com/photo-1552674605-db6ffd4facb5?q=80&w=600&auto=format&fit=crop", members:542, avatars:["https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=80&auto=format&fit=crop","https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=80&auto=format&fit=crop","https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=80&auto=format&fit=crop","https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=80&auto=format&fit=crop"] },
+      { id:"weekend-runs", name:"Weekend Runs", category:"Because you love Run & Ride", corp:"Acme Wellness", description:"Early morning runs through downtown. All paces welcome.", cta:"Join Community", route:"community", img:"https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?q=80&w=600&auto=format&fit=crop", members:312, avatars:["https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=80&auto=format&fit=crop","https://images.unsplash.com/photo-1463453091185-61582044d556?q=80&w=80&auto=format&fit=crop","https://images.unsplash.com/photo-1488161628813-04466f872be2?q=80&w=80&auto=format&fit=crop","https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=80&auto=format&fit=crop"] },
+      { id:"quarterly-hackathon", name:"Quarterly Hackathon", category:"Suggested Event", corp:"Acme Engineering", description:"Build something amazing in 48 hours. Prizes to be won!", cta:"Learn More", route:"challenge", img:"https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=600&auto=format&fit=crop", members:80, avatars:["https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=80&auto=format&fit=crop","https://images.unsplash.com/photo-1521119989659-a83eee488004?q=80&w=80&auto=format&fit=crop","https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=80&auto=format&fit=crop","https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=80&auto=format&fit=crop"] },
+    ];
+
+    const upcomingEvents = [
+      { title:"Badminton Doubles", category:"Sports & Recreation", img:"https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&q=80&w=800", time:"Today, 6:00 PM", location:"Downtown Arena", host:"Sarah J.", hostSeed:"Sarah", spots:"2 of 4 left", level:"Intermediate", about:"Casual doubles after work — all intermediate players welcome. Rackets provided, just bring your shoes. Company covers the court fee.", going:3, corp:"Engineering Dept", cta:"RSVP", icon:"🏸" },
+      { title:"Quarterly Town Hall", category:"Company Social", img:"https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=800", time:"Fri, 4:00 PM", location:"HQ Auditorium", host:"People & Culture", hostSeed:"Culture", spots:"Open to all", level:"Everyone", about:"Company-wide town hall followed by networking drinks. Hear the latest product and culture updates, then meet teammates across departments.", going:128, corp:"People & Culture", cta:"Add to Calendar", icon:"🎤" },
+    ];
+
+    const communities = [
+      { name:"Morning Runners", category:"Sports", corp:"Acme Corp", members:210, img:"https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?q=80&w=600&auto=format&fit=crop", avatars:["https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=80&auto=format&fit=crop","https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=80&auto=format&fit=crop","https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=80&auto=format&fit=crop","https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=80&auto=format&fit=crop"] },
+      { name:"Photography Club", category:"Creative", corp:"Acme Corp", members:124, img:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=600&auto=format&fit=crop", avatars:["https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=80&auto=format&fit=crop","https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=80&auto=format&fit=crop","https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=80&auto=format&fit=crop","https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=80&auto=format&fit=crop"] },
+      { name:"Board Games HQ", category:"Social", corp:"Acme Corp", members:65, img:"https://images.unsplash.com/photo-1610890716171-6b1bb98ffaed?q=80&w=600&auto=format&fit=crop", avatars:["https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=80&auto=format&fit=crop","https://images.unsplash.com/photo-1463453091185-61582044d556?q=80&w=80&auto=format&fit=crop","https://images.unsplash.com/photo-1488161628813-04466f872be2?q=80&w=80&auto=format&fit=crop","https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=80&auto=format&fit=crop"] },
+    ];
+
+    const activities = [
+      { title:"After-work Badminton", category:"Sports", time:"Today, 6:00 PM", location:"Downtown Arena", joined:2, max:4, level:"Intermediate", price:"Company Paid", corp:"Engineering Dept", host:"Sarah J.", img:"https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?q=80&w=400&auto=format&fit=crop" },
+      { title:"Canvas & Coffee", category:"Creative", time:"Tomorrow, 10:00 AM", location:"HQ Rooftop Cafe", joined:8, max:12, level:"All Levels", price:"Free", corp:"People & Culture", host:"Mike C.", img:"https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?q=80&w=400&auto=format&fit=crop" },
+    ];
+
+    const feed = [
+      { user:"Alex M.", action:"joined", event:"Canvas & Coffee", time:"2h ago", avatar:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&auto=format&fit=crop" },
+      { user:"Sarah J.", action:"created", event:"Morning Tennis Singles", time:"4h ago", avatar:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100&auto=format&fit=crop" },
+      { user:"Engineering Team", action:"won", event:"Badminton Tournament", time:"1d ago", avatar:"https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=100&auto=format&fit=crop" },
+    ];
+
+    const leaders = [
+      { rank:1, name:"Sarah J.", pts:"4,820 pts", seed:"Sarah" },
+      { rank:2, name:"Andhika G.", pts:"4,510 pts", seed:"Andhika" },
+      { rank:3, name:"Mike C.", pts:"4,180 pts", seed:"Mike" },
+      { rank:4, name:"Alex M.", pts:"3,940 pts", seed:"Alex" },
+      { rank:5, name:"Priya N.", pts:"3,610 pts", seed:"Priya" },
+    ];
+
+    const REACTIONS = [{ key:"like", emoji:"👍" },{ key:"love", emoji:"❤️" },{ key:"celebrate", emoji:"🎉" },{ key:"fire", emoji:"🔥" }];
+
+    // Live games happening now that you can jump into
+    const liveGames = [
+      { title:"3v3 Basketball Run", category:"Sports & Recreation", img:"https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=800&auto=format&fit=crop", time:"Live now · started 12m ago", location:"HQ Court B", host:"Mike C.", hostSeed:"Mike", spots:"1 of 6 left", level:"All Levels", about:"Pickup 3v3 in full swing — one spot just opened up. Jump in for the next game, winners stay on.", going:5, corp:"Sales Dept", cta:"Join Now", icon:"🏀", live:true, minsLeft:8, accent:"#E8863B",
+        players:[
+          { name:"Mike C.", seed:"Mike", corp:"Sales Dept", level:"Advanced", host:true },
+          { name:"Alex M.", seed:"Alex", corp:"Engineering", level:"Intermediate" },
+          { name:"Priya N.", seed:"Priya", corp:"Design Guild", level:"Amateur" },
+          { name:"Jordan K.", seed:"Jordan", corp:"Sales Dept", level:"Advanced" },
+          { name:"Sam T.", seed:"Sam", corp:"Product Team", level:"Intermediate" },
+        ] },
+      { title:"Lunchtime 5-a-side", category:"Sports & Recreation", img:"https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=800&auto=format&fit=crop", time:"Live now · started 5m ago", location:"Rooftop Turf", host:"Diego R.", hostSeed:"Diego", spots:"2 of 10 left", level:"Intermediate", about:"Fast-paced 5-a-side football on the rooftop turf. Boots optional, energy required. Two spots left before kickoff.", going:8, corp:"Product Team", cta:"Join Now", icon:"⚽", live:true, minsLeft:22, accent:"#3B7DE8",
+        players:[
+          { name:"Diego R.", seed:"Diego", corp:"Product Team", level:"Advanced", host:true },
+          { name:"Nina W.", seed:"Nina", corp:"Marketing", level:"Intermediate" },
+          { name:"Tom H.", seed:"Tom", corp:"Finance Dept", level:"Advanced" },
+          { name:"Lena P.", seed:"Lena", corp:"People & Culture", level:"Amateur" },
+          { name:"Raj S.", seed:"Raj", corp:"Engineering", level:"Intermediate" },
+          { name:"Omar B.", seed:"Omar", corp:"Product Team", level:"Amateur" },
+        ] },
+      { title:"Table Tennis Ladder", category:"Sports & Recreation", img:"https://images.unsplash.com/photo-1534158914592-062992fbe900?q=80&w=800&auto=format&fit=crop", time:"Live now · open table", location:"Break Room 3", host:"Priya N.", hostSeed:"Priya", spots:"Open table", level:"All Levels", about:"Winner-stays-on table tennis ladder. Grab a paddle and challenge the current champ.", going:4, corp:"Design Guild", cta:"Join Now", icon:"🏓", live:true, minsLeft:40, accent:"#5D7150",
+        players:[
+          { name:"Priya N.", seed:"Priya", corp:"Design Guild", level:"Advanced", host:true },
+          { name:"Chen L.", seed:"Chen", corp:"Engineering", level:"Advanced" },
+          { name:"Maya R.", seed:"Maya", corp:"Marketing", level:"Amateur" },
+          { name:"Ben O.", seed:"Ben", corp:"Sales Dept", level:"Intermediate" },
+        ] },
+    ];
+    const skillStyles = {
+      Amateur:     { bg:"bg-sky-500/15", text:"text-sky-500", dot:"#0EA5E9" },
+      Intermediate:{ bg:"bg-amber-500/15", text:"text-amber-500", dot:"#F59E0B" },
+      Advanced:    { bg:"bg-rose-500/15", text:"text-rose-500", dot:"#F43F5E" },
+    };
+
+    // Games you've already joined
+    const myGames = [
+      { title:"Badminton Doubles", category:"Sports & Recreation", img:"https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&q=80&w=800", time:"Today, 6:00 PM", location:"Downtown Arena", host:"Sarah J.", hostSeed:"Sarah", spots:"2 of 4 left", level:"Intermediate", about:"Casual doubles after work — all intermediate players welcome. Rackets provided, just bring your shoes. Company covers the court fee.", going:3, corp:"Engineering Dept", cta:"View Details", icon:"🏸", status:"Confirmed", when:"Today · 6:00 PM" },
+      { title:"Sunrise Yoga Flow", category:"Wellness", img:"https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop", time:"Wed, 7:00 AM", location:"HQ Rooftop", host:"Anna L.", hostSeed:"Anna", spots:"6 of 15 left", level:"All Levels", about:"Start the day grounded with a 45-minute vinyasa flow at sunrise. Mats provided, all levels welcome.", going:9, corp:"People & Culture", cta:"View Details", icon:"🧘", status:"Confirmed", when:"Wed · 7:00 AM" },
+      { title:"Squash Ladder Match", category:"Sports & Recreation", img:"https://images.unsplash.com/photo-1613918431703-aa50889e3be9?q=80&w=800&auto=format&fit=crop", time:"Fri, 12:30 PM", location:"City Squash Club", host:"Tom H.", hostSeed:"Tom", spots:"Confirmed 1v1", level:"Advanced", about:"Ranked ladder match against Tom H. Best of 5 games. Winner climbs two spots.", going:2, corp:"Finance Dept", cta:"View Details", icon:"🎾", status:"Waitlist", when:"Fri · 12:30 PM" },
+    ];
+
+    // Trendy feed of what's buzzing across the community
+    const trending = [
+      { user:"Sarah J.", handle:"Engineering Dept", avatar:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100&auto=format&fit=crop", time:"1h", tag:"Tennis League", text:"Smashed a new personal best at the morning run — 5k under 22 min! Who's joining tomorrow? 🏃‍♀️🔥", img:"https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?q=80&w=800&auto=format&fit=crop", likes:142, comments:23 },
+      { user:"Engineering Team", handle:"Acme Corp", avatar:"https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=100&auto=format&fit=crop", time:"3h", tag:"Badminton Tournament", text:"We took the trophy at the inter-dept badminton finals! GG to Design for a nail-biter of a final. 🏸🏆", img:"https://images.unsplash.com/photo-1521412644187-c49fa049e84d?q=80&w=800&auto=format&fit=crop", likes:318, comments:57 },
+      { user:"Mike C.", handle:"Sales Dept", avatar:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&auto=format&fit=crop", time:"5h", tag:"3v3 Basketball", text:"Court B run every lunch this week has been electric. Bring your A-game 🏀", img:"", likes:86, comments:12 },
+    ];
+
+    const discoverTabsDef = [
+      { key:"live", label:"Live Games", icon:"radio" },
+      { key:"mine", label:"My Games", icon:"ticket" },
+      { key:"events", label:"Events", icon:"calendar-days" },
+      { key:"trending", label:"Trending", icon:"flame" },
+    ];
+    let discoverTab = "live";
+
+    // ---------------- HELPERS ----------------
+    const $ = (s, r=document) => r.querySelector(s);
+    const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+    const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+    const refreshIcons = () => window.lucide && lucide.createIcons();
+
+    // ---------------- THEME ----------------
+    let dark = false;
+    function applyTheme() {
+      $("#phone").classList.toggle("dark", dark);
+      document.documentElement.classList.toggle("dark", dark);
+      // external toggle icon
+      $("#extToggle").innerHTML = dark ? '<i data-lucide="sun" class="w-5 h-5"></i>' : '<i data-lucide="moon" class="w-5 h-5 text-slate-700"></i>';
+      // in-app dark icons / labels / switches
+      $$("[data-darkicon]").forEach(i => i.setAttribute("data-lucide", dark ? "sun" : "moon"));
+      $$("[data-darklabel]").forEach(l => l.textContent = dark ? "On" : "Off");
+      $$("[data-darkswitch]").forEach(s => {
+        s.classList.toggle("bg-brand-primary", dark);
+        s.classList.toggle("justify-end", dark);
+        s.classList.toggle("bg-brand-border", !dark);
+        s.classList.toggle("justify-start", !dark);
+      });
+      refreshIcons();
+    }
+    function toggleDark(){ dark = !dark; applyTheme(); }
+    $("#extToggle").addEventListener("click", toggleDark);
+    document.addEventListener("click", (e) => { if (e.target.closest("[data-darktoggle]")) toggleDark(); });
+
+    // ---------------- NAV ----------------
+    function showScreen(name) {
+      $$("[data-screen]").forEach(s => s.classList.toggle("active", s.dataset.screen === name));
+      $$(".nav-btn").forEach(b => {
+        const active = b.dataset.nav === name;
+        if (b.dataset.nav === "discover") {
+          b.classList.toggle("bg-brand-primary", active);
+          b.classList.toggle("bg-brand-onyx", !active);
+          b.classList.toggle("dark:bg-brand-primary", true);
+        } else {
+          b.classList.toggle("bg-brand-onyx", active);
+          b.classList.toggle("dark:bg-brand-primary", active);
+          b.classList.toggle("text-white", active);
+          b.classList.toggle("px-4", active);
+          b.classList.toggle("text-brand-muted", !active);
+          b.classList.toggle("p-2.5", !active);
+          b.classList.toggle("py-2.5", active);
+        }
+      });
+    }
+    $$(".nav-btn").forEach(b => b.addEventListener("click", () => showScreen(b.dataset.nav)));
+
+    // ---------------- RENDER: HERO CAROUSEL ----------------
+    const PEEK = 38;
+    let heroIndex = 0;
+    function renderHero() {
+      const stack = $("#heroStack");
+      stack.innerHTML = "";
+      suggestions.forEach((s, i) => {
+        const offset = i - heroIndex;
+        const distance = Math.abs(offset);
+        const isActive = offset === 0;
+        const card = el(`
+          <div class="absolute top-2 w-[300px] h-[236px] rounded-[28px] overflow-hidden shadow-xl ${isActive ? "cursor-grab active:cursor-grabbing" : ""}"
+            style="left:calc(50% - 150px); z-index:${suggestions.length - distance};
+            transform: translateX(${offset*PEEK}px) scale(${1 - Math.min(distance,2)*0.08});
+            opacity:${distance>2?0:1-distance*0.35}; pointer-events:${distance>1?"none":"auto"};
+            transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s;">
+            <img src="${s.img}" alt="${s.name}" draggable="false" class="absolute inset-0 w-full h-full object-cover pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/15"></div>
+            <div class="absolute top-3 left-3 right-3 flex items-start gap-2">
+              <span class="bg-white/20 backdrop-blur-md border border-white/25 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-white max-w-[220px] truncate">${s.category}</span>
+            </div>
+            <div class="absolute inset-x-0 bottom-0 p-4">
+              <h3 class="font-black text-[21px] text-white tracking-tight leading-tight mb-1.5 drop-shadow-md">${s.name}</h3>
+              <span class="inline-flex items-center gap-1 bg-amber-400/90 text-brand-onyx px-2 py-0.5 rounded-full text-[10px] font-bold mb-2 shadow-sm"><i data-lucide="building-2" class="w-3 h-3"></i>${s.corp}</span>
+              <p class="text-[12px] text-white/80 font-medium mb-3 leading-snug max-w-[230px]">${s.description}</p>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <div class="flex -space-x-2.5">${s.avatars.map(a=>`<img src="${a}" draggable="false" class="w-7 h-7 rounded-full object-cover border-2 border-white/90 shadow-sm pointer-events-none" />`).join("")}</div>
+                  <span class="text-[11px] font-bold text-white/90">${s.members} members</span>
+                </div>
+                <button data-heroidx="${i}" class="hero-cta bg-brand-paper text-brand-ink hover:bg-white hover:text-black px-3.5 py-2 rounded-full text-[12px] font-bold flex items-center gap-1 shadow-md active:scale-95 transition-all">${s.cta}<i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+          </div>`);
+        stack.appendChild(card);
+      });
+      // dots
+      const dots = $("#heroDots");
+      dots.innerHTML = "";
+      suggestions.forEach((_, i) => {
+        const d = el(`<button class="h-1.5 rounded-full transition-all ${i===heroIndex?"w-4 bg-brand-primary":"w-1.5 bg-brand-muted/30"}"></button>`);
+        d.addEventListener("click", () => { heroIndex = i; renderHero(); });
+        dots.appendChild(d);
+      });
+      // hero CTA
+      $$(".hero-cta", stack).forEach(b => b.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const s = suggestions[+b.dataset.heroidx];
+        if (s.route === "community") openCommunity({ name:s.name, category:s.category.replace(/^Because you love /i,""), corp:s.corp, members:s.members, img:s.img, avatars:s.avatars });
+      }));
+      refreshIcons();
+      enableSwipe(stack);
+    }
+    function enableSwipe(stack) {
+      const active = stack.querySelector('[style*="pointer-events:auto"]');
+      let startX = null;
+      const onDown = (e) => { startX = (e.touches ? e.touches[0].clientX : e.clientX); };
+      const onUp = (e) => {
+        if (startX === null) return;
+        const endX = (e.changedTouches ? e.changedTouches[0].clientX : e.clientX);
+        const dx = endX - startX; startX = null;
+        if (dx < -60 && heroIndex < suggestions.length - 1) { heroIndex++; renderHero(); }
+        else if (dx > 60 && heroIndex > 0) { heroIndex--; renderHero(); }
+      };
+      stack.onmousedown = onDown; stack.onmouseup = onUp;
+      stack.ontouchstart = onDown; stack.ontouchend = onUp;
+    }
+
+    // ---------------- RENDER: UPCOMING ----------------
+    function renderUpcoming() {
+      const wrap = $("#upcomingList"); wrap.innerHTML = "";
+      upcomingEvents.forEach(ev => {
+        const row = el(`
+          <div class="bg-brand-paper dark:bg-white/[0.06] dark:backdrop-blur-xl rounded-[20px] p-4 border border-brand-border dark:border-white/10 press transition-transform cursor-pointer relative overflow-hidden shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 bg-brand-surface dark:bg-white/10 rounded-xl flex items-center justify-center text-2xl shadow-sm border border-brand-border dark:border-white/10 shrink-0">${ev.icon || "📅"}</div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-bold text-[15px] text-brand-ink mb-0.5 truncate">${ev.title}</h3>
+              <div class="flex items-center gap-2 text-[12px] text-brand-muted font-medium mb-1.5">
+                <span class="flex items-center gap-1 shrink-0"><i data-lucide="clock" class="w-3.5 h-3.5"></i>${ev.time.split(",").slice(-1)[0].trim()}</span>
+                <span class="shrink-0">•</span>
+                <span class="flex items-center gap-1 truncate"><i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate">${ev.location}</span></span>
+              </div>
+              <span class="inline-flex items-center bg-brand-primary-light text-brand-primary px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide">${ev.category}</span>
+            </div>
+            <i data-lucide="chevron-right" class="w-5 h-5 text-brand-muted shrink-0"></i>
+          </div>`);
+        row.addEventListener("click", () => openEvent(ev));
+        wrap.appendChild(row);
+      });
+      refreshIcons();
+    }
+
+    // ---------------- RENDER: COMMUNITIES ROW ----------------
+    function renderCommunities() {
+      const wrap = $("#communityRow"); wrap.innerHTML = "";
+      communities.forEach(c => {
+        const card = el(`
+          <div class="w-[260px] h-[180px] shrink-0 snap-center rounded-[24px] shadow-lg overflow-hidden relative press transition-transform cursor-pointer">
+            <img src="${c.img}" class="absolute inset-0 w-full h-full object-cover" alt="${c.name}" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10"></div>
+            <div class="absolute top-3 left-3 bg-white/20 backdrop-blur-md border border-white/25 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-white">${c.category}</div>
+            <div class="absolute top-3 right-3 bg-amber-400/90 text-brand-onyx px-2 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 shadow-sm"><i data-lucide="building-2" class="w-3 h-3"></i>${c.corp}</div>
+            <div class="absolute inset-x-0 bottom-0 p-4">
+              <h4 class="font-black text-[18px] text-white tracking-tight leading-tight mb-2.5 drop-shadow-md">${c.name}</h4>
+              <div class="flex items-center gap-2.5">
+                <div class="flex -space-x-2.5">${c.avatars.map(a=>`<img src="${a}" class="w-7 h-7 rounded-full object-cover border-2 border-white/90 shadow-sm" />`).join("")}</div>
+                <span class="text-[12px] font-bold text-white/90">${c.members} members</span>
+              </div>
+            </div>
+          </div>`);
+        card.addEventListener("click", () => openCommunity(c));
+        wrap.appendChild(card);
+      });
+      refreshIcons();
+    }
+
+    // ---------------- RENDER: ACTIVITIES ----------------
+    function renderActivities() {
+      const wrap = $("#activityList"); wrap.innerHTML = "";
+      activities.forEach(a => {
+        const card = el(`
+          <div class="bg-brand-paper dark:bg-white/[0.06] dark:backdrop-blur-xl rounded-[20px] border border-brand-border dark:border-white/10 shadow-sm overflow-hidden press transition-transform cursor-pointer flex items-center p-3 gap-4">
+            <div class="h-24 w-24 rounded-xl relative overflow-hidden shrink-0">
+              <img src="${a.img}" class="w-full h-full object-cover" alt="${a.title}" />
+              <div class="absolute top-1.5 left-1.5 bg-white/90 backdrop-blur-sm px-1.5 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider text-brand-ink">${a.category}</div>
+            </div>
+            <div class="flex-1 min-w-0 py-1">
+              <div class="flex justify-between items-start mb-1">
+                <h3 class="font-bold text-[15px] text-brand-ink truncate pr-2">${a.title}</h3>
+                <span class="bg-brand-primary-light text-brand-primary text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md shrink-0">${a.price === "Company Paid" ? "Paid" : a.price}</span>
+              </div>
+              <div class="flex items-center gap-3 text-[11px] text-brand-muted font-semibold mb-2">
+                <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i>${a.time.split(",")[0]}</span>
+                <span class="flex items-center gap-1 truncate"><i data-lucide="map-pin" class="w-3 h-3"></i>${a.location}</span>
+              </div>
+              <div class="mb-3"><span class="inline-flex items-center gap-1 bg-brand-primary-light text-brand-primary px-2 py-0.5 rounded-md text-[10px] font-bold"><i data-lucide="building-2" class="w-3 h-3"></i>${a.corp}</span></div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3 text-[11px] font-bold text-brand-ink">
+                  <span class="flex items-center gap-1"><i data-lucide="users" class="w-3 h-3 text-brand-muted"></i>${a.joined}/${a.max}</span>
+                  <span class="flex items-center gap-1"><i data-lucide="shield" class="w-3 h-3 text-brand-muted"></i>${a.level === "Intermediate" ? "Int." : a.level}</span>
+                </div>
+                <button class="bg-brand-primary text-white px-3 py-1.5 rounded-lg text-[11px] font-bold shadow-sm">Join</button>
+              </div>
+            </div>
+          </div>`);
+        card.addEventListener("click", () => openEvent({
+          title:a.title, category: a.category === "Sports" ? "Sports & Recreation" : a.category,
+          img:a.img, time:a.time, location:a.location, host:a.host, hostSeed:a.host.split(" ")[0],
+          spots:`${a.max-a.joined} of ${a.max} left`, level:a.level,
+          about:`Join ${a.title}, hosted by ${a.corp}. ${a.price==="Free"?"Free to attend — just bring yourself.":"Your company covers the cost."}`,
+          going:a.joined, corp:a.corp, cta:"RSVP"
+        }));
+        wrap.appendChild(card);
+      });
+      refreshIcons();
+    }
+
+    // ---------------- RENDER: FEED ----------------
+    function renderFeed() {
+      const wrap = $("#feedList"); wrap.innerHTML = "";
+      feed.forEach(f => wrap.appendChild(el(`
+        <div class="flex items-center gap-3 bg-brand-paper dark:bg-white/[0.06] dark:backdrop-blur-xl p-3 rounded-[16px] border border-brand-border dark:border-white/10 shadow-sm">
+          <img src="${f.avatar}" class="w-10 h-10 rounded-full object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <p class="text-[13px] text-brand-ink font-medium leading-tight"><span class="font-bold">${f.user}</span> ${f.action} <span class="font-bold text-brand-primary">${f.event}</span></p>
+            <span class="text-[11px] text-brand-muted font-semibold mt-0.5 block">${f.time}</span>
+          </div>
+        </div>`)));
+    }
+
+    // ---------------- RENDER: LEADERBOARD ----------------
+    function renderLeaders() {
+      const wrap = $("#leaderList"); wrap.innerHTML = "";
+      leaders.forEach(l => {
+        const me = l.name === "Andhika G.";
+        wrap.appendChild(el(`
+          <div class="flex items-center gap-3 p-3 rounded-[18px] border shadow-sm ${me?"bg-brand-primary-light border-brand-primary":"bg-brand-paper dark:bg-white/[0.06] dark:backdrop-blur-xl border-brand-border dark:border-white/10"}">
+            <span class="w-7 text-center font-black text-[15px] ${l.rank<=3?"text-brand-primary":"text-brand-muted"}">${l.rank}</span>
+            <img src="https://api.dicebear.com/7.x/notionists/svg?seed=${l.seed}&backgroundColor=f3f0ff" class="w-10 h-10 rounded-full border border-brand-border" />
+            <div class="flex-1"><p class="font-bold text-[14px] text-brand-ink">${l.name}</p><p class="text-[11px] text-brand-muted font-semibold">${l.pts}</p></div>
+            ${l.rank===1?'<span class="text-xl">🏆</span>':""}
+          </div>`));
+      });
+    }
+
+    // ---------------- RENDER: DISCOVER ----------------
+    function renderDiscoverTabs() {
+      const bar = $("#discoverTabs"); bar.innerHTML = "";
+      discoverTabsDef.forEach(t => {
+        const active = t.key === discoverTab;
+        const chip = el(`
+          <button class="flex items-center gap-1.5 shrink-0 px-4 py-2 rounded-full text-[12px] font-bold transition-colors ${active
+            ? "bg-brand-primary text-white shadow-sm"
+            : "bg-brand-paper dark:bg-white/[0.06] border border-brand-border dark:border-white/10 text-brand-muted"}">
+            <i data-lucide="${t.icon}" class="w-3.5 h-3.5"></i>${t.label}
+          </button>`);
+        chip.addEventListener("click", () => { discoverTab = t.key; renderDiscover(); });
+        bar.appendChild(chip);
+      });
+    }
+
+    function liveGameCard(g) {
+      const players = g.players || [];
+      const accent = g.accent || "#5D7150";
+      const shown = players.slice(0, 4);
+      const extra = Math.max(0, players.length - shown.length);
+      const avatarStack = shown.map((p, i) => {
+        const ring = (skillStyles[p.level] || {}).dot || "#fff";
+        return `<img src="https://api.dicebear.com/7.x/notionists/svg?seed=${p.seed}&backgroundColor=f3f0ff" class="w-8 h-8 rounded-full border-2 shadow-sm" style="border-color:${ring};margin-left:${i===0?0:-10}px;position:relative;z-index:${10-i}" />`;
+      }).join("");
+      const extraChip = extra ? `<span class="w-8 h-8 rounded-full bg-brand-onyx text-white text-[11px] font-black flex items-center justify-center border-2 border-brand-paper shadow-sm" style="margin-left:-10px;position:relative;z-index:5">+${extra}</span>` : "";
+
+      const card = el(`
+        <div class="rounded-[26px] overflow-hidden cursor-pointer press transition-all bg-brand-paper dark:bg-white/[0.04] border border-brand-border dark:border-white/10 shadow-[0_10px_40px_-8px_rgba(0,0,0,0.22)]">
+          <div class="relative h-[172px]">
+            <img src="${g.img}" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.05) 100%)"></div>
+            <div class="absolute inset-x-0 top-0 h-1.5" style="background:linear-gradient(90deg, ${accent}, transparent)"></div>
+            <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 bg-rose-500 text-white pl-2 pr-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.12em] shadow-lg">
+                <span class="relative flex w-1.5 h-1.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span><span class="relative inline-flex rounded-full w-1.5 h-1.5 bg-white"></span></span>Live
+              </span>
+              <span class="inline-flex items-center gap-1 bg-white/15 backdrop-blur-md border border-white/20 text-white px-2.5 py-1 rounded-full text-[10px] font-bold"><i data-lucide="timer" class="w-3 h-3"></i>${g.minsLeft}m to join</span>
+            </div>
+            <div class="absolute bottom-3.5 left-3.5 right-3.5">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-9 h-9 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-[18px] leading-none shadow-lg">${g.icon}</span>
+                <span class="text-[10px] font-black uppercase tracking-[0.14em] text-white/80">${g.spots}</span>
+              </div>
+              <h4 class="font-black text-[19px] text-white leading-tight drop-shadow-lg">${g.title}</h4>
+              <p class="text-[12px] text-white/85 font-semibold flex items-center gap-1 mt-0.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i>${g.location} · ${g.corp}</p>
+            </div>
+          </div>
+          <div class="p-4 flex items-center justify-between gap-3">
+            <button data-players class="flex items-center gap-2.5 min-w-0 press transition-transform">
+              <div class="flex items-center">${avatarStack}${extraChip}</div>
+              <span class="text-left leading-tight">
+                <span class="block text-[12px] font-black text-brand-ink">${players.length} playing</span>
+                <span class="block text-[10px] font-bold text-brand-primary flex items-center gap-0.5">Who's in <i data-lucide="chevron-right" class="w-3 h-3"></i></span>
+              </span>
+            </button>
+            <button data-join class="text-white px-5 py-2.5 rounded-full text-[13px] font-black flex items-center gap-1.5 shadow-lg active:scale-95 transition-transform" style="background:linear-gradient(135deg, ${accent}, ${accent}dd);box-shadow:0 8px 20px -6px ${accent}99"><i data-lucide="zap" class="w-4 h-4"></i>Join</button>
+          </div>
+        </div>`);
+      card.querySelector("[data-join]").addEventListener("click", (e) => { e.stopPropagation(); openEvent(g); });
+      card.querySelector("[data-players]").addEventListener("click", (e) => { e.stopPropagation(); openPlayers(g); });
+      card.addEventListener("click", () => openEvent(g));
+      return card;
+    }
+
+    // ---------------- PLAYERS SHEET ----------------
+    function openPlayers(g) {
+      const sheet = $("#playerSheet"), backdrop = $("#playerBackdrop");
+      $("#playerSheetTitle").textContent = `${g.icon} ${g.title}`;
+      $("#playerSheetSub").textContent = `${(g.players||[]).length} players · ${g.location}`;
+      const list = $("#playerList"); list.innerHTML = "";
+      (g.players || []).forEach(p => {
+        const s = skillStyles[p.level] || skillStyles.Amateur;
+        list.appendChild(el(`
+          <div class="flex items-center gap-3 bg-brand-surface dark:bg-white/[0.04] border border-brand-border dark:border-white/10 rounded-2xl p-3">
+            <img src="https://api.dicebear.com/7.x/notionists/svg?seed=${p.seed}&backgroundColor=f3f0ff" class="w-11 h-11 rounded-full border-2" style="border-color:${s.dot}" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <p class="text-[14px] font-black text-brand-ink truncate">${p.name}</p>
+                ${p.host ? `<span class="text-[9px] font-black uppercase tracking-widest bg-brand-primary-light text-brand-primary px-1.5 py-0.5 rounded">Host</span>` : ""}
+              </div>
+              <p class="text-[11px] font-bold text-brand-muted flex items-center gap-1 mt-0.5"><i data-lucide="building-2" class="w-3 h-3"></i>${p.corp}</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 ${s.bg} ${s.text} px-2.5 py-1.5 rounded-full text-[11px] font-black shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full" style="background:${s.dot}"></span>${p.level}
+            </span>
+          </div>`));
+      });
+      backdrop.classList.remove("hidden");
+      requestAnimationFrame(() => sheet.classList.add("open"));
+      refreshIcons();
+    }
+    function closePlayers() {
+      $("#playerSheet").classList.remove("open");
+      setTimeout(() => $("#playerBackdrop").classList.add("hidden"), 320);
+    }
+
+    function myGameCard(g) {
+      const confirmed = g.status === "Confirmed";
+      const card = el(`
+        <div class="${cardGlass} rounded-[24px] p-3 shadow-[0_4px_20px_rgb(0,0,0,0.05)] flex items-center gap-3 press transition-transform cursor-pointer">
+          <div class="relative w-[74px] h-[74px] rounded-[18px] overflow-hidden shrink-0">
+            <img src="${g.img}" class="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest ${confirmed ? "bg-brand-primary-light text-brand-primary" : "bg-amber-400/20 text-amber-600"}">
+                <i data-lucide="${confirmed ? "check" : "clock"}" class="w-2.5 h-2.5"></i>${g.status}
+              </span>
+            </div>
+            <h4 class="font-black text-[15px] text-brand-ink leading-tight truncate">${g.icon} ${g.title}</h4>
+            <p class="text-[11px] text-brand-muted font-semibold mt-1 flex items-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i>${g.when} · ${g.location}</p>
+          </div>
+          <i data-lucide="chevron-right" class="w-5 h-5 text-brand-muted shrink-0"></i>
+        </div>`);
+      card.addEventListener("click", () => openEvent(g));
+      return card;
+    }
+
+    function eventRow(ev) {
+      const card = el(`
+        <div class="${cardGlass} rounded-[24px] overflow-hidden shadow-[0_4px_20px_rgb(0,0,0,0.05)] press transition-transform cursor-pointer">
+          <div class="relative h-[120px]">
+            <img src="${ev.img}" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/65 to-black/0"></div>
+            <span class="absolute top-3 left-3 bg-white text-brand-onyx px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-widest shadow-sm">${ev.time}</span>
+            <div class="absolute bottom-3 left-3 right-3">
+              <h4 class="font-black text-[16px] text-white leading-tight drop-shadow">${ev.icon||""} ${ev.title}</h4>
+              <p class="text-[11px] text-white/85 font-semibold flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i>${ev.location}</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between px-4 py-3">
+            <p class="text-[11px] text-brand-muted font-semibold flex items-center gap-1"><i data-lucide="users" class="w-3.5 h-3.5"></i>${ev.going} going · ${ev.spots}</p>
+            <span class="text-brand-primary text-[12px] font-bold flex items-center gap-1">${ev.cta} <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+          </div>
+        </div>`);
+      card.addEventListener("click", () => openEvent(ev));
+      return card;
+    }
+
+    function trendingCard(p) {
+      return el(`
+        <div class="${cardGlass} rounded-[24px] p-4 shadow-[0_4px_20px_rgb(0,0,0,0.05)]">
+          <div class="flex items-center gap-3 mb-3">
+            <img src="${p.avatar}" class="w-10 h-10 rounded-full object-cover border border-brand-border" />
+            <div class="flex-1 min-w-0">
+              <p class="text-[14px] font-bold text-brand-ink leading-none truncate">${p.user}</p>
+              <p class="text-[11px] text-brand-muted font-semibold mt-1">${p.handle} · ${p.time}</p>
+            </div>
+            <span class="inline-flex items-center gap-1 bg-brand-primary-light text-brand-primary px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest"><i data-lucide="hash" class="w-2.5 h-2.5"></i>${p.tag}</span>
+          </div>
+          <p class="text-[14px] text-brand-ink font-medium leading-relaxed mb-3">${p.text}</p>
+          ${p.img ? `<div class="rounded-[18px] overflow-hidden mb-3 h-[180px]"><img src="${p.img}" class="w-full h-full object-cover" /></div>` : ""}
+          <div class="flex items-center gap-5 text-brand-muted">
+            <span class="flex items-center gap-1.5 text-[12px] font-bold"><i data-lucide="heart" class="w-4 h-4 text-red-500"></i>${p.likes}</span>
+            <span class="flex items-center gap-1.5 text-[12px] font-bold"><i data-lucide="message-circle" class="w-4 h-4"></i>${p.comments}</span>
+            <span class="flex items-center gap-1.5 text-[12px] font-bold ml-auto"><i data-lucide="share-2" class="w-4 h-4"></i></span>
+          </div>
+        </div>`);
+    }
+
+    function renderDiscover() {
+      renderDiscoverTabs();
+      const wrap = $("#discoverContent"); wrap.innerHTML = "";
+      const list = el(`<div class="space-y-3.5 fade-up"></div>`);
+      if (discoverTab === "live") {
+        wrap.appendChild(el(`<p class="text-[13px] font-bold text-brand-muted mb-3">${liveGames.length} games live right now — jump in.</p>`));
+        liveGames.forEach(g => list.appendChild(liveGameCard(g)));
+      } else if (discoverTab === "mine") {
+        wrap.appendChild(el(`<p class="text-[13px] font-bold text-brand-muted mb-3">You're in ${myGames.length} games.</p>`));
+        myGames.forEach(g => list.appendChild(myGameCard(g)));
+      } else if (discoverTab === "events") {
+        wrap.appendChild(el(`<p class="text-[13px] font-bold text-brand-muted mb-3">Happening around you.</p>`));
+        upcomingEvents.filter(ev => !ev.hosted).forEach(ev => list.appendChild(eventRow(ev)));
+      } else {
+        wrap.appendChild(el(`<p class="text-[13px] font-bold text-brand-muted mb-3">What's buzzing this week.</p>`));
+        trending.forEach(p => list.appendChild(trendingCard(p)));
+      }
+      wrap.appendChild(list);
+      refreshIcons();
+    }
+
+    // ---------------- OVERLAY: EVENT DETAIL ----------------
+    const cardGlass = "bg-brand-paper dark:bg-white/[0.06] dark:backdrop-blur-xl border border-brand-border dark:border-white/10";
+    function openEvent(ev) {
+      const o = $("#eventOverlay");
+      o.innerHTML = `
+        <div class="flex-1 overflow-y-auto no-scrollbar pb-28 relative">
+          <div class="relative h-[380px] w-full">
+            <img src="${ev.img}" alt="${ev.title}" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-brand-surface"></div>
+            <div class="absolute top-6 left-0 right-0 p-6 flex justify-between items-center z-10">
+              <button data-back class="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center text-white backdrop-blur-md border border-white/20 active:scale-95 transition-transform"><i data-lucide="arrow-left" class="w-5 h-5"></i></button>
+              <button class="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center text-white backdrop-blur-md border border-white/20 active:scale-95 transition-transform"><i data-lucide="share-2" class="w-5 h-5"></i></button>
+            </div>
+          </div>
+          <div class="px-5 -mt-24 relative z-20 space-y-4">
+            <div class="${cardGlass} rounded-[28px] p-6 shadow-[0_8px_30px_rgb(0,0,0,0.10)] fade-up">
+              <div class="flex items-center gap-2 mb-4">
+                <span class="inline-block bg-brand-surface dark:bg-white/10 text-brand-ink px-3 py-1.5 rounded-md text-[10px] font-black uppercase tracking-widest">${ev.category}</span>
+                ${ev.corp?`<span class="inline-flex items-center gap-1 bg-amber-400/90 text-brand-onyx px-2.5 py-1.5 rounded-md text-[10px] font-black uppercase tracking-widest"><i data-lucide="building-2" class="w-3 h-3"></i>${ev.corp}</span>`:""}
+              </div>
+              <h1 class="text-[28px] font-black text-brand-ink leading-tight mb-4">${ev.title}</h1>
+              <div class="flex items-center gap-4 border-t border-brand-border pt-4 mt-2">
+                <img src="https://api.dicebear.com/7.x/notionists/svg?seed=${ev.hostSeed}&backgroundColor=f3f0ff" class="w-12 h-12 rounded-full border border-brand-border" />
+                <div class="flex-1">
+                  <p class="text-[10px] font-bold text-brand-muted uppercase tracking-widest mb-0.5">Hosted By</p>
+                  <h3 class="text-[15px] font-bold text-brand-ink">${ev.host}</h3>
+                </div>
+                <button class="bg-brand-onyx dark:bg-brand-primary text-white px-4 py-2 rounded-full font-bold text-[12px] active:scale-95 transition-transform flex items-center gap-1.5"><i data-lucide="user-plus" class="w-3.5 h-3.5"></i>Follow</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 fade-up">
+              ${infoTile("clock","When",ev.time,"text-brand-primary","bg-brand-primary-light")}
+              ${infoTile("map-pin","Where",ev.location,"text-brand-primary","bg-brand-primary-light")}
+              ${infoTile("users","Spots",ev.spots,"text-amber-500","bg-amber-400/15")}
+              ${infoTile("shield","Level",ev.level,"text-brand-primary","bg-brand-primary-light")}
+            </div>
+            <div class="${cardGlass} rounded-[28px] p-6 shadow-[0_4px_20px_rgb(0,0,0,0.05)] fade-up">
+              <div class="flex items-center gap-2 mb-4"><i data-lucide="info" class="w-5 h-5 text-brand-ink"></i><h3 class="text-[18px] font-black text-brand-ink">About</h3></div>
+              <p class="text-[14px] text-brand-muted leading-relaxed font-medium">${ev.about}</p>
+            </div>
+            <div class="${cardGlass} rounded-[28px] p-6 shadow-[0_4px_20px_rgb(0,0,0,0.05)] fade-up">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-[16px] font-black text-brand-ink">Who's going</h3>
+                <div class="text-right leading-none"><span class="text-[20px] font-black text-brand-ink">${ev.going}</span><span class="text-[11px] font-bold text-brand-muted uppercase tracking-widest ml-1">Going</span></div>
+              </div>
+              <div class="space-y-2.5">${rosterRows(ev)}</div>
+            </div>
+          </div>
+        </div>
+        <div class="absolute bottom-8 left-0 right-0 px-6 z-50 pointer-events-none">
+          <button class="w-full bg-brand-primary text-white py-4 rounded-[20px] font-bold text-[16px] shadow-[0_8px_30px_rgba(93,113,80,0.4)] flex items-center justify-center gap-2 pointer-events-auto active:scale-[0.98] transition-transform"><i data-lucide="calendar-check" class="w-5 h-5"></i>${ev.cta || "RSVP"}</button>
+        </div>`;
+      o.querySelector("[data-back]").addEventListener("click", () => closeOverlay(o));
+      o.classList.add("open"); refreshIcons();
+    }
+    function infoTile(icon, label, value, fg, bg) {
+      return `<div class="${cardGlass} p-5 rounded-[24px] shadow-[0_4px_20px_rgb(0,0,0,0.05)] flex flex-col gap-2">
+        <div class="w-9 h-9 rounded-full ${bg} flex items-center justify-center ${fg}"><i data-lucide="${icon}" class="w-4 h-4"></i></div>
+        <div><p class="text-[10px] font-bold text-brand-muted uppercase tracking-widest mb-0.5">${label}</p><p class="text-[14px] font-bold text-brand-ink line-clamp-1">${value}</p></div>
+      </div>`;
+    }
+    const DEFAULT_ROSTER = [
+      { name:"Sarah J.", seed:"Sarah", corp:"Engineering", level:"Advanced" },
+      { name:"Mike C.", seed:"Mike", corp:"Sales Dept", level:"Intermediate" },
+      { name:"Priya N.", seed:"Priya", corp:"Design Guild", level:"Amateur" },
+    ];
+    function rosterRows(ev) {
+      let people = ev.players && ev.players.length ? ev.players.slice() : DEFAULT_ROSTER.slice();
+      if (ev.host && !people.some(p => p.name === ev.host)) {
+        people.unshift({ name: ev.host, seed: ev.hostSeed || ev.host, corp: ev.corp || "Host", level: ev.level && ev.level !== "All Levels" ? ev.level : "Advanced", host: true });
+      }
+      return people.map(p => {
+        const s = skillStyles[p.level] || skillStyles.Amateur;
+        return `
+          <div class="flex items-center gap-3 bg-brand-surface dark:bg-white/[0.04] border border-brand-border dark:border-white/10 rounded-2xl p-2.5">
+            <img src="https://api.dicebear.com/7.x/notionists/svg?seed=${p.seed}&backgroundColor=f3f0ff" class="w-10 h-10 rounded-full border-2" style="border-color:${s.dot}" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <p class="text-[13px] font-black text-brand-ink truncate">${p.name}</p>
+                ${p.host ? `<span class="text-[8px] font-black uppercase tracking-widest bg-brand-primary-light text-brand-primary px-1.5 py-0.5 rounded">Host</span>` : ""}
+              </div>
+              <p class="text-[11px] font-bold text-brand-muted flex items-center gap-1 mt-0.5"><i data-lucide="building-2" class="w-3 h-3"></i>${p.corp}</p>
+            </div>
+            <span class="inline-flex items-center gap-1 ${s.bg} ${s.text} px-2 py-1 rounded-full text-[10px] font-black shrink-0"><span class="w-1.5 h-1.5 rounded-full" style="background:${s.dot}"></span>${p.level}</span>
+          </div>`;
+      }).join("");
+    }
+
+    // ---------------- OVERLAY: COMMUNITY JOURNEY ----------------
+    function openCommunity(c) {
+      const o = $("#communityOverlay");
+      // local post state for this session
+      const posts = [
+        { id:"p1", author:"Sarah J.", seed:"Sarah", time:"2h ago", text:"Putting together a friendly doubles night this Friday. Spots are filling up — drop a 🎉 if you're in!", event:{ title:"Friday Doubles Night", date:"Fri, 6:00 PM", location:"Downtown Arena" }, reactions:{ like:12, love:3, celebrate:9, fire:2 } },
+        { id:"p2", author:"Mike C.", seed:"Mike", time:"Yesterday", text:"Great turnout at the morning session today. Welcome to all the new members who joined this week! 🙌", reactions:{ like:24, love:7, celebrate:5, fire:0 } },
+      ];
+      const myReactions = {};
+
+      o.innerHTML = `
+        <div class="flex-1 overflow-y-auto no-scrollbar relative flex flex-col">
+          <div class="relative h-[230px] w-full shrink-0">
+            <img src="${c.img}" alt="${c.name}" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-surface via-black/40 to-black/30"></div>
+            <div class="absolute top-6 left-0 right-0 px-5 flex justify-between items-center z-10">
+              <button data-back class="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center text-white backdrop-blur-md border border-white/20 active:scale-95 transition-transform"><i data-lucide="arrow-left" class="w-5 h-5"></i></button>
+              <button class="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center text-white backdrop-blur-md border border-white/20 active:scale-95 transition-transform"><i data-lucide="share-2" class="w-5 h-5"></i></button>
+            </div>
+            <div class="absolute inset-x-0 bottom-0 p-5">
+              <div class="flex items-center gap-2 mb-2">
+                ${c.category?`<span class="bg-white/20 backdrop-blur-md border border-white/25 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-white">${c.category}</span>`:""}
+                ${c.corp?`<span class="inline-flex items-center gap-1 bg-amber-400/90 text-brand-onyx px-2 py-1 rounded-full text-[10px] font-bold"><i data-lucide="building-2" class="w-3 h-3"></i>${c.corp}</span>`:""}
+              </div>
+              <h1 class="text-[26px] font-black text-white tracking-tight leading-tight drop-shadow-md">${c.name}</h1>
+            </div>
+          </div>
+
+          <div class="px-5 -mt-4 relative z-20">
+            <div class="${cardGlass} rounded-[22px] p-4 shadow-[0_8px_30px_rgb(0,0,0,0.10)] flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                ${c.avatars?`<div class="flex -space-x-2.5">${c.avatars.map(a=>`<img src="${a}" class="w-8 h-8 rounded-full object-cover border-2 border-brand-paper shadow-sm" />`).join("")}</div>`:""}
+                <div class="flex items-center gap-1.5 text-[13px] font-bold text-brand-ink"><i data-lucide="users" class="w-4 h-4 text-brand-muted"></i>${c.members} members</div>
+              </div>
+              <span class="inline-flex items-center gap-1.5 bg-brand-primary text-white px-4 py-2 rounded-full text-[13px] font-bold shadow-sm"><i data-lucide="check" class="w-4 h-4"></i>Joined</span>
+            </div>
+          </div>
+
+          <div class="px-5 mt-4">
+            <div class="${cardGlass} rounded-[22px] p-4 shadow-sm">
+              <div class="flex items-start gap-3">
+                <img src="https://api.dicebear.com/7.x/notionists/svg?seed=Andhika&backgroundColor=F2F5EF" alt="You" class="w-9 h-9 rounded-full border border-brand-border shrink-0" />
+                <textarea data-draft rows="2" placeholder="Share an update or an upcoming event…" class="flex-1 bg-transparent resize-none border-none outline-none text-[14px] font-medium text-brand-ink placeholder:text-brand-muted pt-1.5"></textarea>
+              </div>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-brand-border">
+                <div class="flex items-center gap-2 text-brand-muted">
+                  <button class="flex items-center gap-1.5 text-[12px] font-bold hover:text-brand-primary transition-colors"><i data-lucide="calendar-plus" class="w-4 h-4"></i>Event</button>
+                  <button class="flex items-center gap-1.5 text-[12px] font-bold hover:text-brand-primary transition-colors"><i data-lucide="image-plus" class="w-4 h-4"></i>Photo</button>
+                </div>
+                <button data-post disabled class="bg-brand-primary text-white px-4 py-2 rounded-full text-[13px] font-bold shadow-sm active:scale-95 transition-transform disabled:opacity-40">Post</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-5 mt-5 pb-10 space-y-4">
+            <h3 class="text-[13px] font-black uppercase tracking-widest text-brand-muted px-1">Community Feed</h3>
+            <div data-postlist class="space-y-4"></div>
+          </div>
+        </div>`;
+
+      const draft = o.querySelector("[data-draft]");
+      const postBtn = o.querySelector("[data-post]");
+      const list = o.querySelector("[data-postlist]");
+
+      function reactionsBar(post) {
+        return REACTIONS.map(r => {
+          const active = myReactions[post.id] === r.key;
+          const count = post.reactions[r.key];
+          return `<button data-react="${post.id}:${r.key}" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[12px] font-bold border transition-colors ${active?"bg-brand-primary-light border-brand-primary text-brand-primary":"bg-brand-surface dark:bg-white/[0.04] border-brand-border dark:border-white/10 text-brand-muted hover:text-brand-ink"}">
+            <span class="text-[14px] leading-none">${r.emoji}</span>${count>0?`<span>${count}</span>`:""}</button>`;
+        }).join("");
+      }
+      function postCard(post) {
+        return `<div class="${cardGlass} rounded-[22px] p-4 shadow-sm fade-up">
+          <div class="flex items-center gap-3 mb-3">
+            <img src="https://api.dicebear.com/7.x/notionists/svg?seed=${post.seed}&backgroundColor=f3f0ff" class="w-10 h-10 rounded-full border border-brand-border" />
+            <div class="flex-1 min-w-0"><p class="text-[14px] font-bold text-brand-ink leading-tight">${post.author}</p><p class="text-[11px] font-semibold text-brand-muted">${post.time}</p></div>
+          </div>
+          <p class="text-[14px] text-brand-ink font-medium leading-relaxed mb-3">${post.text}</p>
+          ${post.event?`<div class="mb-3 rounded-[16px] border border-brand-border dark:border-white/10 bg-brand-surface dark:bg-white/[0.04] p-3 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-brand-primary-light flex items-center justify-center text-brand-primary shrink-0"><i data-lucide="calendar" class="w-5 h-5"></i></div>
+            <div class="min-w-0"><p class="text-[13px] font-bold text-brand-ink truncate">${post.event.title}</p>
+              <div class="flex items-center gap-2 text-[11px] text-brand-muted font-semibold"><span>${post.event.date}</span><span>•</span><span class="flex items-center gap-1 truncate"><i data-lucide="map-pin" class="w-3 h-3"></i>${post.event.location}</span></div>
+            </div></div>`:""}
+          <div class="flex items-center gap-2 flex-wrap" data-reactbar="${post.id}">${reactionsBar(post)}</div>
+        </div>`;
+      }
+      function renderPosts() {
+        list.innerHTML = posts.map(postCard).join("");
+        list.querySelectorAll("[data-react]").forEach(b => b.addEventListener("click", () => {
+          const [pid, key] = b.dataset.react.split(":");
+          const post = posts.find(p => p.id === pid);
+          const prev = myReactions[pid] || null;
+          if (prev === key) { post.reactions[key] = Math.max(0, post.reactions[key]-1); myReactions[pid] = null; }
+          else { if (prev) post.reactions[prev] = Math.max(0, post.reactions[prev]-1); post.reactions[key]++; myReactions[pid] = key; }
+          o.querySelector(`[data-reactbar="${pid}"]`).innerHTML = reactionsBar(post);
+          o.querySelector(`[data-reactbar="${pid}"]`).querySelectorAll("[data-react]").forEach(bb => bb.addEventListener("click", () => {
+            const [pid2,key2] = bb.dataset.react.split(":");
+            const p2 = posts.find(p=>p.id===pid2); const pr = myReactions[pid2]||null;
+            if (pr===key2){p2.reactions[key2]=Math.max(0,p2.reactions[key2]-1);myReactions[pid2]=null;} else {if(pr)p2.reactions[pr]=Math.max(0,p2.reactions[pr]-1);p2.reactions[key2]++;myReactions[pid2]=key2;}
+            renderPosts();
+          }));
+          refreshIcons();
+        }));
+        refreshIcons();
+      }
+      draft.addEventListener("input", () => { postBtn.disabled = !draft.value.trim(); });
+      postBtn.addEventListener("click", () => {
+        const text = draft.value.trim(); if (!text) return;
+        posts.unshift({ id:"p"+Date.now(), author:"Andhika G.", seed:"Andhika", time:"Just now", text, reactions:{ like:0, love:0, celebrate:0, fire:0 } });
+        draft.value = ""; postBtn.disabled = true; renderPosts();
+      });
+      o.querySelector("[data-back]").addEventListener("click", () => closeOverlay(o));
+      renderPosts();
+      o.classList.add("open"); refreshIcons();
+    }
+
+    function closeOverlay(o) { o.classList.remove("open"); }
+
+    // ---------------- OVERLAY: CREATE EVENT ----------------
+    const sportPresets = [
+      { key:"badminton", label:"Badminton", icon:"🏸", img:"https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&q=80&w=800" },
+      { key:"basketball", label:"Basketball", icon:"🏀", img:"https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=800&auto=format&fit=crop" },
+      { key:"football", label:"Football", icon:"⚽", img:"https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=800&auto=format&fit=crop" },
+      { key:"tennis", label:"Tennis", icon:"🎾", img:"https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?q=80&w=800&auto=format&fit=crop" },
+      { key:"running", label:"Running", icon:"🏃", img:"https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?q=80&w=800&auto=format&fit=crop" },
+      { key:"yoga", label:"Yoga", icon:"🧘", img:"https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop" },
+      { key:"social", label:"Social", icon:"🎉", img:"https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=800&auto=format&fit=crop" },
+    ];
+    const levelOptions = ["All Levels", "Beginner", "Intermediate", "Advanced"];
+    const createForm = { sport:"badminton", title:"", time:"", location:"", spots:4, level:"All Levels" };
+
+    function openCreateEvent() {
+      const o = $("#createOverlay");
+      Object.assign(createForm, { sport:"badminton", title:"", time:"", location:"", spots:4, level:"All Levels" });
+      o.innerHTML = `
+        <div class="flex items-center gap-3 px-5 pt-12 pb-4 border-b border-brand-border bg-brand-surface z-10">
+          <button data-back class="w-10 h-10 rounded-full bg-brand-paper dark:bg-white/[0.06] border border-brand-border dark:border-white/10 flex items-center justify-center text-brand-ink active:scale-95 transition-transform"><i data-lucide="arrow-left" class="w-5 h-5"></i></button>
+          <div>
+            <h1 class="text-[20px] font-black text-brand-ink leading-none">Host an event</h1>
+            <p class="text-[12px] text-brand-muted font-medium mt-1">Bring your team together</p>
+          </div>
+        </div>
+        <div class="flex-1 overflow-y-auto no-scrollbar px-5 pt-5 pb-32 space-y-6 fade-up">
+          <div>
+            <label class="text-[11px] font-black text-brand-muted uppercase tracking-widest">Activity</label>
+            <div id="createSports" class="flex gap-2 overflow-x-auto no-scrollbar mt-3 -mx-1 px-1"></div>
+          </div>
+          <div>
+            <label class="text-[11px] font-black text-brand-muted uppercase tracking-widest">Event name</label>
+            <input id="cfTitle" placeholder="e.g. After-work Badminton" class="w-full mt-2 bg-brand-paper dark:bg-white/[0.06] border border-brand-border dark:border-white/10 rounded-2xl px-4 py-3.5 text-[15px] font-semibold text-brand-ink placeholder:text-brand-muted placeholder:font-medium outline-none focus:border-brand-primary transition-colors" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-[11px] font-black text-brand-muted uppercase tracking-widest">When</label>
+              <input id="cfTime" placeholder="Today, 6:00 PM" class="w-full mt-2 bg-brand-paper dark:bg-white/[0.06] border border-brand-border dark:border-white/10 rounded-2xl px-4 py-3.5 text-[14px] font-semibold text-brand-ink placeholder:text-brand-muted placeholder:font-medium outline-none focus:border-brand-primary transition-colors" />
+            </div>
+            <div>
+              <label class="text-[11px] font-black text-brand-muted uppercase tracking-widest">Where</label>
+              <input id="cfLoc" placeholder="Downtown Arena" class="w-full mt-2 bg-brand-paper dark:bg-white/[0.06] border border-brand-border dark:border-white/10 rounded-2xl px-4 py-3.5 text-[14px] font-semibold text-brand-ink placeholder:text-brand-muted placeholder:font-medium outline-none focus:border-brand-primary transition-colors" />
+            </div>
+          </div>
+          <div>
+            <label class="text-[11px] font-black text-brand-muted uppercase tracking-widest">Spots</label>
+            <div class="flex items-center justify-between mt-2 bg-brand-paper dark:bg-white/[0.06] border border-brand-border dark:border-white/10 rounded-2xl px-4 py-3">
+              <span class="text-[14px] font-semibold text-brand-ink">Players needed</span>
+              <div class="flex items-center gap-4">
+                <button data-spot="-1" class="w-8 h-8 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center text-brand-ink active:scale-90 transition-transform"><i data-lucide="minus" class="w-4 h-4"></i></button>
+                <span id="cfSpots" class="text-[16px] font-black text-brand-ink w-6 text-center">4</span>
+                <button data-spot="1" class="w-8 h-8 rounded-full bg-brand-primary text-white flex items-center justify-center active:scale-90 transition-transform"><i data-lucide="plus" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label class="text-[11px] font-black text-brand-muted uppercase tracking-widest">Skill level</label>
+            <div id="createLevels" class="flex flex-wrap gap-2 mt-3"></div>
+          </div>
+        </div>
+        <div class="absolute bottom-8 left-0 right-0 px-6 z-50 pointer-events-none">
+          <button id="cfSubmit" disabled class="w-full bg-brand-primary text-white py-4 rounded-[20px] font-bold text-[16px] shadow-[0_8px_30px_rgba(93,113,80,0.4)] flex items-center justify-center gap-2 pointer-events-auto active:scale-[0.98] transition-all disabled:opacity-40 disabled:pointer-events-none"><i data-lucide="calendar-plus" class="w-5 h-5"></i>Create Event</button>
+        </div>`;
+
+      const renderSports = () => {
+        const box = o.querySelector("#createSports"); box.innerHTML = "";
+        sportPresets.forEach(s => {
+          const active = s.key === createForm.sport;
+          const chip = el(`<button class="shrink-0 flex flex-col items-center gap-1.5 px-4 py-3 rounded-2xl border transition-colors ${active ? "bg-brand-primary border-brand-primary text-white" : "bg-brand-paper dark:bg-white/[0.06] border-brand-border dark:border-white/10 text-brand-ink"}"><span class="text-2xl leading-none">${s.icon}</span><span class="text-[11px] font-bold">${s.label}</span></button>`);
+          chip.addEventListener("click", () => { createForm.sport = s.key; renderSports(); });
+          box.appendChild(chip);
+        });
+        refreshIcons();
+      };
+      const renderLevels = () => {
+        const box = o.querySelector("#createLevels"); box.innerHTML = "";
+        levelOptions.forEach(lv => {
+          const active = lv === createForm.level;
+          const chip = el(`<button class="px-4 py-2 rounded-full text-[13px] font-bold border transition-colors ${active ? "bg-brand-primary border-brand-primary text-white" : "bg-brand-paper dark:bg-white/[0.06] border-brand-border dark:border-white/10 text-brand-muted"}">${lv}</button>`);
+          chip.addEventListener("click", () => { createForm.level = lv; renderLevels(); });
+          box.appendChild(chip);
+        });
+      };
+      const validate = () => {
+        const ok = createForm.title.trim() && createForm.time.trim() && createForm.location.trim();
+        o.querySelector("#cfSubmit").disabled = !ok;
+      };
+
+      renderSports(); renderLevels();
+      o.querySelector("#cfTitle").addEventListener("input", e => { createForm.title = e.target.value; validate(); });
+      o.querySelector("#cfTime").addEventListener("input", e => { createForm.time = e.target.value; validate(); });
+      o.querySelector("#cfLoc").addEventListener("input", e => { createForm.location = e.target.value; validate(); });
+      o.querySelectorAll("[data-spot]").forEach(b => b.addEventListener("click", () => {
+        createForm.spots = Math.max(2, Math.min(20, createForm.spots + Number(b.dataset.spot)));
+        o.querySelector("#cfSpots").textContent = createForm.spots;
+      }));
+      o.querySelector("#cfSubmit").addEventListener("click", submitCreateEvent);
+      o.querySelector("[data-back]").addEventListener("click", () => closeOverlay(o));
+      o.classList.add("open"); refreshIcons();
+    }
+
+    function submitCreateEvent() {
+      const preset = sportPresets.find(s => s.key === createForm.sport) || sportPresets[0];
+      const ev = {
+        title: createForm.title.trim(),
+        category: preset.key === "social" ? "Company Social" : "Sports & Recreation",
+        img: preset.img,
+        time: createForm.time.trim(),
+        location: createForm.location.trim(),
+        host: "Andhika G.",
+        hostSeed: "Andhika",
+        spots: `${createForm.spots} of ${createForm.spots} left`,
+        level: createForm.level,
+        about: `${createForm.title.trim()} — hosted by you. Come join a friendly ${preset.label.toLowerCase()} session. All welcome, company covers the venue.`,
+        going: 1,
+        corp: "Hosted by you",
+        cta: "Manage Event",
+        icon: preset.icon,
+        when: createForm.time.trim(),
+        status: "Confirmed",
+        hosted: true,
+      };
+      upcomingEvents.unshift(ev);
+      myGames.unshift(ev);
+      renderUpcoming();
+      if (typeof renderDiscover === "function" && discoverTab === "mine") renderDiscover();
+      closeOverlay($("#createOverlay"));
+      setTimeout(() => openEvent(ev), 260);
+    }
+
+    // ---------------- ONBOARDING ----------------
+    const ob = $("#onboarding");
+    function showOb(name) {
+      $$(".ob-screen").forEach(s => {
+        const on = s.dataset.ob === name;
+        s.classList.toggle("hidden", !on);
+        s.classList.toggle("flex", on && s.dataset.ob !== "brand_splash");
+      });
+    }
+    function finishOnboarding() {
+      ob.style.transition = "opacity .4s, transform .4s";
+      ob.style.opacity = "0";
+      ob.style.pointerEvents = "none";
+      setTimeout(() => ob.remove(), 400);
+    }
+    $$("[data-ob-skip]").forEach(b => b.addEventListener("click", finishOnboarding));
+
+    // ---- Splash carousel ----
+    const splashSteps = [
+      { bg:"https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?q=80&w=800&auto=format&fit=crop", tagline:"FIND YOUR SPORT MATES", title:"PLAY BEYOND\nTHE GAME", description:"Connect with athletes nearby, schedule sessions, and enjoy every match together." },
+      { bg:"https://images.unsplash.com/photo-1540317580384-e5d43616b9aa?q=80&w=800&auto=format&fit=crop", tagline:"YOUR EVENTS & ACTIVITIES", title:"DISCOVER.\nJOIN.\nENJOY.", description:"Explore community events, tournaments, and social gatherings happening around you." },
+      { bg:"https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?q=80&w=800&auto=format&fit=crop", tagline:"JOIN THE COMMUNITY", title:"MEET.\nPLAY.\nREPEAT.", description:"Log in to connect with the community, schedule matches, and enjoy sports together anytime." },
+    ];
+    let splashStep = 0;
+    function renderSplash() {
+      const s = splashSteps[splashStep];
+      const last = splashStep === splashSteps.length - 1;
+      $("#splashBg").src = s.bg;
+      $("#splashTag").textContent = s.tagline;
+      $("#splashTitle").textContent = s.title;
+      $("#splashDesc").textContent = s.description;
+      $("#splashTagWrap").classList.toggle("hidden", last);
+      $("#splashSkip").classList.toggle("invisible", last);
+      $("#splashCtaSingle").classList.toggle("hidden", last);
+      $("#splashCtaLogin").classList.toggle("hidden", !last);
+      const dots = $("#splashDots"); dots.innerHTML = "";
+      splashSteps.forEach((_, i) => dots.appendChild(el(`<div class="h-1.5 rounded-full transition-all duration-300 ${i===splashStep?"w-8 bg-white":"w-2 bg-white/30"}"></div>`)));
+      refreshIcons();
+    }
+    $("#splashContinue").addEventListener("click", () => { if (splashStep < splashSteps.length-1) { splashStep++; renderSplash(); } });
+    $("#splashSkip").addEventListener("click", () => { splashStep = splashSteps.length-1; renderSplash(); });
+    $$("[data-openlogin]").forEach(b => b.addEventListener("click", () => {
+      $("#loginSheet").classList.add("open");
+      $("#splashScrim").className = "absolute inset-0 bg-black/60 transition-colors duration-500";
+    }));
+    $("#loginBack").addEventListener("click", () => {
+      $("#loginSheet").classList.remove("open");
+      $("#splashScrim").className = "absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black/90 transition-colors duration-500";
+    });
+    $("#loginSubmit").addEventListener("click", () => { showOb("interests"); renderInterests(); });
+
+    // ---- Interest swipe ----
+    const interestCards = [
+      { id:"racquet", title:"Racquet Sports", description:"Trade aces and smashes with players who match your level.", tags:["Tennis","Badminton"], img:"https://images.unsplash.com/photo-1554068865-24cecd4e34b8?q=80&w=800&auto=format&fit=crop" },
+      { id:"team", title:"Team Sports", description:"Pickup games, five-a-sides, and weekend leagues with the crew.", tags:["Basketball","Football"], img:"https://images.unsplash.com/photo-1574623452334-1e0ac2b3ccb4?q=80&w=800&auto=format&fit=crop" },
+      { id:"endurance", title:"Run & Ride", description:"Chase sunrises, rack up the miles, and beat your personal best.", tags:["Running","Cycling"], img:"https://images.unsplash.com/photo-1486218119243-13883505764c?q=80&w=800&auto=format&fit=crop" },
+      { id:"balance", title:"Strength & Stillness", description:"Lift, stretch, and breathe — power and calm in equal measure.", tags:["Gym","Yoga"], img:"https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop" },
+      { id:"create", title:"Create & Capture", description:"Photo walks, paint nights, and after-hours jam sessions.", tags:["Photography","Painting","Music"], img:"https://images.unsplash.com/photo-1452587925148-ce544e77e70d?q=80&w=800&auto=format&fit=crop" },
+      { id:"explore", title:"Play & Explore", description:"Game nights, supper clubs, and spontaneous weekend trips.", tags:["Gaming","Cooking","Travel"], img:"https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=800&auto=format&fit=crop" },
+    ];
+    let interestIndex = 0;
+    function renderInterests() {
+      const prog = $("#interestProgress"); prog.innerHTML = "";
+      interestCards.forEach((_, i) => prog.appendChild(el(`<div class="h-1.5 rounded-full flex-1 transition-colors duration-300 ${i<=interestIndex?"bg-brand-primary":"bg-brand-border"}"></div>`)));
+      const stack = $("#interestStack"); stack.innerHTML = "";
+      [2,1].forEach(off => {
+        const behind = interestCards[interestIndex + off];
+        if (!behind) return;
+        stack.appendChild(el(`<div class="absolute inset-0 rounded-[32px] overflow-hidden shadow-xl" style="transform:scale(${1-off*0.05}) translateY(${off*14}px);z-index:0;"><img src="${behind.img}" class="w-full h-full object-cover" /><div class="absolute inset-0 bg-black/40"></div></div>`));
+      });
+      const card = interestCards[interestIndex];
+      if (!card) { showOb("connect"); refreshIcons(); return; }
+      const top = el(`
+        <div class="absolute inset-0 rounded-[32px] overflow-hidden shadow-2xl select-none" style="z-index:10;transition:transform .3s ease, opacity .3s ease;">
+          <img src="${card.img}" draggable="false" class="absolute inset-0 w-full h-full object-cover pointer-events-none" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/10"></div>
+          <div data-stamp="more" class="absolute top-6 left-6 rotate-[-12deg] border-4 border-brand-primary text-white bg-brand-primary/30 backdrop-blur-sm px-4 py-1.5 rounded-xl font-black text-xl tracking-wider pointer-events-none opacity-0">MORE</div>
+          <div data-stamp="less" class="absolute top-6 right-6 rotate-[12deg] border-4 border-white text-white bg-black/30 backdrop-blur-sm px-4 py-1.5 rounded-xl font-black text-xl tracking-wider pointer-events-none opacity-0">LESS</div>
+          <div class="absolute inset-x-0 bottom-0 p-6 pb-32">
+            <div class="flex flex-wrap gap-2 mb-3">${card.tags.map(t=>`<span class="bg-white/20 backdrop-blur-md border border-white/20 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">${t}</span>`).join("")}</div>
+            <h2 class="text-white text-[30px] font-black tracking-tight leading-tight drop-shadow-md mb-2">${card.title}</h2>
+            <p class="text-white/85 text-[15px] font-medium leading-snug max-w-[280px]">${card.description}</p>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 p-6 flex gap-3">
+            <button data-choose="less" class="flex-1 py-4 bg-white/15 backdrop-blur-md border border-white/25 text-white font-bold text-[15px] rounded-2xl flex items-center justify-center gap-2 press transition-transform"><i data-lucide="minus" class="w-5 h-5"></i>Less</button>
+            <button data-choose="more" class="flex-1 py-4 bg-brand-primary text-white font-bold text-[15px] rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-black/20 press transition-transform"><i data-lucide="plus" class="w-5 h-5"></i>More</button>
+          </div>
+        </div>`);
+      stack.appendChild(top);
+      refreshIcons();
+
+      function choose(liked) {
+        top.style.transform = `translateX(${liked?460:-460}px) rotate(${liked?20:-20}deg)`;
+        top.style.opacity = "0";
+        setTimeout(() => {
+          interestIndex++;
+          if (interestIndex >= interestCards.length) { showOb("connect"); refreshIcons(); }
+          else renderInterests();
+        }, 280);
+      }
+      top.querySelector('[data-choose="more"]').addEventListener("click", () => choose(true));
+      top.querySelector('[data-choose="less"]').addEventListener("click", () => choose(false));
+
+      // drag
+      let startX = null, dx = 0;
+      const moreStamp = top.querySelector('[data-stamp="more"]'), lessStamp = top.querySelector('[data-stamp="less"]');
+      const down = (e) => { startX = (e.touches?e.touches[0].clientX:e.clientX); top.style.transition = "none"; };
+      const move = (e) => {
+        if (startX === null) return;
+        dx = (e.touches?e.touches[0].clientX:e.clientX) - startX;
+        top.style.transform = `translateX(${dx}px) rotate(${dx*0.05}deg)`;
+        moreStamp.style.opacity = Math.max(0, Math.min(1, dx/100));
+        lessStamp.style.opacity = Math.max(0, Math.min(1, -dx/100));
+      };
+      const up = () => {
+        if (startX === null) return;
+        top.style.transition = "transform .3s ease, opacity .3s ease";
+        if (dx > 110) choose(true);
+        else if (dx < -110) choose(false);
+        else { top.style.transform = ""; moreStamp.style.opacity = 0; lessStamp.style.opacity = 0; }
+        startX = null; dx = 0;
+      };
+      top.addEventListener("mousedown", down); window.addEventListener("mousemove", move); window.addEventListener("mouseup", up);
+      top.addEventListener("touchstart", down); top.addEventListener("touchmove", move); top.addEventListener("touchend", up);
+    }
+    $("#interestSkip").addEventListener("click", () => { showOb("connect"); refreshIcons(); });
+
+    // ---- Connect device ----
+    $("#connectSkip").addEventListener("click", finishOnboarding);
+    $("#enterRally").addEventListener("click", finishOnboarding);
+    const sheet = $("#connectSheet"), sheetBackdrop = $("#connectSheetBackdrop");
+    function openSheet(mode) {
+      sheetBackdrop.classList.remove("hidden");
+      sheet.classList.add("open");
+      if (mode === "apple") applePerm(); else bleScan();
+    }
+    function closeSheet() { sheet.classList.remove("open"); sheetBackdrop.classList.add("hidden"); }
+    $("#connectSheetClose").addEventListener("click", closeSheet);
+    sheetBackdrop.addEventListener("click", closeSheet);
+    $$("[data-connect]").forEach(b => b.addEventListener("click", () => openSheet(b.dataset.connect)));
+    function showSuccess() { closeSheet(); $("#connectSuccess").classList.remove("hidden"); $("#connectSuccess").classList.add("flex"); refreshIcons(); }
+
+    const perms = ["Pedestrian Steps","Pulse Rate Stream","Metabolic Calories","Sleep Analysis","Kinetic Workouts"];
+    function applePerm() {
+      $("#sheetTitle").textContent = "Health Access Required";
+      $("#sheetDesc").textContent = "Select the metrics you'd like Rally to integrate from your iOS Health profile.";
+      $("#sheetBody").innerHTML = perms.map((p,i)=>`
+        <div class="flex items-center justify-between bg-brand-surface border border-brand-border/60 rounded-2xl px-4 py-2.5 mb-2.5">
+          <span class="text-xs font-bold text-brand-ink">${p}</span>
+          <button data-perm="${i}" class="w-11 h-6 rounded-full transition-colors relative flex items-center px-0.5 bg-brand-primary justify-end"><span class="w-5 h-5 bg-white rounded-full shadow-sm"></span></button>
+        </div>`).join("");
+      $("#sheetBody").querySelectorAll("[data-perm]").forEach(b => b.addEventListener("click", () => {
+        const on = b.classList.toggle("bg-brand-primary"); b.classList.toggle("bg-brand-border", !on);
+        b.classList.toggle("justify-end", on); b.classList.toggle("justify-start", !on);
+      }));
+      $("#sheetActions").innerHTML = `
+        <button id="permCancel" class="flex-1 py-3.5 bg-brand-surface text-brand-ink font-bold text-sm rounded-full border border-brand-border">Cancel</button>
+        <button id="permGrant" class="flex-1 py-3.5 bg-brand-primary text-white font-extrabold text-sm rounded-full shadow-md shadow-brand-primary/20">Grant &amp; Sync</button>`;
+      $("#permCancel").addEventListener("click", closeSheet);
+      $("#permGrant").addEventListener("click", appleSync);
+      refreshIcons();
+    }
+    function appleSync() {
+      $("#sheetTitle").textContent = "Calibrating Connection...";
+      $("#sheetDesc").textContent = "Connecting the secure local database bridges and active counters.";
+      $("#sheetBody").innerHTML = `
+        <div class="flex flex-col items-center justify-center pt-4">
+          <div class="relative w-16 h-16 flex items-center justify-center bg-brand-primary-light rounded-full mb-4"><i data-lucide="heart" class="w-7 h-7 text-rose-500 fill-current"></i></div>
+          <div class="w-full space-y-2 px-4 max-w-[280px]">
+            <div class="flex justify-between text-xs font-bold text-brand-ink"><span>Syncing dataset...</span><span id="syncPct">0%</span></div>
+            <div class="h-2 w-full bg-brand-surface border border-brand-border rounded-full overflow-hidden"><div id="syncBar" class="h-full bg-brand-primary rounded-full" style="width:0%"></div></div>
+          </div>
+        </div>`;
+      $("#sheetActions").innerHTML = `<button disabled class="w-full py-3.5 bg-brand-surface text-brand-muted font-bold text-sm rounded-full border border-brand-border">Bridging secure local database...</button>`;
+      refreshIcons();
+      let pct = 0;
+      const t = setInterval(() => {
+        pct += 4;
+        if (pct >= 100) { pct = 100; clearInterval(t); setTimeout(showSuccess, 700); }
+        $("#syncPct").textContent = pct + "%"; $("#syncBar").style.width = pct + "%";
+      }, 60);
+    }
+    const wearables = [
+      { name:"Rally Band Active", type:"Rally BLE Sync", signal:99, battery:92 },
+      { name:"Whoop Strap 4.0", type:"Performance BLE", signal:86, battery:78 },
+      { name:"Garmin Fénix 7", type:"Multisport Sat", signal:82, battery:85 },
+      { name:"Fitbit Charge 6", type:"Fitness Tracker", signal:74, battery:60 },
+    ];
+    function bleScan() {
+      $("#sheetTitle").textContent = "Nearby Wearables";
+      $("#sheetDesc").textContent = "Ensure your sports band, chest strap, or smartwatch has BLE active.";
+      $("#sheetBody").innerHTML = `<div class="flex items-center justify-between text-[10px] text-brand-muted font-black mb-2 uppercase"><span>Proximity List</span><span class="text-brand-primary flex items-center gap-1 animate-pulse"><span class="w-1.5 h-1.5 rounded-full bg-brand-primary"></span>Scanning...</span></div>` +
+        wearables.map((d,i)=>`
+        <button data-ble="${i}" class="w-full bg-brand-surface border border-brand-border rounded-2xl p-3 flex items-center justify-between mb-2">
+          <span class="flex items-center gap-3"><span class="w-9 h-9 bg-brand-primary-light text-brand-primary rounded-xl flex items-center justify-center"><i data-lucide="cpu" class="w-4 h-4"></i></span>
+          <span class="text-left"><span class="text-xs font-bold text-brand-ink block">${d.name}</span><span class="text-[10px] text-brand-muted font-medium block">${d.type}</span></span></span>
+          <span class="text-right text-[10px] flex flex-col items-end"><span class="text-brand-primary font-bold">${d.signal}% Signal</span><span class="text-brand-muted text-[8px] mt-0.5">Batt: ${d.battery}%</span></span>
+        </button>`).join("");
+      $("#sheetActions").innerHTML = `<button id="bleCancel" class="w-full py-3.5 bg-brand-surface text-brand-ink font-extrabold text-sm rounded-full border border-brand-border">Cancel Scan</button>`;
+      $("#bleCancel").addEventListener("click", closeSheet);
+      $("#sheetBody").querySelectorAll("[data-ble]").forEach(b => b.addEventListener("click", blePair));
+      refreshIcons();
+    }
+    function blePair() {
+      $("#sheetTitle").textContent = "Confirm BLE Passcode";
+      $("#sheetDesc").textContent = "Match the digital security key showing on your connected smart screen.";
+      $("#sheetBody").innerHTML = `
+        <div class="flex flex-col items-center justify-center pt-2">
+          <div class="bg-brand-surface border border-brand-border rounded-2xl p-4 flex flex-col items-center max-w-[200px] mb-4 text-center">
+            <span class="text-[8px] text-brand-muted font-black tracking-widest uppercase mb-2">Pairing Handshake</span>
+            <span class="text-2xl font-black text-brand-primary tracking-widest">8 4 1 9</span>
+            <span class="text-[8px] text-brand-muted font-bold mt-2">Confirm connection code on your watch screen.</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold"><span class="w-4 h-4 border-2 border-brand-primary border-t-transparent rounded-full animate-spin"></span><span class="text-brand-primary">Securing sync channel...</span></div>
+        </div>`;
+      $("#sheetActions").innerHTML = `<div class="w-full bg-brand-primary-light text-brand-primary rounded-xl p-3 text-center text-xs font-bold">Establishing handshake... Do not close.</div>`;
+      setTimeout(showSuccess, 3000);
+    }
+
+    // kick off onboarding
+    renderSplash();
+    showOb("brand_splash");
+    setTimeout(() => { if (ob.isConnected) showOb("splash"); }, 4000);
+
+    // ---------------- INIT ----------------
+    renderHero();
+    renderUpcoming();
+    renderCommunities();
+    renderActivities();
+    renderFeed();
+    renderLeaders();
+    renderDiscover();
+    $("#hostEventCard").addEventListener("click", openCreateEvent);
+    $("#playerClose").addEventListener("click", closePlayers);
+    $("#playerBackdrop").addEventListener("click", closePlayers);
+    applyTheme();
+    refreshIcons();
+  </script>
+</body>
+</html>

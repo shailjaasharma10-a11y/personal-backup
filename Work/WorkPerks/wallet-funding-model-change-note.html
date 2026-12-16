@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallet Engine — funding model change note</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A0A0A; --ink-2:#3D3D3D; --muted:#8B8B8B; --faint:#B4B4B4;
+  --rule:#E6E6E4; --page:#FFFFFF; --neutral:#F4F4F2;
+  --w:#F0F0EE; --wd:#55554F; --ws:#C3C3BB;
+  --y:#E7EFE7; --yd:#2E4A33; --ys:#7FA98A;
+  --r:#F4EEE1; --rd:#5B4413; --rs:#C9AE79;
+  --s:#ECEAF6; --sd:#39316E; --ss:#9A93C9;
+  --b:#E5EDF6; --bd:#1B3F63; --bs:#7FA3C4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--page);color:var(--ink);
+     -webkit-font-smoothing:antialiased;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:8vh 40px 12vh}
+
+.masthead{border-bottom:2px solid var(--ink);padding-bottom:1.6rem;margin-bottom:2.6rem}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.2em;
+         text-transform:uppercase;color:var(--muted);margin-bottom:1.1rem}
+h1{font-size:clamp(34px,4.6vw,58px);font-weight:700;letter-spacing:-.04em;line-height:1.03;max-width:20ch}
+.stand{font-size:clamp(16px,1.4vw,20px);color:var(--muted);max-width:62ch;margin-top:1.1rem}
+.meta{display:flex;flex-wrap:wrap;gap:26px;margin-top:1.8rem;
+      font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--faint)}
+
+section{margin-bottom:3.4rem}
+.snum{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--rule);
+      padding-bottom:.7rem;margin-bottom:1.5rem}
+.snum b{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.16em;color:var(--faint);font-weight:400}
+.snum h2{font-size:clamp(21px,2.3vw,30px);font-weight:700;letter-spacing:-.035em;line-height:1.1}
+p{font-size:16px;line-height:1.6;color:var(--ink-2);max-width:72ch;margin-bottom:1rem}
+p strong{color:var(--ink);font-weight:600}
+p:last-child{margin-bottom:0}
+
+svg.fig{width:100%;height:auto;display:block;margin:.5rem 0 1.8rem;overflow:visible}
+.lbl{font-family:'Instrument Sans',sans-serif;font-size:15px;font-weight:600;fill:var(--ink)}
+.sub{font-family:'Instrument Sans',sans-serif;font-size:13px;fill:var(--muted)}
+.tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;fill:var(--muted)}
+
+.grid{display:grid;gap:14px;margin-bottom:1.4rem}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+.card{border:1px solid var(--rule);border-radius:6px;padding:20px 18px}
+.card .kicker{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;
+              text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
+.card h3{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-bottom:7px}
+.card p{font-size:14.5px;line-height:1.5;margin-bottom:0}
+.st-y{background:var(--y);border-color:var(--ys)} .st-y h3,.st-y p{color:var(--yd)} .st-y .kicker{color:var(--yd);opacity:.75}
+.st-w{background:var(--w);border-color:var(--ws)} .st-w h3,.st-w p{color:var(--wd)} .st-w .kicker{color:var(--wd);opacity:.75}
+.st-r{background:var(--r);border-color:var(--rs)} .st-r h3,.st-r p{color:var(--rd)} .st-r .kicker{color:var(--rd);opacity:.75}
+.st-s{background:var(--s);border-color:var(--ss)} .st-s h3,.st-s p{color:var(--sd)} .st-s .kicker{color:var(--sd);opacity:.75}
+
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-bottom:1rem}
+th{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+   color:var(--muted);text-align:left;padding:0 14px 10px;border-bottom:1px solid var(--ink);font-weight:400}
+td{padding:12px 14px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.5;color:var(--ink-2)}
+td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+code{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--neutral);
+     border:1px solid var(--rule);border-radius:3px;padding:1px 5px}
+
+.rowlist .row{display:grid;grid-template-columns:1fr 1.7fr;gap:26px;padding:15px 0;
+              border-bottom:1px solid var(--rule);align-items:baseline}
+.rowlist .row:first-child{border-top:1px solid var(--ink)}
+.rowlist strong{font-size:16px;font-weight:600;letter-spacing:-.02em}
+.rowlist p{font-size:14.5px;margin-bottom:0}
+
+.callout{border:1px solid var(--rd);background:var(--r);border-radius:6px;padding:22px 20px;margin-bottom:1.4rem}
+.callout .kicker{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;
+                 text-transform:uppercase;color:var(--rd);opacity:.8;display:block;margin-bottom:8px}
+.callout h3{font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--rd);margin-bottom:8px}
+.callout p{color:var(--rd);margin-bottom:0;font-size:15px}
+
+.end{border-top:2px solid var(--ink);padding-top:1.2rem;margin-top:3rem;
+     font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--faint)}
+
+@media (max-width:820px){
+  .wrap{padding:6vh 22px 8vh}
+  .g2,.g3{grid-template-columns:1fr}
+  .rowlist .row{grid-template-columns:1fr;gap:6px}
+  table,thead,tbody,th,td,tr{display:block}
+  thead{display:none}
+  td{border-bottom:0;padding:4px 0}
+  tr{border-bottom:1px solid var(--rule);padding:12px 0;display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">WorkPerks &nbsp;·&nbsp; T2 Wallet Engine &nbsp;·&nbsp; change note</div>
+  <h1>The employer budget leaves the wallet.</h1>
+  <p class="stand">Pool 2 was specified as a per-employee balance loaded at cycle start. It becomes an employer-level engagement budget instead. Only two things now reach a wallet: flexi, and monetary rewards.</p>
+  <div class="meta">
+    <span>Supersedes the Pool 2 model in phases 0 to 7</span>
+    <span>Affects 9 of 12 files</span>
+    <span>Core ledger unchanged</span>
+  </div>
+</div>
+
+<!-- 1 -->
+<section>
+  <div class="snum"><b>01</b><h2>What changed</h2></div>
+  <svg class="fig" viewBox="0 0 1020 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Before and after comparison of what funds a wallet">
+    <text x="10" y="20" class="tag">Before</text>
+    <line x1="10" y1="32" x2="480" y2="32" stroke="var(--rule)" stroke-width="1.5"/>
+    <rect x="10" y="52" width="150" height="52" rx="6" fill="var(--y)" stroke="var(--ys)" stroke-width="1.5"/>
+    <text x="30" y="84" class="lbl" fill="var(--yd)" style="font-size:14px">Pool 1 · flexi</text>
+    <rect x="10" y="118" width="150" height="52" rx="6" fill="var(--w)" stroke="var(--ws)" stroke-width="1.5"/>
+    <text x="30" y="150" class="lbl" fill="var(--wd)" style="font-size:14px">Pool 2 · budget</text>
+    <path d="M160 78 C 220 78, 236 100, 288 106" fill="none" stroke="var(--ys)" stroke-width="9" stroke-linecap="round" opacity=".55"/>
+    <path d="M160 144 C 220 144, 236 124, 288 118" fill="none" stroke="var(--ws)" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+    <rect x="292" y="52" width="188" height="118" rx="7" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+    <text x="386" y="80" class="tag" fill="var(--ink)" text-anchor="middle">every wallet</text>
+    <text x="386" y="112" class="lbl" text-anchor="middle" style="font-size:15px">flexi jars</text>
+    <text x="386" y="140" class="lbl" text-anchor="middle" style="font-size:15px">+ grade-band budget</text>
+    <text x="10" y="200" class="sub" style="font-size:13px">Everyone carried an employer balance, whether they used it or not.</text>
+    <text x="10" y="222" class="sub" style="font-size:13px">That balance needed proration, grade-change handling and mid-cycle</text>
+    <text x="10" y="244" class="sub" style="font-size:13px">policy adjustment, none of which existed in the source brief.</text>
+
+    <line x1="512" y1="14" x2="512" y2="270" stroke="var(--rule)" stroke-width="1.5"/>
+
+    <text x="544" y="20" class="tag" fill="var(--ink)">After</text>
+    <line x1="544" y1="32" x2="1010" y2="32" stroke="var(--ink)" stroke-width="1.5"/>
+    <rect x="544" y="52" width="150" height="46" rx="6" fill="var(--y)" stroke="var(--ys)" stroke-width="1.5"/>
+    <text x="564" y="80" class="lbl" fill="var(--yd)" style="font-size:14px">Flexi</text>
+    <rect x="544" y="110" width="150" height="46" rx="6" fill="var(--y)" stroke="var(--ys)" stroke-width="1.5"/>
+    <text x="564" y="138" class="lbl" fill="var(--yd)" style="font-size:14px">Rewards</text>
+    <rect x="544" y="196" width="150" height="46" rx="6" fill="var(--w)" stroke="var(--ws)" stroke-width="1.5"/>
+    <text x="564" y="224" class="lbl" fill="var(--wd)" style="font-size:14px">Engagement</text>
+    <path d="M694 75 C 740 75, 752 92, 800 98" fill="none" stroke="var(--ys)" stroke-width="9" stroke-linecap="round" opacity=".55"/>
+    <path d="M694 133 C 740 133, 752 122, 800 116" fill="none" stroke="var(--ys)" stroke-width="9" stroke-linecap="round" opacity=".55"/>
+    <path d="M694 219 C 780 219, 860 226, 960 226" fill="none" stroke="var(--ws)" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+    <text x="754" y="204" class="sub" style="font-size:12px" fill="var(--wd)">bypasses the wallet</text>
+    <rect x="804" y="52" width="206" height="112" rx="7" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+    <text x="907" y="80" class="tag" fill="var(--ink)" text-anchor="middle">a wallet</text>
+    <text x="907" y="110" class="lbl" text-anchor="middle" style="font-size:15px">flexi jars</text>
+    <text x="907" y="138" class="lbl" text-anchor="middle" style="font-size:15px">+ rewards, if any</text>
+    <text x="544" y="272" class="sub" style="font-size:13px">A wallet is now smaller and more personal. Most people hold flexi only.</text>
+  </svg>
+  <p>The employer's engagement budget stays at the employer level. It funds programmes that anyone can join, and it is <strong>never loaded into an employee wallet</strong>. Money reaches a wallet in exactly two ways now: an employee declares flexi through payroll, or someone grants that specific person a monetary reward.</p>
+</section>
+
+<!-- 2 -->
+<section>
+  <div class="snum"><b>02</b><h2>What a wallet holds</h2></div>
+  <div class="grid g3">
+    <div class="card st-y">
+      <span class="kicker">Always present</span>
+      <h3>Flexi</h3>
+      <p>Part of the employee's own CTC, routed into per-head jars for better tax treatment. Arrives on the monthly payroll file. Unchanged from the original spec.</p>
+    </div>
+    <div class="card st-y">
+      <span class="kicker">Only when granted</span>
+      <h3>Monetary rewards</h3>
+      <p>Given to a named person as a discrete event, funded from the engagement budget. Most employees hold none at any given moment.</p>
+    </div>
+    <div class="card st-w">
+      <span class="kicker">Never in a wallet</span>
+      <h3>Engagement budget</h3>
+      <p>Pays for health camps, step challenges and events open to everybody. Employees consume these, but no balance is involved and this ledger does not track them.</p>
+    </div>
+  </div>
+  <p>The practical test for whether something belongs in the wallet: <strong>can it be attributed to one named person as a spendable balance before they use it?</strong> Flexi can. A granted reward can. A step challenge cannot, so it stays out.</p>
+</section>
+
+<!-- 3 -->
+<section>
+  <div class="snum"><b>03</b><h2>Three problems this removes</h2></div>
+  <div class="rowlist">
+    <div class="row"><strong>Mid-cycle policy change</strong><p>The hardest case in the entitlement spec. An employer lowered their Pool 2 budget in month seven, employees had already spent against the old figure, and the ledger had to reduce balances without ever reversing captured value. If the budget never sat in a wallet, lowering it simply changes what can be granted going forward. No balance moves, nothing is capped, nothing is clawed back.</p></div>
+    <div class="row"><strong>Pool 2 proration</strong><p>Mid-year joiners got a pro-rata share by months remaining, and mid-cycle grade changes replaced the remaining projection immediately. Both rules existed only because Pool 2 was a computed per-person balance. Neither is needed now.</p></div>
+    <div class="row"><strong>Pool 2 return at cycle end</strong><p>There is nothing to return to the employer if it never left them. Unspent engagement budget is simply unspent budget. The "our miss" reporting still matters, but it now measures budget we failed to deploy rather than wallet balance that went stale.</p></div>
+  </div>
+  <p>Three labelled decisions in the pack are superseded rather than revised: <code>D3.6</code>, <code>D3.7</code> and <code>D3.9</code>. They should be marked as superseded and kept in <code>DECISIONS.md</code>, not deleted, so the record of why the design moved survives.</p>
+</section>
+
+<!-- 4 -->
+<section>
+  <div class="snum"><b>04</b><h2>What needs rewriting</h2></div>
+  <table>
+    <thead><tr><th style="width:26%">File</th><th>Change</th></tr></thead>
+    <tbody>
+      <tr><td>00-scope-contract</td><td>IN list becomes flexi plus reward grants. OUT list gains open-to-all programmes. Hard constraint 2 reworded, since the engagement budget has nothing to return.</td></tr>
+      <tr><td>02-ledger-spec</td><td>Wallet account scope changes. Reward money needs its own account and a stated reason for its scope. Load and Expire-return causes change. The ten invariants should hold as written, but verify rather than assume.</td></tr>
+      <tr><td>03-entitlement-spec</td><td>Largest edit. Employer config input replaced by a reward grant event. Three decisions superseded. Payroll-versus-HR conflict rule revisited, since nothing now depends on grade band. New: what happens to an unspent reward when someone leaves.</td></tr>
+      <tr><td>04-redemption-lifecycle</td><td>Split priority becomes flexi, then reward, then employee-funded, with the middle leg often absent. Pool 2 return replaced by reward expiry.</td></tr>
+      <tr><td>05-settlement</td><td>Pool 2 totals become reward totals. Add a line stating programme spend settles outside this module.</td></tr>
+      <tr><td>06-api-contracts</td><td>The Pool 2 config endpoint is replaced by a reward grant endpoint, keeping idempotency so a retried grant cannot double-post. Consider whether the forbidden "employee top-up" needs rewording now that a legitimate non-payroll credit path exists.</td></tr>
+      <tr><td>07-edge-cases</td><td>Rows 1, 4, 5 and 6 no longer apply in their current form. New cases needed: reward then leaver, reward against a disputed budget, reward to someone with no flexi declaration.</td></tr>
+      <tr><td>08 and 09</td><td>Sign-off table regenerated. The handoff summary must carry the new funding model, since a reader who sees only that file must not leave with the old two-pool picture.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 5 -->
+<section>
+  <div class="snum"><b>05</b><h2>Newly open, and worth answering early</h2></div>
+  <div class="callout">
+    <span class="kicker">Tax counsel · shapes the account design</span>
+    <h3>How is a reward taxed once it lands in a wallet?</h3>
+    <p>A reward is a perquisite, not a flexi component. It almost certainly carries different treatment from any existing head. That decides whether reward money needs its own separate jar, or whether it can be spent across the catalogue freely. If it is freely spendable, it becomes the most fungible money in the system, sitting next to jars that are deliberately rigid. That contrast needs a deliberate answer, not a default.</p>
+  </div>
+  <div class="grid g2">
+    <div class="card st-r">
+      <span class="kicker">Product</span>
+      <h3>How long does a reward stay valid?</h3>
+      <p>Flexi expires at financial year end because the tax year says so. A reward has no such anchor. No figure exists anywhere, and none should be invented until product decides.</p>
+    </div>
+    <div class="card st-r">
+      <span class="kicker">Product and ops</span>
+      <h3>Do programmes ever need ledger visibility?</h3>
+      <p>Today they sit entirely outside. If reporting later wants programme consumption alongside wallet consumption, that is a new posting shape, employer budget straight to supplier, with the employee attached as attendance only.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section>
+  <div class="snum"><b>06</b><h2>What is unaffected</h2></div>
+  <div class="grid g2">
+    <div class="card st-s">
+      <span class="kicker">Core ledger, untouched</span>
+      <h3>The mechanics all hold</h3>
+      <p>A hold is not a spend. Every ambiguous outcome releases. Jars never mix. Nothing leaves the chart of accounts. Entries are never edited. Partial delivery captures per unit. The March-to-April year boundary case still resolves for the same reason it always did.</p>
+    </div>
+    <div class="card">
+      <span class="kicker">Contracts, mostly stable</span>
+      <h3>APIs shift at one endpoint</h3>
+      <p>Balance, affordability, holds, booking events, utilisation and the intelligence stream are all unchanged in shape. Only the employer config write becomes a reward grant, and some field names lose the word "pool".</p>
+    </div>
+  </div>
+  <p><strong>This is a change to how money enters a wallet, not to how it behaves once it is there.</strong> That is why nine files need edits but none of the ten invariants are expected to move.</p>
+</section>
+
+<div class="end">Change note &nbsp;·&nbsp; read alongside the visual walkthrough deck and DECISIONS.md</div>
+
+</div>
+</body>
+</html>

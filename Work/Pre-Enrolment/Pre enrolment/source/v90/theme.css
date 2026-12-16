@@ -1,0 +1,143 @@
+/* ===================================================================================================
+   v90 · new theme, after Viewfolio's character (not its brand): an ink-navy page, light large type with one
+   italic serif accent, a single electric lime for what is active or important, indigo used sparingly, and the
+   product's bright screens presented as the artefacts. Tokens first; every older colour is mapped onto these by
+   the build (theme.py), so all sections share one system.
+   =================================================================================================== */
+:root {
+  /* tokens */
+  --t-bg: #070B1F; --t-bg2: #0B1130; --t-surf: #10173A; --t-surf2: #161E48;
+  --t-fg: #EEF0FA; --t-fg2: #A9AECB; --t-fg3: #7C82A6;
+  --t-line: rgba(238, 240, 250, .1); --t-line-s: rgba(238, 240, 250, .16);
+  --t-acc: #D4F56A; --t-on-acc: #070B1F; --t-tint: rgba(212, 245, 106, .14); --t-ind: #6E75F0;
+  --t-sans: "Outfit", system-ui, sans-serif; --t-serif: "Instrument Serif", Georgia, serif;
+  --t-r: 18px; --t-e: cubic-bezier(.22, 1, .36, 1);
+  /* the older tokens point at the new ones */
+  --bg: var(--t-bg); --bg-2: var(--t-bg2); --panel: var(--t-surf); --card: var(--t-surf);
+  --teal: var(--t-fg); --ink: var(--t-fg); --body: var(--t-fg2); --muted: var(--t-fg3); --teal-2: var(--t-bg2);
+  --green: var(--t-acc); --mint: var(--t-acc); --mint-2: var(--t-tint);
+  --hair: var(--t-line); --hair-2: var(--t-line-s); --vf-line: var(--t-line);
+  --sans: var(--t-sans);
+}
+html, body { background: var(--t-bg) !important; }
+body { color: var(--t-fg2); font-family: var(--t-sans) !important; font-weight: 300; letter-spacing: 0 !important; }
+::selection { background: var(--t-acc); color: var(--t-on-acc); }
+*, *::before, *::after { font-variation-settings: normal !important; }
+
+/* ---------- type: light and large; one italic serif phrase per headline ---------- */
+.x-h1, .x-h2, .x-pbig, .x-hmw2 > p:last-child, .x-reflect, .vf-72, .x-rn { font-family: var(--t-sans) !important; font-weight: 200 !important; }
+.x-h2 { font-size: clamp(40px, 4.6vw, 70px) !important; line-height: 1.04 !important; letter-spacing: -0.03em !important; color: var(--t-fg) !important; }
+.vf-em, .x-h1 .x-ind, .x-mk { font-family: var(--t-serif) !important; font-style: italic !important; font-weight: 400 !important; letter-spacing: -0.01em !important; color: var(--t-acc) !important; }
+.x-mk { background: none !important; }
+.x-sub, .x-step-d, .x-note { color: var(--t-fg2) !important; font-weight: 300 !important; }
+.x-eye, .x-bl, .x-rname, .x-pf-k, .x-hs-k, .x-meta dt, .ed-efi-r dt, .ed-dec2-g dt, .x-rf-ex small, .x-fact > p:first-child, .x-cap {
+  font-family: var(--t-sans) !important; font-weight: 500 !important; letter-spacing: .08em !important; }
+.x-eye, .x-band .x-eye, .x-hero .x-eye-l { color: var(--t-acc) !important; }
+.x-hero .x-eye-l span { color: var(--t-fg) !important; }
+b, strong, .x-req b, .ed-pins li, .x-ls h3, .x-pf-txt h3, .x-rf-txt h3, .ed-dec2 h3, .x-step h3 { font-weight: 500; }
+.x-rf-txt h3, .ed-dec2 h3, .x-step h3, .x-ls h3 { font-weight: 300 !important; letter-spacing: -0.02em !important; color: var(--t-fg) !important; }
+
+/* ---------- page rhythm: navy, a deeper band, hairline seams ---------- */
+.x-s { background: var(--t-bg) !important; border-top: 1px solid var(--t-line); }
+.x-band { background: var(--t-bg2) !important; }
+.x-hero { background: radial-gradient(60% 55% at 85% 0%, rgba(110, 117, 240, .35), transparent 70%), radial-gradient(45% 50% at 0% 100%, rgba(212, 245, 106, .10), transparent 70%), var(--t-bg) !important; }
+.x-grid-bg { opacity: .25 !important; }
+.x-stats, .x-hs { background: var(--t-bg) !important; }
+
+/* ---------- hero ---------- */
+.x-h1 { font-size: clamp(64px, 8.6vw, 140px) !important; line-height: .95 !important; letter-spacing: -0.045em !important; color: var(--t-fg) !important; }
+.x-meta > div, .x-meta > div + div { border-color: var(--t-line-s) !important; background: rgba(16, 23, 58, .5); }
+.x-meta dt { color: var(--t-fg3) !important; }
+.x-chip { background: var(--t-surf) !important; color: var(--t-fg) !important; box-shadow: 0 0 0 1px var(--t-line-s) !important; }
+.x-chip.k0 { background: var(--t-acc) !important; color: var(--t-on-acc) !important; }
+
+/* ---------- nav ---------- */
+html .nav-bar, html.on-dark .nav-bar { background: rgba(11, 17, 48, .72) !important; box-shadow: 0 0 0 1px var(--t-line-s) !important; }
+.links a, html.on-dark .links a { color: var(--t-fg2) !important; font-weight: 400 !important; }
+.links a[aria-current], html.on-dark .links a[aria-current] { background: var(--t-acc) !important; color: var(--t-on-acc) !important; border-radius: 999px; }
+.links a[aria-current]::after, html.on-dark .links a[aria-current]::after { display: none !important; }
+.back-home, .nav-tg, html.on-dark .nav-tg, .nav-cur, html.on-dark .nav-cur { color: var(--t-fg) !important; }
+@media (max-width: 720px), (max-height: 500px) { .nav .links { background: var(--t-surf) !important; } .nav .links a[aria-current] { background: var(--t-tint) !important; color: var(--t-fg) !important; } }
+.x-curtain { background: var(--t-bg2) !important; }
+
+/* ---------- the chapter rail ---------- */
+.x-rn { font-size: clamp(56px, 5.6vw, 88px) !important; color: var(--t-fg) !important; letter-spacing: -0.04em !important; }
+.x-rname, .x-band .x-rname { color: var(--t-acc) !important; }
+.x-rix a { color: var(--t-fg3) !important; } .x-rix a.on, .x-rix a:hover { color: var(--t-fg) !important; }
+.x-rix a::before { background: var(--t-acc) !important; }
+.x-bl { color: var(--t-fg) !important; border-top-color: var(--t-line) !important; }
+.x-bl > span { background: var(--t-acc) !important; color: var(--t-on-acc) !important; }
+.ed-st { background: transparent !important; color: var(--t-fg2) !important; box-shadow: inset 0 0 0 1px var(--t-line-s) !important; }
+.ed-st-shipped, .ed-st-interactive { background: var(--t-acc) !important; color: var(--t-on-acc) !important; box-shadow: none !important; }
+
+/* ---------- surfaces and screenshots ---------- */
+.x-white, .x-card, .x-band .x-card { background: var(--t-surf) !important; border-radius: var(--t-r) !important; box-shadow: 0 0 0 1px var(--t-line) !important; }
+.mk-win { background: #fff !important; border-radius: 14px !important; box-shadow: 0 0 0 1px var(--t-line-s), 0 40px 80px -40px rgba(0, 0, 0, .7) !important; }
+.mk-bar { background: #EDEFF5 !important; }
+.ed-annot-img, .mk-win .ed-fr, .mk-screen { background: #F3F4F8 !important; }
+.ed-annot figcaption, .x-cmp-caps p, figcaption { color: var(--t-fg3) !important; }
+.x-zbtn, .x-fp-x, .x-fl-play, .x-gal-o { background: var(--t-surf2) !important; color: var(--t-fg) !important; box-shadow: inset 0 0 0 1px var(--t-line-s) !important; transition: background-color .25s ease, color .25s ease !important; }
+.x-zbtn:hover, .x-fp-x:hover, .x-fl-play:hover { background: var(--t-acc) !important; color: var(--t-on-acc) !important; }
+.mk-win .x-zbtn { background: rgba(7, 11, 31, .82) !important; }
+
+/* findings, tabs, chips, steppers: one active colour */
+.x-issues li { color: var(--t-fg2) !important; border-top-color: var(--t-line-s) !important; }
+.x-issues li.hot { color: var(--t-fg) !important; border-top-color: var(--t-acc) !important; }
+.x-issues .pin, .x-fp-ov .pin { background: var(--t-surf2) !important; color: var(--t-fg) !important; box-shadow: 0 0 0 1px var(--t-line-s) !important; }
+.x-issues li.hot .pin, .x-fp-ov .pin.hot, .x-fp-ov .pin { background: var(--t-acc) !important; color: var(--t-on-acc) !important; }
+.x-fp-hl { box-shadow: 0 0 0 2px var(--t-acc), 0 0 0 200vmax rgba(7, 11, 31, .55) !important; }
+.x-fp-cap { background: var(--t-surf) !important; color: var(--t-fg) !important; }
+.x-hlb { box-shadow: 0 0 0 2px var(--t-acc), 0 0 0 6px rgba(212, 245, 106, .3) !important; background: rgba(212, 245, 106, .1) !important; }
+.ed-tabs-l [role=tab] { color: var(--t-fg3) !important; } .ed-tabs-l [role=tab][aria-selected=true] { color: var(--t-fg) !important; }
+.ed-tabs-bar i, .ed-tabs-l [role=tab][aria-selected=true]::after { background: var(--t-acc) !important; }
+.x-cmp-c { background: transparent !important; color: var(--t-fg2) !important; box-shadow: inset 0 0 0 1px var(--t-line-s) !important; }
+.x-cmp-c.on, .x-cmp-c[aria-pressed=true] { background: var(--t-acc) !important; color: var(--t-on-acc) !important; box-shadow: none !important; }
+.x-cmp-la { background: rgba(7, 11, 31, .85) !important; color: var(--t-fg) !important; } .x-cmp-lb { background: var(--t-acc) !important; color: var(--t-on-acc) !important; }
+.x-cmp-h::before { background: var(--t-acc) !important; } .x-cmp-h i { background: var(--t-acc) !important; box-shadow: 0 0 0 3px var(--t-bg), 0 8px 20px -6px rgba(0, 0, 0, .6) !important; }
+.x-cmp-h i::before { border-right-color: var(--t-on-acc) !important; } .x-cmp-h i::after { border-left-color: var(--t-on-acc) !important; }
+.x-cmp-o { box-shadow: 0 0 0 2px var(--t-acc) !important; } .x-cmp-o b { background: var(--t-acc) !important; color: var(--t-on-acc) !important; }
+.x-pf-ar { background: var(--t-surf2) !important; color: var(--t-fg) !important; box-shadow: inset 0 0 0 1px var(--t-line-s) !important; }
+.x-pf-ar:not(:disabled):hover { background: var(--t-acc) !important; color: var(--t-on-acc) !important; }
+.x-rn-track, .x-fl-track { background: var(--t-line-s) !important; } .x-rn-track i, .x-fl-track i { background: var(--t-acc) !important; }
+.x-rn-s i { background: var(--t-surf2) !important; box-shadow: inset 0 0 0 2px var(--t-line-s) !important; }
+.x-rn-ix li.on .x-rn-s i, .x-rn-ix li.done .x-rn-s i { background: var(--t-acc) !important; box-shadow: none !important; }
+.x-rf-ex { background: var(--t-surf) !important; box-shadow: inset 0 0 0 1px var(--t-line) !important; }
+.x-rf-ex > div.res { background: var(--t-tint) !important; border-top-color: var(--t-line) !important; }
+.x-rf-ar { background: var(--t-surf2) !important; color: var(--t-fg) !important; }
+.ed-sum b, .ed-logic .q { color: var(--t-fg) !important; }
+.ed-logic .y { background: var(--t-acc) !important; color: var(--t-on-acc) !important; }
+
+/* the flow player */
+.x-fl-ch button { color: var(--t-fg3) !important; } .x-fl-ch li.on button, .x-fl-ch button[aria-current] { color: var(--t-fg) !important; }
+.x-fl-ch i { background: var(--t-surf2) !important; box-shadow: inset 0 0 0 1.5px var(--t-line-s) !important; }
+.x-fl-ch li.on i, .x-fl-ch li.done i { background: var(--t-acc) !important; box-shadow: none !important; } .x-fl-ch svg path { stroke: var(--t-on-acc) !important; }
+.x-fl-done { background: rgba(7, 11, 31, .9) !important; color: var(--t-fg) !important; }
+
+/* ---------- problem, process, requirements ---------- */
+.x-pbig { color: var(--t-fg) !important; }
+html.anim .v-inking .v-iw { color: rgba(238, 240, 250, .22) !important; } html.anim .v-inking .v-iw.on { color: inherit !important; }
+.x-hmw2 { border-top-color: var(--t-line) !important; } .x-hmw2 > p:last-child { color: var(--t-fg) !important; }
+.gx-ps li { border-top-color: var(--t-line-s) !important; } .gx-ps li:hover { border-top-color: var(--t-acc) !important; }
+.gx-ps span { color: var(--t-acc) !important; font-weight: 200 !important; }
+.gx-ps b { color: var(--t-fg) !important; font-weight: 500 !important; } .gx-ps p { color: var(--t-fg2) !important; }
+.x-req { border-top-color: var(--t-line-s) !important; } .x-req li { border-bottom-color: var(--t-line) !important; }
+.x-req li > span, .x-req em { color: var(--t-acc) !important; } .x-req b { color: var(--t-fg) !important; } .x-req p { color: var(--t-fg2) !important; }
+
+/* ---------- numbers ---------- */
+.vf-reach { border-bottom-color: var(--t-line-s) !important; } .vf-72 { color: var(--t-fg) !important; }
+.vf-reach p:last-child { color: var(--t-fg2) !important; }
+.x-hs-big, .x-hs-72 .x-hs-v, .x-hs-mid, .x-big { font-family: var(--t-sans) !important; font-weight: 200 !important; color: var(--t-fg) !important; }
+.x-co-n { color: var(--t-acc) !important; }
+.x-waf i { background: var(--t-surf2) !important; } .x-waf.in i.on, html:not(.anim) .x-waf i.on { background: var(--t-acc) !important; }
+.x-dots i { background: transparent !important; box-shadow: inset 0 0 0 1px var(--t-line-s) !important; } .x-dots.in i.on, html:not(.anim) .x-dots i.on { background: var(--t-ind) !important; box-shadow: none !important; }
+.x-mbar span { color: var(--t-fg2) !important; } .x-mbar span b { color: var(--t-fg) !important; }
+.x-mbar span::before { background: var(--t-tint) !important; } .x-mbar span:nth-child(2)::before { background: rgba(110, 117, 240, .35) !important; }
+
+/* ---------- close ---------- */
+.x-ls > li > span { color: var(--t-acc) !important; font-family: var(--t-serif) !important; font-style: italic; font-weight: 400 !important; }
+.x-ls > li.x-card { background: transparent !important; box-shadow: none !important; border-top-color: var(--t-line-s) !important; }
+.x-ls > li.x-card:hover { border-top-color: var(--t-acc) !important; }
+.x-reflect { color: var(--t-fg) !important; }
+.ed-foot { color: var(--t-fg3) !important; border-top-color: var(--t-line) !important; } .ed-foot a { color: var(--t-fg) !important; }
+.x-lb { background: var(--t-bg2) !important; color: var(--t-fg) !important; }
+:where(a, button, [role=tab], [tabindex="0"]):focus-visible { outline: 2px solid var(--t-acc) !important; outline-offset: 3px; }

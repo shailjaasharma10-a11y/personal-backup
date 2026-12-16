@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkPerks · Rewards &amp; Recognition — HR App Structure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#FBFBFD;
+  --paper:#FFFFFF;
+  --ink:#14161C;
+  --ink2:#4A505E;
+  --ink3:#878D9B;
+  --rule:#E4E6EC;
+  --rule2:#F1F2F6;
+
+  --hr:#4A4FB5;      /* HR admin */
+  --mgr:#16766A;     /* Manager */
+  --emp:#2E7FA8;     /* Employee */
+  --plat:#616978;    /* Bajaj platform */
+  --sys:#7C5CB8;     /* System, automatic */
+  --flag:#9E6B0C;    /* gap / attention */
+  --stop:#B0453C;    /* blocked / failure */
+
+  --hr-w:#EEEFFA; --mgr-w:#E7F3F1; --emp-w:#E9F2F8; --plat-w:#F0F1F4;
+  --sys-w:#F2EDFA; --flag-w:#FAF2E3; --stop-w:#FBEDEB;
+
+  --maxw:880px;
+  --rail:252px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--canvas);color:var(--ink);
+  font-family:'Instrument Sans',system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Sora',system-ui,sans-serif;font-weight:500;letter-spacing:-0.02em;margin:0}
+code,.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+
+/* ---------- rail ---------- */
+.rail{
+  position:fixed;top:0;left:0;width:var(--rail);height:100vh;
+  border-right:1px solid var(--rule);background:var(--paper);
+  padding:32px 22px 32px 30px;overflow-y:auto;z-index:20;
+}
+.rail .mark{font-family:'Sora';font-size:12.5px;font-weight:600;letter-spacing:0.02em;line-height:1.35;color:var(--ink)}
+.rail .mark span{display:block;color:var(--ink3);font-weight:400;letter-spacing:0.09em;font-size:9.5px;text-transform:uppercase;margin-top:7px}
+.rail nav{margin-top:28px;display:flex;flex-direction:column;gap:1px}
+.rail a{
+  display:flex;gap:9px;align-items:baseline;text-decoration:none;color:var(--ink2);
+  font-size:13px;padding:5px 8px 5px 0;border-left:2px solid transparent;padding-left:10px;
+  transition:color .15s,border-color .15s;line-height:1.35;
+}
+.rail a .n{font-family:'JetBrains Mono';font-size:10px;color:var(--ink3);min-width:18px;display:inline-block;font-style:normal;flex:none}
+.rail a:hover{color:var(--ink)}
+.rail a.on{color:var(--hr);border-left-color:var(--hr);font-weight:500}
+.rail a.on .n{color:var(--hr)}
+.rail .foot{margin-top:30px;padding-top:16px;border-top:1px solid var(--rule2);font-size:10.5px;color:var(--ink3);line-height:1.6}
+
+.railtoggle{display:none}
+
+/* ---------- shell ---------- */
+main{margin-left:var(--rail);padding:0 48px 140px}
+.wrap{max-width:var(--maxw);margin:0 auto}
+section{padding:76px 0 4px;border-top:1px solid var(--rule);}
+section:first-of-type{border-top:none}
+
+.kicker{
+  font-family:'JetBrains Mono';font-size:10px;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--ink3);display:flex;align-items:center;gap:10px;margin-bottom:16px;
+}
+.kicker b{color:var(--hr);font-weight:500}
+.kicker:after{content:"";flex:1;height:1px;background:var(--rule)}
+
+h2{font-size:31px;line-height:1.16;margin-bottom:14px;font-weight:500}
+h3{font-size:19px;line-height:1.3;margin:38px 0 10px}
+h4{font-size:14.5px;margin:26px 0 8px;letter-spacing:-0.005em}
+p{margin:0 0 15px;color:var(--ink2);max-width:70ch}
+p.lede{font-size:18.5px;line-height:1.55;color:var(--ink);margin-bottom:22px}
+strong{color:var(--ink);font-weight:600}
+em{font-style:italic;color:var(--ink2)}
+a.inl{color:var(--hr);text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- tags ---------- */
+.tag{
+  display:inline-block;font-family:'JetBrains Mono';font-size:9px;letter-spacing:0.1em;
+  text-transform:uppercase;padding:2px 6px;border-radius:2px;vertical-align:2px;
+  border:1px solid transparent;white-space:nowrap;
+}
+.t-src{background:var(--plat-w);color:var(--plat);border-color:#DEE0E5}
+.t-der{background:var(--hr-w);color:var(--hr);border-color:#DDDFF4}
+.t-asm{background:var(--sys-w);color:var(--sys);border-color:#E6DEF5}
+.t-gap{background:var(--flag-w);color:var(--flag);border-color:#F0E3C8}
+.t-dec{background:var(--mgr-w);color:var(--mgr);border-color:#D5E8E4}
+
+/* ---------- lane chips ---------- */
+.who{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;font-family:'Sora';letter-spacing:0}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.d-hr{background:var(--hr)} .d-mgr{background:var(--mgr)} .d-emp{background:var(--emp)}
+.d-plat{background:var(--plat)} .d-sys{background:var(--sys)}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;margin:18px 0 22px;font-size:13.5px}
+th{
+  text-align:left;font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--ink3);font-weight:400;
+  padding:0 12px 8px 0;border-bottom:1px solid var(--rule);vertical-align:bottom;
+}
+td{padding:11px 12px 11px 0;border-bottom:1px solid var(--rule2);vertical-align:top;color:var(--ink2);line-height:1.5}
+td:last-child,th:last-child{padding-right:0}
+td b{color:var(--ink);font-weight:600}
+tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+.tbl-note{font-size:11.5px;color:var(--ink3);margin:-12px 0 26px;font-family:'JetBrains Mono';letter-spacing:0.01em}
+
+/* ---------- callouts ---------- */
+.note{
+  border-left:2px solid var(--hr);background:var(--paper);
+  padding:16px 20px;margin:24px 0;border-radius:0 3px 3px 0;
+  border-top:1px solid var(--rule2);border-right:1px solid var(--rule2);border-bottom:1px solid var(--rule2);
+}
+.note h4{margin:0 0 6px;font-size:13px}
+.note p{margin:0;font-size:14px}
+.note.gap{border-left-color:var(--flag)}
+.note.gap h4{color:var(--flag)}
+.note.stop{border-left-color:var(--stop)}
+.note.stop h4{color:var(--stop)}
+
+/* ---------- surface lanes (s01) ---------- */
+.surf{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 10px}
+.surfcard{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:16px 16px 18px;border-top:2px solid var(--plat)}
+.surfcard.mine{border-top-color:var(--hr);box-shadow:0 0 0 1px var(--hr-w)}
+.surfcard .h{font-family:'Sora';font-size:14px;font-weight:600;margin-bottom:2px}
+.surfcard .sub{font-size:11px;color:var(--ink3);font-family:'JetBrains Mono';letter-spacing:0.04em;margin-bottom:11px}
+.surfcard ul{margin:0;padding-left:15px;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.surfcard .own{margin-top:12px;padding-top:9px;border-top:1px solid var(--rule2);font-size:11px;color:var(--ink3)}
+.core{
+  margin-top:14px;background:var(--paper);border:1px solid var(--rule);border-radius:4px;
+  padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;
+}
+.core .lbl{font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink3);width:100%;margin-bottom:2px}
+.pill{font-family:'JetBrains Mono';font-size:11px;padding:4px 9px;border:1px solid var(--rule);border-radius:2px;color:var(--ink2);background:var(--canvas)}
+
+/* ---------- stage eight steps ---------- */
+.spine{display:flex;gap:3px;margin:14px 0 4px;flex-wrap:wrap}
+.stg{
+  flex:1;min-width:62px;text-align:center;padding:6px 3px;border:1px solid var(--rule);
+  border-radius:2px;font-family:'JetBrains Mono';font-size:9px;letter-spacing:0.07em;
+  text-transform:uppercase;color:#C3C7D0;background:var(--paper);
+}
+.stg.on{background:var(--hr-w);border-color:#D6D8F2;color:var(--hr)}
+.stg.own{background:var(--hr);border-color:var(--hr);color:#fff}
+.spine-key{font-size:11px;color:var(--ink3);margin:6px 0 0;font-family:'JetBrains Mono'}
+
+/* ---------- module cards ---------- */
+.mod{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:22px 24px 8px;margin:20px 0}
+.mod-hd{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--rule2);padding-bottom:14px}
+.mod-num{font-family:'JetBrains Mono';font-size:11px;color:var(--ink3);padding-top:5px;min-width:22px}
+.mod-hd h3{margin:0;font-size:18px}
+.mod-hd .sits{font-size:12px;color:var(--ink3);margin-top:3px;font-family:'JetBrains Mono';letter-spacing:0.01em}
+.mod-hd .sits b{color:var(--hr);font-weight:500}
+.mod dl{margin:16px 0 0;display:grid;grid-template-columns:112px 1fr;gap:0}
+.mod dt{
+  font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--ink3);padding:10px 12px 10px 0;border-top:1px solid var(--rule2);
+}
+.mod dd{margin:0;padding:10px 0;border-top:1px solid var(--rule2);font-size:13.5px;color:var(--ink2);line-height:1.55}
+.mod dd:first-of-type,.mod dt:first-of-type{border-top:none}
+.mod dd b{color:var(--ink);font-weight:600}
+.mod dd ul{margin:4px 0 0;padding-left:16px}
+.mod dd li{margin-bottom:3px}
+.mod .watch{border-top:1px solid var(--rule2);margin-top:6px;padding:14px 0 16px;font-size:13px;color:var(--ink2)}
+.mod .watch b{color:var(--flag);font-family:'Sora';font-size:12px;letter-spacing:0.02em;display:block;margin-bottom:3px;text-transform:uppercase}
+
+/* ---------- journey lanes ---------- */
+.jrn{border:1px solid var(--rule);border-radius:4px;background:var(--paper);margin:20px 0 26px;overflow:hidden}
+.jrn-hd{padding:14px 20px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap}
+.jrn-hd .id{font-family:'JetBrains Mono';font-size:10.5px;color:var(--hr);letter-spacing:0.1em}
+.jrn-hd h4{margin:2px 0 0;font-size:16px}
+.jrn-hd .cond{font-size:11.5px;color:var(--ink3);font-family:'JetBrains Mono'}
+.step{display:grid;grid-template-columns:26px 108px 1fr 168px;gap:0;border-bottom:1px solid var(--rule2);font-size:13px}
+.step:last-child{border-bottom:none}
+.step > div{padding:11px 12px 11px 0}
+.step .sn{font-family:'JetBrains Mono';font-size:10px;color:#C3C7D0;padding-left:20px;padding-right:0}
+.step .actor{font-size:11.5px;font-weight:600;font-family:'Sora';display:flex;gap:6px;align-items:baseline}
+.step .what{color:var(--ink2);line-height:1.5}
+.step .what b{color:var(--ink);font-weight:600}
+.step .writes{font-family:'JetBrains Mono';font-size:10px;color:var(--ink3);line-height:1.7;padding-right:20px}
+.step .writes span{display:inline-block;background:var(--canvas);border:1px solid var(--rule2);border-radius:2px;padding:1px 5px;margin:0 3px 3px 0}
+.step.auto{background:#FCFBFE}
+.step.fail{background:#FDF8F7}
+.jrn-ft{padding:12px 20px;border-top:1px solid var(--rule);background:var(--canvas);font-size:12.5px;color:var(--ink2)}
+.jrn-ft b{color:var(--ink)}
+
+/* ---------- two track ---------- */
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.track{border:1px solid var(--rule);border-radius:4px;background:var(--paper);padding:18px 18px 6px}
+.track.money{border-top:2px solid var(--hr)}
+.track.free{border-top:2px solid var(--mgr)}
+.track h4{margin:0 0 3px;font-size:15px}
+.track .sub{font-size:11.5px;color:var(--ink3);font-family:'JetBrains Mono';margin-bottom:14px}
+.track ol{margin:0;padding-left:0;list-style:none;counter-reset:tr}
+.track li{
+  counter-increment:tr;font-size:12.5px;color:var(--ink2);padding:8px 0 8px 26px;
+  border-top:1px solid var(--rule2);position:relative;line-height:1.5;
+}
+.track li:before{
+  content:counter(tr);position:absolute;left:0;top:9px;font-family:'JetBrains Mono';font-size:9.5px;
+  color:#fff;background:var(--hr);width:15px;height:15px;border-radius:50%;display:grid;place-items:center;
+}
+.track.free li:before{background:var(--mgr)}
+.track li:first-child{border-top:none}
+.track .out{margin:12px 0 16px;padding-top:12px;border-top:1px solid var(--rule);font-size:12px;color:var(--ink3)}
+
+
+/* ---------- derivation chain ---------- */
+.derive{border:1px solid var(--rule);border-left:2px solid var(--sys);border-radius:0 3px 3px 0;background:var(--paper);margin:22px 0 26px;padding:15px 20px 6px}
+.derive .dh{font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sys);margin-bottom:4px}
+.derive ol{list-style:none;margin:0;padding:0;counter-reset:dv}
+.derive li{counter-increment:dv;position:relative;padding:9px 0 9px 30px;border-top:1px solid var(--rule2);font-size:13.5px;color:var(--ink2);line-height:1.55}
+.derive li:first-child{border-top:none}
+.derive li:before{content:counter(dv);position:absolute;left:0;top:11px;font-family:'JetBrains Mono';font-size:9px;color:var(--sys);border:1px solid #E6DEF5;background:var(--sys-w);width:17px;height:17px;border-radius:2px;display:grid;place-items:center}
+.derive li b{color:var(--ink)}
+.derive li em{font-style:normal;color:var(--sys);font-weight:600}
+.derive .concl{border-top:1px solid var(--rule);margin-top:4px;padding:12px 0 14px;font-size:13.5px;color:var(--ink)}
+.derive .concl span{font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink3);display:block;margin-bottom:3px}
+
+/* ---------- tests ---------- */
+.test{border:1px solid var(--rule);border-radius:4px;background:var(--paper);padding:18px 20px 16px;margin:16px 0}
+.test .tid{font-family:'JetBrains Mono';font-size:10.5px;color:var(--hr);letter-spacing:0.1em}
+.test h4{margin:4px 0 6px;font-size:16px}
+.test p{margin:0 0 10px;font-size:14px}
+.test .asks{margin:0;padding-left:0;list-style:none}
+.test .asks li{font-size:13px;color:var(--ink2);padding:6px 0 6px 20px;position:relative;border-top:1px solid var(--rule2);line-height:1.5}
+.test .asks li:before{content:"?";position:absolute;left:0;top:6px;font-family:'JetBrains Mono';font-size:11px;color:var(--hr)}
+.test .verdict{margin-top:11px;padding-top:11px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink3);font-family:'JetBrains Mono';line-height:1.7}
+.test .verdict b{color:var(--ink2);font-weight:500}
+.yes{color:var(--mgr);font-weight:600}
+.no{color:var(--stop);font-weight:600}
+td.mid{text-align:center}
+
+
+/* ---------- plain words ---------- */
+.plain-box{background:var(--hr-w);border:1px solid #DDDFF4;border-radius:4px;padding:14px 18px;margin:0 0 24px}
+.plain-box .ph{font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--hr);margin-bottom:5px}
+.plain-box p{margin:0;font-size:14.5px;color:var(--ink);line-height:1.6;max-width:none}
+.plain-box p + p{margin-top:8px}
+
+.gloss{margin:18px 0 24px;border:1px solid var(--rule);border-radius:4px;background:var(--paper);padding:6px 20px 8px}
+.gloss dl{display:grid;grid-template-columns:172px 1fr;margin:0}
+.gloss dt{font-family:'Sora';font-size:13px;font-weight:600;color:var(--ink);padding:11px 14px 11px 0;border-top:1px solid var(--rule2)}
+.gloss dd{margin:0;padding:11px 0;border-top:1px solid var(--rule2);font-size:13.5px;color:var(--ink2);line-height:1.55}
+.gloss dt:first-of-type,.gloss dd:first-of-type{border-top:none}
+.gloss dd em{font-style:normal;color:var(--ink3)}
+@media (max-width:720px){.gloss dl{grid-template-columns:1fr}.gloss dt{padding-bottom:0}.gloss dd{border-top:none;padding-top:3px}}
+
+.chip{display:inline-block;font-size:11px;font-family:'JetBrains Mono';padding:2px 7px;border:1px solid var(--rule);border-radius:2px;color:var(--ink2);background:var(--canvas);margin:0 4px 4px 0}
+.chip.new{background:var(--hr-w);border-color:#DDDFF4;color:var(--hr)}
+.chip.reuse{background:var(--plat-w);border-color:#DEE0E5;color:var(--plat)}
+.chip.risk{background:var(--flag-w);border-color:#F0E3C8;color:var(--flag)}
+
+.bd-yes{font-family:'Sora';font-size:11.5px;font-weight:600;color:var(--stop)}
+.bd-no{font-family:'Sora';font-size:11.5px;font-weight:600;color:var(--ink3)}
+
+.count{display:flex;gap:26px;flex-wrap:wrap;margin:22px 0 6px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);border-radius:4px}
+.count div{min-width:110px}
+.count .n{font-family:'Sora';font-size:30px;font-weight:400;letter-spacing:-0.03em;color:var(--hr);line-height:1.1}
+.count .l{font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink3);margin-top:5px}
+
+
+/* ---------- IA tree ---------- */
+.tree{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:22px 24px 24px;margin:22px 0 10px;overflow-x:auto}
+.tree ul{list-style:none;margin:0;padding:0}
+.tree > ul > li{padding-left:0}
+.tree li{position:relative;font-size:13.5px;line-height:1.5}
+.tree ul ul{margin-left:9px;padding-left:19px;border-left:1px solid var(--rule)}
+.tree ul ul > li:before{
+  content:"";position:absolute;left:-19px;top:14px;width:13px;height:1px;background:var(--rule);
+}
+.tree .node{display:flex;gap:9px;align-items:baseline;padding:5px 0;flex-wrap:wrap}
+.tree .nm{font-family:'Sora';font-size:13.5px;font-weight:500;color:var(--ink);letter-spacing:-0.005em}
+.tree .l1 > .node > .nm{font-size:15px;font-weight:600}
+.tree .l2 > .node > .nm{font-weight:600}
+.tree .dim > .node > .nm{color:var(--ink3);font-weight:400}
+.tree .desc{font-size:12.5px;color:var(--ink3);line-height:1.45}
+.tree .t{font-family:'JetBrains Mono';font-size:8.5px;letter-spacing:0.1em;text-transform:uppercase;padding:2px 6px;border-radius:2px;border:1px solid transparent;white-space:nowrap}
+.tree .t-new{background:var(--hr-w);color:var(--hr);border-color:#DDDFF4}
+.tree .t-ext{background:var(--plat-w);color:var(--plat);border-color:#DEE0E5}
+.tree .t-panel{background:var(--sys-w);color:var(--sys);border-color:#E6DEF5}
+.tree .t-grp{background:var(--mgr-w);color:var(--mgr);border-color:#D5E8E4}
+.tree .branch-new{border-left-color:#CFD2EE}
+.treekey{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 18px;font-size:12px;color:var(--ink3);align-items:center}
+@media (max-width:720px){.tree{padding:16px 14px}.tree ul ul{padding-left:14px;margin-left:5px}.tree ul ul > li:before{left:-14px;width:9px}}
+
+/* ---------- misc ---------- */
+ul.plain{margin:12px 0 20px;padding-left:18px;color:var(--ink2);font-size:14.5px}
+ul.plain li{margin-bottom:7px}
+ul.plain li b{color:var(--ink)}
+.hr-thin{height:1px;background:var(--rule);border:none;margin:34px 0}
+
+.cover{padding:96px 0 66px}
+.cover .eyebrow{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:0.2em;text-transform:uppercase;color:var(--hr);margin-bottom:26px}
+.cover h1{font-size:52px;line-height:1.03;font-weight:400;letter-spacing:-0.035em;max-width:15ch}
+.cover h1 em{font-style:normal;color:var(--hr)}
+.cover .sub{font-size:19px;color:var(--ink2);margin:22px 0 0;max-width:56ch;line-height:1.5}
+.cover .meta{margin-top:44px;display:flex;gap:32px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--rule)}
+.cover .meta div{font-size:12.5px;color:var(--ink2)}
+.cover .meta span{display:block;font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
+
+.keyrow{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 6px;padding:14px 16px;background:var(--paper);border:1px solid var(--rule);border-radius:4px}
+
+@media (max-width:1080px){
+  :root{--rail:0px}
+  .rail{
+    position:static;width:auto;height:auto;border-right:none;border-bottom:1px solid var(--rule);
+    padding:20px 24px;
+  }
+  .rail nav{flex-direction:row;flex-wrap:wrap;gap:2px 4px;margin-top:16px}
+  .rail a{border-left:none;border-bottom:2px solid transparent;padding:4px 8px;font-size:12px}
+  .rail a.on{border-left:none;border-bottom-color:var(--hr)}
+  .rail .foot{display:none}
+  main{margin-left:0;padding:0 24px 100px}
+}
+@media (max-width:720px){
+  .surf,.tracks{grid-template-columns:1fr}
+  .step{grid-template-columns:22px 1fr;row-gap:0}
+  .step .what{grid-column:2}
+  .step .writes{grid-column:2;padding-left:0;padding-top:0}
+  .mod dl{grid-template-columns:1fr}
+  .mod dt{padding-bottom:0;border-top:1px solid var(--rule2)}
+  .mod dd{border-top:none;padding-top:4px}
+  .cover h1{font-size:36px}
+  .cover{padding:48px 0 40px}
+  h2{font-size:25px}
+  main{padding:0 18px 80px}
+}
+@media print{
+  .rail{display:none}
+  main{margin:0;padding:0}
+  .rv{opacity:1;transform:none}
+  section{break-inside:auto;page-break-inside:auto;padding-top:34px}
+  .mod,.jrn,.track{break-inside:avoid;page-break-inside:avoid}
+  body{background:#fff;font-size:11pt}
+}
+</style>
+</head>
+<body>
+
+<aside class="rail">
+  <div class="mark">WorkPerks · Rewards &amp; Recognition<span>HR app — structure &amp; journeys</span></div>
+  <nav id="nav">
+    <a href="#s00"><i class="n">00</i>Start here</a>
+    <a href="#s01"><i class="n">01</i>Who does what</a>
+    <a href="#s02"><i class="n">02</i>How I decided</a>
+    <a href="#s03"><i class="n">03</i>Setting up vs running</a>
+    <a href="#s04"><i class="n">04</i>With money, without money</a>
+    <a href="#s05"><i class="n">05</i>Eleven things, eight places</a>
+    <a href="#s06"><i class="n">06</i>Where everything lives</a>
+    <a href="#s07"><i class="n">07</i>Every part, explained</a>
+    <a href="#s08"><i class="n">08</i>Who says yes to what</a>
+    <a href="#s09"><i class="n">09</i>Start to finish</a>
+    <a href="#s10"><i class="n">10</i>What HR can't see</a>
+    <a href="#s11"><i class="n">11</i>Measuring if it works</a>
+    <a href="#s12"><i class="n">12</i>What could go wrong</a>
+    <a href="#s13"><i class="n">13</i>Questions still open</a>
+    <a href="#s14"><i class="n">14</i>What we call things</a>
+    <a href="#s15"><i class="n">15</i>Screens to draw</a>
+    <a href="#s16"><i class="n">16</i>What to do next</a>
+  </nav>
+  <div class="foot">Volume 4 · HR app only<br>Companion to the platform doc<br>of 19 Aug 2026</div>
+</aside>
+
+<main>
+<div class="wrap">
+
+<header class="cover rv">
+  <div class="eyebrow">What sits where · Who does what · How it runs</div>
+  <h1>The HR app, <em>drawn all the way down</em></h1>
+  <p class="sub">The source document lists eleven areas of HR work, a sentence each. This one says what each of them actually is, where it lives, who touches it, what happens behind it, and how every piece of work runs from start to finish.</p>
+  <div class="meta">
+    <div><span>Scope</span>HR app — surface 2 of 3</div>
+    <div><span>Source</span>Rewards &amp; Voucher Platform, 19 Aug 2026</div>
+    <div><span>Reads as</span>Structure, for review before design</div>
+    <div><span>The ask</span>Sign off the eight places</div>
+  </div>
+</header>
+
+<!-- ============ 00 ============ -->
+<section id="s00" class="rv">
+  <div class="kicker"><b>00</b> How to read this</div>
+  <h2>What this document is, and what it deliberately isn't</h2>
+  <p class="lede">It answers two questions, in this order: <strong>where does everything sit</strong>, and <strong>how does anything move</strong>.</p>
+
+  <p>The second section shows my working: everything decided here came out of one of four questions, and the big ones show how I got there step by step. Disagree with a question and several answers change together — which is faster than arguing them one at a time.</p>
+
+  <p>It is not a build spec and not a screen-by-screen design. Where a decision hasn't been made, it is marked as a decision rather than quietly resolved — a structure document that hides its own open questions is worse than no structure document.</p>
+
+
+  <h4>The story it tells, in order</h4>
+  <p>Read top to bottom, the left-hand list is one argument. Each step only makes sense because of the one before it.</p>
+  <div class="gloss">
+    <dl>
+      <dt>Who does what</dt><dd>Three apps share one engine. HR is only one of them, and it decides more than it does.</dd>
+      <dt>How I decided</dt><dd>Four questions I asked of everything, so you can argue with the question instead of with fifty answers.</dd>
+      <dt>Setting up vs running</dt><dd>Getting a client started and running it every day are different jobs, with opposite right answers.</dd>
+      <dt>With money, without money</dt><dd>An award with rupees has a budget, an approver, an expiry and four ways to fail. One without has none of that.</dd>
+      <dt>Eleven things, eight places</dt><dd>The source document lists eleven areas of work. Some are settings, one isn't a thing at all. Eight survive as places in the menu.</dd>
+      <dt>Where everything lives</dt><dd>Those eight, drawn as a tree, inside the portal the client already uses.</dd>
+      <dt>Every part, explained</dt><dd>All eleven in the same format — what it's for, what's inside, what HR does, what the system does behind it.</dd>
+      <dt>Who says yes to what</dt><dd>Approvals: the amounts, the exceptions, the limits nobody can approve past.</dd>
+      <dt>Start to finish</dt><dd>Ten complete runs, from a client's first day to what happens when something has to be undone.</dd>
+      <dt>What HR can't see</dt><dd>The line between the platform's business, HR's business, and an employee's privacy.</dd>
+      <dt>Measuring</dt><dd>The one number this is judged on, and why it can't be worked out later.</dd>
+      <dt>What could go wrong</dt><dd>Six failures worth designing against now.</dd>
+      <dt>Still open</dt><dd>Eight questions nobody has answered. Four block the design; four don't.</dd>
+      <dt>Words</dt><dd>Plain words for the screen, agreed before anything is drawn.</dd>
+      <dt>Screens to draw</dt><dd>The whole thing as a countable list of screens.</dd>
+      <dt>What to do next</dt><dd>Four things between here and designing.</dd>
+    </dl>
+  </div>
+
+  <div class="plain-box">
+    <div class="ph">What I want from the room</div>
+    <p>One thing, not forty. <strong>Agreement on the eight places this product lives</strong> — section 05. Everything else here is open to comment; that one is a gate, because every screen drawn afterwards assumes it. If it changes later, the screens get redrawn.</p>
+  </div>
+
+  <h4>Words used in this document</h4>
+  <p>Every word this document uses that isn't obvious, defined in one line. Nothing here needs product vocabulary.</p>
+  <div class="gloss">
+    <dl>
+      <dt>Module</dt><dd>The source document's word for one of the eleven areas of HR-side work it lists. It means <em>a piece of work</em>, not a screen — which is why eleven of them become eight places, not eleven pages.</dd>
+      <dt>A place in the menu</dt><dd>Somewhere you can click to. There are eight. Not everything on a list of work deserves one.</dd>
+      <dt>A behaviour</dt><dd>Something the product does that lives <em>inside</em> a place rather than being one — a setting, a picker, a rule.</dd>
+      <dt>From scratch</dt><dd>Nothing here has been designed yet. There are no screens to borrow from and no patterns already in use — every one has to be invented once and then reused.</dd>
+      <dt>Budget</dt><dd>Money a client sets aside for awards. There can be several — one per team or business unit.</dd>
+      <dt>Balance</dt><dd>What a person has to spend. Awards put money in; buying something takes it out.</dd>
+      <dt>Money record</dt><dd>The permanent list of every amount in and out. Lines are never edited — a correction is a new line. A balance is just this, added up.</dd>
+      <dt>Expiry, per award</dt><dd>Each award has its own expiry date. Someone with three awards has three dates, and the nearest one is spent first.</dd>
+      <dt>Taxable value</dt><dd>Awards count as income, so payroll gets a file each month telling them how much per person.</dd>
+      <dt>Coverage</dt><dd>How many of the eligible employees were recognised at least once. The headline number — the one thing this is judged on.</dd>
+      <dt>The number it's measured against</dt><dd>The bottom of that fraction — everyone eligible, not everyone who got something.</dd>
+      <dt>An award without money</dt><dd>A certificate and a public note, no rupees. No budget, no approval, no tax, and no way to be refused.</dd>
+      <dt>Ways an award arrives</dt><dd>Six of them — a manager, a bulk file, a chat message, HR on someone else's behalf, an automatic date, or a nomination.</dd>
+      <dt>A state</dt><dd>What a screen looks like when things aren't going smoothly — nothing there yet, still loading, something failed, someone was told no.</dd>
+    </dl>
+  </div>
+
+  <div class="note stop">
+    <h4>Nothing here exists yet</h4>
+    <p>This is being designed from nothing. The source document is a <strong>reference</strong> — a description of what the product should do — not a build, and not a set of screens. There is no existing interface to slot into, no components to reuse and no patterns already agreed. Everything named in this document has to be designed once, from scratch.</p>
+  </div>
+
+  <h4>Five rules inherited from the platform document</h4>
+  <p>Everything below obeys these. They come from the parent doc, not from this one, and they are the reason the HR app looks the way it does.</p>
+  <ul class="plain">
+    <li><b>The money record is the bridge.</b> Rewards credit it, claims debit it. Every rupee in the HR app enters as a reward and leaves as a claim — nothing enters without a reward, nothing leaves without a claim.</li>
+    <li><b>Managers act in the employee app, not the HR app.</b> HR sets who can reward and the limits. The manager's give form, team list and request tracking live on the employee surface. HR sees the results.</li>
+    <li><b>HR configures directly.</b> Defaults are pre-filled, every change is audit-logged, and changes go live immediately. There is no publish step and no staging client.</li>
+    <li><b>It is one part of a wider HR portal, not a product of its own.</b> No separate login, no separate branding, no menu of its own. It sits alongside the client's other HR things.</li>
+    <li><b>Read from the HRMS, export to payroll, never write back.</b> People data flows in from PeopleStrong; tax flows out as a monthly file a human hands to payroll.</li>
+  </ul>
+
+  <h4>The little labels you'll see</h4>
+  <div class="keyrow">
+    <span><span class="tag t-src">from the doc</span> &nbsp;said in the source document</span>
+    <span><span class="tag t-der">worked out</span> &nbsp;follows from what the source says</span>
+    <span><span class="tag t-asm">my call</span> &nbsp;my judgement — happy to change it</span>
+    <span><span class="tag t-gap">gap</span> &nbsp;nobody has decided this yet</span>
+    <span><span class="tag t-dec">needs a decision</span> &nbsp;someone has to own this</span>
+  </div>
+
+  <h4>The colours, and who they mean</h4>
+  <div class="keyrow">
+    <span class="who"><i class="dot d-hr"></i>HR admin</span>
+    <span class="who"><i class="dot d-mgr"></i>Manager</span>
+    <span class="who"><i class="dot d-emp"></i>Employee</span>
+    <span class="who"><i class="dot d-plat"></i>Bajaj platform team</span>
+    <span class="who"><i class="dot d-sys"></i>System, no human</span>
+  </div>
+</section>
+
+<!-- ============ 01 ============ -->
+<section id="s01" class="rv">
+  <div class="kicker"><b>01</b> Who does what</div>
+  <h2>Who does what: three apps, one shared engine</h2>
+  <p class="lede">Three surfaces run on one core. The HR app is the only one that <em>decides</em> — the other two source and spend. Almost every complaint HR will raise is about something it can see but not control.</p>
+
+  <div class="surf">
+    <div class="surfcard">
+      <div class="h">Bajaj admin console</div>
+      <div class="sub">Platform team · not ours</div>
+      <ul>
+        <li>Vendors &amp; offers</li>
+        <li>Code upload &amp; stock</li>
+        <li>Client visibility</li>
+        <li>Vendor reconciliation</li>
+        <li>Billing &amp; margin</li>
+      </ul>
+      <div class="own">Supplies the catalogue. HR sees the shelf, never the warehouse.</div>
+    </div>
+    <div class="surfcard mine">
+      <div class="h">HR app <span class="tag t-src">this doc</span></div>
+      <div class="sub">Client HR · inside their portal</div>
+      <ul>
+        <li>Award types &amp; eligibility</li>
+        <li>Approvals &amp; caps</li>
+        <li>Budgets &amp; budgets</li>
+        <li>Wall &amp; broadcast</li>
+        <li>Payroll export &amp; reports</li>
+      </ul>
+      <div class="own">Sets the rules. Approves the money. Answers for coverage.</div>
+    </div>
+    <div class="surfcard">
+      <div class="h">Employee app</div>
+      <div class="sub">Employees + managers</div>
+      <ul>
+        <li>Balance &amp; catalogue</li>
+        <li>Claim &amp; vouchers</li>
+        <li>Recognition wall</li>
+        <li>Manager: team, give, requests</li>
+      </ul>
+      <div class="own">Spends the money. Where recognition is actually given.</div>
+    </div>
+  </div>
+
+  <div class="core">
+    <div class="lbl">The shared core all three run on</div>
+    <span class="pill">client config</span><span class="pill">money record</span><span class="pill">approval engine</span>
+    <span class="pill">claim engine</span><span class="pill">code inventory</span><span class="pill">recognition</span>
+    <span class="pill">reconciliation</span><span class="pill">integrations</span>
+  </div>
+
+  <h3>The line that shapes the whole app</h3>
+  <p>Managers give in the employee app. HR does not. That single rule pulls the centre of gravity out of the HR app and leaves HR with four jobs, in this order of how often they happen:</p>
+
+  <table>
+    <thead><tr><th style="width:24%">HR's job</th><th style="width:16%">How often</th><th>What it looks like in the app</th></tr></thead>
+    <tbody>
+      <tr><td><b>Decide</b></td><td>Daily</td><td>The approvals queue. The one screen HR opens without being asked.</td></tr>
+      <tr><td><b>Watch</b></td><td>Weekly</td><td>Coverage, budget burn, who has never been recognised, which managers never give.</td></tr>
+      <tr><td><b>Someone gives</b></td><td>Seasonal</td><td>Festival and bulk sends, on-behalf-of awards in a leader's name, nomination outcomes.</td></tr>
+      <tr><td><b>Set up</b></td><td>Once, then rarely</td><td>Award types, chains, caps, budgets, wall scope, catalogue exclusions, integrations.</td></tr>
+    </tbody>
+  </table>
+  <p class="tbl-note">Configure is 80% of the surface area and 5% of the usage. Section 03 is about what to do with that.</p>
+</section>
+
+
+<!-- ============ 02 ============ -->
+<section id="s02" class="rv">
+  <div class="kicker"><b>02</b> How I decided</div>
+  <h2>How I decided all of this</h2>
+  <div class="plain-box">
+    <div class="ph">In plain words</div>
+    <p>The source document is a mix of facts, lists and gaps, and they can't all be treated the same way. Facts get obeyed. Lists get questioned. Gaps get written down as open questions rather than quietly filled in.</p>
+    <p>So I wrote down four questions and asked them of everything. That way a disagreement is about <strong>the question</strong>, not about fifty separate answers.</p>
+  </div>
+
+  <p class="lede">The source document contains three different kinds of thing, and each one gets handled differently. Confusing them is how a structure document ends up asserting opinions in the same voice as facts.</p>
+
+  <table>
+    <thead><tr><th style="width:24%">In the source</th><th style="width:30%">Example</th><th>How it's treated here</th></tr></thead>
+    <tbody>
+      <tr><td><b>Stated</b></td><td>"Managers act in the employee app." The rules the money records must always obey. The 19-step journey.</td><td>Fixed. Not re-litigated. Everything below is built to obey it.</td></tr>
+      <tr><td><b>Listed</b></td><td>The eleven modules, and the four or five chips under each.</td><td>Scope, not structure. Every item gets run through the tests below and has to earn its place.</td></tr>
+      <tr><td><b>Silent</b></td><td>What happens when a budget empties mid-approval. Reversal after spend.</td><td>Becomes a numbered decision, never a quiet design choice.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>The four questions I asked of everything</h3>
+  <p>Everything decided later came out of one of these four. They are written down so the same question gets the same answer next time — and so anyone can disagree with the <em>question</em> rather than with fifty separate answers.</p>
+
+  <div class="test">
+    <div class="tid">Question 1</div>
+    <h4>Does this deserve a place in the menu?</h4>
+    <p>Asked of all eleven. Something gets a place in the menu only if the answer is yes to at least two of these three.</p>
+    <ul class="asks">
+      <li>Would someone <b>go looking for it</b>, rather than being sent there from another screen?</li>
+      <li>Does it <b>change on its own</b> — a queue that grows, a budget that drains, a number that moves?</li>
+      <li>Would you expect it in the <b>menu</b>, or in settings?</li>
+    </ul>
+    <div class="verdict"><b>Result</b> — eleven things, eight places. The full scoring is two sections on.</div>
+  </div>
+
+  <div class="test">
+    <div class="tid">Question 2</div>
+    <h4>Is one name hiding two different things?</h4>
+    <p>Asked of every name and every flow. If one label leads to two different sets of rules, the split has to be made once, at the top. Otherwise it gets made by accident in every screen, differently each time.</p>
+    <ul class="asks">
+      <li>Do the two go wrong in <b>different ways</b>?</li>
+      <li>Do they happen at <b>different speeds</b> — once a year against once a day?</li>
+      <li>Do they touch <b>different information</b>?</li>
+    </ul>
+    <div class="verdict"><b>Result</b> — three splits found: setting up against running, awards with money against awards without, and approval rules against the approval queue.</div>
+  </div>
+
+  <div class="test">
+    <div class="tid">Question 3</div>
+    <h4>Who actually does this, and who gets blamed?</h4>
+    <p>I walked the source document's own nineteen-step story end to end, marked who was acting at each step, and merged the steps in a row done by the same person. Eight steps were left. Then I placed each of the eleven against them.</p>
+    <ul class="asks">
+      <li>Who <b>actually does it</b>?</li>
+      <li>Who <b>gets the phone call</b> when it goes wrong?</li>
+      <li>Who can <b>overrule</b> it?</li>
+    </ul>
+    <div class="verdict"><b>Result</b> — the eight steps, and the finding that HR does two of them, is answerable for four, and can overrule in three.</div>
+  </div>
+
+  <div class="test">
+    <div class="tid">Question 4</div>
+    <h4>What does the source document not say?</h4>
+    <p>I followed every story one step further than the document does. Wherever the next step has no answer, that becomes an open question — nine of them, near the end.</p>
+    <ul class="asks">
+      <li>What happens the <b>second</b> time — the mistake, the correction, the exception?</li>
+      <li>What does the person see when the answer is <b>no</b>?</li>
+      <li>Who <b>loses out</b> when it goes wrong?</li>
+    </ul>
+    <div class="verdict"><b>Result</b> — the eight open questions. Every one came from following a story past its ending, not from a checklist.</div>
+  </div>
+
+  <h3>Where the eight stages came from</h3>
+  <p>Not invented. The source's end-to-end journey has nineteen steps across five actors. Collapsed by actor and by what changes, it reduces to this:</p>
+  <table>
+    <thead><tr><th style="width:20%">Step</th><th style="width:26%">In the source document</th><th>What actually changes</th></tr></thead>
+    <tbody>
+      <tr><td><b>Set up</b></td><td>Client onboarded, rules set</td><td>The client's settings, award types and who can do what</td></tr>
+      <tr><td><b>Add money</b></td><td>Pool allocated</td><td>A budget exists and has money in it</td></tr>
+      <tr><td><b>A reason</b></td><td>The reason to give — a result, a date, a nomination</td><td>Nothing yet. The only step that records nothing at all</td></tr>
+      <tr><td><b>Someone gives</b></td><td>Manager selects, amounts, notes, submits</td><td>An award, waiting</td></tr>
+      <tr><td><b>Someone approves</b></td><td>Routes, waits, approved</td><td>The decision, and the budget is held aside</td></tr>
+      <tr><td><b>It arrives</b></td><td>Wallet credited, wall posted, certificate issued</td><td>The money record, the expiry date, the public post, the certificate, the tax line</td></tr>
+      <tr><td><b>They spend it</b></td><td>Catalogue, claim, voucher, redemption</td><td>A purchase, money out of the balance, a voucher issued</td></tr>
+      <tr><td><b>We report</b></td><td>Coverage, burn, reconciliation, invoice</td><td>Monthly snapshots and exports</td></tr>
+    </tbody>
+  </table>
+  <p class="tbl-note">"A reason" is the only step that records nothing — which is exactly why nobody designs it, and exactly why it decides whether anyone gets recognised at all.</p>
+
+  <div class="note">
+    <h4>What this section is for</h4>
+    <p>If someone disagrees with an answer — say, that balance rules should be their own page — the argument should be with <strong>the question</strong>, not the answer. That is a two-minute conversation instead of a forty-minute one, and it fixes everything else that was decided the same way, at once.</p>
+  </div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section id="s03" class="rv">
+  <div class="kicker"><b>03</b> Two different jobs</div>
+  <h2>Setting it up and running it are two different jobs</h2>
+  <div class="plain-box">
+    <div class="ph">In plain words</div>
+    <p>Getting a client started and running the thing day to day feel like the same product but behave nothing alike. Setup is forty decisions, once, with someone from our side sitting next to them. Running is a handful of items a day, alone, squeezed between other work.</p>
+    <p>Designing both the same way means one of them is wrong.</p>
+  </div>
+
+  <p class="lede">These have opposite design rules, opposite tempo, and mostly different users. Treating them as one product is the fastest way to build a settings screen nobody can find their way out of.</p>
+
+  <div class="derive">
+    <div class="dh">How I got here</div>
+    <ol>
+      <li>The source says HR configures directly, changes go live immediately, and everything is audit-logged. So <b>configuration and daily work happen in the same app, with no staging step between them</b>.</li>
+      <li>Counted what's configurable across the eleven modules: roughly <b>40 settings</b>. Counted what recurs: an approval queue, a weekly nudge, a monthly export.</li>
+      <li>Ran <em>the second question</em>. Different failure modes — a bad setup delays go-live, a bad run kills adoption. Different tempo — once against daily. Different tables — <code>client_config</code> against <code>reward</code> and <code>approval</code>. Three out of three.</li>
+      <li>Checked who's at the keyboard. Setup is an HR lead with our implementation person beside them. Run is one HR ops person alone. <b>Different people, not just different moods.</b></li>
+    </ol>
+    <div class="concl"><span>Conclusion</span>The fork is real and structural. Present the same settings twice — once explained and sequenced, once bare and fast — rather than building one screen that serves neither.</div>
+  </div>
+
+  <table>
+    <thead><tr><th style="width:22%"></th><th style="width:39%">Setting it up</th><th>Running it</th></tr></thead>
+    <tbody>
+      <tr><td><b>When</b></td><td>Weeks 1–3 of the client, then on change</td><td>Every working day, forever</td></tr>
+      <tr><td><b>Who</b></td><td>HR lead + our implementation person, side by side</td><td>One HR ops person, alone, between other work</td></tr>
+      <tr><td><b>Volume</b></td><td>~40 decisions, once</td><td>3–30 items a day</td></tr>
+      <tr><td><b>What works</b></td><td>Guided, sequenced, explains consequences, shows what a choice costs</td><td>Dense, scannable, keyboard-fast, decision-per-row, no explanation</td></tr>
+      <tr><td><b>What doesn't</b></td><td>A wall of toggles with no order and no preview</td><td>A wizard that asks "are you sure" three times</td></tr>
+      <tr><td><b>When it goes wrong</b></td><td>Go-live slips because nobody knows what's still unanswered</td><td>The queue ages; managers stop giving because approval takes a week</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <h4>Structural consequence <span class="tag t-der">worked out</span></h4>
+    <p>Setup gets a <strong>checklist with a completion state</strong>, not a settings tree. Run gets the console's normal dense list pattern. The same underlying setting is reachable from both, but it is <em>presented</em> twice — once explained, once bare. This is the single biggest departure from the module list as written.</p>
+  </div>
+
+  <h3>The eight steps every award goes through</h3>
+  <p>Used all the way through as a position marker. Every part later on shows which of these eight steps it touches, and which ones HR actually controls.</p>
+  <div class="spine">
+    <div class="stg own">Set up</div><div class="stg own">Add money</div><div class="stg">A reason</div>
+    <div class="stg">Someone gives</div><div class="stg on">Someone approves</div><div class="stg">It arrives</div>
+    <div class="stg">They spend it</div><div class="stg on">We report</div>
+  </div>
+  <p class="spine-key">Solid = HR controls it &nbsp;·&nbsp; Pale = HR is involved &nbsp;·&nbsp; Blank = happens somewhere else</p>
+  <p>Read across: <strong>HR controls two of the eight steps</strong> and shows up in four. The reason for the award, the giving, the arriving and the spending all happen in the other two apps. That is the honest shape of this, and it is worth saying out loud before someone asks why the HR side looks smaller than the employee side.</p>
+</section>
+
+<!-- ============ 04 ============ -->
+<section id="s04" class="rv">
+  <div class="kicker"><b>04</b> Two kinds of award</div>
+  <h2>Some awards come with money. Some don't. They behave completely differently.</h2>
+  <div class="plain-box">
+    <div class="ph">In plain words</div>
+    <p>Some awards come with money. Some are just a certificate and a public thank-you. The second kind has no budget, no approver, no expiry and no way to be turned down — so it moves through the product on a completely different track.</p>
+    <p>Five of the eleven modules behave differently depending on which one you're looking at. That's worth saying once, up front, rather than discovering it screen by screen.</p>
+  </div>
+
+  <p class="lede">They share a wall, a report and a set of award types. They share nothing else. One has a budget, an approver, a tax line, an expiry date and four ways to fail. The other cannot fail at all.</p>
+
+  <div class="derive">
+    <div class="dh">How I got here</div>
+    <ol>
+      <li>The source lists certificate-only awards alongside funded ones, and states that a certificate-only award <b>creates no money record</b>.</li>
+      <li>Followed that one fact downstream. No money record means nothing comes out of a budget, so there is nothing to check. No budget check means nothing to approve. Nothing to approve means <b>no queue, no wait, and no way to be refused</b>.</li>
+      <li>Ran <em>the second question</em> against every module. Award types needs two different forms. Budgets is irrelevant to one track. Approvals is empty for one track. Reports has to count both in one number. Wall carries both. <b>Five of eleven modules fork.</b></li>
+      <li>Checked the commercial line. The entry package sells recognition without a reward budget — which is this track, alone, and it doesn't depend on the tax question.</li>
+    </ol>
+    <div class="concl"><span>Conclusion</span>Two products sharing a wall, a report and a type list. Declare the fork once, at the top, or it gets re-invented differently in every screen.</div>
+  </div>
+
+  <div class="tracks">
+    <div class="track money">
+      <h4>An award with money</h4>
+      <div class="sub">budget · approver · expiry · can be refused</div>
+      <ol>
+        <li>The award type has a budget and an amount attached</li>
+        <li>A manager picks a person, an amount, and writes why</li>
+        <li>The system checks the budget, the limits, the count limit, the tax limit and who's eligible</li>
+        <li>If it's above the instant limit, someone has to approve it</li>
+        <li>Once approved: budget comes down, balance goes up, tax is counted</li>
+        <li>The person spends it in the catalogue before it expires</li>
+      </ol>
+      <div class="out">Can be refused at step 3, delayed at step 4, and can still expire unspent at step 6. Every one of those is an HR conversation.</div>
+    </div>
+    <div class="track free">
+      <h4>An award without money</h4>
+      <div class="sub">certificate · public note · cannot be refused</div>
+      <ol>
+        <li>The award type has a certificate attached and no budget</li>
+        <li>Anyone allowed picks a person and writes why</li>
+        <li>System checks eligibility and count limit only</li>
+        <li>Nobody approves it — it just posts</li>
+        <li>A certificate is issued, with its own serial number</li>
+        <li>Counts towards coverage exactly like an award with money</li>
+      </ol>
+      <div class="out">No money record, no tax line, no expiry, no way to be refused. Ships before the tax opinion lands, which is what the entry package actually sells.</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <h4>Why this belongs in a structure document <span class="tag t-der">worked out</span></h4>
+    <p>Every module in section 07 forks on this axis. Programme configuration has two different forms behind one button. Budgets doesn't apply to half the awards. Approvals is empty for one track. Reports has to count both in the same coverage number without implying they cost the same. If the fork isn't made structurally, it gets made accidentally in each screen — differently each time.</p>
+  </div>
+
+  <div class="note">
+    <h4>A rule, not an open question</h4>
+    <p><strong>A certificate award is never turned into money later.</strong> There is no "we gave you a certificate in March, here's ₹5,000 for it in April". The two kinds are decided at the moment the award type is created and they never cross over — which keeps the wall honest, keeps the tax line clean, and stops a certificate reading as a lesser version of a real award.</p>
+  </div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section id="s05" class="rv">
+  <div class="kicker"><b>05</b> Eleven into eight</div>
+  <h2>The eleven things on the list become eight places in the menu</h2>
+  <div class="plain-box">
+    <div class="ph">In plain words</div>
+    <p>The platform document lists eleven things. That's a complete list of what the product must <em>do</em> — it isn't a menu. Some of the eleven are settings you touch once. One of them ("HR day-to-day") isn't a thing at all, it's a description of the other ones.</p>
+    <p>Run them through the test and eight places come out — two of which weren't on the original list.</p>
+  </div>
+
+  <p class="lede">The eleven modules in the platform document are a <strong>scope list</strong> — a complete inventory of what the product must do. They are not a navigation. Three of them are behaviours rather than places, and two belong in settings rather than under Recognition.</p>
+
+  <p>All of it sits under one new menu item called <b>Recognition</b>, inside the portal the client already logs into. It does not get a menu of its own. <span class="tag t-src">from the doc</span></p>
+
+  <div class="derive">
+    <div class="dh">How I got here</div>
+    <ol>
+      <li>Asked of each of the eleven: <b>would somebody go looking for it</b>, and <b>does it change on its own</b> — a queue that grows, a budget that drains, a number that moves?</li>
+      <li>If both are yes, it's a place in the menu. If neither is, it's a setting or a panel inside something else.</li>
+      <li>Then asked it backwards — <b>what does HR actually do that isn't on the list at all?</b> Two things came back: sending awards to lots of people at once, and running a nomination round.</li>
+    </ol>
+    <div class="concl"><span>So</span>Eleven in, eight places out — and two of those eight were never on the original list.</div>
+  </div>
+
+  <h3>The eleven, one line each</h3>
+  <p>Where each one ends up, and why. Read down the last column — that's the whole argument.</p>
+  <table>
+    <thead><tr><th style="width:29%">On the source list</th><th style="width:26%">Ends up as</th><th>Because</th></tr></thead>
+    <tbody>
+      <tr><td><b>01 Dashboard</b></td><td>A place — <b>Overview</b></td><td>It's the screen HR opens first, and it changes every day on its own.</td></tr>
+      <tr><td><b>02 Programme configuration</b></td><td>A place — <b>Award types</b></td><td>It's a list HR comes back to and edits. Everything else is built from it.</td></tr>
+      <tr><td><b>03 Rewards &amp; approvals</b></td><td>Two things — a <b>queue</b> and a <b>rule</b></td><td>The queue is daily work. The rules are set once. They're only together because they share the same information.</td></tr>
+      <tr><td><b>04 Wallet</b></td><td>A setting, plus a panel</td><td>HR has no balance of its own. It's four rules, and one person's balance when someone raises a ticket.</td></tr>
+      <tr><td><b>05 Catalogue configuration</b></td><td>A setting</td><td>HR only switches things off, once, against a policy they already have.</td></tr>
+      <tr><td><b>06 Budgets</b></td><td>A place — <b>Budgets</b></td><td>Money drains on its own, so somebody has to be able to go and look.</td></tr>
+      <tr><td><b>07 Recognition wall</b></td><td>A place — <b>Wall</b></td><td>New things appear in it constantly, and it's also where HR moderates.</td></tr>
+      <tr><td><b>08 Certificates</b></td><td>A library, plus a picker</td><td>You pick a template while creating an award type. Nobody browses certificates for their own sake.</td></tr>
+      <tr><td><b>09 Payroll &amp; integrations</b></td><td>A setting — <b>Connections</b></td><td>Set up once with IT. Nobody goes to the menu looking for recognition and finds this.</td></tr>
+      <tr><td><b>10 Reports</b></td><td>A place — <b>Reports</b></td><td>Read weekly, exported monthly, presented quarterly.</td></tr>
+      <tr><td><b>11 HR day-to-day</b></td><td>Nothing of its own</td><td>It isn't a thing — it's a description of the daily work, which already happens in Overview, Approvals and Give.</td></tr>
+      <tr><td><b>Not on the list</b></td><td>A place — <b>Give</b></td><td>HR sends awards in bulk, at festivals, and in a leader's name. None of the eleven covers it.</td></tr>
+      <tr><td><b>Not on the list</b></td><td>A place — <b>Nominations</b></td><td>A nomination round has an opening date, a closing date and a jury. It can't live inside another screen.</td></tr>
+    </tbody>
+  </table>
+  <p class="tbl-note">Nine of the eleven survive in some form. Two don't earn a place, and two things HR actually does had to be added.</p>
+
+  <h3>What this means for the amount of work</h3>
+  <p>Nothing here has been designed yet, so there is no shortcut. Every pattern below has to be invented once, agreed, and then reused everywhere it appears. The point of listing them is that <b>the list is short</b> — eight places share a small number of patterns, and getting those right early is most of the job.</p>
+
+  <table>
+    <thead><tr><th style="width:28%">Pattern</th><th style="width:34%">Used by</th><th>How hard</th></tr></thead>
+    <tbody>
+      <tr><td><b>A list you act on</b></td><td>Approvals, Budgets, Award types, Nominations</td><td>The workhorse. Get the row right and four places are half-done.</td></tr>
+      <tr><td><b>A panel over the page</b></td><td>Approve an award, top up a budget, pick a certificate, moderate a post</td><td>One pattern, reused six or seven times. Decided once.</td></tr>
+      <tr><td><b>A number with its working shown</b></td><td>Overview, Reports, Budgets</td><td>Every figure has to carry what it was measured against. Easy to design, easy to forget.</td></tr>
+      <tr><td><b>A refusal</b></td><td>Every place an award can be given</td><td>Says which limit, when it clears, and what to do instead. The most-skipped screen in this kind of product.</td></tr>
+      <tr><td><b>A feed</b></td><td>The wall</td><td><b>Hardest.</b> Nothing else in this product looks like it, and it's the only screen employees will judge.</td></tr>
+      <tr><td><b>A rule builder</b></td><td>The approval chain</td><td><b>Second hardest.</b> Steps, amounts, exceptions — genuinely difficult to make legible.</td></tr>
+      <tr><td><b>A guided checklist</b></td><td>Go-live setup</td><td>Used once per client, but it's the client's first impression of the whole thing.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="count">
+    <div><div class="n">8</div><div class="l">places</div></div>
+    <div><div class="n">7</div><div class="l">patterns behind them</div></div>
+    <div><div class="n">2</div><div class="l">that carry the risk</div></div>
+  </div>
+  <p class="tbl-note">The feed and the rule builder are where the design effort actually sits. Prototype those two before drawing anything else.</p>
+
+  <p class="tbl-note">Two more things sit outside these eight — one person's recognition history, which belongs with the rest of their employee record, and the settings: approval chain, balance rules, what can be spent on, certificates, and connections to other systems.</p>
+</section>
+
+
+<!-- ============ 06 ============ -->
+<section id="s06" class="rv">
+  <div class="kicker"><b>06</b> Where everything lives</div>
+  <h2>Where everything lives in the menu</h2>
+  <div class="plain-box">
+    <div class="ph">In plain words</div>
+    <p>The section before decided <em>how many</em> places there are. This one shows <strong>where each one hangs</strong> — what sits under what, and how deep you have to go to reach anything.</p>
+    <p>Everything here is this project. It hangs off one item in the client's HR portal, and nothing outside that item is drawn — see the note underneath.</p>
+  </div>
+
+  <div class="treekey">
+    <span><span class="t t-new">ours</span> designed as part of this</span>
+    <span><span class="t t-grp">heading</span> a label in a list, not a page</span>
+    <span><span class="t t-panel">panel</span> opens over the page, not somewhere you navigate to</span>
+  </div>
+
+  <div class="tree">
+    <ul>
+      <li class="l1">
+        <div class="node"><span class="nm">Rewards &amp; Recognition</span><span class="t t-new">ours</span><span class="desc">one item in the client's HR portal · everything below is this project</span></div>
+        <ul class="branch-new">
+          <li class="l2"><div class="node"><span class="nm">Overview</span><span class="desc">what needs a decision today, and how it's going</span></div></li>
+
+          <li class="l2">
+            <div class="node"><span class="nm">Approvals</span></div>
+            <ul>
+              <li><div class="node"><span class="nm">Queue</span><span class="desc">the default view, oldest waiting first</span></div></li>
+              <li><div class="node"><span class="nm">Decided</span><span class="desc">approved and rejected, searchable</span></div></li>
+              <li><div class="node"><span class="nm">One award</span><span class="t t-panel">panel</span><span class="desc">approve, reject with a reason, ask for more</span></div></li>
+            </ul>
+          </li>
+
+          <li class="l2">
+            <div class="node"><span class="nm">Give</span><span class="desc">the ways HR gives directly</span></div>
+            <ul>
+              <li><div class="node"><span class="nm">Upload a file</span><span class="desc">cost preview before anything commits</span></div></li>
+              <li><div class="node"><span class="nm">Send to a group</span><span class="desc">pick by grade, unit or tenure — festival sends</span></div></li>
+              <li><div class="node"><span class="nm">Give on someone's behalf</span><span class="desc">in a leader's name; both people recorded</span></div></li>
+              <li><div class="node"><span class="nm">Batches</span><span class="desc">what's in flight, what failed, row by row</span></div></li>
+            </ul>
+          </li>
+
+          <li class="l2">
+            <div class="node"><span class="nm">Wall</span></div>
+            <ul>
+              <li><div class="node"><span class="nm">Feed</span><span class="desc">as employees see it</span></div></li>
+              <li><div class="node"><span class="nm">Milestones</span><span class="desc">automatic birthdays and anniversaries, kept apart from the feed</span></div></li>
+              <li><div class="node"><span class="nm">One post</span><span class="t t-panel">panel</span><span class="desc">hide it, fix the wording, make it private</span></div></li>
+              <li><div class="node"><span class="nm">Office screen</span><span class="desc">the display mode, in its own window</span></div></li>
+            </ul>
+          </li>
+
+          <li class="l2">
+            <div class="node"><span class="nm">Nominations</span></div>
+            <ul>
+              <li><div class="node"><span class="nm">Rounds</span><span class="desc">open, closed, scheduled</span></div></li>
+              <li>
+                <div class="node"><span class="nm">One round</span></div>
+                <ul>
+                  <li><div class="node"><span class="nm">Entries</span><span class="desc">coming in, by unit</span></div></li>
+                  <li><div class="node"><span class="nm">Shortlist</span></div></li>
+                  <li><div class="node"><span class="nm">Results</span></div></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+
+          <li class="l2">
+            <div class="node"><span class="nm">Budgets</span></div>
+            <ul>
+              <li><div class="node"><span class="nm">All budgets</span><span class="desc">allocated, held, spent, left</span></div></li>
+              <li>
+                <div class="node"><span class="nm">One budget</span></div>
+                <ul>
+                  <li><div class="node"><span class="nm">What drew from it</span></div></li>
+                  <li><div class="node"><span class="nm">Top up or move money</span><span class="t t-panel">panel</span></div></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+
+          <li class="l2">
+            <div class="node"><span class="nm">Award types</span></div>
+            <ul>
+              <li><div class="node"><span class="nm">All types</span><span class="desc">active and retired</span></div></li>
+              <li>
+                <div class="node"><span class="nm">One type</span><span class="desc">the form splits here — with money, or without</span></div>
+                <ul>
+                  <li><div class="node"><span class="nm">Amount &amp; who's eligible</span></div></li>
+                  <li><div class="node"><span class="nm">Who can give it</span></div></li>
+                  <li><div class="node"><span class="nm">Certificate</span><span class="t t-panel">panel</span><span class="desc">picked from the library, previewed here</span></div></li>
+                  <li><div class="node"><span class="nm">Different approval route</span><span class="t t-panel">panel</span><span class="desc">replaces the usual one, for this type only</span></div></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+
+          <li class="l2">
+            <div class="node"><span class="nm">Reports</span></div>
+            <ul>
+              <li><div class="node"><span class="nm">Coverage</span><span class="desc">the headline number</span></div></li>
+              <li><div class="node"><span class="nm">Never recognised</span></div></li>
+              <li><div class="node"><span class="nm">Manager scorecard</span></div></li>
+              <li><div class="node"><span class="nm">Budget burn</span></div></li>
+              <li><div class="node"><span class="nm">Taxable value</span></div></li>
+              <li><div class="node"><span class="nm">Blocked attempts</span><span class="desc">only exists if we decide to record them</span></div></li>
+            </ul>
+          </li>
+
+          <li class="l2">
+            <div class="node"><span class="nm">Settings</span><span class="t t-grp">heading</span><span class="desc">what you set once, not what you do daily</span></div>
+            <ul>
+              <li><div class="node"><span class="nm">Approval chain</span><span class="desc">steps, amounts, reminders, escalation</span></div></li>
+              <li><div class="node"><span class="nm">Limits</span><span class="desc">per giver, per person, count limits, no self-award, no swapping</span></div></li>
+              <li><div class="node"><span class="nm">Balance rules</span><span class="desc">expiry, yearly cap, tax counter, what happens when someone leaves</span></div></li>
+              <li><div class="node"><span class="nm">What can be spent on</span><span class="desc">blocked categories and vendors, claim limits</span></div></li>
+              <li><div class="node"><span class="nm">Certificate library</span><span class="desc">templates, branding, languages</span></div></li>
+              <li><div class="node"><span class="nm">Wall &amp; broadcast</span><span class="desc">who sees it, whether amounts show, which channels</span></div></li>
+              <li><div class="node"><span class="nm">Connections</span><span class="desc">people data in, sync log, the monthly taxable-value file, chat</span></div></li>
+            </ul>
+          </li>
+
+          <li class="l2">
+            <div class="node"><span class="nm">A person</span><span class="t t-grp">heading</span><span class="desc">reached from the employee record, not from this menu</span></div>
+            <ul>
+              <li><div class="node"><span class="nm">Their recognition &amp; balance</span><span class="desc">what they've received, what's left, when it expires</span></div></li>
+            </ul>
+          </li>
+
+          <li class="l2">
+            <div class="node"><span class="nm">Setting up a new client</span><span class="desc">a checklist that disappears once it's complete</span></div>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <h4>Why the rest of the HR portal isn't drawn</h4>
+    <p>This sits as one item inside a client's wider HR portal, alongside whatever else that portal holds. <strong>What those other things are hasn't been decided, and isn't ours</strong> — so drawing them would be inventing an architecture the source document never claimed. Everything above is this project and nothing else.</p>
+  </div>
+
+  <h3>Two rules this tree follows</h3>
+  <table>
+    <thead><tr><th style="width:26%">Rule</th><th>What it means, and what it rules out</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>Three levels, never four</b></td>
+        <td>The module → a place → a view inside it. Anything that would sit at a fourth level becomes a panel that opens over the page instead. Approving an award, topping up a budget, picking a certificate — all panels. A person doing this two hours a week should never be four clicks from where they started, with a trail of back buttons behind them.</td>
+      </tr>
+      <tr>
+        <td><b>Settings hold what you set. Everything else holds what you do.</b></td>
+        <td>The setting-up-versus-running split, made physical. Everything outside Settings changes on its own — a queue grows, a budget drains, a number moves. Everything inside Settings only changes because a person changed it. A screen with both is in the wrong place.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Ways people arrive that don't go through the menu</h3>
+  <p>Most people won't arrive through the tree, so these matter as much as it does.</p>
+  <table>
+    <thead><tr><th style="width:28%">Entry point</th><th style="width:26%">Lands on</th><th>Who uses it</th></tr></thead>
+    <tbody>
+      <tr><td>A link inside the client's HR system</td><td>Overview</td><td>Everyone. The real front door — most HR users will never see a login screen at all.</td></tr>
+      <tr><td>An email or chat notification</td><td>Approvals, opened at that award</td><td>Approvers. Straight to the decision, no navigating.</td></tr>
+      <tr><td>Links on Overview</td><td>Anywhere</td><td>Daily users, who treat Overview as the menu</td></tr>
+      <tr><td>The weekly summary email</td><td>The wall</td><td>Anyone curious</td></tr>
+      <tr><td>The setup checklist</td><td>Each setting in turn</td><td>New clients only — it disappears once complete</td></tr>
+      <tr><td>Someone's employee record</td><td>Their recognition &amp; balance</td><td>HR answering a ticket about one person</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <h4>What deliberately isn't here</h4>
+    <p>No vendors, offers, voucher codes, stock or supplier reconciliation — those belong to the platform side, not to HR. No manager's give form and no team list either; managers do those in the employee app. If any of them turn up in this tree later, something has drifted.</p>
+  </div>
+</section>
+
+<!-- ============ 07 ============ -->
+<section id="s07" class="rv">
+  <div class="kicker"><b>07</b> Every part</div>
+  <h2>Every one of the eleven, explained</h2>
+  <p class="lede">Same six fields every time, so they can be read across rather than down: what it's for, where it sits, what's inside it, what HR does, what the system does behind it, and what it writes.</p>
+
+  <!-- 01 -->
+  <div class="mod">
+    <div class="mod-hd">
+      <div class="mod-num">01</div>
+      <div>
+        <h3>Dashboard</h3>
+        <div class="sits">Becomes <b>Overview</b> · landing screen · read-only</div>
+      </div>
+    </div>
+    <div class="spine">
+      <div class="stg">Set up</div><div class="stg">Add money</div><div class="stg">A reason</div><div class="stg">Someone gives</div>
+      <div class="stg on">Someone approves</div><div class="stg">It arrives</div><div class="stg">They spend it</div><div class="stg own">We report</div>
+    </div>
+    <dl>
+      <dt>What it's for</dt><dd>The first screen HR sees. Answers one question — <b>is there anything I have to do right now</b> — and then, only then, how the programme is doing.</dd>
+      <dt>What's in it</dt><dd>Five row-groups, in this order:
+        <ul>
+          <li><b>Decisions waiting</b> — count, oldest item's age, one-click into the queue</li>
+          <li><b>Coverage</b> — % of eligible headcount recognised this year, against the target</li>
+          <li><b>Budget burn</b> — per budget, flagged when one is draining faster than the year is passing</li>
+          <li><b>Recent awards</b> — a live strip, the proof that the thing is alive</li>
+          <li><b>Tax exposure</b> — accrued taxable value this financial year, and how many people are near the tax-free limit</li>
+        </ul></dd>
+      <dt>What HR does</dt><dd>Triages. Clicks through. Configures nothing here.</dd>
+      <dt>What happens by itself</dt><dd>Recomputes coverage nightly from the event log and the monthly headcount snapshot. Ages every queue item. Raises the burn flag against elapsed fiscal year, not against a fixed threshold.</dd>
+      <dt>What it reads</dt><dd><code>reward</code> · <code>approval</code> · <code>budget_pool</code> · <code>recognition_post</code> · <code>employee</code> (eligible headcount) · <code>payroll_line</code></dd>
+      <dt>What gets recorded</dt><dd>Nothing. Deliberately.</dd>
+    </dl>
+    <div class="watch"><b>Watch out</b>The moment Overview can approve things it starts competing with the queue and the two disagree about what's been handled. Keep it read-only and let it link. Separately: coverage is the only number here that <em>cannot be reconstructed later</em> if the event log isn't instrumented from the first client. Everything else can be backfilled.</div>
+  </div>
+
+  <!-- 02 -->
+  <div class="mod">
+    <div class="mod-hd">
+      <div class="mod-num">02</div>
+      <div>
+        <h3>Programme configuration → Award types</h3>
+        <div class="sits">Becomes <b>Award types</b> · set up once, edited rarely</div>
+      </div>
+    </div>
+    <div class="spine">
+      <div class="stg own">Set up</div><div class="stg on">Add money</div><div class="stg on">A reason</div><div class="stg on">Someone gives</div>
+      <div class="stg on">Someone approves</div><div class="stg">It arrives</div><div class="stg">They spend it</div><div class="stg on">We report</div>
+    </div>
+    <dl>
+      <dt>What it's for</dt><dd>What kinds of award exist, worth how much, for whom, given by whom. <b>The upstream of everything.</b> Every give form on every surface is generated from this table.</dd>
+      <dt>What's in it</dt><dd>A list of award types. Behind each one:
+        <ul>
+          <li><b>Kind</b> — funded or money-free. The first field, because it forks the rest of the form.</li>
+          <li><b>Value</b> — fixed amount, a band with a floor and ceiling, or giver's choice within a cap</li>
+          <li><b>Who can give</b> — role scope: managers, skip-level, HR only, anyone (peer)</li>
+          <li><b>Who can receive</b> — grade, business unit, tenure, employment type</li>
+          <li><b>Cycle</b> — always on, or a window with open and close dates</li>
+          <li><b>Funding</b> — which budget it draws from (funded types only)</li>
+          <li><b>Tax</b> — taxable flag and the tax-free limit that applies</li>
+          <li><b>Certificate</b> — which template is issued</li>
+          <li><b>Approval override</b> — a chain specific to this type, replacing the default</li>
+          <li><b>Quota</b> — a count cap per giver or per band, separate from the rupee caps</li>
+        </ul></dd>
+      <dt>What HR does</dt><dd>Creates six to ten types during setup with our implementation person. Then edits maybe twice a year. This screen is opened rarely and matters enormously.</dd>
+      <dt>What happens by itself</dt><dd>Regenerates the give forms, the wall labels, the certificate bindings and the report groupings from this table. A type is never hard-deleted — it is retired, because awards already given reference it.</dd>
+      <dt>What gets recorded</dt><dd><code>reward_program</code> · <code>client_config</code></dd>
+    </dl>
+    <div class="watch"><b>Watch out</b>Renaming a live award type silently rewrites history on the wall and in every past certificate. Renames need a confirm that says how many past awards carry the old name. And a money-free type and a funded type must not share one form — they look identical at the top and behave oppositely at the bottom.</div>
+  </div>
+
+  <!-- 03 -->
+  <div class="mod">
+    <div class="mod-hd">
+      <div class="mod-num">03</div>
+      <div>
+        <h3>Rewards &amp; approvals</h3>
+        <div class="sits">Becomes <b>Approvals</b> (the daily queue) &nbsp;+&nbsp; <b>Approval chain</b> (in settings)</div>
+      </div>
+    </div>
+    <div class="spine">
+      <div class="stg on">Set up</div><div class="stg">Add money</div><div class="stg">A reason</div><div class="stg on">Someone gives</div>
+      <div class="stg own">Someone approves</div><div class="stg on">It arrives</div><div class="stg">They spend it</div><div class="stg on">We report</div>
+    </div>
+    <dl>
+      <dt>What it's for</dt><dd>Where awards are given from, and what needs a signature. The one module that is genuinely two things — full detail in section 08.</dd>
+      <dt>What's in it — rules</dt><dd>Chain steps by amount; per-type overrides; limits; the list of giving surfaces that are switched on.</dd>
+      <dt>What's in it — the queue</dt><dd>Age-sorted list. Each row: who, to whom, how much, which type, the note, budget remaining after, and how long it has been waiting. Actions: approve, reject with a reason, send back for more detail. Bulk approve is filtered-selection only, never select-all.</dd>
+      <dt>What HR does</dt><dd>Opens the queue daily. Sets the chain once. The queue is the single most-used screen in the product.</dd>
+      <dt>What happens by itself</dt><dd>Routes on amount and type override. Sends the 48-hour reminder and pushes it upward after five days. Holds the money aside and checks the budget can cover it before approving.</dd>
+      <dt>What gets recorded</dt><dd><code>approval</code> · <code>reward.status</code> · <code>budget_pool.committed</code> · <code>audit_log</code></dd>
+    </dl>
+    <div class="watch"><b>Watch out</b>An aged queue kills the programme faster than a bad catalogue. A manager who waits five days to be told a colleague's award is approved stops giving. Consider a rule where anything unactioned past escalation auto-approves within the instant band — and make that a client setting, not our default.</div>
+  </div>
+
+  <!-- 04 -->
+  <div class="mod">
+    <div class="mod-hd">
+      <div class="mod-num">04</div>
+      <div>
+        <h3>Wallet</h3>
+        <div class="sits">Becomes <b>Balance rules</b> in settings &nbsp;+&nbsp; a panel on a person's record · not a place of its own</div>
+      </div>
+    </div>
+    <div class="spine">
+      <div class="stg own">Set up</div><div class="stg">Add money</div><div class="stg">A reason</div><div class="stg">Someone gives</div>
+      <div class="stg">Someone approves</div><div class="stg on">It arrives</div><div class="stg on">They spend it</div><div class="stg on">We report</div>
+    </div>
+    <dl>
+      <dt>What it's for</dt><dd>Money lands in rupees and behaves identically for every award. Four rules decide how.</dd>
+      <dt>What's in it</dt><dd>
+        <ul>
+          <li><b>Expiry</b> — twelve months from credit, first-in-first-out across separate awards, each with its own expiry</li>
+          <li><b>Yearly cap</b> — most a single employee can receive in a financial year</li>
+          <li><b>Tax counter</b> — how the tax-free limit is enforced: block, warn, or just count</li>
+          <li><b>Exit freeze</b> — balance frozen at the last working day read from the HRMS</li>
+        </ul>
+        Plus, per employee inside the roster: balance, separate awards, each with its own expiry with their expiry dates, full history, and an export for their own tax records.</dd>
+      <dt>What HR does</dt><dd>Sets four values at go-live. After that, only ever looks at one person's balance because that person raised a ticket.</dd>
+      <dt>What happens by itself</dt><dd>Ages separate awards, each with its own expiry, lapses expired balance, checks each balance against its records every night. Unused balance returns to the employer as a contract line — it is not breakage income.</dd>
+      <dt>What gets recorded</dt><dd>The client's settings only. The money records themselves are written by the system, never by HR.</dd>
+    </dl>
+    <div class="watch"><b>Watch out</b>These four settings are contract terms as much as product settings — expiry length and the unused-balance treatment appear in the client agreement. If the app lets an HR admin change expiry from twelve months to three on a Tuesday afternoon, the app is out of step with the contract. Recommend these are set by our implementation person and read-only to the client thereafter. <span class="tag t-dec">needs a decision</span></div>
+  </div>
+
+  <!-- 05 -->
+  <div class="mod">
+    <div class="mod-hd">
+      <div class="mod-num">05</div>
+      <div>
+        <h3>Catalogue configuration</h3>
+        <div class="sits">Becomes <b>What can be spent on</b> in settings · exclusions only</div>
+      </div>
+    </div>
+    <div class="spine">
+      <div class="stg own">Set up</div><div class="stg">Add money</div><div class="stg">A reason</div><div class="stg">Someone gives</div>
+      <div class="stg">Someone approves</div><div class="stg">It arrives</div><div class="stg on">They spend it</div><div class="stg">We report</div>
+    </div>
+    <dl>
+      <dt>What it's for</dt><dd>What this client's employees are allowed to spend on. Framed correctly: HR is switching things <b>off</b>, not stocking a shop.</dd>
+      <dt>What's in it</dt><dd>Blocked categories (alcohol is the standard first one) · allowed or blocked vendors · minimum and maximum claim value · velocity limit, e.g. claims per employee per month.</dd>
+      <dt>What HR does</dt><dd>Sets exclusions at go-live against a policy they already have. Revisits when someone complains or a new vendor appears.</dd>
+      <dt>What happens by itself</dt><dd>Filters the employee catalogue at read time. A block applied today hides the offer immediately but does not touch a voucher already issued.</dd>
+      <dt>What gets recorded</dt><dd><code>client_config</code> (catalogue rules) · <code>audit_log</code></dd>
+    </dl>
+    <div class="watch"><b>Watch out</b>Blocking a category doesn't remove the money — employees keep the same balance and see a thinner shelf. Block heavily enough and balances sit unspent, then expire, and the resulting complaint lands on HR, not on us. This screen needs a live counter at the moment of blocking: <em>"after this, employees can spend on 14 of 22 categories"</em>.</div>
+  </div>
+
+  <!-- 06 -->
+  <div class="mod">
+    <div class="mod-hd">
+      <div class="mod-num">06</div>
+      <div>
+        <h3>Budgets</h3>
+        <div class="sits">Becomes <b>Budgets</b></div>
+      </div>
+    </div>
+    <div class="spine">
+      <div class="stg on">Set up</div><div class="stg own">Add money</div><div class="stg">A reason</div><div class="stg on">Someone gives</div>
+      <div class="stg on">Someone approves</div><div class="stg on">It arrives</div><div class="stg">They spend it</div><div class="stg on">We report</div>
+    </div>
+    <dl>
+      <dt>What it's for</dt><dd>Several budgets, cascading down the org, never negative.</dd>
+      <dt>What's in it</dt><dd>A list of budgets — name, year, owner, which budget it sits under, how much was allocated, held aside, spent and left, and how fast it's draining. Actions: create, allocate, top up, reallocate between budgets, close.</dd>
+      <dt>What HR does</dt><dd>Creates the budget structure at setup, mirroring how the finance team already thinks about the org. Tops up mid-year. Reallocates when one BU underspends and another runs dry — which will happen in Q3 of every year.</dd>
+      <dt>What happens by itself</dt><dd>Holds money aside when an award is approved, marks it spent when it lands, and releases it if the award is rejected or undone. Refuses an approval that would take a budget past its total. A budget sitting under another can never spend more than the one above it has left.</dd>
+      <dt>What gets recorded</dt><dd><code>budget_pool</code> · <code>audit_log</code></dd>
+    </dl>
+    <div class="watch"><b>Watch out</b>The interesting moment is a budget running dry <em>between</em> a manager submitting and HR approving — the manager has already told the person. There must be a defined behaviour: hold the request, notify the budget owner, and offer the money-free version of the same award type as the fallback. Silent rejection is the worst available option.</div>
+  </div>
+
+  <!-- 07 -->
+  <div class="mod">
+    <div class="mod-hd">
+      <div class="mod-num">07</div>
+      <div>
+        <h3>Recognition wall &amp; broadcast</h3>
+        <div class="sits">Becomes <b>Wall</b></div>
+      </div>
+    </div>
+    <div class="spine">
+      <div class="stg on">Set up</div><div class="stg">Add money</div><div class="stg">A reason</div><div class="stg">Someone gives</div>
+      <div class="stg">Someone approves</div><div class="stg own">It arrives</div><div class="stg">They spend it</div><div class="stg on">We report</div>
+    </div>
+    <dl>
+      <dt>What it's for</dt><dd>Where an award is seen — in the app, on a screen in the office, in the channel people already live in.</dd>
+      <dt>What's in it</dt><dd>Scope (company-wide, business unit, or private) · amount visibility, default off · office-screen mode · Teams and Slack posting · weekly digest · moderation: hide a post, edit a note saying why, mark private retrospectively.</dd>
+      <dt>What HR does</dt><dd>Sets scope and channels once. Moderates rarely — but when it's needed, it's needed within minutes, usually because a note saying why named a client or repeated something personal.</dd>
+      <dt>What happens by itself</dt><dd>Creates the post at the moment of credit, not at submission. Mirrors it to the connected channels. Rolls the weekly digest.</dd>
+      <dt>What gets recorded</dt><dd><code>recognition_post</code> · <code>post_reaction</code> · <code>post_comment</code> · <code>client_config</code> (scope)</dd>
+    </dl>
+    <div class="watch"><b>Watch out</b>Office-screen mode is an unauthenticated display showing named employees in a physical space — that needs a privacy position under DPDP before it ships, not after. And money-free recognition is the majority of what a healthy wall shows; if the wall only carries funded awards it reads as a leaderboard of who got paid.</div>
+  </div>
+
+  <!-- 08 -->
+  <div class="mod">
+    <div class="mod-hd">
+      <div class="mod-num">08</div>
+      <div>
+        <h3>Certificates &amp; templates</h3>
+        <div class="sits">Becomes the <b>Certificate library</b> in settings &nbsp;+&nbsp; a picker inside Award types · not a place of its own</div>
+      </div>
+    </div>
+    <div class="spine">
+      <div class="stg own">Set up</div><div class="stg">Add money</div><div class="stg">A reason</div><div class="stg">Someone gives</div>
+      <div class="stg">Someone approves</div><div class="stg own">It arrives</div><div class="stg">They spend it</div><div class="stg">We report</div>
+    </div>
+    <dl>
+      <dt>What it's for</dt><dd>The artefact a person keeps. Branded to the client — we are invisible on it.</dd>
+      <dt>What's in it</dt><dd>Card library · serial-numbered PDF generation · client branding (logo, colours, signatory) · regional language variants · live preview with real names.</dd>
+      <dt>What HR does</dt><dd>Uploads branding once, picks a template per award type, previews. Then never opens it again.</dd>
+      <dt>What happens by itself</dt><dd>Issues a serial-numbered PDF at credit — or at post, for money-free awards, which <b>create no money record at all</b>. The serial is verifiable, which matters when someone puts it on a CV.</dd>
+      <dt>What gets recorded</dt><dd><code>certificate</code> · <code>client_config</code> (branding)</dd>
+    </dl>
+    <div class="watch"><b>Watch out</b>This module is the entire payload of the money-free product, and the money-free product is the only thing shippable before the tax opinion lands. It is quietly on the critical path — which is not obvious from its position as module eight of eleven.</div>
+  </div>
+
+  <!-- 09 -->
+  <div class="mod">
+    <div class="mod-hd">
+      <div class="mod-num">09</div>
+      <div>
+        <h3>Payroll &amp; integrations</h3>
+        <div class="sits">Becomes <b>Connections</b> in settings · shared with the rest of the HR portal</div>
+      </div>
+    </div>
+    <div class="spine">
+      <div class="stg own">Set up</div><div class="stg">Add money</div><div class="stg on">A reason</div><div class="stg on">Someone gives</div>
+      <div class="stg on">Someone approves</div><div class="stg">It arrives</div><div class="stg">They spend it</div><div class="stg own">We report</div>
+    </div>
+    <dl>
+      <dt>What it's for</dt><dd>Read the people data, export the tax file, no new login for anybody.</dd>
+      <dt>What's in it</dt><dd>
+        <ul>
+          <li><b>HRMS read</b> — roster, grade, business unit, location, <b>manager chain</b>, last working day</li>
+          <li><b>Sync run log</b> — added, updated, exited, errors, per run</li>
+          <li><b>Taxable-value file</b> — monthly file, aligned to the client's payroll lock date</li>
+          <li><b>Single sign-on</b> and the entry tile inside the HRMS</li>
+          <li><b>Teams / Slack / calendar</b> connections</li>
+        </ul></dd>
+      <dt>What HR does</dt><dd>Connects once, with IT. Then downloads one file a month and hands it to payroll. That handover is a human step by design — we never write back.</dd>
+      <dt>What happens by itself</dt><dd>Syncs the roster nightly. Derives "my team" entirely from the manager chain. Freezes wallets at the last working day. Builds the taxable-value file from taxable money records in the period.</dd>
+      <dt>What gets recorded</dt><dd><code>employee</code> · <code>hrms_sync_run</code> · <code>payroll_export</code> · <code>payroll_line</code></dd>
+    </dl>
+    <div class="watch"><b>Watch out</b>Manager-chain quality decides whether the manager experience works at all — if the HRMS reporting line is stale, "my team" shows the wrong people and managers reward strangers. This needs a visible data quality check at go-live, not a silent sync. Second: a failed sync must be loud. A silent failure means new joiners are invisible, which quietly deflates the coverage denominator in HR's favour — the worst kind of wrong number.</div>
+  </div>
+
+  <!-- 10 -->
+  <div class="mod">
+    <div class="mod-hd">
+      <div class="mod-num">10</div>
+      <div>
+        <h3>Reports</h3>
+        <div class="sits">Becomes <b>Reports</b></div>
+      </div>
+    </div>
+    <div class="spine">
+      <div class="stg">Set up</div><div class="stg">Add money</div><div class="stg">A reason</div><div class="stg">Someone gives</div>
+      <div class="stg">Someone approves</div><div class="stg">It arrives</div><div class="stg">They spend it</div><div class="stg own">We report</div>
+    </div>
+    <dl>
+      <dt>What it's for</dt><dd>Coverage first. Everything else is secondary. Full treatment in section 11.</dd>
+      <dt>What's in it</dt><dd>Coverage % against eligible headcount · never-recognised list · manager scorecard (who gives, who doesn't) · how fast each budget is draining · taxable value created and who is near the limit · award mix, funded against money-free.</dd>
+      <dt>What HR does</dt><dd>Reads weekly, exports monthly, presents quarterly to a leadership audience that is not in this product.</dd>
+      <dt>What happens by itself</dt><dd>Recomputes nightly against a monthly headcount snapshot so the denominator is stable and auditable rather than moving under the number.</dd>
+      <dt>What gets recorded</dt><dd><code>leaderboard_snapshot</code> and report exports. Nothing else.</dd>
+    </dl>
+    <div class="watch"><b>Watch out</b>Two of these — never-recognised and the manager scorecard — are <b>named-individual</b> reports inside a portal whose standing rule elsewhere is aggregate-only. That's a defensible exception, because recognition is a work record rather than personal consumption, but it has to be written down as a policy exception rather than assumed. It will come up in a client's security review.</div>
+  </div>
+
+  <!-- 11 -->
+  <div class="mod">
+    <div class="mod-hd">
+      <div class="mod-num">11</div>
+      <div>
+        <h3>HR day-to-day</h3>
+        <div class="sits">Not a place — it describes the daily work, which happens in Overview, Approvals and Give</div>
+      </div>
+    </div>
+    <div class="spine">
+      <div class="stg">Set up</div><div class="stg">Add money</div><div class="stg on">A reason</div><div class="stg own">Someone gives</div>
+      <div class="stg own">Someone approves</div><div class="stg on">It arrives</div><div class="stg">They spend it</div><div class="stg on">We report</div>
+    </div>
+    <dl>
+      <dt>What it's for</dt><dd>The work HR actually does each week. Four activities, each already served by a place above.</dd>
+      <dt>What's in it</dt><dd>
+        <ul>
+          <li><b>Approval queue</b> → Approvals</li>
+          <li><b>Bulk rewards</b> → Give</li>
+          <li><b>Nominations</b> → Nominations</li>
+          <li><b>Adjustments</b> → the exception surface: reverse an award, extend an expiry, correct a wrong recipient</li>
+        </ul></dd>
+      <dt>What HR does</dt><dd>All of it, between other work. See journey J7 for the actual shape of an HR week.</dd>
+      <dt>What happens by itself</dt><dd>Logs every adjustment separately from ordinary activity, with a mandatory reason.</dd>
+      <dt>What gets recorded</dt><dd><code>audit_log</code> · reversal rows in <code>wallet_ledger</code></dd>
+    </dl>
+    <div class="watch"><b>Watch out</b>Adjustments are the highest-risk actions in the product and the only ones with no approval chain in the platform document. Reversing a credit after the employee has already spent part of it has no defined behaviour anywhere — see D-2.</div>
+  </div>
+</section>
+
+<!-- ============ 08 ============ -->
+<section id="s08" class="rv">
+  <div class="kicker"><b>08</b> Approvals</div>
+  <h2>Who has to say yes, and when</h2>
+  <div class="plain-box">
+    <div class="ph">In plain words</div>
+    <p>This is the part that decides whether an award goes through instantly or waits for someone to say yes. Four moving parts: <strong>who signs off at what amount</strong>, <strong>which award types skip that</strong>, <strong>the hard limits nobody can approve past</strong>, and <strong>the six different ways an award can arrive</strong>.</p>
+  </div>
+
+  <p class="lede">This is the mechanism the rest of the app hangs off. It has four moving parts, and they are usually explained in the wrong order: the chain, the overrides, the limits, and the surfaces awards arrive from.</p>
+
+  <h3>1 · Who signs off, by amount</h3>
+  <p>Steps escalate by amount. Everything below the first threshold is instant.</p>
+  <table>
+    <thead><tr><th style="width:12%">Step</th><th style="width:26%">Approver</th><th style="width:22%">Applies to</th><th>Behaviour</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td>Giver self-approves</td><td>up to ₹10,000</td><td>Instant credit. No queue, no wait. This band is where the programme lives or dies.</td></tr>
+      <tr><td><b>2</b></td><td>HR Head</td><td>up to ₹1,00,000</td><td>Reminder after 48 hours, pushed upward after five days</td></tr>
+      <tr><td><b>3</b></td><td>CHRO</td><td>above ₹1,00,000</td><td>Second approver required</td></tr>
+    </tbody>
+  </table>
+  <p class="tbl-note">Thresholds and approver roles are per-client. Number of steps is not fixed — HR can add one. <span class="tag t-src">from the doc</span></p>
+
+  <h3>2 · Award types that skip the usual route</h3>
+  <p>Some award types don't behave like a manager giving money to a person, so the chain is replaced rather than adjusted.</p>
+  <table>
+    <thead><tr><th style="width:26%">Award type</th><th style="width:38%">Chain</th><th>Why it's different</th></tr></thead>
+    <tbody>
+      <tr><td><b>Long service</b></td><td>Automated → HR Head confirms</td><td>No manager step, because there is no giver — the HRMS date triggered it</td></tr>
+      <tr><td><b>Festival</b></td><td>Pre-approved at bulk upload</td><td>Approval happens once for the whole batch, not per person</td></tr>
+      <tr><td><b>Star of the quarter</b></td><td>Jury shortlist → CHRO</td><td>The decision is the nomination process; the chain only ratifies it</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note gap">
+    <h4>The automated path has no giver <span class="tag t-gap">gap</span></h4>
+    <p>An HRMS-triggered milestone award has no manager, no note saying why, and nobody to hold accountable for coverage — and it will be the <strong>highest-volume path in year one</strong>, because birthdays and work anniversaries happen to everybody exactly on schedule. It counts toward coverage identically to a considered, written recognition. Either it is excluded from the coverage number, or coverage stops meaning anything. This is decision D-1.</p>
+  </div>
+
+  <h3>3 · Limits nobody can approve past</h3>
+  <p>These sit outside the approval chain and nobody can approve past them. An award that hits one is refused outright, not passed upward.</p>
+  <table>
+    <thead><tr><th style="width:30%">Guard</th><th style="width:24%">Typical value</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><b>Per-giver monthly cap</b></td><td>₹50,000 / month</td><td>One manager can't drain a shared budget in a week</td></tr>
+      <tr><td><b>Per-receiver FY cap</b></td><td>₹1,00,000 / year</td><td>Feeds the tax counter; keeps one person from becoming a tax event</td></tr>
+      <tr><td><b>Count count limit</b></td><td>per type or band</td><td>A cap in <em>awards</em>, not rupees — stops a type losing meaning through volume</td></tr>
+      <tr><td><b>No self-award</b></td><td>—</td><td>Enforced in the product, not written in a policy document</td></tr>
+      <tr><td><b>No reciprocal pairs</b></td><td>—</td><td>Two people cannot repeatedly recognise each other</td></tr>
+      <tr><td><b>Budget balance</b></td><td>live</td><td>Held plus spent can never exceed the budget — checked before approving</td></tr>
+      <tr><td><b>Tax-free limit</b></td><td>₹15,000 <span class="tag t-gap">gap</span></td><td>Whether this blocks or warns is still with counsel — see D-7</td></tr>
+    </tbody>
+  </table>
+
+  <h4>The five ways giving can be refused, and what HR can offer instead</h4>
+  <table>
+    <thead><tr><th style="width:30%">Refusal</th><th style="width:26%">Fixable how</th><th>Money-free award available as a remedy?</th></tr></thead>
+    <tbody>
+      <tr><td>Pot exhausted</td><td>Top up, or reallocate</td><td><b>Yes</b> — and it is the only immediate answer</td></tr>
+      <tr><td>Per-giver cap hit</td><td>Wait for the month to turn</td><td><b>Yes</b></td></tr>
+      <tr><td>Per-receiver FY cap hit</td><td>Wait for the year to turn</td><td><b>Yes</b></td></tr>
+      <tr><td>Count count limit hit</td><td>Wait, or HR raises the count limit</td><td><b>Yes</b></td></tr>
+      <tr><td>Recipient ineligible</td><td>Nothing — they're out of scope</td><td>No</td></tr>
+    </tbody>
+  </table>
+  <p class="tbl-note">Four of five have money-free recognition as their only same-day remedy. Shipping funded awards without it teaches managers that trying to recognise someone fails.</p>
+
+  <h3>4 · The six ways an award can arrive</h3>
+  <p>Six paths feed the same queue. They differ in who initiates, whether there's a note saying why, and whether the chain applies at all.</p>
+  <table>
+    <thead><tr><th style="width:24%">Path</th><th style="width:18%">Initiated by</th><th style="width:16%">Citation</th><th>Chain</th></tr></thead>
+    <tbody>
+      <tr><td><b>Manager, in the employee app</b></td><td><span class="who"><i class="dot d-mgr"></i>Manager</span></td><td>Required</td><td>Full chain by amount</td></tr>
+      <tr><td><b>Bulk CSV</b></td><td><span class="who"><i class="dot d-hr"></i>HR</span></td><td>Optional per row</td><td>Once for the batch, with a cost preview before commit</td></tr>
+      <tr><td><b>Teams / Slack</b></td><td><span class="who"><i class="dot d-mgr"></i>Manager</span></td><td>Required</td><td>Same as portal — the channel is a front door, not an exception</td></tr>
+      <tr><td><b>On-behalf-of</b></td><td><span class="who"><i class="dot d-hr"></i>HR</span></td><td>Required</td><td>HR gives in a leader's name; audit records both people</td></tr>
+      <tr><td><b>Automated milestone</b></td><td><span class="who"><i class="dot d-sys"></i>System</span></td><td>None</td><td>Override chain, usually a single confirm</td></tr>
+      <tr><td><b>Nomination + jury</b></td><td><span class="who"><i class="dot d-emp"></i>Anyone</span></td><td>Justification</td><td>Shortlist, then a final approver</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 09 ============ -->
+<section id="s09" class="rv">
+  <div class="kicker"><b>09</b> Start to finish</div>
+  <h2>How things actually move</h2>
+  <div class="plain-box">
+    <div class="ph">In plain words</div>
+    <p>A journey is one complete run of something, start to finish, across whoever touches it. Ten of them here. The first is what has to happen before a client can use this at all; the last two are what happens when it goes wrong — which the source document doesn't cover anywhere.</p>
+  </div>
+
+  <p class="lede">Ten journeys. The first is once per client, the next six are the working product, and the last three are the ones that decide whether HR trusts it. Each row names who acts, where, and what the system records.</p>
+
+  <div class="derive">
+    <div class="dh">Why there are exactly ten</div>
+    <ol>
+      <li>Started with the source's single end-to-end journey and cut it down to the part HR touches. That produced <b>J2</b>.</li>
+      <li>Ran <em>the second question</em> across it. Money-free doesn't fit the same shape, so <b>J3</b> forked off. Bulk, automated and nomination each enter at a different stage of the eight steps, so <b>J4, J5 and J6</b> came out of the six ways an award can arrive in section 08.</li>
+      <li>Asked what HR does that isn't an award at all. Two calendars answered — a week and a month. That's <b>J7</b> and <b>J8</b>.</li>
+      <li>Ran <em>the fourth question</em>: followed each journey one step past where the source stops. Two whole journeys were missing rather than under-specified — <b>what happens when giving is refused</b>, and <b>what happens when something has to be undone</b>. Those are J9 and J10, and they generated four of the nine decisions.</li>
+      <li>Added <b>J1</b> last, working backwards: the go-live sequence is whatever has to be true before J2 can run.</li>
+    </ol>
+    <div class="concl"><span>Conclusion</span>Ten, not because ten is a number, but because that's what the eight steps plus the ways an award can arrive plus the two calendars plus the two silences produce.</div>
+  </div>
+
+  <!-- J1 -->
+  <div class="jrn">
+    <div class="jrn-hd">
+      <div><div class="id">J1</div><h4>Go-live: from signed contract to first award</h4></div>
+      <div class="cond">once per client · 2–3 weeks · setup mode</div>
+    </div>
+    <div class="step"><div class="sn">01</div><div class="actor"><i class="dot d-plat"></i>Platform</div><div class="what">Client is onboarded, entities created, Recognition switched on for the client</div><div class="writes"><span>client</span></div></div>
+    <div class="step"><div class="sn">02</div><div class="actor"><i class="dot d-hr"></i>HR + IT</div><div class="what">HRMS connected. First full sync runs. <b>Data quality check</b>: how many people, how many have a manager, how many have a grade</div><div class="writes"><span>employee</span><span>hrms_sync_run</span></div></div>
+    <div class="step"><div class="sn">03</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Defines eligibility — who counts as covered. This sets the denominator every report is measured against, so it happens before anything else</div><div class="writes"><span>client_config</span></div></div>
+    <div class="step"><div class="sn">04</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Creates award types. Money-free first, funded second — the money-free set can go live without waiting on anything</div><div class="writes"><span>reward_program</span></div></div>
+    <div class="step"><div class="sn">05</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Assigns roles: who can give, who approves, who is an HR admin, who sees finance views</div><div class="writes"><span>role_assignment</span></div></div>
+    <div class="step"><div class="sn">06</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Builds the budget structure and allocates the year's budget, mirroring how finance already splits the org</div><div class="writes"><span>budget_pool</span></div></div>
+    <div class="step"><div class="sn">07</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Sets the approval chain, thresholds and per-type overrides</div><div class="writes"><span>client_config</span></div></div>
+    <div class="step"><div class="sn">08</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Sets limits: per-giver, per-receiver, count limits, self-award, reciprocal pairs</div><div class="writes"><span>client_config</span></div></div>
+    <div class="step"><div class="sn">09</div><div class="actor"><i class="dot d-plat"></i>Platform</div><div class="what">Wallet rules applied from the contract — expiry, yearly cap, tax counter mode, exit freeze</div><div class="writes"><span>client_config</span></div></div>
+    <div class="step"><div class="sn">10</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Sets what can't be spent on, against a policy the client already has, with a running count of what's left spendable</div><div class="writes"><span>client_config</span></div></div>
+    <div class="step"><div class="sn">11</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Uploads branding, picks certificate templates per award type, previews with a real name</div><div class="writes"><span>client_config</span><span>certificate templates</span></div></div>
+    <div class="step"><div class="sn">12</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Sets wall scope, amount visibility, connects Teams or Slack, decides on the office screen</div><div class="writes"><span>client_config</span></div></div>
+    <div class="step"><div class="sn">13</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Confirms the payroll lock date and downloads a sample taxable-value file for the payroll team to check the format <em>before</em> any real money moves</div><div class="writes"><span>payroll_export</span></div></div>
+    <div class="step"><div class="sn">14</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Launch: managers get the entry tile in the HRMS. First award given the same day, usually by HR to prove it works</div><div class="writes"><span>reward</span><span>recognition_post</span></div></div>
+    <div class="jrn-ft"><b>Two hard gates.</b> Nothing funded can be given until step 06 (a budget exists) and step 03 (eligibility is defined). Everything money-free is live from step 04 — which is why steps 04 and 11 are the shortest route to a client seeing something real.</div>
+  </div>
+
+  <!-- J2 -->
+  <div class="jrn">
+    <div class="jrn-hd">
+      <div><div class="id">J2</div><h4>A funded award, manager-initiated — the eight steps</h4></div>
+      <div class="cond">the most common path · crosses all three surfaces</div>
+    </div>
+    <div class="step"><div class="sn">01</div><div class="actor"><i class="dot d-mgr"></i>Manager</div><div class="what">Employee app → My team → selects a person → award type → amount → note → submit. Sees the self-approve limit and team budget remaining <em>before</em> submitting</div><div class="writes"><span>reward (pending)</span></div></div>
+    <div class="step auto"><div class="sn">02</div><div class="actor"><i class="dot d-sys"></i>System</div><div class="what">Checks in order: eligibility → per-giver cap → per-receiver FY cap → count limit → budget balance → tax-free limit</div><div class="writes"><span>—</span></div></div>
+    <div class="step auto"><div class="sn">03</div><div class="actor"><i class="dot d-sys"></i>System</div><div class="what">Amount is above the instant limit, so it routes to the HR Head. Manager immediately sees <b>"sent for approval"</b> — not a silent pending state</div><div class="writes"><span>approval (step 1)</span></div></div>
+    <div class="step"><div class="sn">04</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Opens the queue, reads the note, sees what the budget will be after, approves</div><div class="writes"><span>approval</span><span>reward (approved)</span></div></div>
+    <div class="step auto"><div class="sn">05</div><div class="actor"><i class="dot d-sys"></i>System</div><div class="what">Holds the money aside, adds it to the person's balance with a twelve-month expiry, counts the tax, issues the certificate, posts to the wall, mirrors to Teams, notifies the recipient, queues the payroll line, adds the billing line</div><div class="writes"><span>budget_pool</span><span>wallet</span><span>wallet_ledger</span><span>wallet_credit_lot</span><span>certificate</span><span>recognition_post</span><span>payroll_line</span><span>client_invoice_line</span></div></div>
+    <div class="step"><div class="sn">06</div><div class="actor"><i class="dot d-emp"></i>Employee</div><div class="what">Sees the balance and the note. Colleagues see it on the wall</div><div class="writes"><span>—</span></div></div>
+    <div class="step"><div class="sn">07</div><div class="actor"><i class="dot d-emp"></i>Employee</div><div class="what">Spends it in the catalogue — one claim or several, over weeks</div><div class="writes"><span>claim</span><span>wallet_ledger</span></div></div>
+    <div class="step"><div class="sn">08</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Sees it in coverage, burn, manager scorecard and tax exposure. <b>Never sees what was bought</b></div><div class="writes"><span>—</span></div></div>
+    <div class="jrn-ft"><b>Where HR appears:</b> steps 04 and 08 only. Everything else happens without them, which is the correct design — but it means the queue and the reports carry the entire HR experience of this journey.</div>
+  </div>
+
+  <!-- J3 -->
+  <div class="jrn">
+    <div class="jrn-hd">
+      <div><div class="id">J3</div><h4>Money-free recognition</h4></div>
+      <div class="cond">no budget · no approver · cannot fail</div>
+    </div>
+    <div class="step"><div class="sn">01</div><div class="actor"><i class="dot d-mgr"></i>Anyone permitted</div><div class="what">Picks a person, a money-free award type, and writes a note saying why</div><div class="writes"><span>reward (money-free)</span></div></div>
+    <div class="step auto"><div class="sn">02</div><div class="actor"><i class="dot d-sys"></i>System</div><div class="what">Checks eligibility and the count limit. Nothing else applies — no budget, no limit, no tax</div><div class="writes"><span>—</span></div></div>
+    <div class="step auto"><div class="sn">03</div><div class="actor"><i class="dot d-sys"></i>System</div><div class="what">Posts immediately. Issues the serial-numbered certificate. No money record is created at all</div><div class="writes"><span>recognition_post</span><span>certificate</span></div></div>
+    <div class="step"><div class="sn">04</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Sees it in coverage, identically weighted to a funded award</div><div class="writes"><span>—</span></div></div>
+    <div class="jrn-ft">Four steps against J2's eight, and no approval surface at all. This is the whole product for a client without a recognition budget — and the only complete journey available before the tax question closes.</div>
+  </div>
+
+  <!-- J4 -->
+  <div class="jrn">
+    <div class="jrn-hd">
+      <div><div class="id">J4</div><h4>Bulk and festival send</h4></div>
+      <div class="cond">HR-initiated · seasonal · highest single-moment rupee value</div>
+    </div>
+    <div class="step"><div class="sn">01</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Recognition → Give → uploads a CSV, or selects a cohort by grade, BU or tenure</div><div class="writes"><span>—</span></div></div>
+    <div class="step auto"><div class="sn">02</div><div class="actor"><i class="dot d-sys"></i>System</div><div class="what"><b>Cost preview before anything commits</b>: rows, total value, which budget it comes out of, what remains after, how many rows fail validation and why</div><div class="writes"><span>—</span></div></div>
+    <div class="step"><div class="sn">03</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Fixes rejected rows, or proceeds with a partial batch. Approves once for the whole batch</div><div class="writes"><span>reward_batch</span><span>approval</span></div></div>
+    <div class="step auto"><div class="sn">04</div><div class="actor"><i class="dot d-sys"></i>System</div><div class="what">Credits every wallet, posts to the wall — as a <b>single batch entry</b>, not two thousand individual posts</div><div class="writes"><span>reward ×n</span><span>wallet_ledger ×n</span><span>recognition_post</span></div></div>
+    <div class="step"><div class="sn">05</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Monitors the batch — credited, failed, retried — from one screen for a few days after</div><div class="writes"><span>—</span></div></div>
+    <div class="jrn-ft"><b>Failure has to be per-row, not per-batch.</b> One bad row in a Diwali file of 4,000 people cannot hold up the other 3,999 — and equally, HR must be able to see exactly who didn't get theirs, because those are the people who will ask.</div>
+  </div>
+
+  <!-- J5 -->
+  <div class="jrn">
+    <div class="jrn-hd">
+      <div><div class="id">J5</div><h4>Automated milestone</h4></div>
+      <div class="cond">no giver · no note saying why · will be the highest-volume path</div>
+    </div>
+    <div class="step auto"><div class="sn">01</div><div class="actor"><i class="dot d-sys"></i>System</div><div class="what">Nightly HRMS read finds a date match — work anniversary, birthday, service milestone</div><div class="writes"><span>—</span></div></div>
+    <div class="step auto"><div class="sn">02</div><div class="actor"><i class="dot d-sys"></i>System</div><div class="what">Creates the award against the override chain for that type</div><div class="writes"><span>reward (source: automation)</span></div></div>
+    <div class="step"><div class="sn">03</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Confirms — usually a weekly batch confirm rather than one at a time</div><div class="writes"><span>approval</span></div></div>
+    <div class="step auto"><div class="sn">04</div><div class="actor"><i class="dot d-sys"></i>System</div><div class="what">Credits and posts. There is no giver's name and no note saying why to show</div><div class="writes"><span>wallet_ledger</span><span>recognition_post</span></div></div>
+    <div class="jrn-ft"><b>Recommendation:</b> automated milestones post to a separate strip, not into the recognition feed, and are counted separately in coverage. A feed where every third item is "happy work anniversary" trains people to stop reading it — and coverage that counts calendar events as recognition measures the HRMS, not the culture. <span class="tag t-dec">D-1</span></div>
+  </div>
+
+  <!-- J6 -->
+  <div class="jrn">
+    <div class="jrn-hd">
+      <div><div class="id">J6</div><h4>Nomination cycle</h4></div>
+      <div class="cond">windowed · jury · the only journey with a close date</div>
+    </div>
+    <div class="step"><div class="sn">01</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Opens a cycle: award type, who can nominate, who is eligible, open and close dates, jury members</div><div class="writes"><span>nomination_cycle</span></div></div>
+    <div class="step"><div class="sn">02</div><div class="actor"><i class="dot d-emp"></i>Employees</div><div class="what">Nominate with a written justification, in the employee app</div><div class="writes"><span>nomination</span></div></div>
+    <div class="step"><div class="sn">03</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Watches entries arrive by BU. Nudges thin areas before close — this is the whole reason the cycle needs its own screen</div><div class="writes"><span>notification</span></div></div>
+    <div class="step"><div class="sn">04</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Cycle closes. Shortlists for the jury</div><div class="writes"><span>nomination (shortlisted)</span></div></div>
+    <div class="step"><div class="sn">05</div><div class="actor"><i class="dot d-hr"></i>Jury / CHRO</div><div class="what">Selects winners</div><div class="writes"><span>nomination (won)</span><span>reward</span></div></div>
+    <div class="step auto"><div class="sn">06</div><div class="actor"><i class="dot d-sys"></i>System</div><div class="what">Converts winners into funded awards through the normal credit path. Non-winners are told the cycle closed — never left in silence</div><div class="writes"><span>wallet_ledger</span><span>recognition_post</span><span>certificate</span></div></div>
+    <div class="jrn-ft">The only journey where <b>most participants get nothing</b>. What non-winners see is a design decision that will be skipped unless it's named here.</div>
+  </div>
+
+  <!-- J7 -->
+  <div class="jrn">
+    <div class="jrn-hd">
+      <div><div class="id">J7</div><h4>The HR week</h4></div>
+      <div class="cond">what "HR day-to-day" actually is</div>
+    </div>
+    <div class="step"><div class="sn">Mon</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Opens Overview. Clears the weekend's queue. Anything past 48 hours is at the top</div><div class="writes"><span>approval</span></div></div>
+    <div class="step"><div class="sn">Tue</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Confirms the week's automated milestones in one batch</div><div class="writes"><span>approval</span></div></div>
+    <div class="step"><div class="sn">Wed</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Handles two tickets: someone's balance looks wrong, someone's certificate has the wrong name</div><div class="writes"><span>audit_log</span></div></div>
+    <div class="step"><div class="sn">Thu</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Checks burn against elapsed year. Nudges three managers who haven't recognised anyone in 60 days</div><div class="writes"><span>notification</span></div></div>
+    <div class="step"><div class="sn">Fri</div><div class="actor"><i class="dot d-sys"></i>System</div><div class="what">Weekly digest goes out. HR skims the wall for anything that needs moderating</div><div class="writes"><span>—</span></div></div>
+    <div class="jrn-ft">Total time: under two hours a week when it's working. Every design decision in Approvals should be measured against that number.</div>
+  </div>
+
+  <!-- J8 -->
+  <div class="jrn">
+    <div class="jrn-hd">
+      <div><div class="id">J8</div><h4>Month end</h4></div>
+      <div class="cond">fixed calendar · driven by the client's payroll lock date</div>
+    </div>
+    <div class="step auto"><div class="sn">01</div><div class="actor"><i class="dot d-sys"></i>System</div><div class="what">Takes the headcount snapshot that will serve as the coverage denominator for the month. Immutable once taken</div><div class="writes"><span>headcount snapshot</span></div></div>
+    <div class="step auto"><div class="sn">02</div><div class="actor"><i class="dot d-sys"></i>System</div><div class="what">Builds the taxable-value file from taxable money records in the period</div><div class="writes"><span>payroll_export</span><span>payroll_line</span></div></div>
+    <div class="step"><div class="sn">03</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Reviews and downloads it, ahead of the payroll lock date</div><div class="writes"><span>audit_log</span></div></div>
+    <div class="step"><div class="sn">04</div><div class="actor"><i class="dot d-hr"></i>HR → payroll</div><div class="what">Hands the file to the payroll team, who enter it. <b>No write-back, by design</b></div><div class="writes"><span>—</span></div></div>
+    <div class="step auto"><div class="sn">05</div><div class="actor"><i class="dot d-plat"></i>Platform</div><div class="what">Invoices the client for value credited plus fee, on the pay-when-redeemed model</div><div class="writes"><span>client_invoice</span></div></div>
+    <div class="step"><div class="sn">06</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Exports the month's coverage and burn for whoever asks upward</div><div class="writes"><span>—</span></div></div>
+    <div class="jrn-ft"><b>The lock date is a client-specific constant that drives the whole calendar.</b> Miss it and a person's taxable value lands a month late in their own tax record — which becomes an employee complaint about HR.</div>
+  </div>
+
+  <!-- J9 -->
+  <div class="jrn">
+    <div class="jrn-hd">
+      <div><div class="id">J9</div><h4>When giving fails</h4></div>
+      <div class="cond">the journey nobody designs and everybody hits</div>
+    </div>
+    <div class="step fail"><div class="sn">01</div><div class="actor"><i class="dot d-mgr"></i>Manager</div><div class="what">Submits an award. It's blocked by a limit — the budget, a cap, a count limit, or the tax limit</div><div class="writes"><span>—</span></div></div>
+    <div class="step fail"><div class="sn">02</div><div class="actor"><i class="dot d-sys"></i>System</div><div class="what">Says <b>which</b> limit, in plain words, and <b>when it clears</b> — "your monthly limit resets on 1 October", not "unable to process"</div><div class="writes"><span>—</span></div></div>
+    <div class="step fail"><div class="sn">03</div><div class="actor"><i class="dot d-sys"></i>System</div><div class="what">Offers the money-free version of the same recognition, right there. Four of five refusals have this as their only same-day answer</div><div class="writes"><span>—</span></div></div>
+    <div class="step"><div class="sn">04</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Sees blocked attempts in Reports — <b>refusal volume is a leading indicator</b>. A spike means the budget is wrong, not that managers are wrong</div><div class="writes"><span>—</span></div></div>
+    <div class="step"><div class="sn">05</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what">Tops up the budget, raises the count limit, or moves money across</div><div class="writes"><span>budget_pool</span></div></div>
+    <div class="jrn-ft">Blocked attempts are currently recorded nowhere. Without them, HR finds out the budget was too small only when someone complains in a town hall. <span class="tag t-dec">D-4</span></div>
+  </div>
+
+  <!-- J10 -->
+  <div class="jrn">
+    <div class="jrn-hd">
+      <div><div class="id">J10</div><h4>Adjustments, reversals and exits</h4></div>
+      <div class="cond">rare · highest risk · least specified</div>
+    </div>
+    <div class="step fail"><div class="sn">01</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what"><b>Wrong recipient.</b> Undo before anything is spent: budget released, money record reversed, public post removed, certificate cancelled</div><div class="writes"><span>wallet_ledger (reversal)</span><span>audit_log</span></div></div>
+    <div class="step fail"><div class="sn">02</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what"><b>Wrong recipient, already partly spent.</b> No defined behaviour exists. Recommendation: reversal is <em>blocked</em> once a award's money has been drawn — HR writes it off rather than clawing back from a person who did nothing wrong</div><div class="writes"><span>—</span> <span>D-2</span></div></div>
+    <div class="step fail"><div class="sn">03</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what"><b>Expiry approaching.</b> Extend a award's money's expiry, with a reason. Should be capped — one extension, once</div><div class="writes"><span>wallet_credit_lot</span><span>audit_log</span></div></div>
+    <div class="step fail"><div class="sn">04</div><div class="actor"><i class="dot d-sys"></i>System</div><div class="what"><b>Employee exits.</b> HRMS reports the last working day. Wallet freezes. Unspent balance returns to the employer as a contract line</div><div class="writes"><span>wallet (frozen)</span><span>wallet_ledger (lapse)</span></div></div>
+    <div class="step fail"><div class="sn">05</div><div class="actor"><i class="dot d-hr"></i>HR</div><div class="what"><b>Notice period.</b> Whether someone serving notice can still receive and spend awards is a client policy with no product answer today</div><div class="writes"><span>—</span> <span>D-5</span></div></div>
+    <div class="jrn-ft">Every row here needs a mandatory reason and a separate audit view. These are the actions a client's internal audit will ask to see first.</div>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10" class="rv">
+  <div class="kicker"><b>10</b> Limits</div>
+  <h2>What HR can't see, and why</h2>
+  <p class="lede">Three separate boundaries get confused with each other constantly: what belongs to the platform team, what belongs to the employee, and what nobody can see yet because of how reconciliation works.</p>
+
+  <table>
+    <thead><tr><th style="width:30%">Not visible to HR</th><th style="width:22%">Why</th><th>What HR sees instead</th></tr></thead>
+    <tbody>
+      <tr><td><b>Vendor cost and our margin</b></td><td>Commercial — platform side</td><td>Face value only</td></tr>
+      <tr><td><b>Voucher codes and stock levels</b></td><td>Platform inventory</td><td>An offer is available, or it isn't</td></tr>
+      <tr><td><b>Which vendor an employee chose</b></td><td>Personal consumption</td><td>Aggregate category mix at most</td></tr>
+      <tr><td><b>What an individual bought</b></td><td>Personal consumption</td><td>That they spent, and how much remains</td></tr>
+      <tr><td><b>Reconciliation and vendor invoices</b></td><td>Platform finance</td><td>Their own invoice, and their own burn</td></tr>
+      <tr><td><b>Private recognition posts</b></td><td>Giver's choice</td><td>They count for coverage without being readable</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <h4>The privacy line, stated once <span class="tag t-der">worked out</span></h4>
+    <p><strong>What a person consumes is private. What a person is recognised for is a work record.</strong> That single sentence resolves nearly every access question in this product — including why the never-recognised report is allowed to name people while the catalogue report is not.</p>
+  </div>
+
+  <div class="note gap">
+    <h4>The reconciliation blind spot <span class="tag t-gap">gap</span></h4>
+    <p>The platform only learns a code was actually used when the vendor's monthly report is reconciled. Until then a spent voucher still reads as unused. That's up to thirty days of a wrong state — visible to the employee, and invisible to HR, who will be asked about it. HR needs to know this exists so they don't answer confidently and wrongly; the employee-side fix is a "mark as used" note the person controls themselves.</p>
+  </div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11" class="rv">
+  <div class="kicker"><b>11</b> Measuring</div>
+  <h2>How we tell whether this is working</h2>
+  <div class="plain-box">
+    <div class="ph">In plain words</div>
+    <p>The headline number is <strong>coverage</strong>: of everyone eligible, how many were recognised at least once. Not how many awards were given — a programme that gives four awards to the same 200 people has covered 200 people, not 800.</p>
+    <p>It's also the only number here that can't be worked out later. Everything else can be rebuilt from existing records.</p>
+  </div>
+
+  <p class="lede">Coverage is the headline metric and the one thing that cannot be reconstructed after the fact. Everything else in Reports is a rollup of rows that already exist.</p>
+
+  <h3>The rule about what coverage is measured against</h3>
+  <p>Coverage is measured against <strong>everyone eligible</strong>, never against recipients. A programme that recognises the same 200 people four times a year is 200 people covered, not 800 awards given. This is the rule the whole reporting model is built on, and it is the one clients will push back on because it makes their number smaller.</p>
+  <table>
+    <thead><tr><th style="width:32%">Element</th><th>How it's determined</th></tr></thead>
+    <tbody>
+      <tr><td><b>Denominator</b></td><td>Eligible headcount from a monthly snapshot — immutable once taken, so the number doesn't move under a report someone already presented</td></tr>
+      <tr><td><b>Numerator</b></td><td>Distinct employees who received at least one award in the period, funded or money-free</td></tr>
+      <tr><td><b>Period</b></td><td>Financial year by default, with rolling twelve months available</td></tr>
+      <tr><td><b>Excluded</b></td><td>People not eligible under the client's own definition, set at go-live before anything else</td></tr>
+      <tr><td><b>Open</b></td><td>Whether an automated milestone counts <span class="tag t-gap">D-1</span></td></tr>
+    </tbody>
+  </table>
+  <p>Shown on screen as a dot grid — one dot per ten eligible people, filled as they're recognised — with the denominator stated in plain words underneath: <em>"of 4,180 eligible employees this financial year"</em>. A percentage without its denominator is the thing that gets challenged in a leadership review.</p>
+
+  <h3>The five things HR can pull</h3>
+  <table>
+    <thead><tr><th style="width:26%">Report</th><th style="width:20%">Read by</th><th>The question it answers</th></tr></thead>
+    <tbody>
+      <tr><td><b>Coverage</b></td><td>HR, then leadership</td><td>Is this reaching people, or the same people repeatedly?</td></tr>
+      <tr><td><b>Never recognised</b></td><td>HR, then managers</td><td>Who has been here a year and never been named? Names individuals, deliberately.</td></tr>
+      <tr><td><b>Manager scorecard</b></td><td>HR, then skip-levels</td><td>Which managers use this, and which never have?</td></tr>
+      <tr><td><b>Budget burn</b></td><td>HR + finance</td><td>Are we going to overspend, or hand money back in March?</td></tr>
+      <tr><td><b>Tax exposure</b></td><td>HR + payroll</td><td>How much taxable value have we created, and who is near the limit?</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note gap">
+    <h4>Instrument coverage from client one <span class="tag t-gap">gap</span></h4>
+    <p>Every other number here can be rebuilt later from records that already exist. Coverage cannot — it needs the event log and the monthly headcount snapshot running from the first day of the first client. If that slips, the first year's coverage data is simply gone, and with it the cross-client benchmark that nobody else in this market has.</p>
+  </div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12" class="rv">
+  <div class="kicker"><b>12</b> What could go wrong</div>
+  <h2>The six ways this goes wrong in the first three months</h2>
+  <p class="lede">Six failures worth designing against now, ordered by how likely they are rather than how bad they'd be. None of them is a bug — each is a structural consequence of a choice already made.</p>
+
+  <table>
+    <thead><tr><th style="width:26%">Failure</th><th style="width:34%">What it looks like</th><th>Designed against by</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>The queue ages</b></td>
+        <td>HR is busy for a fortnight. Approvals sit five days. Managers conclude that recognising someone is a request into a void and stop.</td>
+        <td>Age-sorted queue, escalation as default, and a client-configurable auto-approve inside the instant band</td>
+      </tr>
+      <tr>
+        <td><b>Coverage isn't instrumented</b></td>
+        <td>Six months in, the headline metric can't be produced for the period that has already passed.</td>
+        <td>Event log and monthly headcount snapshot in pilot one, ahead of features that look more urgent</td>
+      </tr>
+      <tr>
+        <td><b>The manager chain is stale</b></td>
+        <td>"My team" shows people who left or report elsewhere. Managers reward strangers, or can't find their own reports.</td>
+        <td>Data quality check at go-live, and a loud, visible failure on any sync error</td>
+      </tr>
+      <tr>
+        <td><b>The wall is all milestones</b></td>
+        <td>Automated anniversaries outnumber written recognition. People stop reading the feed, and coverage looks healthy while nothing is happening.</td>
+        <td>Separate milestone strip, and counting automated awards separately in coverage</td>
+      </tr>
+      <tr>
+        <td><b>Balances expire unspent</b></td>
+        <td>Heavy catalogue exclusions plus a twelve-month clock. Employees lose money they were given, and blame HR.</td>
+        <td>Spendable-categories counter while blocking, and an expiry warning path that reaches the employee, not just HR</td>
+      </tr>
+      <tr>
+        <td><b>Only funded awards ship</b></td>
+        <td>Money-free recognition is treated as phase two. Four of five refusals then have no remedy, and the first thing managers learn is that giving fails.</td>
+        <td>Money-free first in the build order — it is also the only thing shippable before the tax opinion</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13" class="rv">
+  <div class="kicker"><b>13</b> Still open</div>
+  <h2>Questions nobody has answered yet</h2>
+  <div class="plain-box">
+    <div class="ph">In plain words</div>
+    <p>Eight questions the source document doesn't answer. They aren't equally urgent — <strong>four of them change what a screen looks like</strong>, so they block design. The other four change wording, permissions or scope, and can be designed around using the recommendation noted against each.</p>
+    <p>Chase four. Park four.</p>
+  </div>
+
+  <p class="lede">Nine open items. Each blocks something specific — if it stays open, the thing named in the last column gets built twice.</p>
+
+  <div class="derive">
+    <div class="dh">How these were found</div>
+    <ol>
+      <li>Every journey in section 09 was walked <b>one step past its stated end</b>. The source stops at the happy path in all nineteen of its own steps.</li>
+      <li>At each stopping point, three questions: what happens the second time, what does the person see when the answer is no, and who pays when it goes wrong.</li>
+      <li>Anything with no answer in the source became a numbered item here rather than a quiet design choice. <b>Where I have a recommendation it's stated</b> — but it's still listed as open, because a recommendation isn't a decision until someone owns it.</li>
+    </ol>
+    <div class="concl"><span>Conclusion</span>Nine. Four came out of J9 and J10 alone, which is what happens when a document only describes success.</div>
+  </div>
+
+  <h3>Blocks design — chase these four</h3>
+  <table>
+    <thead><tr><th style="width:7%">#</th><th style="width:31%">The question</th><th style="width:17%">Who answers it</th><th>What it changes on screen</th></tr></thead>
+    <tbody>
+      <tr><td><b>D-7</b></td><td>When someone is near the tax-free limit, does the product <b>stop</b> them or just <b>warn</b> them?</td><td>Tax counsel</td><td>Every place an award is given — six of them. The most expensive one to answer late.</td></tr>
+      <tr><td><b>D-1</b></td><td>Does an automatic birthday or anniversary award count as being recognised?</td><td>Product + HR lead</td><td>The coverage number, the Overview screen, and whether the wall shows milestones</td></tr>
+      <tr><td><b>D-4</b></td><td>When someone tries to give an award and is blocked, do we record it?</td><td>Product</td><td>Adds a report, and changes what every refusal screen says</td></tr>
+      <tr><td><b>D-3</b></td><td>Can the client change expiry and caps themselves, or do we set them from the contract?</td><td>Commercial + product</td><td>Whether the wallet settings screen is editable or read-only</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Doesn't block design — design against the recommendation, note the assumption</h3>
+  <table>
+    <thead><tr><th style="width:7%">#</th><th style="width:31%">The question</th><th style="width:24%">Working assumption</th><th>Why it can wait</th></tr></thead>
+    <tbody>
+      <tr><td><b>D-2</b></td><td>Can an award be taken back once part of the money is spent?</td><td>No — block it after the first spend</td><td>Changes a rule, not a layout</td></tr>
+      <tr><td><b>D-5</b></td><td>Can someone serving notice still receive and spend awards?</td><td>Yes until last working day</td><td>Eligibility rule, no new screen</td></tr>
+      <tr><td><b>D-8</b></td><td>Is the office-screen display acceptable under privacy law?</td><td>Design it, ship it last</td><td>One feature can be held back without touching the rest</td></tr>
+      <tr><td><b>D-9</b></td><td>Are named-individual reports allowed here, when the rest of the portal is aggregate-only?</td><td>Yes, as a written exception</td><td>Policy wording, not layout</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <h4>Why the split matters</h4>
+    <p>Eight open questions presented as one list reads as eight obstacles, and nothing starts. Four of them genuinely change what gets drawn. The other four change a sentence, a permission, or whether one feature ships in month three. <strong>Chase four, park four, and design can begin now.</strong></p>
+  </div>
+
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="s14" class="rv">
+  <div class="kicker"><b>14</b> Words</div>
+  <h2>What we call things, and what HR should read on screen</h2>
+  <div class="plain-box">
+    <div class="ph">In plain words</div>
+    <p>This comes <strong>before</strong> the screens, not after. If words are chosen last, they get squeezed into boxes that were sized for different ones — and the layout quietly goes soft to accommodate them.</p>
+  </div>
+
+  <p>Three words never appear on an HR screen: <strong>wallet</strong>, <strong>ledger</strong>, <strong>claim</strong>. They're how we describe the system to each other, not how anyone in HR would say it.</p>
+
+  <table>
+    <thead><tr><th style="width:30%">We say (internally)</th><th style="width:30%">HR sees</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Wallet</td><td><b>Balance</b></td><td>Nobody in an HR portal thinks they're carrying a wallet</td></tr>
+      <tr><td>Money record</td><td><b>Award history</b></td><td>Ledger is an accounting word</td></tr>
+      <tr><td>Credit lot</td><td><b>Award, with its expiry date</b></td><td>Lots are an implementation detail; the expiry is the part that matters</td></tr>
+      <tr><td>Claim</td><td><b>Spent</b> / <b>redeemed</b></td><td>Claiming sounds like an insurance process</td></tr>
+      <tr><td>Budget pool</td><td><b>Budget</b>, named by team</td><td>"Sales budget", not "pool 3"</td></tr>
+      <tr><td>Committed</td><td><b>Approved, not yet paid out</b></td><td>Finance jargon that hides a simple idea</td></tr>
+      <tr><td>Reward program</td><td><b>Award type</b></td><td>"Programme" already means fitness activities in this portal</td></tr>
+      <tr><td>Money-free award</td><td><b>Recognition without an award amount</b></td><td>Says what it is; avoids sounding like a downgrade</td></tr>
+      <tr><td>Perquisite accrual</td><td><b>Taxable value this year</b></td><td>Only payroll uses the first phrase</td></tr>
+      <tr><td>Coverage</td><td><b>People recognised this year</b>, with the total beside it</td><td>A percentage nobody can trace gets challenged</td></tr>
+      <tr><td>Role assignment</td><td><b>Who can give and who approves</b></td><td>Describes the outcome, not the table</td></tr>
+      <tr><td>Reversal</td><td><b>Undo an award</b></td><td>Plain verb, and the button says the same thing at every step</td></tr>
+      <tr><td>Guard / cap breach</td><td><b>Over the limit</b>, plus when it resets</td><td>A refusal has to say when it clears, or it reads as a wall</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <h4>One rule for buttons</h4>
+    <p>A control keeps the same word through the whole flow. If it says <em>Approve</em>, the message afterwards says <em>Approved</em> — not "request processed". Consistent verbs are how somebody learns their way around a product they use for two hours a week.</p>
+  </div>
+</section>
+
+<!-- ============ 15 ============ -->
+<section id="s15" class="rv">
+  <div class="kicker"><b>15</b> Screens</div>
+  <h2>The screens this all turns into</h2>
+  <div class="plain-box">
+    <div class="ph">In plain words</div>
+    <p>This is where structure becomes a list of things to actually draw — and where the answer to "how long will this take" comes from.</p>
+    <p>Each screen also needs its <strong>states</strong>: what it looks like when there's nothing in it, while it's loading, when something fails, and when someone is told no. The last one gets skipped most often, and it's where four of the five ways to be refused end up.</p>
+  </div>
+
+  <table>
+    <thead><tr><th style="width:17%">Destination</th><th style="width:41%">Screens</th><th class="mid" style="width:8%">Count</th><th>States that need drawing</th></tr></thead>
+    <tbody>
+      <tr><td><b>Overview</b></td><td>Overview · first-run (nothing given yet)</td><td class="mid">2</td><td><span class="chip">empty</span><span class="chip">loading</span></td></tr>
+      <tr><td><b>Approvals</b></td><td>Queue · item detail · reject with reason · bulk approve confirm · queue empty</td><td class="mid">5</td><td><span class="chip">empty</span><span class="chip risk">aged</span><span class="chip">error</span></td></tr>
+      <tr><td><b>Someone gives</b></td><td>Choose a path · bulk upload · cost preview · row errors · cohort picker · on-behalf-of · batch monitor</td><td class="mid">7</td><td><span class="chip">partial failure</span><span class="chip risk">refused</span></td></tr>
+      <tr><td><b>Wall</b></td><td>Feed · post detail &amp; moderation · broadcast settings · office-screen mode · empty wall</td><td class="mid">5</td><td><span class="chip">empty</span><span class="chip">private post</span></td></tr>
+      <tr><td><b>Nominations</b></td><td>Cycle list · create cycle · entries coming in · shortlist · jury decision · results</td><td class="mid">6</td><td><span class="chip">no cycle open</span><span class="chip">closed</span></td></tr>
+      <tr><td><b>Budgets</b></td><td>All budgets · one budget · create &amp; allocate · top up or move · empty</td><td class="mid">5</td><td><span class="chip risk">exhausted</span><span class="chip">over-burn</span></td></tr>
+      <tr><td><b>Award types</b></td><td>List · create (the funded / money-free fork) · funded form · money-free form · rename warning · retire</td><td class="mid">6</td><td><span class="chip">none yet</span><span class="chip risk">in-use warning</span></td></tr>
+      <tr><td><b>Reports</b></td><td>Coverage · never recognised · manager scorecard · budget burn · tax exposure · export</td><td class="mid">6</td><td><span class="chip">not enough data</span><span class="chip">loading</span></td></tr>
+      <tr><td><b>Settings</b></td><td>Approval chain builder · limits · wallet rules · catalogue rules · certificate library · certificate preview · integrations &amp; sync log</td><td class="mid">7</td><td><span class="chip">read-only</span><span class="chip risk">sync failed</span></td></tr>
+      <tr><td><b>Employees</b></td><td>One person's recognition &amp; balance panel</td><td class="mid">1</td><td><span class="chip">never recognised</span></td></tr>
+      <tr><td><b>Go-live</b></td><td>Setup checklist with a completion state</td><td class="mid">1</td><td><span class="chip">incomplete</span><span class="chip">blocked</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="count">
+    <div><div class="n">51</div><div class="l">screens</div></div>
+    <div><div class="n">7</div><div class="l">patterns behind them</div></div>
+    <div><div class="n">5</div><div class="l">states each</div></div>
+    <div><div class="n">4</div><div class="l">to draw first</div></div>
+  </div>
+
+  <p>All 51 are new. The four to draw first are <strong>Overview, Approvals, Give and Budgets</strong> — the screens HR opens without being asked. Settings is the largest group and the least used; drawing it first is the most common way a project like this loses a month.</p>
+
+  <div class="note gap">
+    <h4>If this list grows <span class="tag t-asm">my call</span></h4>
+    <p>Past roughly sixty rows this stops being a document and becomes a spreadsheet. If it gets there, move it out as an annex and leave only the counts here.</p>
+  </div>
+</section>
+
+<!-- ============ 16 ============ -->
+<section id="s16" class="rv">
+  <div class="kicker"><b>16</b> Next</div>
+  <h2>What happens after this document</h2>
+  <div class="plain-box">
+    <div class="ph">In plain words</div>
+    <p>Four things stand between this and drawing screens. Two of them take a day. None of them is designing.</p>
+  </div>
+
+  <table>
+    <thead><tr><th style="width:6%"></th><th style="width:28%">Step</th><th style="width:20%">Takes</th><th>Why it's before design, not after</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td>Sign off the eight places</td><td>One 30-minute meeting</td><td>Everything drawn afterwards assumes them. Changing them later means redrawing.</td></tr>
+      <tr><td><b>2</b></td><td>Chase the four blocking decisions</td><td>1–2 weeks, in parallel</td><td>They change what's on the screen. The other five don't.</td></tr>
+      <tr><td><b>3</b></td><td>Agree the words (section 14)</td><td>Half a day</td><td>Copy chosen after layout gets squeezed into the wrong-sized boxes.</td></tr>
+      <tr><td><b>4</b></td><td>Build the sample client</td><td>Half a day</td><td>Every screen gets designed against it, so it has to exist first.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>The sample client</h3>
+  <p>One made-up client with numbers shaped like a real one. Designing against three tidy rows is how a list looks fine in Figma and falls apart at four hundred.</p>
+  <ul class="plain">
+    <li><b>4,180 eligible employees</b>, across five business units, with a manager chain that has some gaps in it — because real ones do</li>
+    <li><b>Four award types</b> — two funded, two money-free</li>
+    <li><b>Two budgets</b>, one healthy and <b>one already exhausted</b></li>
+    <li><b>A queue of seven items</b> of varying age, including one past escalation</li>
+    <li><b>One employee with three awards</b> expiring on three different dates</li>
+    <li><b>One reversal</b> and <b>one failed sync</b>, so the ugly states have something to show</li>
+  </ul>
+
+  <h3>One conversation worth having</h3>
+  <p>Forty-five minutes with somebody who actually does HR operations. Not a demo — show them the go-live checklist and the approvals queue and watch where they stop. It's the cheapest correction available, and the only way to find out whether "under two hours a week" is true or something we wrote down because it sounded right.</p>
+
+  <h3>Then, in this order</h3>
+  <table>
+    <thead><tr><th style="width:16%">Order</th><th style="width:32%">What</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td><b>First</b></td><td>Overview, Approvals, Give, Budgets</td><td>The four screens HR opens without being asked</td></tr>
+      <tr><td><b>Second</b></td><td>Wall and the approval chain builder</td><td>The two hardest patterns in the whole thing. Nothing else in the product looks like either.</td></tr>
+      <tr><td><b>Third</b></td><td>Award types, Nominations, Reports</td><td>Mostly the list-and-panel pattern already worked out by then</td></tr>
+      <tr><td><b>Last</b></td><td>Settings, and the go-live checklist</td><td>Biggest surface, least used. Also the part that changes most once the four decisions land.</td></tr>
+    </tbody>
+  </table>
+
+  <hr class="hr-thin">
+  <p style="font-size:12.5px;color:var(--ink3)">Volume 4 · HR app structure and journeys · drawn from the Rewards &amp; Voucher Platform document of 19 August 2026 · scope limited to surface 2 of 3 · draft for stakeholder comment</p>
+</section>
+
+</div>
+</main>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rvs = document.querySelectorAll('.rv');
+  if(reduce || !('IntersectionObserver' in window)){
+    rvs.forEach(function(e){e.classList.add('in')});
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    },{rootMargin:'0px 0px -8% 0px',threshold:0.04});
+    rvs.forEach(function(e){io.observe(e)});
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var secs = links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  function sync(){
+    var y = window.scrollY + 140, cur = 0;
+    secs.forEach(function(s,i){ if(s.offsetTop <= y) cur = i; });
+    links.forEach(function(a,i){ a.classList.toggle('on', i===cur); });
+  }
+  var t=null;
+  window.addEventListener('scroll',function(){ if(t) return; t=setTimeout(function(){t=null;sync()},90)},{passive:true});
+  window.addEventListener('resize',sync);
+  sync();
+})();
+</script>
+</body>
+</html>

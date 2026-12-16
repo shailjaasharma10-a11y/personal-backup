@@ -1,0 +1,3502 @@
+[
+  {
+    "center_id": "CTR-CULT-KALYANI",
+    "catalogue_id": "SVC-GYM-CULT",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-10T11:19:16.299243+00:00"
+  },
+  {
+    "center_id": "CTR-CULT-BANER",
+    "catalogue_id": "SVC-GYM-CULT",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-10T11:19:16.299243+00:00"
+  },
+  {
+    "center_id": "CTR-CULT-KALYANI",
+    "catalogue_id": "SVC-YOGA-CULT",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-10T11:19:16.299243+00:00"
+  },
+  {
+    "center_id": "CTR-CULT-BANER",
+    "catalogue_id": "SVC-YOGA-CULT",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-10T11:19:16.299243+00:00"
+  },
+  {
+    "center_id": "CTR-IRONYARD",
+    "catalogue_id": "SVC-SESSION-IRONYARD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-10T11:19:16.299243+00:00"
+  },
+  {
+    "center_id": "CTR-KLAY-KHARADI",
+    "catalogue_id": "SVC-DAYCARE-KLAY",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-10T11:19:16.299243+00:00"
+  },
+  {
+    "center_id": "CTR-KLAY-VIMAN",
+    "catalogue_id": "SVC-DAYCARE-KLAY",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-10T11:19:16.299243+00:00"
+  },
+  {
+    "center_id": "CTR-BJH-VIMAN",
+    "catalogue_id": "SVC-PANEL-BJH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-10T11:19:16.299243+00:00"
+  },
+  {
+    "center_id": "CTR-AGARWAL-PUNE",
+    "catalogue_id": "SVC-RELOC-AGARWAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-10T11:19:16.299243+00:00"
+  },
+  {
+    "center_id": "CTR-AGARWAL-PUNE",
+    "catalogue_id": "SVC-STORAGE-AGARWAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-10T11:19:16.299243+00:00"
+  },
+  {
+    "center_id": "CTR-AGARWAL-WH",
+    "catalogue_id": "SVC-STORAGE-AGARWAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-10T11:19:16.299243+00:00"
+  },
+  {
+    "center_id": "CTR-FITPASS-PUNE",
+    "catalogue_id": "SVC-GYM-PREMIUMCHA-TPASS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FITPASS-MUMB",
+    "catalogue_id": "SVC-GYM-PREMIUMCHA-TPASS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FITPASS-BANG",
+    "catalogue_id": "SVC-GYM-PREMIUMCHA-TPASS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FITNESSFIRSTIN-PUNE",
+    "catalogue_id": "SVC-GYM-ANNUALGYMM-RSTIN",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FITNESSFIRSTIN-MUMB",
+    "catalogue_id": "SVC-GYM-ANNUALGYMM-RSTIN",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FITNESSFIRSTIN-BANG",
+    "catalogue_id": "SVC-GYM-ANNUALGYMM-RSTIN",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CULTFIT-PUNE",
+    "catalogue_id": "SVC-STU-YOGA-LTFIT",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CULTFIT-MUMB",
+    "catalogue_id": "SVC-STU-YOGA-LTFIT",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CULTFIT-BANG",
+    "catalogue_id": "SVC-STU-YOGA-LTFIT",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FITPASS-PUNE",
+    "catalogue_id": "SVC-STU-PILATESBAR-TPASS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FITPASS-MUMB",
+    "catalogue_id": "SVC-STU-PILATESBAR-TPASS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FITPASS-BANG",
+    "catalogue_id": "SVC-STU-PILATESBAR-TPASS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-SARVAYOGA-PUNE",
+    "catalogue_id": "SVC-STU-CROSSFITFU-AYOGA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-SARVAYOGA-MUMB",
+    "catalogue_id": "SVC-STU-CROSSFITFU-AYOGA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-SARVAYOGA-BANG",
+    "catalogue_id": "SVC-STU-CROSSFITFU-AYOGA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-THEYOGAINSTITU-PUNE",
+    "catalogue_id": "SVC-STU-DANCE-STITU",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-THEYOGAINSTITU-MUMB",
+    "catalogue_id": "SVC-STU-DANCE-STITU",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-THEYOGAINSTITU-BANG",
+    "catalogue_id": "SVC-STU-DANCE-STITU",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-BAJAJHEALTH-PUNE",
+    "catalogue_id": "SVC-DOC-ONLINEDOCT-EALTH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-BAJAJHEALTH-MUMB",
+    "catalogue_id": "SVC-DOC-ONLINEDOCT-EALTH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-BAJAJHEALTH-BANG",
+    "catalogue_id": "SVC-DOC-ONLINEDOCT-EALTH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-VIDALQUICKCONS-PUNE",
+    "catalogue_id": "SVC-DOC-GENERALPHY-KCONS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-VIDALQUICKCONS-MUMB",
+    "catalogue_id": "SVC-DOC-GENERALPHY-KCONS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-VIDALQUICKCONS-BANG",
+    "catalogue_id": "SVC-DOC-GENERALPHY-KCONS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-PRACTO-PUNE",
+    "catalogue_id": "SVC-DOC-SPECIALIST-RACTO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-PRACTO-MUMB",
+    "catalogue_id": "SVC-DOC-SPECIALIST-RACTO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-PRACTO-BANG",
+    "catalogue_id": "SVC-DOC-SPECIALIST-RACTO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-APOLLO247-PUNE",
+    "catalogue_id": "SVC-DOC-PSYCHIATRI-LO247",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-APOLLO247-MUMB",
+    "catalogue_id": "SVC-DOC-PSYCHIATRI-LO247",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-APOLLO247-BANG",
+    "catalogue_id": "SVC-DOC-PSYCHIATRI-LO247",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-BAJAJHEALTH-PUNE",
+    "catalogue_id": "SVC-DIA-HOMESAMPLE-EALTH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-BAJAJHEALTH-MUMB",
+    "catalogue_id": "SVC-DIA-HOMESAMPLE-EALTH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-BAJAJHEALTH-BANG",
+    "catalogue_id": "SVC-DIA-HOMESAMPLE-EALTH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-HEALTHIANS-PUNE",
+    "catalogue_id": "SVC-DIA-FULLBODYHE-HIANS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-HEALTHIANS-MUMB",
+    "catalogue_id": "SVC-DIA-FULLBODYHE-HIANS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-HEALTHIANS-BANG",
+    "catalogue_id": "SVC-DIA-FULLBODYHE-HIANS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-THYROCARE-PUNE",
+    "catalogue_id": "SVC-DIA-TARGETEDPA-OCARE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-THYROCARE-MUMB",
+    "catalogue_id": "SVC-DIA-TARGETEDPA-OCARE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-THYROCARE-BANG",
+    "catalogue_id": "SVC-DIA-TARGETEDPA-OCARE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-DRLALPATHLABS-PUNE",
+    "catalogue_id": "SVC-DIA-IMAGINGSCA-HLABS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-DRLALPATHLABS-MUMB",
+    "catalogue_id": "SVC-DIA-IMAGINGSCA-HLABS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-DRLALPATHLABS-BANG",
+    "catalogue_id": "SVC-DIA-IMAGINGSCA-HLABS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-BAJAJHEALTH-PUNE",
+    "catalogue_id": "SVC-PRE-MASTERHEAL-EALTH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-BAJAJHEALTH-MUMB",
+    "catalogue_id": "SVC-PRE-MASTERHEAL-EALTH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-BAJAJHEALTH-BANG",
+    "catalogue_id": "SVC-PRE-MASTERHEAL-EALTH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-VIDALHRA-PUNE",
+    "catalogue_id": "SVC-PRE-EXECUTIVEH-ALHRA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-VIDALHRA-MUMB",
+    "catalogue_id": "SVC-PRE-EXECUTIVEH-ALHRA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-VIDALHRA-BANG",
+    "catalogue_id": "SVC-PRE-EXECUTIVEH-ALHRA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-HEALTHIANS-PUNE",
+    "catalogue_id": "SVC-PRE-ONSITEHEAL-HIANS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-HEALTHIANS-MUMB",
+    "catalogue_id": "SVC-PRE-ONSITEHEAL-HIANS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-HEALTHIANS-BANG",
+    "catalogue_id": "SVC-PRE-ONSITEHEAL-HIANS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-THYROCARE-PUNE",
+    "catalogue_id": "SVC-PRE-STATUTORYO-OCARE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-THYROCARE-MUMB",
+    "catalogue_id": "SVC-PRE-STATUTORYO-OCARE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-THYROCARE-BANG",
+    "catalogue_id": "SVC-PRE-STATUTORYO-OCARE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-INDEVICE-PUNE",
+    "catalogue_id": "SVC-PHA-CHRONICMED-EVICE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-INDEVICE-MUMB",
+    "catalogue_id": "SVC-PHA-CHRONICMED-EVICE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-INDEVICE-BANG",
+    "catalogue_id": "SVC-PHA-CHRONICMED-EVICE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-DRSTORE-PUNE",
+    "catalogue_id": "SVC-PHA-OVERTHECOU-STORE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-DRSTORE-MUMB",
+    "catalogue_id": "SVC-PHA-OVERTHECOU-STORE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-DRSTORE-BANG",
+    "catalogue_id": "SVC-PHA-OVERTHECOU-STORE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-TATA1MG-PUNE",
+    "catalogue_id": "SVC-PHA-BPMONITOR-TA1MG",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-TATA1MG-MUMB",
+    "catalogue_id": "SVC-PHA-BPMONITOR-TA1MG",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-TATA1MG-BANG",
+    "catalogue_id": "SVC-PHA-BPMONITOR-TA1MG",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-PHARMEASY-PUNE",
+    "catalogue_id": "SVC-PHA-GLUCOMETER-MEASY",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-PHARMEASY-MUMB",
+    "catalogue_id": "SVC-PHA-GLUCOMETER-MEASY",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-PHARMEASY-BANG",
+    "catalogue_id": "SVC-PHA-GLUCOMETER-MEASY",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CLOVEDENTAL-PUNE",
+    "catalogue_id": "SVC-DEN-DENTALCHEC-ENTAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CLOVEDENTAL-MUMB",
+    "catalogue_id": "SVC-DEN-DENTALCHEC-ENTAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CLOVEDENTAL-BANG",
+    "catalogue_id": "SVC-DEN-DENTALCHEC-ENTAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-SABKADENTIST-PUNE",
+    "catalogue_id": "SVC-DEN-FILLINGSRO-NTIST",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-SABKADENTIST-MUMB",
+    "catalogue_id": "SVC-DEN-FILLINGSRO-NTIST",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-SABKADENTIST-BANG",
+    "catalogue_id": "SVC-DEN-FILLINGSRO-NTIST",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FMSDENTAL-PUNE",
+    "catalogue_id": "SVC-DEN-ORTHODONTI-ENTAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FMSDENTAL-MUMB",
+    "catalogue_id": "SVC-DEN-ORTHODONTI-ENTAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FMSDENTAL-BANG",
+    "catalogue_id": "SVC-DEN-ORTHODONTI-ENTAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-LENSKART-PUNE",
+    "catalogue_id": "SVC-DEN-EYETEST-SKART",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-LENSKART-MUMB",
+    "catalogue_id": "SVC-DEN-EYETEST-SKART",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-LENSKART-BANG",
+    "catalogue_id": "SVC-DEN-EYETEST-SKART",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-NUTRIWORLD-PUNE",
+    "catalogue_id": "SVC-SPO-WHEYPROTEI-WORLD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-NUTRIWORLD-MUMB",
+    "catalogue_id": "SVC-SPO-WHEYPROTEI-WORLD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-NUTRIWORLD-BANG",
+    "catalogue_id": "SVC-SPO-WHEYPROTEI-WORLD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-HEALTHKART-PUNE",
+    "catalogue_id": "SVC-SPO-MULTIVITAM-HKART",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-HEALTHKART-MUMB",
+    "catalogue_id": "SVC-SPO-MULTIVITAM-HKART",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-HEALTHKART-BANG",
+    "catalogue_id": "SVC-SPO-MULTIVITAM-HKART",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-MUSCLEBLAZE-PUNE",
+    "catalogue_id": "SVC-SPO-CREATINE-BLAZE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-MUSCLEBLAZE-MUMB",
+    "catalogue_id": "SVC-SPO-CREATINE-BLAZE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-MUSCLEBLAZE-BANG",
+    "catalogue_id": "SVC-SPO-CREATINE-BLAZE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-OPTIMUMNUTRITI-PUNE",
+    "catalogue_id": "SVC-SPO-OMEGA3-TRITI",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-OPTIMUMNUTRITI-MUMB",
+    "catalogue_id": "SVC-SPO-OMEGA3-TRITI",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-OPTIMUMNUTRITI-BANG",
+    "catalogue_id": "SVC-SPO-OMEGA3-TRITI",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FOOTPRINTSCHIL-PUNE",
+    "catalogue_id": "SVC-CHI-HALFDAYDAY-SCHIL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FOOTPRINTSCHIL-MUMB",
+    "catalogue_id": "SVC-CHI-HALFDAYDAY-SCHIL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FOOTPRINTSCHIL-BANG",
+    "catalogue_id": "SVC-CHI-HALFDAYDAY-SCHIL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-PROEVES-PUNE",
+    "catalogue_id": "SVC-CHI-ATHOMENANN-OEVES",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-PROEVES-MUMB",
+    "catalogue_id": "SVC-CHI-ATHOMENANN-OEVES",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-PROEVES-BANG",
+    "catalogue_id": "SVC-CHI-ATHOMENANN-OEVES",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-VIDALFEMMECONN-PUNE",
+    "catalogue_id": "SVC-MAT-DELIVERYAT-ECONN",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-VIDALFEMMECONN-MUMB",
+    "catalogue_id": "SVC-MAT-DELIVERYAT-ECONN",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-VIDALFEMMECONN-BANG",
+    "catalogue_id": "SVC-MAT-DELIVERYAT-ECONN",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CLOUDNINE-PUNE",
+    "catalogue_id": "SVC-MAT-PRENATALCO-DNINE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CLOUDNINE-MUMB",
+    "catalogue_id": "SVC-MAT-PRENATALCO-DNINE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CLOUDNINE-BANG",
+    "catalogue_id": "SVC-MAT-PRENATALCO-DNINE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-APOLLOCRADLE-PUNE",
+    "catalogue_id": "SVC-MAT-POSTNATALC-RADLE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-APOLLOCRADLE-MUMB",
+    "catalogue_id": "SVC-MAT-POSTNATALC-RADLE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-APOLLOCRADLE-BANG",
+    "catalogue_id": "SVC-MAT-POSTNATALC-RADLE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-MOTHERHOODHOSP-PUNE",
+    "catalogue_id": "SVC-MAT-LACTATIONS-DHOSP",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-MOTHERHOODHOSP-MUMB",
+    "catalogue_id": "SVC-MAT-LACTATIONS-DHOSP",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-MOTHERHOODHOSP-BANG",
+    "catalogue_id": "SVC-MAT-LACTATIONS-DHOSP",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-EMOHA-PUNE",
+    "catalogue_id": "SVC-ELD-PARENTHEAL-EMOHA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-EMOHA-MUMB",
+    "catalogue_id": "SVC-ELD-PARENTHEAL-EMOHA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-EMOHA-BANG",
+    "catalogue_id": "SVC-ELD-PARENTHEAL-EMOHA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-PORTEAMEDICAL-PUNE",
+    "catalogue_id": "SVC-ELD-HOMENURSIN-DICAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-PORTEAMEDICAL-MUMB",
+    "catalogue_id": "SVC-ELD-HOMENURSIN-DICAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-PORTEAMEDICAL-BANG",
+    "catalogue_id": "SVC-ELD-HOMENURSIN-DICAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-ANVAYAA-PUNE",
+    "catalogue_id": "SVC-ELD-PHYSIOTHER-VAYAA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-ANVAYAA-MUMB",
+    "catalogue_id": "SVC-ELD-PHYSIOTHER-VAYAA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-ANVAYAA-BANG",
+    "catalogue_id": "SVC-ELD-PHYSIOTHER-VAYAA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-KITESSENIORCAR-PUNE",
+    "catalogue_id": "SVC-ELD-EMERGENCYR-ORCAR",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-KITESSENIORCAR-MUMB",
+    "catalogue_id": "SVC-ELD-EMERGENCYR-ORCAR",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-KITESSENIORCAR-BANG",
+    "catalogue_id": "SVC-ELD-EMERGENCYR-ORCAR",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-UPGRAD-PUNE",
+    "catalogue_id": "SVC-HIG-DEGREE-PGRAD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-UPGRAD-MUMB",
+    "catalogue_id": "SVC-HIG-DEGREE-PGRAD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-UPGRAD-BANG",
+    "catalogue_id": "SVC-HIG-DEGREE-PGRAD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-EMERITUS-PUNE",
+    "catalogue_id": "SVC-HIG-DIPLOMA-RITUS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-EMERITUS-MUMB",
+    "catalogue_id": "SVC-HIG-DIPLOMA-RITUS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-EMERITUS-BANG",
+    "catalogue_id": "SVC-HIG-DIPLOMA-RITUS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-JAROEDUCATION-PUNE",
+    "catalogue_id": "SVC-HIG-EXECUTIVEP-ATION",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-JAROEDUCATION-MUMB",
+    "catalogue_id": "SVC-HIG-EXECUTIVEP-ATION",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-JAROEDUCATION-BANG",
+    "catalogue_id": "SVC-HIG-EXECUTIVEP-ATION",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-TALENTEDGE-PUNE",
+    "catalogue_id": "SVC-HIG-CAMPUSVISI-TEDGE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-TALENTEDGE-MUMB",
+    "catalogue_id": "SVC-HIG-CAMPUSVISI-TEDGE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-TALENTEDGE-BANG",
+    "catalogue_id": "SVC-HIG-CAMPUSVISI-TEDGE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-AMAZON-PUNE",
+    "catalogue_id": "SVC-BOO-PRINTBOOKS-MAZON",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-AMAZON-MUMB",
+    "catalogue_id": "SVC-BOO-PRINTBOOKS-MAZON",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-AMAZON-BANG",
+    "catalogue_id": "SVC-BOO-PRINTBOOKS-MAZON",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-KINDLE-PUNE",
+    "catalogue_id": "SVC-BOO-EBOOKS-INDLE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-KINDLE-MUMB",
+    "catalogue_id": "SVC-BOO-EBOOKS-INDLE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-KINDLE-BANG",
+    "catalogue_id": "SVC-BOO-EBOOKS-INDLE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-AUDIBLE-PUNE",
+    "catalogue_id": "SVC-BOO-AUDIOBOOKS-DIBLE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-AUDIBLE-MUMB",
+    "catalogue_id": "SVC-BOO-AUDIOBOOKS-DIBLE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-AUDIBLE-BANG",
+    "catalogue_id": "SVC-BOO-AUDIOBOOKS-DIBLE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-STORYTEL-PUNE",
+    "catalogue_id": "SVC-BOO-JOURNALSPE-RYTEL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-STORYTEL-MUMB",
+    "catalogue_id": "SVC-BOO-JOURNALSPE-RYTEL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-STORYTEL-BANG",
+    "catalogue_id": "SVC-BOO-JOURNALSPE-RYTEL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-AMAZON-PUNE",
+    "catalogue_id": "SVC-MOB-FLAGSHIPHA-MAZON",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-AMAZON-MUMB",
+    "catalogue_id": "SVC-MOB-FLAGSHIPHA-MAZON",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-AMAZON-BANG",
+    "catalogue_id": "SVC-MOB-FLAGSHIPHA-MAZON",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FLIPKART-PUNE",
+    "catalogue_id": "SVC-MOB-MIDRANGEHA-PKART",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FLIPKART-MUMB",
+    "catalogue_id": "SVC-MOB-MIDRANGEHA-PKART",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FLIPKART-BANG",
+    "catalogue_id": "SVC-MOB-MIDRANGEHA-PKART",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CROMA-PUNE",
+    "catalogue_id": "SVC-MOB-HANDSETONE-CROMA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CROMA-MUMB",
+    "catalogue_id": "SVC-MOB-HANDSETONE-CROMA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CROMA-BANG",
+    "catalogue_id": "SVC-MOB-HANDSETONE-CROMA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-RELIANCEDIGITA-PUNE",
+    "catalogue_id": "SVC-MOB-TRADEINUPG-IGITA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-RELIANCEDIGITA-MUMB",
+    "catalogue_id": "SVC-MOB-TRADEINUPG-IGITA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-RELIANCEDIGITA-BANG",
+    "catalogue_id": "SVC-MOB-TRADEINUPG-IGITA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-REDINGTON-PUNE",
+    "catalogue_id": "SVC-WORK-HIGHERSPEC-NGTON",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-REDINGTON-MUMB",
+    "catalogue_id": "SVC-WORK-HIGHERSPEC-NGTON",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-REDINGTON-BANG",
+    "catalogue_id": "SVC-WORK-HIGHERSPEC-NGTON",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-INGRAMMICRO-PUNE",
+    "catalogue_id": "SVC-WORK-ACCESSORYR-MICRO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-INGRAMMICRO-MUMB",
+    "catalogue_id": "SVC-WORK-ACCESSORYR-MICRO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-INGRAMMICRO-BANG",
+    "catalogue_id": "SVC-WORK-ACCESSORYR-MICRO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-REDINGTON-PUNE",
+    "catalogue_id": "SVC-WORK-REPAIRSERV-NGTON",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-REDINGTON-MUMB",
+    "catalogue_id": "SVC-WORK-REPAIRSERV-NGTON",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-REDINGTON-BANG",
+    "catalogue_id": "SVC-WORK-REPAIRSERV-NGTON",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-INGRAMMICRO-PUNE",
+    "catalogue_id": "SVC-WORK-STANDBYDEV-MICRO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-INGRAMMICRO-MUMB",
+    "catalogue_id": "SVC-WORK-STANDBYDEV-MICRO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-INGRAMMICRO-BANG",
+    "catalogue_id": "SVC-WORK-STANDBYDEV-MICRO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-AMAZON-PUNE",
+    "catalogue_id": "SVC-ACC-HEADPHONES-MAZON",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-AMAZON-MUMB",
+    "catalogue_id": "SVC-ACC-HEADPHONES-MAZON",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-AMAZON-BANG",
+    "catalogue_id": "SVC-ACC-HEADPHONES-MAZON",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CROMA-PUNE",
+    "catalogue_id": "SVC-ACC-EXTERNALMO-CROMA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CROMA-MUMB",
+    "catalogue_id": "SVC-ACC-EXTERNALMO-CROMA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CROMA-BANG",
+    "catalogue_id": "SVC-ACC-EXTERNALMO-CROMA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-BOAT-PUNE",
+    "catalogue_id": "SVC-ACC-KEYBOARDMO--BOAT",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-BOAT-MUMB",
+    "catalogue_id": "SVC-ACC-KEYBOARDMO--BOAT",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-BOAT-BANG",
+    "catalogue_id": "SVC-ACC-KEYBOARDMO--BOAT",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-PORTRONICS-PUNE",
+    "catalogue_id": "SVC-ACC-DOCKINGSTA-ONICS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-PORTRONICS-MUMB",
+    "catalogue_id": "SVC-ACC-DOCKINGSTA-ONICS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-PORTRONICS-BANG",
+    "catalogue_id": "SVC-ACC-DOCKINGSTA-ONICS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-MAKEMYTRIPMYBI-PUNE",
+    "catalogue_id": "SVC-DOM-FLIGHTCLAS-PMYBI",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-08",
+    "catalogue_id": "SVC-AHC-METRO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "CTR-MAKEMYTRIPMYBI-MUMB",
+    "catalogue_id": "SVC-DOM-FLIGHTCLAS-PMYBI",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-MAKEMYTRIPMYBI-BANG",
+    "catalogue_id": "SVC-DOM-FLIGHTCLAS-PMYBI",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-YATRAFORBUSINE-PUNE",
+    "catalogue_id": "SVC-DOM-TRAIN-USINE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-YATRAFORBUSINE-MUMB",
+    "catalogue_id": "SVC-DOM-TRAIN-USINE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-YATRAFORBUSINE-BANG",
+    "catalogue_id": "SVC-DOM-TRAIN-USINE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CLEARTRIPFORBU-PUNE",
+    "catalogue_id": "SVC-DOM-HOTELTOBAN-FORBU",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CLEARTRIPFORBU-MUMB",
+    "catalogue_id": "SVC-DOM-HOTELTOBAN-FORBU",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CLEARTRIPFORBU-BANG",
+    "catalogue_id": "SVC-DOM-HOTELTOBAN-FORBU",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-EASEMYTRIP-PUNE",
+    "catalogue_id": "SVC-DOM-COMPANYGUE-YTRIP",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-EASEMYTRIP-MUMB",
+    "catalogue_id": "SVC-DOM-COMPANYGUE-YTRIP",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-EASEMYTRIP-BANG",
+    "catalogue_id": "SVC-DOM-COMPANYGUE-YTRIP",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-MAKEMYTRIPMYBI-PUNE",
+    "catalogue_id": "SVC-INT-FLIGHTCLAS-PMYBI",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-MAKEMYTRIPMYBI-MUMB",
+    "catalogue_id": "SVC-INT-FLIGHTCLAS-PMYBI",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-MAKEMYTRIPMYBI-BANG",
+    "catalogue_id": "SVC-INT-FLIGHTCLAS-PMYBI",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-THOMASCOOKINDI-PUNE",
+    "catalogue_id": "SVC-INT-HOTELOCCUP-KINDI",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-THOMASCOOKINDI-MUMB",
+    "catalogue_id": "SVC-INT-HOTELOCCUP-KINDI",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-THOMASCOOKINDI-BANG",
+    "catalogue_id": "SVC-INT-HOTELOCCUP-KINDI",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-SOTC-PUNE",
+    "catalogue_id": "SVC-INT-VISAPROCES--SOTC",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-SOTC-MUMB",
+    "catalogue_id": "SVC-INT-VISAPROCES--SOTC",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-SOTC-BANG",
+    "catalogue_id": "SVC-INT-VISAPROCES--SOTC",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-ITILITE-PUNE",
+    "catalogue_id": "SVC-INT-TRAVELINSU-ILITE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-ITILITE-MUMB",
+    "catalogue_id": "SVC-INT-TRAVELINSU-ILITE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-ITILITE-BANG",
+    "catalogue_id": "SVC-INT-TRAVELINSU-ILITE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-MAKEMYTRIP-PUNE",
+    "catalogue_id": "SVC-PER-DOMESTICFL-YTRIP",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-MAKEMYTRIP-MUMB",
+    "catalogue_id": "SVC-PER-DOMESTICFL-YTRIP",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-MAKEMYTRIP-BANG",
+    "catalogue_id": "SVC-PER-DOMESTICFL-YTRIP",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-YATRA-PUNE",
+    "catalogue_id": "SVC-PER-TRAIN-YATRA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-YATRA-MUMB",
+    "catalogue_id": "SVC-PER-TRAIN-YATRA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-YATRA-BANG",
+    "catalogue_id": "SVC-PER-TRAIN-YATRA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CLEARTRIP-PUNE",
+    "catalogue_id": "SVC-PER-HOTELSTAY-RTRIP",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CLEARTRIP-MUMB",
+    "catalogue_id": "SVC-PER-HOTELSTAY-RTRIP",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CLEARTRIP-BANG",
+    "catalogue_id": "SVC-PER-HOTELSTAY-RTRIP",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-IRCTC-PUNE",
+    "catalogue_id": "SVC-PER-HOLIDAYPAC-IRCTC",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-IRCTC-MUMB",
+    "catalogue_id": "SVC-PER-HOLIDAYPAC-IRCTC",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-IRCTC-BANG",
+    "catalogue_id": "SVC-PER-HOLIDAYPAC-IRCTC",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-WRITERRELOCATI-PUNE",
+    "catalogue_id": "SVC-INTE-VEHICLETRA-OCATI",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-WRITERRELOCATI-MUMB",
+    "catalogue_id": "SVC-INTE-VEHICLETRA-OCATI",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-WRITERRELOCATI-BANG",
+    "catalogue_id": "SVC-INTE-VEHICLETRA-OCATI",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-LEOPACKERS-PUNE",
+    "catalogue_id": "SVC-INTE-PACKINGUNP-CKERS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-LEOPACKERS-MUMB",
+    "catalogue_id": "SVC-INTE-PACKINGUNP-CKERS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-LEOPACKERS-BANG",
+    "catalogue_id": "SVC-INTE-PACKINGUNP-CKERS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-ALLIEDLEMUIR-PUNE",
+    "catalogue_id": "SVC-INTE-TRANSITINS-EMUIR",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-ALLIEDLEMUIR-MUMB",
+    "catalogue_id": "SVC-INTE-TRANSITINS-EMUIR",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-ALLIEDLEMUIR-BANG",
+    "catalogue_id": "SVC-INTE-TRANSITINS-EMUIR",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-OYO-PUNE",
+    "catalogue_id": "SVC-REL-TRAVELFORY-V-OYO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-OYO-MUMB",
+    "catalogue_id": "SVC-REL-TRAVELFORY-V-OYO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-OYO-BANG",
+    "catalogue_id": "SVC-REL-TRAVELFORY-V-OYO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-TREEBO-PUNE",
+    "catalogue_id": "SVC-REL-TEMPORARYA-REEBO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-TREEBO-MUMB",
+    "catalogue_id": "SVC-REL-TEMPORARYA-REEBO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-TREEBO-BANG",
+    "catalogue_id": "SVC-REL-TEMPORARYA-REEBO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FABHOTELS-PUNE",
+    "catalogue_id": "SVC-REL-COMPANYGUE-OTELS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FABHOTELS-MUMB",
+    "catalogue_id": "SVC-REL-COMPANYGUE-OTELS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FABHOTELS-BANG",
+    "catalogue_id": "SVC-REL-COMPANYGUE-OTELS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-MAKEMYTRIP-PUNE",
+    "catalogue_id": "SVC-REL-RECONNAISS-YTRIP",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-MAKEMYTRIP-MUMB",
+    "catalogue_id": "SVC-REL-RECONNAISS-YTRIP",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-MAKEMYTRIP-BANG",
+    "catalogue_id": "SVC-REL-RECONNAISS-YTRIP",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-NOBROKER-PUNE",
+    "catalogue_id": "SVC-HOM-BROKERAGE-ROKER",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-NOBROKER-MUMB",
+    "catalogue_id": "SVC-HOM-BROKERAGE-ROKER",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-NOBROKER-BANG",
+    "catalogue_id": "SVC-HOM-BROKERAGE-ROKER",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-HOUSINGCOM-PUNE",
+    "catalogue_id": "SVC-HOM-PREMOVEIND-NGCOM",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-HOUSINGCOM-MUMB",
+    "catalogue_id": "SVC-HOM-PREMOVEIND-NGCOM",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-HOUSINGCOM-BANG",
+    "catalogue_id": "SVC-HOM-PREMOVEIND-NGCOM",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-MAGICBRICKS-PUNE",
+    "catalogue_id": "SVC-HOM-PESTCONTRO-RICKS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-MAGICBRICKS-MUMB",
+    "catalogue_id": "SVC-HOM-PESTCONTRO-RICKS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-MAGICBRICKS-BANG",
+    "catalogue_id": "SVC-HOM-PESTCONTRO-RICKS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-URBANCOMPANY-PUNE",
+    "catalogue_id": "SVC-HOM-CARPENTRYM-MPANY",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-URBANCOMPANY-MUMB",
+    "catalogue_id": "SVC-HOM-CARPENTRYM-MPANY",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-URBANCOMPANY-BANG",
+    "catalogue_id": "SVC-HOM-CARPENTRYM-MPANY",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FURLENCO-PUNE",
+    "catalogue_id": "SVC-FUR-STARTERPAC-LENCO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FURLENCO-MUMB",
+    "catalogue_id": "SVC-FUR-STARTERPAC-LENCO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FURLENCO-BANG",
+    "catalogue_id": "SVC-FUR-STARTERPAC-LENCO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-RENTOMOJO-PUNE",
+    "catalogue_id": "SVC-FUR-ESSENTIALP-OMOJO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-RENTOMOJO-MUMB",
+    "catalogue_id": "SVC-FUR-ESSENTIALP-OMOJO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-RENTOMOJO-BANG",
+    "catalogue_id": "SVC-FUR-ESSENTIALP-OMOJO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CITYFURNISH-PUNE",
+    "catalogue_id": "SVC-FUR-COMPLETEHO-RNISH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CITYFURNISH-MUMB",
+    "catalogue_id": "SVC-FUR-COMPLETEHO-RNISH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CITYFURNISH-BANG",
+    "catalogue_id": "SVC-FUR-COMPLETEHO-RNISH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FABRENTO-PUNE",
+    "catalogue_id": "SVC-FUR-INDIVIDUAL-RENTO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FABRENTO-MUMB",
+    "catalogue_id": "SVC-FUR-INDIVIDUAL-RENTO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FABRENTO-BANG",
+    "catalogue_id": "SVC-FUR-INDIVIDUAL-RENTO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-PORTER-PUNE",
+    "catalogue_id": "SVC-LOC-LOCALMOVE1-ORTER",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-PORTER-MUMB",
+    "catalogue_id": "SVC-LOC-LOCALMOVE1-ORTER",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-PORTER-BANG",
+    "catalogue_id": "SVC-LOC-LOCALMOVE1-ORTER",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-NOBROKERMOVE-PUNE",
+    "catalogue_id": "SVC-LOC-SINGLEITEM-RMOVE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-NOBROKERMOVE-MUMB",
+    "catalogue_id": "SVC-LOC-SINGLEITEM-RMOVE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-NOBROKERMOVE-BANG",
+    "catalogue_id": "SVC-LOC-SINGLEITEM-RMOVE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-BOXIGO-PUNE",
+    "catalogue_id": "SVC-LOC-SHORTTERMS-OXIGO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-BOXIGO-MUMB",
+    "catalogue_id": "SVC-LOC-SHORTTERMS-OXIGO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-BOXIGO-BANG",
+    "catalogue_id": "SVC-LOC-SHORTTERMS-OXIGO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-SAFEXPRESS-PUNE",
+    "catalogue_id": "SVC-LOC-LONGTERMST-PRESS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-SAFEXPRESS-MUMB",
+    "catalogue_id": "SVC-LOC-LONGTERMST-PRESS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-SAFEXPRESS-BANG",
+    "catalogue_id": "SVC-LOC-LONGTERMST-PRESS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-THRILLOPHILIA-PUNE",
+    "catalogue_id": "SVC-COM-TEAMOFFSIT-HILIA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-THRILLOPHILIA-MUMB",
+    "catalogue_id": "SVC-COM-TEAMOFFSIT-HILIA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-THRILLOPHILIA-BANG",
+    "catalogue_id": "SVC-COM-TEAMOFFSIT-HILIA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-WANDERON-PUNE",
+    "catalogue_id": "SVC-COM-FESTIVECEL-DERON",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-WANDERON-MUMB",
+    "catalogue_id": "SVC-COM-FESTIVECEL-DERON",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-WANDERON-BANG",
+    "catalogue_id": "SVC-COM-FESTIVECEL-DERON",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-KALEIDOSCOPE-PUNE",
+    "catalogue_id": "SVC-COM-FAMILYDAY-SCOPE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-KALEIDOSCOPE-MUMB",
+    "catalogue_id": "SVC-COM-FAMILYDAY-SCOPE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-KALEIDOSCOPE-BANG",
+    "catalogue_id": "SVC-COM-FAMILYDAY-SCOPE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-TEAMBONDINGIND-PUNE",
+    "catalogue_id": "SVC-COM-SPORTSDAY-NGIND",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-TEAMBONDINGIND-MUMB",
+    "catalogue_id": "SVC-COM-SPORTSDAY-NGIND",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-TEAMBONDINGIND-BANG",
+    "catalogue_id": "SVC-COM-SPORTSDAY-NGIND",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FERNSNPETALS-PUNE",
+    "catalogue_id": "SVC-REC-MILESTONEG-ETALS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FERNSNPETALS-MUMB",
+    "catalogue_id": "SVC-REC-MILESTONEG-ETALS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-FERNSNPETALS-BANG",
+    "catalogue_id": "SVC-REC-MILESTONEG-ETALS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-IGP-PUNE",
+    "catalogue_id": "SVC-REC-SPOTAWARD-V-IGP",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-IGP-MUMB",
+    "catalogue_id": "SVC-REC-SPOTAWARD-V-IGP",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-IGP-BANG",
+    "catalogue_id": "SVC-REC-SPOTAWARD-V-IGP",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-BIGSMALL-PUNE",
+    "catalogue_id": "SVC-REC-FESTIVEHAM-SMALL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-BIGSMALL-MUMB",
+    "catalogue_id": "SVC-REC-FESTIVEHAM-SMALL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-BIGSMALL-BANG",
+    "catalogue_id": "SVC-REC-FESTIVEHAM-SMALL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CHUMBAK-PUNE",
+    "catalogue_id": "SVC-REC-TEAMCELEBR-UMBAK",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CHUMBAK-MUMB",
+    "catalogue_id": "SVC-REC-TEAMCELEBR-UMBAK",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-CHUMBAK-BANG",
+    "catalogue_id": "SVC-REC-TEAMCELEBR-UMBAK",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:30:19.166154+00:00"
+  },
+  {
+    "center_id": "CTR-BEASTMODE",
+    "catalogue_id": "SVC-GYM-BEASTMODE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:31:25.731395+00:00"
+  },
+  {
+    "center_id": "CTR-THEYARD",
+    "catalogue_id": "SVC-GYM-THEYARD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:31:25.731395+00:00"
+  },
+  {
+    "center_id": "CTR-WRITER-FULL",
+    "catalogue_id": "SVC-REL-WR-FURN",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:34:44.738523+00:00"
+  },
+  {
+    "center_id": "CTR-WRITER-FULL",
+    "catalogue_id": "SVC-REL-WR-HOME",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:34:44.738523+00:00"
+  },
+  {
+    "center_id": "CTR-WRITER-FULL",
+    "catalogue_id": "SVC-REL-WR-INTE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:34:44.738523+00:00"
+  },
+  {
+    "center_id": "CTR-WRITER-FULL",
+    "catalogue_id": "SVC-REL-WR-LOCA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:34:44.738523+00:00"
+  },
+  {
+    "center_id": "CTR-WRITER-FULL",
+    "catalogue_id": "SVC-REL-WR-RELS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:34:44.738523+00:00"
+  },
+  {
+    "center_id": "CTR-SANTAFE-BLR",
+    "catalogue_id": "SVC-REL-SF-FURN",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:34:44.738523+00:00"
+  },
+  {
+    "center_id": "CTR-SANTAFE-BLR",
+    "catalogue_id": "SVC-REL-SF-HOME",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:34:44.738523+00:00"
+  },
+  {
+    "center_id": "CTR-SANTAFE-BLR",
+    "catalogue_id": "SVC-REL-SF-INTE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:34:44.738523+00:00"
+  },
+  {
+    "center_id": "CTR-SANTAFE-BLR",
+    "catalogue_id": "SVC-REL-SF-LOCA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:34:44.738523+00:00"
+  },
+  {
+    "center_id": "CTR-SANTAFE-BLR",
+    "catalogue_id": "SVC-REL-SF-RELS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:34:44.738523+00:00"
+  },
+  {
+    "center_id": "CTR-REDCLIFFE-PUNE",
+    "catalogue_id": "SVC-AHC-REDCL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:37:01.534858+00:00"
+  },
+  {
+    "center_id": "CTR-REDCLIFFE-MUMB",
+    "catalogue_id": "SVC-AHC-REDCL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:37:01.534858+00:00"
+  },
+  {
+    "center_id": "CTR-METROPOLIS-PUNE",
+    "catalogue_id": "SVC-AHC-METRO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:37:01.534858+00:00"
+  },
+  {
+    "center_id": "CTR-SRL-PUNE",
+    "catalogue_id": "SVC-AHC-SRL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:37:01.534858+00:00"
+  },
+  {
+    "center_id": "CTR-THYROCARE-BANG",
+    "catalogue_id": "SVC-AHC-THYRO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:37:01.534858+00:00"
+  },
+  {
+    "center_id": "CTR-THYROCARE-MUMB",
+    "catalogue_id": "SVC-AHC-THYRO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:37:01.534858+00:00"
+  },
+  {
+    "center_id": "CTR-THYROCARE-PUNE",
+    "catalogue_id": "SVC-AHC-THYRO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:37:01.534858+00:00"
+  },
+  {
+    "center_id": "CTR-DRLALPATHLABS-BANG",
+    "catalogue_id": "SVC-AHC-LAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:37:01.534858+00:00"
+  },
+  {
+    "center_id": "CTR-DRLALPATHLABS-MUMB",
+    "catalogue_id": "SVC-AHC-LAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:37:01.534858+00:00"
+  },
+  {
+    "center_id": "CTR-DRLALPATHLABS-PUNE",
+    "catalogue_id": "SVC-AHC-LAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-11T04:37:01.534858+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-01",
+    "catalogue_id": "SVC-DOC-GENERALPHY-KCONS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-01",
+    "catalogue_id": "SVC-DOC-ONLINEDOCT-EALTH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-01",
+    "catalogue_id": "SVC-DOC-PSYCHIATRI-LO247",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-01",
+    "catalogue_id": "SVC-DOC-SPECIALIST-RACTO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-02",
+    "catalogue_id": "SVC-DOC-GENERALPHY-KCONS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-02",
+    "catalogue_id": "SVC-DOC-ONLINEDOCT-EALTH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-02",
+    "catalogue_id": "SVC-DOC-PSYCHIATRI-LO247",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-02",
+    "catalogue_id": "SVC-DOC-SPECIALIST-RACTO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-03",
+    "catalogue_id": "SVC-DOC-GENERALPHY-KCONS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-03",
+    "catalogue_id": "SVC-DOC-ONLINEDOCT-EALTH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-03",
+    "catalogue_id": "SVC-DOC-PSYCHIATRI-LO247",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-03",
+    "catalogue_id": "SVC-DOC-SPECIALIST-RACTO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-04",
+    "catalogue_id": "SVC-DEN-EYETEST-SKART",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-06",
+    "catalogue_id": "SVC-DOC-GENERALPHY-KCONS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-06",
+    "catalogue_id": "SVC-DOC-ONLINEDOCT-EALTH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-06",
+    "catalogue_id": "SVC-DOC-PSYCHIATRI-LO247",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-06",
+    "catalogue_id": "SVC-DOC-SPECIALIST-RACTO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-07",
+    "catalogue_id": "SVC-DEN-EYETEST-SKART",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-08",
+    "catalogue_id": "SVC-DEN-DENTALCHEC-ENTAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-08",
+    "catalogue_id": "SVC-DEN-EYETEST-SKART",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-08",
+    "catalogue_id": "SVC-DEN-FILLINGSRO-NTIST",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-08",
+    "catalogue_id": "SVC-DEN-ORTHODONTI-ENTAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-01",
+    "catalogue_id": "SVC-CHI-ATHOMENANN-OEVES",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-01",
+    "catalogue_id": "SVC-CHI-HALFDAYDAY-SCHIL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-01",
+    "catalogue_id": "SVC-DAYCARE-KLAY",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-02",
+    "catalogue_id": "SVC-CHI-ATHOMENANN-OEVES",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-02",
+    "catalogue_id": "SVC-CHI-HALFDAYDAY-SCHIL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-02",
+    "catalogue_id": "SVC-DAYCARE-KLAY",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-03",
+    "catalogue_id": "SVC-CHI-ATHOMENANN-OEVES",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-03",
+    "catalogue_id": "SVC-CHI-HALFDAYDAY-SCHIL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-03",
+    "catalogue_id": "SVC-DAYCARE-KLAY",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-04",
+    "catalogue_id": "SVC-CHI-ATHOMENANN-OEVES",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-04",
+    "catalogue_id": "SVC-CHI-HALFDAYDAY-SCHIL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-04",
+    "catalogue_id": "SVC-DAYCARE-KLAY",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-05",
+    "catalogue_id": "SVC-CHI-ATHOMENANN-OEVES",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-05",
+    "catalogue_id": "SVC-CHI-HALFDAYDAY-SCHIL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-05",
+    "catalogue_id": "SVC-DAYCARE-KLAY",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-06",
+    "catalogue_id": "SVC-CHI-ATHOMENANN-OEVES",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-06",
+    "catalogue_id": "SVC-CHI-HALFDAYDAY-SCHIL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-06",
+    "catalogue_id": "SVC-DAYCARE-KLAY",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-07",
+    "catalogue_id": "SVC-CHI-ATHOMENANN-OEVES",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-07",
+    "catalogue_id": "SVC-CHI-HALFDAYDAY-SCHIL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-07",
+    "catalogue_id": "SVC-DAYCARE-KLAY",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-08",
+    "catalogue_id": "SVC-CHI-ATHOMENANN-OEVES",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-08",
+    "catalogue_id": "SVC-CHI-HALFDAYDAY-SCHIL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-08",
+    "catalogue_id": "SVC-DAYCARE-KLAY",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-01",
+    "catalogue_id": "SVC-ELD-EMERGENCYR-ORCAR",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-01",
+    "catalogue_id": "SVC-ELD-HOMENURSIN-DICAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-01",
+    "catalogue_id": "SVC-ELD-PARENTHEAL-EMOHA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-01",
+    "catalogue_id": "SVC-ELD-PHYSIOTHER-VAYAA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-02",
+    "catalogue_id": "SVC-ELD-EMERGENCYR-ORCAR",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-02",
+    "catalogue_id": "SVC-ELD-HOMENURSIN-DICAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-02",
+    "catalogue_id": "SVC-ELD-PARENTHEAL-EMOHA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-02",
+    "catalogue_id": "SVC-ELD-PHYSIOTHER-VAYAA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-03",
+    "catalogue_id": "SVC-ELD-EMERGENCYR-ORCAR",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-03",
+    "catalogue_id": "SVC-ELD-HOMENURSIN-DICAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-03",
+    "catalogue_id": "SVC-ELD-PARENTHEAL-EMOHA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-03",
+    "catalogue_id": "SVC-ELD-PHYSIOTHER-VAYAA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-04",
+    "catalogue_id": "SVC-ELD-EMERGENCYR-ORCAR",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-04",
+    "catalogue_id": "SVC-ELD-HOMENURSIN-DICAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-04",
+    "catalogue_id": "SVC-ELD-PARENTHEAL-EMOHA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-04",
+    "catalogue_id": "SVC-ELD-PHYSIOTHER-VAYAA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-05",
+    "catalogue_id": "SVC-ELD-EMERGENCYR-ORCAR",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-05",
+    "catalogue_id": "SVC-ELD-HOMENURSIN-DICAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-05",
+    "catalogue_id": "SVC-ELD-PARENTHEAL-EMOHA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-05",
+    "catalogue_id": "SVC-ELD-PHYSIOTHER-VAYAA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-06",
+    "catalogue_id": "SVC-ELD-EMERGENCYR-ORCAR",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-06",
+    "catalogue_id": "SVC-ELD-HOMENURSIN-DICAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-06",
+    "catalogue_id": "SVC-ELD-PARENTHEAL-EMOHA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-06",
+    "catalogue_id": "SVC-ELD-PHYSIOTHER-VAYAA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-07",
+    "catalogue_id": "SVC-ELD-EMERGENCYR-ORCAR",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-07",
+    "catalogue_id": "SVC-ELD-HOMENURSIN-DICAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-07",
+    "catalogue_id": "SVC-ELD-PARENTHEAL-EMOHA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-07",
+    "catalogue_id": "SVC-ELD-PHYSIOTHER-VAYAA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-08",
+    "catalogue_id": "SVC-ELD-EMERGENCYR-ORCAR",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-08",
+    "catalogue_id": "SVC-ELD-HOMENURSIN-DICAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-08",
+    "catalogue_id": "SVC-ELD-PARENTHEAL-EMOHA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-08",
+    "catalogue_id": "SVC-ELD-PHYSIOTHER-VAYAA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-01",
+    "catalogue_id": "SVC-GYM-ANNUALGYMM-RSTIN",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-01",
+    "catalogue_id": "SVC-GYM-BEASTMODE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-01",
+    "catalogue_id": "SVC-GYM-CULT",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-01",
+    "catalogue_id": "SVC-GYM-PREMIUMCHA-TPASS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-01",
+    "catalogue_id": "SVC-GYM-THEYARD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-01",
+    "catalogue_id": "SVC-SESSION-IRONYARD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-02",
+    "catalogue_id": "SVC-GYM-ANNUALGYMM-RSTIN",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-02",
+    "catalogue_id": "SVC-GYM-BEASTMODE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-02",
+    "catalogue_id": "SVC-GYM-CULT",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-02",
+    "catalogue_id": "SVC-GYM-PREMIUMCHA-TPASS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-02",
+    "catalogue_id": "SVC-GYM-THEYARD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-02",
+    "catalogue_id": "SVC-SESSION-IRONYARD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-03",
+    "catalogue_id": "SVC-GYM-ANNUALGYMM-RSTIN",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-03",
+    "catalogue_id": "SVC-GYM-BEASTMODE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-03",
+    "catalogue_id": "SVC-GYM-CULT",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-03",
+    "catalogue_id": "SVC-GYM-PREMIUMCHA-TPASS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-03",
+    "catalogue_id": "SVC-GYM-THEYARD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-03",
+    "catalogue_id": "SVC-SESSION-IRONYARD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-04",
+    "catalogue_id": "SVC-GYM-ANNUALGYMM-RSTIN",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-04",
+    "catalogue_id": "SVC-GYM-BEASTMODE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-04",
+    "catalogue_id": "SVC-GYM-CULT",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-04",
+    "catalogue_id": "SVC-GYM-PREMIUMCHA-TPASS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-04",
+    "catalogue_id": "SVC-GYM-THEYARD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-04",
+    "catalogue_id": "SVC-SESSION-IRONYARD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-05",
+    "catalogue_id": "SVC-GYM-ANNUALGYMM-RSTIN",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-05",
+    "catalogue_id": "SVC-GYM-BEASTMODE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-05",
+    "catalogue_id": "SVC-GYM-CULT",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-05",
+    "catalogue_id": "SVC-GYM-PREMIUMCHA-TPASS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-05",
+    "catalogue_id": "SVC-GYM-THEYARD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-05",
+    "catalogue_id": "SVC-SESSION-IRONYARD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-06",
+    "catalogue_id": "SVC-GYM-ANNUALGYMM-RSTIN",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-06",
+    "catalogue_id": "SVC-GYM-BEASTMODE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-06",
+    "catalogue_id": "SVC-GYM-CULT",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-06",
+    "catalogue_id": "SVC-GYM-PREMIUMCHA-TPASS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-06",
+    "catalogue_id": "SVC-GYM-THEYARD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-06",
+    "catalogue_id": "SVC-SESSION-IRONYARD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-07",
+    "catalogue_id": "SVC-GYM-ANNUALGYMM-RSTIN",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-07",
+    "catalogue_id": "SVC-GYM-BEASTMODE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-07",
+    "catalogue_id": "SVC-GYM-CULT",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-07",
+    "catalogue_id": "SVC-GYM-PREMIUMCHA-TPASS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-07",
+    "catalogue_id": "SVC-GYM-THEYARD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-07",
+    "catalogue_id": "SVC-SESSION-IRONYARD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-08",
+    "catalogue_id": "SVC-GYM-ANNUALGYMM-RSTIN",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-08",
+    "catalogue_id": "SVC-GYM-BEASTMODE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-08",
+    "catalogue_id": "SVC-GYM-CULT",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-08",
+    "catalogue_id": "SVC-GYM-PREMIUMCHA-TPASS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-08",
+    "catalogue_id": "SVC-GYM-THEYARD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-GYM-08",
+    "catalogue_id": "SVC-SESSION-IRONYARD",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-01",
+    "catalogue_id": "SVC-AHC-LAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-01",
+    "catalogue_id": "SVC-AHC-METRO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-01",
+    "catalogue_id": "SVC-AHC-REDCL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-01",
+    "catalogue_id": "SVC-AHC-SRL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-01",
+    "catalogue_id": "SVC-AHC-THYRO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-01",
+    "catalogue_id": "SVC-DIA-FULLBODYHE-HIANS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-01",
+    "catalogue_id": "SVC-DIA-HOMESAMPLE-EALTH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-01",
+    "catalogue_id": "SVC-DIA-IMAGINGSCA-HLABS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-01",
+    "catalogue_id": "SVC-DIA-TARGETEDPA-OCARE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-01",
+    "catalogue_id": "SVC-PANEL-BJH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-01",
+    "catalogue_id": "SVC-PRE-EXECUTIVEH-ALHRA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-01",
+    "catalogue_id": "SVC-PRE-MASTERHEAL-EALTH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-01",
+    "catalogue_id": "SVC-PRE-ONSITEHEAL-HIANS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-01",
+    "catalogue_id": "SVC-PRE-STATUTORYO-OCARE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-02",
+    "catalogue_id": "SVC-AHC-LAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-02",
+    "catalogue_id": "SVC-AHC-METRO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-02",
+    "catalogue_id": "SVC-AHC-REDCL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-02",
+    "catalogue_id": "SVC-AHC-SRL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-02",
+    "catalogue_id": "SVC-AHC-THYRO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-02",
+    "catalogue_id": "SVC-DIA-FULLBODYHE-HIANS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-02",
+    "catalogue_id": "SVC-DIA-HOMESAMPLE-EALTH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-02",
+    "catalogue_id": "SVC-DIA-IMAGINGSCA-HLABS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-02",
+    "catalogue_id": "SVC-DIA-TARGETEDPA-OCARE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-02",
+    "catalogue_id": "SVC-PANEL-BJH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-02",
+    "catalogue_id": "SVC-PRE-EXECUTIVEH-ALHRA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-02",
+    "catalogue_id": "SVC-PRE-MASTERHEAL-EALTH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-02",
+    "catalogue_id": "SVC-PRE-ONSITEHEAL-HIANS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-02",
+    "catalogue_id": "SVC-PRE-STATUTORYO-OCARE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-03",
+    "catalogue_id": "SVC-AHC-LAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-03",
+    "catalogue_id": "SVC-AHC-METRO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-03",
+    "catalogue_id": "SVC-AHC-REDCL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-03",
+    "catalogue_id": "SVC-AHC-SRL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-03",
+    "catalogue_id": "SVC-AHC-THYRO",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-03",
+    "catalogue_id": "SVC-DIA-FULLBODYHE-HIANS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-03",
+    "catalogue_id": "SVC-DIA-HOMESAMPLE-EALTH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-03",
+    "catalogue_id": "SVC-DIA-IMAGINGSCA-HLABS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-03",
+    "catalogue_id": "SVC-DIA-TARGETEDPA-OCARE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-03",
+    "catalogue_id": "SVC-PANEL-BJH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-03",
+    "catalogue_id": "SVC-PRE-EXECUTIVEH-ALHRA",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-03",
+    "catalogue_id": "SVC-PRE-MASTERHEAL-EALTH",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-03",
+    "catalogue_id": "SVC-PRE-ONSITEHEAL-HIANS",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-03",
+    "catalogue_id": "SVC-PRE-STATUTORYO-OCARE",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  },
+  {
+    "center_id": "SEED-C-LAB-04",
+    "catalogue_id": "SVC-AHC-LAL",
+    "price_override": null,
+    "available": true,
+    "created_at": "2026-08-12T08:55:02.97099+00:00"
+  }
+]

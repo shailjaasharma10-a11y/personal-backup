@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee touchpoints — taxonomy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A0A0A;
+  --ink-2:#3D3D3D;
+  --muted:#8B8B8B;
+  --faint:#B4B4B4;
+  --rule:#E6E6E4;
+  --page:#FFFFFF;
+  --row:rgba(255,255,255,.68);
+
+  --t-green:#E7EFE7;
+  --t-lav:#ECEAF6;
+  --t-blue:#E5EDF6;
+  --t-sand:#F4EEE1;
+  --t-rose:#F5EAEC;
+
+  --d-green:#2E4A33;
+  --d-lav:#39316E;
+  --d-blue:#1B3F63;
+  --d-sand:#5B4413;
+  --d-rose:#5F2733;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Instrument Sans',system-ui,sans-serif;
+  background:var(--page);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  scroll-snap-type:y mandatory;
+  overflow-y:scroll;
+  height:100vh;
+}
+.slide{
+  min-height:100vh;
+  scroll-snap-align:start;
+  display:flex;
+  flex-direction:column;
+  padding:5.5vh 5vw 0;
+  position:relative;
+}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--faint);
+  margin-bottom:1.6rem;
+}
+h1{
+  font-size:clamp(38px,5.4vw,80px);
+  font-weight:700;
+  letter-spacing:-.038em;
+  line-height:.98;
+  margin-bottom:2.6rem;
+}
+h1.tight{margin-bottom:1.1rem}
+.dek{
+  font-size:clamp(16px,1.35vw,21px);
+  color:var(--muted);
+  max-width:62ch;
+  line-height:1.5;
+  margin-bottom:2.6rem;
+  font-weight:400;
+}
+.body{flex:1;display:flex;flex-direction:column;justify-content:flex-start}
+.foot{
+  margin-top:auto;
+  border-top:1px solid var(--rule);
+  padding:1.5rem 0 3.5vh;
+  font-family:'JetBrains Mono',monospace;
+  font-size:12.5px;
+  color:var(--faint);
+  letter-spacing:.02em;
+}
+
+/* ---- tinted panels ---- */
+.panels{display:grid;gap:22px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+.panel{
+  border-radius:22px;
+  padding:26px 26px 28px;
+  background:var(--t-green);
+}
+.p-green{background:var(--t-green)} .p-green .p-t{color:var(--d-green)}
+.p-lav{background:var(--t-lav)}    .p-lav .p-t{color:var(--d-lav)}
+.p-blue{background:var(--t-blue)}  .p-blue .p-t{color:var(--d-blue)}
+.p-sand{background:var(--t-sand)}  .p-sand .p-t{color:var(--d-sand)}
+.p-rose{background:var(--t-rose)}  .p-rose .p-t{color:var(--d-rose)}
+.p-t{font-size:19px;font-weight:600;letter-spacing:-.018em;line-height:1.15}
+.p-k{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:.15em;text-transform:uppercase;
+  opacity:.55;margin-top:5px;margin-bottom:17px;
+}
+.rows{display:flex;flex-direction:column;gap:7px}
+.row{
+  background:var(--row);
+  border-radius:11px;
+  padding:13px 17px;
+}
+.row b{display:block;font-size:14.5px;font-weight:600;letter-spacing:-.008em}
+.row span{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:1.35}
+.row.lite{padding:10px 17px}
+.row.lite b{font-size:14px;font-weight:500}
+
+/* number rail on overview */
+.num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:.14em;
+  opacity:.5;margin-bottom:9px;
+}
+.stack{display:flex;flex-direction:column;gap:5px;margin-top:14px}
+.chip{
+  font-size:12.5px;line-height:1.3;
+  background:var(--row);border-radius:8px;padding:7px 11px;
+}
+
+/* pools */
+.poolhead{display:flex;align-items:baseline;gap:10px;margin-bottom:2px}
+.poolhead .n{font-family:'JetBrains Mono',monospace;font-size:12px;opacity:.5}
+.subhead{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);margin:15px 0 6px;
+}
+.subhead:first-child{margin-top:0}
+
+/* decision grid */
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.qcard{border-top:2px solid var(--ink);padding-top:18px}
+.qcard .qn{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--faint);margin-bottom:10px}
+.qcard h3{font-size:22px;font-weight:600;letter-spacing:-.022em;line-height:1.1;margin-bottom:9px}
+.qcard p{font-size:14px;color:var(--muted);line-height:1.5}
+.qcard .opts{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.opt{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.05em;background:#F2F2F0;border-radius:6px;padding:5px 9px;color:var(--ink-2)}
+
+/* scope slide */
+.scope{display:grid;grid-template-columns:1.15fr 1fr;gap:22px}
+.ship .row b{font-weight:600}
+.later{background:#F4F4F2}
+.later .p-t{color:var(--ink-2)}
+
+/* title */
+.title-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:6vh}
+.title-meta{
+  display:flex;gap:38px;margin-top:2.4rem;
+  font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);
+}
+.title-meta div span{display:block;color:var(--faint);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:5px}
+.layerbar{display:flex;gap:6px;margin-top:3rem;max-width:760px}
+.layerbar i{height:9px;border-radius:5px;flex:1;display:block}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .62s cubic-bezier(.22,.61,.36,1),transform .62s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.07s} .reveal.d2{transition-delay:.14s}
+.reveal.d3{transition-delay:.21s} .reveal.d4{transition-delay:.28s}
+
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media (max-width:1000px){
+  body{scroll-snap-type:none}
+  .slide{min-height:auto;padding:6vh 6vw 2vh}
+  .g3,.g5,.qgrid,.scope{grid-template-columns:1fr}
+  .g2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- 01 TITLE -->
+<section class="slide">
+  <div class="title-wrap">
+    <p class="eyebrow reveal">Employee life platform · information architecture</p>
+    <h1 class="tight reveal d1">Five layers,<br>one employee.</h1>
+    <p class="dek reveal d2">Every screen an employee touches belongs to exactly one of five layers. The layer decides who funds it, who configures it, and what it costs us to build.</p>
+    <div class="layerbar reveal d3">
+      <i style="background:var(--t-green)"></i>
+      <i style="background:var(--t-lav)"></i>
+      <i style="background:var(--t-blue)"></i>
+      <i style="background:var(--t-sand)"></i>
+      <i style="background:var(--t-rose)"></i>
+    </div>
+    <div class="title-meta reveal d4">
+      <div><span>Scope</span>Employee side</div>
+      <div><span>Pairs with</span>HR touchpoints · Supplier IA</div>
+      <div><span>Status</span>For review</div>
+    </div>
+  </div>
+  <div class="foot">Scroll to move through the deck</div>
+</section>
+
+<!-- 02 THE FIVE LAYERS -->
+<section class="slide">
+  <p class="eyebrow reveal">01 · Overview</p>
+  <h1 class="reveal d1">The five layers.</h1>
+  <div class="body">
+    <div class="panels g5">
+      <div class="panel p-green reveal d1">
+        <div class="num">L1</div>
+        <div class="p-t">Value mechanics</div>
+        <div class="p-k">The money</div>
+        <div class="stack">
+          <div class="chip">How entitlement is held</div>
+          <div class="chip">How it moves</div>
+          <div class="chip">When it expires</div>
+        </div>
+      </div>
+      <div class="panel p-lav reveal d2">
+        <div class="num">L2</div>
+        <div class="p-t">Benefit categories</div>
+        <div class="p-k">The catalogue</div>
+        <div class="stack">
+          <div class="chip">Pool 1 — employee flexi</div>
+          <div class="chip">Pool 2 — employer funded</div>
+          <div class="chip">Pool 3 — discount only</div>
+        </div>
+      </div>
+      <div class="panel p-blue reveal d3">
+        <div class="num">L3</div>
+        <div class="p-t">Protection</div>
+        <div class="p-k">Utilisation, not sale</div>
+        <div class="stack">
+          <div class="chip">Policy visibility</div>
+          <div class="chip">Dependants</div>
+          <div class="chip">Claims</div>
+        </div>
+      </div>
+      <div class="panel p-sand reveal d4">
+        <div class="num">L4</div>
+        <div class="p-t">Engagement</div>
+        <div class="p-k">Drives usage</div>
+        <div class="stack">
+          <div class="chip">Recognition</div>
+          <div class="chip">Challenges</div>
+          <div class="chip">Nudges</div>
+        </div>
+      </div>
+      <div class="panel p-rose reveal d4">
+        <div class="num">L5</div>
+        <div class="p-t">Service &amp; account</div>
+        <div class="p-k">Cross-cutting</div>
+        <div class="stack">
+          <div class="chip">Concierge</div>
+          <div class="chip">History</div>
+          <div class="chip">Support</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Only L2 is a catalogue — the other four are platform. Confusing them is how benefits apps get rebuilt in year two</div>
+</section>
+
+<!-- 03 LAYER 1 -->
+<section class="slide">
+  <p class="eyebrow reveal">02 · Layer 1 · Value mechanics</p>
+  <h1 class="reveal d1">Before a benefit exists,<br>the money has rules.</h1>
+  <div class="body">
+    <div class="panels g2">
+      <div class="panel p-green reveal d1">
+        <div class="p-t">Getting money in</div>
+        <div class="p-k">Employee acts · or HR acts</div>
+        <div class="rows">
+          <div class="row"><b>Flexi benefits declaration</b><span>Annual and mid-year election window, locked at payroll cutoff</span></div>
+          <div class="row"><b>Allocation &amp; top-up</b><span>HR pushes budget — no employee action needed</span></div>
+          <div class="row"><b>Benefit wallets</b><span>Closed-loop rupee balance, pooled or per category</span></div>
+        </div>
+      </div>
+      <div class="panel p-green reveal d2">
+        <div class="p-t">Getting money out</div>
+        <div class="p-k">Spend instruments · and their end</div>
+        <div class="rows">
+          <div class="row"><b>Vouchers</b><span>Fixed-value, single-merchant redemption</span></div>
+          <div class="row"><b>Coins</b><span>Earned, not funded — separate ledger from wallet</span></div>
+          <div class="row"><b>Expiry, rollover &amp; forfeiture</b><span>Per pool, not per platform. Unused flexi returns to taxable salary</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Coins and wallet look alike on screen and behave nothing alike in the ledger — keep them separate from day one</div>
+</section>
+
+<!-- 04 LAYER 2 OVERVIEW -->
+<section class="slide">
+  <p class="eyebrow reveal">03 · Layer 2 · Benefit categories</p>
+  <h1 class="reveal d1">Three pools.<br>Three different products.</h1>
+  <div class="body">
+    <div class="panels g3">
+      <div class="panel p-lav reveal d1">
+        <div class="poolhead"><span class="n">01</span><span class="p-t">Employee flexi</span></div>
+        <div class="p-k">Salary-structured</div>
+        <div class="rows">
+          <div class="row"><b>Employee declares</b><span>Chooses heads, submits proof</span></div>
+          <div class="row"><b>Tax-advantaged</b><span>Exempt against bills, old regime</span></div>
+          <div class="row"><b>Window-bound</b><span>Locks at payroll cutoff</span></div>
+        </div>
+      </div>
+      <div class="panel p-lav reveal d2">
+        <div class="poolhead"><span class="n">02</span><span class="p-t">Employer funded</span></div>
+        <div class="p-k">Company budget</div>
+        <div class="rows">
+          <div class="row"><b>HR allocates</b><span>Employee takes no action</span></div>
+          <div class="row"><b>Taxable or perquisite</b><span>Treatment set per category</span></div>
+          <div class="row"><b>Always on</b><span>No enrolment window</span></div>
+        </div>
+      </div>
+      <div class="panel p-lav reveal d3">
+        <div class="poolhead"><span class="n">03</span><span class="p-t">Discount only</span></div>
+        <div class="p-k">Zero funding</div>
+        <div class="rows">
+          <div class="row"><b>Employee pays</b><span>Own money, negotiated rate</span></div>
+          <div class="row"><b>No wallet debit</b><span>Offer or coupon, not a transaction</span></div>
+          <div class="row"><b>Cheapest depth</b><span>Makes the catalogue look full at launch</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">A category that cannot name its pool cannot be built — the pool decides the entry point, the ledger and the tax line</div>
+</section>
+
+<!-- 05 POOL 1 -->
+<section class="slide">
+  <p class="eyebrow reveal">03.1 · Pool 1 · Employee flexi</p>
+  <h1 class="reveal d1">What the employee<br>declares.</h1>
+  <div class="body">
+    <div class="panels g3">
+      <div class="panel p-lav reveal d1">
+        <div class="p-t">Health &amp; wellbeing</div>
+        <div class="p-k">Bajaj supply</div>
+        <div class="rows">
+          <div class="row lite"><b>OPD &amp; diagnostics</b></div>
+          <div class="row lite"><b>Preventive health checkup</b></div>
+          <div class="row lite"><b>Gym / health club membership</b></div>
+          <div class="row lite"><b>Wellness allowance</b></div>
+        </div>
+      </div>
+      <div class="panel p-lav reveal d2">
+        <div class="p-t">Growth &amp; work</div>
+        <div class="p-k">Partner supply</div>
+        <div class="rows">
+          <div class="row lite"><b>L&amp;D budget</b></div>
+          <div class="row lite"><b>Books, journals &amp; professional development</b></div>
+          <div class="row lite"><b>Gadgets &amp; WFH equipment</b></div>
+          <div class="row lite"><b>Uniform allowance</b></div>
+        </div>
+      </div>
+      <div class="panel p-lav reveal d3">
+        <div class="p-t">Life &amp; family</div>
+        <div class="p-k">Reimbursement heavy</div>
+        <div class="rows">
+          <div class="row lite"><b>LTA / travel allowance</b></div>
+          <div class="row lite"><b>Children education &amp; hostel allowance</b></div>
+          <div class="row lite"><b>Relocation allowance</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="panels g2" style="margin-top:22px">
+      <div class="panel later reveal d3">
+        <div class="p-t">Not supported</div>
+        <div class="p-k">Card rails — someone else's stack</div>
+        <div class="stack">
+          <div class="chip">Meal &amp; food coupons</div>
+          <div class="chip">Fuel &amp; vehicle</div>
+          <div class="chip">Broadband &amp; telephone</div>
+          <div class="chip">Driver salary</div>
+        </div>
+      </div>
+      <div class="panel p-sand reveal d4">
+        <div class="p-t">The risk in this pool</div>
+        <div class="p-k">Raise with the CEO</div>
+        <div class="rows">
+          <div class="row"><b>Flexi only pays off in the old tax regime</b><span>Under the new regime these heads are fully taxable and the employee takes the standard deduction instead. Pool 2 is the durable half of the model.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Eleven heads, one declaration window, one proof engine — the whole pool shares a single flow</div>
+</section>
+
+<!-- 06 POOL 2 -->
+<section class="slide">
+  <p class="eyebrow reveal">03.2 · Pool 2 · Employer funded</p>
+  <h1 class="reveal d1">What the company<br>allocates.</h1>
+  <div class="body">
+    <div class="panels g3">
+      <div class="panel p-lav reveal d1">
+        <div class="p-t">Health &amp; clinical</div>
+        <div class="p-k">Bajaj owns supply</div>
+        <div class="rows">
+          <div class="row lite"><b>Teleconsultation</b></div>
+          <div class="row lite"><b>Pharmacy &amp; medicine delivery</b></div>
+          <div class="row lite"><b>Annual health checkup</b></div>
+          <div class="row lite"><b>Dental &amp; vision</b></div>
+          <div class="row lite"><b>Chronic care &amp; physiotherapy</b></div>
+          <div class="row lite"><b>Nutrition &amp; dietetics</b></div>
+          <div class="row lite"><b>Mental health &amp; EAP</b></div>
+        </div>
+      </div>
+      <div class="panel p-lav reveal d2">
+        <div class="p-t">Family &amp; life stage</div>
+        <div class="p-k">Retention lever</div>
+        <div class="rows">
+          <div class="row lite"><b>Parental health coverage</b></div>
+          <div class="row lite"><b>Elder care</b></div>
+          <div class="row lite"><b>Childcare &amp; creche</b></div>
+          <div class="row lite"><b>Fertility &amp; family planning</b></div>
+          <div class="row lite"><b>Maternity &amp; postnatal support</b></div>
+        </div>
+      </div>
+      <div class="panel p-lav reveal d3">
+        <div class="p-t">Experience, money, lifestyle</div>
+        <div class="p-k">Aggregator supply</div>
+        <div class="rows">
+          <div class="row lite"><b>Experiences &amp; offsites</b><span>Day events · offsites · workations</span></div>
+          <div class="row lite"><b>Sabbatical &amp; volunteering support</b></div>
+          <div class="row lite"><b>Financial wellness &amp; advisory</b></div>
+          <div class="row lite"><b>Legal &amp; tax advisory</b></div>
+          <div class="row lite"><b>Commute &amp; transport</b></div>
+          <div class="row lite"><b>Home office setup</b></div>
+          <div class="row lite"><b>Pet care</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Events, offsites, workations and retreats merged into one category — one budget line, one supplier pool, three sub-types</div>
+</section>
+
+<!-- 07 POOL 3 + PROTECTION -->
+<section class="slide">
+  <p class="eyebrow reveal">03.3 · Pool 3 &amp; Layer 3</p>
+  <h1 class="reveal d1">Free depth,<br>and the missing layer.</h1>
+  <div class="body">
+    <div class="panels g2">
+      <div class="panel p-lav reveal d1">
+        <div class="p-t">Pool 3 — discount only</div>
+        <div class="p-k">No funding, no debit</div>
+        <div class="rows">
+          <div class="row lite"><b>Retail &amp; shopping</b></div>
+          <div class="row lite"><b>Dining</b></div>
+          <div class="row lite"><b>Travel &amp; stays</b></div>
+          <div class="row lite"><b>Wellness &amp; fitness brands</b></div>
+          <div class="row lite"><b>Electronics &amp; gadgets</b></div>
+          <div class="row lite"><b>Education &amp; courses</b></div>
+        </div>
+      </div>
+      <div class="panel p-blue reveal d2">
+        <div class="p-t">Layer 3 — protection</div>
+        <div class="p-k">Utilisation, not sale · IRDAI</div>
+        <div class="rows">
+          <div class="row lite"><b>Group health — policy view &amp; e-card</b></div>
+          <div class="row lite"><b>Group term life</b></div>
+          <div class="row lite"><b>Group personal accident</b></div>
+          <div class="row lite"><b>Super top-up / voluntary enhancement</b></div>
+          <div class="row lite"><b>Dependant enrolment &amp; endorsement</b></div>
+          <div class="row lite"><b>Claim initiation &amp; status</b></div>
+          <div class="row lite"><b>Network hospital locator</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Without the protection layer the app reads as a perks app — and HR keeps a second vendor</div>
+</section>
+
+<!-- 08 LAYER 4 + 5 -->
+<section class="slide">
+  <p class="eyebrow reveal">04 · Layers 4 &amp; 5</p>
+  <h1 class="reveal d1">What makes people use it.<br>What makes it work.</h1>
+  <div class="body">
+    <div class="panels g2">
+      <div class="panel p-sand reveal d1">
+        <div class="p-t">Layer 4 — engagement</div>
+        <div class="p-k">Not benefits · not wallet funded</div>
+        <div class="rows">
+          <div class="row"><b>Rewards &amp; recognition</b><span>Separate concept from benefit wallets — different funding, expiry and tax</span></div>
+          <div class="row lite"><b>Leaderboards &amp; challenges</b></div>
+          <div class="row lite"><b>Notifications &amp; nudges</b></div>
+          <div class="row lite"><b>Milestone &amp; anniversary gifting</b></div>
+          <div class="row lite"><b>Communities &amp; hobby clubs</b></div>
+        </div>
+      </div>
+      <div class="panel p-rose reveal d2">
+        <div class="p-t">Layer 5 — service &amp; account</div>
+        <div class="p-k">Spans every category above</div>
+        <div class="rows">
+          <div class="row"><b>Concierge &amp; friction services</b><span>A service layer, not a benefit — employees never allocate rupees to it</span></div>
+          <div class="row lite"><b>Booking history &amp; utilisation view</b></div>
+          <div class="row lite"><b>Support &amp; escalation</b></div>
+          <div class="row lite"><b>Dependant &amp; profile management</b></div>
+          <div class="row lite"><b>Reimbursement fallback</b></div>
+          <div class="row lite"><b>Tax proof &amp; bill submission</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">If concierge later sells to senior cohorts it becomes a tier, not a category</div>
+</section>
+
+<!-- 09 FOUR QUESTIONS -->
+<section class="slide">
+  <p class="eyebrow reveal">05 · Build gate</p>
+  <h1 class="reveal d1">Four answers per category.<br>No answer, no build.</h1>
+  <div class="body">
+    <div class="qgrid">
+      <div class="qcard reveal d1">
+        <div class="qn">01</div>
+        <h3>Who can use it</h3>
+        <p>Dependant scope is a data model decision, not a catalogue one. It is the most common reason platforms get re-architected.</p>
+        <div class="opts"><span class="opt">self</span><span class="opt">spouse</span><span class="opt">children</span><span class="opt">parents</span></div>
+      </div>
+      <div class="qcard reveal d2">
+        <div class="qn">02</div>
+        <h3>Who funds it</h3>
+        <p>The pool decides whether there is a declaration moment or an allocation moment — two different entry points in the app.</p>
+        <div class="opts"><span class="opt">pool 1</span><span class="opt">pool 2</span><span class="opt">pool 3</span></div>
+      </div>
+      <div class="qcard reveal d3">
+        <div class="qn">03</div>
+        <h3>How it is taxed</h3>
+        <p>Determines whether we need a proof engine, a perquisite line in payroll, or nothing at all.</p>
+        <div class="opts"><span class="opt">exempt with proof</span><span class="opt">perquisite</span><span class="opt">out of scope</span></div>
+      </div>
+      <div class="qcard reveal d4">
+        <div class="qn">04</div>
+        <h3>Who supplies it</h3>
+        <p>Sets margin, fulfilment SLA and how much of the experience we control end to end.</p>
+        <div class="opts"><span class="opt">Bajaj owned</span><span class="opt">direct supplier</span><span class="opt">aggregator</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">These four are the gate between a category on a list and a category in the catalogue</div>
+</section>
+
+<!-- 10 SCOPE -->
+<section class="slide">
+  <p class="eyebrow reveal">06 · Recommendation</p>
+  <h1 class="reveal d1">Ship five.<br>Document the rest.</h1>
+  <p class="dek reveal d1">Adding everything at once buys breadth we cannot fulfil. These five are either already supplied by Bajaj or cost almost nothing to stand up.</p>
+  <div class="body">
+    <div class="scope">
+      <div class="panel p-green ship reveal d2">
+        <div class="p-t">Into v1</div>
+        <div class="p-k">Supply already exists</div>
+        <div class="rows">
+          <div class="row"><b>Preventive health checkup</b><span>Owned clinical network</span></div>
+          <div class="row"><b>Pharmacy &amp; medicine delivery</b><span>Owned clinical network</span></div>
+          <div class="row"><b>Teleconsultation</b><span>Owned clinical network</span></div>
+          <div class="row"><b>Parental health coverage</b><span>Strongest retention signal in the benchmark</span></div>
+          <div class="row"><b>Pool 3 discount tier</b><span>Near-zero cost, triples perceived catalogue depth</span></div>
+        </div>
+      </div>
+      <div class="panel later reveal d3">
+        <div class="p-t">Documented phase 2</div>
+        <div class="p-k">Mapped, not built</div>
+        <div class="stack">
+          <div class="chip">Dental &amp; vision</div>
+          <div class="chip">Chronic care &amp; physiotherapy</div>
+          <div class="chip">Nutrition &amp; dietetics</div>
+          <div class="chip">Elder care</div>
+          <div class="chip">Childcare &amp; creche</div>
+          <div class="chip">Fertility &amp; family planning</div>
+          <div class="chip">Maternity &amp; postnatal support</div>
+          <div class="chip">Financial, legal &amp; tax advisory</div>
+          <div class="chip">Commute, home office, pet care</div>
+          <div class="chip">Sabbatical &amp; volunteering</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Showing the full map with a phased call reads as scoped — showing a short list reads as under-scoped</div>
+</section>
+
+<script>
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

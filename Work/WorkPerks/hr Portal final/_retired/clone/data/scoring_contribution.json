@@ -1,0 +1,83 @@
+[
+  {
+    "signal": "rating",
+    "label": "Rating above baseline",
+    "weight": 12,
+    "mode": "per_star",
+    "prospects_hit": 2148,
+    "avg_points": 20.7,
+    "total_points": 44393
+  },
+  {
+    "signal": "phone",
+    "label": "Has a phone number",
+    "weight": 22,
+    "mode": "flag",
+    "prospects_hit": 2004,
+    "avg_points": 22,
+    "total_points": 44088
+  },
+  {
+    "signal": "benefit_tagged",
+    "label": "Tagged to a benefit",
+    "weight": 10,
+    "mode": "flag",
+    "prospects_hit": 2266,
+    "avg_points": 10,
+    "total_points": 22660
+  },
+  {
+    "signal": "operational",
+    "label": "Currently operational",
+    "weight": 10,
+    "mode": "flag",
+    "prospects_hit": 2266,
+    "avg_points": 10,
+    "total_points": 22660
+  },
+  {
+    "signal": "open_days",
+    "label": "Opening hours known",
+    "weight": 8,
+    "mode": "flag",
+    "prospects_hit": 2090,
+    "avg_points": 8,
+    "total_points": 16720
+  },
+  {
+    "signal": "website",
+    "label": "Has a website",
+    "weight": 10,
+    "mode": "flag",
+    "prospects_hit": 1532,
+    "avg_points": 10,
+    "total_points": 15320
+  },
+  {
+    "signal": "geo",
+    "label": "Has coordinates",
+    "weight": 5,
+    "mode": "flag",
+    "prospects_hit": 2266,
+    "avg_points": 5,
+    "total_points": 11330
+  },
+  {
+    "signal": "rating_count",
+    "label": "Review volume",
+    "weight": 1,
+    "mode": "per_unit",
+    "prospects_hit": 2116,
+    "avg_points": 3.9,
+    "total_points": 8327
+  },
+  {
+    "signal": "not_operational",
+    "label": "Closed or suspended",
+    "weight": -40,
+    "mode": "penalty",
+    "prospects_hit": 0,
+    "avg_points": null,
+    "total_points": null
+  }
+]

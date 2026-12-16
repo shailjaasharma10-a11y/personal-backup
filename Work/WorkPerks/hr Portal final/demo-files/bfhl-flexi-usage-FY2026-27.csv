@@ -1,0 +1,583 @@
+txn_date,employee_email,category,route,merchant,amount
+2026-04-01,rahul.shetty@bfhl.in,Studios & group classes,card,Dance studio — monthly,1000
+2026-04-01,keerthi.chauhan@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,250
+2026-04-01,kavya.subramanian@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,1700
+2026-04-01,pooja.reddy@bfhl.in,Books & periodicals,card,Crossword — books,400
+2026-04-01,meera.khanna@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,650
+2026-04-02,rahul.shetty@bfhl.in,Books & periodicals,card,Crossword — books,450
+2026-04-02,prakash.sharma@bfhl.in,Personal & family travel,app,Cleartrip — flights,5300
+2026-04-02,ramya.subramanian@bfhl.in,Books & periodicals,card,Crossword — books,350
+2026-04-02,shalini.khanna@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,450
+2026-04-02,rishi.nair@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,5600
+2026-04-03,zoya.subramanian@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,5650
+2026-04-03,rahul.chauhan@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,1300
+2026-04-04,naveen.deshmukh@bfhl.in,Coworking & flexible desks,app,WeWork — day passes,900
+2026-04-05,suhani.khanna@bfhl.in,Personal & family travel,card,IRCTC — rail,1300
+2026-04-05,naina.khanna@bfhl.in,Mobile handset,app,Samsung Shop — Galaxy S24,19300
+2026-04-05,sunil.bhat@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,350
+2026-04-05,shreya.shetty@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,3050
+2026-04-05,suhani.patel@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,2250
+2026-04-06,abhishek.nair@bfhl.in,Mobile handset,app,Apple Store — iPhone 15,16650
+2026-04-06,ashwin.subramanian@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,3800
+2026-04-06,ishaan.shah@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,4100
+2026-04-06,sonal.desai@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,2150
+2026-04-06,naveen.khanna@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,9800
+2026-04-06,meera.khanna@bfhl.in,Mobile handset,app,Samsung Shop — Galaxy S24,23200
+2026-04-06,ravi.sharma@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,350
+2026-04-06,sarita.prakash@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,550
+2026-04-07,gauri.chauhan@bfhl.in,Coworking & flexible desks,app,WeWork — day passes,1350
+2026-04-07,rashmi.joshi@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1300
+2026-04-07,prakash.thakur@bfhl.in,Books & periodicals,card,Crossword — books,500
+2026-04-07,ravi.sharma@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,400
+2026-04-08,ishaan.shah@bfhl.in,Personal & family travel,card,IRCTC — rail,1050
+2026-04-08,suhani.bhat@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,200
+2026-04-08,kavya.subramanian@bfhl.in,Books & periodicals,app,Amazon — books,450
+2026-04-08,trupti.kapoor@bfhl.in,Studios & group classes,card,Dance studio — monthly,2900
+2026-04-08,rakesh.nair@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,1550
+2026-04-08,uday.nayak@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,2700
+2026-04-08,uday.nayak@bfhl.in,Personal & family travel,card,IRCTC — rail,2750
+2026-04-09,rohan.mishra@bfhl.in,Personal & family travel,app,Goibibo — hotel,2400
+2026-04-09,rishi.agarwal@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,3650
+2026-04-09,mohit.bhat@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1850
+2026-04-09,vidya.nair@bfhl.in,Studios & group classes,card,Dance studio — monthly,1350
+2026-04-09,ravi.sharma@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,6850
+2026-04-10,ramya.bhatia@bfhl.in,Gym & fitness memberships,app,cult.fit — monthly,2050
+2026-04-10,trupti.kapoor@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,10650
+2026-04-10,rashmi.joshi@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,200
+2026-04-10,prakash.thakur@bfhl.in,Gym & fitness memberships,app,cult.fit — monthly,2300
+2026-04-10,maitri.agarwal@bfhl.in,Mobile handset,app,Apple Store — iPhone 15,23950
+2026-04-11,abhishek.nair@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,400
+2026-04-11,sonal.desai@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,350
+2026-04-11,naveen.khanna@bfhl.in,Mobile handset,app,OnePlus — OnePlus 12,23950
+2026-04-11,ashwin.singh@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,3700
+2026-04-11,vidya.nair@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,400
+2026-04-11,siddharth.verma@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,300
+2026-04-11,shreya.shetty@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,7100
+2026-04-12,ramya.bhatia@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,300
+2026-04-12,kavya.sharma@bfhl.in,Studios & group classes,app,Pilates — 5 sessions,2400
+2026-04-12,maitri.agarwal@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,5650
+2026-04-12,uday.nayak@bfhl.in,Personal & family travel,app,Cleartrip — flights,8700
+2026-04-12,vikram.verma@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,550
+2026-04-13,prakash.rao@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,3550
+2026-04-13,keerthi.chauhan@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1350
+2026-04-13,rakesh.nair@bfhl.in,Gym & fitness memberships,app,cult.fit — monthly,1600
+2026-04-13,meera.khanna@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,2550
+2026-04-13,ravi.nayak@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,300
+2026-04-13,nisha.shah@bfhl.in,Personal & family travel,card,IRCTC — rail,750
+2026-04-13,sanjana.chandra@bfhl.in,Personal & family travel,app,Cleartrip — flights,2900
+2026-04-14,rahul.shetty@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,4000
+2026-04-14,nikhil.malhotra@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,3850
+2026-04-14,mohit.bhat@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,400
+2026-04-14,sunil.bhat@bfhl.in,Mobile handset,app,Samsung Shop — Galaxy S24,16800
+2026-04-14,rashmi.joshi@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,3100
+2026-04-14,shreya.verma@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,300
+2026-04-15,rahul.shetty@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,300
+2026-04-15,prakash.rao@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,1450
+2026-04-15,gauri.chauhan@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,600
+2026-04-15,shalini.khanna@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,450
+2026-04-15,priya.verma@bfhl.in,Personal & family travel,card,IRCTC — rail,800
+2026-04-15,suhani.patel@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,2250
+2026-04-16,rahul.shetty@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,250
+2026-04-16,mohit.bhat@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,2000
+2026-04-16,arnav.shetty@bfhl.in,Studios & group classes,app,Pilates — 5 sessions,1550
+2026-04-16,prakash.singh@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,350
+2026-04-16,shreya.shetty@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,2700
+2026-04-17,suhani.khanna@bfhl.in,Mobile handset,app,OnePlus — OnePlus 12,17950
+2026-04-17,sonal.desai@bfhl.in,Books & periodicals,card,Crossword — books,600
+2026-04-17,naina.desai@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,3850
+2026-04-18,kavya.sharma@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,2500
+2026-04-18,pooja.reddy@bfhl.in,Coworking & flexible desks,app,WeWork — day passes,800
+2026-04-18,uday.nayak@bfhl.in,Personal & family travel,card,IRCTC — rail,3000
+2026-04-19,ashwin.subramanian@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1200
+2026-04-19,nisha.bhatia@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,250
+2026-04-19,priya.verma@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1300
+2026-04-19,priya.verma@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,250
+2026-04-19,vishal.menon@bfhl.in,Coworking & flexible desks,app,WeWork — day passes,1350
+2026-04-20,arnav.shetty@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,3450
+2026-04-20,keerthi.dhawan@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,3500
+2026-04-21,kiran.joshi@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,3800
+2026-04-21,naveen.khanna@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,450
+2026-04-21,suhani.bhat@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,3350
+2026-04-22,ramya.subramanian@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,3950
+2026-04-22,arnav.shetty@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,250
+2026-04-22,nikhil.nair@bfhl.in,Mobile handset,app,OnePlus — OnePlus 12,13000
+2026-04-23,meera.khanna@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,400
+2026-04-23,rashmi.joshi@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,4100
+2026-04-23,ravi.nayak@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,4200
+2026-04-23,uday.nayak@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,3600
+2026-04-23,radhika.agarwal@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,400
+2026-04-23,priya.verma@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,1450
+2026-04-24,naveen.deshmukh@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,250
+2026-04-24,keerthi.dhawan@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,200
+2026-04-24,nikhil.nair@bfhl.in,Books & periodicals,card,Crossword — books,400
+2026-04-24,tarun.nayak@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,300
+2026-04-24,sanjana.chandra@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1450
+2026-04-25,naveen.deshmukh@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,1350
+2026-04-25,tarun.malhotra@bfhl.in,Personal & family travel,app,Goibibo — hotel,2200
+2026-04-25,gauri.jain@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1150
+2026-04-25,priya.verma@bfhl.in,Personal & family travel,app,Goibibo — hotel,2450
+2026-04-26,naveen.deshmukh@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,300
+2026-04-26,sonal.desai@bfhl.in,Coworking & flexible desks,app,WeWork — day passes,1250
+2026-04-26,karthik.sethi@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,400
+2026-04-26,rashmi.joshi@bfhl.in,Studios & group classes,app,Pilates — 5 sessions,1200
+2026-04-26,shreya.shetty@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,2550
+2026-04-26,radhika.agarwal@bfhl.in,Studios & group classes,app,Pilates — 5 sessions,3950
+2026-04-26,amisha.bhatia@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,250
+2026-04-27,vinay.subramanian@bfhl.in,Personal & family travel,app,Goibibo — hotel,3050
+2026-04-27,meera.khanna@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,400
+2026-04-27,vidya.nair@bfhl.in,Personal & family travel,app,Goibibo — hotel,2850
+2026-04-28,abhishek.nair@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1050
+2026-04-28,ananya.sethi@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,1400
+2026-04-28,ramya.subramanian@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,300
+2026-04-28,pooja.reddy@bfhl.in,Personal & family travel,app,Goibibo — hotel,2900
+2026-04-28,sanjana.chandra@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,250
+2026-04-29,ananya.sethi@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,3600
+2026-04-29,ananya.sethi@bfhl.in,Personal & family travel,app,Cleartrip — flights,3350
+2026-04-29,sonal.desai@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,400
+2026-04-29,sonal.desai@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,350
+2026-04-29,naveen.khanna@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,450
+2026-04-29,radhika.agarwal@bfhl.in,Books & periodicals,card,Crossword — books,750
+2026-04-29,ishita.deshmukh@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,5350
+2026-04-30,rahul.shetty@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,250
+2026-04-30,vishal.menon@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,2550
+2026-05-01,sonal.desai@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,600
+2026-05-01,ramya.subramanian@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,250
+2026-05-01,meera.khanna@bfhl.in,Personal & family travel,app,Goibibo — hotel,6000
+2026-05-01,uday.nayak@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,550
+2026-05-01,rishi.nair@bfhl.in,Personal & family travel,app,Goibibo — hotel,2800
+2026-05-02,rahul.shetty@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,3550
+2026-05-02,suhani.khanna@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,5050
+2026-05-02,sonal.desai@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,400
+2026-05-02,suhani.bhat@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,1100
+2026-05-02,kavya.sharma@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,5200
+2026-05-02,nisha.bhatia@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,350
+2026-05-02,shreya.shetty@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,2150
+2026-05-02,shreya.shetty@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,2450
+2026-05-03,arjun.agarwal@bfhl.in,Coworking & flexible desks,app,WeWork — day passes,850
+2026-05-04,ashwin.subramanian@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,450
+2026-05-04,mohit.bhat@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,4600
+2026-05-04,ashwin.singh@bfhl.in,Books & periodicals,card,Crossword — books,500
+2026-05-04,sonal.iyer@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,3850
+2026-05-04,tarun.malhotra@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1200
+2026-05-04,vikram.verma@bfhl.in,Personal & family travel,card,IRCTC — rail,1500
+2026-05-05,prakash.sharma@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,6750
+2026-05-05,kavya.sharma@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,2050
+2026-05-05,shreya.verma@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,250
+2026-05-06,nisha.bhatia@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,1050
+2026-05-06,tarun.nayak@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,4800
+2026-05-06,amisha.bhatia@bfhl.in,Studios & group classes,card,Dance studio — monthly,1350
+2026-05-07,ashwin.subramanian@bfhl.in,Mobile handset,card,Croma — Pixel 8a,14850
+2026-05-07,naveen.khanna@bfhl.in,Books & periodicals,app,Amazon — books,650
+2026-05-07,rashmi.joshi@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,2650
+2026-05-07,rahul.chauhan@bfhl.in,Personal & family travel,app,Cleartrip — flights,2900
+2026-05-07,tarun.nayak@bfhl.in,Books & periodicals,app,Amazon — books,500
+2026-05-08,naveen.deshmukh@bfhl.in,Mobile handset,app,Apple Store — iPhone 15,18050
+2026-05-08,sonal.desai@bfhl.in,Studios & group classes,app,Pilates — 5 sessions,2450
+2026-05-08,kavya.subramanian@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,300
+2026-05-08,kavya.sharma@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,300
+2026-05-08,sudhir.verma@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,1050
+2026-05-09,suhani.bhat@bfhl.in,Coworking & flexible desks,app,WeWork — day passes,750
+2026-05-09,naina.khanna@bfhl.in,Personal & family travel,app,Goibibo — hotel,2950
+2026-05-09,pooja.reddy@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,250
+2026-05-09,radhika.kaur@bfhl.in,Mobile handset,card,Croma — Pixel 8a,14700
+2026-05-09,prakash.thakur@bfhl.in,Mobile handset,card,Croma — Pixel 8a,18650
+2026-05-09,shreya.shetty@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,7100
+2026-05-10,sagar.chauhan@bfhl.in,Personal & family travel,app,Goibibo — hotel,2900
+2026-05-10,vinay.subramanian@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,400
+2026-05-10,tarun.malhotra@bfhl.in,Personal & family travel,card,IRCTC — rail,900
+2026-05-10,vidya.nair@bfhl.in,Coworking & flexible desks,app,WeWork — day passes,1000
+2026-05-10,prakash.singh@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,300
+2026-05-10,rahul.chauhan@bfhl.in,Books & periodicals,card,Crossword — books,350
+2026-05-11,naveen.deshmukh@bfhl.in,Coworking & flexible desks,app,WeWork — day passes,850
+2026-05-11,ramya.bhatia@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1650
+2026-05-11,sonal.iyer@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,250
+2026-05-12,suhani.bhat@bfhl.in,Mobile handset,app,Apple Store — iPhone 15,15800
+2026-05-12,suhani.bhat@bfhl.in,Studios & group classes,app,Pilates — 5 sessions,1450
+2026-05-12,karthik.sethi@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,300
+2026-05-12,divya.kapoor@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,1350
+2026-05-12,shalini.khanna@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,7500
+2026-05-13,keerthi.chauhan@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,250
+2026-05-13,sonal.desai@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,6650
+2026-05-14,abhishek.nair@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,250
+2026-05-14,ashwin.singh@bfhl.in,Personal & family travel,app,Cleartrip — flights,3500
+2026-05-14,ashwin.deshmukh@bfhl.in,Gym & fitness memberships,app,cult.fit — monthly,1950
+2026-05-15,arnav.shetty@bfhl.in,Personal & family travel,card,IRCTC — rail,950
+2026-05-15,ashwin.singh@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,200
+2026-05-15,vidya.nair@bfhl.in,Gym & fitness memberships,app,cult.fit — monthly,1950
+2026-05-16,suhani.khanna@bfhl.in,Personal & family travel,app,Cleartrip — flights,3950
+2026-05-16,prakash.sharma@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,450
+2026-05-16,gauri.chauhan@bfhl.in,Studios & group classes,card,Dance studio — monthly,1750
+2026-05-16,tarun.nayak@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,1650
+2026-05-16,priya.verma@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,250
+2026-05-16,sanjana.chandra@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,350
+2026-05-17,rohan.mishra@bfhl.in,Studios & group classes,card,Dance studio — monthly,1050
+2026-05-17,suhani.bhat@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,1300
+2026-05-17,arnav.shetty@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,3850
+2026-05-18,arnav.shetty@bfhl.in,Studios & group classes,card,Dance studio — monthly,950
+2026-05-18,shreya.shetty@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1950
+2026-05-19,sahil.kapoor@bfhl.in,Mobile handset,app,Samsung Shop — Galaxy S24,15050
+2026-05-19,ashwin.subramanian@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,300
+2026-05-19,kavya.subramanian@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,5300
+2026-05-19,rahul.chauhan@bfhl.in,Mobile handset,app,Apple Store — iPhone 15,17800
+2026-05-19,vikram.verma@bfhl.in,Personal & family travel,card,IRCTC — rail,1750
+2026-05-20,prakash.rao@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,200
+2026-05-20,kavya.sharma@bfhl.in,Personal & family travel,app,Cleartrip — flights,5100
+2026-05-20,rashmi.joshi@bfhl.in,Gym & fitness memberships,app,cult.fit — monthly,1500
+2026-05-20,nisha.shah@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1050
+2026-05-21,akshay.desai@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,250
+2026-05-21,prakash.singh@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1100
+2026-05-21,rahul.chauhan@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,3400
+2026-05-21,shreya.shetty@bfhl.in,Mobile handset,app,Apple Store — iPhone 15,29700
+2026-05-21,shreya.verma@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1750
+2026-05-21,suhani.patel@bfhl.in,Books & periodicals,app,Amazon — books,650
+2026-05-22,naveen.dhawan@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,3250
+2026-05-22,prakash.sharma@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,7050
+2026-05-22,arnav.shetty@bfhl.in,Studios & group classes,app,Pilates — 5 sessions,1250
+2026-05-22,ravi.sharma@bfhl.in,Mobile handset,app,OnePlus — OnePlus 12,19850
+2026-05-22,ishita.deshmukh@bfhl.in,Mobile handset,card,Croma — Pixel 8a,19400
+2026-05-23,zoya.subramanian@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,5150
+2026-05-23,shalini.khanna@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,350
+2026-05-23,vishal.menon@bfhl.in,Studios & group classes,app,Pilates — 5 sessions,2750
+2026-05-24,rohan.mishra@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,1150
+2026-05-24,ananya.sethi@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,350
+2026-05-24,ashwin.deshmukh@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1050
+2026-05-24,amisha.bhatia@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,350
+2026-05-25,rohan.mishra@bfhl.in,Personal & family travel,card,IRCTC — rail,900
+2026-05-25,ananya.sethi@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,250
+2026-05-25,kavya.sharma@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,2550
+2026-05-25,arjun.agarwal@bfhl.in,Personal & family travel,app,Goibibo — hotel,2500
+2026-05-25,sunil.bhat@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1050
+2026-05-25,priya.verma@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,300
+2026-05-26,maitri.agarwal@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,4400
+2026-05-26,uday.nayak@bfhl.in,Mobile handset,app,Apple Store — iPhone 15,30200
+2026-05-27,kiran.joshi@bfhl.in,Books & periodicals,app,Amazon — books,300
+2026-05-27,suhani.khanna@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,300
+2026-05-27,sagar.patel@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,2050
+2026-05-27,shreya.verma@bfhl.in,Mobile handset,app,Samsung Shop — Galaxy S24,18250
+2026-05-29,ashwin.subramanian@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,250
+2026-05-29,vinay.subramanian@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,4200
+2026-05-29,sudhir.verma@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,3750
+2026-05-29,nikhil.nair@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,250
+2026-05-29,rishi.nair@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1400
+2026-05-29,amisha.bhatia@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,350
+2026-05-31,keerthi.chauhan@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,4700
+2026-05-31,ravi.nayak@bfhl.in,Books & periodicals,card,Crossword — books,350
+2026-05-31,sarita.prakash@bfhl.in,Books & periodicals,app,Amazon — books,550
+2026-06-01,sonal.desai@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,6150
+2026-06-01,suhani.bhat@bfhl.in,Books & periodicals,app,Amazon — books,350
+2026-06-01,ramya.bhatia@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1200
+2026-06-01,kavya.sharma@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1650
+2026-06-01,uday.nayak@bfhl.in,Studios & group classes,app,Pilates — 5 sessions,3850
+2026-06-02,rahul.shetty@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,950
+2026-06-02,sonal.iyer@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,4700
+2026-06-02,rishi.nair@bfhl.in,Books & periodicals,app,Amazon — books,450
+2026-06-02,shreya.verma@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,400
+2026-06-03,naveen.deshmukh@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,400
+2026-06-03,ramya.bhatia@bfhl.in,Mobile handset,app,OnePlus — OnePlus 12,13600
+2026-06-03,meera.khanna@bfhl.in,Books & periodicals,card,Crossword — books,650
+2026-06-03,sunil.bhat@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1000
+2026-06-03,ashwin.singh@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,400
+2026-06-03,sonal.iyer@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,250
+2026-06-03,radhika.agarwal@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,600
+2026-06-03,priya.verma@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,1150
+2026-06-03,ishita.deshmukh@bfhl.in,Books & periodicals,app,Amazon — books,500
+2026-06-04,keerthi.chauhan@bfhl.in,Personal & family travel,app,Cleartrip — flights,4150
+2026-06-04,sonal.desai@bfhl.in,Gym & fitness memberships,app,cult.fit — monthly,2850
+2026-06-04,prakash.sharma@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,2450
+2026-06-04,nisha.bhatia@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,350
+2026-06-04,nisha.bhatia@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,200
+2026-06-04,shreya.verma@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,300
+2026-06-05,mohit.bhat@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,5250
+2026-06-05,ashwin.deshmukh@bfhl.in,Coworking & flexible desks,app,WeWork — day passes,900
+2026-06-05,vikram.bhatia@bfhl.in,Mobile handset,app,OnePlus — OnePlus 12,14900
+2026-06-05,naina.desai@bfhl.in,Mobile handset,app,Samsung Shop — Galaxy S24,15450
+2026-06-06,naina.khanna@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,400
+2026-06-06,kavya.sharma@bfhl.in,Personal & family travel,app,Goibibo — hotel,4550
+2026-06-06,ashwin.deshmukh@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,350
+2026-06-07,mohit.bhat@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,4300
+2026-06-07,karthik.sethi@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,300
+2026-06-07,sarita.prakash@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,500
+2026-06-08,zoya.subramanian@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,7000
+2026-06-08,naveen.khanna@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,750
+2026-06-08,shreya.verma@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,400
+2026-06-09,gauri.chauhan@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,350
+2026-06-09,ashwin.singh@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,250
+2026-06-10,sahil.kapoor@bfhl.in,Books & periodicals,app,Amazon — books,400
+2026-06-10,naveen.dhawan@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,1250
+2026-06-10,keerthi.chauhan@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,4600
+2026-06-10,vinay.subramanian@bfhl.in,Gym & fitness memberships,app,cult.fit — monthly,2300
+2026-06-10,shreya.verma@bfhl.in,Studios & group classes,card,Dance studio — monthly,1150
+2026-06-10,suhani.patel@bfhl.in,Coworking & flexible desks,app,WeWork — day passes,1800
+2026-06-11,prakash.sharma@bfhl.in,Studios & group classes,app,Pilates — 5 sessions,3100
+2026-06-11,meera.khanna@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,7850
+2026-06-12,karthik.sethi@bfhl.in,Coworking & flexible desks,app,WeWork — day passes,800
+2026-06-12,uday.nayak@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,3550
+2026-06-12,gauri.jain@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1550
+2026-06-13,suhani.bhat@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,200
+2026-06-13,rahul.chauhan@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1250
+2026-06-14,suhani.khanna@bfhl.in,Coworking & flexible desks,app,WeWork — day passes,1000
+2026-06-14,sahil.jain@bfhl.in,Mobile handset,app,Apple Store — iPhone 15,17500
+2026-06-14,rahul.chauhan@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1250
+2026-06-14,rahul.chauhan@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,200
+2026-06-15,ashwin.deshmukh@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,4350
+2026-06-15,shreya.joshi@bfhl.in,Mobile handset,card,Croma — Pixel 8a,13500
+2026-06-16,rahul.shetty@bfhl.in,Personal & family travel,app,Cleartrip — flights,2400
+2026-06-16,radhika.kaur@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,2800
+2026-06-16,maitri.agarwal@bfhl.in,Studios & group classes,card,Dance studio — monthly,1300
+2026-06-16,amisha.bhatia@bfhl.in,Gym & fitness memberships,app,cult.fit — monthly,2150
+2026-06-17,sagar.patel@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,2350
+2026-06-17,prakash.sharma@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,650
+2026-06-17,karthik.sethi@bfhl.in,Books & periodicals,card,Crossword — books,450
+2026-06-17,amisha.bhatia@bfhl.in,Mobile handset,card,Croma — Pixel 8a,15550
+2026-06-18,sonal.desai@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,6700
+2026-06-18,maitri.agarwal@bfhl.in,Personal & family travel,app,Goibibo — hotel,2700
+2026-06-18,rishi.nair@bfhl.in,Studios & group classes,app,Pilates — 5 sessions,2050
+2026-06-19,sahil.kapoor@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,4300
+2026-06-19,radhika.kaur@bfhl.in,Personal & family travel,card,IRCTC — rail,900
+2026-06-20,mohit.bhat@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,1900
+2026-06-20,priya.verma@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1150
+2026-06-21,sagar.chauhan@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,4150
+2026-06-21,ramya.bhatia@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,450
+2026-06-21,ramya.bhatia@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,4400
+2026-06-21,pooja.reddy@bfhl.in,Personal & family travel,app,Goibibo — hotel,2800
+2026-06-21,meera.khanna@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,450
+2026-06-21,tarun.nayak@bfhl.in,Mobile handset,app,OnePlus — OnePlus 12,16450
+2026-06-22,rashmi.joshi@bfhl.in,Studios & group classes,app,Pilates — 5 sessions,1350
+2026-06-22,ashwin.deshmukh@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,200
+2026-06-22,siddharth.verma@bfhl.in,Coworking & flexible desks,app,WeWork — day passes,1400
+2026-06-22,keerthi.dhawan@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,1300
+2026-06-23,abhishek.nair@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1050
+2026-06-23,suhani.khanna@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,4600
+2026-06-23,suhani.khanna@bfhl.in,Studios & group classes,app,Pilates — 5 sessions,2100
+2026-06-24,ramya.bhatia@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,300
+2026-06-24,ravi.nayak@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,200
+2026-06-25,kiran.joshi@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1600
+2026-06-25,sonal.desai@bfhl.in,Personal & family travel,app,Goibibo — hotel,4150
+2026-06-25,arjun.agarwal@bfhl.in,Studios & group classes,app,Pilates — 5 sessions,1750
+2026-06-25,meera.khanna@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,2450
+2026-06-25,ishita.deshmukh@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,300
+2026-06-26,suhani.khanna@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1800
+2026-06-26,meera.khanna@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,2950
+2026-06-27,rishi.agarwal@bfhl.in,Personal & family travel,app,Cleartrip — flights,3050
+2026-06-27,keerthi.chauhan@bfhl.in,Studios & group classes,card,Dance studio — monthly,1300
+2026-06-27,uday.nayak@bfhl.in,Books & periodicals,app,Amazon — books,550
+2026-06-27,prakash.singh@bfhl.in,Mobile handset,app,OnePlus — OnePlus 12,11600
+2026-06-27,vikram.verma@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,550
+2026-06-28,ravi.sharma@bfhl.in,Studios & group classes,app,Pilates — 5 sessions,2750
+2026-06-28,keerthi.dhawan@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,3300
+2026-06-28,vikram.verma@bfhl.in,Personal & family travel,app,Cleartrip — flights,5550
+2026-06-28,vishal.menon@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,2200
+2026-06-29,zoya.subramanian@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,2000
+2026-06-29,arnav.shetty@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,300
+2026-06-29,meera.khanna@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,650
+2026-06-29,rashmi.joshi@bfhl.in,Personal & family travel,app,Goibibo — hotel,2250
+2026-06-29,prakash.thakur@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,450
+2026-06-30,naveen.deshmukh@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,300
+2026-06-30,sonal.iyer@bfhl.in,Gym & fitness memberships,app,cult.fit — monthly,1700
+2026-06-30,prakash.thakur@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,400
+2026-06-30,nisha.bhatia@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,350
+2026-06-30,suhani.patel@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,2150
+2026-07-01,rohan.mishra@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,200
+2026-07-01,sahil.kapoor@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1450
+2026-07-01,kiran.joshi@bfhl.in,Personal & family travel,app,Cleartrip — flights,2750
+2026-07-01,keerthi.chauhan@bfhl.in,Gym & fitness memberships,app,cult.fit — monthly,2150
+2026-07-01,mohit.bhat@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1600
+2026-07-01,naina.desai@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,4200
+2026-07-01,amisha.bhatia@bfhl.in,Books & periodicals,card,Crossword — books,600
+2026-07-02,ananya.sethi@bfhl.in,Mobile handset,app,Apple Store — iPhone 15,18050
+2026-07-02,kiran.joshi@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,4950
+2026-07-02,zoya.subramanian@bfhl.in,Studios & group classes,card,Dance studio — monthly,1450
+2026-07-02,nisha.bhatia@bfhl.in,Personal & family travel,app,Goibibo — hotel,2250
+2026-07-02,vikram.verma@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,600
+2026-07-03,priya.verma@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1450
+2026-07-03,sarita.prakash@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,450
+2026-07-04,radhika.kaur@bfhl.in,Personal & family travel,app,Cleartrip — flights,2650
+2026-07-04,vikram.bhatia@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,1400
+2026-07-04,ravi.sharma@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,2200
+2026-07-05,kiran.joshi@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,250
+2026-07-05,naveen.deshmukh@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,1350
+2026-07-05,keerthi.chauhan@bfhl.in,Coworking & flexible desks,app,WeWork — day passes,1250
+2026-07-05,rahul.chauhan@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,350
+2026-07-05,sanjana.chandra@bfhl.in,Studios & group classes,card,Dance studio — monthly,800
+2026-07-06,mohit.bhat@bfhl.in,Mobile handset,app,Samsung Shop — Galaxy S24,18150
+2026-07-06,nisha.shah@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,1300
+2026-07-06,nisha.bhatia@bfhl.in,Mobile handset,app,Samsung Shop — Galaxy S24,14350
+2026-07-06,keerthi.dhawan@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,350
+2026-07-07,sarika.iyer@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,400
+2026-07-07,vikram.verma@bfhl.in,Mobile handset,app,Samsung Shop — Galaxy S24,23650
+2026-07-07,sarita.prakash@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,600
+2026-07-08,abhishek.nair@bfhl.in,Personal & family travel,app,Goibibo — hotel,2300
+2026-07-08,kiran.joshi@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1150
+2026-07-08,kiran.joshi@bfhl.in,Personal & family travel,app,Goibibo — hotel,2700
+2026-07-08,maitri.agarwal@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1650
+2026-07-08,shreya.shetty@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,500
+2026-07-08,shreya.verma@bfhl.in,Personal & family travel,card,IRCTC — rail,1150
+2026-07-09,kavya.subramanian@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,2000
+2026-07-09,rashmi.joshi@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,300
+2026-07-09,prakash.singh@bfhl.in,Books & periodicals,app,Amazon — books,400
+2026-07-10,gauri.jain@bfhl.in,Studios & group classes,card,Dance studio — monthly,1250
+2026-07-11,ananya.sethi@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,4150
+2026-07-11,kiran.joshi@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,3200
+2026-07-11,rashmi.joshi@bfhl.in,Personal & family travel,app,Goibibo — hotel,1900
+2026-07-11,nikhil.nair@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,4150
+2026-07-12,naveen.khanna@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,800
+2026-07-12,ramya.bhatia@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1700
+2026-07-12,trupti.kapoor@bfhl.in,Personal & family travel,app,Goibibo — hotel,6900
+2026-07-13,sonal.desai@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1700
+2026-07-13,ravi.nayak@bfhl.in,Studios & group classes,app,Pilates — 5 sessions,1400
+2026-07-13,sonal.iyer@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,3750
+2026-07-13,vidya.nair@bfhl.in,Mobile handset,card,Croma — Pixel 8a,15000
+2026-07-13,prakash.thakur@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,350
+2026-07-13,rishi.nair@bfhl.in,Books & periodicals,card,Crossword — books,450
+2026-07-13,priya.verma@bfhl.in,Books & periodicals,card,Crossword — books,400
+2026-07-13,shreya.verma@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1600
+2026-07-13,ishita.deshmukh@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,350
+2026-07-14,naveen.dhawan@bfhl.in,Personal & family travel,card,IRCTC — rail,950
+2026-07-14,suhani.bhat@bfhl.in,Studios & group classes,app,Pilates — 5 sessions,1300
+2026-07-14,naina.khanna@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,300
+2026-07-14,tarun.nayak@bfhl.in,Gym & fitness memberships,app,cult.fit — monthly,2250
+2026-07-14,tarun.nayak@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,300
+2026-07-14,suhani.patel@bfhl.in,Books & periodicals,app,Amazon — books,600
+2026-07-15,ananya.sethi@bfhl.in,Personal & family travel,app,Cleartrip — flights,3350
+2026-07-15,keerthi.chauhan@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,450
+2026-07-15,zoya.subramanian@bfhl.in,Personal & family travel,app,Cleartrip — flights,5650
+2026-07-15,prakash.sharma@bfhl.in,Personal & family travel,app,Goibibo — hotel,4400
+2026-07-15,ramya.subramanian@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,300
+2026-07-15,arnav.shetty@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1150
+2026-07-15,uday.nayak@bfhl.in,Books & periodicals,app,Amazon — books,650
+2026-07-15,gauri.jain@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,1450
+2026-07-16,ananya.sethi@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,3850
+2026-07-16,ramya.subramanian@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,1250
+2026-07-17,prakash.sharma@bfhl.in,Mobile handset,app,OnePlus — OnePlus 12,22900
+2026-07-17,tarun.nayak@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1800
+2026-07-17,sanjana.chandra@bfhl.in,Books & periodicals,card,Crossword — books,400
+2026-07-17,amisha.bhatia@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,1950
+2026-07-18,rohan.mishra@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,300
+2026-07-19,maitri.agarwal@bfhl.in,Studios & group classes,app,Pilates — 5 sessions,1850
+2026-07-19,shreya.shetty@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,2300
+2026-07-19,suhani.patel@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,700
+2026-07-20,ananya.sethi@bfhl.in,Books & periodicals,card,Crossword — books,400
+2026-07-20,suhani.bhat@bfhl.in,Books & periodicals,app,Kindle Unlimited — 6 months,250
+2026-07-20,arnav.shetty@bfhl.in,Mobile handset,card,Croma — Pixel 8a,13400
+2026-07-20,rahul.chauhan@bfhl.in,Coworking & flexible desks,app,WeWork — day passes,800
+2026-07-21,prakash.rao@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,300
+2026-07-21,zoya.subramanian@bfhl.in,Books & periodicals,card,Crossword — books,550
+2026-07-21,pooja.reddy@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,950
+2026-07-21,nisha.shah@bfhl.in,Personal & family travel,card,IRCTC — rail,750
+2026-07-22,suhani.bhat@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,250
+2026-07-22,pallavi.joshi@bfhl.in,Mobile handset,card,Croma — Pixel 8a,21700
+2026-07-22,sonal.iyer@bfhl.in,Mobile handset,app,Apple Store — iPhone 15,19800
+2026-07-22,prakash.singh@bfhl.in,Books & periodicals,card,Crossword — books,350
+2026-07-22,rishi.nair@bfhl.in,Personal & family travel,card,IRCTC — rail,1350
+2026-07-22,shreya.shetty@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,400
+2026-07-23,kiran.joshi@bfhl.in,Gym & fitness memberships,app,cult.fit — monthly,1650
+2026-07-23,pooja.reddy@bfhl.in,Books & periodicals,card,Crossword — books,450
+2026-07-23,siddharth.verma@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,2050
+2026-07-23,uday.nayak@bfhl.in,Books & periodicals,app,Amazon — books,550
+2026-07-23,prakash.singh@bfhl.in,Coworking & flexible desks,app,WeWork — day passes,750
+2026-07-23,prakash.singh@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1050
+2026-07-24,prakash.sharma@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,6100
+2026-07-24,maitri.agarwal@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,5150
+2026-07-24,shreya.shetty@bfhl.in,Books & periodicals,app,Amazon — books,550
+2026-07-25,tarun.malhotra@bfhl.in,Mobile handset,app,OnePlus — OnePlus 12,12350
+2026-07-26,ananya.sethi@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,1350
+2026-07-26,keerthi.chauhan@bfhl.in,Books & periodicals,card,Crossword — books,500
+2026-07-26,mohit.bhat@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1650
+2026-07-26,sarika.iyer@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,550
+2026-07-26,kavya.sharma@bfhl.in,Coworking & flexible desks,app,WeWork — day passes,1300
+2026-07-26,sonal.iyer@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,300
+2026-07-27,rahul.shetty@bfhl.in,Coworking & flexible desks,app,WeWork — day passes,750
+2026-07-27,naina.khanna@bfhl.in,Personal & family travel,card,IRCTC — rail,1150
+2026-07-27,keerthi.dhawan@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,350
+2026-07-28,abhishek.nair@bfhl.in,Studios & group classes,card,Dance studio — monthly,800
+2026-07-29,sahil.kapoor@bfhl.in,Books & periodicals,card,Crossword — books,350
+2026-07-29,rishi.nair@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1800
+2026-07-29,suhani.patel@bfhl.in,Personal & family travel,app,Cleartrip — flights,5800
+2026-07-30,ashwin.subramanian@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,300
+2026-07-30,kiran.joshi@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1700
+2026-07-30,akshay.desai@bfhl.in,Books & periodicals,card,Crossword — books,350
+2026-07-30,pooja.reddy@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1300
+2026-07-30,rashmi.joshi@bfhl.in,Studios & group classes,card,Dance studio — monthly,1000
+2026-07-30,gauri.jain@bfhl.in,Personal & family travel,app,Cleartrip — flights,3100
+2026-07-30,priya.verma@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,350
+2026-07-31,arjun.agarwal@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,250
+2026-07-31,meera.khanna@bfhl.in,Personal & family travel,card,IRCTC — rail,2250
+2026-07-31,sanjana.chandra@bfhl.in,Gym & fitness memberships,app,cult.fit — monthly,1400
+2026-08-01,abhishek.nair@bfhl.in,Books & periodicals,card,Crossword — books,350
+2026-08-01,sagar.chauhan@bfhl.in,Mobile handset,card,Croma — Pixel 8a,17450
+2026-08-02,mohit.bhat@bfhl.in,Personal & family travel,app,Goibibo — hotel,3550
+2026-08-02,suhani.bhat@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,3750
+2026-08-02,arnav.shetty@bfhl.in,Books & periodicals,card,Crossword — books,400
+2026-08-02,sanjana.chandra@bfhl.in,Mobile handset,app,Apple Store — iPhone 15,15450
+2026-08-03,ashwin.subramanian@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1050
+2026-08-03,mohit.bhat@bfhl.in,Books & periodicals,card,Crossword — books,500
+2026-08-03,meera.khanna@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,2400
+2026-08-04,sanjana.chandra@bfhl.in,Personal & family travel,app,Cleartrip — flights,2900
+2026-08-04,suhani.patel@bfhl.in,Books & periodicals,app,Amazon — books,500
+2026-08-05,kavya.subramanian@bfhl.in,Mobile handset,app,OnePlus — OnePlus 12,16600
+2026-08-05,kavya.subramanian@bfhl.in,Personal & family travel,app,Goibibo — hotel,3150
+2026-08-05,nisha.shah@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1000
+2026-08-05,rahul.chauhan@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,300
+2026-08-06,maitri.agarwal@bfhl.in,Personal & family travel,app,Goibibo — hotel,3300
+2026-08-06,siddharth.verma@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,2250
+2026-08-07,arnav.shetty@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,3350
+2026-08-08,ramya.bhatia@bfhl.in,Gym & fitness memberships,app,cult.fit — quarterly pass,5700
+2026-08-08,pooja.reddy@bfhl.in,Personal & family travel,card,IRCTC — rail,950
+2026-08-08,rashmi.joshi@bfhl.in,Books & periodicals,card,Crossword — books,450
+2026-08-09,sonal.desai@bfhl.in,Gym & fitness memberships,app,cult.fit — monthly,2650
+2026-08-09,naina.khanna@bfhl.in,Personal & family travel,app,Cleartrip — flights,3200
+2026-08-09,ravi.nayak@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,1450
+2026-08-09,ashwin.singh@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,3650
+2026-08-09,rahul.chauhan@bfhl.in,Studios & group classes,card,Dance studio — monthly,1050
+2026-08-09,vishal.menon@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,2450
+2026-08-10,kavya.sharma@bfhl.in,Mobile handset,card,Croma — Pixel 8a,21150
+2026-08-10,trupti.kapoor@bfhl.in,Personal & family travel,app,Goibibo — hotel,7000
+2026-08-10,ashwin.deshmukh@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,3700
+2026-08-10,maitri.agarwal@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,1950
+2026-08-10,rishi.nair@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,1550
+2026-08-10,sarita.prakash@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,500
+2026-08-11,abhishek.nair@bfhl.in,Personal & family travel,card,IRCTC — rail,900
+2026-08-11,prakash.sharma@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,2900
+2026-08-11,maitri.agarwal@bfhl.in,Books & periodicals,app,Amazon — books,500
+2026-08-11,nikhil.nair@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,200
+2026-08-11,vishal.menon@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,2400
+2026-08-12,ananya.sethi@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,400
+2026-08-12,sarika.iyer@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,350
+2026-08-12,ravi.nayak@bfhl.in,Books & periodicals,app,Amazon — books,400
+2026-08-12,prakash.singh@bfhl.in,Personal & family travel,card,IRCTC — rail,850
+2026-08-12,rishi.nair@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1850
+2026-08-13,rahul.shetty@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,400
+2026-08-13,kiran.joshi@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,1600
+2026-08-13,nikhil.malhotra@bfhl.in,Studios & group classes,card,Dance studio — monthly,1200
+2026-08-13,ravi.sharma@bfhl.in,Books & periodicals,card,Crossword — books,600
+2026-08-13,sanjana.chandra@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1450
+2026-08-14,abhishek.nair@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,1350
+2026-08-14,gauri.chauhan@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,2500
+2026-08-14,nisha.shah@bfhl.in,Personal & family travel,app,Goibibo — hotel,1900
+2026-08-14,shalini.khanna@bfhl.in,Gym & fitness memberships,app,cult.fit — monthly,3400
+2026-08-14,amisha.bhatia@bfhl.in,Coworking & flexible desks,app,WeWork — day passes,1000
+2026-08-15,naveen.dhawan@bfhl.in,Work cafes & day passes,card,Blue Tokai — day pass,250
+2026-08-15,sunil.bhat@bfhl.in,Gym & fitness memberships,card,Gold's Gym — 3 months,3900
+2026-08-15,vidya.nair@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1600
+2026-08-15,nisha.bhatia@bfhl.in,Studios & group classes,card,Dance studio — monthly,1050
+2026-08-15,rahul.chauhan@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,250
+2026-08-16,rishi.agarwal@bfhl.in,Personal & family travel,app,Goibibo — hotel,3000
+2026-08-16,nikhil.malhotra@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,3850
+2026-08-16,suhani.khanna@bfhl.in,Studios & group classes,app,Pilates — 5 sessions,1800
+2026-08-16,rahul.chauhan@bfhl.in,Books & periodicals,app,Amazon — books,350
+2026-08-17,kavya.subramanian@bfhl.in,Coworking & flexible desks,app,91springboard — 10-day pack,1900
+2026-08-17,arnav.shetty@bfhl.in,Books & periodicals,card,Crossword — books,350
+2026-08-18,karthik.sethi@bfhl.in,Books & periodicals,card,The Hindu — digital subscription,200
+2026-08-18,sunil.bhat@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,200
+2026-08-18,priya.verma@bfhl.in,Mobile handset,app,Apple Store — iPhone 15,15000
+2026-08-19,nikhil.malhotra@bfhl.in,Studios & group classes,app,Yoga studio — 8 classes,1400
+2026-08-19,gauri.chauhan@bfhl.in,Work cafes & day passes,app,Café Coffee Day — work lounge,300
+2026-08-19,rashmi.joshi@bfhl.in,Mobile handset,card,Croma — Pixel 8a,12200
+2026-08-19,vidya.nair@bfhl.in,Coworking & flexible desks,card,Awfis — hot desk,1600
+2026-08-19,nikhil.nair@bfhl.in,Gym & fitness memberships,card,Anytime Fitness — monthly,1050
+2026-08-19,rishi.nair@bfhl.in,Work cafes & day passes,card,Third Wave Coffee — work pass,500
+2026-08-20,ravi.nayak@bfhl.in,Mobile handset,app,Samsung Shop — Galaxy S24,14950
+2026-08-20,tarun.malhotra@bfhl.in,Personal & family travel,app,MakeMyTrip — flights,3900
+2026-06-12,jatin.joshi@bfhl.in,Books & periodicals,app,Amazon — books,1200
+2026-07-03,sahil.jain@bfhl.in,Fuel & commute,card,Indian Oil — fuel card,3000
+2026-08-18,uday.nayak@bfhl.in,Mobile handset,app,Apple Store — iPad Air,44000

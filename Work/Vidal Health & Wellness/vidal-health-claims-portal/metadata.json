@@ -1,0 +1,7 @@
+{
+  "name": "Vidal Health Claims Portal",
+  "description": "A modern, high-fidelity health insurance claims search interface designed for clarity and ease of use.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

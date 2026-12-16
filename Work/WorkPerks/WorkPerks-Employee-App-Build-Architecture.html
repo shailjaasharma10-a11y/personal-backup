@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkPerks Employee App — Build Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#FBFCFD;
+  --surface:#FFFFFF;
+  --ink:#0D1117;
+  --ink-2:#39424E;
+  --muted:#6B7683;
+  --faint:#9AA4B0;
+  --line:#E4E9F0;
+  --line-2:#F0F3F7;
+
+  --blue:#1D4ED8;      /* sourced / confirmed */
+  --teal:#0F766E;      /* derived / partial */
+  --amber:#A16207;     /* assumption */
+  --crimson:#BE123C;   /* gap / blocked */
+  --violet:#5B21B6;    /* escalation */
+
+  --blue-bg:#EEF3FE;
+  --teal-bg:#EAF6F4;
+  --amber-bg:#FDF6E7;
+  --crimson-bg:#FDEEF2;
+  --violet-bg:#F3EEFC;
+
+  --display:'Sora',system-ui,sans-serif;
+  --body:'Instrument Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+
+  --rail:236px;
+  --maxw:840px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--body);font-size:16px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- rail ---------- */
+.rail{
+  position:fixed;top:0;left:0;width:var(--rail);height:100vh;
+  border-right:1px solid var(--line);background:var(--surface);
+  padding:28px 20px;overflow-y:auto;z-index:40;
+}
+.rail-mark{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:-.01em;line-height:1.3}
+.rail-sub{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:6px}
+.rail-nav{margin-top:28px;display:flex;flex-direction:column;gap:1px}
+.rail-nav a{
+  display:flex;gap:9px;align-items:baseline;text-decoration:none;color:var(--muted);
+  font-size:12.5px;line-height:1.35;padding:6px 8px;border-radius:5px;
+  border-left:2px solid transparent;transition:.15s;
+}
+.rail-nav a:hover{color:var(--ink);background:var(--line-2)}
+.rail-nav a.on{color:var(--ink);border-left-color:var(--blue);background:var(--blue-bg);font-weight:600}
+.rail-nav .num{font-family:var(--mono);font-size:9.5px;color:var(--faint);flex:0 0 16px}
+.rail-nav a.on .num{color:var(--blue)}
+.rail-foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9.5px;line-height:1.7;color:var(--faint)}
+
+.wrap{margin-left:var(--rail);padding:0 56px 140px}
+.inner{max-width:var(--maxw);margin:0 auto}
+
+/* ---------- sections ---------- */
+section{padding:74px 0 8px;scroll-margin-top:20px;border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.eyebrow .n{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--blue);letter-spacing:.06em}
+.eyebrow .l{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.eyebrow .bar{flex:1;height:1px;background:var(--line)}
+
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,4.6vw,50px);line-height:1.06;letter-spacing:-.032em;margin:0 0 18px}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(25px,3vw,33px);line-height:1.14;letter-spacing:-.024em;margin:0 0 14px}
+h3{font-family:var(--display);font-weight:600;font-size:17px;line-height:1.3;letter-spacing:-.012em;margin:34px 0 10px}
+h4{font-family:var(--body);font-weight:600;font-size:14px;margin:22px 0 7px;color:var(--ink)}
+p{margin:0 0 14px;color:var(--ink-2);max-width:70ch}
+.lede{font-size:18.5px;line-height:1.55;color:var(--ink);max-width:64ch}
+strong{color:var(--ink);font-weight:600}
+em{font-style:italic;color:var(--ink-2)}
+a{color:var(--blue)}
+
+ul,ol{margin:0 0 16px;padding-left:20px;color:var(--ink-2);max-width:70ch}
+li{margin-bottom:6px}
+li::marker{color:var(--faint)}
+
+/* ---------- chips ---------- */
+.tag{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:2px 6px;border-radius:3px;vertical-align:2px;white-space:nowrap}
+.t-src{background:var(--blue-bg);color:var(--blue)}
+.t-der{background:var(--teal-bg);color:var(--teal)}
+.t-asm{background:var(--amber-bg);color:var(--amber)}
+.t-gap{background:var(--crimson-bg);color:var(--crimson)}
+.t-esc{background:var(--violet-bg);color:var(--violet)}
+
+/* ---------- cards ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin:16px 0}
+.card-t{font-family:var(--display);font-weight:600;font-size:15px;margin:0 0 8px;letter-spacing:-.01em}
+.card p:last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.grid2>.card,.grid3>.card{margin:0}
+
+.note{border-left:2px solid var(--blue);background:var(--blue-bg);padding:14px 18px;border-radius:0 7px 7px 0;margin:18px 0}
+.note.warn{border-left-color:var(--crimson);background:var(--crimson-bg)}
+.note.asm{border-left-color:var(--amber);background:var(--amber-bg)}
+.note p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.note p+p{margin-top:8px}
+.note-h{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:6px;color:var(--blue)}
+.note.warn .note-h{color:var(--crimson)}
+.note.asm .note-h{color:var(--amber)}
+
+/* ---------- pull quote / thesis ---------- */
+.thesis{font-family:var(--display);font-weight:600;font-size:clamp(20px,2.5vw,26px);line-height:1.32;letter-spacing:-.022em;color:var(--ink);margin:30px 0;padding-left:22px;border-left:3px solid var(--blue);max-width:56ch}
+
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:600px}
+th{
+  text-align:left;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);font-weight:700;padding:11px 14px;border-bottom:1px solid var(--line);background:#FCFDFE;white-space:nowrap;
+}
+td{padding:11px 14px;border-bottom:1px solid var(--line-2);color:var(--ink-2);vertical-align:top;line-height:1.5}
+tr:last-child td{border-bottom:none}
+td.k{color:var(--ink);font-weight:600;white-space:nowrap}
+td.m{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
+
+/* ---------- waterline signature ---------- */
+.water{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:26px 0}
+.water-top{padding:26px 26px 30px;background:linear-gradient(180deg,#FFFFFF 0%,#F7FAFF 100%)}
+.water-bot{padding:26px;background:#0D1117}
+.water-lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;margin-bottom:16px}
+.water-top .water-lbl{color:var(--blue)}
+.water-bot .water-lbl{color:#5C6B7F}
+.surface-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.surface-item{border:1px solid var(--line);border-radius:8px;padding:14px;background:#fff}
+.surface-item .si-n{font-family:var(--mono);font-size:9px;color:var(--faint);letter-spacing:.1em}
+.surface-item .si-t{font-family:var(--display);font-weight:600;font-size:14.5px;margin:6px 0 4px;letter-spacing:-.01em}
+.surface-item .si-d{font-size:12px;color:var(--muted);line-height:1.45}
+.waterline{height:1px;background:linear-gradient(90deg,transparent,var(--blue),var(--teal),transparent);position:relative}
+.waterline::after{
+  content:'the app stops here';position:absolute;left:50%;top:-9px;transform:translateX(-50%);
+  background:var(--bg);padding:0 12px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--blue);
+}
+.machine{display:flex;flex-wrap:wrap;gap:7px}
+.machine span{
+  font-family:var(--mono);font-size:11px;color:#8B97A8;border:1px solid #232B36;
+  border-radius:4px;padding:5px 9px;background:#141A22;
+}
+.machine span.hot{color:#F3A6B8;border-color:#3B2028}
+
+/* ---------- flow strip ---------- */
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:18px 0}
+.flow-step{flex:1;min-width:112px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:12px 12px 13px;position:relative}
+.flow-step .fs-n{font-family:var(--mono);font-size:9px;color:var(--faint);letter-spacing:.1em}
+.flow-step .fs-t{font-weight:600;font-size:13px;margin-top:5px;color:var(--ink);line-height:1.3}
+.flow-step .fs-d{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.flow-step.brk{border-color:var(--crimson);background:var(--crimson-bg)}
+.flow-step.brk .fs-t{color:var(--crimson)}
+
+/* ---------- IA tree ---------- */
+pre.tree{
+  font-family:var(--mono);font-size:12.5px;line-height:1.75;background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;padding:22px;overflow-x:auto;color:var(--ink-2);margin:18px 0;
+}
+pre.tree b{color:var(--ink);font-weight:700}
+pre.tree i{color:var(--crimson);font-style:normal}
+pre.tree u{color:var(--amber);text-decoration:none}
+
+/* ---------- swatches ---------- */
+.sw-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:16px 0}
+.sw{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.sw .chip{height:52px}
+.sw .meta{padding:9px 11px}
+.sw .nm{font-size:12px;font-weight:600;color:var(--ink)}
+.sw .hx{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.sw .jb{font-size:10.5px;color:var(--faint);line-height:1.35;margin-top:3px}
+
+/* ---------- type scale demo ---------- */
+.tscale{border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden;margin:16px 0}
+.tsr{display:flex;align-items:baseline;gap:16px;padding:13px 20px;border-bottom:1px solid var(--line-2)}
+.tsr:last-child{border-bottom:none}
+.tsr .spec{font-family:var(--mono);font-size:10px;color:var(--muted);flex:0 0 168px;white-space:nowrap}
+.tsr .samp{color:var(--ink);line-height:1.2}
+
+/* ---------- readiness ---------- */
+.gate{display:flex;gap:10px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line-2)}
+.gate:last-child{border-bottom:none}
+.dot{flex:0 0 9px;height:9px;border-radius:50%;margin-top:7px}
+.dot.g{background:var(--teal)}.dot.a{background:var(--amber)}.dot.r{background:var(--crimson)}
+.gate .gt{font-weight:600;font-size:14px;color:var(--ink)}
+.gate .gd{font-size:13px;color:var(--muted);line-height:1.5}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.2,.7,.3,1),transform .6s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- hero ---------- */
+.hero{padding:96px 0 20px;border-top:none}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.hero-meta span{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:5px 12px;background:var(--surface)}
+
+hr.soft{border:none;border-top:1px solid var(--line);margin:34px 0}
+
+@media (max-width:1020px){
+  .rail{position:static;width:auto;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:18px 22px}
+  .rail-nav{flex-direction:row;flex-wrap:wrap;margin-top:14px;gap:4px}
+  .rail-nav a{font-size:11.5px;padding:4px 8px;border-left:none;border:1px solid var(--line)}
+  .rail-nav .num{display:none}
+  .rail-foot{display:none}
+  .wrap{margin-left:0;padding:0 22px 90px}
+  .surface-row{grid-template-columns:1fr 1fr}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .tsr{flex-direction:column;gap:4px}
+  .tsr .spec{flex:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+.arch{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:20px 0}
+.arch-c{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:14px 13px}
+.arch-c .av{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--ink)}
+.arch-c .an{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--faint);margin-top:3px}
+.arch-c .ad{font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:7px}
+.arch-c .ac{font-family:var(--mono);font-size:10px;color:var(--blue);margin-top:8px;font-weight:700}
+.statbar{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:22px 0}
+.statbar div{background:var(--surface);padding:16px 14px}
+.statbar .v{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:-.03em;line-height:1}
+.statbar .l{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:7px;line-height:1.4}
+.chg{border-left:2px solid var(--crimson);background:#fff;border:1px solid var(--line);border-left:3px solid var(--crimson);border-radius:0 9px 9px 0;padding:16px 18px;margin:12px 0}
+.chg .was{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--crimson);font-weight:700}
+.chg .now{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-top:9px}
+.chg p{margin:4px 0 0;font-size:14px}
+@media (max-width:1020px){.arch{grid-template-columns:1fr 1fr}.statbar{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<nav class="rail">
+  <div class="rail-mark">WorkPerks<br>Employee App</div>
+  <div class="rail-sub">Build architecture · vol. 2</div>
+  <div class="rail-nav">
+    <a href="#s00"><span class="num">00</span>Read this first</a>
+    <a href="#s01"><span class="num">01</span>What the catalogue changed</a>
+    <a href="#s02"><span class="num">02</span>Source reconciliation</a>
+    <a href="#s03"><span class="num">03</span>Domain model</a>
+    <a href="#s04"><span class="num">04</span>The funding model</a>
+    <a href="#s05"><span class="num">05</span>Six transaction archetypes</a>
+    <a href="#s06"><span class="num">06</span>Eligibility &amp; visibility</a>
+    <a href="#s07"><span class="num">07</span>Launch reality</a>
+    <a href="#s08"><span class="num">08</span>Information architecture</a>
+    <a href="#s09"><span class="num">09</span>Navigation</a>
+    <a href="#s10"><span class="num">10</span>Task flows</a>
+    <a href="#s11"><span class="num">11</span>Screen inventory</a>
+    <a href="#s12"><span class="num">12</span>State machines</a>
+    <a href="#s13"><span class="num">13</span>Data &amp; content model</a>
+    <a href="#s14"><span class="num">14</span>Component architecture</a>
+    <a href="#s15"><span class="num">15</span>Content &amp; microcopy</a>
+    <a href="#s16"><span class="num">16</span>Edge cases</a>
+    <a href="#s17"><span class="num">17</span>Decision queue</a>
+    <a href="#s18"><span class="num">18</span>Build sequence</a>
+  </div>
+  <div class="rail-foot">
+    <span class="tag t-src">sourced</span><br>
+    <span class="tag t-der">derived</span><br>
+    <span class="tag t-asm">assumption</span><br>
+    <span class="tag t-gap">gap</span><br>
+    <span class="tag t-esc">escalation</span>
+  </div>
+</nav>
+
+<main class="wrap">
+<div class="inner">
+
+<section class="hero" id="s00">
+  <div class="eyebrow rv"><span class="n">00</span><span class="l">Read this first</span><span class="bar"></span></div>
+  <h1 class="rv">The buildable architecture.</h1>
+  <p class="lede rv">Volume 1 — the pre-design package — was the argument. This is the structure. It reads the benefit catalogue and the product blueprint as authoritative and rebuilds the architecture on what they actually say, which is not what volume 1 assumed on three significant points.</p>
+
+  <div class="statbar rv">
+    <div><div class="v">10</div><div class="l">Benefit<br>categories</div></div>
+    <div><div class="v">35</div><div class="l">Benefits</div></div>
+    <div><div class="v">184</div><div class="l">Offerings</div></div>
+    <div><div class="v">212</div><div class="l">Named<br>brands</div></div>
+    <div><div class="v" style="color:var(--blue)">6</div><div class="l">Transaction<br>archetypes</div></div>
+    <div><div class="v" style="color:var(--crimson)">9</div><div class="l">Live for this<br>employee today</div></div>
+  </div>
+
+  <p class="rv">The last two numbers are the whole story. <strong>Six archetypes</strong> means there is no single booking flow — there are six, and they differ in what the employee commits to and what "confirmed" means. <strong>Nine live benefits</strong> means the app ships mostly empty, so the not-yet states are the product at launch, not its edge cases.</p>
+
+  <h3 class="rv">Reading order</h3>
+  <ul class="rv">
+    <li><strong>01–02</strong> corrections and contradictions. Read even if you read volume 1 — especially then.</li>
+    <li><strong>03–07</strong> the model. Domain objects, funding, archetypes, eligibility, what actually ships.</li>
+    <li><strong>08–14</strong> the structure. IA, navigation, flows, screens, states, data, components.</li>
+    <li><strong>15–18</strong> the build. Copy rules, edge cases, decisions still owed, sequence.</li>
+  </ul>
+
+  <div class="note rv">
+    <div class="note-h">Sources, in authority order</div>
+    <p><strong>1.</strong> Benefit catalogue, 7 Aug 2026 — the only complete statement of what exists. <strong>2.</strong> Product blueprint v2.0, 3 Aug 2026 — the product model and commercial logic. <strong>3.</strong> Pre-design package — architecture argument, now partly superseded. <strong>4.</strong> Employee app handoff — process and separation rules.</p>
+    <p>Where the catalogue and the blueprint disagree, both positions are stated and neither is resolved here.</p>
+  </div>
+</section>
+
+<section id="s01">
+  <div class="eyebrow rv"><span class="n">01</span><span class="l">What the catalogue changed</span><span class="bar"></span></div>
+  <h2 class="rv">Three things in volume 1 are wrong.</h2>
+  <p class="lede rv">Stated plainly so nobody builds on them. Each was a reasonable reading of the material available at the time and is contradicted by the catalogue.</p>
+
+  <div class="chg rv">
+    <div class="was">Volume 1 said</div>
+    <p>Two pools — Pool 1 employee flexi, Pool 2 employer budget — and the UI must keep them visibly separate.</p>
+    <div class="now">The catalogue says</div>
+    <p><strong>Five funding types.</strong> Flexi (5 benefits) · company policy (10) · company sponsored (3) · insurance (1) · you pay (16). Two pools describes 8 of 35 benefits. The other 27 behave differently enough to need their own treatment — different price display, different money movement, different confirmation.</p>
+  </div>
+
+  <div class="chg rv">
+    <div class="was">Volume 1 said</div>
+    <p>Assumption A1 — the employee never pays inside the app. A shortfall blocks the booking rather than opening a payment step.</p>
+    <div class="now">The catalogue and blueprint say</div>
+    <p><strong>Payment exists and is a revenue line.</strong> 16 of 35 benefits are member-funded — the employee pays at a negotiated rate. Three policy benefits are explicit cost-shares: the company pays 75%, the employee pays 25%. The blueprint prices employee-funded spend beyond the wallet at 3–15% commission by category.</p>
+    <p>What survives from A1 is narrower and still true: <strong>no claim, no receipt, no reimbursement, no waiting for money back.</strong> That is the promise. "The employee never pays" is not.</p>
+  </div>
+
+  <div class="chg rv">
+    <div class="was">Volume 1 said</div>
+    <p>One booking flow, with a state machine running draft → held → confirmed.</p>
+    <div class="now">The catalogue says</div>
+    <p><strong>Six actions.</strong> Book (13) · Buy (6) · Subscribe (4) · Enrol (5) · Arrange (6) · Request (1). A slot booking, a delivered product, a recurring membership, an approval-gated enrolment, a coordinated arrangement and an internal asset request are not variants of one flow. They are six flows sharing a design system.</p>
+  </div>
+
+  <h3 class="rv">Two things volume 1 left open that the blueprint now settles</h3>
+  <div class="grid2 rv">
+    <div class="card">
+      <div class="card-t">OQ-3 — the card. Resolved.</div>
+      <p>Blueprint §3 opens with it: we are not issuing a card, and that decision defines what the product can serve. Meal, fuel, telephone and driver salary are out because they need one. <strong>No card surface. The contradiction is closed.</strong> <span class="tag t-src">sourced</span></p>
+    </div>
+    <div class="card">
+      <div class="card-t">OQ-1 — search. Effectively resolved.</div>
+      <p>Blueprint §6: the employee never searches, the right thing arrives. The app is specified as 3–5 ranked recommendations. <strong>No search-led catalogue in v1.</strong> Confirm the legal-facing wording separately, but the product position is stated. <span class="tag t-src">sourced</span></p>
+    </div>
+  </div>
+
+  <h3 class="rv">And one that gets harder</h3>
+  <div class="note warn rv">
+    <div class="note-h">Two deadlines, not one</div>
+    <p>Volume 1 modelled a single deadline — the spend cycle ending 31 March. The blueprint names a second one in the recommendation inputs: <strong>time to declaration cut-off</strong>. These are different events with different remedies.</p>
+    <p><strong>Declaration deadline</strong> — the window to allocate salary into a flexi head. Misses it and the entitlement does not exist. The app cannot fix this; declaration happens in the payroll system. All the app can do is warn, early and loudly.</p>
+    <p><strong>Spend deadline</strong> — the cycle end. Miss it and declared money is swept and taxed as salary. The app can absolutely fix this, and it is the strongest demand signal in the product.</p>
+    <p>The app needs both, and they must not look like the same notice.</p>
+  </div>
+</section>
+
+<section id="s02">
+  <div class="eyebrow rv"><span class="n">02</span><span class="l">Source reconciliation</span><span class="bar"></span></div>
+  <h2 class="rv">Where the two documents disagree.</h2>
+  <p class="lede rv">Not resolved here. Named, with the resolution each one probably needs.</p>
+
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>#</th><th>Blueprint says</th><th>Catalogue says</th><th>Likely resolution</th><th>Owner</th></tr></thead>
+      <tbody>
+        <tr><td class="m">C-1</td><td>Not carrying insurance — needs an IRDAI licence</td><td>Insurance is a funding type; maternity is cashless at network hospitals</td><td>Helping an employee <em>use</em> the employer's existing group policy is not selling insurance. Almost certainly compatible — needs it in writing</td><td><span class="tag t-esc">legal</span></td></tr>
+        <tr><td class="m">C-2</td><td>Not carrying crèche — Pluxee bought the market leader</td><td>Childcare &amp; crèche listed at Phase 3</td><td>Catalogue is describing the demand, not a commitment. Should be marked out-of-scope for the app or the blueprint updated</td><td><span class="tag t-gap">product</span></td></tr>
+        <tr><td class="m">C-3</td><td>Clinical is owned supply via Bajaj Health</td><td>All five clinical benefits flagged as having no funding route at this employer</td><td>Owned supply ≠ funded programme. The gap is a funding decision at the employer, not missing supply. The app must distinguish these two reasons</td><td><span class="tag t-der">design</span></td></tr>
+        <tr><td class="m">C-4</td><td>Wallet stays closed-loop; no RBI authorisation needed</td><td>Uses employee-facing money language throughout</td><td>The blueprint takes a clear position. The naming escalation from volume 1 narrows to confirming that position, not choosing one</td><td><span class="tag t-esc">legal</span></td></tr>
+        <tr><td class="m">C-5</td><td>One services wallet, both pools, one balance</td><td>Five funding types with five different price displays</td><td>One balance is the <em>employer's</em> view of ROI. The employee sees per-head amounts against named claim heads. These are different objects and volume 1 conflated them</td><td><span class="tag t-der">design</span></td></tr>
+        <tr><td class="m">C-6</td><td>Employee books, pays nothing, files nothing</td><td>16 benefits are "you pay" at member price</td><td>The promise is no <em>claim</em>, not no <em>payment</em>. Blueprint §7 already says as much in the "beyond the wallet" row — §5 overstates it</td><td><span class="tag t-der">design</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note asm rv">
+    <div class="note-h">One thing to notice about the catalogue</div>
+    <p>The catalogue renders <strong>one employer's configuration</strong>. Every funding tag, cap and eligibility line reflects that client's policies. So "Not funded at your company" is a per-tenant state, not a product fact — and a second client will produce a different set of live benefits from the same catalogue.</p>
+    <p>The employee app therefore cannot hardcode a benefit list. It renders a tenant configuration against an individual's declaration and cohort. Every screen is a function of three inputs, not one.</p>
+  </div>
+</section>
+
+<section id="s03">
+  <div class="eyebrow rv"><span class="n">03</span><span class="l">Domain model</span><span class="bar"></span></div>
+  <h2 class="rv">The objects the app renders.</h2>
+  <p class="lede rv">Design against these names. Where the interface needs a different word, that is a translation, and it belongs in section 15.</p>
+
+<pre class="tree rv"><b>TENANT</b>            the employer · configures which benefits exist and how they are funded
+   │
+   ├─ <b>COHORT</b>        grade band · location · department · tenure  <i>[from HRMS]</i>
+   │                  determines caps, availability and ranking
+   │
+   └─ <b>EMPLOYEE</b>
+        │
+        ├─ <b>HEAD</b>              a declared flexi line  <i>[from payroll]</i>
+        │    └─ name · annual amount · consumed · remaining · cycle end
+        │       e.g. "Health or Gym Membership · ₹24,000 · ₹5,600 used"
+        │
+        ├─ <b>ALLOWANCE</b>         a policy or budget line  <i>[from tenant config]</i>
+        │    └─ cap by band · employee share % · approval required · perquisite flag
+        │
+        └─ <b>ORDER</b>             every commitment, of any archetype
+             └─ fulfilment_type ∈ book · buy · subscribe · enrol · arrange · request
+                funding_type    ∈ flexi · policy · budget · insurance · member
+                state           see §12
+
+<b>CATALOGUE</b>
+   <b>CATEGORY</b>  (10)   the shelf the app shows
+     └─ <b>BENEFIT</b>  (35)  one funding type · one action · one phase · one supply cluster
+          └─ <b>OFFERING</b> (184) what actually gets booked, bought or enrolled in
+               └─ <b>SUPPLIER</b> (212 named brands, 18 supply clusters)
+</pre>
+
+  <div class="note rv">
+    <div class="note-h">The one modelling decision that matters</div>
+    <p><strong>ORDER is the parent entity; a booking is one kind of order.</strong> Volume 1 treated booking as the entity, which works until an employee buys a handset, subscribes to a gym year, enrols on a course pending approval, and arranges a house move — none of which have a slot, and two of which have no fixed value at commit time.</p>
+    <p>One entity, six fulfilment types, one state machine with archetype-specific branches. That keeps the history surface, the notification model and the status component singular instead of six-way forked.</p>
+  </div>
+
+  <h3 class="rv">Three inputs decide every screen</h3>
+  <div class="grid3 rv">
+    <div class="card"><div class="card-t">Tenant configuration</div><p>Which of the 35 benefits exist here, how each is funded, band caps, approval rules. Changes per client.</p></div>
+    <div class="card"><div class="card-t">Payroll declaration</div><p>Which flexi heads this person picked and how much sits against each. Changes per employee, per cycle, and is frozen outside the window.</p></div>
+    <div class="card"><div class="card-t">HRMS cohort</div><p>Band, city, tenure, department. Sets caps, filters availability, drives ranking.</p></div>
+  </div>
+  <p class="rv">A screen that cannot be expressed as a function of these three is a screen with an invented requirement in it.</p>
+</section>
+
+<section id="s04">
+  <div class="eyebrow rv"><span class="n">04</span><span class="l">The funding model</span><span class="bar"></span></div>
+  <h2 class="rv">Five ways a benefit gets paid for.</h2>
+  <p class="lede rv">Funding type is the most consequential attribute on a benefit. It decides the price display, whether a balance exists, whether approval is needed, what confirmation means, and whether the employee is ever asked for money.</p>
+
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Type</th><th>#</th><th>What it is</th><th>What the employee is told</th><th>Balance?</th><th>Pays?</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Flexi</td><td class="m">5</td><td>Their own salary, declared into a named head</td><td>₹18,400 of ₹24,000 left · expires 31 March</td><td>Yes — per head</td><td>No</td></tr>
+        <tr><td class="k">Company policy</td><td class="m">10</td><td>An employer policy with a band cap</td><td>Cashless to your band cap — or company pays 75%, you pay 25%</td><td>Cap, not balance</td><td>Sometimes</td></tr>
+        <tr><td class="k">Company sponsored</td><td class="m">3</td><td>HR bought it for everyone from a budget</td><td>Free for you</td><td>No</td><td>No</td></tr>
+        <tr><td class="k">Insurance</td><td class="m">1</td><td>The employer's existing group policy</td><td>Cashless at network hospitals</td><td>Sum insured</td><td>No</td></tr>
+        <tr><td class="k">You pay</td><td class="m">16</td><td>Nothing funds it — negotiated member rate</td><td>Your rate ₹X against list ₹Y</td><td>No</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="rv">What each one demands of the interface</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Type</th><th>Cover line reads</th><th>Deadline?</th><th>Approval?</th><th>The failure to avoid</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Flexi</td><td>Covered by your gym allowance</td><td>Both — declaration and spend</td><td>No</td><td>Letting it expire silently. This is the money the product exists to save</td></tr>
+        <tr><td class="k">Company policy</td><td>Covered to your cap · or the split, stated before commit</td><td>Sometimes — policy year</td><td>Often</td><td>Discovering the 25% share at the end. State it at first sight</td></tr>
+        <tr><td class="k">Company sponsored</td><td>Paid for by Hexaware</td><td>Event date</td><td>No</td><td>Pricing it. Never show a rupee figure for something free</td></tr>
+        <tr><td class="k">Insurance</td><td>Cashless at network hospitals</td><td>Policy year</td><td>Pre-auth</td><td>Anything that reads as selling or comparing cover. Utilisation only</td></tr>
+        <tr><td class="k">You pay</td><td>Your rate ₹X · list ₹Y</td><td>No</td><td>No</td><td>Hiding that they are paying, or dressing a commission as a benefit</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note warn rv">
+    <div class="note-h">The honesty rule for member-funded benefits</div>
+    <p>16 of 35 benefits are things the employee pays for at a rate we negotiated and earn a margin on. That is a legitimate product — corporate rates are real value — but it is a different promise from "your company gave you this."</p>
+    <p><strong>Never mix the two in one visual treatment.</strong> A funded benefit and a discounted one must be distinguishable at a glance, before the tap. If an employee taps expecting free and reaches a payment screen, the product has lied to them once and the trust does not come back.</p>
+  </div>
+
+  <h3 class="rv">Where the two-pool story still holds</h3>
+  <p class="rv">The blueprint's pool framing remains correct at the <em>money</em> level — Pool 1 is the employee's own, Pool 2 is the company's, and the depleting balance is the employer's ROI report. It is the <em>employee interface</em> that needs five treatments rather than two. Both statements are true at once; they describe different audiences.</p>
+</section>
+
+<section id="s05">
+  <div class="eyebrow rv"><span class="n">05</span><span class="l">Six transaction archetypes</span><span class="bar"></span></div>
+  <h2 class="rv">There is no single booking flow.</h2>
+  <p class="lede rv">The catalogue assigns one of six actions to every benefit. They differ in what is committed, when value moves, what confirmation means, and what can go wrong. This is the structural finding of the whole document.</p>
+
+  <div class="arch rv">
+    <div class="arch-c"><div class="av">Book</div><div class="an">13 BENEFITS</div><div class="ad">A slot in someone's calendar</div><div class="ac">SLOT · HOLD</div></div>
+    <div class="arch-c"><div class="av">Buy</div><div class="an">6 BENEFITS</div><div class="ad">A physical thing, delivered</div><div class="ac">ADDRESS · SHIP</div></div>
+    <div class="arch-c"><div class="av">Subscribe</div><div class="an">4 BENEFITS</div><div class="ad">A term that renews</div><div class="ac">TERM · RENEWAL</div></div>
+    <div class="arch-c"><div class="av">Enrol</div><div class="an">5 BENEFITS</div><div class="ad">A place on a programme</div><div class="ac">APPROVAL</div></div>
+    <div class="arch-c"><div class="av">Arrange</div><div class="an">6 BENEFITS</div><div class="ad">Coordination, not a purchase</div><div class="ac">QUOTE · SCHEDULE</div></div>
+    <div class="arch-c"><div class="av">Request</div><div class="an">1 BENEFIT</div><div class="ad">Internal fulfilment</div><div class="ac">TICKET</div></div>
+  </div>
+
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Archetype</th><th>Commit means</th><th>Value moves</th><th>Confirmed means</th><th>Extra screens it needs</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Book</td><td>I will be there at this time</td><td>Held at commit, taken at delivery</td><td>The venue expects you</td><td>Slot selector · reschedule · what to show on arrival</td></tr>
+        <tr><td class="k">Buy</td><td>Send me this</td><td>Taken at commit</td><td>It is on its way</td><td>Variant select · delivery address · tracking · returns</td></tr>
+        <tr><td class="k">Subscribe</td><td>I am starting a term</td><td>Taken at start, again at renewal</td><td>Your membership is active</td><td>Term select · start date · renewal notice · cancel term</td></tr>
+        <tr><td class="k">Enrol</td><td>I want a place, if approved</td><td>Nothing until approved</td><td>You have a place</td><td>Approval pending · approver identity · rejected · cohort start</td></tr>
+        <tr><td class="k">Arrange</td><td>Help me organise this</td><td>Unknown at commit — quoted later</td><td>It is scheduled</td><td>Requirements capture · quote review · date agreement · coordinator contact</td></tr>
+        <tr><td class="k">Request</td><td>I need this asset</td><td>None — internal cost</td><td>It is issued</td><td>Justification · ticket status · collection</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note rv">
+    <div class="note-h">The design consequence</div>
+    <p>The pre-design package's "one clear action with complexity hidden" principle survives — but "one action" means one action <em>per archetype</em>, not one action across the product. Six commit moments, each with its own honest verb, sharing one status component, one history surface and one notification model.</p>
+    <p>Where the archetypes must not diverge: <strong>the cover line, the status vocabulary, and the promise that nothing is ever claimed back.</strong> Everything downstream of commit can differ.</p>
+  </div>
+
+  <h3 class="rv">Ranked by build cost</h3>
+  <ol class="rv">
+    <li><strong>Buy</strong> — best understood, most conventional, needs an address and a delivery status. Four of the nine live benefits are Buy.</li>
+    <li><strong>Subscribe</strong> — Buy plus a term and a renewal notice. Carries the ₹24,000 gym head, the single largest unclaimed amount in the product.</li>
+    <li><strong>Book</strong> — needs live availability from a supplier. The archetype volume 1 designed for, and the one with the most supplier dependency.</li>
+    <li><strong>Enrol</strong> — needs an approval chain, an approver identity and a rejection path. Genuinely new surface area.</li>
+    <li><strong>Arrange</strong> — the value is unknown at commit. Everything about the cover line assumes a price; here there is not one yet.</li>
+    <li><strong>Request</strong> — one benefit. Consider whether it belongs in this product at all rather than in the HRMS. <span class="tag t-asm">assumption</span></li>
+  </ol>
+</section>
+
+<section id="s06">
+  <div class="eyebrow rv"><span class="n">06</span><span class="l">Eligibility &amp; visibility</span><span class="bar"></span></div>
+  <h2 class="rv">Why an employee can't have something.</h2>
+  <p class="lede rv">Six distinct reasons, which today all collapse into "unavailable." They have different remedies and must read differently.</p>
+
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Reason</th><th>Source</th><th>Can the employee act?</th><th>What the app should say</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Not funded here</td><td>Tenant config</td><td>No</td><td>Not part of your company's plan</td></tr>
+        <tr><td class="k">Not declared this cycle</td><td>Payroll</td><td>Only in the window</td><td>You didn't set money aside for this. Next window opens in January</td></tr>
+        <tr><td class="k">Head exhausted</td><td>Payroll + orders</td><td>No, until next cycle</td><td>You've used all ₹24,000 of this allowance</td></tr>
+        <tr><td class="k">Outside your band</td><td>HRMS cohort</td><td>No</td><td>Available from grade GB04</td></tr>
+        <tr><td class="k">Not in your city</td><td>Supply</td><td>Yes — notify me</td><td>No partners in Pune yet. We'll tell you</td></tr>
+        <tr><td class="k">Not live yet</td><td>Phase</td><td>Yes — register interest</td><td>Coming soon</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note warn rv">
+    <div class="note-h">Open — the visibility policy</div>
+    <p>11 of 35 benefits have no funding route at this employer. The catalogue shows them, because its reader is HR and the point is to reveal the gap. <strong>Should the employee app show them too?</strong></p>
+    <p><strong>Show</strong> and the employee sees the shape of what is possible, and HR gets a demand signal worth selling on. But the app becomes a list of things you cannot have — at launch, mostly that.</p>
+    <p><strong>Hide</strong> and the app is honest about what it can do, at the cost of the demand signal and any sense of a larger product.</p>
+    <p>Not answered by any source. This is the largest IA decision still open, and it changes Discovery entirely. <span class="tag t-gap">gap · new</span></p>
+  </div>
+
+  <h3 class="rv">The declaration window is a product surface</h3>
+  <p class="rv">The blueprint lists time-to-declaration-cut-off as a recommendation input, which makes the window a real moment the app must handle. Three states:</p>
+  <ul class="rv">
+    <li><strong>Window open</strong> — the employee can still allocate. The app cannot do it for them, but it can show what each head would be worth and send them to the right place. This is the highest-leverage nudge in the product, and it happens before the product has anything to sell.</li>
+    <li><strong>Window closed, declared</strong> — normal operation. Heads have amounts.</li>
+    <li><strong>Window closed, not declared</strong> — the benefit exists, the entitlement is zero, and nothing can change until next year. The app must say so without implying the employee did something wrong.</li>
+  </ul>
+</section>
+
+<section id="s07">
+  <div class="eyebrow rv"><span class="n">07</span><span class="l">Launch reality</span><span class="bar"></span></div>
+  <h2 class="rv">Nine benefits. Design for thirty-five.</h2>
+  <p class="lede rv">Phase 1 is what we already control — owned supply, existing marketplace stock, or a flexi head the employee already holds. Everything else needs a conversation or a contract first.</p>
+
+  <div class="grid3 rv">
+    <div class="card"><div class="card-t">Phase 1 · 15 benefits</div><p>Nothing has to happen first. Of these, 6 still have no funding route at this employer — leaving <strong>9 actually live.</strong></p></div>
+    <div class="card"><div class="card-t">Phase 2 · 13 benefits</div><p>An internal conversation and an integration. An in-group asset, an existing policy, or a rail already running.</p></div>
+    <div class="card"><div class="card-t">Phase 3 · 7 benefits</div><p>A signed aggregator or direct contract. Nothing is listable until supply exists.</p></div>
+  </div>
+
+  <h3 class="rv">What ships first, and what it means for design</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Benefit</th><th>Funding</th><th>Action</th><th>Amount</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Gym &amp; fitness memberships</td><td>Flexi</td><td>Subscribe</td><td>₹24,000 / year</td></tr>
+        <tr><td class="k">Studios &amp; group classes</td><td>Flexi</td><td>Book</td><td>From the ₹24,000 head</td></tr>
+        <tr><td class="k">Books &amp; periodicals</td><td>Flexi</td><td>Buy</td><td>₹12,000 / year</td></tr>
+        <tr><td class="k">Mobile handset</td><td>Flexi</td><td>Buy</td><td>₹48,000 / year</td></tr>
+        <tr><td class="k">Maternity &amp; new parent</td><td>Insurance</td><td>Book</td><td>₹50,000 – ₹75,000</td></tr>
+        <tr><td class="k">Fitness tracking &amp; digital workouts</td><td>You pay</td><td>Subscribe</td><td>Member price</td></tr>
+        <tr><td class="k">Pharmacy &amp; medical supplies</td><td>You pay</td><td>Buy</td><td>Member price</td></tr>
+        <tr><td class="k">Sports nutrition &amp; supplements</td><td>You pay</td><td>Buy</td><td>Member price</td></tr>
+        <tr><td class="k">Accessories &amp; peripherals</td><td>You pay</td><td>Buy</td><td>Member price</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note rv">
+    <div class="note-h">Three things this list tells the designer</div>
+    <p><strong>1. Buy and Subscribe ship before Book.</strong> Six of nine. The archetype volume 1 built its entire spine around is third in line, and the two that ship first are the ones it did not model at all.</p>
+    <p><strong>2. Four of nine are "you pay."</strong> At launch, nearly half of what an employee can act on is a discount rather than a benefit. If the design does not distinguish these clearly and generously, the first impression of WorkPerks is a shopping app.</p>
+    <p><strong>3. The ₹24,000 gym head carries the product.</strong> It is the largest serviceable flexi amount, the most consistently unclaimed, and it is a Subscribe. The single most important screen in v1 is a gym membership subscription against a flexi head — not a booking.</p>
+  </div>
+
+  <div class="note warn rv">
+    <div class="note-h">The empty-product problem</div>
+    <p>Nine live benefits across ten categories means most categories open nearly empty, and most of the catalogue reads as unavailable. <strong>The not-yet states are the launch experience.</strong> They deserve the same design effort as the happy path — arguably more, because more employees will meet them.</p>
+    <p>This also argues strongly for a task-led Home over a category grid. A grid of ten shelves, seven of which are bare, advertises the gap. A ranked set of three to five things you can actually act on does not.</p>
+  </div>
+</section>
+
+<section id="s08">
+  <div class="eyebrow rv"><span class="n">08</span><span class="l">Information architecture</span><span class="bar"></span></div>
+  <h2 class="rv">Three destinations. Ten shelves behind one of them.</h2>
+
+<pre class="tree rv"><b>WorkPerks</b>
+│
+├── <b>HOME</b> — position and next action
+│   ├── Entitlement summary  <u>[persistent · per head, not one balance]</u>
+│   ├── Ranked set  (3–5 bookable items — blueprint §6)
+│   ├── Active orders strip  (any archetype, any state)
+│   ├── Spend deadline notice        <u>[cycle end]</u>
+│   └── Declaration window notice    <u>[allocation window · seasonal]</u>
+│
+├── <b>BENEFITS</b> — the ten shelves
+│   ├── Category (10)
+│   │    └── Benefit (35)
+│   │         ├── What's included / what's not   <i>[from catalogue inc/exc]</i>
+│   │         ├── Who supplies it                <i>[from catalogue vend]</i>
+│   │         ├── Cover line                     <i>[by funding type]</i>
+│   │         └── <b>ACTION FLOW</b> <u>[one of six archetypes]</u>
+│   │              ├── Book     → slot → review → commit → confirming → confirmed
+│   │              ├── Buy      → variant → address → review → commit → dispatched
+│   │              ├── Subscribe→ term → start → review → commit → active
+│   │              ├── Enrol    → details → submit → pending approval → enrolled
+│   │              ├── Arrange  → requirements → submit → quote → agree → scheduled
+│   │              └── Request  → justification → submit → issued
+│   └── <i>Unfunded benefits — visible or hidden? UNRESOLVED</i>
+│
+├── <b>ORDERS</b> — everything committed to
+│   ├── Active   (upcoming · pending · awaiting approval · in transit)
+│   ├── Past
+│   └── Order detail  <u>[archetype-specific body, shared shell]</u>
+│
+└── <b>PROFILE</b> <u>[header affordance, not a tab]</u>
+    ├── Your allowances  (per head · consumed · remaining · cycle end)
+    ├── Notifications
+    ├── Consent &amp; data
+    └── Support
+</pre>
+
+  <h3 class="rv">What changed from volume 1</h3>
+  <ul class="rv">
+    <li><strong>Discovery became Benefits.</strong> With ten named categories and 184 offerings, a shelf structure is honest and navigable. "Discovery" described a behaviour the employee does not have.</li>
+    <li><strong>Bookings became Orders.</strong> Six archetypes, one history. An employee who bought a handset and enrolled on a course has no bookings and would find an empty screen.</li>
+    <li><strong>Wallet is not a destination.</strong> Confirmed. There is no single balance to visit — there are per-head amounts, which belong on Home and in Profile.</li>
+    <li><strong>Two deadline notices, not one.</strong> Different events, different remedies, different seasons.</li>
+  </ul>
+</section>
+
+<section id="s09">
+  <div class="eyebrow rv"><span class="n">09</span><span class="l">Navigation</span><span class="bar"></span></div>
+  <h2 class="rv">Where every entry point lands.</h2>
+
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Entry</th><th>Lands on</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td class="k">SSO · first open</td><td>Home, populated</td><td>The product works before it explains itself</td></tr>
+        <tr><td class="k">Recommendation nudge</td><td>Benefit detail, direct</td><td>The nudge already made the choice</td></tr>
+        <tr><td class="k">Spend deadline warning</td><td>Home, deadline notice expanded</td><td>He needs the full position, not one option</td></tr>
+        <tr><td class="k">Declaration window opening</td><td>Home, allocation notice</td><td>Deep-links out to payroll — the app cannot complete this</td></tr>
+        <tr><td class="k">Order confirmed</td><td>Order detail</td><td>Archetype-specific confirmation body</td></tr>
+        <tr><td class="k">Order failed</td><td>Order detail, failure state, retry visible</td><td>Never a generic error screen</td></tr>
+        <tr><td class="k">Approval granted / rejected</td><td>Order detail, Enrol body</td><td>The approver's decision is the news</td></tr>
+        <tr><td class="k">Quote ready</td><td>Order detail, Arrange body</td><td>A decision is now required of him</td></tr>
+        <tr><td class="k">Delivery dispatched</td><td>Order detail, Buy body</td><td>Tracking is the payload</td></tr>
+        <tr><td class="k">Renewal approaching</td><td>Order detail, Subscribe body</td><td>Renew or stop — a real decision</td></tr>
+        <tr><td class="k">Supplier cancelled</td><td>Order detail + what happened to the value</td><td>The money question is the real question</td></tr>
+        <tr><td class="k">Venue check-in</td><td class="k">Unresolved</td><td>No check-in model in any source <span class="tag t-gap">gap</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ul class="rv">
+    <li><strong>Primary.</strong> Home · Benefits · Orders. Profile in the header.</li>
+    <li><strong>Persistent.</strong> Relevant head amounts visible from Home and Benefits, never as a separate destination.</li>
+    <li><strong>Contextual.</strong> Deadline notices, active-order strips, ineligibility reasons — present only when the state warrants it.</li>
+    <li><strong>Flow.</strong> All six action flows are flow-only and unreachable from navigation. Exiting mid-flow must release any hold.</li>
+    <li><strong>No search in v1.</strong> Ten categories is navigable. One escape hatch to support. <span class="tag t-src">blueprint §6</span></li>
+  </ul>
+</section>
+
+<section id="s10">
+  <div class="eyebrow rv"><span class="n">10</span><span class="l">Task flows</span><span class="bar"></span></div>
+  <h2 class="rv">Six flows, written out.</h2>
+  <p class="lede rv">Format: trigger → entry → steps → commit → system → success → failure → exit. Shared shell, divergent middles.</p>
+
+  <h3 class="rv">F1 · Subscribe — the launch spine</h3>
+  <p class="rv">Gym membership against the ₹24,000 flexi head. The most valuable flow in v1.</p>
+  <div class="flow rv">
+    <div class="flow-step"><div class="fs-n">1</div><div class="fs-t">Nudge</div><div class="fs-d">Unused gym head, cycle ending</div></div>
+    <div class="flow-step"><div class="fs-n">2</div><div class="fs-t">Benefit detail</div><div class="fs-d">Chains near him, what's included</div></div>
+    <div class="flow-step"><div class="fs-n">3</div><div class="fs-t">Pick a gym</div><div class="fs-d">Location, annual rate</div></div>
+    <div class="flow-step"><div class="fs-n">4</div><div class="fs-t">Term &amp; start</div><div class="fs-d">Annual only — corporate rate</div></div>
+    <div class="flow-step"><div class="fs-n">5</div><div class="fs-t">Review</div><div class="fs-d">Cost to him: zero. Head after: stated</div></div>
+    <div class="flow-step"><div class="fs-n">6</div><div class="fs-t">Start membership</div><div class="fs-d">Single commit</div></div>
+    <div class="flow-step"><div class="fs-n">7</div><div class="fs-t">Activating</div><div class="fs-d">Gym confirms enrolment</div></div>
+    <div class="flow-step"><div class="fs-n">8</div><div class="fs-t">Active</div><div class="fs-d">Member ID, branch, what to show</div></div>
+  </div>
+  <p class="rv"><strong>Failure</strong> — chain rejects, or the head is short. Head short is knowable before step 5 and must block there, not at commit. <strong>Exit</strong> — Home, with the head amount visibly reduced. <strong>Later</strong> — renewal notice before the next cycle, which is a second decision and needs its own screen.</p>
+
+  <h3 class="rv">F2 · Buy — goods against a head</h3>
+  <div class="flow rv">
+    <div class="flow-step"><div class="fs-n">1</div><div class="fs-t">Entry</div><div class="fs-d">Benefit detail</div></div>
+    <div class="flow-step"><div class="fs-n">2</div><div class="fs-t">Choose item</div><div class="fs-d">Model, variant, price</div></div>
+    <div class="flow-step"><div class="fs-n">3</div><div class="fs-t">Delivery</div><div class="fs-d">Address — the one thing we may not hold</div></div>
+    <div class="flow-step"><div class="fs-n">4</div><div class="fs-t">Review</div><div class="fs-d">Covered, or covered-plus-your-share</div></div>
+    <div class="flow-step"><div class="fs-n">5</div><div class="fs-t">Place order</div><div class="fs-d">Value taken at commit</div></div>
+    <div class="flow-step"><div class="fs-n">6</div><div class="fs-t">Ordered</div><div class="fs-d">Then dispatched, then delivered</div></div>
+  </div>
+  <p class="rv"><strong>The hard part.</strong> Buy is where a cart wants to appear. It must not. One item, one order, one commit. If an employee wants two things they place two orders — which is honest, since each may draw on a different head.</p>
+
+  <h3 class="rv">F3 · Book — slot-bearing</h3>
+  <div class="flow rv">
+    <div class="flow-step"><div class="fs-n">1</div><div class="fs-t">Entry</div><div class="fs-d">Benefit detail</div></div>
+    <div class="flow-step"><div class="fs-n">2</div><div class="fs-t">Where</div><div class="fs-d">Venue or clinic</div></div>
+    <div class="flow-step"><div class="fs-n">3</div><div class="fs-t">When</div><div class="fs-d">Live slots</div></div>
+    <div class="flow-step"><div class="fs-n">4</div><div class="fs-t">Review</div><div class="fs-d">Hold prepared, not placed</div></div>
+    <div class="flow-step"><div class="fs-n">5</div><div class="fs-t">Book</div><div class="fs-d">Hold placed</div></div>
+    <div class="flow-step brk"><div class="fs-n">6</div><div class="fs-t">Confirming</div><div class="fs-d">Direct vs aggregator — still open</div></div>
+    <div class="flow-step"><div class="fs-n">7</div><div class="fs-t">Booked</div><div class="fs-d">What to show on arrival</div></div>
+  </div>
+  <p class="rv">The held-to-confirmed window remains the one genuinely undefined moment in the product. The blueprint's hybrid supply model — aggregate first, contract later — guarantees both a fast path and a slow one exist simultaneously.</p>
+
+  <h3 class="rv">F4 · Enrol — approval-gated</h3>
+  <div class="flow rv">
+    <div class="flow-step"><div class="fs-n">1</div><div class="fs-t">Entry</div><div class="fs-d">Course detail, cap and split shown</div></div>
+    <div class="flow-step"><div class="fs-n">2</div><div class="fs-t">Choose course</div><div class="fs-d">Approved platforms only</div></div>
+    <div class="flow-step"><div class="fs-n">3</div><div class="fs-t">Justify</div><div class="fs-d">Link to current role — policy requires it</div></div>
+    <div class="flow-step"><div class="fs-n">4</div><div class="fs-t">Review</div><div class="fs-d">Company 75% · you 25% · stated plainly</div></div>
+    <div class="flow-step"><div class="fs-n">5</div><div class="fs-t">Submit</div><div class="fs-d">Nothing charged yet</div></div>
+    <div class="flow-step"><div class="fs-n">6</div><div class="fs-t">Awaiting approval</div><div class="fs-d">Named approver, no SLA promised</div></div>
+    <div class="flow-step"><div class="fs-n">7</div><div class="fs-t">Approved</div><div class="fs-d">Or rejected, with the reason</div></div>
+    <div class="flow-step"><div class="fs-n">8</div><div class="fs-t">Enrolled</div><div class="fs-d">Platform access</div></div>
+  </div>
+  <p class="rv">New surface area in every direction: an approver identity, a waiting state with no supplier involved, a rejection that is a human decision rather than a system failure, and a cost share the employee agreed to before the wait started.</p>
+
+  <h3 class="rv">F5 · Arrange — no price at commit</h3>
+  <div class="flow rv">
+    <div class="flow-step"><div class="fs-n">1</div><div class="fs-t">Entry</div><div class="fs-d">Relocation, home setup, offsite</div></div>
+    <div class="flow-step"><div class="fs-n">2</div><div class="fs-t">Requirements</div><div class="fs-d">From, to, when, how much</div></div>
+    <div class="flow-step"><div class="fs-n">3</div><div class="fs-t">Submit</div><div class="fs-d">A request, not an order</div></div>
+    <div class="flow-step"><div class="fs-n">4</div><div class="fs-t">We quote</div><div class="fs-d">Against the band cap</div></div>
+    <div class="flow-step"><div class="fs-n">5</div><div class="fs-t">He agrees</div><div class="fs-d">This is the real commit</div></div>
+    <div class="flow-step"><div class="fs-n">6</div><div class="fs-t">Scheduled</div><div class="fs-d">Date, crew, coordinator</div></div>
+  </div>
+  <p class="rv"><strong>The commit moment moves.</strong> Every other archetype commits at step 5 of the app's flow; Arrange commits after we come back with a number. The cover line cannot be computed at first sight — it says "covered to your cap of ₹1,80,000" and the real figure arrives later.</p>
+
+  <h3 class="rv">F6 · Request — internal</h3>
+  <p class="rv">Raise → justification → IT/HR fulfils → issued. One benefit uses it. Worth asking whether it belongs here or in the HRMS the employee already has. <span class="tag t-asm">assumption</span></p>
+
+  <h3 class="rv">Supporting flows</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Flow</th><th>Shape</th><th>Applies to</th></tr></thead>
+      <tbody>
+        <tr><td class="k">First run</td><td>Consent → entitlement resolves → Home with real numbers</td><td>All</td></tr>
+        <tr><td class="k">Cancel</td><td>Confirm → value returns to head → confirmation</td><td>Book, Subscribe, Enrol pre-start</td></tr>
+        <tr><td class="k">Reschedule</td><td>New slot → old released → confirmed</td><td>Book only</td></tr>
+        <tr><td class="k">Return</td><td>Reason → collection → value returns</td><td>Buy only <span class="tag t-gap">policy undefined</span></td></tr>
+        <tr><td class="k">Renew / stop</td><td>Notice → decide → new term or lapse</td><td>Subscribe only</td></tr>
+        <tr><td class="k">Declaration nudge</td><td>Window opens → what each head is worth → deep-link out</td><td>Flexi heads</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s11">
+  <div class="eyebrow rv"><span class="n">11</span><span class="l">Screen inventory</span><span class="bar"></span></div>
+  <h2 class="rv">Shared shell, archetype bodies.</h2>
+  <p class="lede rv">Six flows do not mean six times the screens. Entry, review, commit and confirmation are shared shells with archetype-specific bodies. Only the middles genuinely differ.</p>
+
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Group</th><th>Screens</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="k">First run</td><td>Consent · consent declined · first open never-active · entitlement unresolved · declaration window open</td><td>5</td></tr>
+        <tr><td class="k">Home</td><td>Healthy · spend deadline near · declaration window · active order present · head exhausted · entitlement stale · skeleton · offline · nothing available</td><td>9 — the launch-heavy set</td></tr>
+        <tr><td class="k">Benefits</td><td>Category grid (10) · category detail · category empty · category partly funded</td><td>4</td></tr>
+        <tr><td class="k">Benefit detail</td><td>Flexi-covered · policy with cap · policy with 75/25 share · sponsored free · insurance cashless · you-pay member rate · not funded here · not in your band · not in your city · not live yet · head exhausted · not declared</td><td>12 — one per funding type plus six ineligibility reasons</td></tr>
+        <tr><td class="k">Shared flow shell</td><td>Review · committing · confirmed · failed · exited-with-hold-released</td><td>5</td></tr>
+        <tr><td class="k">Book body</td><td>Venue select · slot select · slot gone · confirming direct · confirming aggregator · what to show on arrival</td><td>6</td></tr>
+        <tr><td class="k">Buy body</td><td>Variant select · delivery address · order placed · dispatched · delivered · return request</td><td>6</td></tr>
+        <tr><td class="k">Subscribe body</td><td>Term select · start date · active membership · renewal notice · cancel term</td><td>5</td></tr>
+        <tr><td class="k">Enrol body</td><td>Justification · cost-share agreement · awaiting approval · approved · rejected · cohort start</td><td>6</td></tr>
+        <tr><td class="k">Arrange body</td><td>Requirements capture · submitted · quote ready · quote review · scheduled · coordinator contact</td><td>6</td></tr>
+        <tr><td class="k">Request body</td><td>Justification · submitted · issued</td><td>3</td></tr>
+        <tr><td class="k">Orders</td><td>Active · past · empty · order detail shell · cancel sheet · cancelled by you · cancelled by supplier</td><td>7</td></tr>
+        <tr><td class="k">Notifications</td><td>List · empty · opened after state changed</td><td>3</td></tr>
+        <tr><td class="k">Profile</td><td>Profile · your allowances (per head) · consent &amp; data · support</td><td>4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="rv"><strong>81 screens.</strong> Volume 1 estimated 42 against one archetype and two funding types. The growth is almost entirely funding-type variants of benefit detail and the five archetype bodies — both are real, and both were missing.</p>
+
+  <div class="note asm rv">
+    <div class="note-h">A defensible reduction</div>
+    <p>Ship Phase 1 only and the set drops sharply: no Enrol, Arrange or Request bodies (15 screens), no policy or sponsored funding variants (2), no approval or quote states. <strong>That leaves roughly 48 screens covering Buy, Subscribe, Book, flexi, insurance and you-pay</strong> — which is exactly the nine live benefits.</p>
+    <p>Design the full 81 as architecture. Build 48. The other 33 have their shells already.</p>
+  </div>
+</section>
+
+<section id="s12">
+  <div class="eyebrow rv"><span class="n">12</span><span class="l">State machines</span><span class="bar"></span></div>
+  <h2 class="rv">One order machine, six exits.</h2>
+
+  <h3 class="rv">Order — shared states</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>State</th><th>Employee-facing</th><th>Value</th><th>Applies to</th></tr></thead>
+      <tbody>
+        <tr><td class="m">draft</td><td>Not committed</td><td>Untouched</td><td>All</td></tr>
+        <tr><td class="m">committing</td><td>One moment, no copy needed</td><td>Being held</td><td>All</td></tr>
+        <tr><td class="m">held</td><td class="k">Undefined — the open one</td><td>Held</td><td>Book, Subscribe</td></tr>
+        <tr><td class="m">awaiting_approval</td><td>With your approver</td><td>Nothing taken</td><td>Enrol, Request</td></tr>
+        <tr><td class="m">awaiting_quote</td><td>We're pricing it</td><td>Nothing taken</td><td>Arrange</td></tr>
+        <tr><td class="m">quoted</td><td>Ready for you to agree</td><td>Nothing taken</td><td>Arrange</td></tr>
+        <tr><td class="m">confirmed</td><td>Six different words — see below</td><td>Taken</td><td>All</td></tr>
+        <tr><td class="m">in_fulfilment</td><td>Dispatched · scheduled · active</td><td>Taken</td><td>Buy, Arrange, Subscribe</td></tr>
+        <tr><td class="m">completed</td><td>Done</td><td>Settled</td><td>All</td></tr>
+        <tr><td class="m">failed</td><td>Couldn't complete · value returned</td><td>Released</td><td>All</td></tr>
+        <tr><td class="m">rejected</td><td>Your approver declined</td><td>Never taken</td><td>Enrol, Request</td></tr>
+        <tr><td class="m">cancelled_by_employee</td><td>Cancelled</td><td>Returned</td><td>All</td></tr>
+        <tr><td class="m">cancelled_by_supplier</td><td>The venue cancelled</td><td>Returned</td><td>Book, Subscribe, Arrange</td></tr>
+        <tr><td class="m">lapsed</td><td>Membership ended</td><td>Settled</td><td>Subscribe</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="rv">"Confirmed" means six different things</h3>
+  <p class="rv">Book — the venue expects you · Buy — it's on its way · Subscribe — your membership is active · Enrol — you have a place · Arrange — it's scheduled · Request — it's issued. <strong>The status component renders the archetype's word, never a generic one.</strong> "Confirmed" alone tells the employee nothing about what happens next.</p>
+
+  <h3 class="rv">Head (flexi entitlement)</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>State</th><th>Employee sees</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td class="m">not_declared</td><td>You didn't set money aside for this</td><td>None until the window</td></tr>
+        <tr><td class="m">window_open</td><td>You could set aside up to ₹24,000</td><td>Deep-link to payroll</td></tr>
+        <tr><td class="m">available</td><td>₹18,400 of ₹24,000 · until 31 March</td><td>Use it</td></tr>
+        <tr><td class="m">partially_held</td><td>₹2,000 set aside for a booking</td><td>View the order</td></tr>
+        <tr><td class="m">expiring</td><td>Amount plus a date, in attention colour</td><td>Use it now</td></tr>
+        <tr><td class="m">exhausted</td><td>All ₹24,000 used</td><td>See what you used it on</td></tr>
+        <tr><td class="m">swept</td><td>Cycle closed · unused amount taxed as salary</td><td>Factual, no blame</td></tr>
+        <tr><td class="m">stale</td><td>Amount with an honest freshness caveat</td><td>Continue or wait <span class="tag t-asm">assumption</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="rv"><code>swept</code> is new and it matters. The blueprint is explicit that unclaimed flexi is swept at year end and taxed as salary — the employee loses money that was already theirs. If the app is honest about that after the fact, it earns the right to nudge harder next cycle.</p>
+
+  <h3 class="rv">Benefit availability</h3>
+  <p class="rv">available · not funded here · not in your band · not in your city · not live yet · head exhausted · not declared. Six of these are not failures and must not look like failures. Only "no availability right now" is transient.</p>
+</section>
+
+<section id="s13">
+  <div class="eyebrow rv"><span class="n">13</span><span class="l">Data &amp; content model</span><span class="bar"></span></div>
+  <h2 class="rv">What each surface needs, and where it comes from.</h2>
+  <p class="lede rv">The catalogue already carries most of this. Benefit detail is largely a rendering problem, not an authoring one.</p>
+
+  <h3 class="rv">Benefit detail — field by field</h3>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Field</th><th>Source</th><th>Required?</th><th>Renders as</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Name</td><td>Catalogue <code>t</code></td><td>Always</td><td>Heading</td></tr>
+        <tr><td class="k">Why it's worth it</td><td>Catalogue <code>src</code></td><td>Always</td><td>Lead paragraph</td></tr>
+        <tr><td class="k">Funding type</td><td>Catalogue <code>f</code></td><td>Always</td><td>Cover line — five variants</td></tr>
+        <tr><td class="k">Amount / cap</td><td><code>amt</code> + payroll</td><td>Where funded</td><td>Value display</td></tr>
+        <tr><td class="k">Status line</td><td>Catalogue <code>st</code></td><td>Always</td><td>Under the cover line</td></tr>
+        <tr><td class="k">Offerings</td><td>Catalogue <code>v</code></td><td>Always</td><td>What you can pick</td></tr>
+        <tr><td class="k">What's included</td><td>Catalogue <code>inc</code></td><td>Always</td><td>List — before commit</td></tr>
+        <tr><td class="k">What's not</td><td>Catalogue <code>exc</code></td><td>Always</td><td>List — before commit, never after</td></tr>
+        <tr><td class="k">Suppliers</td><td>Catalogue <code>vend</code></td><td>Where relevant</td><td>Named brands</td></tr>
+        <tr><td class="k">Action verb</td><td>Catalogue <code>act</code></td><td>Always</td><td>The CTA word itself</td></tr>
+        <tr><td class="k">Claim head</td><td>Catalogue <code>claim</code></td><td>Where funded</td><td class="k">Internal only — never shown</td></tr>
+        <tr><td class="k">Policy citation</td><td>Catalogue <code>meta</code></td><td>Policy-funded</td><td>Collapsed — available, not prominent</td></tr>
+        <tr><td class="k">Phase</td><td>Catalogue <code>ph</code></td><td>Always</td><td class="k">Internal only — gates visibility</td></tr>
+        <tr><td class="k">Availability</td><td>Supply</td><td>Always</td><td>Enables or explains the CTA</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note rv">
+    <div class="note-h">Two fields that must never surface</div>
+    <p><strong>The claim head</strong> — "Non-CTC claim › Relocation › Brokerage" is payroll's language and violates the waterline rule. It is how the system knows which pot to draw from, not something an employee should read.</p>
+    <p><strong>The phase</strong> — an internal supply-readiness marker. "Phase 3" means we have not signed a contract; to an employee it means nothing, and translating it as "coming soon" makes a promise the supply team has not made.</p>
+  </div>
+
+  <h3 class="rv">Exclusions are a pre-commit obligation</h3>
+  <p class="rv">The catalogue carries an <code>exc</code> list on every benefit, and the entries are exactly the things that cause a bad experience: personal training billed separately, joining and locker fees, monthly terms not available at the corporate rate, exam fees the platform charges on top, anything above the annual cap. <strong>These belong before the commit, on the review screen, not in a collapsed section nobody opens.</strong> An employee who discovers a locker fee at the gym counter blames WorkPerks, not the gym.</p>
+
+  <h3 class="rv">Home — the ranked set</h3>
+  <p class="rv">Blueprint §6 defines the inputs precisely: eligibility and balance from payroll · band, location and tenure from HRMS · order history · what is bookable nearby · time to declaration cut-off. Output is 3–5 items. The rule that governs the design: <strong>every item in the set must be actionable right now.</strong> A recommendation the employee cannot act on turns a discovery product into a catalogue, which is the failure mode the whole blueprint is written against.</p>
+</section>
+
+<section id="s14">
+  <div class="eyebrow rv"><span class="n">14</span><span class="l">Component architecture</span><span class="bar"></span></div>
+  <h2 class="rv">Variants driven by funding type and archetype.</h2>
+
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Component</th><th>Variants</th><th>Driven by</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Cover line</td><td>Flexi covered · policy to cap · cost share 75/25 · sponsored free · insurance cashless · member rate vs list · blocked with reason</td><td class="m">funding type</td></tr>
+        <tr><td class="k">Head display</td><td>Available · partially held · expiring · exhausted · swept · stale · not declared · window open</td><td class="m">head state</td></tr>
+        <tr><td class="k">Action CTA</td><td>Book · Buy · Subscribe · Enrol · Arrange · Request — plus blocked, committing, disabled</td><td class="m">archetype</td></tr>
+        <tr><td class="k">Order status</td><td>14 states, rendering the archetype's own word for confirmed</td><td class="m">both</td></tr>
+        <tr><td class="k">Benefit card</td><td>Funded · you pay · not funded here · not in band · not in city · not live</td><td class="m">funding + eligibility</td></tr>
+        <tr><td class="k">Recommendation card</td><td>Same, but always actionable — no unavailable variant exists by definition</td><td class="m">funding type</td></tr>
+        <tr><td class="k">Included / excluded list</td><td>Default · pre-commit emphasis</td><td class="m">position in flow</td></tr>
+        <tr><td class="k">Deadline notice</td><td>Spend cycle: distant · near · final · swept &nbsp;|&nbsp; Declaration: open · closing · closed</td><td class="m">deadline type</td></tr>
+        <tr><td class="k">Category tile</td><td>Populated · thin · empty here</td><td class="m">tenant config</td></tr>
+        <tr><td class="k">Approval block</td><td>Required · pending · approved · rejected</td><td class="m">Enrol, Request</td></tr>
+        <tr><td class="k">Quote block</td><td>Awaiting · ready · agreed</td><td class="m">Arrange</td></tr>
+        <tr><td class="k">Supplier list</td><td>Named brands, location-filtered</td><td class="m">supply cluster</td></tr>
+        <tr><td class="k">Empty state</td><td>Not funded · not in band · not in city · not live · not declared · exhausted</td><td class="m">reason</td></tr>
+        <tr><td class="k">System notice</td><td>Stale · unresolved · offline · degraded</td><td class="m">system</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="rv">Two components carry most of the product's meaning: <strong>the cover line</strong> — the single sentence saying what this costs you — and <strong>the head display</strong> — how much of your own money is still there. Get those two right and the rest is arrangement.</p>
+</section>
+
+<section id="s15">
+  <div class="eyebrow rv"><span class="n">15</span><span class="l">Content &amp; microcopy</span><span class="bar"></span></div>
+  <h2 class="rv">The catalogue already wrote most of the voice.</h2>
+  <p class="lede rv">Its status lines are employee-facing, specific and unapologetic. Adopt them as the register rather than inventing a second one.</p>
+
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>Moment</th><th>Say</th><th>Never</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Flexi head</td><td>₹18,400 of ₹24,000 left · until 31 March</td><td>Wallet balance · entitlement ledger</td></tr>
+        <tr><td class="k">Flexi covered</td><td>Cashless from your gym allowance</td><td>Free · 100% off</td></tr>
+        <tr><td class="k">Cost share</td><td>Hexaware pays 75%, you pay 25%</td><td>Subsidised · partially covered</td></tr>
+        <tr><td class="k">Sponsored</td><td>Hexaware pays — no cost to you</td><td>₹0 · complimentary</td></tr>
+        <tr><td class="k">Insurance</td><td>Cashless at network hospitals</td><td>Covered up to ₹75,000 (unless it is)</td></tr>
+        <tr><td class="k">Member rate</td><td>Your rate ₹2,400 · list ₹3,200</td><td>Special offer · deal · save 25%</td></tr>
+        <tr><td class="k">Not funded here</td><td>Not part of Hexaware's plan</td><td>Not eligible · access denied</td></tr>
+        <tr><td class="k">Not declared</td><td>You didn't set money aside for this. The next window opens in January</td><td>No entitlement found</td></tr>
+        <tr><td class="k">Exhausted</td><td>You've used all ₹24,000 of this allowance</td><td>Insufficient balance</td></tr>
+        <tr><td class="k">Swept</td><td>₹6,000 went unused and was paid as salary, after tax</td><td>Expired · forfeited</td></tr>
+        <tr><td class="k">Approval pending</td><td>With Priya Nair for approval</td><td>Under review · processing</td></tr>
+        <tr><td class="k">Quote coming</td><td>We're pricing your move. Usually two working days</td><td>Request received</td></tr>
+        <tr><td class="k">Failed</td><td>We couldn't complete this. Your ₹2,400 is back in your gym allowance</td><td>Something went wrong</td></tr>
+        <tr><td class="k">Nothing here</td><td>No fitness partners in Pune yet. We'll tell you when there are</td><td>No results found</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="rv">Three vocabularies to keep out</h3>
+  <ul class="rv">
+    <li><strong>Payroll nouns</strong> — CTC claim, Non-CTC claim, flexi head, perquisite, declaration, band GB04, sum insured. The system needs them; the employee does not.</li>
+    <li><strong>Retail verbs</strong> — cart, checkout, deal, offer, discount, redeem, claim. Even where the employee genuinely pays, the register stays "your rate," not "your discount."</li>
+    <li><strong>False generosity</strong> — never describe a member-price item in the language used for a funded one. The employee is paying. Say so.</li>
+  </ul>
+
+  <h3 class="rv">Say the company's name</h3>
+  <p class="rv">"Hexaware pays 75%" is warmer and more accurate than "the company pays 75%," and it reinforces that this is compensation rather than an app's promotion. The tenant name is available on every screen and should be used wherever money comes from the employer.</p>
+</section>
+
+<section id="s16">
+  <div class="eyebrow rv"><span class="n">16</span><span class="l">Edge cases</span><span class="bar"></span></div>
+  <h2 class="rv">Each one needs an employee-facing answer.</h2>
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>What happened</th><th>What he sees</th><th>What he can do</th></tr></thead>
+      <tbody>
+        <tr><td>Payroll feed unavailable</td><td>App works, no amounts, says so plainly</td><td>Browse · be told when ready</td></tr>
+        <tr><td>HRMS feed unavailable</td><td>No personalisation — categories only, no ranked set</td><td>Browse</td></tr>
+        <tr><td>Entitlement stale</td><td>Amount with a freshness caveat</td><td>Continue or wait</td></tr>
+        <tr><td>Declared nothing this cycle</td><td>Benefit visible, zero amount, next window dated</td><td>Nothing — and told so kindly</td></tr>
+        <tr><td>Head exhausted mid-flow</td><td>Blocked at review, before commit, with the figure</td><td>Choose something cheaper · use another head</td></tr>
+        <tr><td>Cost share exceeds what he'll pay</td><td>Split stated at first sight, not at commit</td><td>Proceed knowingly · leave</td></tr>
+        <tr><td>Slot disappears mid-flow</td><td>Before commit wherever possible</td><td>Pick another</td></tr>
+        <tr><td>Supplier confirmation delayed</td><td>Named waiting state with a real expectation</td><td>Leave · be told</td></tr>
+        <tr><td>Approver doesn't respond</td><td>Still pending, approver named, no invented SLA</td><td>Nudge · withdraw</td></tr>
+        <tr><td>Approver rejects</td><td>The decision and the reason, as a human decision</td><td>Revise · choose differently</td></tr>
+        <tr><td>Quote exceeds the band cap</td><td>Cap, quote, and the difference he'd pay</td><td>Accept · reduce scope · decline</td></tr>
+        <tr><td>Delivery fails</td><td>Order state, value still held not lost</td><td>Reschedule · cancel</td></tr>
+        <tr><td>Subscription renews into a new cycle</td><td>Which head it will draw from next year</td><td>Continue · stop</td></tr>
+        <tr><td>Supplier cancels</td><td>Not your fault, and where the value went</td><td>Rebook</td></tr>
+        <tr><td>Cycle closes with money unused</td><td>Plain statement of what was swept and taxed</td><td>Nothing this year — and a better nudge next</td></tr>
+        <tr><td>Offline</td><td>Confirmations readable without network</td><td>Show at the venue anyway</td></tr>
+        <tr><td>Notification opens after state changed</td><td>Current truth, noting it changed</td><td>Act on what's true now</td></tr>
+        <tr><td>Consent declined</td><td>Reduced product, not blocked, where lawful</td><td>Reconsider later</td></tr>
+        <tr><td>Employee leaves the company</td><td class="k">Undefined</td><td class="k">No source covers leaver handling <span class="tag t-gap">gap · new</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s17">
+  <div class="eyebrow rv"><span class="n">17</span><span class="l">Decision queue</span><span class="bar"></span></div>
+  <h2 class="rv">What is still owed, after the catalogue.</h2>
+  <p class="lede rv">The catalogue and blueprint closed several questions from volume 1 and opened four new ones. Net position:</p>
+
+  <div class="tw rv">
+    <table>
+      <thead><tr><th>#</th><th>Question</th><th>Blocks</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td class="m">D-1</td><td class="k">Do employees see benefits their company doesn't fund?</td><td>Discovery entirely · 11 benefits · the empty-product problem</td><td><span class="tag t-gap">new · largest</span></td></tr>
+        <tr><td class="m">D-2</td><td class="k">What does the employee see between held and confirmed?</td><td>Book and Subscribe commit moments</td><td><span class="tag t-gap">carried</span></td></tr>
+        <tr><td class="m">D-3</td><td class="k">Is member-priced spend in v1, or is v1 funded-only?</td><td>4 of 9 live benefits · payment rails · the product's first impression</td><td><span class="tag t-gap">new</span></td></tr>
+        <tr><td class="m">D-4</td><td class="k">Which archetypes ship in v1?</td><td>33 screens · Buy and Subscribe are unavoidable; Enrol and Arrange may not be</td><td><span class="tag t-gap">new</span></td></tr>
+        <tr><td class="m">D-5</td><td class="k">Does the app handle the declaration window, or only the spend cycle?</td><td>Seasonal surface · deep-link out of the product</td><td><span class="tag t-gap">new</span></td></tr>
+        <tr><td class="m">D-6</td><td class="k">Return and refund policy for Buy</td><td>Buy flow completion · closed-loop tension</td><td><span class="tag t-gap">carried</span></td></tr>
+        <tr><td class="m">D-7</td><td class="k">Leaver handling — what happens to a held order and a part-used head</td><td>An inevitable real case with no answer</td><td><span class="tag t-gap">new</span></td></tr>
+        <tr><td class="m">D-8</td><td>Check-in model at the venue</td><td>The arrival moment</td><td><span class="tag t-gap">carried</span></td></tr>
+        <tr><td class="m">E-1</td><td>Insurance utilisation vs IRDAI position</td><td>1 of 9 live benefits</td><td><span class="tag t-esc">legal</span></td></tr>
+        <tr><td class="m">E-2</td><td>Confirming the closed-loop position in writing</td><td>Money language throughout</td><td><span class="tag t-esc">legal</span></td></tr>
+        <tr><td class="m">—</td><td>Card surface</td><td>—</td><td><span class="tag t-src">closed — no card</span></td></tr>
+        <tr><td class="m">—</td><td>Search in v1</td><td>—</td><td><span class="tag t-src">closed — no search</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note warn rv">
+    <div class="note-h">D-1 and D-3 are the two that change the app</div>
+    <p><strong>D-1</strong> decides whether Benefits is a browsable catalogue of ten shelves or a short honest list of what you can act on. Both are defensible; they produce different products.</p>
+    <p><strong>D-3</strong> decides whether WorkPerks v1 is a benefits product or a benefits-and-corporate-rates product. Four of the nine live benefits are member-priced, so excluding them leaves five — of which four sit behind a flexi declaration the employee may not have made.</p>
+    <p>Answer these two before the design build prompt runs. The rest can be assumptions.</p>
+  </div>
+</section>
+
+<section id="s18">
+  <div class="eyebrow rv"><span class="n">18</span><span class="l">Build sequence</span><span class="bar"></span></div>
+  <h2 class="rv">What to design, in what order.</h2>
+
+  <div class="flow rv">
+    <div class="flow-step"><div class="fs-n">1</div><div class="fs-t">Answer D-1, D-3</div><div class="fs-d">Two decisions, one room</div></div>
+    <div class="flow-step"><div class="fs-n">2</div><div class="fs-t">Tokens</div><div class="fs-d">Unchanged from volume 1</div></div>
+    <div class="flow-step"><div class="fs-n">3</div><div class="fs-t">Cover line + head display</div><div class="fs-d">All variants. The product's meaning lives here</div></div>
+    <div class="flow-step"><div class="fs-n">4</div><div class="fs-t">Benefit detail</div><div class="fs-d">Five funding types, six ineligibility reasons</div></div>
+    <div class="flow-step"><div class="fs-n">5</div><div class="fs-t">Subscribe flow</div><div class="fs-d">Gym · the ₹24,000 head · the spine</div></div>
+    <div class="flow-step"><div class="fs-n">6</div><div class="fs-t">Buy flow</div><div class="fs-d">Four of nine live benefits</div></div>
+    <div class="flow-step"><div class="fs-n">7</div><div class="fs-t">Book flow</div><div class="fs-d">Once D-2 is answered</div></div>
+    <div class="flow-step"><div class="fs-n">8</div><div class="fs-t">Home</div><div class="fs-d">Design last — it composes everything above</div></div>
+    <div class="flow-step"><div class="fs-n">9</div><div class="fs-t">Empty + not-yet</div><div class="fs-d">The launch majority</div></div>
+    <div class="flow-step"><div class="fs-n">10</div><div class="fs-t">Orders + notifications</div><div class="fs-d">Shared shell across archetypes</div></div>
+  </div>
+
+  <p class="rv"><strong>Design Home last.</strong> Volume 1 put it first, which is the intuitive order and the wrong one. Home is a composition of the ranked set, the head display and the active-order strip — none of which can be arranged well until each is designed and its variants are known. Designing Home first means designing a layout and then bending the components to fit it.</p>
+
+  <div class="note rv">
+    <div class="note-h">What to hand the design build prompt</div>
+    <p>Replace volume 1's Block A ledger with: <strong>no card, no search, five funding types, six archetypes, Buy and Subscribe before Book, 9 live benefits, ten categories, and the answers to D-1 and D-3.</strong> Everything else in that prompt — tokens, banned vocabulary, Elixir separation, build rules, stop conditions — stands unchanged.</p>
+  </div>
+</section>
+
+<section id="s19">
+  <div class="eyebrow rv"><span class="n">—</span><span class="l">Appendix</span><span class="bar"></span></div>
+  <h2 class="rv">The full catalogue, as the app must render it.</h2>
+  <p class="lede rv">Ten categories, 35 benefits, 184 offerings, 212 named brands across 18 supply clusters. Live status reflects one employer's configuration.</p>
+  <div class="tw"><table><thead><tr><th>Category</th><th>Benefit</th><th>Funded by</th><th>Action</th><th>Phase</th><th>Amount</th><th>Live for this employee</th></tr></thead><tbody><tr><td class="k" rowspan="3">Fitness &amp; Movement</td><td>Gym &amp; fitness memberships</td><td class="m">Flexi</td><td class="m">Subscribe</td><td class="m">P1</td><td>₹24,000 / year</td><td><span class="tag t-src">Yes</span></td></tr><tr><td>Studios &amp; group classes</td><td class="m">Flexi</td><td class="m">Book</td><td class="m">P1</td><td>From your ₹24,000 head</td><td><span class="tag t-src">Yes</span></td></tr><tr><td>Fitness tracking &amp; digital workouts</td><td class="m">You pay</td><td class="m">Subscribe</td><td class="m">P1</td><td>Member price</td><td><span class="tag t-src">Yes</span></td></tr><tr><td class="k" rowspan="6">Health &amp; Clinical Care</td><td>Doctor consultations</td><td class="m">You pay</td><td class="m">Book</td><td class="m">P1</td><td>Member price</td><td><span class="tag t-gap">No — no funding route</span></td></tr><tr><td>Diagnostics &amp; lab tests</td><td class="m">You pay</td><td class="m">Book</td><td class="m">P1</td><td>Member price</td><td><span class="tag t-gap">No — no funding route</span></td></tr><tr><td>Preventive health checks</td><td class="m">You pay</td><td class="m">Book</td><td class="m">P1</td><td>You pay</td><td><span class="tag t-gap">No — no funding route</span></td></tr><tr><td>Pharmacy &amp; medical supplies</td><td class="m">You pay</td><td class="m">Buy</td><td class="m">P1</td><td>Member price</td><td><span class="tag t-src">Yes</span></td></tr><tr><td>Dental &amp; eye care</td><td class="m">You pay</td><td class="m">Book</td><td class="m">P3</td><td>Member price</td><td><span class="tag t-gap">No — no funding route</span></td></tr><tr><td>Health programmes &amp; assessments</td><td class="m">You pay</td><td class="m">Enrol</td><td class="m">P1</td><td>You pay</td><td><span class="tag t-gap">No — no funding route</span></td></tr><tr><td class="k" rowspan="2">Mind &amp; Emotional Wellbeing</td><td>Employee Assistance Programme</td><td class="m">You pay</td><td class="m">Book</td><td class="m">P2</td><td>You pay</td><td><span class="tag t-gap">No — no funding route</span></td></tr><tr><td>Workshops &amp; sensitisation</td><td class="m">Company sponsored</td><td class="m">Arrange</td><td class="m">P2</td><td>Free for you</td><td><span class="tag t-asm">Phase 2</span></td></tr><tr><td class="k" rowspan="2">Nutrition &amp; Food</td><td>Diet &amp; nutrition consults</td><td class="m">You pay</td><td class="m">Book</td><td class="m">P1</td><td>You pay</td><td><span class="tag t-gap">No — no funding route</span></td></tr><tr><td>Sports nutrition &amp; supplements</td><td class="m">You pay</td><td class="m">Buy</td><td class="m">P1</td><td>Member price</td><td><span class="tag t-src">Yes</span></td></tr><tr><td class="k" rowspan="3">Family, Kids &amp; Care</td><td>Childcare &amp; crèche</td><td class="m">You pay</td><td class="m">Enrol</td><td class="m">P3</td><td>You pay</td><td><span class="tag t-gap">No — no funding route</span></td></tr><tr><td>Maternity &amp; new parent</td><td class="m">Insurance</td><td class="m">Book</td><td class="m">P1</td><td>₹50,000 – ₹75,000</td><td><span class="tag t-src">Yes</span></td></tr><tr><td>Elder &amp; parent care</td><td class="m">You pay</td><td class="m">Book</td><td class="m">P3</td><td>Member price</td><td><span class="tag t-gap">No — no funding route</span></td></tr><tr><td class="k" rowspan="5">Learning &amp; Development</td><td>Short courses</td><td class="m">Company policy</td><td class="m">Enrol</td><td class="m">P2</td><td>₹30,000 / year</td><td><span class="tag t-asm">Phase 2</span></td></tr><tr><td>Certifications</td><td class="m">Company policy</td><td class="m">Enrol</td><td class="m">P2</td><td>₹1L – ₹2L by band</td><td><span class="tag t-asm">Phase 2</span></td></tr><tr><td>Higher education</td><td class="m">Company policy</td><td class="m">Enrol</td><td class="m">P2</td><td>Up to ₹5,00,000</td><td><span class="tag t-asm">Phase 2</span></td></tr><tr><td>Books &amp; periodicals</td><td class="m">Flexi</td><td class="m">Buy</td><td class="m">P1</td><td>₹12,000 / year</td><td><span class="tag t-src">Yes</span></td></tr><tr><td>Software, subscriptions &amp; memberships</td><td class="m">You pay</td><td class="m">Subscribe</td><td class="m">P3</td><td>You pay</td><td><span class="tag t-gap">No — no funding route</span></td></tr><tr><td class="k" rowspan="3">Devices &amp; Connectivity</td><td>Mobile handset</td><td class="m">Flexi</td><td class="m">Buy</td><td class="m">P1</td><td>₹48,000 / year</td><td><span class="tag t-src">Yes</span></td></tr><tr><td>Work laptop &amp; IT asset</td><td class="m">Company policy</td><td class="m">Request</td><td class="m">P2</td><td>Company issued</td><td><span class="tag t-asm">Phase 2</span></td></tr><tr><td>Accessories &amp; peripherals</td><td class="m">You pay</td><td class="m">Buy</td><td class="m">P1</td><td>Member price</td><td><span class="tag t-src">Yes</span></td></tr><tr><td class="k" rowspan="3">Travel</td><td>Domestic business travel</td><td class="m">Company policy</td><td class="m">Book</td><td class="m">P2</td><td>₹2,500 – ₹11,000 / night</td><td><span class="tag t-asm">Phase 2</span></td></tr><tr><td>International &amp; contest travel</td><td class="m">Company policy</td><td class="m">Book</td><td class="m">P2</td><td>₹11,000 – ₹22,000 / night</td><td><span class="tag t-asm">Phase 2</span></td></tr><tr><td>Personal &amp; family travel</td><td class="m">Flexi</td><td class="m">Book</td><td class="m">P2</td><td>₹50,000 – ₹1,50,000</td><td><span class="tag t-asm">Phase 2</span></td></tr><tr><td class="k" rowspan="5">Relocation &amp; Living</td><td>Intercity relocation</td><td class="m">Company policy</td><td class="m">Arrange</td><td class="m">P2</td><td>₹20,000 – ₹1,80,000</td><td><span class="tag t-asm">Phase 2</span></td></tr><tr><td>Relocation travel &amp; stay</td><td class="m">Company policy</td><td class="m">Book</td><td class="m">P2</td><td>₹2,000 – ₹11,000 / night</td><td><span class="tag t-asm">Phase 2</span></td></tr><tr><td>Home setup</td><td class="m">Company policy</td><td class="m">Arrange</td><td class="m">P2</td><td>₹10,000 – ₹70,000</td><td><span class="tag t-asm">Phase 2</span></td></tr><tr><td>Furniture &amp; appliance rental</td><td class="m">You pay</td><td class="m">Subscribe</td><td class="m">P3</td><td>Member price</td><td><span class="tag t-asm">Phase 3</span></td></tr><tr><td>Local move &amp; storage</td><td class="m">You pay</td><td class="m">Arrange</td><td class="m">P3</td><td>Member price</td><td><span class="tag t-asm">Phase 3</span></td></tr><tr><td class="k" rowspan="3">Experiences, Events &amp; Recognition</td><td>Company events &amp; offsites</td><td class="m">Company sponsored</td><td class="m">Arrange</td><td class="m">P3</td><td>Free for you</td><td><span class="tag t-asm">Phase 3</span></td></tr><tr><td>Recognition &amp; gifting</td><td class="m">Company policy</td><td class="m">Buy</td><td class="m">P2</td><td>Free for you</td><td><span class="tag t-asm">Phase 2</span></td></tr><tr><td>Digital challenges</td><td class="m">Company sponsored</td><td class="m">Arrange</td><td class="m">P1</td><td>Free for you</td><td><span class="tag t-gap">No — no funding route</span></td></tr></tbody></table></div>
+
+  <h3 class="rv">Benefits with no funding route at this employer</h3>
+  <p class="rv">11 of 35. Whether an employee ever sees these is decision D-1.</p>
+  <div class="tw"><table><thead><tr><th>Benefit</th><th>What the employee is told today</th><th>What would unlock it</th></tr></thead><tbody><tr><td class="k">Doctor consultations</td><td>Not covered by your policy</td><td>Company sponsored as an OPD programme — the most-used benefit wherever it is offered.</td></tr><tr><td class="k">Diagnostics &amp; lab tests</td><td>Covered only around a hospital stay</td><td>Company sponsored, or made claimable against your flexi health head.</td></tr><tr><td class="k">Preventive health checks</td><td>Your company has no programme yet</td><td>Company sponsored. The OSH Code 2020 requires employers with 20 or more staff to arrange periodic medical examination, so this is an obligation rather</td></tr><tr><td class="k">Dental &amp; eye care</td><td>Explicitly excluded from cover</td><td>Company sponsored, or added to the group policy as a rider.</td></tr><tr><td class="k">Health programmes &amp; assessments</td><td>Not funded at your company</td><td>Company sponsored from a wellness budget. The supply is owned, so the only thing missing is a funding decision.</td></tr><tr><td class="k">Employee Assistance Programme</td><td>No programme at your company today</td><td>Company sponsored. It is one contract, and it is the standard way Indian employers buy mental health support.</td></tr><tr><td class="k">Diet &amp; nutrition consults</td><td>Not funded at your company</td><td>Company sponsored from a wellness budget. The supply is owned, so the only thing missing is a funding decision.</td></tr><tr><td class="k">Childcare &amp; crèche</td><td>No crèche head or policy exists</td><td>Company sponsored from a family budget. The Maternity Benefit Act crèche obligation is unaddressed anywhere in your policies.</td></tr><tr><td class="k">Elder &amp; parent care</td><td>Only insurance enrolment exists</td><td>Company sponsored from a family budget — the fastest-growing ask in Indian workplaces.</td></tr><tr><td class="k">Software, subscriptions &amp; memberships</td><td>Not funded at your company</td><td>A Non-CTC claim under business expense — most employers now fund AI and productivity tools the way they already fund stationery.</td></tr><tr><td class="k">Digital challenges</td><td>HR buys it — no cost to you</td><td>Company sponsored from a wellness budget. The supply is owned, so the only thing missing is a funding decision.</td></tr></tbody></table></div>
+
+  <h3 class="rv">Supply clusters</h3>
+  <p class="rv">18 clusters behind 35 benefits. Each is a separate contracting and integration effort, and each determines confirmation latency for the archetypes that depend on it.</p>
+  <div class="tw"><table><thead><tr><th>Supply cluster</th><th>Benefits</th></tr></thead><tbody><tr><td class="k">Clinical — owned supply</td><td>Doctor consultations · Diagnostics &amp; lab tests · Preventive health checks · Health programmes &amp; assessments · Diet &amp; nutrition consults</td></tr><tr><td class="k">Electronics &amp; marketplace goods</td><td>Fitness tracking &amp; digital workouts · Books &amp; periodicals · Mobile handset · Accessories &amp; peripherals</td></tr><tr><td class="k">Learning platforms</td><td>Short courses · Certifications · Higher education</td></tr><tr><td class="k">Corporate travel desk</td><td>Domestic business travel · International &amp; contest travel · Personal &amp; family travel</td></tr><tr><td class="k">Fitness network</td><td>Gym &amp; fitness memberships · Studios &amp; group classes</td></tr><tr><td class="k">Pharmacy &amp; nutrition goods</td><td>Pharmacy &amp; medical supplies · Sports nutrition &amp; supplements</td></tr><tr><td class="k">EAP panel</td><td>Employee Assistance Programme · Workshops &amp; sensitisation</td></tr><tr><td class="k">IT asset &amp; software</td><td>Software, subscriptions &amp; memberships · Work laptop &amp; IT asset</td></tr><tr><td class="k">Packers &amp; movers</td><td>Intercity relocation · Local move &amp; storage</td></tr><tr><td class="k">Events &amp; experiences</td><td>Company events &amp; offsites · Digital challenges</td></tr><tr><td class="k">Dental &amp; vision chains</td><td>Dental &amp; eye care</td></tr><tr><td class="k">Childcare network</td><td>Childcare &amp; crèche</td></tr><tr><td class="k">Insurance &amp; TPA</td><td>Maternity &amp; new parent</td></tr><tr><td class="k">Eldercare &amp; home health</td><td>Elder &amp; parent care</td></tr><tr><td class="k">Stays &amp; serviced apartments</td><td>Relocation travel &amp; stay</td></tr><tr><td class="k">Home services &amp; fit-out</td><td>Home setup</td></tr><tr><td class="k">Furniture rental</td><td>Furniture &amp; appliance rental</td></tr><tr><td class="k">Gifting</td><td>Recognition &amp; gifting</td></tr></tbody></table></div>
+</section>
+
+</div>
+</main>
+
+<script>
+(function(){
+  var rvs=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){rvs.forEach(function(el){el.classList.add('in')});}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px',threshold:0.05});
+  rvs.forEach(function(el){io.observe(el)});}
+  var links=Array.prototype.slice.call(document.querySelectorAll('.rail-nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  function sync(){var y=window.scrollY+140,cur=secs[0];secs.forEach(function(s){if(s.offsetTop<=y)cur=s});
+    links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur.id)});}
+  var t=false;window.addEventListener('scroll',function(){if(!t){window.requestAnimationFrame(function(){sync();t=false});t=true}},{passive:true});
+  sync();
+})();
+</script>
+</body>
+</html>

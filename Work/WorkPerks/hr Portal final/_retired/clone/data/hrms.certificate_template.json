@@ -1,0 +1,58 @@
+[
+  {
+    "id": "TPL-SPOT",
+    "client_id": "CLI-ACME",
+    "name": "Acme spot award",
+    "orientation": "landscape",
+    "page_size": "A4",
+    "version": 3,
+    "active": true,
+    "heading": "Certificate of Recognition",
+    "message": "Awarded to {{name}} for {{reason}}",
+    "signed_by": "Meera Iyer, Chief People Officer",
+    "accent": "#0b57d0",
+    "body_html": "Awarded to {{name}} for {{reason}}"
+  },
+  {
+    "id": "TPL-EOM",
+    "client_id": "CLI-ACME",
+    "name": "Employee of the month",
+    "orientation": "portrait",
+    "page_size": "A4",
+    "version": 1,
+    "active": true,
+    "heading": "Employee of the Month",
+    "message": "Presented to {{name}} in recognition of {{reason}}",
+    "signed_by": "Vikram Shah, Chief Executive",
+    "accent": "#146c2e",
+    "body_html": "Presented to {{name}} in recognition of {{reason}}"
+  },
+  {
+    "id": "TPL-CLASSIC",
+    "client_id": null,
+    "name": "Classic laurel (ready-made)",
+    "orientation": "landscape",
+    "page_size": "A4",
+    "version": 1,
+    "active": true,
+    "heading": "With Thanks",
+    "message": "To {{name}}, with thanks for {{reason}}",
+    "signed_by": "",
+    "accent": "#5b3ea8",
+    "body_html": "To {{name}}, with thanks for {{reason}}"
+  },
+  {
+    "id": "TPL-BAD",
+    "client_id": "CLI-ACME",
+    "name": "Festival card (draft)",
+    "orientation": "landscape",
+    "page_size": "A4",
+    "version": 1,
+    "active": false,
+    "heading": "Season’s Greetings",
+    "message": "Dear {{nmae}}, {{resaon}}",
+    "signed_by": "",
+    "accent": "#a8560c",
+    "body_html": "Dear {{nmae}}, {{resaon}}"
+  }
+]

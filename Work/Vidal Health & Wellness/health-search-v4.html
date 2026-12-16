@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InsurePlus</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────
+   TOKENS
+───────────────────────────────────── */
+:root {
+  --bg: #f9f9f8;
+  --white: #ffffff;
+  --ink: #111110;
+  --ink-2: #6f6e69;
+  --ink-3: #b5b3ad;
+  --ink-4: #e2e1dc;
+  --ink-5: #f0efeb;
+
+  --green: #1a6b3c;
+  --green-bg: #f0f7f3;
+  --green-dot: #22c55e;
+
+  --orange: #9a3412;
+  --orange-bg: #fff7f0;
+  --orange-dot: #f97316;
+
+  --blue: #1e40af;
+  --blue-bg: #f0f4ff;
+  --blue-dot: #3b82f6;
+
+  --red: #991b1b;
+  --red-bg: #fff5f5;
+  --red-dot: #ef4444;
+
+  --radius: 16px;
+  --radius-sm: 8px;
+  --transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; }
+
+body {
+  font-family: 'Instrument Sans', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─────────────────────────────────────
+   LAYOUT  — everything is centered
+───────────────────────────────────── */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px 120px;
+}
+
+/* ─────────────────────────────────────
+   NAV  — weightless
+───────────────────────────────────── */
+.nav {
+  width: 100%; max-width: 600px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 28px 0 0;
+}
+.nav-brand {
+  font-family: 'Instrument Serif', serif;
+  font-size: 16px; font-style: italic;
+  color: var(--ink); letter-spacing: -0.01em;
+}
+.nav-user {
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-user-name {
+  font-size: 13px; color: var(--ink-2);
+}
+.nav-av {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--ink);
+  color: white; font-size: 10px; font-weight: 500;
+  display: flex; align-items: center; justify-content: center;
+  letter-spacing: 0.04em; cursor: pointer;
+}
+
+/* ─────────────────────────────────────
+   WORDMARK / IDLE STATE
+───────────────────────────────────── */
+.idle-headline {
+  width: 100%; max-width: 600px;
+  text-align: center;
+  padding: 72px 0 48px;
+  transition: var(--transition);
+}
+.idle-headline.collapsed {
+  padding: 28px 0 20px;
+}
+.ih-sup {
+  font-size: 11.5px; font-weight: 500;
+  letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--ink-3); margin-bottom: 18px;
+  transition: var(--transition);
+}
+.idle-headline.collapsed .ih-sup { opacity: 0; height: 0; overflow: hidden; margin: 0; }
+.ih-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(38px, 7vw, 56px);
+  font-weight: 400; font-style: italic;
+  line-height: 1.08; letter-spacing: -0.02em;
+  color: var(--ink); margin-bottom: 14px;
+  transition: var(--transition);
+}
+.idle-headline.collapsed .ih-title { font-size: 0; height: 0; overflow: hidden; margin: 0; }
+.ih-sub {
+  font-size: 14px; font-weight: 400;
+  color: var(--ink-3); line-height: 1.6;
+  transition: var(--transition);
+}
+.idle-headline.collapsed .ih-sub { opacity: 0; height: 0; overflow: hidden; }
+
+/* ─────────────────────────────────────
+   SEARCH SURFACE  — the entire product
+───────────────────────────────────── */
+.search-surface {
+  width: 100%; max-width: 600px;
+  position: relative; z-index: 100;
+}
+
+.search-bar {
+  background: var(--white);
+  border: 1px solid var(--ink-4);
+  border-radius: var(--radius);
+  transition: border-color 0.15s, border-radius 0.2s;
+  position: relative;
+  /* No shadow by default */
+}
+.search-bar.has-results {
+  border-radius: var(--radius) var(--radius) 0 0;
+  border-bottom-color: var(--ink-5);
+}
+.search-bar.focused {
+  border-color: var(--ink-3);
+}
+
+/* Input row */
+.input-row {
+  display: flex; align-items: center;
+  padding: 0 18px;
+  height: 56px; gap: 10px;
+}
+
+.i-lens {
+  flex-shrink: 0; color: var(--ink-3);
+  transition: color 0.15s;
+  display: flex; align-items: center;
+}
+.i-lens svg { width: 17px; height: 17px; stroke-width: 1.6; }
+.search-bar.focused .i-lens { color: var(--ink-2); }
+
+.i-field { flex: 1; position: relative; display: flex; align-items: center; }
+.i-input {
+  width: 100%; background: transparent;
+  border: none; outline: none;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15.5px; font-weight: 400;
+  color: var(--ink); letter-spacing: -0.01em;
+  caret-color: var(--ink);
+}
+.i-input::placeholder { color: var(--ink-4); }
+
+/* Ghost — typeahead completion */
+.i-ghost {
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15.5px; font-weight: 400;
+  color: var(--ink-4); pointer-events: none;
+  white-space: nowrap; overflow: hidden;
+  letter-spacing: -0.01em;
+}
+
+/* Intent signal — one small tag, right of input */
+.i-intent {
+  flex-shrink: 0;
+  display: none; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 500;
+  opacity: 0; transform: scale(0.85);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.i-intent.visible {
+  display: flex; opacity: 1; transform: scale(1);
+}
+.i-intent.i-green { background: var(--green-bg); color: var(--green); }
+.i-intent.i-orange { background: var(--orange-bg); color: var(--orange); }
+.i-intent.i-blue { background: var(--blue-bg); color: var(--blue); }
+.i-intent.i-red { background: var(--red-bg); color: var(--red); }
+
+.i-clear {
+  flex-shrink: 0; width: 24px; height: 24px;
+  border-radius: 50%; background: var(--ink-5);
+  border: none; color: var(--ink-3); font-size: 11px;
+  display: none; align-items: center; justify-content: center;
+  cursor: pointer; transition: background 0.1s;
+  font-family: inherit;
+}
+.i-clear.visible { display: flex; }
+.i-clear:hover { background: var(--ink-4); }
+
+/* ─────────────────────────────────────
+   RESULT PANEL  — attached to bar
+───────────────────────────────────── */
+.result-panel {
+  display: none;
+  background: var(--white);
+  border: 1px solid var(--ink-3);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  overflow: hidden;
+  max-height: 520px; overflow-y: auto;
+}
+.result-panel.open { display: block; }
+.result-panel::-webkit-scrollbar { width: 0; }
+
+/* ─────────────────────────────────────
+   ASSIST MODE  — one clarifying question
+───────────────────────────────────── */
+.assist-block {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--ink-5);
+}
+.assist-q {
+  font-size: 13.5px; font-weight: 400;
+  color: var(--ink-2); line-height: 1.5;
+  margin-bottom: 12px;
+}
+.assist-q strong { color: var(--ink); font-weight: 500; }
+
+/* Sentence completion chips — feel like continuations */
+.assist-options {
+  display: flex; flex-direction: column; gap: 2px;
+}
+.assist-opt {
+  display: flex; align-items: center;
+  padding: 8px 10px; border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 400; color: var(--ink-2);
+  cursor: pointer; transition: background 0.1s, color 0.1s;
+  gap: 10px; line-height: 1.4;
+}
+.assist-opt:hover { background: var(--ink-5); color: var(--ink); }
+.assist-opt .ao-line { width: 2px; height: 18px; border-radius: 2px; flex-shrink: 0; }
+.ao-green { background: var(--green-dot); }
+.ao-orange { background: var(--orange-dot); }
+.ao-blue { background: var(--blue-dot); }
+.assist-opt .ao-text { font-size: 14px; color: inherit; }
+.assist-opt .ao-sub { font-size: 12px; color: var(--ink-3); margin-top: 1px; }
+
+/* ─────────────────────────────────────
+   QUICK MODE  — one dominant result
+───────────────────────────────────── */
+.quick-result {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--ink-5);
+}
+.qr-eyebrow {
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--ink-3); margin-bottom: 10px;
+  display: flex; align-items: center; gap: 6px;
+}
+.qr-dot { width: 5px; height: 5px; border-radius: 50%; }
+.qr-main {
+  font-size: 17px; font-weight: 500;
+  color: var(--ink); letter-spacing: -0.02em;
+  line-height: 1.3; margin-bottom: 4px;
+  font-family: 'Instrument Sans', sans-serif;
+}
+.qr-sub {
+  font-size: 13px; color: var(--ink-2);
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.qr-sub .sep { color: var(--ink-4); }
+.qr-tag {
+  display: inline-flex; align-items: center;
+  padding: 2px 8px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 500;
+}
+.tag-g { background: var(--green-bg); color: var(--green); }
+.tag-o { background: var(--orange-bg); color: var(--orange); }
+.tag-b { background: var(--blue-bg); color: var(--blue); }
+.tag-r { background: var(--red-bg); color: var(--red); }
+.tag-n { background: var(--ink-5); color: var(--ink-2); }
+
+.qr-actions {
+  display: flex; align-items: center; gap: 8px; margin-top: 14px;
+}
+
+/* ─────────────────────────────────────
+   INLINE ACTIONS  — typographic buttons
+───────────────────────────────────── */
+.act {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 14px; border-radius: var(--radius-sm);
+  font-size: 13px; font-weight: 500;
+  font-family: 'Instrument Sans', sans-serif;
+  cursor: pointer; transition: var(--transition);
+  border: 1px solid; letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.act-primary {
+  background: var(--ink); border-color: var(--ink); color: white;
+}
+.act-primary:hover { background: #222; }
+.act-ghost {
+  background: transparent; border-color: var(--ink-4); color: var(--ink-2);
+}
+.act-ghost:hover { border-color: var(--ink-3); color: var(--ink); }
+.act-danger { background: transparent; border-color: #fca5a5; color: var(--red); }
+.act-danger:hover { background: var(--red-bg); }
+.act-success { background: var(--green-bg); border-color: #86efac; color: var(--green); }
+.act[disabled] { opacity: .35; cursor: not-allowed; }
+
+/* ─────────────────────────────────────
+   ADDITIONAL RESULTS (secondary)
+───────────────────────────────────── */
+.more-results {
+  padding: 0;
+}
+.mr-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 11px 20px;
+  cursor: pointer; transition: background 0.09s;
+  border-top: 1px solid var(--ink-5);
+}
+.mr-row:hover { background: var(--ink-5); }
+.mr-row.active { background: var(--ink-5); }
+.mr-accent { width: 2px; border-radius: 2px; flex-shrink: 0; align-self: stretch; min-height: 18px; }
+.mr-body { flex: 1; min-width: 0; }
+.mr-name {
+  font-size: 13.5px; font-weight: 500; color: var(--ink);
+  letter-spacing: -0.015em; line-height: 1.3;
+}
+.mr-name mark { background: #fef9c3; border-radius: 2px; padding: 0 1px; font-weight: inherit; color: inherit; }
+.mr-meta {
+  font-size: 12px; color: var(--ink-3); margin-top: 2px;
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.mr-meta .sep { color: var(--ink-4); }
+.mr-right { flex-shrink: 0; text-align: right; }
+.mr-primary { font-size: 13px; font-weight: 500; color: var(--ink); }
+.mr-secondary { font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+.mr-cta {
+  display: inline-flex; padding: 4px 11px;
+  border-radius: 6px; border: 1px solid var(--ink-4);
+  font-size: 12px; font-weight: 500; color: var(--ink-2);
+  cursor: pointer; transition: all 0.1s; margin-top: 4px;
+  font-family: inherit;
+}
+.mr-cta:hover { border-color: var(--ink); color: var(--ink); }
+.mr-cta-primary {
+  background: var(--ink); border-color: var(--ink); color: white;
+}
+.mr-cta-primary:hover { background: #222; }
+
+/* ─────────────────────────────────────
+   INLINE BOOKING  — date + time
+───────────────────────────────────── */
+.booking-inline {
+  display: none; padding: 16px 20px;
+  background: var(--ink-5);
+  border-top: 1px solid var(--ink-4);
+  animation: slideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.booking-inline.open { display: block; }
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.bi-label {
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--ink-3); margin-bottom: 10px;
+}
+.bi-dates { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; margin-bottom: 14px; }
+.bi-dates::-webkit-scrollbar { display: none; }
+.bi-date {
+  flex-shrink: 0; width: 48px; text-align: center;
+  padding: 8px 0; border-radius: 10px;
+  background: var(--white); border: 1px solid var(--ink-4);
+  cursor: pointer; transition: all 0.13s;
+}
+.bi-date:hover { border-color: var(--ink-3); }
+.bi-date.on { background: var(--ink); border-color: var(--ink); }
+.bi-date .bd-d { font-size: 10px; color: var(--ink-3); margin-bottom: 3px; }
+.bi-date .bd-n { font-size: 15px; font-weight: 600; color: var(--ink); font-family: 'Instrument Sans', sans-serif; }
+.bi-date .bd-a { font-size: 9.5px; color: var(--green); margin-top: 2px; }
+.bi-date.on .bd-d, .bi-date.on .bd-n { color: white; }
+.bi-date.on .bd-a { color: rgba(255,255,255,0.6); }
+.bi-date.full .bd-a { color: var(--ink-4); }
+
+.bi-times { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.bi-time {
+  padding: 7px 13px; border-radius: var(--radius-sm);
+  background: var(--white); border: 1px solid var(--ink-4);
+  font-size: 13px; font-weight: 500; color: var(--ink-2);
+  cursor: pointer; transition: all 0.1s;
+  font-family: 'Instrument Sans', monospace;
+}
+.bi-time:hover { border-color: var(--ink); color: var(--ink); }
+.bi-time.on { background: var(--ink); border-color: var(--ink); color: white; }
+.bi-time.na { opacity: 0.3; cursor: not-allowed; text-decoration: line-through; pointer-events: none; }
+
+.bi-confirm {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 12px; border-top: 1px solid var(--ink-4);
+}
+.bi-summary { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+.bi-summary strong { color: var(--ink); font-weight: 500; }
+
+/* ─────────────────────────────────────
+   SUCCESS / CONFIRMATION  — inline
+───────────────────────────────────── */
+.confirm-block {
+  padding: 18px 20px;
+  border-top: 1px solid #bbf7d0;
+  background: var(--green-bg);
+  animation: slideDown 0.2s ease;
+}
+.cb-head {
+  font-size: 14.5px; font-weight: 500; color: var(--green);
+  letter-spacing: -0.01em; margin-bottom: 4px;
+}
+.cb-body { font-size: 13px; color: #166534; line-height: 1.5; }
+.cb-ref { font-size: 11px; color: #86efac; margin-top: 5px; font-family: 'Instrument Sans', monospace; }
+.cb-acts { display: flex; gap: 7px; margin-top: 12px; flex-wrap: wrap; }
+
+.cancel-block {
+  padding: 18px 20px;
+  border-top: 1px solid #fca5a5;
+  background: var(--red-bg);
+  animation: slideDown 0.2s ease;
+}
+.xb-head { font-size: 14.5px; font-weight: 500; color: var(--red); margin-bottom: 4px; }
+.xb-body { font-size: 13px; color: #991b1b; }
+.xb-acts { display: flex; gap: 7px; margin-top: 12px; }
+
+/* ─────────────────────────────────────
+   EMERGENCY STATE  — surface override
+───────────────────────────────────── */
+.emergency-bar {
+  display: none;
+  padding: 14px 20px;
+  background: var(--red-bg);
+  border-bottom: 1px solid #fca5a5;
+  animation: slideDown 0.15s ease;
+}
+.emergency-bar.show { display: block; }
+.eb-head {
+  font-size: 13.5px; font-weight: 500; color: var(--red);
+  display: flex; align-items: center; gap: 7px;
+  margin-bottom: 8px;
+}
+.eb-pulse {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--red-dot);
+  animation: emergPulse 0.9s ease-in-out infinite;
+}
+@keyframes emergPulse {
+  0%,100%{transform:scale(1);opacity:1;}
+  50%{transform:scale(1.4);opacity:0.6;}
+}
+.eb-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ─────────────────────────────────────
+   COLLAPSED TRANSACTION HISTORY
+───────────────────────────────────── */
+.history-surface {
+  width: 100%; max-width: 600px;
+  margin-top: 40px;
+}
+.history-label {
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--ink-3); margin-bottom: 12px;
+  padding: 0 2px;
+}
+.history-list { display: flex; flex-direction: column; gap: 1px; }
+
+.h-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 14px; border-radius: var(--radius-sm);
+  cursor: pointer; transition: background 0.1s;
+  background: transparent;
+}
+.h-item:hover { background: var(--white); }
+.h-item.expanded { background: var(--white); border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+
+.h-dot {
+  width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 1px;
+}
+.h-dot-g { background: var(--green-dot); }
+.h-dot-o { background: var(--orange-dot); }
+.h-dot-b { background: var(--blue-dot); }
+
+.h-text { flex: 1; }
+.h-title { font-size: 13px; font-weight: 400; color: var(--ink-2); letter-spacing: -0.01em; }
+.h-date { font-size: 12px; color: var(--ink-3); margin-top: 1px; }
+.h-status {
+  font-size: 11.5px; font-weight: 500;
+  padding: 2px 8px; border-radius: 999px;
+}
+.h-expand-area {
+  display: none;
+  padding: 12px 14px 14px;
+  background: var(--white);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  border-top: 1px solid var(--ink-5);
+  animation: slideDown 0.18s ease;
+}
+.h-expand-area.open { display: block; }
+.h-expand-content { font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+.h-expand-actions { display: flex; gap: 7px; margin-top: 10px; }
+
+/* ─────────────────────────────────────
+   BOTTOM ANCHORED FOOTER  — no navigation
+───────────────────────────────────── */
+.bottom-hint {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11.5px; color: var(--ink-3);
+  pointer-events: none;
+  animation: fadeIn 1s 1s both;
+}
+.bh-kbd {
+  background: var(--white); border: 1px solid var(--ink-4);
+  border-radius: 5px; padding: 2px 6px;
+  font-size: 11px; color: var(--ink-3);
+}
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+/* ─────────────────────────────────────
+   STATE DEMONSTRATIONS (dev panels)
+───────────────────────────────────── */
+.state-nav {
+  width: 100%; max-width: 600px;
+  display: flex; align-items: center; justify-content: center;
+  gap: 6px; flex-wrap: wrap;
+  margin: 0 0 48px;
+  padding: 20px 0 0;
+}
+.state-btn {
+  padding: 6px 13px; border-radius: 999px;
+  border: 1px solid var(--ink-4); background: var(--white);
+  font-size: 12px; font-weight: 400; color: var(--ink-2);
+  cursor: pointer; transition: all 0.12s;
+  font-family: inherit;
+}
+.state-btn:hover { border-color: var(--ink-2); color: var(--ink); }
+.state-btn.active { background: var(--ink); border-color: var(--ink); color: white; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-brand">InsurePlus</div>
+    <div class="nav-user">
+      <span class="nav-user-name">Shantanu</span>
+      <div class="nav-av">SK</div>
+    </div>
+  </nav>
+
+  <!-- STATE DEMO SWITCHER -->
+  <div class="state-nav" id="stateNav">
+    <button class="state-btn active" onclick="setDemo(0,this)">Idle</button>
+    <button class="state-btn" onclick="setDemo(1,this)">Assist</button>
+    <button class="state-btn" onclick="setDemo(2,this)">Quick book</button>
+    <button class="state-btn" onclick="setDemo(3,this)">Multi-intent</button>
+    <button class="state-btn" onclick="setDemo(4,this)">Coverage</button>
+    <button class="state-btn" onclick="setDemo(5,this)">Claim</button>
+    <button class="state-btn" onclick="setDemo(6,this)">Reschedule</button>
+    <button class="state-btn" onclick="setDemo(7,this)">History</button>
+    <button class="state-btn" onclick="setDemo(8,this)">Emergency</button>
+  </div>
+
+  <!-- IDLE HEADLINE -->
+  <div class="idle-headline" id="headline">
+    <div class="ih-sup">Health · Insurance · Search</div>
+    <h1 class="ih-title">Everything health,<br>at one place.</h1>
+    <p class="ih-sub">Book doctors, track claims, check policy coverage — all from here. No pages. No navigation.</p>
+  </div>
+
+  <!-- SEARCH SURFACE -->
+  <div class="search-surface">
+    <div class="search-bar" id="searchBar">
+
+      <div class="input-row">
+        <span class="i-lens">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </span>
+        <div class="i-field">
+          <input id="searchInput" class="i-input" type="text"
+            placeholder="Search doctors, hospitals, claims, policy…"
+            autocomplete="off" spellcheck="false"/>
+          <span class="i-ghost" id="ghostText"></span>
+        </div>
+        <div class="i-intent" id="intentTag"></div>
+        <button class="i-clear" id="clearBtn" onclick="resetSearch()">✕</button>
+      </div>
+
+      <!-- Result panel -->
+      <div class="result-panel" id="resultPanel"></div>
+
+    </div>
+  </div>
+
+  <!-- HISTORY (shown in state 7) -->
+  <div class="history-surface" id="historySurface" style="display:none">
+    <div class="history-label">Recent Activity</div>
+    <div class="history-list" id="historyList"></div>
+  </div>
+
+</div>
+
+<div class="bottom-hint">
+  <span class="bh-kbd">⌘K</span> <span>to search</span>
+  <span style="margin:0 4px;color:var(--ink-4)">·</span>
+  <span class="bh-kbd">Tab</span> <span>to complete</span>
+</div>
+
+<script>
+/* ══════════════ DATA ══════════════ */
+const DB = {
+  docs: [
+    {id:'d1',name:'Dr. Priya Mehta',   spec:'Cardiologist',        hosp:'Apollo Hospitals',   loc:'Bandra, Mumbai',        r:'4.9',fee:'₹800',  nxt:'Today',      exp:'18 yrs',cov:true, sl:['09:30','10:00','10:30','11:30','14:00','15:30','16:30']},
+    {id:'d2',name:'Dr. Arjun Rao',     spec:'Orthopaedic Surgeon', hosp:'Apollo Spectra',      loc:'Koramangala, Bengaluru',r:'4.8',fee:'₹600',  nxt:'Tomorrow',   exp:'12 yrs',cov:true, sl:['09:00','09:30','12:00','14:30','16:00']},
+    {id:'d3',name:'Dr. Sunita Kapoor', spec:'Dermatologist',       hosp:'Fortis Healthcare',  loc:'Vasant Kunj, Delhi',    r:'4.7',fee:'₹500',  nxt:'Today',      exp:'9 yrs', cov:false,sl:['11:00','12:30','15:00','17:00']},
+    {id:'d4',name:'Dr. Rohit Verma',   spec:'Neurologist',         hosp:'Apollo Hospitals',   loc:'Hyderabad',             r:'4.9',fee:'₹1,200',nxt:'Thu 20 Feb', exp:'21 yrs',cov:true, sl:['10:00','11:00','14:30']},
+  ],
+  claims: [
+    {id:'CL-2025-0031',type:'Surgery',         hosp:'Apollo Spectra',   st:'Pending Docs',date:'3 Feb',  amt:'₹1,15,000',set:null},
+    {id:'CL-2025-0044',type:'Diagnostic',       hosp:'SRL Diagnostics', st:'Approved',    date:'9 Feb',  amt:'₹6,800',  set:'₹6,500'},
+    {id:'CL-2024-0761',type:'OPD Consultation', hosp:'Fortis Healthcare',st:'Under Review',date:'28 Jan',amt:'₹8,200',  set:null},
+  ],
+  policy:{sum:'₹10,00,000',rem:'₹7,23,400',used:28,renewal:'31 Mar 2025',name:'Gold Family'},
+  apts:[
+    {id:'a1',doc:'Dr. Priya Mehta',spec:'Cardiologist',    date:'18 Feb, 10:30 AM',hosp:'Apollo, Bandra'},
+    {id:'a2',doc:'Dr. Arjun Rao',  spec:'Orthopaedic',     date:'24 Feb, 09:00 AM',hosp:'Apollo Spectra, Bengaluru'},
+  ]
+};
+
+/* ══════════════ STATE ══════════════ */
+let S = { q:'', panel:null, date:'18', time:null, demo:-1 };
+const $si   = document.getElementById('searchInput');
+const $bar  = document.getElementById('searchBar');
+const $rp   = document.getElementById('resultPanel');
+const $gt   = document.getElementById('ghostText');
+const $it   = document.getElementById('intentTag');
+const $clr  = document.getElementById('clearBtn');
+const $hl   = document.getElementById('headline');
+const $hist = document.getElementById('historySurface');
+
+/* ══════════════ INTENT ══════════════ */
+function detectIntent(q){
+  const t=q.toLowerCase(), r=new Set();
+  if(/apollo|fortis|rainbow|manipal|hospital/.test(t)) r.add('hospital');
+  if(/\bdr\b|\bdr\.\b|doctor|cardiolog|ortho|derma|neuro|paed|gastro|physician|surgeon/.test(t)) r.add('doctor');
+  if(/claim|reimburse|cashless|cl-/.test(t)) r.add('claim');
+  if(/policy|premium|renew|insure|cover|sum/.test(t)) r.add('policy');
+  if(/test|mri|scan|blood|lab|lipid|hba1c/.test(t)) r.add('test');
+  if(/cancel|reschedule|postpone/.test(t)) r.add('manage');
+  if(/my appoint|upcoming|today|tomorrow/.test(t)) r.add('apts');
+  if(/emergency|urgent|chest pain|911|sos/.test(t)) r.add('emergency');
+  return r.size?[...r]:['general'];
+}
+
+const INTENT_CONF = {
+  doctor:  {label:'Doctor',   cls:'i-green'},
+  hospital:{label:'Hospital', cls:'i-green'},
+  claim:   {label:'Claim',    cls:'i-orange'},
+  policy:  {label:'Policy',   cls:'i-blue'},
+  test:    {label:'Test',     cls:'i-blue'},
+  manage:  {label:'Manage',   cls:'i-orange'},
+  apts:    {label:'Appointments',cls:'i-green'},
+  emergency:{label:'Emergency',cls:'i-red'},
+};
+
+function setIntentTag(ints){
+  const f = ints[0];
+  if(f==='general'){$it.className='i-intent';return;}
+  const c = INTENT_CONF[f];
+  if(!c){$it.className='i-intent';return;}
+  $it.className = `i-intent visible ${c.cls}`;
+  $it.textContent = c.label;
+}
+
+/* ══════════════ GHOST ══════════════ */
+const GHOST_MAP = [
+  ['apollo ',  'book a doctor at Apollo?'],
+  ['apollo',   'apollo — doctor, hospital or cashless?'],
+  ['fortis',   'fortis — doctors or cashless claims?'],
+  ['fort',     'fortis healthcare…'],
+  ['dr.',      'Dr. Mehta, Dr. Rao, Dr. Kapoor…'],
+  ['dr ',      'search any doctor by name'],
+  ['dr',       'Dr. Mehta, Dr. Rao, Dr. Kapoor…'],
+  ['cardio',   'cardiologist — which city?'],
+  ['claim',    'claims — enter ID, type or check status'],
+  ['policy',   'policy — coverage, renewal, members'],
+  ['test',     'tests — full body, blood, MRI…'],
+  ['mri',      'MRI — brain, spine or knee?'],
+  ['blood',    'blood — CBC, lipid profile, HbA1c…'],
+  ['cancel',   'cancel — which appointment?'],
+  ['reschedu', 'reschedule Dr. Mehta or Dr. Rao?'],
+  ['my app',   'my upcoming appointments'],
+  ['emergen',  'emergency — finding nearest options…'],
+];
+function updateGhost(q){
+  const ql=q.toLowerCase();
+  let hint='';
+  for(const[k,v] of GHOST_MAP){
+    if(ql===k||(ql.length>=2&&k.startsWith(ql)&&k!==ql)){hint=v;break;}
+  }
+  $gt.textContent = (q&&hint) ? hint : '';
+}
+
+/* ══════════════ HIGHLIGHT ══════════════ */
+function hl(t,q){
+  if(!q||q.length<2) return t;
+  return t.replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi'),'<mark>$1</mark>');
+}
+
+/* ══════════════ BOOKING PANEL ══════════════ */
+function buildBooking(doc, pid){
+  const DATES=[
+    {d:'Mon',n:'17',a:'5'},{d:'Tue',n:'18',a:'3'},
+    {d:'Wed',n:'19',a:'7'},{d:'Thu',n:'20',a:'2'},
+    {d:'Fri',n:'21',a:'4'},{d:'Sat',n:'22',a:null},
+  ];
+  const NA=['11:30','14:00'];
+  const selD = S.date||'18';
+  const selT = S.time;
+
+  const dHtml = DATES.map(d=>`
+    <div class="bi-date ${d.n===selD?'on':''} ${!d.a?'full':''}"
+      onclick="pickD('${d.n}','${pid}')">
+      <div class="bd-d">${d.d}</div>
+      <div class="bd-n">${d.n}</div>
+      <div class="bd-a">${d.a?d.a+' left':'Full'}</div>
+    </div>`).join('');
+
+  const tHtml = doc.sl.map(t=>`
+    <div class="bi-time ${NA.includes(t)?'na':''} ${t===selT?'on':''}"
+      onclick="${NA.includes(t)?'':` pickT('${t}','${pid}')`}">${t}
+    </div>`).join('');
+
+  const rdy = selD && selT;
+  return `
+    <div class="booking-inline open" id="bi-${pid}">
+      <div class="bi-label">Select date — Feb 2025</div>
+      <div class="bi-dates">${dHtml}</div>
+      <div class="bi-label">Available times${selD?' · Feb '+selD:''}</div>
+      <div class="bi-times">${tHtml}</div>
+      <div class="bi-confirm">
+        <div class="bi-summary">
+          ${rdy?`<strong>Feb ${selD} · ${selT}</strong> · ${doc.hosp}`
+           :selD?`Feb ${selD} selected — choose a time`
+           :'Select a date to continue'}
+        </div>
+        <button class="act act-primary" onclick="confirmBook('${doc.id}','${pid}')"
+          ${rdy?'':'disabled'}>Confirm booking</button>
+      </div>
+    </div>`;
+}
+
+function openPanel(docId,pid){
+  if(S.panel===pid){S.panel=null;S.date='18';S.time=null;render(S.q);return;}
+  S.panel=pid; S.date='18'; S.time=null; render(S.q);
+}
+function closePanel(){S.panel=null;S.date=null;S.time=null;render(S.q);}
+function pickD(n,pid){S.date=n;S.time=null;render(S.q);}
+function pickT(t,pid){S.time=t;render(S.q);}
+
+function confirmBook(docId,pid){
+  const doc=DB.docs.find(d=>d.id===docId);
+  const ref='APT-'+Math.random().toString(36).substr(2,6).toUpperCase();
+  S.panel=null;
+  $rp.innerHTML=`
+    <div class="confirm-block">
+      <div class="cb-head">Appointment confirmed</div>
+      <div class="cb-body">${doc.name} · ${doc.spec} · Feb ${S.date||'18'}, ${S.time||'10:00'} · ${doc.hosp}</div>
+      <div class="cb-ref">${ref} · SMS sent · +91 98xxx xxxxx</div>
+      <div class="cb-acts">
+        <button class="act act-ghost" style="font-size:12px;padding:5px 11px;" onclick="go('reschedule Dr Mehta')">Reschedule</button>
+        <button class="act act-ghost" style="font-size:12px;padding:5px 11px;" onclick="go('cancel appointment')">Cancel</button>
+        <button class="act act-ghost" style="font-size:12px;padding:5px 11px;" onclick="go('my appointments')">My appointments</button>
+      </div>
+    </div>`;
+}
+
+function doCancelApt(id){
+  $rp.innerHTML=`
+    <div class="cancel-block">
+      <div class="xb-head">Appointment cancelled</div>
+      <div class="xb-body">Cancellation confirmed. No fee applies.</div>
+      <div class="xb-acts">
+        <button class="act act-ghost" style="font-size:12px;padding:5px 11px;" onclick="go('book cardiologist')">Book new</button>
+        <button class="act act-ghost" style="font-size:12px;padding:5px 11px;" onclick="go('my appointments')">My appointments</button>
+      </div>
+    </div>`;
+}
+
+window.openPanel=openPanel; window.closePanel=closePanel;
+window.pickD=pickD; window.pickT=pickT;
+window.confirmBook=confirmBook; window.doCancelApt=doCancelApt;
+
+/* ══════════════ ASSIST MODE ══════════════ */
+function assistBlock(q){
+  const ql=q.toLowerCase().trim();
+  let cfg=null;
+
+  if(ql==='apollo'||ql==='apollo ') cfg={
+    q:`You searched <strong>Apollo</strong> — what are you looking for?`,
+    opts:[
+      {line:'ao-green',text:'Book a doctor at Apollo',sub:'See available specialists today',q:'Apollo doctor cardiologist'},
+      {line:'ao-blue', text:'Check coverage & cashless',sub:'In-network, direct billing',q:'cashless Apollo coverage'},
+      {line:'ao-orange',text:'View hospital details',sub:'Locations, beds, specialities',q:'Apollo hospital details'},
+    ]
+  };
+  else if(ql.startsWith('fort')) cfg={
+    q:`Searching <strong>Fortis</strong> — what would you like?`,
+    opts:[
+      {line:'ao-green',text:'Book a doctor at Fortis',sub:'Dermatology, Cardiology, more',q:'Fortis doctor'},
+      {line:'ao-blue', text:'Is Fortis cashless with my policy?',sub:'Check network coverage',q:'Fortis cashless policy coverage'},
+    ]
+  };
+  else if(/^dr\.?\s*$/.test(ql)||/^dr\.?\s*m/.test(ql)) cfg={
+    q:`Looking for <strong>Dr. Mehta</strong>?`,
+    opts:[
+      {line:'ao-green',text:'Book an appointment',sub:'See slots for this week',q:'book Dr Mehta cardiologist'},
+      {line:'ao-orange',text:'Reschedule existing booking',sub:'Change date or time',q:'reschedule Dr Mehta'},
+    ]
+  };
+  else if(ql==='cardio'||ql==='cardiolog') cfg={
+    q:`Finding a <strong>Cardiologist</strong> — where?`,
+    opts:[
+      {line:'ao-green',text:'Apollo Hospitals, Mumbai',sub:'Dr. Priya Mehta · Available today · ₹800',q:'cardiologist Apollo Mumbai'},
+      {line:'ao-green',text:'Fortis, Delhi',sub:'2 doctors available this week',q:'cardiologist Fortis Delhi'},
+      {line:'ao-blue', text:'Only covered in my policy',sub:'Show in-network doctors only',q:'cardiologist covered in-network'},
+    ]
+  };
+  else if(ql==='claim') cfg={
+    q:`Which claim are you looking for?`,
+    opts:[
+      {line:'ao-orange',text:'View my recent claims',sub:'Status, settlement, documents',q:'my claims status'},
+      {line:'ao-orange',text:'Submit a new claim',sub:'Hospitalisation, OPD, pharmacy',q:'submit new claim'},
+      {line:'ao-blue', text:'Check if treatment is covered',sub:'Before admission or procedure',q:'is my treatment covered policy'},
+    ]
+  };
+  else if(ql==='mri') cfg={
+    q:`Which MRI are you looking for?`,
+    opts:[
+      {line:'ao-blue',text:'MRI Brain',sub:'With or without contrast · from ₹5,999',q:'MRI Brain Apollo covered'},
+      {line:'ao-blue',text:'MRI Spine',sub:'Cervical or lumbar',q:'MRI Spine covered'},
+      {line:'ao-blue',text:'MRI Knee',sub:'Sports injury, joint pain',q:'MRI Knee covered'},
+    ]
+  };
+  if(!cfg) return '';
+  return `
+    <div class="assist-block">
+      <div class="assist-q">${cfg.q}</div>
+      <div class="assist-options">${cfg.opts.map(o=>`
+        <div class="assist-opt" onclick="go('${o.q}')">
+          <div class="ao-line ${o.line}"></div>
+          <div>
+            <div class="ao-text">${o.text}</div>
+            ${o.sub?`<div class="ao-sub">${o.sub}</div>`:''}
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+/* ══════════════ MAIN RENDER ══════════════ */
+function render(q){
+  const ql=q.toLowerCase().trim();
+  if(!ql){close();return;}
+  open();
+  const ints=detectIntent(q);
+  let html='';
+
+  /* EMERGENCY OVERRIDE */
+  if(ints.includes('emergency')){
+    html=`
+      <div class="emergency-bar show">
+        <div class="eb-head"><div class="eb-pulse"></div>Emergency detected — showing nearest options</div>
+        <div class="eb-actions">
+          <button class="act" style="background:#ef4444;border-color:#ef4444;color:white;font-size:12.5px;padding:6px 14px;" onclick="go('nearest emergency hospital')">Nearest ER</button>
+          <button class="act act-ghost" style="font-size:12.5px;padding:6px 14px;" onclick="go('teleconsult urgent')">Urgent teleconsult</button>
+          <button class="act act-ghost" style="font-size:12.5px;padding:6px 14px;">Call 112</button>
+        </div>
+      </div>`;
+    $rp.innerHTML=html; return;
+  }
+
+  /* ASSIST BAR */
+  html += assistBlock(q);
+
+  /* MY APPOINTMENTS */
+  if(ints.includes('apts')){
+    html+=`<div style="padding:14px 20px 4px;"><div class="qr-eyebrow"><div class="qr-dot" style="background:var(--green-dot)"></div>Appointments</div></div>`;
+    DB.apts.forEach(a=>{
+      const pid='rs-'+a.id;
+      html+=`
+        <div class="mr-row">
+          <div class="mr-accent" style="background:var(--green-dot)"></div>
+          <div class="mr-body">
+            <div class="mr-name">${a.doc}</div>
+            <div class="mr-meta">${a.spec} <span class="sep">·</span> ${a.date} <span class="sep">·</span> ${a.hosp}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="mr-cta" onclick="openPanel('d1','${pid}')">Reschedule</button>
+            <button class="mr-cta" style="border-color:#fca5a5;color:var(--red);" onclick="doCancelApt('${a.id}')">Cancel</button>
+          </div>
+        </div>
+        ${S.panel===pid?buildBooking(DB.docs[0],pid):''}`;
+    });
+  }
+
+  /* MANAGE */
+  else if(ints.includes('manage')&&!ints.includes('apts')){
+    html+=`<div style="padding:14px 20px 4px;"><div class="qr-eyebrow"><div class="qr-dot" style="background:var(--orange-dot)"></div>Manage Booking</div></div>`;
+    DB.apts.forEach(a=>{
+      const pid='mg-'+a.id;
+      html+=`
+        <div class="mr-row">
+          <div class="mr-accent" style="background:var(--orange-dot)"></div>
+          <div class="mr-body">
+            <div class="mr-name">${a.doc}</div>
+            <div class="mr-meta">${a.date} <span class="sep">·</span> ${a.hosp}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="mr-cta" onclick="openPanel('d1','${pid}')">Reschedule</button>
+            <button class="mr-cta" style="border-color:#fca5a5;color:var(--red);" onclick="doCancelApt('${a.id}')">Cancel</button>
+          </div>
+        </div>
+        ${S.panel===pid?buildBooking(DB.docs[0],pid):''}`;
+    });
+  }
+
+  else {
+    /* DOCTORS — QUICK MODE: one dominant + secondary */
+    const showDoc=ints.includes('doctor')||ints.includes('hospital')||ints.includes('general');
+    if(showDoc){
+      const m=DB.docs.filter(d=>
+        d.name.toLowerCase().includes(ql)||
+        d.spec.toLowerCase().includes(ql)||
+        d.hosp.toLowerCase().includes(ql)||
+        d.loc.toLowerCase().includes(ql)||
+        (ql.includes('cover')&&d.cov)||
+        (ql.includes('today')&&d.nxt==='Today')||
+        ql.length>=3
+      ).slice(0,4);
+      if(m.length){
+        const top=m[0];
+        const pid='bk-'+top.id;
+        const op=S.panel===pid;
+        /* DOMINANT RESULT */
+        html+=`
+          <div class="quick-result">
+            <div class="qr-eyebrow"><div class="qr-dot" style="background:var(--green-dot)"></div>Best match</div>
+            <div class="qr-main">${hl(top.name,q)}</div>
+            <div class="qr-sub">
+              ${top.spec}
+              <span class="sep">·</span> ${top.hosp}
+              <span class="sep">·</span> ${top.loc}
+            </div>
+            <div class="qr-sub" style="margin-top:6px;">
+              <span>★ ${top.r}</span>
+              <span class="sep">·</span> ${top.exp}
+              <span class="sep">·</span> ${top.fee}
+              <span class="qr-tag ${top.cov?'tag-g':'tag-r'}">${top.cov?'Covered':'Out of network'}</span>
+              <span class="qr-tag tag-n">${top.nxt}</span>
+            </div>
+            <div class="qr-actions">
+              <button class="act act-primary" onclick="openPanel('${top.id}','${pid}')">${op?'Close booking':'Book appointment'}</button>
+              <button class="act act-ghost" onclick="go('${top.spec} alternatives')">See alternatives</button>
+              ${!top.cov?`<button class="act act-ghost" onclick="go('covered ${top.spec}')">Find covered doctor</button>`:''}
+            </div>
+          </div>
+          ${op?buildBooking(top,pid):''}`;
+
+        /* SECONDARY LIST */
+        if(m.length>1){
+          html+=`<div class="more-results">`;
+          m.slice(1).forEach(doc=>{
+            const p2='bk-'+doc.id; const o2=S.panel===p2;
+            html+=`
+              <div class="mr-row ${o2?'active':''}">
+                <div class="mr-accent" style="background:var(--green-dot)"></div>
+                <div class="mr-body">
+                  <div class="mr-name">${hl(doc.name,q)}</div>
+                  <div class="mr-meta">
+                    ${doc.spec} <span class="sep">·</span> ${doc.hosp}
+                    <span class="sep">·</span> ${doc.fee}
+                    <span class="qr-tag ${doc.cov?'tag-g':'tag-r'}" style="font-size:10.5px;padding:1px 6px;">${doc.cov?'Covered':'—'}</span>
+                  </div>
+                </div>
+                <div class="mr-right">
+                  <div class="mr-secondary">${doc.nxt}</div>
+                  <button class="mr-cta ${o2?'mr-cta-primary':''}" onclick="openPanel('${doc.id}','${p2}')">${o2?'Close':'Book'}</button>
+                </div>
+              </div>
+              ${o2?buildBooking(doc,p2):''}`;
+          });
+          html+=`</div>`;
+        }
+      }
+    }
+
+    /* CLAIMS */
+    if(ints.includes('claim')){
+      const sc={'Approved':'tag-g','Under Review':'tag-o','Pending Docs':'tag-r'};
+      html+=`<div style="padding:${html?'6':'14'}px 20px 4px;${html?'border-top:1px solid var(--ink-5)':''}">
+        <div class="qr-eyebrow"><div class="qr-dot" style="background:var(--orange-dot)"></div>Claims</div></div>`;
+      DB.claims.slice(0,2).forEach(c=>{
+        html+=`
+          <div class="mr-row">
+            <div class="mr-accent" style="background:var(--orange-dot)"></div>
+            <div class="mr-body">
+              <div class="mr-name">${c.type}</div>
+              <div class="mr-meta">${c.id} <span class="sep">·</span> ${c.hosp} <span class="sep">·</span> ${c.date}</div>
+            </div>
+            <div class="mr-right">
+              <div class="mr-primary">${c.amt}</div>
+              <span class="qr-tag ${sc[c.st]||'tag-n'}" style="margin-top:3px;display:inline-flex;">${c.st}</span>
+              ${c.set?`<div class="mr-secondary">Settled ${c.set}</div>`:''}
+              ${c.st==='Pending Docs'?`<button class="mr-cta" style="margin-top:5px;border-color:var(--orange-dot);color:var(--orange);" onclick="go('upload docs ${c.id}')">Upload docs</button>`:''}
+            </div>
+          </div>`;
+      });
+    }
+
+    /* POLICY */
+    if(ints.includes('policy')){
+      const p=DB.policy;
+      html+=`<div style="padding:${html?'6':'14'}px 20px 4px;${html?'border-top:1px solid var(--ink-5)':''}">
+        <div class="qr-eyebrow"><div class="qr-dot" style="background:var(--blue-dot)"></div>Policy</div></div>
+        <div class="quick-result" style="padding-top:10px;">
+          <div class="qr-main">${p.name}</div>
+          <div class="qr-sub" style="margin-top:6px;">
+            Sum insured <span class="sep">·</span> <strong style="color:var(--ink)">${p.sum}</strong>
+            <span class="sep">·</span> Remaining <strong style="color:var(--green)">${p.rem}</strong>
+            <span class="sep">·</span> Renews ${p.renewal}
+          </div>
+          <div style="margin-top:12px;background:var(--ink-5);height:3px;border-radius:2px;overflow:hidden;">
+            <div style="width:${p.used}%;height:100%;background:var(--blue-dot);border-radius:2px;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3);margin-top:4px;">
+            <span>${p.used}% used</span><span>${100-p.used}% remaining</span>
+          </div>
+          <div class="qr-actions">
+            <button class="act act-ghost" onclick="go('network hospitals covered')">Network hospitals</button>
+            <button class="act act-ghost" onclick="go('claims my policy')">View claims</button>
+            <button class="act act-success" onclick="go('renew policy')">Renew policy</button>
+          </div>
+        </div>`;
+    }
+  }
+
+  /* NO RESULT — never a dead end */
+  if(!html){
+    html=`
+      <div class="assist-block">
+        <div class="assist-q">No exact match for <strong>${q}</strong> — here's what's nearby:</div>
+        <div class="assist-options">
+          <div class="assist-opt" onclick="go('teleconsult')"><div class="ao-line ao-blue"></div><div><div class="ao-text">Teleconsult — available now</div><div class="ao-sub">See a doctor online within 10 minutes</div></div></div>
+          <div class="assist-opt" onclick="go('cardiologist covered')"><div class="ao-line ao-green"></div><div><div class="ao-text">Search covered doctors instead</div><div class="ao-sub">In-network, no co-pay</div></div></div>
+          <div class="assist-opt" onclick="go('claims')"><div class="ao-line ao-orange"></div><div><div class="ao-text">Check your claims</div><div class="ao-sub">Recent status and updates</div></div></div>
+        </div>
+      </div>`;
+  }
+
+  $rp.innerHTML=html;
+}
+
+/* ══════════════ EMPTY STATE ══════════════ */
+function renderEmpty(){
+  open();
+  $rp.innerHTML=`
+    <div class="assist-block">
+      <div class="assist-q" style="color:var(--ink-3);font-size:13px;">Recent</div>
+      <div class="assist-options" style="margin-top:4px;">
+        <div class="assist-opt" onclick="go('Dr. Priya Mehta cardiologist')"><div class="ao-line ao-green"></div><div><div class="ao-text">Dr. Priya Mehta</div><div class="ao-sub">Cardiologist · Apollo, Bandra · Tomorrow</div></div></div>
+        <div class="assist-opt" onclick="go('claim CL-2025-0031')"><div class="ao-line ao-orange"></div><div><div class="ao-text">Claim CL-2025-0031</div><div class="ao-sub">Surgery · Pending docs</div></div></div>
+        <div class="assist-opt" onclick="go('policy coverage')"><div class="ao-line ao-blue"></div><div><div class="ao-text">Gold Family Policy</div><div class="ao-sub">₹7,23,400 remaining · Renews Mar 2025</div></div></div>
+      </div>
+    </div>
+    <div style="padding:0 20px 14px;border-top:1px solid var(--ink-5);padding-top:12px;">
+      <div style="display:flex;flex-wrap:wrap;gap:7px;">
+        <button class="act act-ghost" style="font-size:12.5px;padding:5px 12px;" onclick="go('my appointments')">My appointments</button>
+        <button class="act act-ghost" style="font-size:12.5px;padding:5px 12px;" onclick="go('claims pending')">My claims</button>
+        <button class="act act-ghost" style="font-size:12.5px;padding:5px 12px;" onclick="go('policy coverage')">My policy</button>
+        <button class="act act-ghost" style="font-size:12.5px;padding:5px 12px;" onclick="go('blood test full body')">Book a test</button>
+      </div>
+    </div>`;
+}
+
+/* ══════════════ HISTORY ══════════════ */
+function renderHistory(){
+  $hist.style.display='block';
+  const items=[
+    {id:'h1',dot:'h-dot-g',title:'Dr. Priya Mehta · Cardiology',date:'12 Feb 2025',status:'Completed',statusCls:'tag-g',expanded:false,detail:'Apollo Hospitals, Bandra · Consultation fee ₹800 · Invoice #APT-9281',actions:[{t:'Book follow-up',q:'book Dr Mehta follow-up'},{t:'View notes',q:''}]},
+    {id:'h2',dot:'h-dot-o',title:'Claim #CL-2025-0031 · Surgery',date:'3 Feb 2025', status:'Pending Docs',statusCls:'tag-r',expanded:false,detail:'Apollo Spectra · ₹1,15,000 · Upload discharge summary to proceed',actions:[{t:'Upload docs',q:'upload docs CL-2025-0031'},{t:'Track claim',q:'claim CL-2025-0031'}]},
+    {id:'h3',dot:'h-dot-b',title:'Policy · Gold Family',date:'Renews 31 Mar 2025',status:'Active',statusCls:'tag-g',expanded:false,detail:'Sum insured ₹10,00,000 · ₹7,23,400 remaining · 3 members covered',actions:[{t:'Download PDF',q:''},{t:'Renew now',q:'renew policy'}]},
+    {id:'h4',dot:'h-dot-g',title:'Dr. Arjun Rao · Orthopaedic',date:'28 Jan 2025',status:'Scheduled',statusCls:'tag-n',expanded:false,detail:'Apollo Spectra, Bengaluru · 24 Feb, 09:00 AM · Consultation fee ₹600',actions:[{t:'Reschedule',q:'reschedule Dr Rao'},{t:'Cancel',q:'cancel Dr Rao appointment'}]},
+  ];
+
+  document.getElementById('historyList').innerHTML=items.map(item=>`
+    <div>
+      <div class="h-item" id="hitem-${item.id}" onclick="toggleH('${item.id}')">
+        <div class="h-dot ${item.dot}"></div>
+        <div class="h-text">
+          <div class="h-title">${item.title}</div>
+          <div class="h-date">${item.date}</div>
+        </div>
+        <span class="h-status qr-tag ${item.statusCls}">${item.status}</span>
+      </div>
+      <div class="h-expand-area" id="hexp-${item.id}">
+        <div class="h-expand-content">${item.detail}</div>
+        <div class="h-expand-actions">
+          ${item.actions.map(a=>`<button class="act act-ghost" style="font-size:12px;padding:5px 11px;" onclick="${a.q?`go('${a.q}')`:''}">${a.t}</button>`).join('')}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function toggleH(id){
+  const el=document.getElementById('hexp-'+id);
+  const item=document.getElementById('hitem-'+id);
+  const isOpen=el.classList.contains('open');
+  document.querySelectorAll('.h-expand-area').forEach(e=>e.classList.remove('open'));
+  document.querySelectorAll('.h-item').forEach(e=>e.classList.remove('expanded'));
+  if(!isOpen){el.classList.add('open');item.classList.add('expanded');}
+}
+window.toggleH=toggleH;
+
+/* ══════════════ UTILS ══════════════ */
+function open(){
+  $rp.classList.add('open');
+  $bar.classList.add('has-results','focused');
+}
+function close(){
+  $rp.classList.remove('open');
+  $bar.classList.remove('has-results');
+}
+
+function go(q){
+  $si.value=q; S.q=q;
+  updateGhost(q);
+  const ints=detectIntent(q); setIntentTag(ints);
+  $clr.classList.add('visible');
+  $hl.classList.add('collapsed');
+  render(q); $si.focus();
+  S.demo=-1;
+  document.querySelectorAll('.state-btn').forEach(b=>b.classList.remove('active'));
+}
+window.go=go;
+
+function resetSearch(){
+  $si.value=''; S.q=''; S.panel=null; S.date='18'; S.time=null;
+  $gt.textContent='';
+  $clr.classList.remove('visible');
+  $it.className='i-intent';
+  $hl.classList.remove('collapsed');
+  $hist.style.display='none';
+  close();
+  $bar.classList.remove('focused');
+  $si.focus();
+}
+window.resetSearch=resetSearch;
+
+/* ══════════════ DEMO STATE SWITCHER ══════════════ */
+const DEMO_QUERIES = [
+  '',
+  'apollo',
+  'Dr. Priya Mehta cardiologist',
+  'cardiologist apollo covered policy',
+  'is MRI covered in my policy',
+  'claim CL-2024-0761',
+  'reschedule Dr Mehta',
+  '__history__',
+  'emergency chest pain urgent',
+];
+
+function setDemo(idx, el){
+  document.querySelectorAll('.state-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  S.demo=idx;
+  const q=DEMO_QUERIES[idx];
+  if(q==='__history__'){
+    resetSearch();
+    setTimeout(()=>{
+      $hl.classList.add('collapsed');
+      renderHistory();
+      renderEmpty();
+    },50);
+    return;
+  }
+  if(!q){ resetSearch(); return; }
+  go(q);
+}
+window.setDemo=setDemo;
+
+/* ══════════════ EVENTS ══════════════ */
+let tmr;
+$si.addEventListener('input',e=>{
+  const q=e.target.value; S.q=q;
+  updateGhost(q);
+  const ints=detectIntent(q); setIntentTag(ints);
+  $clr.classList.toggle('visible',q.length>0);
+  if(!q){resetSearch();return;}
+  $hl.classList.add('collapsed');
+  clearTimeout(tmr); tmr=setTimeout(()=>render(q),55);
+  S.demo=-1;
+  document.querySelectorAll('.state-btn').forEach(b=>b.classList.remove('active'));
+});
+
+$si.addEventListener('focus',()=>{
+  $bar.classList.add('focused');
+  if(!S.q) renderEmpty();
+});
+$si.addEventListener('blur',()=>{
+  setTimeout(()=>{if(!S.q)$bar.classList.remove('focused');},130);
+});
+$si.addEventListener('keydown',e=>{
+  if(e.key==='Escape') resetSearch();
+  if(e.key==='Tab'&&$gt.textContent){
+    e.preventDefault();
+    const full=$gt.textContent.split('—')[0].split('?')[0].trim().replace(/…$/,'').trim();
+    if(full) go(full);
+  }
+});
+
+$rp.addEventListener('mousedown',e=>e.preventDefault());
+
+document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key==='k'){
+    e.preventDefault(); $si.focus(); $si.select();
+    if(!S.q) renderEmpty();
+  }
+});
+</script>
+</body>
+</html>

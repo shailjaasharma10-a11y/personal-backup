@@ -1,0 +1,15 @@
+# Never upload: the passphrase that gates the database route on the deployed site,
+# and the script that prints it.
+.passphrase
+connect-supabase.sh
+
+# Local notes and stray files — nothing serves them.
+HOSTING.md
+README.md
+-w
+
+# Backups made while editing. Old code, not for the public site.
+*.bak
+*.bak-*
+*.bak[0-9]*
+**/*.bak-*

@@ -1,0 +1,750 @@
+openapi: 3.1.0
+info:
+  title: WorkPerks Wallet Engine API
+  version: "0.1.0-draft"
+  description: >
+    Wallet-facing API surface (T2+). Covers entitlement, balance, hold placement,
+    employer reporting, and the read-only endpoints consumed by Marketplace,
+    Benefits Intelligence and Commercial Operations. The Intelligence event
+    stream is documented in 06-api-contracts.md and is not a REST endpoint,
+    so it is not modeled here. Every figure in example payloads is illustrative,
+    not sourced data.
+servers:
+  - url: https://api.workperks.internal/wallet
+tags:
+  - name: employee-platform
+  - name: employer-platform
+  - name: marketplace
+  - name: intelligence
+  - name: commercial-ops
+  - name: internal
+
+security:
+  - BearerAuth: []
+
+paths:
+  /v1/wallet/balance:
+    get:
+      tags: [employee-platform]
+      summary: Get an employee's computed wallet balance, per pool per head
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: employee_id
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Wallet balance, broken out per head. Never collapsed into one fungible figure.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WalletBalanceResponse"
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "403":
+          $ref: "#/components/responses/ForbiddenTenant"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /v1/wallet/affordability:
+    get:
+      tags: [employee-platform]
+      summary: Preview whether a SKU is affordable and how it would split across pools
+      description: Read-only. Never places a hold.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: employee_id
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: sku_id
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Affordability preview
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AffordabilityResponse"
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "403":
+          $ref: "#/components/responses/ForbiddenTenant"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /v1/wallet/holds:
+    post:
+      tags: [employee-platform]
+      summary: Place a hold against a booking, split across pools/heads per the Phase 4 algorithm
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HoldRequest"
+      responses:
+        "201":
+          description: Hold placed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HoldResponse"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "403":
+          $ref: "#/components/responses/ForbiddenTenant"
+        "409":
+          description: Insufficient available balance, or an idempotency key replayed with a different payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                insufficient_balance:
+                  value:
+                    error_code: WALLET_INSUFFICIENT_AVAILABLE
+                    message: "Available balance does not cover this hold."
+                    correlation_id: "corr_01HXY..."
+                invalid_replay:
+                  value:
+                    error_code: INVALID_REPLAY
+                    message: "Idempotency-Key reused with a different payload."
+                    correlation_id: "corr_01HXY..."
+
+  /internal/v1/booking-events:
+    post:
+      tags: [internal]
+      summary: Booking system (T4) notifies the wallet engine of a state transition
+      description: >
+        Service-to-service only. Not part of the public API surface; listed here
+        for completeness per the master workflow's instruction to document it.
+      security:
+        - ServiceAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookingEvent"
+      responses:
+        "202":
+          description: Accepted for async processing
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "409":
+          description: Idempotency key replayed with a different payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /v1/employer/{employer_id}/utilisation:
+    get:
+      tags: [employer-platform]
+      summary: Utilisation against everyone eligible (north star metric, wp-130)
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: employer_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: period
+          in: query
+          required: true
+          schema:
+            type: string
+            description: e.g. "2026-07"
+      responses:
+        "200":
+          description: Utilisation report. eligible_count is always the denominator, never active-user count.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UtilisationResponse"
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "403":
+          $ref: "#/components/responses/ForbiddenTenant"
+
+  /v1/employer/{employer_id}/balance-timeseries:
+    get:
+      tags: [employer-platform]
+      summary: Depleting-balance time series — the ROI report itself (wp-031)
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: employer_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: period
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Time series of loaded, available and captured totals
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  employer_id:
+                    type: string
+                  points:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/BalanceTimeseriesPoint"
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "403":
+          $ref: "#/components/responses/ForbiddenTenant"
+
+  /v1/employer/{employer_id}/unused-report:
+    get:
+      tags: [employer-platform]
+      summary: Unused value reported as our miss (wp-033, wp-130 rule 2) — never our revenue
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: employer_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: period
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Pool 1 sweep and Pool 2 return totals
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnusedReportResponse"
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "403":
+          $ref: "#/components/responses/ForbiddenTenant"
+
+  /v1/employer/{employer_id}/pool2-config:
+    post:
+      tags: [employer-platform]
+      summary: Set or update Pool 2 budget config, effective-dated
+      description: >
+        May trigger a policy-change ledger posting (Phase 3) if it overlaps a
+        period with existing spend. Never claws back already-captured value.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: employer_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Pool2ConfigRequest"
+      responses:
+        "201":
+          description: Config created/updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pool2ConfigResponse"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "403":
+          $ref: "#/components/responses/ForbiddenTenant"
+        "409":
+          description: Idempotency key replayed with a different payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /v1/catalogue/{sku_id}/pool-eligibility:
+    get:
+      tags: [marketplace]
+      summary: Which pools/heads a SKU can draw from, and its price — not employee-specific
+      security:
+        - ServiceAuth: []
+      parameters:
+        - name: sku_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Static SKU eligibility
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SkuPoolEligibilityResponse"
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /v1/intelligence/urgency-signals:
+    get:
+      tags: [intelligence]
+      summary: Unused amount and days-to-expiry per employee per head (Seam 4, one-way)
+      security:
+        - ServiceAuth: []
+      parameters:
+        - name: employer_id
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: as_of
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+      responses:
+        "200":
+          description: Urgency signals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UrgencySignal"
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "403":
+          $ref: "#/components/responses/ForbiddenTenant"
+
+  /v1/commercial/captured-value:
+    get:
+      tags: [commercial-ops]
+      summary: Captured value by category and employer — settled Capture entries only
+      security:
+        - ServiceAuth: []
+      parameters:
+        - name: employer_id
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: category
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: period
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Captured value report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CapturedValueResponse"
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "403":
+          $ref: "#/components/responses/ForbiddenTenant"
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: >
+        JWT carrying tenant (employer_id) and role claims, issued via the
+        client's IdP (SAML/OIDC SSO, per T1). Enforced server-side on every
+        request; a mismatched tenant claim always returns FORBIDDEN_TENANT,
+        never a filtered result set.
+    ServiceAuth:
+      type: apiKey
+      in: header
+      name: X-Service-Auth
+      description: Service-to-service credential for internal consumers (Marketplace, Intelligence, Commercial Operations, T4 booking events).
+
+  responses:
+    ValidationError:
+      description: Malformed request
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Unauthenticated:
+      description: No or invalid credentials
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    ForbiddenTenant:
+      description: Caller's tenant does not match the requested employer
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+
+  schemas:
+    Error:
+      type: object
+      required: [error_code, message, correlation_id]
+      properties:
+        error_code:
+          type: string
+        message:
+          type: string
+        correlation_id:
+          type: string
+
+    Money:
+      type: string
+      description: Decimal string, INR only. Never a float, to avoid rounding drift on financial amounts.
+      example: "1250.00"
+
+    WalletHeadBalance:
+      type: object
+      properties:
+        pool:
+          type: string
+          enum: [POOL_1, POOL_2]
+        benefit_head_id:
+          type: string
+        benefit_head_name:
+          type: string
+        ledger_balance:
+          $ref: "#/components/schemas/Money"
+        active_holds_amount:
+          $ref: "#/components/schemas/Money"
+        available_balance:
+          $ref: "#/components/schemas/Money"
+        as_of_date:
+          type: string
+          format: date
+        freshness_state:
+          type: string
+          enum: [FRESH, STALE, EXPIRED_FEED]
+        expiry_date:
+          type: string
+          format: date
+
+    WalletBalanceResponse:
+      type: object
+      properties:
+        employee_id:
+          type: string
+        employer_id:
+          type: string
+        heads:
+          type: array
+          items:
+            $ref: "#/components/schemas/WalletHeadBalance"
+        grand_total_available:
+          allOf:
+            - $ref: "#/components/schemas/Money"
+          description: Display convenience only — never authoritative on its own, always shown alongside the per-head breakdown.
+
+    AffordabilityCoverage:
+      type: object
+      properties:
+        pool:
+          type: string
+          enum: [POOL_1, POOL_2]
+        benefit_head_id:
+          type: string
+        amount:
+          $ref: "#/components/schemas/Money"
+
+    AffordabilityResponse:
+      type: object
+      properties:
+        sku_id:
+          type: string
+        price:
+          $ref: "#/components/schemas/Money"
+        covered_by:
+          type: array
+          items:
+            $ref: "#/components/schemas/AffordabilityCoverage"
+        employee_funded_remainder:
+          $ref: "#/components/schemas/Money"
+        fully_covered:
+          type: boolean
+
+    HoldRequest:
+      type: object
+      required: [booking_ref, sku_id, employee_id, channel]
+      properties:
+        booking_ref:
+          type: string
+        sku_id:
+          type: string
+        employee_id:
+          type: string
+        channel:
+          type: string
+          enum: [API, PORTAL, WHATSAPP, EMAIL]
+          description: Determines the TTL default per Phase 2 (D2.6).
+
+    HoldAllocation:
+      type: object
+      properties:
+        hold_id:
+          type: string
+        benefit_head_id:
+          type: string
+        amount:
+          $ref: "#/components/schemas/Money"
+
+    HoldResponse:
+      type: object
+      properties:
+        hold_group_id:
+          type: string
+        booking_ref:
+          type: string
+        status:
+          type: string
+          enum: [ACTIVE]
+        allocations:
+          type: array
+          items:
+            $ref: "#/components/schemas/HoldAllocation"
+        ttl_expires_at:
+          type: string
+          format: date-time
+
+    BookingEvent:
+      type: object
+      required: [booking_ref, event_type, timestamp]
+      properties:
+        booking_ref:
+          type: string
+        event_type:
+          type: string
+          enum:
+            - REQUESTED
+            - CONFIRMED
+            - DELIVERED
+            - CANCELLED_PRE_CONFIRM
+            - CANCELLED_POST_CONFIRM_IN_POLICY
+            - CANCELLED_OUTSIDE_POLICY
+            - SUPPLIER_CANCEL
+            - NO_SHOW
+            - FAILED
+        units_delivered:
+          type: integer
+          description: For multi-unit packs, per Phase 4's partial-delivery design. Omitted for single-unit bookings.
+        reason:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+
+    UtilisationHeadBreakdown:
+      type: object
+      properties:
+        benefit_head_id:
+          type: string
+        active_participants_count:
+          type: integer
+        participation_rate:
+          type: number
+
+    UtilisationResponse:
+      type: object
+      properties:
+        employer_id:
+          type: string
+        period:
+          type: string
+        eligible_count:
+          type: integer
+          description: Always the denominator (wp-130 rule 1) — never active-user count.
+        active_participants_count:
+          type: integer
+        participation_rate:
+          type: number
+        breakdown_by_head:
+          type: array
+          items:
+            $ref: "#/components/schemas/UtilisationHeadBreakdown"
+
+    BalanceTimeseriesPoint:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        total_loaded:
+          $ref: "#/components/schemas/Money"
+        total_available:
+          $ref: "#/components/schemas/Money"
+        total_captured:
+          $ref: "#/components/schemas/Money"
+
+    UnusedReportBreakdown:
+      type: object
+      properties:
+        pool:
+          type: string
+          enum: [POOL_1, POOL_2]
+        head_or_category:
+          type: string
+        amount:
+          $ref: "#/components/schemas/Money"
+
+    UnusedReportResponse:
+      type: object
+      properties:
+        employer_id:
+          type: string
+        period:
+          type: string
+        pool1_swept_total:
+          $ref: "#/components/schemas/Money"
+        pool2_returned_total:
+          $ref: "#/components/schemas/Money"
+        breakdown:
+          type: array
+          items:
+            $ref: "#/components/schemas/UnusedReportBreakdown"
+
+    Pool2ConfigRequest:
+      type: object
+      required: [grade_band, category, budget_amount, effective_from]
+      properties:
+        grade_band:
+          type: string
+        category:
+          type: string
+        budget_amount:
+          $ref: "#/components/schemas/Money"
+        effective_from:
+          type: string
+          format: date
+
+    Pool2ConfigResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        employer_id:
+          type: string
+        grade_band:
+          type: string
+        category:
+          type: string
+        budget_amount:
+          $ref: "#/components/schemas/Money"
+        effective_from:
+          type: string
+          format: date
+        effective_to:
+          type: string
+          format: date
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+
+    SkuPoolEligibilityResponse:
+      type: object
+      properties:
+        sku_id:
+          type: string
+        eligible_pools:
+          type: array
+          items:
+            type: string
+            enum: [POOL_1, POOL_2]
+        eligible_heads:
+          type: array
+          items:
+            type: string
+        price:
+          $ref: "#/components/schemas/Money"
+
+    UrgencySignal:
+      type: object
+      properties:
+        employee_id:
+          type: string
+        benefit_head_id:
+          type: string
+        unused_amount:
+          $ref: "#/components/schemas/Money"
+        days_to_expiry:
+          type: integer
+        expiry_date:
+          type: string
+          format: date
+        as_of_date:
+          type: string
+          format: date
+
+    CapturedValueResponse:
+      type: object
+      properties:
+        employer_id:
+          type: string
+        category:
+          type: string
+        period:
+          type: string
+        captured_total:
+          $ref: "#/components/schemas/Money"
+        booking_count:
+          type: integer

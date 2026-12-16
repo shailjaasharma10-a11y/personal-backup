@@ -1,0 +1,205 @@
+[
+  {
+    "employee_id": "EMP-8821",
+    "role": "hr_owner",
+    "status": "active",
+    "permissions": [
+      "reward.grant",
+      "reward.approve",
+      "hr.config.read",
+      "hr.config.write",
+      "people.read",
+      "reports.read",
+      "access.grant"
+    ],
+    "granted_by": "seed",
+    "granted_at": "2026-08-01T00:00:00Z",
+    "requested_at": null,
+    "note": null
+  },
+  {
+    "employee_id": "EMP-4410",
+    "role": "hr_admin",
+    "status": "active",
+    "permissions": [
+      "reward.grant",
+      "reward.approve",
+      "hr.config.read",
+      "hr.config.write",
+      "people.read",
+      "reports.read"
+    ],
+    "granted_by": "seed",
+    "granted_at": "2026-08-01T00:00:00Z",
+    "requested_at": null,
+    "note": null
+  },
+  {
+    "employee_id": "EMP-1002",
+    "role": "manager",
+    "status": "active",
+    "permissions": [
+      "reward.grant",
+      "people.read",
+      "reports.read"
+    ],
+    "granted_by": "seed",
+    "granted_at": "2026-08-01T00:00:00Z",
+    "requested_at": null,
+    "note": null
+  },
+  {
+    "employee_id": "EMP-5150",
+    "role": "manager",
+    "status": "active",
+    "permissions": [
+      "reward.grant",
+      "people.read",
+      "reports.read"
+    ],
+    "granted_by": "seed",
+    "granted_at": "2026-08-01T00:00:00Z",
+    "requested_at": null,
+    "note": null
+  },
+  {
+    "employee_id": "EMP-5199",
+    "role": "manager",
+    "status": "active",
+    "permissions": [
+      "reward.grant",
+      "people.read",
+      "reports.read"
+    ],
+    "granted_by": "seed",
+    "granted_at": "2026-08-01T00:00:00Z",
+    "requested_at": null,
+    "note": null
+  },
+  {
+    "employee_id": "EMP-6120",
+    "role": "manager",
+    "status": "active",
+    "permissions": [
+      "reward.grant",
+      "people.read",
+      "reports.read"
+    ],
+    "granted_by": "seed",
+    "granted_at": "2026-08-01T00:00:00Z",
+    "requested_at": null,
+    "note": null
+  },
+  {
+    "employee_id": "EMP-6135",
+    "role": "manager",
+    "status": "active",
+    "permissions": [
+      "reward.grant",
+      "people.read",
+      "reports.read"
+    ],
+    "granted_by": "seed",
+    "granted_at": "2026-08-01T00:00:00Z",
+    "requested_at": null,
+    "note": null
+  },
+  {
+    "employee_id": "EMP-6001",
+    "role": "manager",
+    "status": "active",
+    "permissions": [
+      "reward.grant",
+      "people.read",
+      "reports.read"
+    ],
+    "granted_by": "seed",
+    "granted_at": "2026-08-01T00:00:00Z",
+    "requested_at": null,
+    "note": null
+  },
+  {
+    "employee_id": "EMP-7010",
+    "role": "manager",
+    "status": "active",
+    "permissions": [
+      "reward.grant",
+      "people.read",
+      "reports.read"
+    ],
+    "granted_by": "seed",
+    "granted_at": "2026-08-01T00:00:00Z",
+    "requested_at": null,
+    "note": null
+  },
+  {
+    "employee_id": "EMP-7001",
+    "role": "manager",
+    "status": "active",
+    "permissions": [
+      "reward.grant",
+      "people.read",
+      "reports.read"
+    ],
+    "granted_by": "seed",
+    "granted_at": "2026-08-01T00:00:00Z",
+    "requested_at": null,
+    "note": null
+  },
+  {
+    "employee_id": "EMP-7044",
+    "role": "manager",
+    "status": "active",
+    "permissions": [
+      "reward.grant",
+      "people.read",
+      "reports.read"
+    ],
+    "granted_by": "seed",
+    "granted_at": "2026-08-01T00:00:00Z",
+    "requested_at": null,
+    "note": null
+  },
+  {
+    "employee_id": "EMP-9001",
+    "role": "manager",
+    "status": "active",
+    "permissions": [
+      "reward.grant",
+      "people.read",
+      "reports.read"
+    ],
+    "granted_by": "seed",
+    "granted_at": "2026-08-01T00:00:00Z",
+    "requested_at": null,
+    "note": null
+  },
+  {
+    "employee_id": "EMP-9002",
+    "role": "manager",
+    "status": "active",
+    "permissions": [
+      "reward.grant",
+      "people.read",
+      "reports.read"
+    ],
+    "granted_by": "seed",
+    "granted_at": "2026-08-01T00:00:00Z",
+    "requested_at": null,
+    "note": null
+  },
+  {
+    "employee_id": "EMP-NEW7",
+    "role": "manager",
+    "status": "active",
+    "permissions": [
+      "reward.grant",
+      "people.read",
+      "reports.read"
+    ],
+    "granted_by": "EMP-8821",
+    "granted_at": "2026-08-30T22:33:15.987Z",
+    "requested_at": "2026-08-30T22:33:12.767Z",
+    "note": null
+  }
+]

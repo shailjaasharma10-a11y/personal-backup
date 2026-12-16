@@ -1,0 +1,2663 @@
+{
+ "groups": [
+  {
+   "sourcePart": "01",
+   "sourceModule": "Programme configuration",
+   "group": "Award types",
+   "groupSub": "What kinds of award exist",
+   "groupNote": "One row per award type. The client can create as many as they like, but every one must be either an award with money or one without — that choice is made here and can never be changed afterwards.",
+   "destination": "awardtypes",
+   "fields": [
+    {
+     "name": "Award type name",
+     "kind": "Text, 40 chars",
+     "rule": "<i>Spot Award</i>, <i>5 Years With Us</i>, <i>Living Our Values</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Carries money?",
+     "kind": "Yes / No",
+     "rule": "No default — must be chosen. <b>Permanent once saved.</b>",
+     "owner": "hr"
+    },
+    {
+     "name": "Category",
+     "kind": "Pick one",
+     "rule": "Spot · Milestone · Festival · Certificate-only · Values-based · Nomination",
+     "owner": "hr"
+    },
+    {
+     "name": "Milestone trigger",
+     "kind": "Pick one, milestone only",
+     "rule": "Work anniversary · Birthday · Confirmation · Promotion — read from the people feed",
+     "owner": "hr"
+    },
+    {
+     "name": "Values name",
+     "kind": "Text, values-based only",
+     "rule": "The client's own value names — <i>Customer First</i>, <i>One Team</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Description shown to the giver",
+     "kind": "Text, 140 chars",
+     "rule": "<i>For going beyond the brief on a live client problem</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Certificate template",
+     "kind": "Pick from library",
+     "rule": "Links to the certificate this award issues",
+     "owner": "hr"
+    },
+    {
+     "name": "Status",
+     "kind": "Draft / Active / Retired",
+     "rule": "Retired hides it from give forms; past awards keep the name",
+     "owner": "hr"
+    },
+    {
+     "name": "Nomination with jury and shortlist",
+     "kind": "On / Off",
+     "rule": "Enterprise package only",
+     "owner": "us"
+    },
+    {
+     "name": "Award type ID",
+     "kind": "Automatic",
+     "rule": "Used in exports and audit; never shown on screen",
+     "owner": "lock"
+    }
+   ]
+  },
+  {
+   "sourcePart": "01",
+   "sourceModule": "Programme configuration",
+   "group": "Value bands",
+   "groupSub": "Worth how much",
+   "groupNote": "Set per award type, and optionally overridden per grade band. A giver never sees a free-text amount box unless the client explicitly allows it.",
+   "destination": "awardtypes",
+   "fields": [
+    {
+     "name": "How the amount is set",
+     "kind": "Fixed / Range / Giver chooses",
+     "rule": "Fixed is the safest default for milestone awards",
+     "owner": "hr"
+    },
+    {
+     "name": "Minimum ₹",
+     "kind": "Number",
+     "rule": "₹500",
+     "owner": "hr"
+    },
+    {
+     "name": "Maximum ₹",
+     "kind": "Number",
+     "rule": "₹50,000",
+     "owner": "hr"
+    },
+    {
+     "name": "Rounding step",
+     "kind": "Number",
+     "rule": "₹500 — stops ₹4,732 appearing on a certificate",
+     "owner": "hr"
+    },
+    {
+     "name": "Per grade band override",
+     "kind": "Table: grade band, min, max",
+     "rule": "<i>M1–M3: ₹1,000–₹10,000 · M4+: ₹5,000–₹50,000</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Show amount to the giver before submitting",
+     "kind": "On / Off",
+     "rule": "On by default",
+     "owner": "hr"
+    },
+    {
+     "name": "Currency",
+     "kind": "₹ only",
+     "rule": "Single currency at launch",
+     "owner": "lock"
+    }
+   ]
+  },
+  {
+   "sourcePart": "01",
+   "sourceModule": "Programme configuration",
+   "group": "Cycles",
+   "groupSub": "When it runs, and what good looks like",
+   "groupNote": "",
+   "destination": "awardtypes",
+   "fields": [
+    {
+     "name": "Cycle",
+     "kind": "Always on / Monthly / Quarterly / Annual",
+     "rule": "Always on for spot awards; quarterly for nominations",
+     "owner": "hr"
+    },
+    {
+     "name": "Opens on / closes on",
+     "kind": "Date",
+     "rule": "Only for windowed types",
+     "owner": "hr"
+    },
+    {
+     "name": "Coverage target for the year",
+     "kind": "Percentage",
+     "rule": "<i>50% of everyone eligible</i> — this is what the reports measure against",
+     "owner": "hr"
+    },
+    {
+     "name": "Reminder schedule",
+     "kind": "Pick",
+     "rule": "<i>Two weeks before close, then three days before</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Unused award count at cycle end",
+     "kind": "Carry over / Expire",
+     "rule": "Expire by default, so a quiet quarter doesn't become a spending spree",
+     "owner": "hr"
+    },
+    {
+     "name": "Financial year start",
+     "kind": "Month",
+     "rule": "April in India; set once at go-live",
+     "owner": "us"
+    }
+   ]
+  },
+  {
+   "sourcePart": "01",
+   "sourceModule": "Programme configuration",
+   "group": "Eligibility",
+   "groupSub": "For whom",
+   "groupNote": "",
+   "destination": "awardtypes",
+   "fields": [
+    {
+     "name": "Entity",
+     "kind": "Multi-pick",
+     "rule": "Which legal entities of the client this applies to",
+     "owner": "hr"
+    },
+    {
+     "name": "Grade bands included",
+     "kind": "Multi-pick",
+     "rule": "<i>All except Director and above</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Minimum tenure",
+     "kind": "Months",
+     "rule": "<i>3 months</i> — stops day-one joiners appearing in milestone runs",
+     "owner": "hr"
+    },
+    {
+     "name": "Employment type",
+     "kind": "Multi-pick",
+     "rule": "Permanent · Fixed-term · Intern",
+     "owner": "hr"
+    },
+    {
+     "name": "Location",
+     "kind": "Multi-pick",
+     "rule": "For festival sends that differ by region",
+     "owner": "hr"
+    },
+    {
+     "name": "Named exclusions",
+     "kind": "People list",
+     "rule": "A short list, with a reason recorded against each",
+     "owner": "hr"
+    },
+    {
+     "name": "People on notice",
+     "kind": "Can receive / Cannot receive",
+     "rule": "Working assumption: can receive until their last day",
+     "owner": "hr"
+    },
+    {
+     "name": "Contractors and non-employees",
+     "kind": "Excluded",
+     "rule": "Different tax treatment. Not available at launch to anyone.",
+     "owner": "lock"
+    }
+   ]
+  },
+  {
+   "sourcePart": "01",
+   "sourceModule": "Programme configuration",
+   "group": "Who can give",
+   "groupSub": "Given by whom",
+   "groupNote": "",
+   "destination": "awardtypes",
+   "fields": [
+    {
+     "name": "Who can give this type",
+     "kind": "HR only / Managers / Manager and one-up / Anyone",
+     "rule": "Set per award type, not per person",
+     "owner": "hr"
+    },
+    {
+     "name": "Skip-level giving",
+     "kind": "On / Off",
+     "rule": "A manager's manager can recognise further down",
+     "owner": "hr"
+    },
+    {
+     "name": "Peer to peer",
+     "kind": "On / Off",
+     "rule": "Usually only switched on for the no-money types",
+     "owner": "hr"
+    },
+    {
+     "name": "Who approves",
+     "kind": "Role",
+     "rule": "Named against a role, not a person, so leavers don't break the chain",
+     "owner": "hr"
+    },
+    {
+     "name": "Nomination allowed",
+     "kind": "On / Off",
+     "rule": "Turns the award type into a round with entries",
+     "owner": "hr"
+    },
+    {
+     "name": "Awarding yourself",
+     "kind": "Blocked",
+     "rule": "Enforced in the product, not written in a policy",
+     "owner": "lock"
+    },
+    {
+     "name": "Two people repeatedly awarding each other",
+     "kind": "Blocked",
+     "rule": "Same reason",
+     "owner": "lock"
+    }
+   ]
+  },
+  {
+   "sourcePart": "01",
+   "sourceModule": "Programme configuration",
+   "group": "Budget by team",
+   "groupSub": "What each team has to spend",
+   "groupNote": "This is where money is attached to the org chart. Budgets come first at go-live — award types and rules are then the same for everyone, but what each team can spend is not.",
+   "destination": "budgets",
+   "fields": [
+    {
+     "name": "Budget name",
+     "kind": "Text",
+     "rule": "<i>Sales — West</i>, <i>Engineering</i>, <i>Festival gifting FY27</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "What it's for",
+     "kind": "Pick",
+     "rule": "Recognition · Service awards · Festival gifting · Manager discretionary",
+     "owner": "hr"
+    },
+    {
+     "name": "Owner",
+     "kind": "Person",
+     "rule": "Name and employee ID — the person who gets the low-balance email",
+     "owner": "hr"
+    },
+    {
+     "name": "Cost centre code",
+     "kind": "Text",
+     "rule": "Matches the client's finance system, appears on the invoice",
+     "owner": "hr"
+    },
+    {
+     "name": "Financial year",
+     "kind": "Year",
+     "rule": "<i>FY 2026–27</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Sits under",
+     "kind": "Parent budget",
+     "rule": "Company → entity → department → manager",
+     "owner": "hr"
+    },
+    {
+     "name": "Amount allocated ₹",
+     "kind": "Number",
+     "rule": "<i>₹50,00,000</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Per-manager cap",
+     "kind": "₹ per period",
+     "rule": "<i>₹25,000 per manager per quarter</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Award count cap, per type",
+     "kind": "Number",
+     "rule": "<i>Spot Award: 4 per manager per quarter</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Award count cap, per grade band",
+     "kind": "Number",
+     "rule": "Stops the whole budget landing on senior people",
+     "owner": "hr"
+    },
+    {
+     "name": "Low-balance alert",
+     "kind": "Percentage remaining",
+     "rule": "<i>Email the owner at 20% left</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Reserved on award, taken on accept",
+     "kind": "How it works",
+     "rule": "Money is held the moment an award is approved",
+     "owner": "lock"
+    },
+    {
+     "name": "Can a budget go negative",
+     "kind": "Never",
+     "rule": "An award is either funded or it isn't sent",
+     "owner": "lock"
+    },
+    {
+     "name": "Unused money at cycle end",
+     "kind": "Back to the employer",
+     "rule": "Rolls back to the client. Never kept by us.",
+     "owner": "lock"
+    },
+    {
+     "name": "Live position",
+     "kind": "Funded / reserved / spent / remaining, per budget and per owner",
+     "rule": "Read only, updates as things happen",
+     "owner": "view"
+    }
+   ]
+  },
+  {
+   "sourcePart": "02",
+   "sourceModule": "Dashboard",
+   "group": "Needs action",
+   "groupSub": "The only part that isn't a number",
+   "groupNote": "Sorted by how long each thing has been waiting. If this block is empty, HR can close the tab.",
+   "destination": "overview",
+   "fields": [
+    {
+     "name": "Approvals waiting",
+     "kind": "Count + age of the oldest",
+     "rule": "<i>7 waiting · oldest 4 days</i> — links straight into the queue",
+     "owner": "view"
+    },
+    {
+     "name": "Budget top-up requests",
+     "kind": "Count",
+     "rule": "Raised by budget owners who've run low",
+     "owner": "view"
+    },
+    {
+     "name": "Payroll rows that didn't match",
+     "kind": "Count",
+     "rule": "From last month's file — the one finance chases",
+     "owner": "view"
+    },
+    {
+     "name": "Balances expiring in 30 days",
+     "kind": "Count + total ₹",
+     "rule": "<i>34 people · ₹4.1L</i>",
+     "owner": "view"
+    },
+    {
+     "name": "People data didn't sync",
+     "kind": "Banner",
+     "rule": "Loud, not a number. Nothing works properly underneath it.",
+     "owner": "view"
+    },
+    {
+     "name": "Which of these show",
+     "kind": "On / Off per row",
+     "rule": "A client with no money awards hides three of them",
+     "owner": "hr"
+    }
+   ]
+  },
+  {
+   "sourcePart": "02",
+   "sourceModule": "Dashboard",
+   "group": "Coverage",
+   "groupSub": "The headline number",
+   "groupNote": "",
+   "destination": "overview",
+   "fields": [
+    {
+     "name": "Recognised this cycle",
+     "kind": "% and count",
+     "rule": "<i>58% · 2,424 of 4,180 eligible</i>",
+     "owner": "view"
+    },
+    {
+     "name": "Recognised this financial year",
+     "kind": "% and count",
+     "rule": "Always shown with the count it came from",
+     "owner": "view"
+    },
+    {
+     "name": "Against target",
+     "kind": "Difference",
+     "rule": "<i>8 points above the 50% target</i>",
+     "owner": "view"
+    },
+    {
+     "name": "Never recognised",
+     "kind": "Count, and their managers",
+     "rule": "<i>312 people had nothing — here are their managers</i>",
+     "owner": "view"
+    },
+    {
+     "name": "Default period",
+     "kind": "This cycle / This FY",
+     "rule": "Which one the card opens on",
+     "owner": "hr"
+    },
+    {
+     "name": "How coverage is calculated",
+     "kind": "Distinct people ÷ everyone eligible",
+     "rule": "Never per award, never per recipient. Not adjustable.",
+     "owner": "lock"
+    }
+   ]
+  },
+  {
+   "sourcePart": "02",
+   "sourceModule": "Dashboard",
+   "group": "Budget",
+   "groupSub": "Money, at a glance",
+   "groupNote": "",
+   "destination": "overview",
+   "fields": [
+    {
+     "name": "Allocated / reserved / spent / remaining",
+     "kind": "₹ per budget",
+     "rule": "Four figures, same order every time",
+     "owner": "view"
+    },
+    {
+     "name": "Burn against time elapsed",
+     "kind": "Comparison",
+     "rule": "<i>62% spent, 48% of the year gone</i>",
+     "owner": "view"
+    },
+    {
+     "name": "Budgets needing attention",
+     "kind": "List",
+     "rule": "Anything drained faster than the year is passing",
+     "owner": "view"
+    },
+    {
+     "name": "Which budgets appear",
+     "kind": "Mine / My entity / All",
+     "rule": "Depends on the role the person has",
+     "owner": "us"
+    }
+   ]
+  },
+  {
+   "sourcePart": "02",
+   "sourceModule": "Dashboard",
+   "group": "Activity",
+   "groupSub": "Proof it's alive",
+   "groupNote": "",
+   "destination": "overview",
+   "fields": [
+    {
+     "name": "Recent awards",
+     "kind": "Live strip",
+     "rule": "Name, award type, giver, when",
+     "owner": "view"
+    },
+    {
+     "name": "Top award types",
+     "kind": "Ranked list",
+     "rule": "Which types are actually used, and which never are",
+     "owner": "view"
+    },
+    {
+     "name": "Top givers",
+     "kind": "Ranked list",
+     "rule": "Also shows how concentrated giving is",
+     "owner": "view"
+    },
+    {
+     "name": "What awards were spent on",
+     "kind": "Category mix",
+     "rule": "Aggregate only — never one person's purchases",
+     "owner": "view"
+    }
+   ]
+  },
+  {
+   "sourcePart": "02",
+   "sourceModule": "Dashboard",
+   "group": "Tax",
+   "groupSub": "The thing payroll asks about",
+   "groupNote": "",
+   "destination": "overview",
+   "fields": [
+    {
+     "name": "People near the ₹15,000 line",
+     "kind": "Count + list",
+     "rule": "<i>18 people are within ₹2,000 of the limit</i>",
+     "owner": "view"
+    },
+    {
+     "name": "Taxable value this month",
+     "kind": "₹ total",
+     "rule": "Reconciles exactly with the payroll file",
+     "owner": "view"
+    },
+    {
+     "name": "Taxable value this financial year",
+     "kind": "₹ total",
+     "rule": "",
+     "owner": "view"
+    },
+    {
+     "name": "Days until the payroll cut-off",
+     "kind": "Countdown",
+     "rule": "Client-specific date",
+     "owner": "view"
+    }
+   ]
+  },
+  {
+   "sourcePart": "03",
+   "sourceModule": "Rewards & approvals",
+   "group": "Thresholds",
+   "groupSub": "Who signs off, by amount",
+   "groupNote": "Below the first line, an award is instant — no queue, no wait. That band is where the programme lives or dies.",
+   "destination": "settings/approvals",
+   "fields": [
+    {
+     "name": "Instant, no approval, up to ₹",
+     "kind": "Number",
+     "rule": "<i>₹10,000</i> — credited immediately",
+     "owner": "hr"
+    },
+    {
+     "name": "Goes to the approver above, up to ₹",
+     "kind": "Number",
+     "rule": "<i>₹1,00,000</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Needs a second approver above ₹",
+     "kind": "Number",
+     "rule": "<i>₹1,00,000</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Who those approvers are",
+     "kind": "Role, not a person",
+     "rule": "<i>HR Head</i>, <i>CHRO</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Reminder after",
+     "kind": "Hours",
+     "rule": "<i>48 hours</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Pushed upward after",
+     "kind": "Days",
+     "rule": "<i>5 days</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Different route for one award type",
+     "kind": "Override table",
+     "rule": "<i>Long service → automatic, HR Head confirms, no manager step</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Auto-approve inside the instant band if nobody acts",
+     "kind": "On / Off",
+     "rule": "Off by default. Every auto-approval is labelled as one.",
+     "owner": "hr"
+    },
+    {
+     "name": "Number of steps",
+     "kind": "Any",
+     "rule": "HR can add a step without engineering",
+     "owner": "hr"
+    }
+   ]
+  },
+  {
+   "sourcePart": "03",
+   "sourceModule": "Rewards & approvals",
+   "group": "Caps",
+   "groupSub": "Limits that sit outside the chain",
+   "groupNote": "",
+   "destination": "settings/approvals",
+   "fields": [
+    {
+     "name": "Per giver, per month ₹",
+     "kind": "Number",
+     "rule": "<i>₹50,000</i> — one manager can't drain a shared budget",
+     "owner": "hr"
+    },
+    {
+     "name": "Per receiver, per financial year ₹",
+     "kind": "Number",
+     "rule": "<i>₹1,00,000</i> — feeds the tax counter",
+     "owner": "hr"
+    },
+    {
+     "name": "Count limit per award type",
+     "kind": "Number",
+     "rule": "A cap in awards, not rupees, so a type keeps its meaning",
+     "owner": "hr"
+    },
+    {
+     "name": "Whether a cap blocks or warns",
+     "kind": "Block / Warn",
+     "rule": "Block for money caps; the tax line always blocks",
+     "owner": "hr"
+    },
+    {
+     "name": "Who can raise a cap",
+     "kind": "Role",
+     "rule": "And whether it needs a second person",
+     "owner": "hr"
+    }
+   ]
+  },
+  {
+   "sourcePart": "03",
+   "sourceModule": "Rewards & approvals",
+   "group": "Hard rules",
+   "groupSub": "Enforced, not policy",
+   "groupNote": "",
+   "destination": "settings/approvals",
+   "fields": [
+    {
+     "name": "No awarding yourself",
+     "kind": "Always on",
+     "rule": "Not a setting anywhere",
+     "owner": "lock"
+    },
+    {
+     "name": "No two people repeatedly awarding each other",
+     "kind": "Always on",
+     "rule": "",
+     "owner": "lock"
+    },
+    {
+     "name": "Money held before it's approved",
+     "kind": "Always on",
+     "rule": "So two approvals can't spend the same rupee",
+     "owner": "lock"
+    },
+    {
+     "name": "An award can't exceed its budget",
+     "kind": "Always on",
+     "rule": "Refused before approval, with the shortfall shown",
+     "owner": "lock"
+    }
+   ]
+  },
+  {
+   "sourcePart": "03",
+   "sourceModule": "Rewards & approvals",
+   "group": "Audit",
+   "groupSub": "Who gave, who approved, when, why",
+   "groupNote": "",
+   "destination": "settings/changes",
+   "fields": [
+    {
+     "name": "What's recorded",
+     "kind": "Giver, receiver, amount, note, approver, decision, comment, time",
+     "rule": "Every step, not just the outcome",
+     "owner": "lock"
+    },
+    {
+     "name": "Export",
+     "kind": "Spreadsheet",
+     "rule": "For the client's own internal review",
+     "owner": "hr"
+    },
+    {
+     "name": "How long it's kept",
+     "kind": "Years",
+     "rule": "<i>7 years</i>",
+     "owner": "us"
+    },
+    {
+     "name": "Can an audit entry be edited",
+     "kind": "No",
+     "rule": "Corrections are new entries",
+     "owner": "lock"
+    }
+   ]
+  },
+  {
+   "sourcePart": "03",
+   "sourceModule": "Rewards & approvals",
+   "group": "Giving from",
+   "groupSub": "The six ways an award arrives",
+   "groupNote": "",
+   "destination": "settings/ways",
+   "fields": [
+    {
+     "name": "The portal",
+     "kind": "On / Off",
+     "rule": "With a prompt asking the giver to write specifics",
+     "owner": "hr"
+    },
+    {
+     "name": "Bulk file",
+     "kind": "On / Off",
+     "rule": "With a full cost preview before anything commits",
+     "owner": "hr"
+    },
+    {
+     "name": "Teams, Slack or email",
+     "kind": "On / Off",
+     "rule": "Same rules as the portal — a channel is a front door, not an exception",
+     "owner": "hr"
+    },
+    {
+     "name": "On someone's behalf",
+     "kind": "On / Off",
+     "rule": "HR gives in a manager's or the CEO's name; both people recorded",
+     "owner": "hr"
+    },
+    {
+     "name": "Automatic, from a date in the people feed",
+     "kind": "On / Off",
+     "rule": "No giver and no note — the highest-volume path in year one",
+     "owner": "hr"
+    },
+    {
+     "name": "Nomination with a jury",
+     "kind": "On / Off",
+     "rule": "",
+     "owner": "hr"
+    },
+    {
+     "name": "Manager nudges",
+     "kind": "On / Off",
+     "rule": "<i>Nobody on your team in 60 days</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "What the nudge says",
+     "kind": "Text",
+     "rule": "Client's own wording",
+     "owner": "hr"
+    }
+   ]
+  },
+  {
+   "sourcePart": "04",
+   "sourceModule": "Wallet",
+   "group": "Expiry",
+   "groupSub": "How long money lasts",
+   "groupNote": "",
+   "destination": "settings/balance",
+   "fields": [
+    {
+     "name": "Expires after",
+     "kind": "Months from the day it lands",
+     "rule": "<i>12 months</i>",
+     "owner": "us"
+    },
+    {
+     "name": "First reminder",
+     "kind": "Days before",
+     "rule": "<i>30 days</i> — to the employee, not to HR",
+     "owner": "hr"
+    },
+    {
+     "name": "Second reminder",
+     "kind": "Days before",
+     "rule": "<i>7 days</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "What happens at the date",
+     "kind": "Lapses automatically",
+     "rule": "No grace period unless HR extends it individually",
+     "owner": "lock"
+    },
+    {
+     "name": "Which money is spent first",
+     "kind": "The oldest",
+     "rule": "Someone with three awards has three dates; nearest goes first",
+     "owner": "lock"
+    },
+    {
+     "name": "Extend one person's expiry",
+     "kind": "Once, with a reason",
+     "rule": "A second extension is refused",
+     "owner": "hr"
+    }
+   ]
+  },
+  {
+   "sourcePart": "04",
+   "sourceModule": "Wallet",
+   "group": "Lapsed",
+   "groupSub": "Where unspent money goes",
+   "groupNote": "",
+   "destination": "budgets",
+   "fields": [
+    {
+     "name": "Goes back to",
+     "kind": "The employer",
+     "rule": "Shown as a reversal on their statement",
+     "owner": "lock"
+    },
+    {
+     "name": "Kept by us",
+     "kind": "Never",
+     "rule": "Not a revenue line, not a setting",
+     "owner": "lock"
+    },
+    {
+     "name": "Reported as",
+     "kind": "₹ lapsed per month, per budget",
+     "rule": "So finance can see what was given but never received",
+     "owner": "view"
+    }
+   ]
+  },
+  {
+   "sourcePart": "04",
+   "sourceModule": "Wallet",
+   "group": "Yearly cap",
+   "groupSub": "Most one person can receive",
+   "groupNote": "",
+   "destination": "settings/balance",
+   "fields": [
+    {
+     "name": "Per employee, per financial year ₹",
+     "kind": "Number",
+     "rule": "<i>₹1,00,000</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "What happens at the cap",
+     "kind": "Blocked, with the reason shown",
+     "rule": "The giver sees why and when it resets",
+     "owner": "lock"
+    },
+    {
+     "name": "Counts money-free awards",
+     "kind": "No",
+     "rule": "They have no value to count",
+     "owner": "lock"
+    }
+   ]
+  },
+  {
+   "sourcePart": "04",
+   "sourceModule": "Wallet",
+   "group": "Tax counter",
+   "groupSub": "Position against the ₹15,000 line",
+   "groupNote": "",
+   "destination": "settings/balance",
+   "fields": [
+    {
+     "name": "Shown to the giver as",
+     "kind": "Running position",
+     "rule": "<i>₹12,400 of ₹15,000 used</i>",
+     "owner": "view"
+    },
+    {
+     "name": "Behaviour at the line",
+     "kind": "Hard block",
+     "rule": "The exemption is cliff-edged — one rupee over changes the treatment of the whole amount",
+     "owner": "lock"
+    },
+    {
+     "name": "Warn from",
+     "kind": "₹ remaining",
+     "rule": "<i>Warn under ₹3,000 left</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Who sees the counter",
+     "kind": "Giver, HR, payroll",
+     "rule": "Not colleagues, not the wall",
+     "owner": "lock"
+    },
+    {
+     "name": "The ₹15,000 figure itself",
+     "kind": "Set by law",
+     "rule": "Changed by us when the law changes, not per client",
+     "owner": "us"
+    }
+   ]
+  },
+  {
+   "sourcePart": "04",
+   "sourceModule": "Wallet",
+   "group": "On exit",
+   "groupSub": "When someone leaves",
+   "groupNote": "",
+   "destination": "settings/balance",
+   "fields": [
+    {
+     "name": "Freezes on",
+     "kind": "Last working day, from the people feed",
+     "rule": "No manual step",
+     "owner": "lock"
+    },
+    {
+     "name": "Balance left over",
+     "kind": "Returns to the employer",
+     "rule": "Same as lapsed money",
+     "owner": "lock"
+    },
+    {
+     "name": "Awards in flight when they leave",
+     "kind": "Cannot be approved",
+     "rule": "The approver is told why",
+     "owner": "lock"
+    },
+    {
+     "name": "People on notice",
+     "kind": "Can still receive and spend / Cannot",
+     "rule": "Working assumption is they can, until the last day",
+     "owner": "hr"
+    }
+   ]
+  },
+  {
+   "sourcePart": "05",
+   "sourceModule": "Catalogue configuration",
+   "group": "Blocked",
+   "groupSub": "Categories switched off for this client",
+   "groupNote": "",
+   "destination": "settings/spend",
+   "fields": [
+    {
+     "name": "Blocked categories",
+     "kind": "Multi-pick",
+     "rule": "<i>Alcohol</i>, <i>Cash-equivalent</i> — hidden entirely, not greyed out",
+     "owner": "hr"
+    },
+    {
+     "name": "What's left spendable",
+     "kind": "Live count while choosing",
+     "rule": "<i>After this, 14 of 22 categories</i>",
+     "owner": "view"
+    },
+    {
+     "name": "Reason recorded",
+     "kind": "Text",
+     "rule": "For the client's own policy trail",
+     "owner": "hr"
+    },
+    {
+     "name": "Effect on vouchers already issued",
+     "kind": "None",
+     "rule": "A block hides the offer; it never cancels something already given",
+     "owner": "lock"
+    }
+   ]
+  },
+  {
+   "sourcePart": "05",
+   "sourceModule": "Catalogue configuration",
+   "group": "Allowed vendors",
+   "groupSub": "All, or a named list",
+   "groupNote": "",
+   "destination": "settings/spend",
+   "fields": [
+    {
+     "name": "Mode",
+     "kind": "Everything / Named list only",
+     "rule": "Most clients start with everything",
+     "owner": "hr"
+    },
+    {
+     "name": "Named vendors",
+     "kind": "Multi-pick",
+     "rule": "Applied as a filter on top of the categories",
+     "owner": "hr"
+    },
+    {
+     "name": "Vendors added later",
+     "kind": "Included automatically / Reviewed first",
+     "rule": "If reviewing, they stay hidden until approved",
+     "owner": "hr"
+    },
+    {
+     "name": "Vendor cost and our margin",
+     "kind": "Never shown",
+     "rule": "Face value only. Commercial, and not HR's business.",
+     "owner": "lock"
+    },
+    {
+     "name": "Which vendors exist at all",
+     "kind": "Set by the platform side",
+     "rule": "HR chooses from the shelf; it doesn't stock the warehouse",
+     "owner": "us"
+    }
+   ]
+  },
+  {
+   "sourcePart": "05",
+   "sourceModule": "Catalogue configuration",
+   "group": "Min / max claim",
+   "groupSub": "Per transaction",
+   "groupNote": "",
+   "destination": "settings/spend",
+   "fields": [
+    {
+     "name": "Smallest claim ₹",
+     "kind": "Number",
+     "rule": "<i>₹500</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Largest claim ₹",
+     "kind": "Number",
+     "rule": "<i>₹50,000</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Checked when",
+     "kind": "At the moment of claiming",
+     "rule": "Not at the moment of the award",
+     "owner": "lock"
+    }
+   ]
+  },
+  {
+   "sourcePart": "05",
+   "sourceModule": "Catalogue configuration",
+   "group": "Velocity",
+   "groupSub": "How often someone can spend",
+   "groupNote": "",
+   "destination": "settings/spend",
+   "fields": [
+    {
+     "name": "Claims per employee per month",
+     "kind": "Number",
+     "rule": "<i>10</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "What happens at the limit",
+     "kind": "Blocked until the month turns",
+     "rule": "With the reset date shown",
+     "owner": "lock"
+    },
+    {
+     "name": "Applies to",
+     "kind": "Everyone equally",
+     "rule": "Not per grade",
+     "owner": "lock"
+    }
+   ]
+  },
+  {
+   "sourcePart": "06",
+   "sourceModule": "Recognition wall & broadcast",
+   "group": "Wall",
+   "groupSub": "Who sees what",
+   "groupNote": "",
+   "destination": "settings/wall",
+   "fields": [
+    {
+     "name": "Visibility",
+     "kind": "Company-wide / Business unit / Off",
+     "rule": "Applies to existing posts too, not just new ones",
+     "owner": "hr"
+    },
+    {
+     "name": "Show the amount",
+     "kind": "On / Off",
+     "rule": "<b>Off by default.</b> A wall showing amounts becomes a pay leaderboard.",
+     "owner": "hr"
+    },
+    {
+     "name": "Reactions",
+     "kind": "On / Off",
+     "rule": "",
+     "owner": "hr"
+    },
+    {
+     "name": "Comments",
+     "kind": "On / Off",
+     "rule": "With comments comes moderation",
+     "owner": "hr"
+    },
+    {
+     "name": "Leaderboard",
+     "kind": "On / Off",
+     "rule": "Monthly, by business unit, top 10",
+     "owner": "hr"
+    },
+    {
+     "name": "Posted when",
+     "kind": "The award takes effect",
+     "rule": "Never when it's submitted — nothing pending is ever visible",
+     "owner": "lock"
+    },
+    {
+     "name": "Automatic milestones",
+     "kind": "In a separate strip",
+     "rule": "Kept out of the main feed so it isn't all birthdays",
+     "owner": "hr"
+    },
+    {
+     "name": "Hide a post, or fix its wording",
+     "kind": "With a reason",
+     "rule": "Takes effect everywhere it was mirrored, within minutes",
+     "owner": "hr"
+    }
+   ]
+  },
+  {
+   "sourcePart": "06",
+   "sourceModule": "Recognition wall & broadcast",
+   "group": "Office TV",
+   "groupSub": "The screen in reception",
+   "groupNote": "",
+   "destination": "settings/wall",
+   "fields": [
+    {
+     "name": "On / off",
+     "kind": "Toggle",
+     "rule": "",
+     "owner": "hr"
+    },
+    {
+     "name": "How a screen is paired",
+     "kind": "A code, no login",
+     "rule": "The screen has no account and can't be signed into",
+     "owner": "lock"
+    },
+    {
+     "name": "What it shows",
+     "kind": "Recent recognition, rotating",
+     "rule": "Name, award type, note. Never amounts.",
+     "owner": "lock"
+    },
+    {
+     "name": "Layout",
+     "kind": "Screen-safe",
+     "rule": "Large type, high contrast, safe margins",
+     "owner": "us"
+    },
+    {
+     "name": "When the network drops",
+     "kind": "Keeps showing the last set",
+     "rule": "Doesn't go blank in a reception area",
+     "owner": "us"
+    },
+    {
+     "name": "Consent position",
+     "kind": "Required before it ships",
+     "rule": "An unauthenticated screen showing named people needs a stated basis",
+     "owner": "lock"
+    }
+   ]
+  },
+  {
+   "sourcePart": "06",
+   "sourceModule": "Recognition wall & broadcast",
+   "group": "Town-hall",
+   "groupSub": "One award, full screen",
+   "groupNote": "",
+   "destination": "settings/wall",
+   "fields": [
+    {
+     "name": "On / off",
+     "kind": "Toggle",
+     "rule": "",
+     "owner": "hr"
+    },
+    {
+     "name": "Driven from",
+     "kind": "The portal, live",
+     "rule": "Someone in HR advances it during the event",
+     "owner": "hr"
+    },
+    {
+     "name": "What's shown",
+     "kind": "One award, full screen",
+     "rule": "Photo, name, award type, the note read out",
+     "owner": "hr"
+    }
+   ]
+  },
+  {
+   "sourcePart": "06",
+   "sourceModule": "Recognition wall & broadcast",
+   "group": "Channels",
+   "groupSub": "Teams, Slack, email",
+   "groupNote": "",
+   "destination": "settings/wall",
+   "fields": [
+    {
+     "name": "Post every public award",
+     "kind": "On / Off",
+     "rule": "",
+     "owner": "hr"
+    },
+    {
+     "name": "Which channel",
+     "kind": "Pick",
+     "rule": "<i>#kudos</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Weekly digest",
+     "kind": "On / Off",
+     "rule": "To everyone, not just recipients — that's the point of it",
+     "owner": "hr"
+    },
+    {
+     "name": "Digest day and time",
+     "kind": "Pick",
+     "rule": "<i>Friday, 4pm</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Hiding a post here removes the mirrored copy",
+     "kind": "Always",
+     "rule": "Otherwise moderation is theatre",
+     "owner": "lock"
+    }
+   ]
+  },
+  {
+   "sourcePart": "06",
+   "sourceModule": "Recognition wall & broadcast",
+   "group": "Private",
+   "groupSub": "Some recognition shouldn't be public",
+   "groupNote": "",
+   "destination": "settings/wall",
+   "fields": [
+    {
+     "name": "Giver can mark an award private",
+     "kind": "On / Off",
+     "rule": "Per award, chosen at the moment of giving",
+     "owner": "hr"
+    },
+    {
+     "name": "A private award still counts for coverage",
+     "kind": "Always",
+     "rule": "It happened; it just isn't readable",
+     "owner": "lock"
+    },
+    {
+     "name": "Who can see a private award",
+     "kind": "The giver, the receiver, HR",
+     "rule": "Nobody else, including the leaderboard",
+     "owner": "lock"
+    },
+    {
+     "name": "Make something private after the fact",
+     "kind": "HR only, with a reason",
+     "rule": "",
+     "owner": "hr"
+    }
+   ]
+  },
+  {
+   "sourcePart": "07",
+   "sourceModule": "Certificates & templates",
+   "group": "Card library",
+   "groupSub": "What's available to pick from",
+   "groupNote": "",
+   "destination": "settings/certificates",
+   "fields": [
+    {
+     "name": "Card designs",
+     "kind": "Spot · Milestone · Festival · Values-based · Thank-you",
+     "rule": "One per situation, not one per award type",
+     "owner": "us"
+    },
+    {
+     "name": "Which card an award type uses",
+     "kind": "Pick",
+     "rule": "Chosen when the award type is created",
+     "owner": "hr"
+    },
+    {
+     "name": "Upload a design of their own",
+     "kind": "On / Off",
+     "rule": "Enterprise only; still has to pass the print check",
+     "owner": "us"
+    },
+    {
+     "name": "Retire a card",
+     "kind": "Yes",
+     "rule": "Past certificates keep the design they were issued with",
+     "owner": "lock"
+    }
+   ]
+  },
+  {
+   "sourcePart": "07",
+   "sourceModule": "Certificates & templates",
+   "group": "Certificates",
+   "groupSub": "The file someone keeps",
+   "groupNote": "",
+   "destination": "settings/certificates",
+   "fields": [
+    {
+     "name": "Format",
+     "kind": "PDF, print-ready",
+     "rule": "A4 and Letter",
+     "owner": "lock"
+    },
+    {
+     "name": "Serial number",
+     "kind": "Automatic, unique",
+     "rule": "Appears on the certificate and can be checked later",
+     "owner": "lock"
+    },
+    {
+     "name": "Signed by",
+     "kind": "Name and designation",
+     "rule": "<i>Meera Iyer, Chief People Officer</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Signature image",
+     "kind": "Upload",
+     "rule": "Optional",
+     "owner": "hr"
+    },
+    {
+     "name": "Issued when",
+     "kind": "The award takes effect",
+     "rule": "For money-free awards, at the moment it posts",
+     "owner": "lock"
+    },
+    {
+     "name": "Checking a serial is genuine",
+     "kind": "Without signing in",
+     "rule": "Matters when it goes on a CV",
+     "owner": "lock"
+    },
+    {
+     "name": "Reissue after a wrong name",
+     "kind": "Once, voids the original",
+     "rule": "The voided serial fails the check and says why",
+     "owner": "hr"
+    }
+   ]
+  },
+  {
+   "sourcePart": "07",
+   "sourceModule": "Certificates & templates",
+   "group": "Branding",
+   "groupSub": "Whose product this looks like",
+   "groupNote": "",
+   "destination": "settings/certificates",
+   "fields": [
+    {
+     "name": "Client logo",
+     "kind": "Upload",
+     "rule": "Appears on every certificate and card",
+     "owner": "hr"
+    },
+    {
+     "name": "Colours",
+     "kind": "Hex values",
+     "rule": "Checked for contrast before saving",
+     "owner": "hr"
+    },
+    {
+     "name": "The client's own value names",
+     "kind": "Text list",
+     "rule": "Used as award type names for values-based awards",
+     "owner": "hr"
+    },
+    {
+     "name": "Our brand",
+     "kind": "Never appears",
+     "rule": "Not a toggle. White label at every tier.",
+     "owner": "lock"
+    }
+   ]
+  },
+  {
+   "sourcePart": "07",
+   "sourceModule": "Certificates & templates",
+   "group": "Copy",
+   "groupSub": "What the giver is prompted to write",
+   "groupNote": "",
+   "destination": "settings/certificates",
+   "fields": [
+    {
+     "name": "Prompt shown while writing",
+     "kind": "Text",
+     "rule": "<i>What specifically did they do, and what difference did it make?</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Minimum length of the note",
+     "kind": "Characters",
+     "rule": "<i>60</i> — stops <i>great job</i> becoming the house style",
+     "owner": "hr"
+    },
+    {
+     "name": "Example notes",
+     "kind": "Text list",
+     "rule": "Shown beside the box, in the client's own voice",
+     "owner": "hr"
+    },
+    {
+     "name": "Templates per award type",
+     "kind": "Text",
+     "rule": "A starting sentence the giver edits",
+     "owner": "hr"
+    }
+   ]
+  },
+  {
+   "sourcePart": "07",
+   "sourceModule": "Certificates & templates",
+   "group": "Language",
+   "groupSub": "Which language it prints in",
+   "groupNote": "",
+   "destination": "settings/certificates",
+   "fields": [
+    {
+     "name": "Interface language",
+     "kind": "English",
+     "rule": "At launch",
+     "owner": "lock"
+    },
+    {
+     "name": "Certificate languages",
+     "kind": "Multi-pick",
+     "rule": "English plus regional, for festival and milestone sends",
+     "owner": "hr"
+    },
+    {
+     "name": "How the language is chosen",
+     "kind": "From the person's record",
+     "rule": "Falls back to English if the record is blank",
+     "owner": "us"
+    }
+   ]
+  },
+  {
+   "sourcePart": "07",
+   "sourceModule": "Certificates & templates",
+   "group": "Preview",
+   "groupSub": "See it before it goes",
+   "groupNote": "",
+   "destination": "settings/certificates",
+   "fields": [
+    {
+     "name": "Preview with a real name",
+     "kind": "Always available",
+     "rule": "Not lorem ipsum — a real person from the roster",
+     "owner": "hr"
+    },
+    {
+     "name": "Preview the card and the certificate",
+     "kind": "Both",
+     "rule": "They're two different artefacts",
+     "owner": "hr"
+    },
+    {
+     "name": "Preview before a bulk send",
+     "kind": "Required",
+     "rule": "One sample from the file, before anything commits",
+     "owner": "lock"
+    }
+   ]
+  },
+  {
+   "sourcePart": "08",
+   "sourceModule": "Payroll & integrations",
+   "group": "HRMS",
+   "groupSub": "Where people come from",
+   "groupNote": "Read only, always. Nothing we do ever writes back into the client's people system.",
+   "destination": "settings/connections",
+   "fields": [
+    {
+     "name": "System",
+     "kind": "PeopleStrong first",
+     "rule": "Same pattern reused for Darwinbox, SAP, Workday, Keka",
+     "owner": "us"
+    },
+    {
+     "name": "What we read",
+     "kind": "Employee master, manager chain, dates, grade band, entity, location, last working day",
+     "rule": "Nothing else",
+     "owner": "us"
+    },
+    {
+     "name": "How often",
+     "kind": "Nightly",
+     "rule": "",
+     "owner": "us"
+    },
+    {
+     "name": "Manager chain",
+     "kind": "The field that decides everything",
+     "rule": "If it's stale, managers recognise the wrong people",
+     "owner": "us"
+    },
+    {
+     "name": "Data quality check at go-live",
+     "kind": "How many people, how many with a manager, how many with a grade",
+     "rule": "Setup can't be marked complete while the chain is badly incomplete",
+     "owner": "view"
+    },
+    {
+     "name": "A failed sync",
+     "kind": "Loud banner and a notification",
+     "rule": "Silent failure means new joiners are invisible and coverage quietly flatters",
+     "owner": "lock"
+    },
+    {
+     "name": "Write anything back",
+     "kind": "Never",
+     "rule": "No integration has write permission",
+     "owner": "lock"
+    }
+   ]
+  },
+  {
+   "sourcePart": "08",
+   "sourceModule": "Payroll & integrations",
+   "group": "Payroll",
+   "groupSub": "The monthly file",
+   "groupNote": "",
+   "destination": "settings/connections",
+   "fields": [
+    {
+     "name": "What's in it",
+     "kind": "Employee, month, taxable value, award type",
+     "rule": "One row per taxable award",
+     "owner": "us"
+    },
+    {
+     "name": "Per entity",
+     "kind": "Separate file each",
+     "rule": "Different payrolls, different cut-offs",
+     "owner": "hr"
+    },
+    {
+     "name": "Payroll cut-off date",
+     "kind": "Day of month",
+     "rule": "<i>22nd</i> — client-specific, drives the whole calendar",
+     "owner": "hr"
+    },
+    {
+     "name": "Ready by",
+     "kind": "Days before cut-off",
+     "rule": "<i>3 days</i>",
+     "owner": "hr"
+    },
+    {
+     "name": "Format",
+     "kind": "Client's own template",
+     "rule": "Agreed at go-live and checked with a sample before real money moves",
+     "owner": "hr"
+    },
+    {
+     "name": "Who downloads it",
+     "kind": "Named people",
+     "rule": "And who gets the reminder",
+     "owner": "hr"
+    },
+    {
+     "name": "Reconciliation back",
+     "kind": "Rows that didn't match",
+     "rule": "Comes back from payroll and appears on the dashboard",
+     "owner": "view"
+    },
+    {
+     "name": "Write back into payroll",
+     "kind": "Never",
+     "rule": "A human hands the file over. Deliberate.",
+     "owner": "lock"
+    }
+   ]
+  },
+  {
+   "sourcePart": "08",
+   "sourceModule": "Payroll & integrations",
+   "group": "SSO",
+   "groupSub": "No new login",
+   "groupNote": "",
+   "destination": "settings/connections",
+   "fields": [
+    {
+     "name": "Sign-in",
+     "kind": "The client's own identity provider",
+     "rule": "",
+     "owner": "us"
+    },
+    {
+     "name": "Where people enter from",
+     "kind": "A tile inside the HR system",
+     "rule": "The real front door — most HR users never see a login screen",
+     "owner": "hr"
+    },
+    {
+     "name": "If sign-in breaks",
+     "kind": "Fallback route",
+     "rule": "Named people only, and logged",
+     "owner": "us"
+    }
+   ]
+  },
+  {
+   "sourcePart": "08",
+   "sourceModule": "Payroll & integrations",
+   "group": "Channels",
+   "groupSub": "Teams, Slack, email",
+   "groupNote": "",
+   "destination": "settings/connections",
+   "fields": [
+    {
+     "name": "Connected workspace",
+     "kind": "Pick",
+     "rule": "",
+     "owner": "hr"
+    },
+    {
+     "name": "Both directions",
+     "kind": "Give from the channel, post to the channel",
+     "rule": "Same rules as the portal",
+     "owner": "hr"
+    },
+    {
+     "name": "Who connects it",
+     "kind": "Client IT",
+     "rule": "Needs their permission, not ours",
+     "owner": "hr"
+    },
+    {
+     "name": "If it disconnects",
+     "kind": "Awards keep working",
+     "rule": "Only the mirroring stops",
+     "owner": "lock"
+    }
+   ]
+  },
+  {
+   "sourcePart": "08",
+   "sourceModule": "Payroll & integrations",
+   "group": "Calendar",
+   "groupSub": "Things that happen on a date",
+   "groupNote": "",
+   "destination": "settings/dates",
+   "fields": [
+    {
+     "name": "Festival dates",
+     "kind": "Date list",
+     "rule": "<i>Diwali · Holi · Pongal</i> — regional, per location",
+     "owner": "hr"
+    },
+    {
+     "name": "Anniversary and birthday runs",
+     "kind": "Daily, automatic",
+     "rule": "From the people feed",
+     "owner": "hr"
+    },
+    {
+     "name": "How far ahead a send is prepared",
+     "kind": "Days",
+     "rule": "<i>7 days</i>, so HR can check it before it goes",
+     "owner": "hr"
+    },
+    {
+     "name": "Blackout dates",
+     "kind": "Date list",
+     "rule": "Nothing sends during a results week or a restructure",
+     "owner": "hr"
+    }
+   ]
+  },
+  {
+   "sourcePart": "09",
+   "sourceModule": "Reports",
+   "group": "Coverage",
+   "groupSub": "The number this is judged on",
+   "groupNote": "Distinct people recognised, over everyone eligible. A programme that recognises the same 200 people four times has covered 200 people, not 800.",
+   "destination": "reports",
+   "fields": [
+    {
+     "name": "Headline",
+     "kind": "% with the count beside it",
+     "rule": "<i>58% recognised; 312 people had nothing; here are their managers</i>",
+     "owner": "view"
+    },
+    {
+     "name": "Period",
+     "kind": "This cycle / This FY / Rolling 12 months",
+     "rule": "",
+     "owner": "hr"
+    },
+    {
+     "name": "Split by",
+     "kind": "Entity, business unit, location, grade band, manager",
+     "rule": "",
+     "owner": "hr"
+    },
+    {
+     "name": "The bottom number",
+     "kind": "Everyone eligible, from a monthly snapshot",
+     "rule": "Frozen once taken, so a figure presented last month still reads the same",
+     "owner": "lock"
+    },
+    {
+     "name": "Do automatic milestones count",
+     "kind": "Yes / No",
+     "rule": "<b>Still open.</b> If birthdays count, the number measures the people feed rather than the culture.",
+     "owner": "hr"
+    },
+    {
+     "name": "Money-free awards count",
+     "kind": "Always",
+     "rule": "Identical weight to an award with money",
+     "owner": "lock"
+    },
+    {
+     "name": "Recalculate a past month",
+     "kind": "Possible",
+     "rule": "Because the event log keeps every recognition, dated",
+     "owner": "lock"
+    }
+   ]
+  },
+  {
+   "sourcePart": "09",
+   "sourceModule": "Reports",
+   "group": "Never-recognised",
+   "groupSub": "Who's had nothing",
+   "groupNote": "",
+   "destination": "reports",
+   "fields": [
+    {
+     "name": "Window",
+     "kind": "6 months / 12 months",
+     "rule": "",
+     "owner": "hr"
+    },
+    {
+     "name": "Grouped by",
+     "kind": "Manager, then unit",
+     "rule": "So it's actionable, not just sad",
+     "owner": "view"
+    },
+    {
+     "name": "Names individuals",
+     "kind": "Yes",
+     "rule": "A deliberate exception to the aggregate-only rule elsewhere",
+     "owner": "lock"
+    },
+    {
+     "name": "Excludes",
+     "kind": "New joiners inside the tenure minimum",
+     "rule": "Otherwise every joiner shows up as neglected",
+     "owner": "hr"
+    },
+    {
+     "name": "Send to managers",
+     "kind": "On / Off",
+     "rule": "With the client's own wording",
+     "owner": "hr"
+    }
+   ]
+  },
+  {
+   "sourcePart": "09",
+   "sourceModule": "Reports",
+   "group": "Scorecard",
+   "groupSub": "Per manager",
+   "groupNote": "",
+   "destination": "reports",
+   "fields": [
+    {
+     "name": "Awards given",
+     "kind": "Count and ₹",
+     "rule": "",
+     "owner": "view"
+    },
+    {
+     "name": "Coverage of their own team",
+     "kind": "%",
+     "rule": "<i>4 of 9 people</i>",
+     "owner": "view"
+    },
+    {
+     "name": "Budget used",
+     "kind": "₹ and % of theirs",
+     "rule": "",
+     "owner": "view"
+    },
+    {
+     "name": "Managers who've never given",
+     "kind": "List",
+     "rule": "The most useful column on the page",
+     "owner": "view"
+    },
+    {
+     "name": "Who can see it",
+     "kind": "HR, and the manager's manager",
+     "rule": "Not peers",
+     "owner": "hr"
+    }
+   ]
+  },
+  {
+   "sourcePart": "09",
+   "sourceModule": "Reports",
+   "group": "Budget burn",
+   "groupSub": "Where the money went",
+   "groupNote": "",
+   "destination": "reports",
+   "fields": [
+    {
+     "name": "By budget, owner and month",
+     "kind": "Table",
+     "rule": "",
+     "owner": "view"
+    },
+    {
+     "name": "Against time elapsed",
+     "kind": "Comparison",
+     "rule": "<i>62% spent, 48% of the year gone</i>",
+     "owner": "view"
+    },
+    {
+     "name": "Committed but not yet spent",
+     "kind": "₹",
+     "rule": "Approved awards not yet accepted",
+     "owner": "view"
+    },
+    {
+     "name": "Lapsed",
+     "kind": "₹",
+     "rule": "Given but never received — the number nobody asks for and everyone should",
+     "owner": "view"
+    }
+   ]
+  },
+  {
+   "sourcePart": "09",
+   "sourceModule": "Reports",
+   "group": "Tax exposure",
+   "groupSub": "Position against the line",
+   "groupNote": "",
+   "destination": "reports",
+   "fields": [
+    {
+     "name": "Every employee's position",
+     "kind": "₹ used of ₹15,000",
+     "rule": "",
+     "owner": "view"
+    },
+    {
+     "name": "Who's near it",
+     "kind": "List",
+     "rule": "Sorted by how close",
+     "owner": "view"
+    },
+    {
+     "name": "Total taxable value",
+     "kind": "₹ by month and year",
+     "rule": "Reconciles exactly with the payroll file",
+     "owner": "view"
+    },
+    {
+     "name": "Who can see it",
+     "kind": "HR and finance roles only",
+     "rule": "Not general HR viewers",
+     "owner": "hr"
+    }
+   ]
+  },
+  {
+   "sourcePart": "09",
+   "sourceModule": "Reports",
+   "group": "Redemption",
+   "groupSub": "What awards were actually spent on",
+   "groupNote": "",
+   "destination": "reports",
+   "fields": [
+    {
+     "name": "Category mix",
+     "kind": "Aggregate percentages",
+     "rule": "<i>Electronics 34% · Travel 22% · Wellness 18%</i>",
+     "owner": "view"
+    },
+    {
+     "name": "Share of money spent before expiry",
+     "kind": "%",
+     "rule": "The measure of whether money given was money received",
+     "owner": "view"
+    },
+    {
+     "name": "One person's purchases",
+     "kind": "Never shown",
+     "rule": "What a person is recognised for is a work record; what they buy is private",
+     "owner": "lock"
+    },
+    {
+     "name": "Suppress small groups",
+     "kind": "Below a headcount",
+     "rule": "Stops a three-person team's category mix identifying an individual",
+     "owner": "us"
+    }
+   ]
+  },
+  {
+   "sourcePart": "10",
+   "sourceModule": "HR day-to-day",
+   "group": "Approvals",
+   "groupSub": "The daily clear-down",
+   "groupNote": "",
+   "destination": "approvals",
+   "fields": [
+    {
+     "name": "Sorted by",
+     "kind": "How long it's waited, oldest first",
+     "rule": "Not by amount, not by date submitted",
+     "owner": "lock"
+    },
+    {
+     "name": "What's on a row",
+     "kind": "Giver, receiver, award type, amount, the note, budget after approving, age",
+     "rule": "Enough to decide without clicking",
+     "owner": "hr"
+    },
+    {
+     "name": "Approve",
+     "kind": "One click",
+     "rule": "",
+     "owner": "hr"
+    },
+    {
+     "name": "Reject",
+     "kind": "Reason required",
+     "rule": "Reaches the giver, not just the file",
+     "owner": "lock"
+    },
+    {
+     "name": "Send back for more detail",
+     "kind": "On / Off",
+     "rule": "The giver edits the note and resubmits",
+     "owner": "hr"
+    },
+    {
+     "name": "Bulk approve",
+     "kind": "Filtered selection only",
+     "rule": "Never select-all. Count and total confirmed first.",
+     "owner": "lock"
+    },
+    {
+     "name": "Keyboard only",
+     "kind": "Fully",
+     "rule": "This is the screen someone uses for twenty minutes a day",
+     "owner": "us"
+    }
+   ]
+  },
+  {
+   "sourcePart": "10",
+   "sourceModule": "HR day-to-day",
+   "group": "Bulk rewards",
+   "groupSub": "Service awards, festivals, annual awards",
+   "groupNote": "",
+   "destination": "give",
+   "fields": [
+    {
+     "name": "Upload",
+     "kind": "File",
+     "rule": "Or pick a group by grade, unit, tenure or location",
+     "owner": "hr"
+    },
+    {
+     "name": "Checked against",
+     "kind": "The current headcount",
+     "rule": "Leavers and duplicates flagged before anything commits",
+     "owner": "lock"
+    },
+    {
+     "name": "Cost preview",
+     "kind": "Rows, total ₹, which budget, what remains after",
+     "rule": "Before commit, always",
+     "owner": "lock"
+    },
+    {
+     "name": "Tax preview",
+     "kind": "How many people this pushes near the line",
+     "rule": "",
+     "owner": "view"
+    },
+    {
+     "name": "Bad rows",
+     "kind": "Listed with the reason",
+     "rule": "One bad row never blocks the other 3,999",
+     "owner": "lock"
+    },
+    {
+     "name": "Sign-off",
+     "kind": "Once for the whole batch",
+     "rule": "Not per person",
+     "owner": "hr"
+    },
+    {
+     "name": "Schedule for a date",
+     "kind": "Yes",
+     "rule": "Prepared in advance so HR can check it before it goes",
+     "owner": "hr"
+    },
+    {
+     "name": "Watch it land",
+     "kind": "Per-row status until every row settles",
+     "rule": "Failed rows retried without re-uploading",
+     "owner": "hr"
+    }
+   ]
+  },
+  {
+   "sourcePart": "10",
+   "sourceModule": "HR day-to-day",
+   "group": "Nominations",
+   "groupSub": "Rounds with a jury",
+   "groupNote": "",
+   "destination": "nominations",
+   "fields": [
+    {
+     "name": "See entries as they arrive",
+     "kind": "Live, by unit",
+     "rule": "So thin areas can be nudged before close",
+     "owner": "view"
+    },
+    {
+     "name": "Shortlist",
+     "kind": "Pick from entries",
+     "rule": "",
+     "owner": "hr"
+    },
+    {
+     "name": "Jury members",
+     "kind": "People list",
+     "rule": "They see only what they need to decide",
+     "owner": "hr"
+    },
+    {
+     "name": "Jury vote",
+     "kind": "Per member",
+     "rule": "",
+     "owner": "hr"
+    },
+    {
+     "name": "Pick winners and credit",
+     "kind": "One action",
+     "rule": "Converts to awards through the ordinary path",
+     "owner": "hr"
+    },
+    {
+     "name": "Tell everyone who didn't win",
+     "kind": "Always",
+     "rule": "No nomination ends in silence",
+     "owner": "lock"
+    }
+   ]
+  },
+  {
+   "sourcePart": "10",
+   "sourceModule": "HR day-to-day",
+   "group": "Adjustments",
+   "groupSub": "The riskiest things in the product",
+   "groupNote": "",
+   "destination": "corrections",
+   "fields": [
+    {
+     "name": "Undo an award not yet spent",
+     "kind": "Budget released, record reversed, post removed, certificate voided",
+     "rule": "All four together or none",
+     "owner": "lock"
+    },
+    {
+     "name": "Undo an award partly spent",
+     "kind": "Not possible",
+     "rule": "Write it off instead — the person did nothing wrong",
+     "owner": "lock"
+    },
+    {
+     "name": "Freeze a balance",
+     "kind": "With a reason",
+     "rule": "",
+     "owner": "hr"
+    },
+    {
+     "name": "Extend one expiry",
+     "kind": "Once, with a reason",
+     "rule": "",
+     "owner": "hr"
+    },
+    {
+     "name": "Correct a wrong recipient",
+     "kind": "Undo and re-give",
+     "rule": "Not an edit",
+     "owner": "lock"
+    },
+    {
+     "name": "Reason",
+     "kind": "Required on all of them",
+     "rule": "",
+     "owner": "lock"
+    },
+    {
+     "name": "Where they show",
+     "kind": "A separate audit view",
+     "rule": "Apart from ordinary activity, because this is what an internal audit asks for first",
+     "owner": "lock"
+    }
+   ]
+  }
+ ],
+ "fixedRules": [
+  {
+   "sourcePart": "01",
+   "text": "<b>Whether an award carries money</b> — chosen when the award type is created and permanent. A certificate award is never turned into money later."
+  },
+  {
+   "sourcePart": "01",
+   "text": "<b>Awarding yourself, and two people repeatedly awarding each other</b> — blocked for everyone, in the product."
+  },
+  {
+   "sourcePart": "01",
+   "text": "<b>Contractors and non-employees</b> — out of scope at launch for every client, because the tax treatment is different."
+  },
+  {
+   "sourcePart": "01",
+   "text": "<b>Budgets going negative</b> — impossible by design. There is no override, not even for HR."
+  },
+  {
+   "sourcePart": "01",
+   "text": "<b>Unused money</b> — returns to the employer. Never recognised as our revenue, and not a client setting."
+  },
+  {
+   "sourcePart": "02",
+   "text": "<b>Everything on this screen is read only.</b> The moment it can approve things it starts disagreeing with the queue about what's been handled."
+  },
+  {
+   "sourcePart": "02",
+   "text": "<b>How coverage is calculated</b> — distinct people over everyone eligible. A client cannot redefine it to make their number look better."
+  },
+  {
+   "sourcePart": "02",
+   "text": "<b>Individual spending</b> never appears here, only category totals."
+  },
+  {
+   "sourcePart": "03",
+   "text": "<b>Self-awards and reciprocal pairs</b> — blocked for everyone, always."
+  },
+  {
+   "sourcePart": "03",
+   "text": "<b>Money is held at approval</b>, so the same rupee can never be approved twice."
+  },
+  {
+   "sourcePart": "03",
+   "text": "<b>Audit entries are never edited.</b> A correction is a new entry sitting beside the original."
+  },
+  {
+   "sourcePart": "03",
+   "text": "<b>An award over its budget is refused</b>, not escalated. There is no approve-anyway."
+  },
+  {
+   "sourcePart": "04",
+   "text": "<b>The tax line blocks.</b> It doesn't warn and it can't be overridden — going one rupee over changes how the whole amount is taxed."
+  },
+  {
+   "sourcePart": "04",
+   "text": "<b>Unspent money returns to the employer.</b> Never ours, under any package."
+  },
+  {
+   "sourcePart": "04",
+   "text": "<b>Oldest money is spent first.</b> Not a preference — it's what stops money expiring while newer money sits unspent."
+  },
+  {
+   "sourcePart": "04",
+   "text": "<b>Freeze on the last working day</b> comes from the people feed, so nobody has to remember to do it."
+  },
+  {
+   "sourcePart": "05",
+   "text": "<b>Cost, margin and stock</b> are never visible to HR. Face value only."
+  },
+  {
+   "sourcePart": "05",
+   "text": "<b>Which vendors exist</b> is the platform side's decision. HR only switches things off."
+  },
+  {
+   "sourcePart": "05",
+   "text": "<b>Blocking a category doesn't take the money back.</b> Employees keep the same balance and see a thinner shelf."
+  },
+  {
+   "sourcePart": "06",
+   "text": "<b>Nothing pending ever appears.</b> Posts happen when an award takes effect, not when it's submitted."
+  },
+  {
+   "sourcePart": "06",
+   "text": "<b>The office screen has no login and no account</b> — it's paired with a code, and it never shows amounts."
+  },
+  {
+   "sourcePart": "06",
+   "text": "<b>A private award still counts for coverage.</b> Privacy hides the words, not the fact."
+  },
+  {
+   "sourcePart": "06",
+   "text": "<b>Hiding a post removes it from the connected channels too.</b>"
+  },
+  {
+   "sourcePart": "07",
+   "text": "<b>Our brand never appears</b> on anything an employee sees. Not a client setting."
+  },
+  {
+   "sourcePart": "07",
+   "text": "<b>Every certificate carries a unique serial</b> that can be checked without signing in."
+  },
+  {
+   "sourcePart": "07",
+   "text": "<b>Past certificates keep the design and name they were issued with</b>, even after a template is retired or an award type renamed."
+  },
+  {
+   "sourcePart": "08",
+   "text": "<b>Read in, export out.</b> One direction only. We never write to the client's people or payroll systems."
+  },
+  {
+   "sourcePart": "08",
+   "text": "<b>A failed sync is loud.</b> It can't fail quietly, because quiet failure makes coverage look better than it is."
+  },
+  {
+   "sourcePart": "08",
+   "text": "<b>Only the fields listed are read.</b> Not salary, not performance ratings, not anything else."
+  },
+  {
+   "sourcePart": "09",
+   "text": "<b>Coverage is distinct people over everyone eligible.</b> Not negotiable per client, or it stops comparing across clients."
+  },
+  {
+   "sourcePart": "09",
+   "text": "<b>The bottom number is a frozen monthly snapshot</b>, so a figure presented to leadership doesn't move afterwards."
+  },
+  {
+   "sourcePart": "09",
+   "text": "<b>Individual purchases never appear.</b> Category totals only, with small groups suppressed."
+  },
+  {
+   "sourcePart": "09",
+   "text": "<b>Recognition events are logged from the first day of the first client.</b> Every other number here can be rebuilt later. Coverage cannot."
+  },
+  {
+   "sourcePart": "10",
+   "text": "<b>Reject always needs a reason</b>, and it reaches the person who gave."
+  },
+  {
+   "sourcePart": "10",
+   "text": "<b>Bulk approve never means select-all.</b> A filtered selection, with the count and total confirmed."
+  },
+  {
+   "sourcePart": "10",
+   "text": "<b>An award that's been partly spent can't be undone.</b> The money is gone and the person did nothing wrong."
+  },
+  {
+   "sourcePart": "10",
+   "text": "<b>Every correction needs a reason and sits in its own audit view.</b>"
+  }
+ ],
+ "edgeCases": [
+  {
+   "sourcePart": "01",
+   "destination": "awardtypes",
+   "text": "<b>Renaming an award type that's already been given.</b> The name appears on past certificates and on the wall. Show how many awards carry the old name before confirming."
+  },
+  {
+   "sourcePart": "01",
+   "destination": "awardtypes",
+   "text": "<b>Retiring an award type mid-cycle</b> while awards of that type are still waiting for approval. Those finish; no new ones start."
+  },
+  {
+   "sourcePart": "01",
+   "destination": "awardtypes",
+   "text": "<b>A budget with no owner</b>, because the owner left. Low-balance emails go nowhere. Block saving without an owner, and flag it when the owner's record shows they've left."
+  },
+  {
+   "sourcePart": "01",
+   "destination": "awardtypes",
+   "text": "<b>A child budget larger than its parent.</b> Refuse the save and say which parent it breaches, by how much."
+  },
+  {
+   "sourcePart": "01",
+   "destination": "awardtypes",
+   "text": "<b>Grade band overrides that overlap</b> — someone in two bands. Take the more generous one and say so on screen."
+  },
+  {
+   "sourcePart": "01",
+   "destination": "awardtypes",
+   "text": "<b>A coverage target set to 100%.</b> Allowed, but warn: it makes every report look like failure."
+  },
+  {
+   "sourcePart": "01",
+   "destination": "awardtypes",
+   "text": "<b>Changing eligibility mid-year</b> after coverage has been reported. The bottom number moves, and last quarter's figure no longer matches. Warn, and keep the old snapshots."
+  },
+  {
+   "sourcePart": "01",
+   "destination": "awardtypes",
+   "text": "<b>Festival budget created but no festival award type exists yet.</b> The budget sits unusable — surface it in setup rather than letting it be discovered in October."
+  },
+  {
+   "sourcePart": "02",
+   "destination": "overview",
+   "text": "<b>Day one, nothing given yet.</b> Every number is zero and coverage is 0%. Say what happens next instead of showing an empty chart."
+  },
+  {
+   "sourcePart": "02",
+   "destination": "overview",
+   "text": "<b>A team of six.</b> One person recognised is 17%. Small groups make percentages meaningless — show the count first, the percentage second."
+  },
+  {
+   "sourcePart": "02",
+   "destination": "overview",
+   "text": "<b>People data hasn't synced for three days.</b> Coverage is quietly wrong because new joiners are missing. The banner must outrank every number on the page."
+  },
+  {
+   "sourcePart": "02",
+   "destination": "overview",
+   "text": "<b>Nothing needs action.</b> Don't show an empty box — say so, and point at the thing worth looking at instead."
+  },
+  {
+   "sourcePart": "02",
+   "destination": "overview",
+   "text": "<b>A finance-only viewer opens it.</b> They see budgets and tax, and none of the names."
+  },
+  {
+   "sourcePart": "02",
+   "destination": "overview",
+   "text": "<b>The financial year turns.</b> Yearly figures reset while cycle figures don't — label both so nobody reports the wrong one."
+  },
+  {
+   "sourcePart": "03",
+   "destination": "settings/approvals",
+   "text": "<b>The approver is the person being recognised.</b> Route it to the next step up automatically and say why."
+  },
+  {
+   "sourcePart": "03",
+   "destination": "settings/approvals",
+   "text": "<b>The approver has left.</b> The chain names a role, not a person, so it re-points — but if nobody holds that role, the queue silently stops. Flag an unfilled role at the top of the queue."
+  },
+  {
+   "sourcePart": "03",
+   "destination": "settings/approvals",
+   "text": "<b>Someone leaves between submitting and approving.</b> Approving would credit a frozen balance. Refuse, explain, and let HR reject cleanly."
+  },
+  {
+   "sourcePart": "03",
+   "destination": "settings/approvals",
+   "text": "<b>The budget empties while an award waits.</b> Hold it, tell the budget owner, and offer the no-money version of the same award."
+  },
+  {
+   "sourcePart": "03",
+   "destination": "settings/approvals",
+   "text": "<b>Two approvers open the same award at once.</b> The second sees it's already decided rather than a failure."
+  },
+  {
+   "sourcePart": "03",
+   "destination": "settings/approvals",
+   "text": "<b>The instant limit is lowered</b> while awards are in flight. Everything already submitted keeps the old rule."
+  },
+  {
+   "sourcePart": "03",
+   "destination": "settings/approvals",
+   "text": "<b>A queue of four hundred after a quiet fortnight.</b> Bulk approve exists — but only on a filtered selection, never select-all."
+  },
+  {
+   "sourcePart": "03",
+   "destination": "settings/approvals",
+   "text": "<b>An award rejected with no reason.</b> Impossible — the reason is required and reaches the giver."
+  },
+  {
+   "sourcePart": "04",
+   "destination": "settings/balance",
+   "text": "<b>Money expires the same week someone is recognised again.</b> Two dates, two reminders, easily confused. Show which award is expiring, not just a total."
+  },
+  {
+   "sourcePart": "04",
+   "destination": "settings/balance",
+   "text": "<b>An award pushes someone over the tax line.</b> Refuse before submitting, not after, and say how much room is left."
+  },
+  {
+   "sourcePart": "04",
+   "destination": "settings/balance",
+   "text": "<b>Someone rejoins.</b> New employment, new balance. Nothing carries over."
+  },
+  {
+   "sourcePart": "04",
+   "destination": "settings/balance",
+   "text": "<b>A last working day set in the past</b> by a correction in the people feed. Money already spent can't be unspent — record it and don't chase it."
+  },
+  {
+   "sourcePart": "04",
+   "destination": "settings/balance",
+   "text": "<b>Expiry extended, then the person leaves.</b> The exit freeze wins."
+  },
+  {
+   "sourcePart": "04",
+   "destination": "settings/balance",
+   "text": "<b>The tax exemption changes in a budget announcement.</b> We change the figure centrally; every client's counter moves the same day."
+  },
+  {
+   "sourcePart": "05",
+   "destination": "settings/spend",
+   "text": "<b>Heavy blocking.</b> If eighteen of twenty-two categories are off, balances sit unspent and expire — and the complaint lands on HR, not on us. Show the spendable count while they're choosing."
+  },
+  {
+   "sourcePart": "05",
+   "destination": "settings/spend",
+   "text": "<b>A category blocked after someone already has a voucher.</b> The voucher still works. Say so before confirming."
+  },
+  {
+   "sourcePart": "05",
+   "destination": "settings/spend",
+   "text": "<b>A vendor drops out.</b> Offers disappear from the shelf mid-month with no warning to HR. Surface it rather than letting employees find out."
+  },
+  {
+   "sourcePart": "05",
+   "destination": "settings/spend",
+   "text": "<b>Minimum claim higher than the smallest award.</b> Someone with ₹300 can't spend it at all. Warn when the two settings contradict."
+  },
+  {
+   "sourcePart": "05",
+   "destination": "settings/spend",
+   "text": "<b>Velocity limit hit on the last day of the month.</b> Say when it resets, not just that it's blocked."
+  },
+  {
+   "sourcePart": "06",
+   "destination": "settings/wall",
+   "text": "<b>An empty wall on day one.</b> The first client screenshot everyone sees. It needs a real first state, not a shrug."
+  },
+  {
+   "sourcePart": "06",
+   "destination": "settings/wall",
+   "text": "<b>A note that names a client, or is too personal.</b> HR needs to hide it within minutes, from their phone, without a support ticket."
+  },
+  {
+   "sourcePart": "06",
+   "destination": "settings/wall",
+   "text": "<b>Visibility switched from company-wide to one unit.</b> Posts vanish for most people. Say how many before confirming."
+  },
+  {
+   "sourcePart": "06",
+   "destination": "settings/wall",
+   "text": "<b>The office screen in a public reception</b> showing employee names to visitors. This is the consent question — the feature is built but shipped last."
+  },
+  {
+   "sourcePart": "06",
+   "destination": "settings/wall",
+   "text": "<b>Every third post is a birthday.</b> Automatic milestones go in their own strip, or people stop reading the feed."
+  },
+  {
+   "sourcePart": "06",
+   "destination": "settings/wall",
+   "text": "<b>Someone leaves.</b> Their past recognition stays on the wall — it's a work record, not a profile. Say so, because it will be asked."
+  },
+  {
+   "sourcePart": "06",
+   "destination": "settings/wall",
+   "text": "<b>The chat connection breaks.</b> Awards still work; only the mirroring stops. Don't let a broken channel block giving."
+  },
+  {
+   "sourcePart": "07",
+   "destination": "settings/certificates",
+   "text": "<b>The name in the people feed is wrong.</b> The certificate is already out and possibly printed. Reissue once, void the original, and say what happened."
+  },
+  {
+   "sourcePart": "07",
+   "destination": "settings/certificates",
+   "text": "<b>A logo uploaded at the wrong size.</b> It prints blurred, and nobody notices until a framed certificate is on a desk. Check the resolution on upload."
+  },
+  {
+   "sourcePart": "07",
+   "destination": "settings/certificates",
+   "text": "<b>Client colours that fail contrast</b> on the certificate. Refuse and say which pair."
+  },
+  {
+   "sourcePart": "07",
+   "destination": "settings/certificates",
+   "text": "<b>An award type renamed after certificates were issued.</b> The old ones keep the old name — which is correct, and confusing. Explain it before the rename."
+  },
+  {
+   "sourcePart": "07",
+   "destination": "settings/certificates",
+   "text": "<b>A regional language with no template.</b> Falls back to English silently; make the fallback visible in the preview."
+  },
+  {
+   "sourcePart": "07",
+   "destination": "settings/certificates",
+   "text": "<b>Certificate-only awards are the whole product</b> for a client with no budget. If this part is treated as decoration, that client has nothing."
+  },
+  {
+   "sourcePart": "08",
+   "destination": "settings/connections",
+   "text": "<b>The manager chain is 30% empty.</b> Manager giving doesn't work for a third of the company. Show it at go-live and let the client fix it before launch, not after."
+  },
+  {
+   "sourcePart": "08",
+   "destination": "settings/connections",
+   "text": "<b>A restructure lands overnight.</b> Hundreds of reporting lines change. Awards in flight were routed to yesterday's approver."
+  },
+  {
+   "sourcePart": "08",
+   "destination": "settings/connections",
+   "text": "<b>The payroll cut-off moves</b> because of a holiday. The whole month's calendar shifts."
+  },
+  {
+   "sourcePart": "08",
+   "destination": "settings/connections",
+   "text": "<b>Payroll sends rows back that don't match</b> — usually someone who left mid-month. Someone has to own these; they land on the dashboard."
+  },
+  {
+   "sourcePart": "08",
+   "destination": "settings/connections",
+   "text": "<b>Two entities with different cut-off dates.</b> Two files, two calendars, one client."
+  },
+  {
+   "sourcePart": "08",
+   "destination": "settings/connections",
+   "text": "<b>A festival date differs by region.</b> Pongal isn't Diwali. Dates are per location, not per client."
+  },
+  {
+   "sourcePart": "08",
+   "destination": "settings/connections",
+   "text": "<b>Sign-in is down.</b> The fallback exists, is narrow, and every use of it is logged."
+  },
+  {
+   "sourcePart": "09",
+   "destination": "reports",
+   "text": "<b>A unit of six people.</b> One recognition is 17%. Show counts first and suppress percentages below a threshold."
+  },
+  {
+   "sourcePart": "09",
+   "destination": "reports",
+   "text": "<b>Eligibility changed mid-year.</b> The bottom number moves and last quarter's figure no longer matches. Keep the old snapshots and label the change."
+  },
+  {
+   "sourcePart": "09",
+   "destination": "reports",
+   "text": "<b>A manager with one direct report.</b> Their scorecard is 0% or 100%. Neither means anything."
+  },
+  {
+   "sourcePart": "09",
+   "destination": "reports",
+   "text": "<b>Automatic milestones counted as coverage.</b> The number looks healthy while nothing is actually happening. This is the open question."
+  },
+  {
+   "sourcePart": "09",
+   "destination": "reports",
+   "text": "<b>A manager who joined last month</b> appearing in never-given. Exclude by tenure."
+  },
+  {
+   "sourcePart": "09",
+   "destination": "reports",
+   "text": "<b>The tax figure and the payroll file disagree.</b> They can't — if they ever do, the file is right and the report is broken."
+  },
+  {
+   "sourcePart": "09",
+   "destination": "reports",
+   "text": "<b>Exporting the never-recognised list.</b> It's a named list of people who've been overlooked. Worth a line about how it's meant to be used."
+  },
+  {
+   "sourcePart": "10",
+   "destination": "approvals",
+   "text": "<b>A queue of four hundred after a fortnight away.</b> This is the moment the design either holds or doesn't."
+  },
+  {
+   "sourcePart": "10",
+   "destination": "approvals",
+   "text": "<b>A bulk file with 4,000 rows and 1 bad one.</b> 3,999 credit; the one is listed and retried without re-uploading."
+  },
+  {
+   "sourcePart": "10",
+   "destination": "approvals",
+   "text": "<b>A festival file containing people who left last week.</b> Caught against the headcount before commit, not after."
+  },
+  {
+   "sourcePart": "10",
+   "destination": "approvals",
+   "text": "<b>Someone approves, then realises it was the wrong person.</b> Undo works — until the money is touched. The window matters and should be visible."
+  },
+  {
+   "sourcePart": "10",
+   "destination": "approvals",
+   "text": "<b>A nomination round closes with four entries.</b> Say so before it closes, while it can still be nudged."
+  },
+  {
+   "sourcePart": "10",
+   "destination": "approvals",
+   "text": "<b>A jury member is nominated.</b> They shouldn't vote on themselves."
+  },
+  {
+   "sourcePart": "10",
+   "destination": "approvals",
+   "text": "<b>An expiry extended for one person</b> and word gets round. Once only, with a reason, and it's visible in the audit."
+  }
+ ]
+}

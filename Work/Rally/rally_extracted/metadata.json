@@ -1,0 +1,6 @@
+{
+  "name": "Rally",
+  "description": "A B2B2C Corporate Social Engagement Platform for discovering, participating in, and hosting sports, games, and hobby events with colleagues.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

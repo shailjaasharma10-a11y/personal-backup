@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkPerks · Benefit Catalogue</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#0D1117;font-family:'Instrument Sans',system-ui,-apple-system,sans-serif;
+  font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+:root{--ink:#0D1117;--ink2:#3D4558;--ink3:#6B7489;--ink4:#9AA1B2;--line:#E2E5EE;--surf:#F2F4F9;
+  --accent:#1a4480;--flag:#b85c2a;--green:#0f7a5a;--teal:#1c6b73;--violet:#5b4a8a;--px:clamp(18px,4vw,56px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--px)}
+button{font-family:inherit}
+
+.nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:62px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;letter-spacing:-.02em;font-size:16.5px;flex-shrink:0}
+.brand i{width:22px;height:22px;border-radius:6px;background:var(--accent);display:block}
+.brand span{color:var(--ink4);font-weight:400}
+.navsearch{flex:1;max-width:420px;position:relative;margin-left:auto}
+.navsearch input{width:100%;font-family:inherit;font-size:13.5px;padding:9px 14px 9px 34px;
+  border:1px solid var(--line);border-radius:999px;background:var(--surf);color:var(--ink)}
+.navsearch input:focus{outline:none;border-color:var(--accent);background:#fff}
+.navsearch svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink4)}
+
+.hero{background:linear-gradient(150deg,#dce6f4 0%,#eef1f9 42%,#f5f0e8 100%);padding:44px 0 40px}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:14px}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;letter-spacing:-.035em;font-weight:600;max-width:20ch}
+.dek{color:var(--ink2);margin-top:13px;font-size:clamp(15px,1.1vw,17px);max-width:64ch}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:26px}
+.lv{background:rgba(255,255,255,.72);border:1px solid rgba(13,17,23,.07);border-radius:13px;padding:14px 16px}
+.lv .k{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:7px}
+.lv .v{font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.lv .e{font-size:12px;color:var(--ink3);margin-top:5px;line-height:1.4}
+
+.railsec{padding:30px 0 4px;border-bottom:1px solid var(--line)}
+.railhead{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.railhead h2{font-size:19px;font-weight:600;letter-spacing:-.022em}
+.railhead span{font-size:12.5px;color:var(--ink3)}
+.rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:10px;padding-bottom:26px}
+.tile{border:1px solid var(--line);border-radius:13px;padding:0;overflow:hidden;background:#fff;cursor:pointer;
+  text-align:left;transition:border-color .16s,transform .16s,box-shadow .16s}
+.tile:hover{border-color:var(--ink4);transform:translateY(-2px);box-shadow:0 6px 18px rgba(13,17,23,.06)}
+.tile[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tile .sw{height:46px;display:flex;align-items:flex-end;padding:8px 12px}
+.tile .sw b{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,.85);font-weight:500}
+.tile .tb{padding:11px 13px 13px}
+.tile .tn{font-size:13.5px;font-weight:600;letter-spacing:-.012em;line-height:1.3}
+.tile .tc{font-size:11.5px;color:var(--ink3);margin-top:4px}
+
+.toolbar{position:sticky;top:62px;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toolbar .wrap{display:flex;align-items:center;gap:7px;overflow-x:auto;padding-top:12px;padding-bottom:12px}
+.fbtn{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:500;
+  color:var(--ink3);cursor:pointer;white-space:nowrap;transition:all .15s;display:inline-flex;align-items:center;gap:6px}
+.fbtn .dot{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.85}
+.fbtn:hover{border-color:var(--ink4);color:var(--ink2)}
+.fbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.fbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fbtn[data-f="gap"]{border-style:dashed}
+.fb-flexi{color:var(--flag)}.fb-policy{color:var(--accent)}.fb-ins{color:var(--teal)}
+.fb-budget{color:var(--violet)}.fb-member{color:var(--ink3)}.fb-election{color:var(--ink2)}
+.tcount{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink4);white-space:nowrap;padding-left:14px}
+
+
+
+
+.p{display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:9.5px;
+  font-weight:500;letter-spacing:.06em;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.p:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.p.nodot:before{display:none}
+.pw{background:rgba(184,92,42,.12);color:var(--flag)}
+.pa{background:rgba(26,68,128,.10);color:var(--accent)}
+.pt{background:rgba(28,107,115,.12);color:var(--teal)}
+.pu{background:rgba(91,74,138,.12);color:var(--violet)}
+.pm{background:var(--surf);color:var(--ink3);border:1px solid var(--line)}
+.pe{background:rgba(61,69,88,.10);color:var(--ink2)}
+.pn{background:#fff;color:var(--ink3);border:1px dashed var(--ink4)}
+.phr{background:rgba(91,74,138,.12);color:var(--violet)}
+.ph1{background:rgba(15,122,90,.13);color:var(--green)}
+.ph2{background:rgba(26,68,128,.10);color:var(--accent)}
+.ph3{background:rgba(107,116,137,.12);color:var(--ink3)}
+.fb-p1{color:var(--green)}.fb-p2{color:var(--accent)}.fb-p3{color:var(--ink3)}
+.chips span.vown{color:var(--green);border-color:rgba(15,122,90,.3);background:rgba(15,122,90,.06)}
+.vnote{font-size:11.5px;color:var(--ink4);line-height:1.5;margin-top:9px}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.pyr{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:38px 0 36px;background:var(--surf)}
+.itab{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.itab th{text-align:left;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink3);font-weight:500;padding:10px 14px;background:var(--surf);border-bottom:1px solid var(--line)}
+.itab td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px;color:var(--ink2);line-height:1.5}
+.itab tr:last-child td{border-bottom:none}
+.itab td.k{color:var(--ink);font-weight:600;white-space:nowrap;width:1%}
+.itab td.n{font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--ink);font-weight:500;white-space:nowrap;width:1%}
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width:760px){.frow{flex-wrap:wrap}.frow .fd{margin-left:0;text-align:left}}
+.catsec{padding:38px 0 6px}
+.catsec+.catsec{border-top:1px solid var(--line)}
+.cathead{margin-bottom:18px}
+.cathead .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:7px}
+.cathead h2{font-size:clamp(20px,2.3vw,26px);font-weight:600;letter-spacing:-.028em}
+.cathead p{font-size:13.5px;color:var(--ink3);max-width:64ch;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));gap:12px;padding-bottom:34px}
+
+.bc{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;display:flex;flex-direction:column;
+  cursor:pointer;text-align:left;transition:border-color .16s,transform .16s,box-shadow .16s}
+.bc:hover{border-color:var(--ink4);transform:translateY(-2px);box-shadow:0 8px 22px rgba(13,17,23,.07)}
+.bc:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bc .strip{height:4px}
+.bchead{background:var(--surf);border-bottom:1px solid var(--line);padding:14px 17px}
+.bchead h3{font-size:15.5px;font-weight:600;letter-spacing:-.015em;line-height:1.3;margin-bottom:9px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.price{border-bottom:1px solid var(--line);padding:12px 17px;background:#fbfcfe}
+.price .a{font-family:'JetBrains Mono',monospace;font-size:16.5px;font-weight:500;letter-spacing:-.02em;color:var(--ink);line-height:1.2}
+.price .b{font-size:12px;color:var(--ink3);margin-top:3px}
+.bcbody{padding:13px 17px 15px;flex:1}
+.bcsplit{display:grid;grid-template-columns:1fr 1fr;flex:1}
+.bccol{padding:14px 17px 16px}
+.bccol+.bccol{border-left:1px solid var(--line)}
+.ol{list-style:none;margin:0;padding:0}
+.ol li{position:relative;padding-left:15px;font-size:12.5px;line-height:1.45;color:var(--ink2);margin-bottom:5px}
+.ol li:before{content:"";position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+.ol.inc li:before{background:var(--green)}
+.ol.exc li:before{background:var(--flag)}
+@media(max-width:640px){.bcsplit{grid-template-columns:1fr}.bccol+.bccol{border-left:none;border-top:1px solid var(--line)}}
+.oc{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin-bottom:9px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:7px;padding:4px 9px;line-height:1.35}
+.bcfoot{margin-top:auto;border-top:1px solid var(--line);background:#fbfcfe;padding:9px 17px;display:flex;gap:7px;align-items:baseline;flex-wrap:wrap}
+.bcfoot .rt{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:500;white-space:nowrap}
+.bcfoot .ct{font-size:11px;color:var(--ink4);line-height:1.35}
+.bcfoot .ct:before{content:"· ";color:var(--line)}
+.bcfoot .bt{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--accent);background:rgba(26,68,128,.09);border-radius:999px;padding:3px 8px;white-space:nowrap}
+
+.scrim{position:fixed;inset:0;background:rgba(13,17,23,.42);opacity:0;pointer-events:none;transition:opacity .22s;z-index:80}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:#fff;z-index:90;
+  transform:translateX(100%);transition:transform .26s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;
+  box-shadow:-14px 0 44px rgba(13,17,23,.14)}
+.drawer.on{transform:translateX(0)}
+.dhead{padding:20px 26px 18px;border-bottom:1px solid var(--line);background:var(--surf);position:relative}
+.dhead .dc{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.dhead h2{font-size:22px;font-weight:600;letter-spacing:-.028em;line-height:1.2;padding-right:36px}
+.dhead .tags{margin-top:11px}
+.dclose{position:absolute;top:18px;right:20px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--ink3);cursor:pointer;font-size:16px;line-height:1}
+.dclose:hover{color:var(--ink);border-color:var(--ink4)}
+.dbody{flex:1;overflow-y:auto;padding:22px 26px 30px}
+.dprice{background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin-bottom:22px}
+.dprice .a{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:500;letter-spacing:-.02em}
+.dprice .b{font-size:13px;color:var(--ink3);margin-top:4px}
+.dsec{margin-bottom:22px}
+.dsec.brands{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.dsec.brands h4{color:var(--accent)}
+.dsec.brands .chips span{background:#fff}
+.dsec.brands .chips span.vown{background:rgba(15,122,90,.08)}
+.dsec h4{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);font-weight:500;margin-bottom:10px}
+.dsec p{font-size:13.5px;color:var(--ink2);line-height:1.55}
+.vlist{display:grid;gap:7px}
+.vrow{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border:1px solid var(--line);border-radius:9px;padding:11px 14px;font-size:13.5px;color:var(--ink)}
+.vrow em{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink4);white-space:nowrap}
+ul.x{list-style:none}
+ul.x li{padding-left:16px;position:relative;font-size:13px;color:var(--ink2);margin-bottom:5px;line-height:1.5}
+ul.x li:before{content:"";position:absolute;left:2px;top:8px;width:4px;height:4px;border-radius:50%;background:var(--flag)}
+.dfoot{border-top:1px solid var(--line);padding:12px 26px;display:flex;gap:20px;flex-wrap:nowrap;overflow-x:auto;background:#fbfcfe;scrollbar-width:none}
+.dfoot::-webkit-scrollbar{display:none}
+.dfoot div{flex:0 0 auto}
+.dfoot div{font-size:11px;color:var(--ink3);white-space:nowrap}
+.dfoot b{display:block;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink);font-weight:500;margin-top:2px;white-space:nowrap}
+
+.empty{padding:70px 0;text-align:center;color:var(--ink4);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+footer{background:var(--ink);color:rgba(255,255,255,.6);padding:34px 0;font-size:12px;
+  font-family:'JetBrains Mono',monospace;letter-spacing:.03em;line-height:1.8;margin-top:24px}
+footer b{color:#fff;font-weight:500}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="nav"><div class="wrap">
+  <div class="brand"><i></i>WorkPerks <span>· Benefit Catalogue</span></div>
+  <div class="navsearch">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+    <input type="search" id="q" placeholder="Search benefits and offerings…" aria-label="Search the catalogue">
+  </div>
+</div></div>
+
+<div class="hero"><div class="wrap">
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1>The full structure, with who pays on every card.</h1>
+  <p class="dek">Every benefit category, the benefits inside it, and every offering underneath — each with what is covered, what is not, who could supply it and which phase it lands in.</p>
+  <div class="levels">
+    <div class="lv"><div class="k">Level 1</div><div class="v">Benefit category</div><div class="e"><span id="n1"></span> of them — the shelf the app shows</div></div>
+    <div class="lv"><div class="k">Level 2</div><div class="v">Benefit</div><div class="e"><span id="n2"></span> of them — what sits on the shelf</div></div>
+    <div class="lv"><div class="k">Level 3</div><div class="v">Offering</div><div class="e"><span id="n3"></span> of them — what actually gets booked</div></div>
+    <div class="lv"><div class="k">Attribute</div><div class="v">Funded by</div><div class="e">Four values — one on every benefit</div></div>
+    <div class="lv"><div class="k">Attribute</div><div class="v">Phase</div><div class="e">1 owned · 2 a conversation · 3 a contract</div></div>
+  </div>
+</div></div>
+
+<div class="railsec"><div class="wrap">
+  <div class="railhead"><h2>Browse by category</h2><span>Tap a tile to filter</span></div>
+  <div class="rail" id="rail"></div>
+</div></div>
+
+<div class="toolbar"><div class="wrap">
+  <button class="fbtn" data-f="all" aria-pressed="true" type="button">All benefits</button>
+  <button class="fbtn fb-p1" data-f="p1" aria-pressed="false" type="button"><i class="dot"></i>Phase 1</button>
+  <button class="fbtn fb-p2" data-f="p2" aria-pressed="false" type="button"><i class="dot"></i>Phase 2</button>
+  <button class="fbtn fb-p3" data-f="p3" aria-pressed="false" type="button"><i class="dot"></i>Phase 3</button>
+  <span style="width:1px;height:20px;background:var(--line);flex-shrink:0;margin:0 3px"></span>
+  <button class="fbtn fb-flexi" data-f="flexi" aria-pressed="false" type="button"><i class="dot"></i>Flexi benefit</button>
+  <button class="fbtn fb-policy" data-f="policy" aria-pressed="false" type="button"><i class="dot"></i>Company benefit</button>
+  <button class="fbtn fb-ins" data-f="ins" aria-pressed="false" type="button"><i class="dot"></i>Insurance benefit</button>
+  <button class="fbtn fb-budget" data-f="budget" aria-pressed="false" type="button"><i class="dot"></i>Company sponsored</button>
+  <button class="fbtn fb-member" data-f="member" aria-pressed="false" type="button"><i class="dot"></i>You pay</button>
+  <button class="fbtn" data-f="gap" aria-pressed="false" type="button">Not offered here</button>
+  <span class="tcount" id="tcount"></span>
+</div></div>
+
+
+
+<div class="pyr"><div class="wrap">
+  <div class="cathead">
+    <div class="lbl">Summary</div>
+    <h2>What the catalogue adds up to</h2>
+  </div>
+  <table class="itab" id="stab"></table>
+
+  <div class="cathead" style="margin-top:30px">
+    <div class="lbl">Roadmap</div>
+    <h2>What ships when</h2>
+    <p>Sequenced by what it costs to get access, not by how good the category is.</p>
+  </div>
+  <table class="itab" id="rtab"></table>
+</div></div>
+
+<div id="cats"></div>
+<div class="empty" id="empty" hidden>Nothing matches those filters</div>
+
+<footer><div class="wrap">
+  <b>WorkPerks Benefit Catalogue · 7 August 2026</b><br>
+  Benefit category → Benefit → Offering, with Funded by as an attribute on every benefit.<br>
+  Funding tags reflect one employer's policies. Every head, cap and eligibility rule is configured per client.
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" tabindex="-1">
+  <div class="dhead">
+    <button class="dclose" id="dclose" aria-label="Close">×</button>
+    <div class="dc" id="dcat"></div><h2 id="dtitle"></h2><div class="tags" id="dtags"></div>
+  </div>
+  <div class="dbody" id="dbody"></div>
+  <div class="dfoot" id="dfoot"></div>
+</aside>
+
+<script>
+const D=[{"n":"Fitness & Movement","d":"Gyms, studios, courts and kit — from a single class to an annual membership.","s":[{"t":"Gym & fitness memberships","claim":"Health or Gym Membership","f":"flexi","amt":"₹24,000 / year","st":"Cashless from your flexi allowance","src":"The Health or Gym Membership head is the largest serviceable amount on the flexi menu and the most consistently unclaimed. Book directly and it deducts as you go, instead of paying a year upfront and claiming back.","v":["Annual gym membership","Premium chain annual membership"],"o":["Personal training billed by the gym directly","Joining and locker fees charged separately"],"meta":["Supply","Aggregator then direct chains"],"ph":1,"vend":["cult.fit — 700+ gyms, 60+ cities","FITPASS","Fitness First India","Anytime Fitness","Snap Fitness","Gold’s Gym","MultiFit","Chisel","RoundGlass (Gympik)"],"inc":["Annual membership at the negotiated corporate rate","Access to all standard equipment and floor areas","Group classes on the gym timetable","Multi-branch and multi-city access where the chain offers it","Induction and a basic fitness assessment"],"exc":["Monthly and quarterly terms — the corporate rate is annual","Personal training packages — billed by the gym directly","Locker rental, towel service and café spend","On-campus gyms — those are an employer facility, not a booking","Anything above the annual head — the balance is on the employee"],"cl":"Fitness network","gap":false,"act":"Subscribe"},{"t":"Studios & group classes","claim":"Health or Gym Membership","f":"flexi","amt":"From your ₹24,000 head","st":"Cashless, per session or pack","src":"Same head, taken as sessions rather than a membership — the format most people actually want and the one reimbursement handles worst, because a ₹400 class is not worth a claim form.","v":["Yoga","Pilates & barre","CrossFit & functional","Dance","Martial arts & boxing","Swimming"],"meta":["Supply","10–15 studios per city"],"o":["Drop-in, 10-pack, 20-pack and unlimited are purchase formats, not offerings — they belong as an attribute on each class type"],"ph":1,"vend":["cult.fit","FITPASS","Sarva Yoga","The Yoga Institute","Zumba India network","city studio panel — direct"],"inc":["The session or class pack at the negotiated rate","Mat, props and studio equipment","Beginner-friendly and single-session slots","Both in-studio and online formats where offered"],"exc":["Teacher-training and certification courses","Retreats and offsite intensives","Missed-class fees where the studio charges them","Private one-to-one sessions unless listed separately"],"cl":"Fitness network","gap":false,"act":"Book"},{"t":"Fitness tracking & digital workouts","f":"member","amt":"Member price","st":"Goods — no tax exemption applies","src":"Wearables and a digital workout subscription. Home equipment was dropped — Amazon competes on price and the employee can check in one tap. At-home personal trainers were dropped too: vetting individuals who enter someone’s home is a safety and liability job we are not set up for, and a streaming subscription delivers the same benefit without it.","v":["Fitness wearable","Smart scale","Digital fitness subscription — at-home workouts"],"meta":["Supply","Live today"],"ph":1,"vend":["Dr Store (owned)","Decathlon","Cultsport","Noise","boAt","Fire-Boltt","Amazfit"],"inc":["The device or equipment itself","Manufacturer warranty","Delivery and standard installation","Companion app subscription where bundled"],"exc":["Extended warranty and AMC","Accessories bought separately","Repair after the warranty lapses","Any spend above the flexi head"],"cl":"Electronics & marketplace goods","gap":false,"act":"Subscribe"}]},{"n":"Health & Clinical Care","d":"Cover, consultations, tests, pharmacy, dental, vision and structured health programmes.","s":[{"t":"Doctor consultations","f":"member","amt":"Member price","st":"Not covered by your policy","gap":true,"would":"Company sponsored as an OPD programme — the most-used benefit wherever it is offered.","src":"Outpatient treatment is a named exclusion on the group policy and there is no OPD head. Everything here is out of pocket today, at whatever the clinic charges.","v":["Online doctor consultation","General physician (OPD)","Specialist consult (OPD)","Psychiatrist consult","Follow-up consult","24×7 quick consult"],"meta":["Supply","Owned — Bajaj Health"],"ph":1,"vend":["Bajaj Health (owned)","Vidal Quick Consult (in-group)","Practo","Apollo 24|7","Tata 1mg","MediBuddy","Truemeds"],"inc":["The consult — video or in-clinic","Digital prescription","A follow-up inside the standard window","Referral to a specialist where needed"],"exc":["Medicines and tests prescribed at the consult","Procedures done during the visit","Home visits","Hospital admission — that runs through insurance"],"cl":"Clinical — owned supply","act":"Book"},{"t":"Diagnostics & lab tests","f":"member","amt":"Member price","st":"Covered only around a hospital stay","gap":true,"would":"Company sponsored, or made claimable against your flexi health head.","src":"Your policy pays for tests 30 days before and 60 days after a hospitalisation. A standalone test — the kind you actually book — is entirely unfunded.","v":["Home sample collection","Full-body health panel","Targeted panel","Imaging & scans","Family bundle"],"meta":["Supply","Bajaj Health + partner labs"],"ph":1,"vend":["Bajaj Health (owned)","Healthians","Thyrocare","Dr Lal PathLabs","Metropolis","Redcliffe Labs","SRL Diagnostics","Apollo Diagnostics","Orange Health","MediBuddy"],"inc":["Home sample collection in serviced pin codes","The test panel as listed","Digital report","Doctor interpretation where bundled","Doctor interpretation of the report where the panel includes it"],"exc":["Imaging that needs a hospital visit — MRI, CT, PET","Repeat tests inside the same cycle","Reports needed for visa, insurance or employment","Consultation arising from the findings"],"cl":"Clinical — owned supply","act":"Book"},{"t":"Preventive health checks","f":"member","amt":"You pay","st":"Your company has no programme yet","gap":true,"would":"Company sponsored. The OSH Code 2020 requires employers with 20 or more staff to arrange periodic medical examination, so this is an obligation rather than an upgrade.","src":"Absent from every company policy today. The OSH Code 2020 obliges employers with 20 or more staff to arrange periodic medical examination — this is a compliance requirement before it is a perk.","v":["Master health check-up","Executive health check-up","On-site health camp","Statutory occupational health examination","Health risk assessment"],"meta":["Supply","Owned — sold to corporates today"],"ph":1,"vend":["Bajaj Health (owned)","Vidal HRA (in-group)","Healthians","Thyrocare","Apollo Health Check","Dr Lal PathLabs","MediBuddy"],"inc":["The panel appropriate to age and gender","Sample collection at centre, on-site or at home","Physician review of the report","Employer-level aggregate reporting, never individual","Physician review of your report"],"exc":["Follow-up treatment for anything found","Specialist referrals","Dependants, unless the employer extends the programme","More than one check in a benefit year"],"cl":"Clinical — owned supply","act":"Book"},{"t":"Pharmacy & medical supplies","f":"member","amt":"Member price","st":"Delivered, negotiated rate","src":"Goods. The device range is already stocked, so this shelf needs filling rather than sourcing.","v":["Chronic medicine refill","Over-the-counter & wellness","BP monitor","Glucometer & strips","CGM system","Nebuliser & consumables"],"meta":["Supply","Live today"],"ph":1,"vend":["Indevice (existing)","Dr Store (owned)","Tata 1mg","PharmEasy","Apollo Pharmacy","Netmeds","Truemeds","Wellness Forever"],"inc":["The medicine or device at the negotiated rate","Home delivery in serviced pin codes","Prescription validation","Manufacturer warranty on devices"],"exc":["Schedule X and narcotic drugs","Anything without a valid prescription where one is required","Consumables and refills after the first pack","Returns on opened medicine"],"cl":"Pharmacy & nutrition goods","gap":false,"act":"Buy"},{"t":"Dental & eye care","f":"member","amt":"Member price","st":"Explicitly excluded from cover","gap":true,"would":"Company sponsored, or added to the group policy as a rider.","src":"Corrective dental work, spectacles and Lasik are all named exclusions on your group policy, so nothing here is claimable. Dental is worth listing because clinics have idle chairs and do not publish prices — corporate rates run well below walk-in. Frames and contact lenses were dropped: the retail chains already discount hard to everyone, so a member rate would not beat the public price.","v":["Dental check-up & cleaning","Fillings & root canal","Orthodontics","Eye test"],"meta":["Supply","To source"],"ph":3,"vend":["Clove Dental","Sabka Dentist","FMS Dental","Lenskart","Titan Eyeplus","Specsmakers","Vision Express"],"inc":["Consultation and diagnosis","The procedure at the negotiated rate","Standard materials"],"exc":["Cosmetic dentistry — whitening, veneers, aligners for appearance","All of it is excluded from your group policy, so nothing here is claimable","Frames, contact lenses and Lasik — retail already discounts these publicly"],"cl":"Dental & vision chains","act":"Book"},{"t":"Health programmes & assessments","f":"member","amt":"You pay","st":"Not funded at your company","src":"Coach-led programmes with tracking between sessions, run as owned supply. Deliberately the generic set an employer will fund for a whole population rather than a long clinical menu — the two cessation programmes plus the metabolic conditions a desk workforce screens positive for.","v":["Quit smoking & tobacco cessation","Alcohol use assessment","Pre-diabetes","Diabetes","Cholesterol & cardiac risk","Thyroid","Fatty liver","Kidney","Weight management"],"meta":["Supply","Owned — live today"],"ph":1,"vend":["Bajaj Health care programmes (owned)","Fitterfly","HealthifyMe","Wellthy Therapeutics","Zyla Health","BeatO","Freedom From Tobacco (Vantage)"],"inc":["Baseline assessment and goal setting","Coach or counsellor sessions across the programme","Tracking and check-ins between sessions","Programme materials and app access"],"exc":["Nothing at your company funds this today","Medicines, nicotine replacement and supplements","Diagnostic tests ordered during the programme","Specialist or psychiatric treatment","Restarting a programme abandoned midway"],"cl":"Clinical — owned supply","would":"Company sponsored from a wellness budget. The supply is owned, so the only thing missing is a funding decision.","gap":true,"act":"Enrol"}]},{"n":"Mind & Emotional Wellbeing","d":"One assistance programme covering counselling, self-help and assessment — plus the sessions a company runs for everyone.","s":[{"t":"Employee Assistance Programme","f":"member","ph":2,"gap":true,"act":"Book","amt":"You pay","st":"No programme at your company today","src":"An employer does not buy therapy — it buys an EAP, and the counselling sits inside it along with the helpline, the self-help app and the assessment. One contract, one vendor. Indian panels run 13 to 20 Indian languages with NIMHANS-validated protocols, and 24×7 crisis support comes bundled rather than booked. Your group policy names all psychiatric and psychosomatic conditions as an exclusion and covers psychiatric treatment for parents only, so without an EAP an employee has no route at all.","would":"Company sponsored. It is one contract, and it is the standard way Indian employers buy mental health support.","v":["Counselling sessions","Wellbeing app subscription","Wellbeing assessment & survey"],"inc":["Confidential sessions with a qualified counsellor","13+ Indian languages across the panel","Video, audio, chat or in-person, your choice","Continuity with the same counsellor across sessions","24×7 crisis support, bundled into the contract rather than booked","Self-help app licence for the benefit year","Individual results to the individual only; aggregate to HR above a minimum cohort size","Immediate family, where the employer extends cover"],"exc":["Nothing at your company funds this today","Psychiatric treatment and medication — that is clinical care","Inpatient or rehabilitation admission","Court-mandated or medico-legal assessment","Never shown with a price, and never named on an HR report","Any individual-level result reaching a manager, or use in appraisal or exit decisions"],"vend":["Mindsure (owned)","1to1help — 13+ languages, NIMHANS protocols","YourDOST — 500+ orgs, 1000+ counsellors","Amaha (formerly InnerHour)","Silver Oak Health","TalktoAngel","MantraCare","Wysa","Meditopia for Work","Prime EAP","Manah Wellness","Lissun"],"meta":["Supply","Owned asset + direct contract"],"cl":"EAP panel"},{"t":"Workshops & sensitisation","f":"budget","amt":"Free for you","st":"HR buys it — no cost to you","src":"Cohort delivery, priced per session rather than per head — the format that reaches people who would never book a counsellor. POSH leads because it is the one session an Indian employer must run: the 2013 Act obliges any workplace with 10 or more employees, so it is already budgeted and already on the calendar. The rest are what the panel actually runs live — EAP vendors take the mental health and manager sessions, Headspace for Work runs mindfulness, focus and sleep, and Manah covers financial and family wellbeing.","v":["POSH awareness & sensitisation","Mental health & burnout awareness session","Manager sensitisation — spotting distress","Women’s wellbeing session","Mindfulness & focus session","Sleep & recovery workshop","Financial wellbeing session","Parenting & caregiving session"],"meta":["Supply","Direct vendors"],"ph":2,"vend":["1to1help","YourDOST","Silver Oak Health","Manah Wellness","Rainmaker (POSH)","Complykaro (POSH)","Ungender (POSH)","Interweave Consulting (D&I)","SHEROES","Headspace for Work","Meditopia for Work","Amaha"],"inc":["Facilitator and session delivery, onsite or virtual","Session materials and handouts","Attendance reporting at group level","Recording where the facilitator permits","Sessions in the languages the vendor supports"],"exc":["One-to-one follow-up arising from a session — that sits in the assistance programme","Bereavement and grief support — individual and reactive, not something scheduled on a calendar","Statutory Internal Committee constitution and case handling — POSH training is not POSH compliance","Financial wellbeing is education only; personal investment advice needs SEBI registration","Travel and venue for offsite sessions","Translation beyond the languages the vendor supports"],"cl":"EAP panel","gap":false,"act":"Arrange","buyer":"HR buys this"}]},{"n":"Nutrition & Food","d":"Diet guidance, supplements and the meals a company already pays for.","s":[{"t":"Diet & nutrition consults","f":"member","amt":"You pay","st":"Not funded at your company","src":"Programmes at 30, 60, 90 and 365 days already exist and are running — dietitian-led, with tracking between sessions.","v":["Single dietitian consult","30-day plan","90-day plan","Annual plan","Condition-linked clinical diet"],"meta":["Supply","Owned — live today"],"ph":1,"vend":["Bajaj Health (owned)","HealthifyMe","Fitelo","Fitterfly","Zyla Health","Cloudnine Nutrition"],"inc":["Consultation with a qualified dietitian","A single consult, or an ongoing plan with check-ins and revisions","A personalised plan for the programme term","App-based logging and tracking"],"exc":["Nothing at your company funds this today","Food, meal kits and groceries","Supplements recommended in the plan","Lab tests ordered by the dietitian","Clinical treatment for any condition found"],"cl":"Clinical — owned supply","would":"Company sponsored from a wellness budget. The supply is owned, so the only thing missing is a funding decision.","gap":true,"act":"Book"},{"t":"Sports nutrition & supplements","f":"member","amt":"Member price","st":"Goods — negotiated rate","src":"The biggest block of stock already on the shelf: thirty-three SKUs across two suppliers. An attachment to a fitness booking, not a destination.","v":["Whey & protein","Multivitamins","Creatine","Omega-3","Protein snacks","Plant-based range"],"meta":["Supply","Live today"],"ph":1,"vend":["Nutriworld (owned)","HealthKart","MuscleBlaze","Optimum Nutrition India","GNC India","Fast&Up"],"inc":["The product at the negotiated rate","Delivery in serviced pin codes","Manufacturer authenticity guarantee"],"exc":["Dietitian guidance on what to take — that is a separate consult","Returns on opened tubs","Anything requiring a prescription","Import or grey-market brands"],"cl":"Pharmacy & nutrition goods","gap":false,"act":"Buy"}]},{"n":"Family, Kids & Care","d":"Childcare, maternity, child development, elder care and specialist therapy.","s":[{"t":"Childcare & crèche","f":"member","amt":"You pay","st":"No crèche head or policy exists","gap":true,"would":"Company sponsored from a family budget. The Maternity Benefit Act crèche obligation is unaddressed anywhere in your policies.","src":"No crèche head, no daycare policy, and no reference to the Maternity Benefit Act crèche obligation anywhere. This is India's hardest structural supply gap and the one parents ask about first.","v":["Full-day daycare","Half-day daycare","At-home nanny or aaya"],"o":["School fees — a payment rail, not a booking","Admission deposits and capitation"],"meta":["Supply","Vetted, named partners"],"ph":3,"vend":["KLAY — 180+ centres, 20+ cities, ~500 employers","Footprints Childcare","ProEves","Sunshine Preschools — 75+ centres","Podar Jumbo Kids","EuroKids","Little Millennium","Kidzee"],"inc":["Centre fee for the booked days or seat","Meals and snacks at the centre","Daily activity and development updates","CCTV-enabled premises and background-verified staff","Onsite, near-site or reserved-seat models where the employer sets one up"],"exc":["Admission fee, deposit and annual charges — usually on the parent","Transport between home, centre and office","Nappies, formula and personal supplies","Care outside centre hours","Nothing at your company funds this today; the Maternity Benefit Act crèche obligation applies at 50+ employees"],"cl":"Childcare network","act":"Enrol"},{"t":"Maternity & new parent","f":"ins","amt":"₹50,000 – ₹75,000","st":"Cashless at network hospitals","src":"₹50,000 for a normal delivery and ₹75,000 for a caesarean, first two deliveries. Twins at 150% and triplets at 200%. Pre and post-natal OPD up to ₹5,000 sits inside that limit.","v":["Delivery at a network hospital","Pre-natal consults","Post-natal care","Lactation support","Birthing & parenting class"],"o":["Nine-month waiting period applies","Not covered under the top-up policy","Newborn covered from day one only if enrolled within 15 days"],"meta":["Deadline","15 days to enrol a newborn"],"ph":1,"vend":["Vidal Femme Connect (in-group)","Cloudnine","Apollo Cradle","Motherhood Hospitals","Nurture by Proactive","Maater","Luma Fertility"],"inc":["Delivery at a network hospital, cashless","Pre and post-natal OPD inside the maternity limit","Lactation and new-parent guidance","Newborn covered from day one, if enrolled within 15 days","Newborn covered from day one — enrol within 15 days of birth"],"exc":["Anything above the maternity limit","Fertility and assisted conception — a named policy exclusion","Nine-month waiting period applies","Not covered at all under the top-up policy"],"cl":"Insurance & TPA","gap":false,"act":"Book"},{"t":"Elder & parent care","f":"member","amt":"Member price","st":"Only insurance enrolment exists","gap":true,"would":"Company sponsored from a family budget — the fastest-growing ask in Indian workplaces.","src":"Parents appear in exactly one place — an insurance enrolment you pay for yourself, ₹19,562 to ₹35,776 for ₹2 to ₹5 lakh of cover. Everything else here is unfunded.","v":["Parent health check","Home nursing visit","Physiotherapy at home","Emergency response"],"meta":["Supply","Direct contract"],"ph":3,"vend":["Emoha — SIS-backed, ₹15–45k/month","Portea Medical","Anvayaa","KITES Senior Care","Care24","Tribeca Care","Khyaal","Epoch Elder Care","Samarth","Yodda","Nightingales"],"inc":["The visit, session or programme as booked","Trained attendant or nurse for the booked hours","Care plan and family updates"],"exc":["Medicines, consumables and equipment","Hospitalisation — that runs through the parent insurance policy","Round-the-clock live-in care unless separately contracted","Nothing at your company funds this today"],"cl":"Eldercare & home health","act":"Book"}]},{"n":"Learning & Development","d":"Courses, certifications, degrees, reading and the skills either side of them.","s":[{"t":"Short courses","claim":"Employee Education › Courses","f":"policy","amt":"₹30,000 / year","st":"Company pays 75%, you pay 25%","src":"Any number of courses inside the annual cap, from approved platforms. Business Head approval is needed before you enrol, and the company share is paid directly.","v":["Technical skills course","Business & management course","Data & analytics course","Design & product course","Role-specific compliance course","Language & communication course","Webinar or short workshop"],"o":["Platforms outside the approved list","Courses with no stated link to your current role"],"meta":["Policy","Employee Education V5.0 · A.1"],"ph":2,"vend":["Coursera","LinkedIn Learning","Udemy — all three already approved partners","upGrad","Great Learning","Simplilearn","Skillsoft","Cambridge English","Enguru","Multibhashi"],"inc":["Course fee, 75% employer and 25% employee","Platform access for the course duration","Certificate of completion","Any number of courses inside the annual cap"],"exc":["Platforms outside the approved partner list","Courses with no stated link to the current role","Anything above the annual cap","Exam fees where the platform charges separately"],"cl":"Learning platforms","gap":false,"act":"Enrol"},{"t":"Certifications","claim":"Employee Education › Certification","f":"policy","amt":"₹1L – ₹2L by band","st":"Company pays 75%, you pay 25%","src":"₹1,00,000 for GB02 to GB04 and ₹2,00,000 for GB05 to GB06, case-by-case above that. Six months as a full-time employee. Fees go direct to the institute; your share comes out of salary over 6 to 12 months.","v":["Technical certification","Functional certification","Institute programme — online","Institute programme — classroom","Exam & renewal fee"],"meta":["Policy","Employee Education V5.0 · A.2"],"ph":2,"vend":["Simplilearn","Great Learning","upGrad","NIIT","Edureka","Henry Harvin","institute direct"],"inc":["Fee paid direct to the institute, 75% employer share","Study materials the institute includes","One exam attempt"],"exc":["Re-examination and re-registration fees","Travel and stay for classroom sessions","Membership renewal after certification","Anything begun before approval was granted"],"cl":"Learning platforms","gap":false,"act":"Enrol"},{"t":"Higher education","claim":"Employee Education › Higher Education","f":"policy","amt":"Up to ₹5,00,000","st":"Company pays 75%, you pay 25%","src":"₹2.5 lakh for GB02 to GB04, ₹5 lakh for GB05 and above. Twelve months as a full-time employee and an A+ or A rating, with B admitted on Business Head approval.","v":["Degree","Diploma","Executive programme","Campus visit travel & stay"],"o":["Programmes begun before approval is granted","Fees above the cap — paid out only to the cap","Leave within a year and the company's 75% is recovered in full"],"meta":["Policy","Employee Education V5.0 · A.3"],"ph":2,"vend":["upGrad","Emeritus","Jaro Education","Talentedge","IIM/ISB/BITS online","institute direct"],"inc":["Tuition up to the band cap, 75% employer share","Fee paid direct to the institute","Employee share recovered over 6 to 12 salary instalments"],"exc":["Hostel, mess and living costs","Fees above the cap","Programmes started before approval","The full 75% is recovered if the employee leaves within a year"],"cl":"Learning platforms","gap":false,"act":"Enrol"},{"t":"Books & periodicals","claim":"Books &amp; Periodicals","f":"flexi","amt":"₹12,000 / year","st":"Cashless from your flexi allowance","src":"A ₹12,000 head with no written rules behind it — an amount without guidance, which is exactly why so little of it gets claimed.","v":["Print books","E-books","Audiobooks","Journals & periodicals","Research access"],"meta":["Head","₹12,000 per year"],"ph":1,"vend":["Amazon","Kindle","Audible","Storytel","Kuku FM","Crossword"],"inc":["Print, digital and audio titles","Journal and periodical subscriptions","Delivery in serviced pin codes"],"exc":["Anything above the annual head","Stationery and non-book items","Gift purchases for others"],"cl":"Electronics & marketplace goods","gap":false,"act":"Buy"},{"t":"Software, subscriptions & memberships","f":"member","ph":3,"gap":true,"act":"Subscribe","amt":"You pay","st":"Not funded at your company","src":"Everything you subscribe to for work, in one place — AI and productivity tools, professional bodies, publications. Nothing in your policies funds any of it: the laptop policy is hardware-only and bars non-approved installs, and the education policy funds courses and degrees but stops short of renewals.","would":"A Non-CTC claim under business expense — most employers now fund AI and productivity tools the way they already fund stationery.","v":["AI assistant subscription","Coding assistant","Design & creative tools","Productivity suite","Cloud storage","Professional body membership","Industry association","Digital newspaper","Conference pass"],"inc":["The licence or membership at list or negotiated rate","Standard support from the provider","Renewal reminders before the subscription lapses","Both individual seats and single-user memberships"],"exc":["Nothing at your company funds this today","Enterprise or team seats — those go through IT procurement","Anything the laptop policy bars from being installed","Joining and admission fees on memberships","Conference travel and stay"],"vend":["direct — OpenAI, Anthropic, GitHub, Adobe, Figma, Microsoft","Zoho","Freshworks","professional bodies — direct","ICAI / ICSI / IEI / PMI India","conference organisers","industry associations"],"meta":["Supply","Direct billing"],"cl":"IT asset & software"}]},{"n":"Devices & Connectivity","d":"Handset, laptop, home internet, software and the kit around them.","s":[{"t":"Mobile handset","claim":"Mobile Handset Reimbursement","f":"flexi","amt":"₹48,000 / year","st":"Cashless from your flexi allowance","src":"The largest goods head on the flexi menu. No written policy behind it, so what qualifies is anyone's guess until you try to claim.","v":["Flagship handset","Mid-range handset","Handset on EMI","Trade-in & upgrade","Extended warranty"],"meta":["Head","₹48,000 per year"],"ph":1,"vend":["Amazon","Flipkart","Croma","Reliance Digital","Vijay Sales","ONDC electronics rail"],"inc":["The handset at the negotiated rate","Manufacturer warranty","Delivery and standard setup","Exchange value where a trade-in applies"],"exc":["Anything above the annual head","Accessories bought separately","Screen protection and damage cover unless bought as an add-on","SIM, plan and usage charges"],"cl":"Electronics & marketplace goods","gap":false,"act":"Buy"},{"t":"Work laptop & IT asset","claim":"IT asset request — not a claim","f":"policy","amt":"Company issued","st":"No cost to you as standard","src":"Company-procured, with the default configuration set by your band and role. Refreshed at three years for Windows machines and four for a MacBook. A higher spec is yours to fund over 36 monthly deductions.","v":["Higher-spec upgrade on EMI","Accessory replacement","Repair & servicing","Standby device","End-of-term buyout"],"o":["You bear 50% of out-of-warranty damage","Buyout at book value is taxed as a perquisite","Damage must be reported within 15 days"],"meta":["Policy","Laptop V6.0"],"ph":2,"vend":["existing IT procurement — Dell, HP, Lenovo, Apple via reseller","Redington","Ingram Micro"],"inc":["Company-procured device at the standard configuration for the band","Warranty and support for the asset life","Repair inside warranty","Standby device while yours is being fixed","A standard-configuration device for your band, issued not ordered"],"exc":["A higher configuration — funded by the employee over 36 salary instalments","50% of any out-of-warranty damage cost","Damage not reported within 15 days","Buyout at book value is taxed as a perquisite"],"cl":"IT asset & software","gap":false,"act":"Request"},{"t":"Accessories & peripherals","f":"member","amt":"Member price","st":"Goods — negotiated rate","src":"Employee-funded and already reachable through existing supply. Stocking work, not a negotiation.","v":["Headphones","External monitor","Keyboard & mouse","Docking station","Chargers & cables","Laptop bag"],"meta":["Supply","Marketplace"],"ph":1,"vend":["Amazon","Croma","boAt","Portronics","Zebronics","ONDC electronics rail"],"inc":["The item at the negotiated rate","Manufacturer warranty","Delivery"],"exc":["Anything above the flexi head","Extended warranty and AMC","Repair after warranty"],"cl":"Electronics & marketplace goods","gap":false,"act":"Buy"}]},{"n":"Travel","d":"Business travel, personal travel and getaways — flights, stays and everything booked around them.","s":[{"t":"Domestic business travel","claim":"Non-CTC claim › Domestic travel","f":"policy","amt":"₹2,500 – ₹11,000 / night","st":"Cashless to your band cap","src":"Flights and hotels booked with manager approval in the flow. Limits run by band and city tier. A company guest house is first preference wherever one exists, and self-arranged stay pays 25% of your limit.","v":["Flight — class by band","Train","Hotel to band cap","Company guest house","Intra-city while on tour"],"o":["Flights between Mumbai and Pune below GB08A","Alcohol, unless Business Head approved","Claims later than 60 days from departure"],"meta":["Policy","Domestic Travel V5.1"],"ph":2,"vend":["MakeMyTrip myBiz — already live","Yatra for Business","Cleartrip for Business","EaseMyTrip","TravelPerk (via partner)","ITILITE","Happay (expense)"],"inc":["Flight or train at the class set by band","Hotel up to the band and city-tier cap","Company guest house where one exists — first preference","Meals and laundry allowance on tour","Intra-city travel while travelling","Meals and laundry allowance on tour, paid against the band limit"],"exc":["Flights between Mumbai and Pune below GB08A","Alcohol, unless Business Head approved","Personal extensions and companions","Room upgrades and hotel extras","Claims later than 60 days from travel"],"cl":"Corporate travel desk","gap":false,"act":"Book"},{"t":"International & contest travel","claim":"Non-CTC claim › International travel","f":"policy","amt":"₹11,000 – ₹22,000 / night","st":"Cashless to the trip budget","src":"GB05A and above for business travel, GB03A and above for contest trips. Daily allowance of ₹6,000 to ₹10,000 against actual bills, two trips a financial year at most.","v":["Flight — class by band","Hotel — occupancy by band","Visa processing","Travel insurance","Sightseeing & itinerary"],"o":["Pre and post-trip extensions","Family members, unless invited as part of the contest"],"meta":["Policy","International Travel V1.0"],"ph":2,"vend":["MakeMyTrip myBiz","Thomas Cook India","SOTC","ITILITE","contest travel partner"],"inc":["Flight at the class set by band","Hotel and occupancy by band","Visa processing and travel insurance","Group itinerary and sightseeing","Daily allowance of ₹6,000–₹10,000 against actual bills"],"exc":["Pre and post-trip personal extensions","Family, unless invited as part of the contest","Shopping and personal spend","More than two trips in a financial year"],"cl":"Corporate travel desk","gap":false,"act":"Book"},{"t":"Personal & family travel","claim":"Leave Travel Allowance — fixed CTC slab","f":"flexi","amt":"₹50,000 – ₹1,50,000","st":"Slab by band · GB04 and above","src":"A fixed slab inside your salary rather than something you declare — ₹1.5 lakh at GB08 and above, down to nothing at GB01 to GB03. No written claim rules exist, which is the first thing to fix.","v":["Domestic flight","Train","Hotel & stay","Holiday package","Booking for dependants"],"meta":["Head","Slab by band"],"ph":2,"vend":["MakeMyTrip","Yatra","Cleartrip","IRCTC","EaseMyTrip","Ixigo"],"inc":["Flight, train or stay booked against the LTA slab","Booking for declared dependants travelling with you","Slab by band — ₹1.5L at GB08+, down to nil at GB01–03","Fare only, which is all the exemption ever covered"],"exc":["The LTA exemption does not exist under the new tax regime — verify the employee’s regime before treating this as a benefit","International travel — the exemption is domestic only","Only travel fare qualifies, never hotels, food or sightseeing","Two journeys in a four-year block","Nothing at all for GB01–GB03, who have no slab"],"cl":"Corporate travel desk","gap":false,"act":"Book"}]},{"n":"Relocation & Living","d":"Moving a household and setting it up again, from the truck to the furniture in it.","s":[{"t":"Intercity relocation","claim":"Non-CTC claim › Relocation","f":"policy","amt":"₹20,000 – ₹1,80,000","st":"Cashless to your band and distance cap","src":"Household goods and vehicle transport, with the limit set by your band and the distance moved across 250, 500, 1000 and 1500-plus kilometre slabs. Insurance, packing and taxes are inside that figure.","v":["Packers & movers","Vehicle transport","Packing & unpacking","Transit insurance","Loading & unloading"],"o":["Dismantling and reassembling appliances","Last-minute additions — paid upfront, claimed after","Everything recovered at exit if you resign within 12 months","Only IJP, business-initiated transfer and reorganisation qualify"],"meta":["Policy","Relocation V7.0 · §E"],"ph":2,"vend":["Agarwal Packers & Movers","Writer Relocations","Leo Packers","Allied Lemuir","NoBroker Move","Porter","PikMyBox","Santa Fe Relocation"],"inc":["Packing materials and labour","Dismantling and reassembly of furniture","Loading, transport and unloading","Transit insurance","GST and taxes inside the band cap"],"exc":["Anything above the band and distance cap","Last-minute additions on move day — paid upfront, claimed after","AC, TV and appliance installation at the new home","Plants, pets, perishables and hazardous items","Recovered in full at exit if the employee resigns within 12 months"],"cl":"Packers & movers","gap":false,"act":"Arrange"},{"t":"Relocation travel & stay","claim":"Non-CTC claim › Relocation","f":"policy","amt":"₹2,000 – ₹11,000 / night","st":"Cashless to your band cap","src":"Travel for you plus up to four, or four plus two if married. Seven days of accommodation across at most two breaks within 90 days. Women are eligible for one band up on the accommodation limit.","v":["Travel for you & family","Temporary accommodation","Company guest house","Reconnaissance trip"],"o":["Extensions beyond five days, charged at 50%","Hotel extensions, paid directly by you"],"meta":["Policy","Relocation V7.0 · §A–D"],"ph":2,"vend":["company guest house (owned)","OYO","Treebo","FabHotels","MakeMyTrip","Ginger Hotels","service apartments — direct"],"inc":["Travel for the employee plus up to four, or four plus two if married","Seven days of accommodation across up to two breaks in 90 days","Company guest house where available","Meals and laundry during the stay","Meals and laundry during the stay, plus five paid relocation leaves"],"exc":["Extension beyond seven days — charged at 50%","Hotel extras, laundry beyond the cap and minibar","A second reconnaissance trip","Family travelling separately at a later date"],"cl":"Stays & serviced apartments","gap":false,"act":"Book"},{"t":"Home setup","claim":"Non-CTC claim › Relocation › Brokerage","f":"policy","amt":"₹10,000 – ₹70,000","st":"Cashless to band cap · taxed as perquisite","src":"Brokerage is capped at one month of rent excluding GST against a registered agreement, added to income and taxed at slab. Everything after it is fit-out with a real supplier behind it. The paperwork — rent agreement, police verification, society NOC, and the electricity, gas and water connections — was dropped: statutory and utility fees with nothing to discount and nobody paying us to arrange them.","v":["Brokerage","Pre-move-in deep clean","Pest control","Carpentry & modular fittings","Appliance installation — AC, TV, washing machine","RO water purifier installation","Inverter & battery setup","Curtains, blinds & soft furnishing","Broadband installation"],"o":["Deposits and advance rent","Brokerage split where the agreement names non-family"],"meta":["Policy","Relocation V7.0 · §F"],"ph":2,"vend":["NoBroker","Housing.com","MagicBricks","Urban Company (fit-out)","HICARE (pest)","Livspace (carpentry)","Aquaguard / Kent (RO)","Luminous (inverter)"],"inc":["Brokerage up to the band cap, against a registered agreement","Trained, background-verified technicians","Materials and equipment for the fit-out","30-day workmanship warranty"],"exc":["Security deposit and advance rent — always on the employee","Furniture and appliances themselves","Civil, structural and waterproofing work","Brokerage is added to income and taxed at slab","Rent agreement, e-stamping and utility connections — statutory and utility fees, no supplier to negotiate with"],"cl":"Home services & fit-out","gap":false,"act":"Arrange"},{"t":"Furniture & appliance rental","f":"member","amt":"Member price","st":"Monthly rental, cancel any time","gap":false,"src":"Not in the relocation policy at all. A recurring commitment sitting under controls that assume it isn't — deposit, lock-in and mid-term exit all need answering first.","v":["Starter pack — bed, wardrobe, dining","Essential pack — plus sofa and fridge","Complete home","Individual items"],"meta":["Supply","Direct contract"],"ph":3,"vend":["Furlenco","Rentomojo","CityFurnish","Fabrento","RentSetGo"],"inc":["Monthly rental for the chosen pack","Delivery, installation and free relocation within the city","Maintenance and replacement during the term"],"exc":["Nothing at your company funds this today","Refundable deposit — paid by the employee","Damage beyond fair wear and tear","Early termination charges inside the lock-in"],"cl":"Furniture rental","act":"Subscribe"},{"t":"Local move & storage","f":"member","amt":"Member price","st":"Deliberately outside the policy","gap":false,"src":"Employee-initiated moves, promotions and upgradations are all explicitly excluded from the relocation policy. A same-city voluntary move has no head and a weak tax basis — so it lists at the negotiated rate.","v":["Local move — 1BHK to villa","Single-item shift","Short-term storage","Long-term storage","Home essentials starter pack"],"meta":["Supply","Direct contract"],"ph":3,"vend":["Porter","NoBroker Move","Boxigo","Safexpress","Agarwal Packers","Storage Sutra"],"inc":["Packing, loading, transport and unloading","Labour for the move","Basic transit cover"],"exc":["Deliberately outside the relocation policy — employee-initiated moves, promotions and upgradations are all excluded","AC and TV installation, plumbing and electrical work","Furniture repair","Deep cleaning — booked separately"],"cl":"Packers & movers","act":"Arrange"}]},{"n":"Experiences, Events & Recognition","d":"Things to do, occasions to mark, and the ways a company says thank you.","s":[{"t":"Company events & offsites","f":"budget","amt":"Free for you","st":"HR buys it — no cost to you","src":"Employer budget, priced per event rather than per head. Direct vendors, no marketplace in between.","v":["Team offsite","Festive celebration","Family day","Sports day","Awards night","Annual day"],"meta":["Supply","Direct vendors"],"ph":3,"vend":["Thrillophilia","WanderOn","Kaleidoscope","Team Bonding India","regional event vendors — direct"],"inc":["Venue, facilitation and event management","Activities and materials on the day","Coordination and on-ground support"],"exc":["Travel and stay for attendees unless separately budgeted","Alcohol, subject to company policy","Family and plus-ones","Overruns beyond the approved budget"],"cl":"Events & experiences","gap":false,"act":"Arrange","buyer":"HR buys this"},{"t":"Recognition & gifting","claim":"Non-CTC claim › Business expense","f":"policy","amt":"Free for you","st":"HR buys it — no cost to you","src":"Gifting sits inside the business expense policy — dealer, vendor, partner, customer and off-roll gifting, plus sweet distribution to teams. Actuals above GB08A with approval.","v":["Milestone gift","Spot award","Festive hamper","Team celebration","Vendor & partner gifting","Customer gifting"],"o":["Gift cards and vouchers — fungible value breaks the closed loop","Fines and late-payment charges"],"meta":["Policy","Business Expense V5.0"],"ph":2,"vend":["Ferns N Petals","IGP","Bigsmall","Chumbak","The Gift Studio","Boxup","Confetti Gifts"],"inc":["Personalisation and packaging","Delivery to office or home address","Band cap of ₹1,400–₹7,500 is what HR may spend, not a cost to you"],"exc":["Gift cards and vouchers — fungible value breaks the closed loop","Anything above the band cap without GB08A approval","Cash and cash-equivalents","Tax on the perquisite value where it applies"],"cl":"Gifting","gap":false,"act":"Buy","buyer":"HR buys this"},{"t":"Digital challenges","f":"budget","amt":"Free for you","st":"HR buys it — no cost to you","src":"Run for the whole workforce on a platform, not booked person by person. HR buys the campaign and everyone takes part at no cost. Hobby clubs and volunteering drives came out — no supplier sits behind either, and neither is a digital challenge.","v":["Step challenge","Fitness cohort","Sleep & hydration challenge","Wellness month campaign"],"meta":["Supply","Owned — live today"],"ph":1,"vend":["Step Tracker (owned)","GOQii","Stepathlon","Vantage Fit","Wellness360"],"inc":["Platform setup, tracking and leaderboards","Communication and nudges through the campaign","Aggregate participation reporting","Run across the whole workforce, not per person"],"exc":["Nothing at your company runs this today","Prizes and rewards unless separately budgeted","Wearables and trackers","Individual-level data to managers"],"cl":"Events & experiences","would":"Company sponsored from a wellness budget. The supply is owned, so the only thing missing is a funding decision.","gap":true,"act":"Arrange","buyer":"HR buys this"}]}];
+const PHW={1:'What we already control',2:'What a conversation unlocks',3:'What a negotiation unlocks'};
+const PHD={1:'Owned supply, existing marketplace stock or an existing flexi head. Goes live without a new commercial agreement.',
+2:'An in-group asset, an existing company policy or a rail the employer already runs. Needs an internal conversation and an integration, not a negotiation.',
+3:'No supply and no existing route. Needs a signed aggregator or direct contract before it can be listed.'};
+const REC={flexi:'CTC claim',policy:'Non-CTC claim',ins:'Insured',budget:'Sponsored',member:'Unfunded',election:'Payroll election'};
+const FT={flexi:['Flexi benefit','pw','#b85c2a'],policy:['Company benefit','pa','#1a4480'],
+ ins:['Insurance benefit','pt','#1c6b73'],budget:['Company sponsored','pu','#5b4a8a'],
+ member:['You pay','pm','#9AA1B2'],election:['Salary election','pe','#3D4558']};
+const SW={flexi:'linear-gradient(135deg,#b85c2a,#d98a52)',policy:'linear-gradient(135deg,#1a4480,#3d6fb5)',
+ ins:'linear-gradient(135deg,#1c6b73,#3a9aa3)',budget:'linear-gradient(135deg,#5b4a8a,#8574b8)',
+ member:'linear-gradient(135deg,#6B7489,#9AA1B2)',election:'linear-gradient(135deg,#3D4558,#6B7489)'};
+
+let NB=0,NO=0;D.forEach(c=>{NB+=c.s.length;c.s.forEach(x=>NO+=x.v.length)});
+n1.textContent=D.length;n2.textContent=NB;n3.textContent=NO;
+eyebrow.textContent=D.length+' benefit categories · '+NB+' benefits · '+NO+' offerings';
+
+(function(){
+  let NB=0,NO=0;const brands=new Set();
+  D.forEach(c=>{NB+=c.s.length;c.s.forEach(s=>{NO+=s.v.length;
+    s.vend.forEach(v=>brands.add(v.split(' — ')[0].split(' (')[0].trim()))})});
+  document.getElementById('stab').innerHTML=
+   '<thead><tr><th>Level</th><th></th><th>What it is</th></tr></thead><tbody>'+
+   [[D.length,'Benefit categories','The shelves the app shows'],
+    [NB,'Benefits','What sits on a shelf — each with one funding tag'],
+    [NO,'Offerings','What actually gets booked, bought or enrolled in'],
+    [brands.size,'Brands','Who could supply it — shown inside each benefit, not as a level']]
+   .map(r=>'<tr><td class="n">'+r[0]+'</td><td class="k">'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</tbody>';
+
+  const P={1:['Phase 1','What we already control','Nothing. Owned supply, existing marketplace stock, or a flexi head the employee already holds.'],
+           2:['Phase 2','What a conversation unlocks','An internal agreement and an integration — an in-group asset, an existing policy, or a rail already running.'],
+           3:['Phase 3','What a negotiation unlocks','A signed aggregator or direct contract. Nothing is listable until supply exists.']};
+  const cb={},co={};D.forEach(c=>c.s.forEach(s=>{cb[s.ph]=(cb[s.ph]||0)+1;co[s.ph]=(co[s.ph]||0)+s.v.length}));
+  document.getElementById('rtab').innerHTML=
+   '<thead><tr><th>Phase</th><th>Benefits</th><th>Offerings</th><th>What it means</th><th>What has to happen first</th></tr></thead><tbody>'+
+   [1,2,3].map(p=>'<tr><td class="k">'+P[p][0]+'</td><td class="n">'+cb[p]+'</td><td class="n">'+co[p]+
+    '</td><td class="k" style="font-weight:600">'+P[p][1]+'</td><td>'+P[p][2]+'</td></tr>').join('')+'</tbody>';
+})();
+const rail=document.getElementById('rail'),cats=document.getElementById('cats');
+D.forEach((c,i)=>{
+  const no=c.s.reduce((a,x)=>a+x.v.length,0);
+  const cnt={};c.s.forEach(s=>cnt[s.f]=(cnt[s.f]||0)+1);
+  const dom=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+  rail.insertAdjacentHTML('beforeend',
+    '<button class="tile" data-c="'+i+'" aria-pressed="false" type="button">'+
+    '<div class="sw" style="background:'+SW[dom]+'"><b>'+String(i+1).padStart(2,'0')+'</b></div>'+
+    '<div class="tb"><div class="tn">'+c.n+'</div><div class="tc">'+c.s.length+' benefits · '+no+' offerings</div></div></button>');
+
+  const cards=c.s.map((s,j)=>{
+    const ft=FT[s.f];
+    const tags='<span class="p ph'+s.ph+'">Phase '+s.ph+'</span><span class="p '+ft[1]+'">'+ft[0]+'</span>'+(s.gap?'<span class="p pn nodot">Not offered here</span>':'')+(s.buyer?'<span class="p phr nodot">'+s.buyer+'</span>':'');
+    const foot='<span class="rt">'+REC[s.f]+'</span>'+(s.claim?'<span class="ct">'+s.claim+'</span>':'')+'<span class="bt">'+s.vend.length+' brands</span>';
+    const t=(s.t+' '+s.v.join(' ')+' '+s.src+' '+c.n).toLowerCase().replace(/"/g,'');
+    return '<button class="bc" data-c="'+i+'" data-s="'+j+'" data-f="'+s.f+(s.gap?' gap':'')+'" data-ph="p'+s.ph+'" data-t="'+t+'" type="button">'+
+      '<div class="strip" style="background:'+ft[2]+'"></div>'+
+      '<div class="bchead"><h3>'+s.t+'</h3><div class="tags">'+tags+'</div></div>'+
+      '<div class="price"><div class="a">'+s.amt+'</div><div class="b">'+s.st+'</div></div>'+
+      '<div class="bcsplit">'+
+        '<div class="bccol"><div class="oc">'+s.v.length+' offerings</div>'+
+          '<ul class="ol">'+s.v.map(v=>'<li>'+v+'</li>').join('')+'</ul></div>'+
+        '<div class="bccol"><div class="oc">Included</div>'+
+          '<ul class="ol inc">'+s.inc.map(v=>'<li>'+v+'</li>').join('')+'</ul></div>'+
+      '</div>'+
+      '<div class="bcfoot">'+foot+'</div></button>';
+  }).join('');
+
+  cats.insertAdjacentHTML('beforeend',
+    '<section class="catsec" data-c="'+i+'" data-name="'+c.n.toLowerCase()+'"><div class="wrap">'+
+    '<div class="cathead"><div class="lbl">Benefit category '+String(i+1).padStart(2,'0')+' · '+
+    c.s.length+' benefits · '+no+' offerings</div><h2>'+c.n+'</h2><p>'+c.d+'</p></div>'+
+    '<div class="grid">'+cards+'</div></div></section>');
+});
+
+let af='all',ac=null;
+const btns=[...document.querySelectorAll('.fbtn')],tiles=[...document.querySelectorAll('.tile')],q=document.getElementById('q');
+function apply(){
+  const t=q.value.trim().toLowerCase();let n=0;
+  document.querySelectorAll('.catsec').forEach(sec=>{
+    if(ac!==null&&sec.dataset.c!==ac){sec.style.display='none';return}
+    let any=false;
+    sec.querySelectorAll('.bc').forEach(b=>{
+      const ok=(af==='all'||b.dataset.f.split(' ').includes(af)||b.dataset.ph===af)&&(!t||b.dataset.t.includes(t));
+      b.style.display=ok?'':'none';if(ok){any=true;n++}
+    });
+    sec.style.display=any?'':'none';
+  });
+  document.getElementById('empty').hidden=n>0;
+  document.getElementById('tcount').textContent=n+' of '+NB+' benefits';
+}
+btns.forEach(b=>b.addEventListener('click',()=>{af=b.dataset.f;btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));apply()}));
+tiles.forEach(t=>t.addEventListener('click',()=>{
+  const on=t.getAttribute('aria-pressed')==='true';
+  tiles.forEach(x=>x.setAttribute('aria-pressed','false'));
+  if(on){ac=null}else{t.setAttribute('aria-pressed','true');ac=t.dataset.c}
+  apply();if(ac!==null)document.querySelector('.catsec[data-c="'+ac+'"]').scrollIntoView({block:'start'});
+}));
+q.addEventListener('input',apply);
+apply();
+
+const dr=document.getElementById('drawer'),sc=document.getElementById('scrim');let lastFocus=null;
+function open(ci,si){
+  const c=D[ci],s=c.s[si],ft=FT[s.f];
+  dcat.textContent=c.n;dtitle.textContent=s.t;
+  dtags.innerHTML='<span class="p '+ft[1]+'">'+ft[0]+'</span>'+(s.gap?'<span class="p pn nodot">Not offered here</span>':'')+(s.buyer?'<span class="p phr nodot">'+s.buyer+'</span>':'');
+  dbody.innerHTML='<div class="dprice"><div class="a">'+s.amt+'</div><div class="b">'+s.st+'</div></div>'+
+   '<div class="dsec"><h4>How it is funded</h4><p>'+s.src+'</p></div>'+
+   (s.would?'<div class="dsec"><h4>If your company funds this</h4><p>'+s.would+'</p></div>':'')+
+   (s.o?'<div class="dsec"><h4>Worth knowing</h4><ul class="x">'+s.o.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':'')+
+   '<div class="dsec"><h4>Phase '+s.ph+' — '+PHW[s.ph]+'</h4><p>'+PHD[s.ph]+'</p></div>'+
+      '<div class="dsec brands"><h4>Brands · '+s.vend.length+'</h4><div class="chips">'+s.vend.map(v=>'<span'+(/\((owned|existing|in-group)\)|already live|already approved|existing rail|Internal/.test(v)?' class="vown"':'')+'>'+v+'</span>').join('')+'</div><p class="vnote">Market knowledge as of early 2026 — a call list to verify, not a vetted panel. Names marked in green are owned, in-group or already contracted.</p></div>'+
+   '<div class="dsec"><h4>Included</h4><ul class="ol inc">'+s.inc.map(v=>'<li>'+v+'</li>').join('')+'</ul></div>'+
+   
+   '<div class="dsec"><h4>'+s.v.length+' offerings</h4><div class="vlist">'+s.v.map(v=>'<div class="vrow">'+v+'<em>'+s.act+'</em></div>').join('')+'</div></div>';
+  dfoot.innerHTML='<div>Funded by<b>'+ft[0]+'</b></div><div>Record type<b>'+REC[s.f]+'</b></div>'+
+   (s.claim?'<div>Claim type<b>'+s.claim+'</b></div>':'')+(s.meta?'<div>'+s.meta[0]+'<b>'+s.meta[1]+'</b></div>':'');
+  lastFocus=document.activeElement;dr.classList.add('on');sc.classList.add('on');
+  document.body.style.overflow='hidden';dr.focus();
+}
+function close(){dr.classList.remove('on');sc.classList.remove('on');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+cats.addEventListener('click',e=>{const b=e.target.closest('.bc');if(b)open(+b.dataset.c,+b.dataset.s)});
+sc.addEventListener('click',close);
+document.getElementById('dclose').addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('on'))close()});
+</script>
+</body>
+</html>

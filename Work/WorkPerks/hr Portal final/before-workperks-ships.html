@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Before WorkPerks Ships</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --paper:      #F2F4F6;
+    --card:       #FFFFFF;
+    --ink:        #16202B;
+    --ink-soft:   #4A5867;
+    --ink-faint:  #7C8894;
+    --rule:       #D9DFE5;
+    --rule-soft:  #E8ECF0;
+    --accent:     #2D4A7C;
+    --accent-bg:  #E7ECF4;
+    --blocked:    #9B3A2F;
+    --blocked-bg: #F6E8E5;
+    --ready:      #3F6B4A;
+    --ready-bg:   #E6EFE8;
+    --decision:   #8A6524;
+    --decision-bg:#F6EEDC;
+
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --mono:  "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #12161B;
+      --card:       #182027;
+      --ink:        #DDE3EA;
+      --ink-soft:   #A3AEBA;
+      --ink-faint:  #77828E;
+      --rule:       #2B353F;
+      --rule-soft:  #222B34;
+      --accent:     #8DAEE2;
+      --accent-bg:  #1C2838;
+      --blocked:    #E08979;
+      --blocked-bg: #2E1F1C;
+      --ready:      #8CBB98;
+      --ready-bg:   #1B2620;
+      --decision:   #D6B05C;
+      --decision-bg:#2A2416;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper:      #12161B;
+    --card:       #182027;
+    --ink:        #DDE3EA;
+    --ink-soft:   #A3AEBA;
+    --ink-faint:  #77828E;
+    --rule:       #2B353F;
+    --rule-soft:  #222B34;
+    --accent:     #8DAEE2;
+    --accent-bg:  #1C2838;
+    --blocked:    #E08979;
+    --blocked-bg: #2E1F1C;
+    --ready:      #8CBB98;
+    --ready-bg:   #1B2620;
+    --decision:   #D6B05C;
+    --decision-bg:#2A2416;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 56px 28px 96px;
+  }
+
+  /* ---- masthead ---- */
+  .masthead { display: flex; flex-direction: column; gap: 14px; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(38px, 6vw, 56px);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -.021em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .standfirst {
+    font-size: 20px;
+    line-height: 1.52;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin: 0;
+  }
+  .standfirst em { font-style: italic; color: var(--ink); }
+
+  .byline {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-faint);
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+  }
+
+  /* ---- tally ---- */
+  .tally {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin: 42px 0 16px;
+  }
+  .tally div { background: var(--card); padding: 18px 20px; }
+  .tally .n {
+    font-family: var(--mono);
+    font-size: 30px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    display: block;
+  }
+  .tally .l {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-top: 9px;
+    display: block;
+  }
+  .tally .blocked .n  { color: var(--blocked); }
+  .tally .decision .n { color: var(--decision); }
+  .tally .ready .n    { color: var(--ready); }
+
+  .thesis {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    border-left: 3px solid var(--accent);
+    padding: 4px 0 4px 18px;
+    margin: 0 0 52px;
+    max-width: 64ch;
+  }
+  .thesis strong { color: var(--ink); font-weight: 600; }
+
+  h2.section {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 10px;
+    margin: 56px 0 8px;
+  }
+
+  /* ---- records ---- */
+  .rec {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    gap: 0 22px;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+
+  .gutter { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+
+  .num {
+    font-family: var(--mono);
+    font-size: 21px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .chip {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    white-space: nowrap;
+    border-radius: 2px;
+  }
+  .chip.blocked  { color: var(--blocked);  background: var(--blocked-bg); }
+  .chip.decision { color: var(--decision); background: var(--decision-bg); }
+  .chip.security { color: var(--blocked);  background: var(--blocked-bg); }
+  .chip.ready    { color: var(--ready);    background: var(--ready-bg); }
+
+  /* the spine: items gated by auth carry a downstream connector */
+  .rec.downstream .gutter::before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: -34px;
+    height: 30px;
+    width: 1px;
+    background: var(--rule);
+  }
+  .rec.downstream .num { color: var(--ink-soft); }
+
+  .rec h3 {
+    font-family: var(--serif);
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: -.012em;
+    line-height: 1.22;
+    margin: -4px 0 10px;
+    text-wrap: balance;
+  }
+  .rec p { margin: 0 0 12px; max-width: 64ch; }
+  .rec p:last-child { margin-bottom: 0; }
+  .rec .sub { color: var(--ink-soft); }
+
+  .gate {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--blocked);
+    padding: 28px 26px;
+    margin-bottom: 4px;
+  }
+  .gate h3 { margin-top: 0; }
+  .gate .gatenote {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: .04em;
+    color: var(--blocked);
+    text-transform: uppercase;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+  }
+
+  blockquote {
+    font-style: italic;
+    color: var(--ink);
+    border-left: 2px solid var(--rule);
+    margin: 14px 0;
+    padding: 2px 0 2px 16px;
+    max-width: 62ch;
+  }
+
+  .ev {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    background: var(--rule-soft);
+    padding: 1px 6px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  ul.tight { margin: 12px 0; padding-left: 0; list-style: none; max-width: 64ch; }
+  ul.tight li {
+    padding: 9px 0 9px 20px;
+    border-top: 1px solid var(--rule-soft);
+    position: relative;
+  }
+  ul.tight li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 19px;
+    width: 7px;
+    height: 1px;
+    background: var(--ink-faint);
+  }
+  ul.tight li b { font-weight: 600; }
+
+  .order {
+    background: var(--accent-bg);
+    border: 1px solid var(--rule);
+    padding: 26px;
+    margin-top: 16px;
+  }
+  .order p { margin: 0 0 14px; max-width: 64ch; }
+  .order p:last-child { margin: 0; }
+  .order .chain {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 2;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: var(--ink-faint);
+  }
+
+  @media (max-width: 620px) {
+    .wrap { padding: 40px 20px 72px; }
+    .rec { grid-template-columns: 1fr; gap: 14px; }
+    .gutter { flex-direction: row; align-items: center; gap: 12px; }
+    .rec.downstream .gutter::before { display: none; }
+    .rec h3 { margin-top: 0; font-size: 22px; }
+  }
+</style>
+<style>
+  html { color-scheme: light dark; }
+  body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow">Pre-hosting readiness · WorkPerks HR portal + Flexi</div>
+    <h1>Before WorkPerks Ships</h1>
+    <p class="standfirst">Both builds run. Every Flexi screen renders real computed figures with no errors. What stops real users is <em>underneath</em> the frontend — and one item gates almost all of it.</p>
+    <div class="byline">
+      <span>Verified against the live database — 17 Sep 2026</span>
+      <span>Read-only · GET requests only</span>
+    </div>
+  </header>
+
+  <div class="tally">
+    <div class="blocked"><span class="n">4</span><span class="l">Hard blockers</span></div>
+    <div class="decision"><span class="n">3</span><span class="l">Product decisions</span></div>
+    <div class="ready"><span class="n">1</span><span class="l">Ready to ship</span></div>
+  </div>
+
+  <p class="thesis">The read-only, no-write, no-auth design is not an oversight — it is enforced in three independent layers, <strong>at your own request</strong>. <code class="ev">JOURNEYS.md</code> records it: <em>“You asked that a new user can be created but never added to the database.”</em> So hosting for real users is not a deploy step. It is switching product mode.</p>
+
+  <h2 class="section">The gate — everything below depends on this</h2>
+
+  <div class="gate">
+    <h3>There is no identity at all</h3>
+    <p>Anyone who opens the URL becomes Anita Rao, HR admin, holding <code class="ev">hr.config.write</code>, <code class="ev">reward.grant</code> and <code class="ev">reward.approve</code>. There is no sign-up, no session, no token, and no subject for Row Level Security to act on.</p>
+    <blockquote>“any password is accepted — the point is to reach the screens, not to guard them”</blockquote>
+    <p class="sub">— <code class="ev">deploy/public/index.html:3894</code></p>
+    <p class="gatenote">Wiring Supabase Auth unblocks items 2 through 5</p>
+  </div>
+
+  <h2 class="section">Downstream of the gate</h2>
+
+  <div class="rec downstream">
+    <div class="gutter"><span class="num">02</span><span class="chip blocked">Blocker</span></div>
+    <div>
+      <h3>Writes are private to each visitor’s browser</h3>
+      <p>Changes are <em>“kept in localStorage — private to each visitor’s browser, sent nowhere”</em> (<code class="ev">data-layer.js:14</code>). Two HR users on the hosted site occupy separate universes: one approves a claim, the other never sees it, and it disappears when the tab closes.</p>
+      <p class="sub">Shared state is a prerequisite for more than one person using this at all.</p>
+    </div>
+  </div>
+
+  <div class="rec downstream">
+    <div class="gutter"><span class="num">03</span><span class="chip decision">Decision</span></div>
+    <div>
+      <h3>No write path exists — deliberately</h3>
+      <p><code class="ev">deploy/api/proxy.js</code> forwards <code class="ev">GET</code> plus six named read-only RPCs; everything else returns <code class="ev">403 read_only</code>. The code comments note that <code class="ev">SUPABASE_ALLOW_WRITES</code> was <em>removed on request</em>.</p>
+      <p>So even fully connected to Supabase, approving a claim, publishing a plan and crediting employees all dead-end by design. Reversing this is your call, not a bug to fix.</p>
+    </div>
+  </div>
+
+  <div class="rec downstream">
+    <div class="gutter"><span class="num">04</span><span class="chip blocked">Blocker</span></div>
+    <div>
+      <h3>There is no data to show</h3>
+      <p>Read live today, not from notes:</p>
+      <ul class="tight">
+        <li><b><code class="ev">current_employee_id()</code> returns null</b> — because <code class="ev">auth.users</code> is empty</li>
+        <li><b>All five <code class="ev">my_*</code> views return 0 rows</b> — for every caller, service role included</li>
+        <li><b><code class="ev">me_context()</code> reports every module false</b> — including <code class="ev">flexi</code></li>
+        <li><b>No <code class="ev">flexi_*</code> relations exist in <code class="ev">public</code></b> — the entire Flexi relation set lives only as browser fixtures</li>
+      </ul>
+      <p class="sub">The <code class="ev">hrms</code> schema is not exposed to PostgREST and no function covers those tables. Until auth lands, connecting the database is <em>strictly worse</em> than the bundled snapshot — your own <code class="ev">HOSTING.md</code> says so.</p>
+    </div>
+  </div>
+
+  <div class="rec downstream">
+    <div class="gutter"><span class="num">05</span><span class="chip decision">Decision</span></div>
+    <div>
+      <h3>Flexi is missing its entire employee half</h3>
+      <p>This is the largest Flexi gap and it appears in none of the specs. Flexi Pay <em>is</em> employees electing their split, submitting claims and spending. All five screens are HR’s <b>view</b> of that activity.</p>
+      <ul class="tight">
+        <li><b>No employee-facing application exists.</b> The allocations screen reads “People move money between components” — but there is nowhere for a person to do it.</li>
+        <li><b>Claims are seeded fixtures.</b> <code class="ev">flexi-store-standalone.js:108</code> — nothing can originate one.</li>
+        <li><b>No election write path.</b> <code class="ev">allows_election</code> now exists in both builds, but nothing can set an election, so there is nothing to gate on it.</li>
+        <li><b>No election deadline.</b> Flagged open in <code class="ev">FLEXI-DECISIONS.md</code>: nothing closes enrolment, so “who hasn’t elected” carries no urgency, and what an unelected employee is funded at is unstated. Needs a product answer.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="section">Independent — fixable now, before auth</h2>
+
+  <div class="rec">
+    <div class="gutter"><span class="num">06</span><span class="chip security">Security</span></div>
+    <div>
+      <h3>Two things must not go up as they are</h3>
+      <ul class="tight">
+        <li><b>A <code class="ev">service_role</code> JWT is embedded in <code class="ev">Recognition-Live.html</code>.</b> It bypasses Row Level Security — full read <em>and write</em> on the live database — and it sits in a deployed file. Rotate it in the Supabase dashboard and re-point anything that needs it at the anon key. Check the <code class="ev">.bak</code> siblings and <code class="ev">Recognition-Live-Screens.html</code> too.</li>
+        <li><b>Ask breaks silently when hosted.</b> <code class="ev">PROXY = 'http://localhost:5191'</code> is hardcoded in both builds, so the health probe fails forever and Ask permanently uses its keyword router. The proxy is not deployed anywhere, has open CORS, and has no authentication — hosted as-is, anyone could spend your Anthropic credits.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rec">
+    <div class="gutter"><span class="num">07</span><span class="chip decision">Decision</span></div>
+    <div>
+      <h3>Which build ships?</h3>
+      <p><code class="ev">deploy/public/</code> carries the hosting plumbing. <code class="ev">Recognition-Flexi.html</code> is newer and richer but has no <code class="ev">/db</code> seam and no data layer. They are two independent implementations sharing no code — a behaviour change has to be made twice, by hand.</p>
+      <p class="sub">Documented in <code class="ev">FLEXI-DECISIONS.md</code> under “Two builds”. The five screen keys and the refusal set are now deliberately kept in step.</p>
+    </div>
+  </div>
+
+  <h2 class="section">What is genuinely ready</h2>
+
+  <div class="rec">
+    <div class="gutter"><span class="num">08</span><span class="chip ready">Ready</span></div>
+    <div>
+      <h3>The deployment plumbing is sound</h3>
+      <ul class="tight">
+        <li><b>Security headers are set</b> — <code class="ev">nosniff</code>, <code class="ev">X-Frame-Options: DENY</code>, <code class="ev">no-referrer</code>, a restrictive permissions policy, and <code class="ev">no-store</code> on every API route.</li>
+        <li><b>Secrets are excluded from upload</b> — <code class="ev">.vercelignore</code> keeps the passphrase and connect script off the deploy.</li>
+        <li><b>The proxy is structurally read-only</b> — not read-only by configuration, which is the stronger property.</li>
+        <li><b>The badges never lie</b> — the page says “bundled snapshot” until a live database actually answers.</li>
+      </ul>
+      <p class="sub">Both builds render all five Flexi screens with correctly grouped rupee figures and no JavaScript errors.</p>
+    </div>
+  </div>
+
+  <h2 class="section">The order that matters</h2>
+
+  <div class="order">
+    <p class="chain">Wire Supabase Auth → expose <code>hrms</code> via RPCs → build the employee app → open a scoped write path → rotate the key &amp; deploy the Ask proxy</p>
+    <p>Auth first, because items 2 through 5 cannot be fixed without it and connecting the database before it lands makes the product worse rather than better.</p>
+    <p><b>Items 1, 3 and 5 are backend and product work, not frontend fixes.</b> Nothing in either build is what is stopping you hosting — which is the good news, and also why the remaining work will not come from this codebase.</p>
+  </div>
+
+  <footer>
+    Every claim above was verified in the running builds or read from the live database on 17 Sep 2026.<br>
+    Database access was read-only throughout — GET requests only, no writes, no schema changes.
+  </footer>
+
+</div>
+</body>
+</html>

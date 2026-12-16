@@ -1,0 +1,7 @@
+{
+  "name": "VidalHealth Command Bar",
+  "description": "A high-fidelity universal entry point for insurance tasks, featuring progressive disclosure, app selection via @ triggers, and AI-powered conversation capabilities.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:ksandk.com)",
+      "WebFetch(domain:api.sap.com)",
+      "WebSearch",
+      "WebFetch(domain:www.taxmanagementindia.com)",
+      "Bash(curl -sL -A \"Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/120 Safari/537.36\" \"https://rbidocs.rbi.org.in/rdocs/Content/PDFs/DRAFTMD22042026936B55EF9E26474C90CBC489B7FC24D2.PDF\" -o draft2026.pdf)",
+      "WebFetch(domain:ess-help.greythr.com)",
+      "WebFetch(domain:taxguru.in)",
+      "WebFetch(domain:tmservices.co.in)",
+      "WebFetch(domain:cleartax.in)",
+      "WebFetch(domain:www.indiacode.nic.in)",
+      "WebFetch(domain:en.wikipedia.org)",
+      "WebFetch(domain:www.ramco.com)",
+      "WebFetch(domain:www.wisemonk.io)",
+      "Bash(curl -sL -A \"Mozilla/5.0\" \"https://www.dpdpa.com/DPDP_Rules_2025_English_only.pdf\" -o dpdp_rules.pdf)"
+    ]
+  }
+}

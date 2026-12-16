@@ -1,0 +1,6 @@
+{
+  "name": "ask-hr-assistant",
+  "private": true,
+  "description": "Ask — the HR assistant. Browser module + styles + the key-holding proxy.",
+  "dependencies": { "@anthropic-ai/sdk": "^0.70.0" }
+}

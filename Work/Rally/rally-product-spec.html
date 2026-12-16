@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rally — Corporate Engagement App · User Journeys & Feature List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FCFCFA;
+    --ink:#17191E;
+    --muted:#6E7178;
+    --line:#E8E7E1;
+    --line-2:#F0EFEA;
+    --emp:#2F8F4E;        /* Employee track — green */
+    --emp-soft:#EAF6EE;
+    --volt:#D7F25A;        /* Signature highlight */
+    --hr:#2B43D6;          /* HR / Admin track — indigo */
+    --hr-soft:#EDEFFD;
+    --display:'Poppins',system-ui,sans-serif;
+    --mono:'Geist Mono',ui-monospace,'SF Mono',monospace;
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--mono);
+    font-size:14px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.12;letter-spacing:-.02em}
+
+  a{color:inherit}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:60;
+    background:rgba(252,252,250,.86);
+    backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .row{
+    max-width:var(--maxw);margin:0 auto;padding:14px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:-.02em}
+  .brand .mark{
+    width:24px;height:24px;border-radius:7px;background:var(--ink);
+    display:grid;place-items:center;flex:0 0 auto;
+  }
+  .brand .mark span{width:9px;height:9px;border-radius:50%;background:var(--volt)}
+  .brand small{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .topbar .meta{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em}
+  @media(max-width:720px){.topbar .meta{display:none}}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .court{
+    position:absolute;inset:0;z-index:0;opacity:.5;pointer-events:none;
+  }
+  .court svg{width:100%;height:100%;display:block}
+  .hero .wrap{position:relative;z-index:1;padding-top:74px;padding-bottom:64px}
+  .hero h1{font-size:clamp(40px,7vw,76px);font-weight:700;max-width:14ch}
+  .hero h1 .hl{
+    background:linear-gradient(180deg,transparent 62%,var(--volt) 62%);
+    padding:0 .06em;border-radius:2px;
+  }
+  .hero .lede{
+    margin-top:24px;max-width:62ch;font-size:15px;color:#3a3d44;line-height:1.75;
+  }
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+  .pill{
+    border:1px solid var(--line);border-radius:999px;padding:7px 14px;
+    font-size:11.5px;letter-spacing:.04em;color:#34373e;background:#fff;
+  }
+  .pill b{color:var(--ink);font-weight:600}
+
+  .twocards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:38px}
+  @media(max-width:640px){.twocards{grid-template-columns:1fr}}
+  .ucard{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;background:#fff}
+  .ucard .tag{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+  .ucard .dot{width:8px;height:8px;border-radius:50%}
+  .ucard.emp{border-color:#cfe9d6}.ucard.emp .dot{background:var(--emp)}.ucard.emp .tag{color:var(--emp)}
+  .ucard.hr{border-color:#d2d8fa}.ucard.hr .dot{background:var(--hr)}.ucard.hr .tag{color:var(--hr)}
+  .ucard h3{font-size:18px;margin:10px 0 6px}
+  .ucard p{font-size:13px;color:var(--muted);line-height:1.65}
+
+  /* ---------- Layout: nav + content ---------- */
+  .shell{max-width:var(--maxw);margin:0 auto;padding:0 28px;display:grid;grid-template-columns:212px 1fr;gap:48px;align-items:start}
+  @media(max-width:880px){.shell{grid-template-columns:1fr;gap:0}}
+
+  nav.index{position:sticky;top:78px;padding:40px 0;align-self:start}
+  nav.index ol{list-style:none;display:flex;flex-direction:column;gap:2px}
+  nav.index a{
+    display:flex;gap:10px;align-items:baseline;text-decoration:none;
+    padding:7px 10px;border-radius:8px;font-size:12.5px;color:var(--muted);
+    border:1px solid transparent;transition:background .15s,color .15s,border-color .15s;
+  }
+  nav.index a .n{font-size:10.5px;color:#b6b6ae;width:16px;flex:0 0 auto}
+  nav.index a:hover{color:var(--ink);background:#fff;border-color:var(--line)}
+  nav.index a.active{color:var(--ink);background:#fff;border-color:var(--line)}
+  nav.index a.active .n{color:var(--emp)}
+
+  /* mobile chip nav */
+  .chipnav{display:none}
+  @media(max-width:880px){
+    nav.index{display:none}
+    .chipnav{
+      display:block;position:sticky;top:57px;z-index:50;
+      background:rgba(252,252,250,.92);backdrop-filter:blur(8px);
+      border-bottom:1px solid var(--line);
+    }
+    .chipnav .scroll{display:flex;gap:8px;overflow-x:auto;padding:11px 18px;scrollbar-width:none}
+    .chipnav .scroll::-webkit-scrollbar{display:none}
+    .chipnav a{flex:0 0 auto;text-decoration:none;font-size:11.5px;color:var(--muted);border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px}
+    .chipnav a.active{color:var(--ink);border-color:var(--ink)}
+  }
+
+  main{padding:46px 0 80px;min-width:0}
+
+  section{padding:34px 0;border-top:1px solid var(--line);scroll-margin-top:84px}
+  section:first-child{border-top:none}
+  .sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .sechead .sn{font-family:var(--mono);font-size:12px;color:var(--emp);font-weight:600}
+  section h2{font-size:clamp(24px,3.6vw,32px)}
+  .sub{color:var(--muted);font-size:13.5px;max-width:66ch;margin-top:10px;line-height:1.7}
+  p{max-width:68ch}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  /* ---------- Rules grid ---------- */
+  .rules{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  @media(max-width:640px){.rules{grid-template-columns:1fr}}
+  .rule{border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;background:#fff}
+  .rule h4{font-size:14px;margin-bottom:6px}
+  .rule p{font-size:12.5px;color:var(--muted);line-height:1.6}
+  .rule .k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--emp);font-weight:500;display:block;margin-bottom:8px}
+
+  /* ---------- Journey rail ---------- */
+  .track-switch{display:flex;gap:6px;margin:24px 0 6px;flex-wrap:wrap}
+
+  .rail{position:relative;margin-top:14px;padding-left:34px}
+  .rail::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .rail.emp::before{background:linear-gradient(var(--emp),var(--line))}
+  .rail.hr::before{background:linear-gradient(var(--hr),var(--line))}
+  .stage{position:relative;padding:0 0 24px}
+  .stage:last-child{padding-bottom:0}
+  .node{
+    position:absolute;left:-34px;top:1px;width:24px;height:24px;border-radius:50%;
+    background:#fff;border:2px solid var(--line);display:grid;place-items:center;
+    font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink);
+  }
+  .rail.emp .node{border-color:var(--emp);color:var(--emp)}
+  .rail.hr .node{border-color:var(--hr);color:var(--hr)}
+  .stage h3{font-size:16px;margin-bottom:3px}
+  .stage .who{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+  .stage .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+  @media(max-width:600px){.stage .pair{grid-template-columns:1fr}}
+  .pcol{border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:#fff}
+  .pcol .lab{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .pcol ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+  .pcol li{font-size:12px;line-height:1.5;padding-left:14px;position:relative;color:#34373e}
+  .pcol li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--volt);border:1px solid #b9d23f}
+  .rail.hr .pcol li::before{background:var(--hr-soft);border-color:#c0c8f5}
+
+  .hide{display:none !important}
+
+  /* ---------- Home anatomy ---------- */
+  .home{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:22px}
+  @media(max-width:760px){.home{grid-template-columns:1fr}}
+  .hblock{border:1px solid var(--line);border-radius:12px;padding:15px 16px;background:#fff}
+  .hblock.hero-b{grid-column:1/-1;border-color:#cfe9d6;background:linear-gradient(180deg,var(--emp-soft),#fff)}
+  .hblock .htag{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;display:flex;justify-content:space-between}
+  .hblock .htag b{color:var(--emp);font-weight:600}
+  .hblock h4{font-size:14.5px;margin-bottom:5px}
+  .hblock p{font-size:12px;color:var(--muted);line-height:1.6}
+  .src{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#aeaea6;margin-top:9px;display:inline-block}
+  .src.add{color:var(--emp)}
+
+  /* ---------- Feature list ---------- */
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin:20px 0 6px;font-size:11px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .badge{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.06em;padding:2px 7px;border-radius:5px;text-transform:uppercase}
+  .b-emp{background:var(--emp-soft);color:var(--emp)}
+  .b-hr{background:var(--hr-soft);color:var(--hr)}
+  .b-both{background:#f1f0ea;color:#5a5d63}
+
+  .fgroup{margin-top:24px}
+  .fgroup>.gh{display:flex;align-items:baseline;gap:11px;margin-bottom:12px}
+  .fgroup>.gh .gn{font-family:var(--mono);font-size:11px;color:var(--emp);font-weight:600}
+  .fgroup>.gh h3{font-size:17px}
+  .flist{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .frow{display:grid;grid-template-columns:200px 1fr auto;gap:14px;align-items:start;padding:13px 16px;border-top:1px solid var(--line-2)}
+  .frow:first-child{border-top:none}
+  .frow .fn{font-weight:600;font-size:12.5px;color:var(--ink)}
+  .frow .fd{font-size:12px;color:var(--muted);line-height:1.55}
+  .frow .fb{justify-self:end}
+  @media(max-width:620px){
+    .frow{grid-template-columns:1fr;gap:5px}
+    .frow .fb{justify-self:start;order:-1}
+  }
+
+  /* ---------- Differentiator ---------- */
+  .diff{border:1px solid var(--ink);border-radius:16px;padding:24px;margin-top:22px;background:#fff;position:relative;overflow:hidden}
+  .diff::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;background:var(--volt);opacity:.18;border-radius:50%;filter:blur(8px)}
+  .diff .eyebrow{color:var(--emp)}
+  .diff h3{font-size:21px;margin:8px 0 10px;position:relative}
+  .diff p{font-size:13px;color:#34373e;position:relative}
+  .level{display:flex;align-items:center;gap:4px;margin-top:18px;flex-wrap:wrap}
+  .lvl{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:78px}
+  .lvl .bar{width:100%;height:6px;border-radius:3px;background:var(--line)}
+  .lvl.on .bar{background:var(--emp)}
+  .lvl .lt{font-size:10px;color:var(--muted);text-align:center;line-height:1.3}
+  .lvl .ln{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--ink)}
+
+  /* ---------- Open questions ---------- */
+  .oq{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+  @media(max-width:640px){.oq{grid-template-columns:1fr}}
+  .oqi{border:1px dashed #cfceC6;border-radius:11px;padding:14px 15px;background:#fdfdfb}
+  .oqi h4{font-size:13.5px;margin-bottom:5px}
+  .oqi p{font-size:12px;color:var(--muted);line-height:1.6}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 60px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--muted);letter-spacing:.04em}
+
+  ::selection{background:var(--volt);color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="row">
+    <div class="brand">
+      <span class="mark"><span></span></span>
+      Rally <small>working title</small>
+    </div>
+    <div class="meta">Corporate engagement app · v0 spec</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="court" aria-hidden="true">
+    <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="#dcdbd2" stroke-width="1.5">
+        <rect x="120" y="60" width="960" height="400"/>
+        <line x1="600" y1="60" x2="600" y2="460"/>
+        <line x1="120" y1="160" x2="1080" y2="160"/>
+        <line x1="120" y1="360" x2="1080" y2="360"/>
+        <line x1="300" y1="60" x2="300" y2="460"/>
+        <line x1="900" y1="60" x2="900" y2="460"/>
+        <circle cx="600" cy="260" r="64" stroke="#e3e2d8"/>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="eyebrow">User journeys + feature list</div>
+    <h1>An app that gets a company to <span class="hl">actually play together.</span></h1>
+    <p class="lede">Rally helps employees meet, move, and compete — booking a badminton game, joining a company-wide stepathon, starting a photography club, or just doing a 5-minute breathing break between meetings. Two people run the system: the employee who shows up and the HR team that sets the stage. This doc maps both journeys end to end and lists every feature behind them.</p>
+
+    <div class="pills">
+      <span class="pill"><b>Events</b> &nbsp;play a game, here &amp; now</span>
+      <span class="pill"><b>Challenges</b> &nbsp;templated, points-based</span>
+      <span class="pill"><b>Clubs</b> &nbsp;company + interest groups</span>
+      <span class="pill"><b>Feed &amp; leaderboard</b> &nbsp;who's active</span>
+      <span class="pill"><b>Micro-games</b> &nbsp;wordle, coffee roulette, breathe</span>
+    </div>
+
+    <div class="twocards">
+      <div class="ucard emp">
+        <span class="tag"><span class="dot"></span>Employee</span>
+        <h3>Shows up &amp; hosts</h3>
+        <p>Joins events and challenges, hosts their own (private-only at first), connects with people, builds clubs, climbs the leaderboard, and levels up to unlock more hosting power.</p>
+      </div>
+      <div class="ucard hr">
+        <span class="tag"><span class="dot"></span>HR / Admin</span>
+        <h3>Sets the stage</h3>
+        <p>Launches public, company-wide challenges and flagship IPs (a cricket league, a GOT-style tournament) from templates, features the main challenge, and watches engagement company-wide.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE CHIP NAV -->
+<div class="chipnav">
+  <div class="scroll">
+    <a href="#concept">Concept</a>
+    <a href="#rules">Rules</a>
+    <a href="#emp-journey">Employee journey</a>
+    <a href="#hr-journey">HR journey</a>
+    <a href="#home">Home page</a>
+    <a href="#features">Features</a>
+    <a href="#diff">Differentiator</a>
+    <a href="#open">Open questions</a>
+  </div>
+</div>
+
+<div class="shell">
+  <!-- SIDEBAR NAV -->
+  <nav class="index" aria-label="Section index">
+    <ol>
+      <li><a href="#concept"><span class="n">01</span> The concept</a></li>
+      <li><a href="#rules"><span class="n">02</span> Model &amp; rules</a></li>
+      <li><a href="#emp-journey"><span class="n">03</span> Employee journey</a></li>
+      <li><a href="#hr-journey"><span class="n">04</span> HR journey</a></li>
+      <li><a href="#home"><span class="n">05</span> Home page anatomy</a></li>
+      <li><a href="#features"><span class="n">06</span> Feature list</a></li>
+      <li><a href="#diff"><span class="n">07</span> The differentiator</a></li>
+      <li><a href="#open"><span class="n">08</span> Open questions</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <!-- 01 CONCEPT -->
+    <section id="concept" class="reveal">
+      <div class="sechead"><span class="sn">01</span><h2>The concept</h2></div>
+      <p class="sub">A workplace social layer built around real activity. Where most corporate wellness tools are dashboards, Rally is a place to <em>do things with colleagues</em> — and the doing is what generates the social graph, the feed, and the leaderboard.</p>
+      <p style="margin-top:18px;color:#34373e;font-size:13.5px">Everything in the app is one of three things, and all three create a group when they're made:</p>
+      <div class="rules" style="margin-top:14px">
+        <div class="rule">
+          <span class="k">Event</span>
+          <h4>A single game, here &amp; now</h4>
+          <p>Lightweight: a name, a place, and how many people are needed. "Badminton, Court 2, need 3." Public or private. No template required.</p>
+        </div>
+        <div class="rule">
+          <span class="k">Challenge</span>
+          <h4>A goal over time, from a template</h4>
+          <p>Structured and points-based: stepathon, plank challenge, weight-loss challenge. Always built from a template so scoring and rules are consistent.</p>
+        </div>
+        <div class="rule">
+          <span class="k">Club / Group</span>
+          <h4>An ongoing community</h4>
+          <p>Two kinds: the company-wide group everyone joins by default, and interest groups people make (reading, badminton, photography). Hosting anything spins one up automatically.</p>
+        </div>
+        <div class="rule" style="border-color:#d2d8fa;background:var(--hr-soft)">
+          <span class="k" style="color:var(--hr)">Company IP</span>
+          <h4>HR-only flagship events</h4>
+          <p>Big multi-game programs like a cricket league or a GOT-style tournament. Company-specific, template-driven, and the kind of thing that can be packaged and sold to other orgs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 RULES -->
+    <section id="rules" class="reveal">
+      <div class="sechead"><span class="sn">02</span><h2>Model &amp; rules</h2></div>
+      <p class="sub">The constraints that keep the system fair and keep hosting meaningful. These are the rules the rest of the product hangs off.</p>
+      <div class="rules">
+        <div class="rule">
+          <span class="k">Public vs private</span>
+          <h4>Who can make what</h4>
+          <p>Individuals can host events publicly or privately, but their <b>challenges are private-only</b>. Only HR can run public, company-wide challenges.</p>
+        </div>
+        <div class="rule">
+          <span class="k">Hosting limits</span>
+          <h4>One challenge per person</h4>
+          <p>An employee starts with one active private challenge. Hosting more games and challenges unlocks as their level rises.</p>
+        </div>
+        <div class="rule">
+          <span class="k">Auto-grouping</span>
+          <h4>Make it → group it</h4>
+          <p>Creating any event or challenge automatically creates a group around it, so participants have a home to coordinate in.</p>
+        </div>
+        <div class="rule">
+          <span class="k">The feed</span>
+          <h4>Only public shows up</h4>
+          <p>The company feed surfaces public activity only — "4 people played badminton," "Aanya is now #1." Private events and challenges stay invisible.</p>
+        </div>
+        <div class="rule">
+          <span class="k">Leaderboard math</span>
+          <h4>Active = attended + earned</h4>
+          <p>A person's activity score combines events attended and points earned across all <b>public</b> challenges. Private challenge points never touch the public board.</p>
+        </div>
+        <div class="rule">
+          <span class="k">Templates</span>
+          <h4>Challenges are structured</h4>
+          <p>Events are freeform (name + place + headcount). Challenges always come from a template that defines rules, duration, and scoring.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 EMPLOYEE JOURNEY -->
+    <section id="emp-journey" class="reveal">
+      <div class="sechead"><span class="sn">03</span><h2>Employee journey</h2></div>
+      <p class="sub">From first login to power host. Each stage shows what the person does and what the system does in response.</p>
+
+      <div class="rail emp">
+
+        <div class="stage">
+          <div class="node">1</div>
+          <h3>Onboard</h3>
+          <div class="who">Sign in · build identity</div>
+          <div class="pair">
+            <div class="pcol">
+              <div class="lab">User does</div>
+              <ul>
+                <li>Logs in with work email</li>
+                <li>Adds name and company name</li>
+                <li>Picks interests (sports, reading, photography…)</li>
+              </ul>
+            </div>
+            <div class="pcol">
+              <div class="lab">System does</div>
+              <ul>
+                <li>Verifies the email, joins them to the default company group</li>
+                <li>Adds them to interest-based groups</li>
+                <li>Suggests people and groups matching those interests</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="node">2</div>
+          <h3>Land on home</h3>
+          <div class="who">First impression · orient</div>
+          <div class="pair">
+            <div class="pcol">
+              <div class="lab">User sees</div>
+              <ul>
+                <li>The main challenge — HR-hosted, company-wide — up top</li>
+                <li>Challenges and events they've already joined</li>
+                <li>Suggestions tuned to their interests</li>
+              </ul>
+            </div>
+            <div class="pcol">
+              <div class="lab">System does</div>
+              <ul>
+                <li>Pins the featured HR challenge for everyone</li>
+                <li>Pulls their commitments into one view</li>
+                <li>Surfaces nearby/relevant events and people</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="node">3</div>
+          <h3>Discover &amp; join</h3>
+          <div class="who">Find something to do</div>
+          <div class="pair">
+            <div class="pcol">
+              <div class="lab">User does</div>
+              <ul>
+                <li>Browses events, challenges, clubs and the feed</li>
+                <li>Joins a public game or the company challenge</li>
+                <li>RSVPs and gets reminders</li>
+              </ul>
+            </div>
+            <div class="pcol">
+              <div class="lab">System does</div>
+              <ul>
+                <li>Adds them to the event/challenge group</li>
+                <li>Starts tracking attendance and points</li>
+                <li>Posts to the feed if the activity is public</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="node">4</div>
+          <h3>Host</h3>
+          <div class="who">Go from joiner to organiser</div>
+          <div class="pair">
+            <div class="pcol">
+              <div class="lab">User does</div>
+              <ul>
+                <li>Hosts an event: name, place, headcount, public or private</li>
+                <li>Hosts one private challenge from a template</li>
+                <li>Invites colleagues and connections</li>
+              </ul>
+            </div>
+            <div class="pcol">
+              <div class="lab">System does</div>
+              <ul>
+                <li>Auto-creates a group for the event/challenge</li>
+                <li>Enforces the one-private-challenge limit by level</li>
+                <li>Lists public events in discovery and the feed</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="node">5</div>
+          <h3>Connect &amp; build</h3>
+          <div class="who">Grow the social graph</div>
+          <div class="pair">
+            <div class="pcol">
+              <div class="lab">User does</div>
+              <ul>
+                <li>Connects with someone and views their profile</li>
+                <li>Creates events directly with a connection</li>
+                <li>Starts or joins an interest club</li>
+              </ul>
+            </div>
+            <div class="pcol">
+              <div class="lab">System does</div>
+              <ul>
+                <li>Unlocks profile + co-create once connected</li>
+                <li>Spins up a club group on creation</li>
+                <li>Recommends people they've played with</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="node">6</div>
+          <h3>Engage daily</h3>
+          <div class="who">Low-effort touchpoints</div>
+          <div class="pair">
+            <div class="pcol">
+              <div class="lab">User does</div>
+              <ul>
+                <li>Plays the daily wordle/crossword</li>
+                <li>Opts into coffee roulette to meet a stranger</li>
+                <li>Does a breathe-box break</li>
+              </ul>
+            </div>
+            <div class="pcol">
+              <div class="lab">System does</div>
+              <ul>
+                <li>Resets daily games, tracks streaks</li>
+                <li>Matches two opted-in people for coffee</li>
+                <li>Keeps a light habit loop running between events</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="node">7</div>
+          <h3>Progress</h3>
+          <div class="who">Climb &amp; unlock</div>
+          <div class="pair">
+            <div class="pcol">
+              <div class="lab">User does</div>
+              <ul>
+                <li>Earns points from public challenges and attendance</li>
+                <li>Rises on the company leaderboard</li>
+                <li>Levels up</li>
+              </ul>
+            </div>
+            <div class="pcol">
+              <div class="lab">System does</div>
+              <ul>
+                <li>Recomputes the leaderboard, posts rank changes to feed</li>
+                <li>Unlocks more hosting slots as level rises</li>
+                <li>Surfaces new privileges and badges</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 04 HR JOURNEY -->
+    <section id="hr-journey" class="reveal">
+      <div class="sechead"><span class="sn">04</span><h2>HR / Admin journey</h2></div>
+      <p class="sub">HR isn't a super-user of the employee app — it's a different role with company-wide reach. They run the programs everyone rallies around.</p>
+
+      <div class="rail hr">
+
+        <div class="stage">
+          <div class="node">1</div>
+          <h3>Set up the workspace</h3>
+          <div class="who">Admin onboarding</div>
+          <div class="pair">
+            <div class="pcol">
+              <div class="lab">HR does</div>
+              <ul>
+                <li>Configures the company space and branding</li>
+                <li>Confirms the default company group</li>
+                <li>Sets interest categories employees can pick from</li>
+              </ul>
+            </div>
+            <div class="pcol">
+              <div class="lab">System does</div>
+              <ul>
+                <li>Provisions the company-wide group and feed</li>
+                <li>Opens the admin dashboard</li>
+                <li>Makes the template library available</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="node">2</div>
+          <h3>Launch a company challenge</h3>
+          <div class="who">Public, company-wide</div>
+          <div class="pair">
+            <div class="pcol">
+              <div class="lab">HR does</div>
+              <ul>
+                <li>Picks a template — stepathon, plank challenge, etc.</li>
+                <li>Sets dates, rules, prizes</li>
+                <li>Publishes it company-wide</li>
+              </ul>
+            </div>
+            <div class="pcol">
+              <div class="lab">System does</div>
+              <ul>
+                <li>Makes it joinable by every employee</li>
+                <li>Feeds its points into the public leaderboard</li>
+                <li>Creates its coordination group</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="node">3</div>
+          <h3>Feature the main challenge</h3>
+          <div class="who">Top of everyone's home</div>
+          <div class="pair">
+            <div class="pcol">
+              <div class="lab">HR does</div>
+              <ul>
+                <li>Chooses which challenge is the headline</li>
+                <li>Adds copy / banner for the home hero</li>
+              </ul>
+            </div>
+            <div class="pcol">
+              <div class="lab">System does</div>
+              <ul>
+                <li>Pins it to the top of every employee's home</li>
+                <li>Drives sign-ups from the most-seen slot</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="node">4</div>
+          <h3>Run a Company IP</h3>
+          <div class="who">Flagship multi-game programs</div>
+          <div class="pair">
+            <div class="pcol">
+              <div class="lab">HR does</div>
+              <ul>
+                <li>Launches a league / tournament IP (cricket, GOT-style)</li>
+                <li>Sets teams, fixtures, brackets</li>
+                <li>Runs it across weeks as a marquee event</li>
+              </ul>
+            </div>
+            <div class="pcol">
+              <div class="lab">System does</div>
+              <ul>
+                <li>Manages bracket/fixture state and standings</li>
+                <li>Bundles many games under one program</li>
+                <li>Captures the IP as a reusable, sellable template</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="node">5</div>
+          <h3>Moderate the company space</h3>
+          <div class="who">Keep the feed healthy</div>
+          <div class="pair">
+            <div class="pcol">
+              <div class="lab">HR does</div>
+              <ul>
+                <li>Posts announcements to the company group</li>
+                <li>Reviews flagged content</li>
+                <li>Manages members and roles</li>
+              </ul>
+            </div>
+            <div class="pcol">
+              <div class="lab">System does</div>
+              <ul>
+                <li>Gives admin controls over the company feed</li>
+                <li>Routes reports and moderation actions</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="node">6</div>
+          <h3>Measure engagement</h3>
+          <div class="who">Prove it's working</div>
+          <div class="pair">
+            <div class="pcol">
+              <div class="lab">HR does</div>
+              <ul>
+                <li>Reviews participation, active users, retention</li>
+                <li>Compares challenge performance</li>
+                <li>Exports reports for leadership</li>
+              </ul>
+            </div>
+            <div class="pcol">
+              <div class="lab">System does</div>
+              <ul>
+                <li>Aggregates attendance, points, and leaderboard data</li>
+                <li>Shows trends by team, interest, and program</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 05 HOME ANATOMY -->
+    <section id="home" class="reveal">
+      <div class="sechead"><span class="sn">05</span><h2>Home page anatomy</h2></div>
+      <p class="sub">What an employee sees when they open the app. The three blocks you specified, plus a few candidates worth considering for the open slot.</p>
+      <div class="home">
+        <div class="hblock hero-b">
+          <div class="htag"><span>Headline</span><b>HR-hosted</b></div>
+          <h4>The main challenge</h4>
+          <p>Company-wide, featured by HR, pinned to the top for everyone. The single thing the whole company is doing right now.</p>
+          <span class="src">From your spec</span>
+        </div>
+        <div class="hblock">
+          <div class="htag"><span>Your stuff</span></div>
+          <h4>Joined challenges &amp; events</h4>
+          <p>Everything the person has committed to, with next dates and quick actions.</p>
+          <span class="src">From your spec</span>
+        </div>
+        <div class="hblock">
+          <div class="htag"><span>For you</span></div>
+          <h4>Suggestions</h4>
+          <p>Events, challenges, people and clubs matched to their interests.</p>
+          <span class="src">From your spec</span>
+        </div>
+        <div class="hblock">
+          <div class="htag"><span>Candidate</span></div>
+          <h4>Feed preview</h4>
+          <p>A glance at recent public activity — who played what, who moved up the board.</p>
+          <span class="src add">Suggested</span>
+        </div>
+        <div class="hblock">
+          <div class="htag"><span>Candidate</span></div>
+          <h4>Leaderboard snippet</h4>
+          <p>Top few + the person's own rank, as a nudge to stay active.</p>
+          <span class="src add">Suggested</span>
+        </div>
+        <div class="hblock">
+          <div class="htag"><span>Candidate</span></div>
+          <h4>Daily micro-game</h4>
+          <p>Today's wordle/crossword and a coffee-roulette or breathe-box prompt.</p>
+          <span class="src add">Suggested</span>
+        </div>
+        <div class="hblock">
+          <div class="htag"><span>Candidate</span></div>
+          <h4>Quick host</h4>
+          <p>One tap to spin up a game — surfaces hosting before they go looking.</p>
+          <span class="src add">Suggested</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 FEATURES -->
+    <section id="features" class="reveal">
+      <div class="sechead"><span class="sn">06</span><h2>Feature list</h2></div>
+      <p class="sub">Grouped by area. The badge shows who the feature is for.</p>
+      <div class="legend">
+        <span><span class="badge b-emp">Employee</span> individual user</span>
+        <span><span class="badge b-hr">HR</span> admin only</span>
+        <span><span class="badge b-both">Both</span> shared</span>
+      </div>
+
+      <!-- Onboarding -->
+      <div class="fgroup">
+        <div class="gh"><span class="gn">A</span><h3>Onboarding &amp; identity</h3></div>
+        <div class="flist">
+          <div class="frow"><div class="fn">Email login</div><div class="fd">Sign in with work email; ready for company SSO.</div><div class="fb"><span class="badge b-both">Both</span></div></div>
+          <div class="frow"><div class="fn">Profile setup</div><div class="fd">Name, company, photo, and a public activity profile.</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+          <div class="frow"><div class="fn">Interest selection</div><div class="fd">Pick interests that drive grouping and suggestions.</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+          <div class="frow"><div class="fn">Auto-grouping</div><div class="fd">Joined to the company group + interest groups on signup.</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+          <div class="frow"><div class="fn">People &amp; group suggestions</div><div class="fd">Recommended colleagues and clubs based on interests.</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+        </div>
+      </div>
+
+      <!-- Events -->
+      <div class="fgroup">
+        <div class="gh"><span class="gn">B</span><h3>Events</h3></div>
+        <div class="flist">
+          <div class="frow"><div class="fn">Host an event</div><div class="fd">Name, place, headcount needed — that's it. Quick to create.</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+          <div class="frow"><div class="fn">Public or private</div><div class="fd">Public events appear in discovery and the feed; private stay hidden.</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+          <div class="frow"><div class="fn">Location</div><div class="fd">Where it's happening — court, ground, room, café.</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+          <div class="frow"><div class="fn">Join &amp; RSVP</div><div class="fd">Join with one tap; capacity tracked against headcount.</div><div class="fb"><span class="badge b-both">Both</span></div></div>
+          <div class="frow"><div class="fn">Co-create with a connection</div><div class="fd">Spin up an event directly with someone you're connected to.</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+          <div class="frow"><div class="fn">Auto-group on host</div><div class="fd">Every event gets its own coordination group.</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+        </div>
+      </div>
+
+      <!-- Challenges -->
+      <div class="fgroup">
+        <div class="gh"><span class="gn">C</span><h3>Challenges</h3></div>
+        <div class="flist">
+          <div class="frow"><div class="fn">Template library</div><div class="fd">Stepathon, plank, weight-loss and more — structured rules + scoring.</div><div class="fb"><span class="badge b-both">Both</span></div></div>
+          <div class="frow"><div class="fn">Private challenges</div><div class="fd">Individuals host private challenges only, limited to one at a time.</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+          <div class="frow"><div class="fn">Company-wide challenges</div><div class="fd">Public, org-wide challenges only HR can launch.</div><div class="fb"><span class="badge b-hr">HR</span></div></div>
+          <div class="frow"><div class="fn">Featured / main challenge</div><div class="fd">HR pins one challenge to every employee's home.</div><div class="fb"><span class="badge b-hr">HR</span></div></div>
+          <div class="frow"><div class="fn">Points &amp; scoring</div><div class="fd">Public-challenge points feed the leaderboard; private points stay private.</div><div class="fb"><span class="badge b-both">Both</span></div></div>
+          <div class="frow"><div class="fn">Level-gated hosting</div><div class="fd">More challenge/event slots unlock as level rises.</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+        </div>
+      </div>
+
+      <!-- Clubs -->
+      <div class="fgroup">
+        <div class="gh"><span class="gn">D</span><h3>Clubs, groups &amp; communities</h3></div>
+        <div class="flist">
+          <div class="frow"><div class="fn">Company group</div><div class="fd">The default group everyone joins — home of the feed.</div><div class="fb"><span class="badge b-both">Both</span></div></div>
+          <div class="frow"><div class="fn">Interest groups</div><div class="fd">User-made clubs: reading, badminton, photography, anything.</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+          <div class="frow"><div class="fn">Auto-created groups</div><div class="fd">Any event or challenge generates its own group on creation.</div><div class="fb"><span class="badge b-both">Both</span></div></div>
+          <div class="frow"><div class="fn">Group chat &amp; coordination</div><div class="fd">Members plan, post, and stay in sync inside the group.</div><div class="fb"><span class="badge b-both">Both</span></div></div>
+        </div>
+      </div>
+
+      <!-- Social -->
+      <div class="fgroup">
+        <div class="gh"><span class="gn">E</span><h3>Social, feed &amp; leaderboard</h3></div>
+        <div class="flist">
+          <div class="frow"><div class="fn">Connections</div><div class="fd">Connect with colleagues to see profiles and co-create.</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+          <div class="frow"><div class="fn">Profiles</div><div class="fd">Activity, interests, clubs, level and badges in one place.</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+          <div class="frow"><div class="fn">Company feed</div><div class="fd">Public activity stream — games played, rank changes, milestones.</div><div class="fb"><span class="badge b-both">Both</span></div></div>
+          <div class="frow"><div class="fn">Leaderboard</div><div class="fd">Activity score = events attended + public-challenge points.</div><div class="fb"><span class="badge b-both">Both</span></div></div>
+          <div class="frow"><div class="fn">Rank notifications</div><div class="fd">"You're now #1" moments posted to the feed.</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+        </div>
+      </div>
+
+      <!-- Micro-engagement -->
+      <div class="fgroup">
+        <div class="gh"><span class="gn">F</span><h3>Digital games &amp; micro-engagement</h3></div>
+        <div class="flist">
+          <div class="frow"><div class="fn">Daily word / crossword</div><div class="fd">A wordle-style daily with streaks. Placement TBD (see open questions).</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+          <div class="frow"><div class="fn">Coffee roulette</div><div class="fd">Opt in, get matched with a stranger for a coffee chat.</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+          <div class="frow"><div class="fn">Breathe box</div><div class="fd">A short guided breathing break between meetings.</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+          <div class="frow"><div class="fn">Streaks &amp; light rewards</div><div class="fd">Keep the daily habit loop alive between bigger activities.</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+        </div>
+      </div>
+
+      <!-- Gamification -->
+      <div class="fgroup">
+        <div class="gh"><span class="gn">G</span><h3>Gamification &amp; progression</h3></div>
+        <div class="flist">
+          <div class="frow"><div class="fn">Levels</div><div class="fd">Rising levels unlock more hosting power for games and challenges.</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+          <div class="frow"><div class="fn">Points</div><div class="fd">Earned through attendance and public challenges.</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+          <div class="frow"><div class="fn">Badges &amp; milestones</div><div class="fd">Recognition for streaks, hosting, and rank.</div><div class="fb"><span class="badge b-emp">Employee</span></div></div>
+        </div>
+      </div>
+
+      <!-- HR / Admin -->
+      <div class="fgroup">
+        <div class="gh"><span class="gn">H</span><h3>HR / Admin &amp; monetization</h3></div>
+        <div class="flist">
+          <div class="frow"><div class="fn">Admin dashboard</div><div class="fd">Engagement analytics by team, interest, and program.</div><div class="fb"><span class="badge b-hr">HR</span></div></div>
+          <div class="frow"><div class="fn">Company IPs</div><div class="fd">Flagship leagues/tournaments (cricket, GOT-style) bundling many games.</div><div class="fb"><span class="badge b-hr">HR</span></div></div>
+          <div class="frow"><div class="fn">Sellable templates</div><div class="fd">Package challenge and IP templates to sell to other companies.</div><div class="fb"><span class="badge b-hr">HR</span></div></div>
+          <div class="frow"><div class="fn">Moderation &amp; roles</div><div class="fd">Manage the company feed, members, and permissions.</div><div class="fb"><span class="badge b-hr">HR</span></div></div>
+          <div class="frow"><div class="fn">Reporting / export</div><div class="fd">Pull engagement reports for leadership.</div><div class="fb"><span class="badge b-hr">HR</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 DIFFERENTIATOR -->
+    <section id="diff" class="reveal">
+      <div class="sechead"><span class="sn">07</span><h2>The differentiator</h2></div>
+      <p class="sub">Booking a game is table stakes — Playo and District already do it. The thing that makes Rally <em>corporate</em> and sticky is the trust layer underneath play.</p>
+      <div class="diff">
+        <div class="eyebrow">Peer skill-rating &amp; trust</div>
+        <h3>Levels you earn, not levels you claim</h3>
+        <p>Levels aren't just a hosting gate — they double as a reputation signal. As people show up and play, peers rate skill and reliability, so when you're looking for a 4th for badminton you can pick someone at your level who actually turns up. That trust layer is what justifies progressively unlocking hosting power, and it's the moat against a generic "book-a-court" clone.</p>
+        <div class="level" role="img" aria-label="Level progression: each level unlocks more hosting">
+          <div class="lvl on"><span class="ln">Lv 1</span><div class="bar"></div><span class="lt">1 private challenge</span></div>
+          <div class="lvl on"><span class="ln">Lv 2</span><div class="bar"></div><span class="lt">+ more events</span></div>
+          <div class="lvl on"><span class="ln">Lv 3</span><div class="bar"></div><span class="lt">+ more challenges</span></div>
+          <div class="lvl"><span class="ln">Lv 4+</span><div class="bar"></div><span class="lt">club &amp; host perks</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 OPEN QUESTIONS -->
+    <section id="open" class="reveal">
+      <div class="sechead"><span class="sn">08</span><h2>Open questions</h2></div>
+      <p class="sub">Things flagged as undecided, worth resolving before build.</p>
+      <div class="oq">
+        <div class="oqi">
+          <h4>Where do digital games live?</h4>
+          <p>Wordle/crossword, coffee roulette, breathe box — a home-page widget, a dedicated "Play" tab, or both? Decide whether they earn leaderboard points or stay purely casual.</p>
+        </div>
+        <div class="oqi">
+          <h4>What exactly defines a "level"?</h4>
+          <p>Pin down the inputs (attendance, points, peer ratings) and what each level unlocks, so progression feels earned and fair.</p>
+        </div>
+        <div class="oqi">
+          <h4>Private vs public boundaries</h4>
+          <p>Confirm edge cases: can a private event ever become public? Do connections see private activity? Keep the feed rules airtight.</p>
+        </div>
+        <div class="oqi">
+          <h4>Backend stack</h4>
+          <p>Validate UI/UX with the frontend-only mock first, then choose the stack once the core loops (host → join → score → feed) are proven.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Rally · working title · v0 product spec</span>
+    <span>User journeys + feature list</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll-spy for both navs
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav.index a, .chipnav a'));
+    var map = {};
+    links.forEach(function(a){
+      var id = a.getAttribute('href').slice(1);
+      (map[id] = map[id] || []).push(a);
+    });
+    var sections = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){a.classList.remove('active')});
+          (map[e.target.id]||[]).forEach(function(a){a.classList.add('active')});
+        }
+      });
+    },{rootMargin:'-40% 0px -55% 0px',threshold:0});
+    sections.forEach(function(s){spy.observe(s)});
+
+    // Reveal on scroll (respect reduced motion)
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reduce && 'IntersectionObserver' in window){
+      var rev = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){e.target.classList.add('in');rev.unobserve(e.target);}
+        });
+      },{rootMargin:'0px 0px -8% 0px',threshold:.05});
+      document.querySelectorAll('.reveal').forEach(function(el){rev.observe(el)});
+    } else {
+      document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+    }
+  })();
+</script>
+</body>
+</html>

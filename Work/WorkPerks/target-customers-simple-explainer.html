@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who Should We Sell To First?</title>
+<style>
+  :root{
+    --paper:#F6F4EF;
+    --ink:#1C2B33;
+    --navy:#16324F;
+    --navy-soft:#284A6E;
+    --amber:#C8862B;
+    --amber-soft:#F0DCB8;
+    --line:#D9D2C2;
+    --good:#3E7A52;
+    --good-bg:#E4EFE6;
+    --med:#B67B22;
+    --med-bg:#F5E9D4;
+    --low:#A34B3F;
+    --low-bg:#F3E2DE;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family: "Iowan Old Style","Palatino Linotype",Georgia,serif;
+    line-height:1.6;
+    padding:0 0 6rem;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 1.5rem;}
+
+  header.hero{
+    background:var(--navy);
+    color:var(--paper);
+    padding:4rem 1.5rem 3rem;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute;
+    right:-60px; top:-60px;
+    width:220px; height:220px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, var(--amber-soft), transparent 70%);
+    opacity:.25;
+  }
+  .eyebrow{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:.72rem;
+    color:var(--amber-soft);
+    margin:0 0 .9rem;
+  }
+  h1{
+    font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+    font-weight:600;
+    font-size:2.3rem;
+    line-height:1.15;
+    margin:0 0 1rem;
+    max-width:14ch;
+  }
+  .hero-sub{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:1.02rem;
+    color:#CBD8E2;
+    max-width:46ch;
+    margin:0;
+  }
+
+  main{max-width:760px;margin:0 auto;padding:0 1.5rem;}
+
+  .oneliner{
+    background:var(--amber-soft);
+    border:1px solid var(--amber);
+    border-radius:4px;
+    padding:1.4rem 1.6rem;
+    margin:2.5rem 0 3rem;
+    font-size:1.08rem;
+  }
+  .oneliner b{color:var(--navy);}
+
+  h2{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-weight:700;
+    font-size:.82rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--navy-soft);
+    border-bottom:1px solid var(--line);
+    padding-bottom:.6rem;
+    margin:3.4rem 0 1.4rem;
+  }
+  h2 span.num{
+    display:inline-block;
+    color:var(--amber);
+    margin-right:.5rem;
+  }
+
+  .defs{
+    display:grid;
+    gap:.9rem;
+    margin-bottom:1rem;
+  }
+  .def{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:.9rem 1.1rem;
+  }
+  .def dt{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-weight:700;
+    color:var(--navy);
+    font-size:.95rem;
+    margin-bottom:.25rem;
+  }
+  .def dd{margin:0; font-size:.96rem;}
+
+  p{margin:0 0 1.1rem;}
+
+  .callout{
+    border-left:4px solid var(--navy);
+    background:#fff;
+    padding:1rem 1.3rem;
+    margin:1.4rem 0;
+    border-radius:0 6px 6px 0;
+  }
+  .callout.warn{border-left-color:var(--low);}
+  .callout.good{border-left-color:var(--good);}
+  .callout p:last-child{margin-bottom:0;}
+  .callout .label{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    font-size:.7rem;
+    font-weight:700;
+    color:var(--navy-soft);
+    display:block;
+    margin-bottom:.4rem;
+  }
+  .callout.warn .label{color:var(--low);}
+  .callout.good .label{color:var(--good);}
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:6px;
+    overflow:hidden;
+    margin:1.2rem 0 1.8rem;
+    font-size:.94rem;
+  }
+  th,td{
+    text-align:left;
+    padding:.75rem .9rem;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  th{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--navy-soft);
+    background:#EFEAE0;
+  }
+  tr:last-child td{border-bottom:none;}
+  .tag{
+    display:inline-block;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:.72rem;
+    font-weight:700;
+    padding:.2rem .55rem;
+    border-radius:20px;
+    white-space:nowrap;
+  }
+  .tag.good{background:var(--good-bg); color:var(--good);}
+  .tag.med{background:var(--med-bg); color:var(--med);}
+  .tag.low{background:var(--low-bg); color:var(--low);}
+
+  ol.steps{
+    list-style:none;
+    counter-reset:step;
+    padding:0;
+    margin:1.2rem 0 2rem;
+  }
+  ol.steps li{
+    counter-increment:step;
+    position:relative;
+    padding:.9rem 1rem .9rem 3.2rem;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:6px;
+    margin-bottom:.7rem;
+  }
+  ol.steps li::before{
+    content: counter(step);
+    position:absolute;
+    left:.9rem; top:50%;
+    transform:translateY(-50%);
+    width:1.7rem; height:1.7rem;
+    border-radius:50%;
+    background:var(--navy);
+    color:var(--amber-soft);
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-weight:700;
+    font-size:.85rem;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  footer{
+    text-align:center;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:.78rem;
+    color:#8A8271;
+    margin-top:4rem;
+    padding-top:1.5rem;
+    border-top:1px solid var(--line);
+  }
+
+  @media (max-width:600px){
+    h1{font-size:1.7rem;}
+    header.hero{padding:3rem 1.2rem 2.2rem;}
+    table, thead, tbody, th, td, tr { display:block; }
+    thead{display:none;}
+    tr{border-bottom:2px solid var(--line); padding:.6rem 0;}
+    td{border-bottom:none; padding:.35rem .9rem;}
+    td::before{
+      content: attr(data-label);
+      display:block;
+      font-family:"Helvetica Neue",Arial,sans-serif;
+      font-size:.68rem;
+      text-transform:uppercase;
+      letter-spacing:.05em;
+      color:var(--navy-soft);
+      margin-bottom:.15rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Employee Life Platform &middot; Target Customers</p>
+    <h1>Who Should We Sell To First?</h1>
+    <p class="hero-sub">The same research, in plain English — no product-manager jargon, promise.</p>
+  </div>
+</header>
+
+<main>
+
+  <div class="oneliner">
+    <b>The one-sentence version:</b> we're building an employee benefits app for companies, and before we sell it to anyone, we need to know exactly who to knock on the door of first. That's what this is.
+  </div>
+
+  <h2><span class="num">&sect;</span>A few quick definitions</h2>
+  <div class="defs">
+    <div class="def">
+      <dt>GCC (Global Capability Centre)</dt>
+      <dd>When a big foreign company sets up its own office in India to do work for itself — not outsourced to a vendor, just their own branch. JPMorgan's India office is a GCC. So is a smaller American company's India tech team.</dd>
+    </div>
+    <div class="def">
+      <dt>"The segment" / "the target band"</dt>
+      <dd>The specific size of company we're going after first: <b>1,000&ndash;10,000 employees</b>, in <b>four cities</b> — Bengaluru, Mumbai, Delhi-NCR, Hyderabad. Not smaller (too little budget), not bigger (too slow to sell to right now).</dd>
+    </div>
+    <div class="def">
+      <dt>"Tier"</dt>
+      <dd>A way of grouping potential customers by how easy they'll be to reach. Tier 0 = inside our own Bajaj family. Tier 1 = outside companies we don't know yet.</dd>
+    </div>
+    <div class="def">
+      <dt>"Buyer"</dt>
+      <dd>The actual person who says yes/no. Sometimes one HR person. Sometimes a whole committee — HR, Finance, Legal, IT Security.</dd>
+    </div>
+    <div class="def">
+      <dt>TPA (Third-Party Administrator)</dt>
+      <dd>A company that handles insurance paperwork on an insurer's behalf. Bajaj Finserv Health bought one (Vidal Health) and inherited its list of ~400 corporate clients.</dd>
+    </div>
+  </div>
+
+  <h2><span class="num">1</span>Selling inside our own family first</h2>
+  <p>Bajaj isn't one company — it's a group of companies, each with its own employees. Our easiest, fastest first customers might be right inside the family.</p>
+
+  <table>
+    <thead><tr><th>Bajaj Group company</th><th>Roughly how many employees</th><th>Good first customer?</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Company">Bajaj Finance</td><td data-label="Employees">~71,600</td><td data-label="Fit"><span class="tag low">Too huge to pilot at once</span></td></tr>
+      <tr><td data-label="Company">Bajaj Life Insurance</td><td data-label="Employees">~19,000&ndash;28,000</td><td data-label="Fit"><span class="tag low">Too big to try all at once</span></td></tr>
+      <tr><td data-label="Company"><b>Bajaj Allianz General Insurance</b></td><td data-label="Employees"><b>~8,500&ndash;9,900</b></td><td data-label="Fit"><span class="tag good">Good fit — solid reference story</span></td></tr>
+      <tr><td data-label="Company">Bajaj Auto</td><td data-label="Employees">~5,600&ndash;8,700</td><td data-label="Fit"><span class="tag med">Right size, wrong workforce (factory floor)</span></td></tr>
+      <tr><td data-label="Company">Bajaj Housing Finance</td><td data-label="Employees">~3,500&ndash;6,000</td><td data-label="Fit"><span class="tag med">Reasonable, younger workforce</span></td></tr>
+      <tr><td data-label="Company"><b>Bajaj Electricals</b></td><td data-label="Employees"><b>~1,958</b></td><td data-label="Fit"><span class="tag good">Best "try it fast" option</span></td></tr>
+      <tr><td data-label="Company">Bajaj Finserv (holding co.)</td><td data-label="Employees">~105</td><td data-label="Fit"><span class="tag low">Too small — it's the parent, not a customer</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <span class="label">Check this first</span>
+    <p>One source says a rival product (Vantage Circle) already lists <b>Bajaj Finance</b> as a customer. If true, that entity isn't a "friendly favour" — it's a competitive sales pitch, same as any outside company. Confirm before assuming any Bajaj Group company is an easy yes.</p>
+  </div>
+
+  <h2><span class="num">2</span>Companies we already have a foot in the door with</h2>
+  <p>Bajaj Finserv Health already sells health plans to roughly <b>400 companies</b> today (inherited when we bought Vidal Health). That's a warm list — they already trust us.</p>
+  <div class="callout">
+    <span class="label">The catch</span>
+    <p>The person we know there usually buys <i>health insurance</i>. The person who'd buy <i>this</i> product is often someone else in HR — the one who handles events, celebrations, engagement budgets. Same company, different door. Useful list, not a guaranteed shortcut.</p>
+  </div>
+
+  <h2><span class="num">3</span>Companies we don't know yet, but should</h2>
+  <p>Outside Bajaj: IT companies, India offices of foreign companies (GCCs), and banks/insurers, sized 1,000&ndash;10,000, based in our four target cities.</p>
+
+  <div class="callout warn">
+    <span class="label">The honest problem</span>
+    <p>India has 2,117 company-owned India offices, employing about 2.36 million people — an average of 1,115 employees per office, which sounds perfect. <b>But that average is misleading.</b> It's pulled up by a handful of giant offices (JPMorgan, HSBC — each 15,000 to 40,000+ people) that are far too big and slow to sell to first. Set those aside, and the real "medium" India offices average only 350&ndash;450 employees — a bit <i>smaller</i> than what we want. The perfect-sized company sits in a gap nobody publicly tracks cleanly. We'd need a paid database to build a real list.</p>
+  </div>
+
+  <div class="callout good">
+    <span class="label">A real lead</span>
+    <p><b>Hexaware.</b> We've actually worked with them before (the 42-day wellness challenge app). Not a cold lead — a warm relationship, and the right size to decide fast, without a long committee process. Talk to them before chasing unfamiliar companies.</p>
+  </div>
+
+  <p style="font-size:.92rem;color:#5b5748;">Other similar-sized IT companies worth researching further: Persistent Systems, Coforge, Zensar, Mastek, Birlasoft. Their exact India headcounts aren't confirmed yet — educated guesses, not verified numbers.</p>
+
+  <h2><span class="num">4</span>How big vs. small companies behave as buyers</h2>
+  <table>
+    <thead><tr><th>Company size</th><th>How they decide</th><th>Trade-off</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Size">~500 employees</td><td data-label="Decides">One HR person decides, boss signs off</td><td data-label="Trade-off"><span class="tag good">Fast to close</span> &nbsp;<span class="tag low">Fragile if they leave</span></td></tr>
+      <tr><td data-label="Size">~10,000 employees</td><td data-label="Decides">HR head, rewards specialist, finance, IT security, legal — a whole committee</td><td data-label="Trade-off"><span class="tag med">Slow (year+)</span> &nbsp;<span class="tag good">Sticky once in</span></td></tr>
+    </tbody>
+  </table>
+  <p>We probably want at least one of each in our first few customers, not all of one type.</p>
+
+  <h2><span class="num">5</span>Our recommended order of action</h2>
+  <ol class="steps">
+    <li><b>Double-check</b> whether Bajaj Finance already uses a competitor's product, before treating any Bajaj Group company as an easy sale.</li>
+    <li><b>Talk to Hexaware now</b> — a warm relationship, and a company that can decide fast.</li>
+    <li><b>Try Bajaj Electricals internally, in parallel</b> — small enough for a fast yes, a useful early live test.</li>
+    <li><b>Also work Bajaj Allianz General Insurance</b> — slower, but a stronger story once won.</li>
+    <li><b>Go through our existing ~400-company list</b> and check which ones actually fit our size, city and industry.</li>
+    <li><b>Get access to a proper database</b> (like Zinnov's) to build a clean, verified list of mid-sized India offices — right now we can describe the shape of this list, not hand over final confirmed names.</li>
+  </ol>
+
+  <h2><span class="num">6</span>How confident are we, honestly?</h2>
+  <table>
+    <thead><tr><th>Claim</th><th>Confidence</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Claim">Bajaj Group employee numbers</td><td data-label="Confidence"><span class="tag med">Medium</span> — sources disagree, treat as ballpark</td></tr>
+      <tr><td data-label="Claim">~400 existing BFH customers</td><td data-label="Confidence"><span class="tag med">Medium</span> — one press report, not our own records</td></tr>
+      <tr><td data-label="Claim">"2,117 GCCs, 2.36M employees" figures</td><td data-label="Confidence"><span class="tag good">High</span> — solid named industry report</td></tr>
+      <tr><td data-label="Claim">Named IT companies (Persistent, Coforge, etc.)</td><td data-label="Confidence"><span class="tag low">Low</span> — logical guesses, not verified</td></tr>
+      <tr><td data-label="Claim">Vantage Circle already has Bajaj Finance as a client</td><td data-label="Confidence"><span class="tag med">Medium</span> — mentioned once, not independently checked</td></tr>
+      <tr><td data-label="Claim">Hexaware as a strong, fast-moving lead</td><td data-label="Confidence"><span class="tag med">Medium-high</span> — real past relationship, current status unconfirmed</td></tr>
+    </tbody>
+  </table>
+
+  <footer>Employee Life Platform &middot; Target Customer Research &middot; Plain-language version</footer>
+</main>
+
+</body>
+</html>

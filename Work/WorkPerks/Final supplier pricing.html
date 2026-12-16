@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supplier-Side Pricing Model — Employee Life Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C231D; --ink-soft:#565F55; --mute:#82897C;
+    --paper:#E8E3D5; --card:#F5F2E7; --line:#DAD4C2; --line-soft:#E5DFCE;
+    --value:#3F6B57; --value-bg:#E1E7DB;
+    --flag:#8C6A2E; --flag-bg:#EFE7D3;
+    --gap:#95493A; --gap-bg:#EFDFD6;
+    --src:#3F5A78; --src-bg:#E1E5EA;
+    --gold:#4F6F5D; --gold-soft:#B7C4AE; --gold-bg:#E4E9DD;
+    --shadow:0 1px 2px rgba(28,25,10,.04), 0 14px 30px -18px rgba(28,25,10,.16);
+    --display:'Inter',sans-serif;
+    --body:'Inter',sans-serif;
+    --mono:'Space Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--body); color:var(--ink); background:var(--paper);
+    line-height:1.6; -webkit-font-smoothing:antialiased; font-size:16px;
+  }
+  .wrap{max-width:1000px; margin:0 auto; padding:0 28px}
+  .num{font-family:var(--mono); font-feature-settings:"tnum"; letter-spacing:-.02em}
+  .figure,.tbl,.ratewrap,.walk,.gaps,.field,.lane,.term:first-child{box-shadow:var(--shadow)}
+  .figure,.tbl,.ratewrap,.walk,.gaps{border-color:var(--line-soft)}
+
+  /* ---------- Header ---------- */
+  header{background:var(--ink); color:#fff; padding:72px 0 56px}
+  header .wrap{position:relative}
+  .eyebrow{display:flex; align-items:center; gap:14px; font-family:var(--mono); font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:#A7AF9C; margin-bottom:22px}
+  .eyebrow .dash{width:30px; height:1px; background:var(--gold-soft); flex-shrink:0}
+  h1{font-family:var(--display); font-weight:800; font-size:clamp(32px,5vw,50px); line-height:1.05; letter-spacing:-.02em; max-width:16ch}
+  h1 em,h1 .accent{font-style:normal; font-weight:800; color:var(--gold-soft)}
+  .thesis{font-family:var(--body); font-size:clamp(16px,2.2vw,19px); color:#C4C9BA; margin-top:22px; max-width:60ch; line-height:1.6}
+  .thesis b{color:#fff; font-weight:600}
+  .meta{margin-top:34px; display:flex; flex-wrap:wrap; gap:10px 26px; font-family:var(--mono); font-size:11.5px; color:#8A9080; padding-top:22px; border-top:1px solid #33392E}
+  .meta span b{color:#D4D8C8; font-weight:400}
+
+  /* ---------- Legend bar ---------- */
+  .legend{background:#161C15; border-top:1px solid #2C3327; padding:15px 0}
+  .legend .wrap{display:flex; flex-wrap:wrap; gap:8px 22px; align-items:center}
+  .legend-title{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:#6A7089; margin-right:4px}
+  .tag{display:inline-flex; align-items:center; gap:7px; font-size:12.5px; color:#B7BDD1}
+  .dot{width:8px; height:8px; border-radius:50%; flex-shrink:0}
+  .dot.src{background:#6E86C4} .dot.der{background:#8890A8}
+  .dot.asm{background:var(--gold)} .dot.gap{background:transparent; border:2px solid #C08A79}
+
+  /* ---------- Sections ---------- */
+  section{padding:60px 0; border-bottom:1px solid var(--line)}
+  .snum{display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; color:var(--gold); letter-spacing:.12em; text-transform:uppercase; padding-bottom:10px; border-bottom:1.5px solid var(--gold-soft); margin-bottom:4px}
+  h2{font-family:var(--display); font-weight:800; font-size:clamp(24px,3.4vw,33px); letter-spacing:-.02em; margin:10px 0 14px; line-height:1.14}
+  .lead{font-size:17px; color:var(--ink-soft); max-width:66ch; margin-bottom:8px}
+  .lead b{color:var(--ink); font-weight:600}
+  p{max-width:70ch; color:var(--ink-soft); margin-top:14px}
+  p b{color:var(--ink); font-weight:600}
+  .kicker{color:var(--value); font-weight:600}
+
+  /* provenance inline pill */
+  .pv{display:inline-flex; align-items:center; gap:5px; font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; padding:2px 7px; border-radius:100px; vertical-align:middle; white-space:nowrap}
+  .pv.src{background:var(--src-bg); color:var(--src)} .pv.der{background:#EDEEEA; color:var(--ink-soft)}
+  .pv.asm{background:var(--flag-bg); color:var(--flag)} .pv.gap{background:var(--gap-bg); color:var(--gap)}
+  .pv.live{background:var(--value-bg); color:var(--value)}
+
+  /* ---------- Money flow SVG frame ---------- */
+  .figure{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:30px 24px; margin-top:26px}
+  .figure svg{width:100%; height:auto; display:block}
+
+  /* ---------- Competitor table ---------- */
+  .tbl{width:100%; border-collapse:collapse; margin-top:24px; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; font-size:14.5px}
+  .tbl th{background:#F0F0EA; text-align:left; font-family:var(--display); font-weight:600; font-size:12.5px; letter-spacing:.02em; color:var(--ink); padding:13px 16px; border-bottom:1px solid var(--line)}
+  .tbl td{padding:13px 16px; border-bottom:1px solid var(--line-soft); color:var(--ink-soft); vertical-align:top}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl .co{font-family:var(--display); font-weight:600; color:var(--ink); white-space:nowrap}
+  .tbl .co small{display:block; font-family:var(--body); font-weight:400; font-size:12px; color:var(--mute); margin-top:2px}
+  .rowhi{background:var(--value-bg)!important}
+  .rowhi td{color:#0B5B4F}
+  .rowhi .co{color:var(--value)}
+  .badge-us{display:inline-block; font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; background:var(--gold); color:#fff; padding:2px 7px; border-radius:4px; margin-left:8px; vertical-align:middle}
+
+  /* ---------- Six-field template ---------- */
+  .sixgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:26px}
+  .field{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 18px 16px; position:relative}
+  .ficon{width:34px; height:34px; border-radius:9px; background:var(--gold-bg); color:var(--gold); display:flex; align-items:center; justify-content:center; margin-bottom:10px}
+  .ficon svg{width:18px; height:18px}
+  .field .fn{font-family:var(--mono); font-size:11px; color:var(--mute)}
+  .field h4{font-family:var(--display); font-weight:600; font-size:16.5px; margin:8px 0 5px; color:var(--ink)}
+  .field p{font-size:13.5px; margin:0; color:var(--ink-soft); line-height:1.5}
+  .field.key{border-color:var(--value); border-width:1.5px}
+  .field.key .ficon{background:var(--value-bg); color:var(--value)}
+  .field.key .fn{color:var(--value)}
+  .keytag{position:absolute; top:18px; right:18px; font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--value); background:var(--value-bg); padding:2px 7px; border-radius:100px}
+
+  /* ---------- Lanes ---------- */
+  .lanes{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:26px}
+  .lane{border-radius:14px; padding:26px; border:1px solid var(--line); background:var(--card)}
+  .lane.b{border-top:3px solid var(--src)}
+  .lane.a{border-top:3px solid var(--flag)}
+  .lane.b2{border-top:3px dashed var(--src)}
+  .lane .licon{width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; margin-bottom:14px}
+  .lane .licon svg{width:20px; height:20px}
+  .lane.b .licon,.lane.b2 .licon{background:var(--src-bg); color:var(--src)}
+  .lane.a .licon{background:var(--flag-bg); color:var(--flag)}
+  .lane .ltag{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase}
+  .lane.b .ltag,.lane.b2 .ltag{color:var(--src)} .lane.a .ltag{color:var(--flag)}
+
+  /* ---------- Bifurcation diagram ---------- */
+  .bif{margin-top:30px}
+  .bif-src{display:table; margin:0 auto 0; background:var(--src-bg); color:var(--src); font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; padding:8px 18px; border-radius:100px; border:1px solid #C9D0D6}
+  .bif svg{display:block; width:100%; height:44px; margin-top:2px}
+  .bif-cards{margin-top:0}
+  .lane h3{font-family:var(--display); font-weight:600; font-size:20px; margin:6px 0 4px; color:var(--ink)}
+  .lane .lsub{font-size:13.5px; color:var(--mute); margin-bottom:14px}
+  .lane ul{list-style:none; font-size:14px; color:var(--ink-soft)}
+  .lane li{padding:8px 0; border-top:1px solid var(--line-soft); display:flex; justify-content:space-between; gap:12px}
+  .lane li:first-child{border-top:none}
+  .lane li b{color:var(--ink); font-weight:600}
+
+  /* ---------- Rate card ---------- */
+  .ratewrap{margin-top:24px; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--card)}
+  .rate{width:100%; border-collapse:collapse; font-size:14px; min-width:760px}
+  .rate th{background:var(--ink); color:#fff; text-align:left; font-family:var(--display); font-weight:500; font-size:12px; letter-spacing:.02em; padding:13px 14px; position:sticky; top:0}
+  .rate td{padding:12px 14px; border-bottom:1px solid var(--line-soft); vertical-align:middle}
+  .rate tr:last-child td{border-bottom:none}
+  .rate .svc{font-family:var(--display); font-weight:600; color:var(--ink); white-space:nowrap}
+  .rate .pay{font-family:var(--mono); font-weight:700; color:var(--ink); white-space:nowrap}
+  .lane-pill{font-family:var(--mono); font-size:10px; letter-spacing:.05em; padding:2px 7px; border-radius:100px; text-transform:uppercase}
+  .lane-pill.b{background:var(--src-bg); color:var(--src)}
+  .lane-pill.a{background:var(--flag-bg); color:var(--flag)}
+  .own{font-size:12.5px; font-weight:600}
+  .own.owned{color:var(--gap)} .own.rented{color:var(--value)}
+  .risk-dot{display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; vertical-align:middle}
+  .r-low{background:#5FB49C} .r-med{background:#E0A24A} .r-high{background:#C15B48}
+  .scroll-hint{font-family:var(--mono); font-size:11px; color:var(--mute); margin-top:10px; text-align:right}
+
+  /* ---------- Money walk ---------- */
+  .walk{margin-top:26px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:30px 26px}
+  .walkhead{display:flex; align-items:center; gap:30px; margin-bottom:22px; padding-bottom:22px; border-bottom:1px solid var(--line-soft)}
+  .walkhead svg{flex-shrink:0}
+  .walkhead-text{flex:1; min-width:0}
+  .walkhead-text .wt{font-family:var(--display); font-weight:600; font-size:18px; color:var(--ink); margin-bottom:5px}
+  .walkhead-text .wsub{font-size:13.5px; color:var(--ink-soft); line-height:1.5}
+  @media (max-width:520px){.walkhead{flex-direction:column; text-align:center}}
+  .walk-row{display:flex; align-items:center; gap:16px; padding:14px 0; border-bottom:1px solid var(--line-soft)}
+  .walk-row:last-child{border-bottom:none}
+  .walk-label{flex:1; min-width:0}
+  .walk-label .wl{font-family:var(--display); font-weight:600; font-size:15px; color:var(--ink)}
+  .walk-label .wd{font-size:12.5px; color:var(--mute); margin-top:1px}
+  .walk-bar{flex:1.4; height:30px; background:var(--line-soft); border-radius:6px; overflow:hidden; position:relative; max-width:340px}
+  .walk-bar span{position:absolute; left:0; top:0; height:100%; border-radius:6px}
+  .walk-amt{font-family:var(--mono); font-weight:700; font-size:15px; width:90px; text-align:right; white-space:nowrap}
+  .b-in{background:#D6D0BC} .b-used{background:#A99A6E} .b-supp{background:var(--ink-soft)}
+  .b-margin{background:var(--value)} .b-fee{background:var(--gold)} .b-gp{background:var(--value)}
+  .walk-total{display:flex; align-items:center; gap:16px; margin-top:16px; padding-top:20px; border-top:2px solid var(--ink)}
+  .walk-total .wl{font-family:var(--display); font-weight:600; font-size:18px; color:var(--ink); flex:1}
+  .walk-total .amt{font-family:var(--mono); font-weight:700; font-size:26px; color:var(--value)}
+  .walk-note{font-size:13.5px; color:var(--ink-soft); margin-top:18px; padding:14px 16px; background:var(--flag-bg); border-radius:10px; border-left:3px solid var(--flag)}
+  .walk-note b{color:var(--flag)}
+
+  /* ---------- Terms grid ---------- */
+  .terms{display:grid; grid-template-columns:1fr 1fr; gap:0; margin-top:24px; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+  .term{padding:20px 22px; border-bottom:1px solid var(--line-soft); border-right:1px solid var(--line-soft)}
+  .term:nth-child(2n){border-right:none}
+  .term .tt{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); margin-bottom:7px}
+  .term .tv{font-family:var(--display); font-weight:600; font-size:16px; color:var(--ink); line-height:1.35}
+  .term .td{font-size:13px; color:var(--ink-soft); margin-top:5px; line-height:1.5}
+
+  /* ---------- Edge cards ---------- */
+  .edges{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:24px}
+  .edge{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; border-left:3px solid var(--value)}
+  .edge .en{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--value)}
+  .edge h4{font-family:var(--display); font-weight:600; font-size:18px; margin:8px 0 8px; color:var(--ink)}
+  .edge p{font-size:14px; margin:0; color:var(--ink-soft)}
+
+  /* ---------- Guardrail ---------- */
+  .guard{margin-top:22px; background:var(--ink); color:#fff; border-radius:14px; padding:26px 28px}
+  .guard .gn{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#8A9080; margin-bottom:8px}
+  .guard h3{font-family:var(--display); font-weight:600; font-size:20px; margin-bottom:8px}
+  .guard p{color:#C9D3E8; max-width:70ch; margin:0}
+  .guard p b{color:#fff}
+
+  /* ---------- Refusals ---------- */
+  .refuses{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px}
+  .refuse{background:var(--gap-bg); border-radius:12px; padding:20px; border:1px solid #EAD3CD}
+  .refuse .rx{font-family:var(--mono); font-size:22px; color:var(--gap); font-weight:700}
+  .refuse h4{font-family:var(--display); font-weight:600; font-size:15.5px; margin:8px 0 6px; color:var(--ink)}
+  .refuse p{font-size:13px; margin:0; color:#7D4A42}
+
+  /* ---------- Gaps ---------- */
+  .gaps{margin-top:24px; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+  .gap-item{display:flex; gap:16px; padding:16px 20px; border-bottom:1px solid var(--line-soft); align-items:flex-start}
+  .gap-item:last-child{border-bottom:none}
+  .gap-rank{font-family:var(--mono); font-weight:700; font-size:14px; color:var(--gold); background:var(--gold-bg); width:32px; height:32px; border-radius:9px; display:flex; align-items:center; justify-content:center; flex-shrink:0}
+  .gap-body .gt{font-family:var(--display); font-weight:600; font-size:15px; color:var(--ink)}
+  .gap-body .gd{font-size:13.5px; color:var(--ink-soft); margin-top:2px}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink); color:#8890A8; padding:40px 0; font-size:13px; border-top:2px solid var(--gold)}
+  footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px}
+  footer b{color:#C7CCDE; font-weight:600}
+  footer .fmono{font-family:var(--mono); font-size:11.5px; line-height:1.9}
+
+  /* reveal */
+  .rv{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease}
+  .rv.in{opacity:1; transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1; transform:none; transition:none}}
+
+  @media (max-width:760px){
+    .sixgrid,.lanes,.terms,.edges,.refuses{grid-template-columns:1fr}
+    .term:nth-child(odd){border-right:none}
+    .walk-bar{max-width:160px}
+    .walk-amt{width:78px; font-size:13px}
+  }
+  @media print{
+    body{background:#fff} header,.legend,.guard{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+    section{page-break-inside:avoid}
+    .rv{opacity:1; transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow"><span class="dash"></span>Employee Life Platform · Bajaj Finserv Health</div>
+    <h1>Supplier-side <em>pricing model</em></h1>
+    <p class="thesis">How we pay gyms, therapists, trek operators and care providers — and keep a margin without squeezing them. <b>Baseline: Wellhub's pay-per-visit, capped model — priced on our own India research.</b></p>
+    <div class="meta">
+      <span>Model type · <b>Wholesale / merchant-of-record</b></span>
+      <span>Money unit · <b>Per fulfilled visit or session</b></span>
+      <span>Status · <b>Baseline for review</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="legend">
+  <div class="wrap">
+    <span class="legend-title">Every number is tagged</span>
+    <span class="tag"><span class="dot src"></span> Sourced — real data</span>
+    <span class="tag"><span class="dot der"></span> Derived — our arithmetic</span>
+    <span class="tag"><span class="dot asm"></span> Assumption — a planning bet</span>
+    <span class="tag"><span class="dot gap"></span> Gap — no number exists yet</span>
+  </div>
+</div>
+
+<!-- 1 — Money flow -->
+<section>
+  <div class="wrap rv">
+    <div class="snum">01 / The shape</div>
+    <h2>Who pays whom</h2>
+    <p class="lead">Money moves one way: <b>employer → platform → supplier.</b> The employee pays ₹0.</p>
+    <div class="figure">
+      <svg viewBox="0 0 920 300" role="img" aria-label="Employer pays the platform, the platform pays the supplier, and the employee receives the experience free.">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#4F6F5D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Employer -->
+        <rect x="30" y="96" width="220" height="80" rx="14" fill="#E1E5EA" stroke="#3F5A78" stroke-width="1"/>
+        <text x="140" y="130" text-anchor="middle" font-family="Inter" font-weight="700" font-size="19" fill="#1C231D">Employer</text>
+        <text x="140" y="153" text-anchor="middle" font-family="Inter" font-size="13" fill="#565F55">Funds the budget</text>
+        <!-- Platform -->
+        <rect x="350" y="96" width="220" height="80" rx="14" fill="#1C231D" stroke="#1C231D"/>
+        <text x="460" y="130" text-anchor="middle" font-family="Inter" font-weight="700" font-size="19" fill="#fff">Platform</text>
+        <text x="460" y="153" text-anchor="middle" font-family="Inter" font-size="13" fill="#C4C9BA">Keeps the margin</text>
+        <!-- Supplier -->
+        <rect x="670" y="96" width="220" height="80" rx="14" fill="#E1E7DB" stroke="#3F6B57" stroke-width="1"/>
+        <text x="780" y="130" text-anchor="middle" font-family="Inter" font-weight="700" font-size="19" fill="#284537">Supplier</text>
+        <text x="780" y="153" text-anchor="middle" font-family="Inter" font-size="13" fill="#3F6B57">Gym · therapist · trek</text>
+        <!-- arrows -->
+        <text x="300" y="126" text-anchor="middle" font-family="Space Mono" font-size="13" fill="#4F6F5D">pays ₹</text>
+        <line x1="252" y1="136" x2="346" y2="136" stroke="#4F6F5D" stroke-width="1.6" marker-end="url(#ar)"/>
+        <text x="620" y="126" text-anchor="middle" font-family="Space Mono" font-size="13" fill="#4F6F5D">pays ₹</text>
+        <line x1="572" y1="136" x2="666" y2="136" stroke="#4F6F5D" stroke-width="1.6" marker-end="url(#ar)"/>
+        <!-- employee -->
+        <rect x="670" y="230" width="220" height="56" rx="12" fill="#E8E3D5" stroke="#DAD4C2" stroke-width="1"/>
+        <text x="780" y="253" text-anchor="middle" font-family="Inter" font-weight="700" font-size="16" fill="#1C231D">Employee</text>
+        <text x="780" y="272" text-anchor="middle" font-family="Space Mono" font-size="12" fill="#82897C">pays ₹0</text>
+        <text x="812" y="208" text-anchor="middle" font-family="Inter" font-size="12" fill="#82897C">delivers experience</text>
+        <line x1="780" y1="178" x2="780" y2="226" stroke="#565F55" stroke-width="1.6" marker-end="url(#ar)"/>
+      </svg>
+    </div>
+    <p>Employer pays, employee goes free — this is <b>Wellhub's structure</b>, our model to follow.</p>
+  </div>
+</section>
+
+<!-- 2 — Competitive field -->
+<section>
+  <div class="wrap rv">
+    <div class="snum">02 / The field</div>
+    <h2>What competitors actually do</h2>
+    <p class="lead">Four supplier-payment shapes exist in this market. We blend two of them.</p>
+    <table class="tbl">
+      <thead><tr><th>Company</th><th>How they pay suppliers</th></tr></thead>
+      <tbody>
+        <tr class="rowhi">
+          <td class="co">Wellhub <span class="badge-us">our baseline</span><small>Employer-funded, like us</small></td>
+          <td><b>Fixed rate per check-in</b>, capped per employee/month.</td>
+        </tr>
+        <tr>
+          <td class="co">ClassPass<small>Sells to individuals</small></td>
+          <td><b>% of supplier's price</b> — ~40% of the class rate.</td>
+        </tr>
+        <tr>
+          <td class="co">Cult.fit<small>India</small></td>
+          <td><b>Owns or franchises</b> its studios (69% franchised).</td>
+        </tr>
+        <tr>
+          <td class="co">Advantage Club<small>The anti-model</small></td>
+          <td><b>Voucher pass-through</b> — ~0% margin. What we avoid.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>We use Wellhub's capped rate for everyday categories, Cult's ownership for risky ones.</p>
+  </div>
+</section>
+
+<!-- 3 — The model in one rule -->
+<section>
+  <div class="wrap rv">
+    <div class="snum">03 / The rule</div>
+    <h2>The whole model in six fields</h2>
+    <p class="lead">Fill these in per category and you have a pricing model.</p>
+    <div class="sixgrid">
+      <div class="field"><div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><div class="fn">Field 1</div><h4>Payment trigger</h4><p>Pay on check-in, not booking. No-shows cost nothing.</p></div>
+      <div class="field key"><div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41L11 3.83A2 2 0 009.59 3.24H4a1 1 0 00-1 1v5.59a2 2 0 00.59 1.41l9.58 9.59a2 2 0 002.83 0l4.59-4.59a2 2 0 000-2.83z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor" stroke="none"/></svg></div><div class="fn">Field 2</div><span class="keytag">cost lever</span><h4>Rate per unit</h4><p>Fixed amount per visit, negotiated upfront.</p></div>
+      <div class="field key"><div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 12l4.2-4.2"/><path d="M12 12v4"/></svg></div><div class="fn">Field 3</div><span class="keytag">cost lever</span><h4>Monthly cap</h4><p>Paid visits per employee/month. Beyond cap, ₹0 — but employee still goes.</p></div>
+      <div class="field"><div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18"/><path d="M12 8V21"/><path d="M12 8c-1.5-3-5-4-5-1.2C7 8 9 8 12 8c3 0 5 0 5-1.2C17 4 13.5 5 12 8z"/></svg></div><div class="fn">Field 4</div><h4>First-visit rule</h4><p>Optionally free, to onboard new suppliers.</p></div>
+      <div class="field"><div class="ficon"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div><div class="fn">Field 5</div><h4>Payout speed</h4><p>Faster payment = cheap goodwill, preferred partner.</p></div>
+      <div class="field"><div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/><path d="M10 6L4 12l6 6"/></svg></div><div class="fn">Field 6</div><h4>Which lane</h4><p>Cheap-weekly or expensive-programme — different terms.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 — Two lanes -->
+<section>
+  <div class="wrap rv">
+    <div class="snum">04 / Two lanes</div>
+    <h2>One model, two speeds</h2>
+    <p class="lead">A ₹200 gym visit and a ₹17,700 trek can't be paid the same way.</p>
+    <div class="lanes">
+      <div class="lane b">
+        <div class="licon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11"/><path d="M21 21l-3-3"/><path d="M3 3l3 3"/><path d="M18 6l-2 2"/><path d="M6 18l-2 2"/><path d="M8 8l-2 2 2 2"/><path d="M16 16l2-2-2-2"/></svg></div>
+        <div class="ltag">Lane B · the weekly habit</div>
+        <h3>Cheap, frequent, per-visit</h3>
+        <div class="lsub">Paid per check-in with a monthly cap — pure Wellhub</div>
+        <ul>
+          <li><span>Gym / group class</span> <b class="num">₹55–230</b></li>
+          <li><span>Race / marathon entry</span> <b class="num">₹450–900</b></li>
+          <li><span>Funded from</span> <b>the weekly claim</b></li>
+        </ul>
+      </div>
+      <div class="lane a">
+        <div class="licon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></div>
+        <div class="ltag">Lane A · the programme</div>
+        <h3>Expensive, occasional, block-bought</h3>
+        <div class="lsub">Bought as a cohort programme, not a per-visit cap</div>
+        <ul>
+          <li><span>Therapy session</span> <b class="num">₹1,500</b></li>
+          <li><span>6-day Himalayan trek</span> <b class="num">₹17,700</b></li>
+          <li><span>Funded from</span> <b>employer programme budget</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4.5 — Supply mix -->
+<section>
+  <div class="wrap rv">
+    <div class="snum">04.5 / Supply mix</div>
+    <h2>Lane B splits into two kinds of supply</h2>
+    <p class="lead">Zooming into Lane B alone: <b>80% direct</b> — gyms we negotiate with ourselves. <b>20% via an aggregator</b> for instant national coverage.</p>
+    <div class="bif">
+      <div class="bif-src">Lane B · the weekly habit</div>
+      <svg viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M50 0 V16 M50 16 H25 V44 M50 16 H75 V44" fill="none" stroke="#A9B2BA" stroke-width="0.6"/>
+        <circle cx="25" cy="16" r="1.4" fill="#3F5A78"/>
+        <circle cx="75" cy="16" r="1.4" fill="#3F5A78"/>
+      </svg>
+      <div class="lanes bif-cards">
+        <div class="lane b">
+          <div class="licon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8l4 4-4 4"/><path d="M3 12h18"/></svg></div>
+          <div class="ltag">80% · Direct</div>
+          <h3>We negotiate, we pay the gym</h3>
+          <div class="lsub">One margin in the chain — ours</div>
+          <ul>
+            <li><span>Spread we keep</span> <b class="num">Wider <span class="pv asm">Assumption</span></b></li>
+            <li><span>Volume guarantee</span> <b style="color:var(--value)">Possible</b></li>
+            <li><span>Coverage</span> <b>City by city, slow to build</b></li>
+          </ul>
+        </div>
+        <div class="lane b2">
+          <div class="licon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M8 7.2L11 16"/><path d="M16 7.2L13 16"/><path d="M8.4 6h7.2"/></svg></div>
+          <div class="ltag">20% · Aggregator</div>
+          <h3>We pay the aggregator, they pay the gym</h3>
+          <div class="lsub">Two margins in the chain — theirs, then ours</div>
+          <ul>
+            <li><span>Spread we keep</span> <b class="num">Thinner <span class="pv asm">Assumption</span></b></li>
+            <li><span>Volume guarantee</span> <b style="color:var(--gap)">Not ours to give</b></li>
+            <li><span>Coverage</span> <b>Instant, national, tier-2/3</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p>The 20% slice buys reach, at a thinner margin. <b>Cap it — don't let it grow past what direct coverage can't yet reach.</b></p>
+  </div>
+</section>
+
+<!-- 5 — The rate card -->
+<section>
+  <div class="wrap rv">
+    <div class="snum">05 / The rate card</div>
+    <h2>What we pay, service by service</h2>
+    <p class="lead">Per service: lane, payout, and supply type.</p>
+    <div class="ratewrap">
+      <table class="rate">
+        <thead>
+          <tr><th>Service</th><th>Lane</th><th>We pay supplier</th><th>Supply</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="svc">Gym / group class</td>
+            <td><span class="lane-pill b">Weekly</span><br><span style="font-family:var(--mono);font-size:10px;color:var(--mute)">80% direct · 20% aggregator</span></td>
+            <td class="pay">₹55–230<span style="font-family:var(--body);font-weight:400;font-size:12px;color:var(--mute)"> /visit</span></td>
+            <td><span class="own rented">Rented</span></td>
+          </tr>
+          <tr>
+            <td class="svc">Race / marathon entry</td>
+            <td><span class="lane-pill b">Weekly</span><br><span style="font-family:var(--mono);font-size:10px;color:var(--mute)">80% direct · 20% aggregator</span></td>
+            <td class="pay">₹450–900<span style="font-family:var(--body);font-weight:400;font-size:12px;color:var(--mute)"> /entry</span></td>
+            <td><span class="own rented">Rented</span></td>
+          </tr>
+          <tr>
+            <td class="svc">Nutrition consult</td>
+            <td><span class="lane-pill a">Programme</span></td>
+            <td class="pay">₹900<span style="font-family:var(--body);font-weight:400;font-size:12px;color:var(--mute)"> /session</span></td>
+            <td><span class="own rented">Rented</span></td>
+          </tr>
+          <tr>
+            <td class="svc">Therapy (psychologist)</td>
+            <td><span class="lane-pill a">Programme</span></td>
+            <td class="pay">₹1,500<span style="font-family:var(--body);font-weight:400;font-size:12px;color:var(--mute)"> /session</span></td>
+            <td><span class="own owned">Owned / certified</span></td>
+          </tr>
+          <tr>
+            <td class="svc">Psychiatry consult</td>
+            <td><span class="lane-pill a">Programme</span></td>
+            <td class="pay">₹1,000<span style="font-family:var(--body);font-weight:400;font-size:12px;color:var(--mute)"> /session</span></td>
+            <td><span class="own owned">Owned / certified</span></td>
+          </tr>
+          <tr>
+            <td class="svc">Trek / adventure</td>
+            <td><span class="lane-pill a">Programme</span></td>
+            <td class="pay">₹17,700<span style="font-family:var(--body);font-weight:400;font-size:12px;color:var(--mute)"> /trip</span></td>
+            <td><span class="own owned">Certified</span></td>
+          </tr>
+          <tr>
+            <td class="svc">Health screening camp</td>
+            <td><span class="lane-pill a">Programme</span></td>
+            <td class="pay" style="color:var(--gap)">— not priced</td>
+            <td><span class="own owned">Certified</span></td>
+          </tr>
+          <tr>
+            <td class="svc">Daycare / backup care</td>
+            <td><span class="lane-pill a">Programme</span></td>
+            <td class="pay" style="color:var(--gap)">— not priced</td>
+            <td><span class="own owned">Certified</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="scroll-hint">↔ scroll table on mobile</div>
+    <p>Low-risk categories we <span class="kicker">rent</span>. Where a bad supplier is a safety risk, we <span style="color:var(--gap);font-weight:600">own or certify</span>.</p>
+  </div>
+</section>
+
+<!-- 6 — How we make money -->
+<section>
+  <div class="wrap rv">
+    <div class="snum">06 / The economics</div>
+    <h2>How the platform makes money</h2>
+    <p class="lead">One employee, one year. We earn the <b>spread</b> plus a platform fee.</p>
+    <div class="walk">
+      <div class="walkhead">
+        <svg viewBox="0 0 160 160" width="130" height="130">
+          <circle cx="80" cy="80" r="60" fill="none" style="stroke:var(--line-soft)" stroke-width="18"/>
+          <circle cx="80" cy="80" r="60" fill="none" style="stroke:var(--value)" stroke-width="18" stroke-linecap="round" stroke-dasharray="131.9 376.99" transform="rotate(-90 80 80)"/>
+          <text x="80" y="76" text-anchor="middle" font-family="Inter" font-weight="800" font-size="28" fill="var(--ink)">35%</text>
+          <text x="80" y="96" text-anchor="middle" font-family="Inter" font-size="11" fill="var(--mute)">claimed</text>
+        </svg>
+        <div class="walkhead-text">
+          <div class="wt">Only a third of the wallet is ever spent</div>
+          <div class="wsub">₹2,100 of ₹6,000 gets claimed in a year. The rest — ₹3,900 — returns to the employer unused. Our margin comes only from the ₹2,100 that moves.</div>
+        </div>
+      </div>
+      <div class="walk-row">
+        <div class="walk-label"><div class="wl">Employer funds the wallet</div><div class="wd">Yearly ceiling per employee</div></div>
+        <div class="walk-bar"><span class="b-in" style="width:100%"></span></div>
+        <div class="walk-amt">₹6,000</div>
+      </div>
+      <div class="walk-row">
+        <div class="walk-label"><div class="wl">Actually used</div><div class="wd">~35% claim rate</div></div>
+        <div class="walk-bar"><span class="b-used" style="width:35%"></span></div>
+        <div class="walk-amt">₹2,100</div>
+      </div>
+      <div class="walk-row">
+        <div class="walk-label"><div class="wl">↳ Paid to direct suppliers</div><div class="wd">80% of spend · ~30% spread kept <span class="pv asm">Assumption</span></div></div>
+        <div class="walk-bar"><span class="b-supp" style="width:20%"></span></div>
+        <div class="walk-amt">−₹1,176</div>
+      </div>
+      <div class="walk-row">
+        <div class="walk-label"><div class="wl">↳ Paid to aggregators</div><div class="wd">20% of spend · ~12% spread kept <span class="pv asm">Assumption</span></div></div>
+        <div class="walk-bar"><span class="b-supp" style="width:6%"></span></div>
+        <div class="walk-amt">−₹370</div>
+      </div>
+      <div class="walk-row">
+        <div class="walk-label"><div class="wl">Blended fulfilment margin kept</div><div class="wd">₹504 direct + ₹50 aggregator</div></div>
+        <div class="walk-bar"><span class="b-margin" style="width:9%"></span></div>
+        <div class="walk-amt">₹554</div>
+      </div>
+      <div class="walk-row">
+        <div class="walk-label"><div class="wl">+ Platform fee</div><div class="wd">Charged to the employer</div></div>
+        <div class="walk-bar"><span class="b-fee" style="width:6%"></span></div>
+        <div class="walk-amt">₹350</div>
+      </div>
+      <div class="walk-total">
+        <div class="wl">Gross profit per employee, per year</div>
+        <div class="amt num">≈ ₹904</div>
+      </div>
+      <div class="walk-note"><b>Every figure here is an assumption</b> — the wallet size, claim rate and spreads are planning bets, not proven numbers. We do <b>not</b> book the unused ₹3,900 as revenue.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 — Worked example -->
+<section style="border-bottom:none">
+  <div class="wrap rv">
+    <div class="snum">07 / One supplier</div>
+    <h2>How it plays out for a supplier</h2>
+    <p class="lead">Meet FitZone, a neighbourhood gym in Pune. Same model, followed through their onboarding.</p>
+    <div class="gaps">
+      <div class="gap-item"><div class="gap-rank">1</div><div class="gap-body"><div class="gt">We sign FitZone directly</div><div class="gd">A fixed rate is negotiated upfront — <b>₹150 per check-in</b>, not a cut of their normal price.</div></div></div>
+      <div class="gap-item"><div class="gap-rank">2</div><div class="gap-body"><div class="gt">First visit, free</div><div class="gd">FitZone's first check-in each month costs us nothing — it's how we get new gyms to say yes to the network.</div></div></div>
+      <div class="gap-item"><div class="gap-rank">3</div><div class="gap-body"><div class="gt">Employees start checking in</div><div class="gd">Every confirmed visit pays FitZone <b>₹150</b>, automatically. A booked-but-skipped class pays them nothing.</div></div></div>
+      <div class="gap-item"><div class="gap-rank">4</div><div class="gap-body"><div class="gt">We pay out fast</div><div class="gd">FitZone gets paid <b>Net-15</b> — faster than most aggregators — so they keep prioritising our members.</div></div></div>
+      <div class="gap-item"><div class="gap-rank">5</div><div class="gap-body"><div class="gt">We track their quality</div><div class="gd">If fulfilment failures cross <b>4%</b> — no-shows blamed on the gym, bad reviews — we throttle new referrals until it's fixed.</div></div></div>
+      <div class="gap-item"><div class="gap-rank">6</div><div class="gap-body"><div class="gt">Volume grows, rate holds</div><div class="gd">We never renegotiate FitZone down. We win more visits for them instead — a rate they'll happily renew at.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div style="font-family:var(--display);font-weight:600;font-size:15px;color:#fff;margin-bottom:6px">Supplier-side pricing model</div>
+      <div>Baseline for stakeholder review · Employee Life Platform</div>
+    </div>
+    <div class="fmono">
+      Model · Wellhub-style, wholesale / MoR<br>
+      Anchors · India supply research + live competitor benchmarks<br>
+      All figures tagged sourced / derived / assumption / gap
+    </div>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+  },{threshold:0.12});
+  document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

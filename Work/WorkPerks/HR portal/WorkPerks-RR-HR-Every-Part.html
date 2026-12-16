@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkPerks · Rewards &amp; Recognition — Every part, opened up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#FBFBFD; --paper:#FFFFFF; --ink:#14161C; --ink2:#4A505E; --ink3:#878D9B;
+  --rule:#E4E6EC; --rule2:#F1F2F6;
+  --hr:#4A4FB5; --hr-w:#EEEFFA; --hr-b:#DDDFF4;
+  --us:#616978; --us-w:#F0F1F4; --us-b:#DEE0E5;
+  --lock:#7C5CB8; --lock-w:#F2EDFA; --lock-b:#E6DEF5;
+  --flag:#9E6B0C; --flag-w:#FAF2E3; --flag-b:#F0E3C8;
+  --stop:#B0453C; --stop-w:#FBEDEB;
+  --ok:#16766A; --ok-w:#E7F3F1; --ok-b:#D5E8E4;
+  --rail:290px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{font-family:'Sora',system-ui,sans-serif;font-weight:500;letter-spacing:-0.02em;margin:0}
+code,.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+button{font-family:inherit}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:40;background:rgba(251,251,253,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:13px 26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.top .brand{font-family:'Sora';font-size:13px;font-weight:600}
+.top .brand span{display:block;font-family:'JetBrains Mono';font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:400;margin-top:3px}
+.search{margin-left:auto;position:relative}
+.search input{width:270px;padding:8px 12px 8px 30px;border:1px solid var(--rule);border-radius:4px;background:var(--paper);font-size:13px;color:var(--ink)}
+.search input:focus{outline:2px solid var(--hr-b);outline-offset:1px;border-color:var(--hr)}
+.search:before{content:"⌕";position:absolute;left:10px;top:6px;color:var(--ink3);font-size:15px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--ink3)}
+
+/* shell */
+.shell{display:grid;grid-template-columns:var(--rail) 1fr;min-height:calc(100vh - 56px)}
+.rail{border-right:1px solid var(--rule);background:var(--paper);padding:20px 0 60px;position:sticky;top:57px;height:calc(100vh - 57px);overflow-y:auto}
+.rgrp{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);padding:16px 22px 7px}
+.ritem{display:flex;gap:10px;align-items:baseline;padding:8px 22px;cursor:pointer;border-left:2px solid transparent;transition:background .12s}
+.ritem:hover{background:var(--canvas)}
+.ritem.on{background:var(--hr-w);border-left-color:var(--hr)}
+.ritem .rn{font-family:'JetBrains Mono';font-size:10px;color:var(--ink3);min-width:18px}
+.ritem.on .rn{color:var(--hr)}
+.ritem .rt{font-size:13.5px;font-family:'Sora';font-weight:500;line-height:1.35;flex:1}
+.ritem.on .rt{color:var(--hr)}
+.ritem .rc{font-family:'JetBrains Mono';font-size:9.5px;color:var(--ink3)}
+.ritem.dim{opacity:.3}
+
+/* pane */
+.pane{padding:34px 46px 90px;max-width:1000px}
+.phead{border-bottom:1px solid var(--rule);padding-bottom:20px;margin-bottom:22px}
+.phead .pn{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.14em;color:var(--hr)}
+.phead h2{font-size:30px;line-height:1.15;margin:7px 0 8px}
+.phead .pp{font-size:17px;color:var(--ink2);max-width:64ch;margin:0 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:11.5px;font-family:'JetBrains Mono';padding:3px 9px;border:1px solid var(--hr-b);background:var(--hr-w);color:var(--hr);border-radius:3px}
+
+.stats{display:flex;gap:0;border:1px solid var(--rule);border-radius:4px;background:var(--paper);margin:0 0 26px;flex-wrap:wrap}
+.stats div{flex:1;min-width:110px;padding:14px 18px;border-right:1px solid var(--rule2)}
+.stats div:last-child{border-right:none}
+.stats .n{font-family:'Sora';font-size:25px;font-weight:400;letter-spacing:-.03em;color:var(--hr);line-height:1.1}
+.stats .l{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink3);margin-top:5px}
+
+/* groups */
+details.grp{border:1px solid var(--rule);border-radius:4px;background:var(--paper);margin:0 0 10px}
+details.grp[open]{border-color:var(--hr-b)}
+details.grp>summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary:before{content:"+";font-family:'JetBrains Mono';color:var(--hr);font-size:14px;width:12px;flex:none}
+details.grp[open]>summary:before{content:"–"}
+details.grp>summary h4{font-size:15.5px;font-weight:600}
+details.grp>summary .gs{font-size:13px;color:var(--ink3);flex:1;min-width:200px;line-height:1.45}
+details.grp>summary .gc{font-family:'JetBrains Mono';font-size:9.5px;color:var(--ink3)}
+.gbody{padding:2px 18px 16px 42px;border-top:1px solid var(--rule2)}
+.gnote{font-size:13.5px;color:var(--ink2);margin:12px 0 4px;max-width:70ch}
+
+table{width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:13px}
+th{text-align:left;font-family:'JetBrains Mono';font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink3);font-weight:400;padding:0 10px 7px 0;border-bottom:1px solid var(--rule)}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule2);vertical-align:top;color:var(--ink2);line-height:1.5}
+td:last-child,th:last-child{padding-right:0}
+td b{color:var(--ink);font-weight:600}
+td .eg{display:block;color:var(--ink3);font-size:12px;margin-top:2px}
+
+.w{font-family:'JetBrains Mono';font-size:8.5px;letter-spacing:.09em;text-transform:uppercase;padding:2px 6px;border-radius:2px;white-space:nowrap;border:1px solid transparent}
+.w-hr{background:var(--hr-w);color:var(--hr);border-color:var(--hr-b)}
+.w-us{background:var(--us-w);color:var(--us);border-color:var(--us-b)}
+.w-lock{background:var(--lock-w);color:var(--lock);border-color:var(--lock-b)}
+.w-view{background:var(--ok-w);color:var(--ok);border-color:var(--ok-b)}
+
+.block{border:1px solid var(--rule);border-radius:4px;background:var(--paper);padding:16px 18px;margin:16px 0}
+.block.locked{border-left:2px solid var(--lock)}
+.block.wrong{border-left:2px solid var(--flag);background:var(--flag-w);border-color:var(--flag-b)}
+.block h5{font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 9px}
+.block.locked h5{color:var(--lock)}
+.block.wrong h5{color:var(--flag)}
+.block ul{margin:0;padding-left:17px;font-size:13.5px;color:var(--ink2)}
+.block li{margin-bottom:6px;line-height:1.5}
+.block li b{color:var(--ink)}
+
+.nav2{display:flex;gap:10px;margin-top:34px;padding-top:18px;border-top:1px solid var(--rule)}
+.nav2 button{flex:1;text-align:left;padding:13px 16px;border:1px solid var(--rule);border-radius:4px;background:var(--paper);cursor:pointer;color:var(--ink2)}
+.nav2 button:hover{border-color:var(--hr);color:var(--hr)}
+.nav2 button span{display:block;font-family:'JetBrains Mono';font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
+.nav2 button.r{text-align:right}
+
+
+/* personas */
+.persona{border:1px solid var(--rule);border-radius:4px;background:var(--paper);padding:20px 22px 8px;margin:0 0 14px}
+.persona .ph2{display:flex;gap:11px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.persona .ph2 h3{font-size:20px;font-weight:600}
+.persona .ph2 .role{font-family:'JetBrains Mono';font-size:11.5px;color:var(--ink3)}
+.persona dl{margin:12px 0 0;display:grid;grid-template-columns:150px 1fr}
+.persona dt{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink3);padding:11px 14px 11px 0;border-top:1px solid var(--rule2);line-height:1.5}
+.persona dd{margin:0;padding:11px 0;border-top:1px solid var(--rule2);font-size:14px;color:var(--ink2);line-height:1.55}
+.persona dt:first-of-type,.persona dd:first-of-type{border-top:none}
+.persona dd b{color:var(--ink);font-weight:600}
+@media (max-width:760px){.persona dl{grid-template-columns:1fr}.persona dt{padding-bottom:0}.persona dd{border-top:none;padding-top:3px}}
+
+/* happy flow */
+.flowbox{border:1px solid var(--ok-b);background:var(--ok-w);border-left:2px solid var(--ok);border-radius:4px;padding:16px 18px 18px;margin:16px 0 0}
+.flowbox h5{font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin:0 0 4px}
+.flowbox .fsub{font-size:13px;color:var(--ink2);margin:0 0 14px}
+.chain{display:flex;gap:0;align-items:stretch;overflow-x:auto;padding-bottom:4px}
+.step{flex:1;min-width:132px;background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:11px 12px}
+.step .who2{font-family:'JetBrains Mono';font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.step.a-hr{border-top:2px solid var(--hr)} .step.a-hr .who2{color:var(--hr)}
+.step.a-mgr{border-top:2px solid var(--ok)} .step.a-mgr .who2{color:var(--ok)}
+.step.a-emp{border-top:2px solid #2E7FA8} .step.a-emp .who2{color:#2E7FA8}
+.step.a-sys{border-top:2px solid var(--lock)} .step.a-sys .who2{color:var(--lock)}
+.step .act{font-family:'Sora';font-size:13px;font-weight:600;line-height:1.3;color:var(--ink)}
+.step .det{font-size:12px;color:var(--ink3);line-height:1.45;margin-top:5px}
+.arw{display:flex;align-items:center;color:#C3C7D0;padding:0 7px;font-size:14px;flex:none}
+.flowend{margin-top:12px;padding-top:11px;border-top:1px solid var(--ok-b);font-size:13px;color:var(--ink2)}
+.flowend b{color:var(--ink)}
+@media (max-width:760px){
+  .chain{flex-direction:column;gap:0}
+  .arw{padding:4px 0;justify-content:center;transform:rotate(90deg)}
+  .step{min-width:0}
+}
+
+mark{background:#FFF1B8;color:inherit;padding:0 1px}
+
+@media (max-width:960px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:static;height:auto;border-right:none;border-bottom:1px solid var(--rule)}
+  .pane{padding:24px 20px 70px}
+  .search input{width:100%}
+  .gbody{padding-left:18px}
+}
+@media print{
+  .top,.rail,.nav2{display:none}
+  .shell{display:block}
+  .pane{max-width:none;padding:0}
+  details.grp{break-inside:avoid}
+  body{background:#fff;font-size:10.5pt}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand">Rewards &amp; Recognition<span>Every part, opened up · HR side</span></div>
+  <div class="legend">
+    <span class="w w-hr">client sets</span>
+    <span class="w w-us">we set</span>
+    <span class="w w-lock">fixed, nobody changes</span>
+    <span class="w w-view">read only</span>
+  </div>
+  <div class="search"><input id="q" type="search" placeholder="Search any field or rule…" aria-label="Search"></div>
+</div>
+
+<div class="shell">
+  <nav class="rail" id="rail"></nav>
+  <main class="pane" id="pane"></main>
+</div>
+
+<script>
+const P = [
+{
+ n:"01", name:"Programme configuration", cat:"Set up first",
+ purpose:"What kinds of award exist, worth how much, for whom, given by whom — and what each team has to spend. Everything else in the product is generated from this.",
+ chips:["Award types","Value bands","Cycles","Eligibility","Who can give","Budget by team"],
+ groups:[
+  {head:"Award types", sub:"What kinds of award exist", note:"One row per award type. The client can create as many as they like, but every one must be either an award with money or one without — that choice is made here and can never be changed afterwards.",
+   fields:[
+    ["Award type name","Text, 40 chars","<i>Spot Award</i>, <i>5 Years With Us</i>, <i>Living Our Values</i>","hr"],
+    ["Carries money?","Yes / No","No default — must be chosen. <b>Permanent once saved.</b>","hr"],
+    ["Category","Pick one","Spot · Milestone · Festival · Certificate-only · Values-based · Nomination","hr"],
+    ["Milestone trigger","Pick one, milestone only","Work anniversary · Birthday · Confirmation · Promotion — read from the people feed","hr"],
+    ["Values name","Text, values-based only","The client's own value names — <i>Customer First</i>, <i>One Team</i>","hr"],
+    ["Description shown to the giver","Text, 140 chars","<i>For going beyond the brief on a live client problem</i>","hr"],
+    ["Certificate template","Pick from library","Links to the certificate this award issues","hr"],
+    ["Status","Draft / Active / Retired","Retired hides it from give forms; past awards keep the name","hr"],
+    ["Nomination with jury and shortlist","On / Off","Enterprise package only","us"],
+    ["Award type ID","Automatic","Used in exports and audit; never shown on screen","lock"]
+   ]},
+  {head:"Value bands", sub:"Worth how much", note:"Set per award type, and optionally overridden per grade band. A giver never sees a free-text amount box unless the client explicitly allows it.",
+   fields:[
+    ["How the amount is set","Fixed / Range / Giver chooses","Fixed is the safest default for milestone awards","hr"],
+    ["Minimum ₹","Number","₹500","hr"],
+    ["Maximum ₹","Number","₹50,000","hr"],
+    ["Rounding step","Number","₹500 — stops ₹4,732 appearing on a certificate","hr"],
+    ["Per grade band override","Table: grade band, min, max","<i>M1–M3: ₹1,000–₹10,000 · M4+: ₹5,000–₹50,000</i>","hr"],
+    ["Show amount to the giver before submitting","On / Off","On by default","hr"],
+    ["Currency","₹ only","Single currency at launch","lock"]
+   ]},
+  {head:"Cycles", sub:"When it runs, and what good looks like",
+   fields:[
+    ["Cycle","Always on / Monthly / Quarterly / Annual","Always on for spot awards; quarterly for nominations","hr"],
+    ["Opens on / closes on","Date","Only for windowed types","hr"],
+    ["Coverage target for the year","Percentage","<i>50% of everyone eligible</i> — this is what the reports measure against","hr"],
+    ["Reminder schedule","Pick","<i>Two weeks before close, then three days before</i>","hr"],
+    ["Unused award count at cycle end","Carry over / Expire","Expire by default, so a quiet quarter doesn't become a spending spree","hr"],
+    ["Financial year start","Month","April in India; set once at go-live","us"]
+   ]},
+  {head:"Eligibility", sub:"For whom",
+   fields:[
+    ["Entity","Multi-pick","Which legal entities of the client this applies to","hr"],
+    ["Grade bands included","Multi-pick","<i>All except Director and above</i>","hr"],
+    ["Minimum tenure","Months","<i>3 months</i> — stops day-one joiners appearing in milestone runs","hr"],
+    ["Employment type","Multi-pick","Permanent · Fixed-term · Intern","hr"],
+    ["Location","Multi-pick","For festival sends that differ by region","hr"],
+    ["Named exclusions","People list","A short list, with a reason recorded against each","hr"],
+    ["People on notice","Can receive / Cannot receive","Working assumption: can receive until their last day","hr"],
+    ["Contractors and non-employees","Excluded","Different tax treatment. Not available at launch to anyone.","lock"]
+   ]},
+  {head:"Who can give", sub:"Given by whom",
+   fields:[
+    ["Who can give this type","HR only / Managers / Manager and one-up / Anyone","Set per award type, not per person","hr"],
+    ["Skip-level giving","On / Off","A manager's manager can recognise further down","hr"],
+    ["Peer to peer","On / Off","Usually only switched on for the no-money types","hr"],
+    ["Who approves","Role","Named against a role, not a person, so leavers don't break the chain","hr"],
+    ["Nomination allowed","On / Off","Turns the award type into a round with entries","hr"],
+    ["Awarding yourself","Blocked","Enforced in the product, not written in a policy","lock"],
+    ["Two people repeatedly awarding each other","Blocked","Same reason","lock"]
+   ]},
+  {head:"Budget by team", sub:"What each team has to spend", note:"This is where money is attached to the org chart. Budgets come first at go-live — award types and rules are then the same for everyone, but what each team can spend is not.",
+   fields:[
+    ["Budget name","Text","<i>Sales — West</i>, <i>Engineering</i>, <i>Festival gifting FY27</i>","hr"],
+    ["What it's for","Pick","Recognition · Service awards · Festival gifting · Manager discretionary","hr"],
+    ["Owner","Person","Name and employee ID — the person who gets the low-balance email","hr"],
+    ["Cost centre code","Text","Matches the client's finance system, appears on the invoice","hr"],
+    ["Financial year","Year","<i>FY 2026–27</i>","hr"],
+    ["Sits under","Parent budget","Company → entity → department → manager","hr"],
+    ["Amount allocated ₹","Number","<i>₹50,00,000</i>","hr"],
+    ["Per-manager cap","₹ per period","<i>₹25,000 per manager per quarter</i>","hr"],
+    ["Award count cap, per type","Number","<i>Spot Award: 4 per manager per quarter</i>","hr"],
+    ["Award count cap, per grade band","Number","Stops the whole budget landing on senior people","hr"],
+    ["Low-balance alert","Percentage remaining","<i>Email the owner at 20% left</i>","hr"],
+    ["Reserved on award, taken on accept","How it works","Money is held the moment an award is approved","lock"],
+    ["Can a budget go negative","Never","An award is either funded or it isn't sent","lock"],
+    ["Unused money at cycle end","Back to the employer","Rolls back to the client. Never kept by us.","lock"],
+    ["Live position","Funded / reserved / spent / remaining, per budget and per owner","Read only, updates as things happen","view"]
+   ]}
+ ],
+ locked:[
+  "<b>Whether an award carries money</b> — chosen when the award type is created and permanent. A certificate award is never turned into money later.",
+  "<b>Awarding yourself, and two people repeatedly awarding each other</b> — blocked for everyone, in the product.",
+  "<b>Contractors and non-employees</b> — out of scope at launch for every client, because the tax treatment is different.",
+  "<b>Budgets going negative</b> — impossible by design. There is no override, not even for HR.",
+  "<b>Unused money</b> — returns to the employer. Never recognised as our revenue, and not a client setting."
+ ],
+ edges:[
+  "<b>Renaming an award type that's already been given.</b> The name appears on past certificates and on the wall. Show how many awards carry the old name before confirming.",
+  "<b>Retiring an award type mid-cycle</b> while awards of that type are still waiting for approval. Those finish; no new ones start.",
+  "<b>A budget with no owner</b>, because the owner left. Low-balance emails go nowhere. Block saving without an owner, and flag it when the owner's record shows they've left.",
+  "<b>A child budget larger than its parent.</b> Refuse the save and say which parent it breaches, by how much.",
+  "<b>Grade band overrides that overlap</b> — someone in two bands. Take the more generous one and say so on screen.",
+  "<b>A coverage target set to 100%.</b> Allowed, but warn: it makes every report look like failure.",
+  "<b>Changing eligibility mid-year</b> after coverage has been reported. The bottom number moves, and last quarter's figure no longer matches. Warn, and keep the old snapshots.",
+  "<b>Festival budget created but no festival award type exists yet.</b> The budget sits unusable — surface it in setup rather than letting it be discovered in October."
+ ]
+},
+{
+ n:"02", name:"Dashboard", cat:"Opened daily",
+ purpose:"The first screen HR sees — what needs a decision, and how the programme is doing. Nothing is configured here; everything links out.",
+ chips:["Pending approvals","Coverage %","Budget burn","Recent awards","Tax exposure"],
+ groups:[
+  {head:"Needs action", sub:"The only part that isn't a number", note:"Sorted by how long each thing has been waiting. If this block is empty, HR can close the tab.",
+   fields:[
+    ["Approvals waiting","Count + age of the oldest","<i>7 waiting · oldest 4 days</i> — links straight into the queue","view"],
+    ["Budget top-up requests","Count","Raised by budget owners who've run low","view"],
+    ["Payroll rows that didn't match","Count","From last month's file — the one finance chases","view"],
+    ["Balances expiring in 30 days","Count + total ₹","<i>34 people · ₹4.1L</i>","view"],
+    ["People data didn't sync","Banner","Loud, not a number. Nothing works properly underneath it.","view"],
+    ["Which of these show","On / Off per row","A client with no money awards hides three of them","hr"]
+   ]},
+  {head:"Coverage", sub:"The headline number",
+   fields:[
+    ["Recognised this cycle","% and count","<i>58% · 2,424 of 4,180 eligible</i>","view"],
+    ["Recognised this financial year","% and count","Always shown with the count it came from","view"],
+    ["Against target","Difference","<i>8 points above the 50% target</i>","view"],
+    ["Never recognised","Count, and their managers","<i>312 people had nothing — here are their managers</i>","view"],
+    ["Default period","This cycle / This FY","Which one the card opens on","hr"],
+    ["How coverage is calculated","Distinct people ÷ everyone eligible","Never per award, never per recipient. Not adjustable.","lock"]
+   ]},
+  {head:"Budget", sub:"Money, at a glance",
+   fields:[
+    ["Allocated / reserved / spent / remaining","₹ per budget","Four figures, same order every time","view"],
+    ["Burn against time elapsed","Comparison","<i>62% spent, 48% of the year gone</i>","view"],
+    ["Budgets needing attention","List","Anything drained faster than the year is passing","view"],
+    ["Which budgets appear","Mine / My entity / All","Depends on the role the person has","us"]
+   ]},
+  {head:"Activity", sub:"Proof it's alive",
+   fields:[
+    ["Recent awards","Live strip","Name, award type, giver, when","view"],
+    ["Top award types","Ranked list","Which types are actually used, and which never are","view"],
+    ["Top givers","Ranked list","Also shows how concentrated giving is","view"],
+    ["What awards were spent on","Category mix","Aggregate only — never one person's purchases","view"]
+   ]},
+  {head:"Tax", sub:"The thing payroll asks about",
+   fields:[
+    ["People near the ₹15,000 line","Count + list","<i>18 people are within ₹2,000 of the limit</i>","view"],
+    ["Taxable value this month","₹ total","Reconciles exactly with the payroll file","view"],
+    ["Taxable value this financial year","₹ total","","view"],
+    ["Days until the payroll cut-off","Countdown","Client-specific date","view"]
+   ]}
+ ],
+ locked:[
+  "<b>Everything on this screen is read only.</b> The moment it can approve things it starts disagreeing with the queue about what's been handled.",
+  "<b>How coverage is calculated</b> — distinct people over everyone eligible. A client cannot redefine it to make their number look better.",
+  "<b>Individual spending</b> never appears here, only category totals."
+ ],
+ edges:[
+  "<b>Day one, nothing given yet.</b> Every number is zero and coverage is 0%. Say what happens next instead of showing an empty chart.",
+  "<b>A team of six.</b> One person recognised is 17%. Small groups make percentages meaningless — show the count first, the percentage second.",
+  "<b>People data hasn't synced for three days.</b> Coverage is quietly wrong because new joiners are missing. The banner must outrank every number on the page.",
+  "<b>Nothing needs action.</b> Don't show an empty box — say so, and point at the thing worth looking at instead.",
+  "<b>A finance-only viewer opens it.</b> They see budgets and tax, and none of the names.",
+  "<b>The financial year turns.</b> Yearly figures reset while cycle figures don't — label both so nobody reports the wrong one."
+ ]
+},
+{
+ n:"03", name:"Rewards & approvals", cat:"Opened daily",
+ purpose:"Where awards are given from, and what needs a signature.",
+ chips:["Self-approve ₹10k","Caps","Audit trail","Bulk CSV","Teams / Slack"],
+ groups:[
+  {head:"Thresholds", sub:"Who signs off, by amount", note:"Below the first line, an award is instant — no queue, no wait. That band is where the programme lives or dies.",
+   fields:[
+    ["Instant, no approval, up to ₹","Number","<i>₹10,000</i> — credited immediately","hr"],
+    ["Goes to the approver above, up to ₹","Number","<i>₹1,00,000</i>","hr"],
+    ["Needs a second approver above ₹","Number","<i>₹1,00,000</i>","hr"],
+    ["Who those approvers are","Role, not a person","<i>HR Head</i>, <i>CHRO</i>","hr"],
+    ["Reminder after","Hours","<i>48 hours</i>","hr"],
+    ["Pushed upward after","Days","<i>5 days</i>","hr"],
+    ["Different route for one award type","Override table","<i>Long service → automatic, HR Head confirms, no manager step</i>","hr"],
+    ["Auto-approve inside the instant band if nobody acts","On / Off","Off by default. Every auto-approval is labelled as one.","hr"],
+    ["Number of steps","Any","HR can add a step without engineering","hr"]
+   ]},
+  {head:"Caps", sub:"Limits that sit outside the chain",
+   fields:[
+    ["Per giver, per month ₹","Number","<i>₹50,000</i> — one manager can't drain a shared budget","hr"],
+    ["Per receiver, per financial year ₹","Number","<i>₹1,00,000</i> — feeds the tax counter","hr"],
+    ["Count limit per award type","Number","A cap in awards, not rupees, so a type keeps its meaning","hr"],
+    ["Whether a cap blocks or warns","Block / Warn","Block for money caps; the tax line always blocks","hr"],
+    ["Who can raise a cap","Role","And whether it needs a second person","hr"]
+   ]},
+  {head:"Hard rules", sub:"Enforced, not policy",
+   fields:[
+    ["No awarding yourself","Always on","Not a setting anywhere","lock"],
+    ["No two people repeatedly awarding each other","Always on","","lock"],
+    ["Money held before it's approved","Always on","So two approvals can't spend the same rupee","lock"],
+    ["An award can't exceed its budget","Always on","Refused before approval, with the shortfall shown","lock"]
+   ]},
+  {head:"Audit", sub:"Who gave, who approved, when, why",
+   fields:[
+    ["What's recorded","Giver, receiver, amount, note, approver, decision, comment, time","Every step, not just the outcome","lock"],
+    ["Export","Spreadsheet","For the client's own internal review","hr"],
+    ["How long it's kept","Years","<i>7 years</i>","us"],
+    ["Can an audit entry be edited","No","Corrections are new entries","lock"]
+   ]},
+  {head:"Giving from", sub:"The six ways an award arrives",
+   fields:[
+    ["The portal","On / Off","With a prompt asking the giver to write specifics","hr"],
+    ["Bulk file","On / Off","With a full cost preview before anything commits","hr"],
+    ["Teams, Slack or email","On / Off","Same rules as the portal — a channel is a front door, not an exception","hr"],
+    ["On someone's behalf","On / Off","HR gives in a manager's or the CEO's name; both people recorded","hr"],
+    ["Automatic, from a date in the people feed","On / Off","No giver and no note — the highest-volume path in year one","hr"],
+    ["Nomination with a jury","On / Off","","hr"],
+    ["Manager nudges","On / Off","<i>Nobody on your team in 60 days</i>","hr"],
+    ["What the nudge says","Text","Client's own wording","hr"]
+   ]}
+ ],
+ locked:[
+  "<b>Self-awards and reciprocal pairs</b> — blocked for everyone, always.",
+  "<b>Money is held at approval</b>, so the same rupee can never be approved twice.",
+  "<b>Audit entries are never edited.</b> A correction is a new entry sitting beside the original.",
+  "<b>An award over its budget is refused</b>, not escalated. There is no approve-anyway."
+ ],
+ edges:[
+  "<b>The approver is the person being recognised.</b> Route it to the next step up automatically and say why.",
+  "<b>The approver has left.</b> The chain names a role, not a person, so it re-points — but if nobody holds that role, the queue silently stops. Flag an unfilled role at the top of the queue.",
+  "<b>Someone leaves between submitting and approving.</b> Approving would credit a frozen balance. Refuse, explain, and let HR reject cleanly.",
+  "<b>The budget empties while an award waits.</b> Hold it, tell the budget owner, and offer the no-money version of the same award.",
+  "<b>Two approvers open the same award at once.</b> The second sees it's already decided rather than a failure.",
+  "<b>The instant limit is lowered</b> while awards are in flight. Everything already submitted keeps the old rule.",
+  "<b>A queue of four hundred after a quiet fortnight.</b> Bulk approve exists — but only on a filtered selection, never select-all.",
+  "<b>An award rejected with no reason.</b> Impossible — the reason is required and reaches the giver."
+ ]
+},
+{
+ n:"04", name:"Wallet", cat:"Set up once",
+ purpose:"Money lands in rupees and behaves the same for every award.",
+ chips:["12m expiry","Yearly cap","Tax counter","Exit freeze"],
+ groups:[
+  {head:"Expiry", sub:"How long money lasts",
+   fields:[
+    ["Expires after","Months from the day it lands","<i>12 months</i>","us"],
+    ["First reminder","Days before","<i>30 days</i> — to the employee, not to HR","hr"],
+    ["Second reminder","Days before","<i>7 days</i>","hr"],
+    ["What happens at the date","Lapses automatically","No grace period unless HR extends it individually","lock"],
+    ["Which money is spent first","The oldest","Someone with three awards has three dates; nearest goes first","lock"],
+    ["Extend one person's expiry","Once, with a reason","A second extension is refused","hr"]
+   ]},
+  {head:"Lapsed", sub:"Where unspent money goes",
+   fields:[
+    ["Goes back to","The employer","Shown as a reversal on their statement","lock"],
+    ["Kept by us","Never","Not a revenue line, not a setting","lock"],
+    ["Reported as","₹ lapsed per month, per budget","So finance can see what was given but never received","view"]
+   ]},
+  {head:"Yearly cap", sub:"Most one person can receive",
+   fields:[
+    ["Per employee, per financial year ₹","Number","<i>₹1,00,000</i>","hr"],
+    ["What happens at the cap","Blocked, with the reason shown","The giver sees why and when it resets","lock"],
+    ["Counts money-free awards","No","They have no value to count","lock"]
+   ]},
+  {head:"Tax counter", sub:"Position against the ₹15,000 line",
+   fields:[
+    ["Shown to the giver as","Running position","<i>₹12,400 of ₹15,000 used</i>","view"],
+    ["Behaviour at the line","Hard block","The exemption is cliff-edged — one rupee over changes the treatment of the whole amount","lock"],
+    ["Warn from","₹ remaining","<i>Warn under ₹3,000 left</i>","hr"],
+    ["Who sees the counter","Giver, HR, payroll","Not colleagues, not the wall","lock"],
+    ["The ₹15,000 figure itself","Set by law","Changed by us when the law changes, not per client","us"]
+   ]},
+  {head:"On exit", sub:"When someone leaves",
+   fields:[
+    ["Freezes on","Last working day, from the people feed","No manual step","lock"],
+    ["Balance left over","Returns to the employer","Same as lapsed money","lock"],
+    ["Awards in flight when they leave","Cannot be approved","The approver is told why","lock"],
+    ["People on notice","Can still receive and spend / Cannot","Working assumption is they can, until the last day","hr"]
+   ]}
+ ],
+ locked:[
+  "<b>The tax line blocks.</b> It doesn't warn and it can't be overridden — going one rupee over changes how the whole amount is taxed.",
+  "<b>Unspent money returns to the employer.</b> Never ours, under any package.",
+  "<b>Oldest money is spent first.</b> Not a preference — it's what stops money expiring while newer money sits unspent.",
+  "<b>Freeze on the last working day</b> comes from the people feed, so nobody has to remember to do it."
+ ],
+ edges:[
+  "<b>Money expires the same week someone is recognised again.</b> Two dates, two reminders, easily confused. Show which award is expiring, not just a total.",
+  "<b>An award pushes someone over the tax line.</b> Refuse before submitting, not after, and say how much room is left.",
+  "<b>Someone rejoins.</b> New employment, new balance. Nothing carries over.",
+  "<b>A last working day set in the past</b> by a correction in the people feed. Money already spent can't be unspent — record it and don't chase it.",
+  "<b>Expiry extended, then the person leaves.</b> The exit freeze wins.",
+  "<b>The tax exemption changes in a budget announcement.</b> We change the figure centrally; every client's counter moves the same day."
+ ]
+},
+{
+ n:"05", name:"Catalogue configuration", cat:"Set up once",
+ purpose:"What this client's employees are allowed to spend on. HR switches things off — it doesn't stock a shop.",
+ chips:["Blocked categories","Allowed vendors","Min / max claim","Velocity"],
+ groups:[
+  {head:"Blocked", sub:"Categories switched off for this client",
+   fields:[
+    ["Blocked categories","Multi-pick","<i>Alcohol</i>, <i>Cash-equivalent</i> — hidden entirely, not greyed out","hr"],
+    ["What's left spendable","Live count while choosing","<i>After this, 14 of 22 categories</i>","view"],
+    ["Reason recorded","Text","For the client's own policy trail","hr"],
+    ["Effect on vouchers already issued","None","A block hides the offer; it never cancels something already given","lock"]
+   ]},
+  {head:"Allowed vendors", sub:"All, or a named list",
+   fields:[
+    ["Mode","Everything / Named list only","Most clients start with everything","hr"],
+    ["Named vendors","Multi-pick","Applied as a filter on top of the categories","hr"],
+    ["Vendors added later","Included automatically / Reviewed first","If reviewing, they stay hidden until approved","hr"],
+    ["Vendor cost and our margin","Never shown","Face value only. Commercial, and not HR's business.","lock"],
+    ["Which vendors exist at all","Set by the platform side","HR chooses from the shelf; it doesn't stock the warehouse","us"]
+   ]},
+  {head:"Min / max claim", sub:"Per transaction",
+   fields:[
+    ["Smallest claim ₹","Number","<i>₹500</i>","hr"],
+    ["Largest claim ₹","Number","<i>₹50,000</i>","hr"],
+    ["Checked when","At the moment of claiming","Not at the moment of the award","lock"]
+   ]},
+  {head:"Velocity", sub:"How often someone can spend",
+   fields:[
+    ["Claims per employee per month","Number","<i>10</i>","hr"],
+    ["What happens at the limit","Blocked until the month turns","With the reset date shown","lock"],
+    ["Applies to","Everyone equally","Not per grade","lock"]
+   ]}
+ ],
+ locked:[
+  "<b>Cost, margin and stock</b> are never visible to HR. Face value only.",
+  "<b>Which vendors exist</b> is the platform side's decision. HR only switches things off.",
+  "<b>Blocking a category doesn't take the money back.</b> Employees keep the same balance and see a thinner shelf."
+ ],
+ edges:[
+  "<b>Heavy blocking.</b> If eighteen of twenty-two categories are off, balances sit unspent and expire — and the complaint lands on HR, not on us. Show the spendable count while they're choosing.",
+  "<b>A category blocked after someone already has a voucher.</b> The voucher still works. Say so before confirming.",
+  "<b>A vendor drops out.</b> Offers disappear from the shelf mid-month with no warning to HR. Surface it rather than letting employees find out.",
+  "<b>Minimum claim higher than the smallest award.</b> Someone with ₹300 can't spend it at all. Warn when the two settings contradict.",
+  "<b>Velocity limit hit on the last day of the month.</b> Say when it resets, not just that it's blocked."
+ ]
+},
+{
+ n:"06", name:"Recognition wall & broadcast", cat:"Set up once, watched",
+ purpose:"Where an award is seen — in the app, on a screen in the office, in the channel people already live in.",
+ chips:["Wall scope","TV mode","Teams / Slack","Weekly digest","Private option"],
+ groups:[
+  {head:"Wall", sub:"Who sees what",
+   fields:[
+    ["Visibility","Company-wide / Business unit / Off","Applies to existing posts too, not just new ones","hr"],
+    ["Show the amount","On / Off","<b>Off by default.</b> A wall showing amounts becomes a pay leaderboard.","hr"],
+    ["Reactions","On / Off","","hr"],
+    ["Comments","On / Off","With comments comes moderation","hr"],
+    ["Leaderboard","On / Off","Monthly, by business unit, top 10","hr"],
+    ["Posted when","The award takes effect","Never when it's submitted — nothing pending is ever visible","lock"],
+    ["Automatic milestones","In a separate strip","Kept out of the main feed so it isn't all birthdays","hr"],
+    ["Hide a post, or fix its wording","With a reason","Takes effect everywhere it was mirrored, within minutes","hr"]
+   ]},
+  {head:"Office TV", sub:"The screen in reception",
+   fields:[
+    ["On / off","Toggle","","hr"],
+    ["How a screen is paired","A code, no login","The screen has no account and can't be signed into","lock"],
+    ["What it shows","Recent recognition, rotating","Name, award type, note. Never amounts.","lock"],
+    ["Layout","Screen-safe","Large type, high contrast, safe margins","us"],
+    ["When the network drops","Keeps showing the last set","Doesn't go blank in a reception area","us"],
+    ["Consent position","Required before it ships","An unauthenticated screen showing named people needs a stated basis","lock"]
+   ]},
+  {head:"Town-hall", sub:"One award, full screen",
+   fields:[
+    ["On / off","Toggle","","hr"],
+    ["Driven from","The portal, live","Someone in HR advances it during the event","hr"],
+    ["What's shown","One award, full screen","Photo, name, award type, the note read out","hr"]
+   ]},
+  {head:"Channels", sub:"Teams, Slack, email",
+   fields:[
+    ["Post every public award","On / Off","","hr"],
+    ["Which channel","Pick","<i>#kudos</i>","hr"],
+    ["Weekly digest","On / Off","To everyone, not just recipients — that's the point of it","hr"],
+    ["Digest day and time","Pick","<i>Friday, 4pm</i>","hr"],
+    ["Hiding a post here removes the mirrored copy","Always","Otherwise moderation is theatre","lock"]
+   ]},
+  {head:"Private", sub:"Some recognition shouldn't be public",
+   fields:[
+    ["Giver can mark an award private","On / Off","Per award, chosen at the moment of giving","hr"],
+    ["A private award still counts for coverage","Always","It happened; it just isn't readable","lock"],
+    ["Who can see a private award","The giver, the receiver, HR","Nobody else, including the leaderboard","lock"],
+    ["Make something private after the fact","HR only, with a reason","","hr"]
+   ]}
+ ],
+ locked:[
+  "<b>Nothing pending ever appears.</b> Posts happen when an award takes effect, not when it's submitted.",
+  "<b>The office screen has no login and no account</b> — it's paired with a code, and it never shows amounts.",
+  "<b>A private award still counts for coverage.</b> Privacy hides the words, not the fact.",
+  "<b>Hiding a post removes it from the connected channels too.</b>"
+ ],
+ edges:[
+  "<b>An empty wall on day one.</b> The first client screenshot everyone sees. It needs a real first state, not a shrug.",
+  "<b>A note that names a client, or is too personal.</b> HR needs to hide it within minutes, from their phone, without a support ticket.",
+  "<b>Visibility switched from company-wide to one unit.</b> Posts vanish for most people. Say how many before confirming.",
+  "<b>The office screen in a public reception</b> showing employee names to visitors. This is the consent question — the feature is built but shipped last.",
+  "<b>Every third post is a birthday.</b> Automatic milestones go in their own strip, or people stop reading the feed.",
+  "<b>Someone leaves.</b> Their past recognition stays on the wall — it's a work record, not a profile. Say so, because it will be asked.",
+  "<b>The chat connection breaks.</b> Awards still work; only the mirroring stops. Don't let a broken channel block giving."
+ ]
+},
+{
+ n:"07", name:"Certificates & templates", cat:"Set up once",
+ purpose:"The artefact people keep — branded to the client, not to us.",
+ chips:["Card library","Serial-numbered PDF","Client branding","Regional language","Preview"],
+ groups:[
+  {head:"Card library", sub:"What's available to pick from",
+   fields:[
+    ["Card designs","Spot · Milestone · Festival · Values-based · Thank-you","One per situation, not one per award type","us"],
+    ["Which card an award type uses","Pick","Chosen when the award type is created","hr"],
+    ["Upload a design of their own","On / Off","Enterprise only; still has to pass the print check","us"],
+    ["Retire a card","Yes","Past certificates keep the design they were issued with","lock"]
+   ]},
+  {head:"Certificates", sub:"The file someone keeps",
+   fields:[
+    ["Format","PDF, print-ready","A4 and Letter","lock"],
+    ["Serial number","Automatic, unique","Appears on the certificate and can be checked later","lock"],
+    ["Signed by","Name and designation","<i>Meera Iyer, Chief People Officer</i>","hr"],
+    ["Signature image","Upload","Optional","hr"],
+    ["Issued when","The award takes effect","For money-free awards, at the moment it posts","lock"],
+    ["Checking a serial is genuine","Without signing in","Matters when it goes on a CV","lock"],
+    ["Reissue after a wrong name","Once, voids the original","The voided serial fails the check and says why","hr"]
+   ]},
+  {head:"Branding", sub:"Whose product this looks like",
+   fields:[
+    ["Client logo","Upload","Appears on every certificate and card","hr"],
+    ["Colours","Hex values","Checked for contrast before saving","hr"],
+    ["The client's own value names","Text list","Used as award type names for values-based awards","hr"],
+    ["Our brand","Never appears","Not a toggle. White label at every tier.","lock"]
+   ]},
+  {head:"Copy", sub:"What the giver is prompted to write",
+   fields:[
+    ["Prompt shown while writing","Text","<i>What specifically did they do, and what difference did it make?</i>","hr"],
+    ["Minimum length of the note","Characters","<i>60</i> — stops <i>great job</i> becoming the house style","hr"],
+    ["Example notes","Text list","Shown beside the box, in the client's own voice","hr"],
+    ["Templates per award type","Text","A starting sentence the giver edits","hr"]
+   ]},
+  {head:"Language", sub:"Which language it prints in",
+   fields:[
+    ["Interface language","English","At launch","lock"],
+    ["Certificate languages","Multi-pick","English plus regional, for festival and milestone sends","hr"],
+    ["How the language is chosen","From the person's record","Falls back to English if the record is blank","us"]
+   ]},
+  {head:"Preview", sub:"See it before it goes",
+   fields:[
+    ["Preview with a real name","Always available","Not lorem ipsum — a real person from the roster","hr"],
+    ["Preview the card and the certificate","Both","They're two different artefacts","hr"],
+    ["Preview before a bulk send","Required","One sample from the file, before anything commits","lock"]
+   ]}
+ ],
+ locked:[
+  "<b>Our brand never appears</b> on anything an employee sees. Not a client setting.",
+  "<b>Every certificate carries a unique serial</b> that can be checked without signing in.",
+  "<b>Past certificates keep the design and name they were issued with</b>, even after a template is retired or an award type renamed."
+ ],
+ edges:[
+  "<b>The name in the people feed is wrong.</b> The certificate is already out and possibly printed. Reissue once, void the original, and say what happened.",
+  "<b>A logo uploaded at the wrong size.</b> It prints blurred, and nobody notices until a framed certificate is on a desk. Check the resolution on upload.",
+  "<b>Client colours that fail contrast</b> on the certificate. Refuse and say which pair.",
+  "<b>An award type renamed after certificates were issued.</b> The old ones keep the old name — which is correct, and confusing. Explain it before the rename.",
+  "<b>A regional language with no template.</b> Falls back to English silently; make the fallback visible in the preview.",
+  "<b>Certificate-only awards are the whole product</b> for a client with no budget. If this part is treated as decoration, that client has nothing."
+ ]
+},
+{
+ n:"08", name:"Payroll & integrations", cat:"Set up once",
+ purpose:"Read the people data, export the tax file, no new login.",
+ chips:["PeopleStrong read","Perquisite file","SSO","Teams / Slack","Calendar"],
+ groups:[
+  {head:"HRMS", sub:"Where people come from", note:"Read only, always. Nothing we do ever writes back into the client's people system.",
+   fields:[
+    ["System","PeopleStrong first","Same pattern reused for Darwinbox, SAP, Workday, Keka","us"],
+    ["What we read","Employee master, manager chain, dates, grade band, entity, location, last working day","Nothing else","us"],
+    ["How often","Nightly","","us"],
+    ["Manager chain","The field that decides everything","If it's stale, managers recognise the wrong people","us"],
+    ["Data quality check at go-live","How many people, how many with a manager, how many with a grade","Setup can't be marked complete while the chain is badly incomplete","view"],
+    ["A failed sync","Loud banner and a notification","Silent failure means new joiners are invisible and coverage quietly flatters","lock"],
+    ["Write anything back","Never","No integration has write permission","lock"]
+   ]},
+  {head:"Payroll", sub:"The monthly file",
+   fields:[
+    ["What's in it","Employee, month, taxable value, award type","One row per taxable award","us"],
+    ["Per entity","Separate file each","Different payrolls, different cut-offs","hr"],
+    ["Payroll cut-off date","Day of month","<i>22nd</i> — client-specific, drives the whole calendar","hr"],
+    ["Ready by","Days before cut-off","<i>3 days</i>","hr"],
+    ["Format","Client's own template","Agreed at go-live and checked with a sample before real money moves","hr"],
+    ["Who downloads it","Named people","And who gets the reminder","hr"],
+    ["Reconciliation back","Rows that didn't match","Comes back from payroll and appears on the dashboard","view"],
+    ["Write back into payroll","Never","A human hands the file over. Deliberate.","lock"]
+   ]},
+  {head:"SSO", sub:"No new login",
+   fields:[
+    ["Sign-in","The client's own identity provider","","us"],
+    ["Where people enter from","A tile inside the HR system","The real front door — most HR users never see a login screen","hr"],
+    ["If sign-in breaks","Fallback route","Named people only, and logged","us"]
+   ]},
+  {head:"Channels", sub:"Teams, Slack, email",
+   fields:[
+    ["Connected workspace","Pick","","hr"],
+    ["Both directions","Give from the channel, post to the channel","Same rules as the portal","hr"],
+    ["Who connects it","Client IT","Needs their permission, not ours","hr"],
+    ["If it disconnects","Awards keep working","Only the mirroring stops","lock"]
+   ]},
+  {head:"Calendar", sub:"Things that happen on a date",
+   fields:[
+    ["Festival dates","Date list","<i>Diwali · Holi · Pongal</i> — regional, per location","hr"],
+    ["Anniversary and birthday runs","Daily, automatic","From the people feed","hr"],
+    ["How far ahead a send is prepared","Days","<i>7 days</i>, so HR can check it before it goes","hr"],
+    ["Blackout dates","Date list","Nothing sends during a results week or a restructure","hr"]
+   ]}
+ ],
+ locked:[
+  "<b>Read in, export out.</b> One direction only. We never write to the client's people or payroll systems.",
+  "<b>A failed sync is loud.</b> It can't fail quietly, because quiet failure makes coverage look better than it is.",
+  "<b>Only the fields listed are read.</b> Not salary, not performance ratings, not anything else."
+ ],
+ edges:[
+  "<b>The manager chain is 30% empty.</b> Manager giving doesn't work for a third of the company. Show it at go-live and let the client fix it before launch, not after.",
+  "<b>A restructure lands overnight.</b> Hundreds of reporting lines change. Awards in flight were routed to yesterday's approver.",
+  "<b>The payroll cut-off moves</b> because of a holiday. The whole month's calendar shifts.",
+  "<b>Payroll sends rows back that don't match</b> — usually someone who left mid-month. Someone has to own these; they land on the dashboard.",
+  "<b>Two entities with different cut-off dates.</b> Two files, two calendars, one client.",
+  "<b>A festival date differs by region.</b> Pongal isn't Diwali. Dates are per location, not per client.",
+  "<b>Sign-in is down.</b> The fallback exists, is narrow, and every use of it is logged."
+ ]
+},
+{
+ n:"09", name:"Reports", cat:"Watched weekly",
+ purpose:"Coverage first — measured against everyone eligible, never against recipients.",
+ chips:["Coverage %","Never-recognised","Manager scorecard","Budget burn","Tax exposure"],
+ groups:[
+  {head:"Coverage", sub:"The number this is judged on", note:"Distinct people recognised, over everyone eligible. A programme that recognises the same 200 people four times has covered 200 people, not 800.",
+   fields:[
+    ["Headline","% with the count beside it","<i>58% recognised; 312 people had nothing; here are their managers</i>","view"],
+    ["Period","This cycle / This FY / Rolling 12 months","","hr"],
+    ["Split by","Entity, business unit, location, grade band, manager","","hr"],
+    ["The bottom number","Everyone eligible, from a monthly snapshot","Frozen once taken, so a figure presented last month still reads the same","lock"],
+    ["Do automatic milestones count","Yes / No","<b>Still open.</b> If birthdays count, the number measures the people feed rather than the culture.","hr"],
+    ["Money-free awards count","Always","Identical weight to an award with money","lock"],
+    ["Recalculate a past month","Possible","Because the event log keeps every recognition, dated","lock"]
+   ]},
+  {head:"Never-recognised", sub:"Who's had nothing",
+   fields:[
+    ["Window","6 months / 12 months","","hr"],
+    ["Grouped by","Manager, then unit","So it's actionable, not just sad","view"],
+    ["Names individuals","Yes","A deliberate exception to the aggregate-only rule elsewhere","lock"],
+    ["Excludes","New joiners inside the tenure minimum","Otherwise every joiner shows up as neglected","hr"],
+    ["Send to managers","On / Off","With the client's own wording","hr"]
+   ]},
+  {head:"Scorecard", sub:"Per manager",
+   fields:[
+    ["Awards given","Count and ₹","","view"],
+    ["Coverage of their own team","%","<i>4 of 9 people</i>","view"],
+    ["Budget used","₹ and % of theirs","","view"],
+    ["Managers who've never given","List","The most useful column on the page","view"],
+    ["Who can see it","HR, and the manager's manager","Not peers","hr"]
+   ]},
+  {head:"Budget burn", sub:"Where the money went",
+   fields:[
+    ["By budget, owner and month","Table","","view"],
+    ["Against time elapsed","Comparison","<i>62% spent, 48% of the year gone</i>","view"],
+    ["Committed but not yet spent","₹","Approved awards not yet accepted","view"],
+    ["Lapsed","₹","Given but never received — the number nobody asks for and everyone should","view"]
+   ]},
+  {head:"Tax exposure", sub:"Position against the line",
+   fields:[
+    ["Every employee's position","₹ used of ₹15,000","","view"],
+    ["Who's near it","List","Sorted by how close","view"],
+    ["Total taxable value","₹ by month and year","Reconciles exactly with the payroll file","view"],
+    ["Who can see it","HR and finance roles only","Not general HR viewers","hr"]
+   ]},
+  {head:"Redemption", sub:"What awards were actually spent on",
+   fields:[
+    ["Category mix","Aggregate percentages","<i>Electronics 34% · Travel 22% · Wellness 18%</i>","view"],
+    ["Share of money spent before expiry","%","The measure of whether money given was money received","view"],
+    ["One person's purchases","Never shown","What a person is recognised for is a work record; what they buy is private","lock"],
+    ["Suppress small groups","Below a headcount","Stops a three-person team's category mix identifying an individual","us"]
+   ]}
+ ],
+ locked:[
+  "<b>Coverage is distinct people over everyone eligible.</b> Not negotiable per client, or it stops comparing across clients.",
+  "<b>The bottom number is a frozen monthly snapshot</b>, so a figure presented to leadership doesn't move afterwards.",
+  "<b>Individual purchases never appear.</b> Category totals only, with small groups suppressed.",
+  "<b>Recognition events are logged from the first day of the first client.</b> Every other number here can be rebuilt later. Coverage cannot."
+ ],
+ edges:[
+  "<b>A unit of six people.</b> One recognition is 17%. Show counts first and suppress percentages below a threshold.",
+  "<b>Eligibility changed mid-year.</b> The bottom number moves and last quarter's figure no longer matches. Keep the old snapshots and label the change.",
+  "<b>A manager with one direct report.</b> Their scorecard is 0% or 100%. Neither means anything.",
+  "<b>Automatic milestones counted as coverage.</b> The number looks healthy while nothing is actually happening. This is the open question.",
+  "<b>A manager who joined last month</b> appearing in never-given. Exclude by tenure.",
+  "<b>The tax figure and the payroll file disagree.</b> They can't — if they ever do, the file is right and the report is broken.",
+  "<b>Exporting the never-recognised list.</b> It's a named list of people who've been overlooked. Worth a line about how it's meant to be used."
+ ]
+},
+{
+ n:"10", name:"HR day-to-day", cat:"Opened daily",
+ purpose:"The work HR actually does in the app each week. Under two hours, when it's working.",
+ chips:["Approval queue","Bulk rewards","Nominations","Adjustments"],
+ groups:[
+  {head:"Approvals", sub:"The daily clear-down",
+   fields:[
+    ["Sorted by","How long it's waited, oldest first","Not by amount, not by date submitted","lock"],
+    ["What's on a row","Giver, receiver, award type, amount, the note, budget after approving, age","Enough to decide without clicking","hr"],
+    ["Approve","One click","","hr"],
+    ["Reject","Reason required","Reaches the giver, not just the file","lock"],
+    ["Send back for more detail","On / Off","The giver edits the note and resubmits","hr"],
+    ["Bulk approve","Filtered selection only","Never select-all. Count and total confirmed first.","lock"],
+    ["Keyboard only","Fully","This is the screen someone uses for twenty minutes a day","us"]
+   ]},
+  {head:"Bulk rewards", sub:"Service awards, festivals, annual awards",
+   fields:[
+    ["Upload","File","Or pick a group by grade, unit, tenure or location","hr"],
+    ["Checked against","The current headcount","Leavers and duplicates flagged before anything commits","lock"],
+    ["Cost preview","Rows, total ₹, which budget, what remains after","Before commit, always","lock"],
+    ["Tax preview","How many people this pushes near the line","","view"],
+    ["Bad rows","Listed with the reason","One bad row never blocks the other 3,999","lock"],
+    ["Sign-off","Once for the whole batch","Not per person","hr"],
+    ["Schedule for a date","Yes","Prepared in advance so HR can check it before it goes","hr"],
+    ["Watch it land","Per-row status until every row settles","Failed rows retried without re-uploading","hr"]
+   ]},
+  {head:"Nominations", sub:"Rounds with a jury",
+   fields:[
+    ["See entries as they arrive","Live, by unit","So thin areas can be nudged before close","view"],
+    ["Shortlist","Pick from entries","","hr"],
+    ["Jury members","People list","They see only what they need to decide","hr"],
+    ["Jury vote","Per member","","hr"],
+    ["Pick winners and credit","One action","Converts to awards through the ordinary path","hr"],
+    ["Tell everyone who didn't win","Always","No nomination ends in silence","lock"]
+   ]},
+  {head:"Adjustments", sub:"The riskiest things in the product",
+   fields:[
+    ["Undo an award not yet spent","Budget released, record reversed, post removed, certificate voided","All four together or none","lock"],
+    ["Undo an award partly spent","Not possible","Write it off instead — the person did nothing wrong","lock"],
+    ["Freeze a balance","With a reason","","hr"],
+    ["Extend one expiry","Once, with a reason","","hr"],
+    ["Correct a wrong recipient","Undo and re-give","Not an edit","lock"],
+    ["Reason","Required on all of them","","lock"],
+    ["Where they show","A separate audit view","Apart from ordinary activity, because this is what an internal audit asks for first","lock"]
+   ]}
+ ],
+ locked:[
+  "<b>Reject always needs a reason</b>, and it reaches the person who gave.",
+  "<b>Bulk approve never means select-all.</b> A filtered selection, with the count and total confirmed.",
+  "<b>An award that's been partly spent can't be undone.</b> The money is gone and the person did nothing wrong.",
+  "<b>Every correction needs a reason and sits in its own audit view.</b>"
+ ],
+ edges:[
+  "<b>A queue of four hundred after a fortnight away.</b> This is the moment the design either holds or doesn't.",
+  "<b>A bulk file with 4,000 rows and 1 bad one.</b> 3,999 credit; the one is listed and retried without re-uploading.",
+  "<b>A festival file containing people who left last week.</b> Caught against the headcount before commit, not after.",
+  "<b>Someone approves, then realises it was the wrong person.</b> Undo works — until the money is touched. The window matters and should be visible.",
+  "<b>A nomination round closes with four entries.</b> Say so before it closes, while it can still be nudged.",
+  "<b>A jury member is nominated.</b> They shouldn't vote on themselves.",
+  "<b>An expiry extended for one person</b> and word gets round. Once only, with a reason, and it's visible in the audit."
+ ]
+}
+];
+
+const PERSONAS = [
+ {name:"HR operations", role:"primary · daily · one or two people per client",
+  rows:[
+   ["What they do","Clear the approvals queue, confirm the week's automatic awards, answer two or three tickets, watch the budget, hand payroll a file each month."],
+   ["What they want","To be finished. This is one of eleven things they own."],
+   ["What breaks them","A queue they can't clear in one sitting. A number they can't explain when leadership asks."],
+   ["Design consequence","Dense, scannable, decision-per-row, keyboard-fast. No wizards in the daily path."],
+   ["Where they live in this document","Dashboard · Rewards &amp; approvals · HR day-to-day"]
+  ]},
+ {name:"HR lead / approver", role:"secondary · weekly and at setup",
+  rows:[
+   ["What they do","Set the programme up once, approve the larger awards, present coverage upward each quarter."],
+   ["What they want","To know the programme is fair, is spread, and won't create a tax surprise."],
+   ["What breaks them","Setup with no order and no sense of what's still unanswered. A percentage with no visible bottom number."],
+   ["Design consequence","Setup is a guided checklist with a completion state. Every reported number shows what it was measured against."],
+   ["Where they live in this document","Programme configuration · Wallet · Reports"]
+  ]},
+ {name:"Manager", role:"acts elsewhere · in the employee app",
+  rows:[
+   ["What they do","Give recognition, track their requests, watch their team budget — all in the employee app, never here."],
+   ["Why they're in this document","Almost every rule HR sets is felt by a manager. Limits, chains and count limits are configured here and experienced there."],
+   ["Design consequence","Every setting HR changes must state its effect on managers in plain terms at the moment of changing it."],
+   ["Where they live in this document","Who can give · Thresholds and caps · Budget by team"]
+  ]}
+];
+
+const FLOWS = {
+ "01":{sub:"Setting a new client up, in the order it actually happens",
+  steps:[
+   ["hr","Build the budgets","Team by team, with an owner and a cost centre on each"],
+   ["hr","Create award types","The ones without money first — they work straight away"],
+   ["hr","Set what they're worth","Value bands, and overrides per grade band"],
+   ["hr","Say who's eligible","And who can give each type"],
+   ["sys","Give forms appear","Generated from this, everywhere an award can be given"],
+   ["mgr","Managers can start","Nothing else needs to happen first"]
+  ],
+  end:"<b>Budgets come first, award types second.</b> Award types and rules are then the same for everyone — what differs by team is only how much there is to spend."},
+ "02":{sub:"A Tuesday morning",
+  steps:[
+   ["sys","Overnight recalculation","Coverage, budget burn and queue ages all move"],
+   ["hr","Opens the dashboard","Reads one block: what needs action"],
+   ["hr","Clicks into the queue","Seven waiting, oldest four days"],
+   ["hr","Clears them","Nothing else on this screen was touched"],
+   ["hr","Comes back","The action block is empty — the tab can close"]
+  ],
+  end:"<b>The whole screen is read only.</b> Its job is to point somewhere else and then be empty."},
+ "03":{sub:"An award above the instant limit",
+  steps:[
+   ["mgr","Submits an award","Picks a person, an amount, writes why"],
+   ["sys","Checks everything","Eligible · caps · count limit · budget · tax line"],
+   ["sys","Routes it","Above the instant limit, so it goes to the approver above"],
+   ["mgr","Sees \"sent for approval\"","Not a silent pending state"],
+   ["hr","Approves","Reads the note, sees what the budget will be after"],
+   ["sys","Money moves","Held, then credited. Giver and receiver both told."]
+  ],
+  end:"<b>Below the instant limit none of this happens</b> — it credits immediately. That band is where the programme lives or dies."},
+ "04":{sub:"Money landing and being spent",
+  steps:[
+   ["sys","Balance credited","With its own expiry date, twelve months out"],
+   ["emp","Sees it","Along with the note saying why"],
+   ["sys","Reminder at 30 days","Then again at 7 — to the employee, not to HR"],
+   ["emp","Spends it","Oldest money first, if they have more than one award"],
+   ["sys","Anything left lapses","Back to the employer. Never kept by us."]
+  ],
+  end:"<b>The happy version ends with nothing lapsing.</b> Money given but never received is a failure, even though it costs the client nothing."},
+ "05":{sub:"Setting what can be spent on",
+  steps:[
+   ["hr","Opens catalogue rules","Once, at go-live, against a policy they already have"],
+   ["hr","Blocks a category","Alcohol, usually first"],
+   ["sys","Shows what's left","\"After this, 14 of 22 categories\""],
+   ["hr","Saves","With a reason recorded"],
+   ["emp","Shelf is thinner","Same balance, fewer options. Vouchers already issued still work."]
+  ],
+  end:"<b>Blocking doesn't take the money back.</b> Block too much and balances sit unspent, then expire — and that complaint lands on HR."},
+ "06":{sub:"An award becoming public",
+  steps:[
+   ["sys","Award takes effect","Only now — nothing pending is ever visible"],
+   ["sys","Posted to the wall","Amount hidden unless the client chose otherwise"],
+   ["sys","Mirrored to the channel","Teams or Slack, if connected"],
+   ["emp","Colleagues react","Reactions, comments"],
+   ["sys","Friday digest","To everyone, not just the people who received something"]
+  ],
+  end:"<b>Automatic birthdays and anniversaries go in their own strip</b>, not this feed. Otherwise every third post is a birthday and people stop reading."},
+ "07":{sub:"From branding to something someone keeps",
+  steps:[
+   ["hr","Uploads branding","Logo, colours, the client's own value names"],
+   ["hr","Picks a template","One per award type, when the type is created"],
+   ["hr","Previews it","With a real name from the roster, not placeholder text"],
+   ["sys","Award lands","Certificate issued at that moment"],
+   ["emp","Keeps the PDF","Serial-numbered, and the serial can be checked later"]
+  ],
+  end:"<b>For a client with no budget this is the entire product.</b> Certificate-only awards are the whole of what they bought."},
+ "08":{sub:"The monthly rhythm",
+  steps:[
+   ["sys","Nightly people sync","Joiners, leavers, moves, manager chain"],
+   ["sys","Taxable value accrues","As awards land, not at year end"],
+   ["sys","File built","Three days before the client's payroll cut-off"],
+   ["hr","Downloads it","Checks it, hands it to payroll"],
+   ["hr","Payroll enters it","A human step, by design. We never write back."],
+   ["sys","Unmatched rows return","Usually someone who left mid-month — they land on the dashboard"]
+  ],
+  end:"<b>The cut-off date drives the whole calendar.</b> Miss it and someone's taxable value lands a month late in their own tax record."},
+ "09":{sub:"How the headline number gets made",
+  steps:[
+   ["sys","Headcount snapshot","Taken monthly, then frozen so figures don't move afterwards"],
+   ["sys","Every recognition logged","From the first day of the first client"],
+   ["sys","Coverage recalculated","Distinct people over everyone eligible"],
+   ["hr","Reads it weekly","Coverage, never-recognised, budget burn"],
+   ["hr","Presents it quarterly","With the count beside the percentage, always"]
+  ],
+  end:"<b>This is the only number that can't be rebuilt later.</b> If the logging isn't running from day one, that period is simply gone."},
+ "10":{sub:"An ordinary HR week — under two hours, when it's working",
+  steps:[
+   ["hr","Monday","Clears the weekend's queue, oldest first"],
+   ["hr","Tuesday","Confirms the week's automatic milestones in one action"],
+   ["hr","Wednesday","Two tickets — a balance query, a name on a certificate"],
+   ["hr","Thursday","Checks budget burn, nudges three managers who've given nothing"],
+   ["sys","Friday","Digest goes out. HR skims the wall for anything to moderate."]
+  ],
+  end:"<b>Under two hours a week is the target.</b> Every design decision in the queue should be measured against it."}
+};
+
+const WHO = {
+  hr:   ['w-hr','client sets'],
+  us:   ['w-us','we set'],
+  lock: ['w-lock','fixed'],
+  view: ['w-view','read only']
+};
+
+const rail = document.getElementById('rail');
+const pane = document.getElementById('pane');
+const qbox = document.getElementById('q');
+let cur = 0, term = '';
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function hl(s){
+  if(!term) return s;
+  try{
+    return s.replace(new RegExp('(?![^<]*>)('+term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>');
+  }catch(e){ return s; }
+}
+function partText(p){
+  let t = p.name+' '+p.purpose+' '+p.chips.join(' ');
+  p.groups.forEach(g=>{ t+=' '+g.head+' '+(g.sub||'')+' '+(g.note||'');
+    g.fields.forEach(f=>{ t+=' '+f[0]+' '+f[1]+' '+f[2]; }); });
+  t += ' '+p.locked.join(' ')+' '+p.edges.join(' ');
+  return t.toLowerCase();
+}
+
+function counts(p){
+  let f=0,e=p.edges.length,hrn=0,lockn=0;
+  p.groups.forEach(g=>{ f+=g.fields.length; g.fields.forEach(x=>{ if(x[3]==='hr')hrn++; if(x[3]==='lock')lockn++; }); });
+  return {groups:p.groups.length, fields:f, hr:hrn, lock:lockn, edges:e};
+}
+
+function buildRail(){
+  const cats = [];
+  P.forEach((p,i)=>{ if(!cats.find(c=>c.name===p.cat)) cats.push({name:p.cat,items:[]}); cats.find(c=>c.name===p.cat).items.push(i); });
+  rail.innerHTML = '<div class="rgrp">Before the parts</div>'+
+    '<div class="ritem" data-i="-1"><span class="rn">—</span><span class="rt">Who actually uses this</span><span class="rc">3</span></div>'+
+    cats.map(c=>
+    '<div class="rgrp">'+esc(c.name)+'</div>' +
+    c.items.map(i=>{
+      const p=P[i], k=counts(p);
+      return '<div class="ritem" data-i="'+i+'"><span class="rn">'+p.n+'</span><span class="rt">'+esc(p.name)+'</span><span class="rc">'+k.fields+'</span></div>';
+    }).join('')
+  ).join('');
+  rail.querySelectorAll('.ritem').forEach(el=>el.addEventListener('click',()=>show(+el.dataset.i)));
+}
+
+function showPersonas(){
+  cur = -1;
+  rail.querySelectorAll('.ritem').forEach(el=>el.classList.toggle('on', +el.dataset.i===-1));
+  pane.innerHTML =
+    '<div class="phead"><div class="pn">BEFORE THE PARTS</div><h2>Who actually uses this</h2>'+
+    '<p class="pp">Three people matter, and only the first two ever open this product. The third is here because almost every rule in it exists to be felt by them somewhere else.</p></div>'+
+    PERSONAS.map(x=>
+      '<div class="persona"><div class="ph2"><h3>'+hl(x.name)+'</h3><span class="role">'+hl(x.role)+'</span></div><dl>'+
+      x.rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+hl(r[1])+'</dd>').join('')+
+      '</dl></div>').join('')+
+    '<div class="block"><h5>Why this sits before everything else</h5><ul>'+
+      '<li><b>HR operations is who the daily screens are for.</b> If a screen would slow them down, it is wrong, however good it looks in a review.</li>'+
+      '<li><b>The HR lead only ever sees setup and reports.</b> Those two need explaining; nothing else does.</li>'+
+      '<li><b>Managers never open this product</b> — but they feel every limit set inside it. That is why each setting has to say its effect in plain words.</li>'+
+    '</ul></div>'+
+    '<div class="nav2"><button disabled><span>Previous</span>—</button><button class="r" data-go="0"><span>Next</span>'+esc(P[0].name)+'</button></div>';
+  pane.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{show(+b.dataset.go);window.scrollTo(0,0);}));
+}
+
+const ACTOR = {hr:['a-hr','HR'],mgr:['a-mgr','Manager'],emp:['a-emp','Employee'],sys:['a-sys','By itself']};
+function flowHTML(p){
+  const f = FLOWS[p.n]; if(!f) return '';
+  const steps = f.steps.map(s=>{
+    const a = ACTOR[s[0]] || ACTOR.hr;
+    return '<div class="step '+a[0]+'"><div class="who2">'+a[1]+'</div><div class="act">'+hl(s[1])+'</div><div class="det">'+hl(s[2])+'</div></div>';
+  }).join('<div class="arw">&rarr;</div>');
+  return '<div class="flowbox"><h5>When everything goes right</h5><p class="fsub">'+hl(f.sub)+'</p>'+
+    '<div class="chain">'+steps+'</div><div class="flowend">'+hl(f.end)+'</div></div>';
+}
+
+function show(i){
+  if(i===-1){ showPersonas(); return; }
+  cur = i;
+  const p = P[i], k = counts(p);
+  rail.querySelectorAll('.ritem').forEach(el=>el.classList.toggle('on', +el.dataset.i===i));
+
+  const groups = p.groups.map(g=>{
+    const rows = g.fields.map(f=>{
+      const w = WHO[f[3]] || WHO.hr;
+      return '<tr><td><b>'+hl(f[0])+'</b></td><td>'+hl(f[1])+'</td><td>'+hl(f[2])+'</td><td><span class="w '+w[0]+'">'+w[1]+'</span></td></tr>';
+    }).join('');
+    return '<details class="grp"><summary><h4>'+hl(g.head)+'</h4><span class="gs">'+hl(g.sub||'')+'</span><span class="gc">'+g.fields.length+' fields</span></summary>'+
+      '<div class="gbody">'+ (g.note?'<p class="gnote">'+hl(g.note)+'</p>':'') +
+      '<table><thead><tr><th style="width:26%">Field</th><th style="width:20%">What kind</th><th>Example / rule</th><th style="width:13%">Who changes it</th></tr></thead><tbody>'+rows+'</tbody></table></div></details>';
+  }).join('');
+
+  pane.innerHTML =
+    '<div class="phead"><div class="pn">PART '+p.n+'</div><h2>'+hl(p.name)+'</h2><p class="pp">'+hl(p.purpose)+'</p>'+
+    '<div class="chips">'+p.chips.map(c=>'<span class="chip">'+hl(c)+'</span>').join('')+'</div></div>'+
+    '<div class="stats">'+
+      '<div><div class="n">'+k.groups+'</div><div class="l">headings</div></div>'+
+      '<div><div class="n">'+k.fields+'</div><div class="l">fields in total</div></div>'+
+      '<div><div class="n">'+k.hr+'</div><div class="l">the client sets</div></div>'+
+      '<div><div class="n">'+k.lock+'</div><div class="l">fixed, nobody changes</div></div>'+
+      '<div><div class="n">'+k.edges+'</div><div class="l">edge cases</div></div>'+
+    '</div>'+
+    groups +
+    '<div class="block locked"><h5>What the client cannot change</h5><ul>'+p.locked.map(x=>'<li>'+hl(x)+'</li>').join('')+'</ul></div>'+
+    '<div class="block wrong"><h5>When it goes wrong</h5><ul>'+p.edges.map(x=>'<li>'+hl(x)+'</li>').join('')+'</ul></div>'+
+    flowHTML(p) +
+    '<div class="nav2">'+
+      (i>0?'<button data-go="'+(i-1)+'"><span>Previous</span>'+esc(P[i-1].name)+'</button>':'<button data-go="-1"><span>Previous</span>Who actually uses this</button>')+
+      (i<P.length-1?'<button class="r" data-go="'+(i+1)+'"><span>Next</span>'+esc(P[i+1].name)+'</button>':'<button class="r" disabled><span>Next</span>—</button>')+
+    '</div>';
+
+  pane.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{show(+b.dataset.go);window.scrollTo(0,0);}));
+  if(term) pane.querySelectorAll('details.grp').forEach(d=>{ if(d.innerHTML.indexOf('<mark>')>-1) d.open = true; });
+}
+
+qbox.addEventListener('input',()=>{
+  term = qbox.value.trim();
+  const t = term.toLowerCase();
+  rail.querySelectorAll('.ritem').forEach(el=>{
+    const p = P[+el.dataset.i];
+    el.classList.toggle('dim', !!t && partText(p).indexOf(t) === -1);
+  });
+  show(cur);
+});
+
+document.addEventListener('keydown',e=>{
+  if(document.activeElement === qbox) return;
+  if(e.key==='j' || e.key==='ArrowDown'){ if(cur<P.length-1){show(cur+1);window.scrollTo(0,0);} }
+  if(e.key==='k' || e.key==='ArrowUp'){ if(cur>-1){show(cur-1);window.scrollTo(0,0);} }
+  if(e.key==='/'){ e.preventDefault(); qbox.focus(); }
+});
+
+let openedForPrint=[];
+window.addEventListener('beforeprint',()=>{
+  openedForPrint=[];
+  document.querySelectorAll('details:not([open])').forEach(d=>{openedForPrint.push(d);d.open=true;});
+});
+window.addEventListener('afterprint',()=>{ openedForPrint.forEach(d=>d.open=false); openedForPrint=[]; });
+
+buildRail();
+show(0);
+</script>
+</body>
+</html>

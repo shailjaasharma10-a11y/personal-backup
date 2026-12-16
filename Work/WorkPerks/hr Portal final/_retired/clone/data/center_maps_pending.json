@@ -1,0 +1,514 @@
+[
+  {
+    "center_id": "SEED-C-CLINIC-01",
+    "name": "Apollo Clinic - Viman Nagar, Pune",
+    "provider_id": "SEED-CLINIC-01",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=13931969636608962430&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-02",
+    "name": "Vitalife Clinic Wakad",
+    "provider_id": "SEED-CLINIC-02",
+    "city": "Pimpri-Chinchwad",
+    "maps_url": "https://maps.google.com/?cid=13909966797927582475&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-03",
+    "name": "Vitalife Clinic",
+    "provider_id": "SEED-CLINIC-03",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=3458404717649031029&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-04",
+    "name": "Dr Surbhi Bhatia",
+    "provider_id": "SEED-CLINIC-04",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=5558223391699436825&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-05",
+    "name": "Qtest Diagnostics Lab & Dental | Pathology Lab | Sonography Centre | Dental lab in Kharadi",
+    "provider_id": "SEED-CLINIC-05",
+    "city": "पुणे",
+    "maps_url": "https://maps.google.com/?cid=3110023651857983790&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-06",
+    "name": "Apollo Clinic - Kharadi, Pune",
+    "provider_id": "SEED-CLINIC-06",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=8710341699722545971&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-07",
+    "name": "Glitter",
+    "provider_id": "SEED-CLINIC-07",
+    "city": "Pimpri-Chinchwad",
+    "maps_url": "https://maps.google.com/?cid=8201593620373162348&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-CLINIC-08",
+    "name": "AR 32 Signature Smiles Executive Poly Dental Care Centre ( Dentist in Kharadi ) - HQ - Branch 3",
+    "provider_id": "SEED-CLINIC-08",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=8389732780856092837&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-01",
+    "name": "Petals Kids Preschool & DayCare Balewadi",
+    "provider_id": "SEED-DAYCARE-01",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=16529616958203361276&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-02",
+    "name": "Kangaroo Kids International Preschool in Kokane Chowk - Pimple Saudagar, Pune",
+    "provider_id": "SEED-DAYCARE-02",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=11606220740776919644&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-03",
+    "name": "Jumpstart Preschool - Baner",
+    "provider_id": "SEED-DAYCARE-03",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=8852648810862714944&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-04",
+    "name": "Jumpstart Preschool - Magarpatta",
+    "provider_id": "SEED-DAYCARE-04",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=11356714239443566115&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-05",
+    "name": "Little Millennium Preschool - Wagheshwar, Pune",
+    "provider_id": "SEED-DAYCARE-05",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=13613106769401228637&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-06",
+    "name": "Kidzee Preschool - Hinjawadi Phase 1",
+    "provider_id": "SEED-DAYCARE-06",
+    "city": "Hinjawadi",
+    "maps_url": "https://maps.google.com/?cid=6422562445533001007&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-07",
+    "name": "Toddlers Nursery | Inclusive Preschool | NIBM Kondhwa",
+    "provider_id": "SEED-DAYCARE-07",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=3762590330852432878&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-DAYCARE-08",
+    "name": "Foundree Preschool & Daycare - Pimple Saudagar, Pune",
+    "provider_id": "SEED-DAYCARE-08",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=14200371899259621820&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-01",
+    "name": "Angels Nurses Bureau - Pune Branch",
+    "provider_id": "SEED-ELDERCARE-01",
+    "city": "Pimpri-Chinchwad",
+    "maps_url": "https://maps.google.com/?cid=1203953798160958558&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-02",
+    "name": "Talyan Home Nursing & First Aid Training Centre in pune",
+    "provider_id": "SEED-ELDERCARE-02",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=18174848766280595708&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-03",
+    "name": "Home Healthcare Service in Pune | Best home nursing service in Pune Kharadi",
+    "provider_id": "SEED-ELDERCARE-03",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=15024171193200241031&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-04",
+    "name": "Palash Care, Elderly Care & Recovery Center",
+    "provider_id": "SEED-ELDERCARE-04",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=17217567222324962651&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-05",
+    "name": "Indian Nursing Bureau & Home Healthcare Services | Elderly Care Services In Pune | Patient Caretaker Services In Pune",
+    "provider_id": "SEED-ELDERCARE-05",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=17054542460492534617&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-06",
+    "name": "Gulmohar Care Home | Premium Old Age Home & Senior Living | Post-Operative Care & Rehabilitation",
+    "provider_id": "SEED-ELDERCARE-06",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=8103661210249495507&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-07",
+    "name": "Indian Nursing Bureau & Home Health Care Services, pune",
+    "provider_id": "SEED-ELDERCARE-07",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=16845639510803617721&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-ELDERCARE-08",
+    "name": "24 HOUR Elderly Care Nursing service",
+    "provider_id": "SEED-ELDERCARE-08",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=15991464333257433757&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-GYM-01",
+    "name": "Decathlon Sports - SGS Mall, Camp Pune",
+    "provider_id": "SEED-GYM-01",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=5931864966825073635&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-GYM-02",
+    "name": "Sky Fitness & Wellness",
+    "provider_id": "SEED-GYM-02",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=6135828546119925578&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-GYM-03",
+    "name": "YC'S POWERHOUSE GYM",
+    "provider_id": "SEED-GYM-03",
+    "city": "Pimpri-Chinchwad",
+    "maps_url": "https://maps.google.com/?cid=12361233556141159001&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-GYM-04",
+    "name": "The Ladies Club",
+    "provider_id": "SEED-GYM-04",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=8521992921968302167&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-GYM-05",
+    "name": "YC'S Power House - Available on cult.fit | Best gym in Hinjewadi, Pune",
+    "provider_id": "SEED-GYM-05",
+    "city": "Hinjawadi",
+    "maps_url": "https://maps.google.com/?cid=9435448902340924782&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-GYM-06",
+    "name": "The Art of Living",
+    "provider_id": "SEED-GYM-06",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=3931069696779000894&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-GYM-07",
+    "name": "Clan fitness club | Best gym in Baner, Pune",
+    "provider_id": "SEED-GYM-07",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=7974749473297944517&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-GYM-08",
+    "name": "ABS FITNESS - MAGARPATTA CITY. GYM. PUNE",
+    "provider_id": "SEED-GYM-08",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=3016062648487955640&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-LAB-01",
+    "name": "Vijaya PH Diagnostic Centre",
+    "provider_id": "SEED-LAB-01",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=4841748545693685032&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-LAB-02",
+    "name": "NM Medical",
+    "provider_id": "SEED-LAB-02",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=233001313085387386&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-LAB-03",
+    "name": "Diagnopein Diagnostic Center - Wadgaon Sheri",
+    "provider_id": "SEED-LAB-03",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=9655643344516398102&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-LAB-04",
+    "name": "Redcliffe Labs - Pune (NABL Accredited) | Full Body Checkup in Pune | Diagnostic Centre in Pune",
+    "provider_id": "SEED-LAB-04",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=3203582894901439336&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-LAB-05",
+    "name": "Vijaya PH Diagnostic Centre Kalyani Nagar - Pathology & Radiology Lab | Full Body Checkup",
+    "provider_id": "SEED-LAB-05",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=16493841427161995596&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-LAB-06",
+    "name": "Diagnopein Diagnostic Center - Viman Nagar",
+    "provider_id": "SEED-LAB-06",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=7641509249601508073&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-LAB-07",
+    "name": "S S DIAGNOSTIC CENTRE",
+    "provider_id": "SEED-LAB-07",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=454483728204913582&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-LAB-08",
+    "name": "Diagnopein Diagnostic Center",
+    "provider_id": "SEED-LAB-08",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=13319786928956987939&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-MOVER-01",
+    "name": "Om Sai Packers And Movers",
+    "provider_id": "SEED-MOVER-01",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=5683615883388205113&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-MOVER-02",
+    "name": "OMX Packers And Movers",
+    "provider_id": "SEED-MOVER-02",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=14334717245601094958&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-MOVER-03",
+    "name": "Jyoti Cargo Packers & Movers",
+    "provider_id": "SEED-MOVER-03",
+    "city": "Pimpri-Chinchwad",
+    "maps_url": "https://maps.google.com/?cid=10473333925428966054&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-MOVER-04",
+    "name": "New India Packers And Movers",
+    "provider_id": "SEED-MOVER-04",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=12059298358589319103&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-MOVER-05",
+    "name": "ADO LOGISTICS PACKERS & MOVERS",
+    "provider_id": "SEED-MOVER-05",
+    "city": "Pimpri-Chinchwad",
+    "maps_url": "https://maps.google.com/?cid=18130475355415535217&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-MOVER-06",
+    "name": "Welcome Packers and Movers in Hinjewadi",
+    "provider_id": "SEED-MOVER-06",
+    "city": "Hinjawadi",
+    "maps_url": "https://maps.google.com/?cid=427258087698813791&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-MOVER-07",
+    "name": "Ashoka Packers and Movers",
+    "provider_id": "SEED-MOVER-07",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=10345021546554850669&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-MOVER-08",
+    "name": "Associated Cargo Movers and Packers Pvt Ltd",
+    "provider_id": "SEED-MOVER-08",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=7555636728537119277&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-RETAIL-01",
+    "name": "MedVista Pharmacy and Wellness",
+    "provider_id": "SEED-RETAIL-01",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=12970250546745379206&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-RETAIL-02",
+    "name": "Wellmeds Pharmacy Baner Pashan Balewadi Aundh Pune – Medicines, Supplements & Home Delivery",
+    "provider_id": "SEED-RETAIL-02",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=9685115398295936215&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-RETAIL-03",
+    "name": "MedPlus Shastrinagar",
+    "provider_id": "SEED-RETAIL-03",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=1067282891581914432&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-RETAIL-04",
+    "name": "Neulife Homeopathic Pharmacy - Kalyani Nagar",
+    "provider_id": "SEED-RETAIL-04",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=6382422156494854707&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-RETAIL-05",
+    "name": "MedPlus Kalyani Nagar Gold Adlabs Theater",
+    "provider_id": "SEED-RETAIL-05",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=7859959261389261316&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-RETAIL-06",
+    "name": "MedPlus Pharmacy",
+    "provider_id": "SEED-RETAIL-06",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=5934244797693321254&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-RETAIL-07",
+    "name": "Apollo Pharmacy Viman Nagar Clinic Pharmacy",
+    "provider_id": "SEED-RETAIL-07",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=5030757349153289427&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-RETAIL-08",
+    "name": "Manmohan Medicals",
+    "provider_id": "SEED-RETAIL-08",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=3189585527096312538&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-01",
+    "name": "NanaShree Fitness Club",
+    "provider_id": "SEED-STUDIO-01",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=7708528100267576555&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-02",
+    "name": "Just Fit Studio",
+    "provider_id": "SEED-STUDIO-02",
+    "city": "Pimpri-Chinchwad",
+    "maps_url": "https://maps.google.com/?cid=8974368445944216538&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-03",
+    "name": "Aero Fitness & Academy",
+    "provider_id": "SEED-STUDIO-03",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=14167330419366245446&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-04",
+    "name": "Sampurna Swasthya Yog Kendra - Best Yoga Classes in PCMC",
+    "provider_id": "SEED-STUDIO-04",
+    "city": "Pimpri-Chinchwad",
+    "maps_url": "https://maps.google.com/?cid=202247145935464865&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-05",
+    "name": "Indian fitness club pimple Saudagar",
+    "provider_id": "SEED-STUDIO-05",
+    "city": "Pimpri-Chinchwad",
+    "maps_url": "https://maps.google.com/?cid=17743382947650429452&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-06",
+    "name": "Hatha Yoga Institute",
+    "provider_id": "SEED-STUDIO-06",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=9262340872071258810&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-07",
+    "name": "Naina Yoga - Best Online Yoga Trainer Pune, Teacher, Classes, Yoga Instructor, Corporate Yoga, Health & Nutrition Trainer",
+    "provider_id": "SEED-STUDIO-07",
+    "city": "Pune",
+    "maps_url": "https://maps.google.com/?cid=7253182869195692958&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  },
+  {
+    "center_id": "SEED-C-STUDIO-08",
+    "name": "Katha Studio | Evolv Fitness | Zumba | Dance | Strength | Nutrition",
+    "provider_id": "SEED-STUDIO-08",
+    "city": "Pimpri-Chinchwad",
+    "maps_url": "https://maps.google.com/?cid=6094912431230456713&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "maps_link_status": "invalid"
+  }
+]

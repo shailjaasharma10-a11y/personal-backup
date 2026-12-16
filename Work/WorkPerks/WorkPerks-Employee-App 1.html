@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkPerks — Employee App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Tempo tokens */
+  --primary:#111111; --primary-active:#000000; --primary-disabled:#8FA6BE;
+  --sphere:#EF8611; --sphere-lt:#FFD9A0; --sphere-dp:#C4610A;
+  --ink:#141414; --ink2:#4A4A48; --body-soft:#6E6A64; --faint:#9A968E;
+  --on-hero:#FFFFFF; --on-hero-soft:#EAF3FB;
+
+  --home-top:#4377AD; --home-mid:#86A7C2; --home-low:#A5C2E4;
+  --cream:#FDF0E9; --cream-deep:#E9CCBA; --nutri:#F0D9CB;
+  --cool:#98B5D7; --cool-soft:#C3C9D7;
+
+  --surf:rgba(255,255,255,.95); --surf2:#FBF3EC; --surf3:#F3E7DC; --dark:#1A1A1A;
+  --line:rgba(0,0,0,.08); --line2:rgba(47,111,176,.34); --hair-warm:#E6D6C8;
+
+  --mint:#34C759; --live:#3DDC7A; --amber:#E8A13B; --rose:#E5533D; --em:#2F6FB0;
+  --bg:#FDF0E9;
+
+  --ser:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,'SF Pro Text','Inter',system-ui,sans-serif;
+  --mono:'Inter',-apple-system,system-ui,sans-serif;
+
+  --r:22px; --r-lg:18px; --r-md:12px; --r-sm:8px; --sheetr:28px;
+  --shadow:0 8px 24px rgba(0,0,0,.08);
+  --onc:var(--ink); --onc2:var(--body-soft);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#EDE8E2;font-family:var(--sans);color:var(--ink);display:flex;overflow:hidden;
+  font-feature-settings:'ss01','cv05';-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- dev rail ---------- */
+.rail{width:212px;flex:0 0 212px;height:100vh;overflow-y:auto;border-right:1px solid rgba(0,0,0,.07);padding:20px 14px 60px;background:#F5F1EC}
+.rail h6{font-size:11px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);margin:20px 0 7px}
+.rail h6:first-of-type{margin-top:16px}
+.rail .brand{font-family:var(--ser);font-size:22px;letter-spacing:-.3px;display:flex;align-items:center;gap:8px}
+.rail .brand i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 34% 30%,var(--sphere-lt),var(--sphere) 52%,var(--sphere-dp));display:block}
+.rail .sub{font-size:11px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);margin-top:4px}
+.rail button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink2);font-family:var(--sans);font-size:13px;padding:5px 10px;border-radius:9999px;cursor:pointer;line-height:1.4}
+.rail button:hover{background:rgba(0,0,0,.05);color:var(--ink)}
+.rail button.on{background:var(--primary);color:#fff;font-weight:600}
+.rail button:focus-visible,.scr button:focus-visible,.scr a:focus-visible,.scr input:focus-visible{outline:2px solid var(--em);outline-offset:2px}
+
+/* ---------- stage ---------- */
+.stage{flex:1;display:flex;align-items:center;justify-content:center;height:100vh;position:relative;
+  background:radial-gradient(700px 420px at 50% 0%, #FBF7F2, #E7E1DA)}
+.phone{width:390px;height:844px;background:var(--cream);border-radius:46px;
+  box-shadow:0 30px 90px rgba(31,25,20,.22),0 0 0 9px #FFFFFF,0 0 0 10px rgba(0,0,0,.09);
+  overflow:hidden;position:relative;display:flex;flex-direction:column}
+.notch{height:54px;flex:0 0 54px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 26px 8px;font-size:14px;font-weight:600;letter-spacing:-.2px;position:relative;z-index:30;color:var(--onc)}
+.notch .dots{display:flex;gap:5px;align-items:center}
+.notch .dots i{width:16px;height:9px;border:1.2px solid currentColor;border-radius:2.5px;display:inline-block;position:relative;opacity:.65}
+.notch .dots i::after{content:'';position:absolute;inset:1.4px;right:4px;background:currentColor;border-radius:1px}
+.scr{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative}
+.scr::-webkit-scrollbar{display:none}
+.pad{padding:0 20px}
+
+/* ---------- atmospheric canvases ---------- */
+.cv{position:absolute;inset:0;z-index:-1}
+.phone.home{background:linear-gradient(180deg,var(--home-top) 0%,var(--home-mid) 34%,var(--home-low) 62%,#CBDDEF 100%);--onc:var(--on-hero);--onc2:var(--on-hero-soft)}
+.phone.cream{background:linear-gradient(180deg,var(--cream) 0%,#F8E8DE 100%);--onc:var(--ink);--onc2:var(--body-soft)}
+.phone.cool{background:linear-gradient(180deg,var(--cool) 0%,var(--cool-soft) 46%,#E2E7EE 100%);--onc:var(--ink);--onc2:var(--ink2)}
+.card,.rowcard,.bigcard,.midcard,.sheet,.opt,.dbtn,.slot,.field,.timeline{--onc:var(--ink);--onc2:var(--body-soft)}
+
+/* ---------- type ---------- */
+.h1{font-family:var(--ser);font-size:34px;font-weight:400;line-height:1.1;letter-spacing:-.4px;margin:0;color:var(--onc)}
+.h2{font-family:var(--ser);font-size:28px;font-weight:400;line-height:1.15;letter-spacing:-.3px;margin:0;color:var(--onc)}
+.h3{font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.2px;margin:0;color:var(--onc)}
+.serif{font-family:var(--ser);font-weight:400}
+.sec{font-size:11px;font-weight:600;line-height:1.3;letter-spacing:.9px;text-transform:uppercase;color:var(--onc2);opacity:.9}
+.p{font-size:15px;line-height:1.45;letter-spacing:-.1px;color:var(--onc2);margin:0}
+.sm{font-size:13px;line-height:1.4;color:var(--onc2);opacity:.86}
+.mono{font-size:13px;font-weight:500;color:var(--onc2);font-variant-numeric:tabular-nums}
+.mint{color:var(--mint)}
+em{font-family:var(--ser);font-style:italic}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:20;transition:background .2s,box-shadow .2s}
+.hdr.solid{background:rgba(255,255,255,.82);backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--line)}
+.phone.home .hdr.solid{background:rgba(96,138,180,.72)}
+.phone.cool .hdr.solid{background:rgba(196,208,224,.82)}
+.hdr-row{display:flex;align-items:center;gap:12px;padding:6px 20px 12px}
+.ico{width:40px;height:40px;flex:0 0 40px;border-radius:9999px;border:0;background:var(--surf);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);transition:.15s}
+.ico:hover{transform:translateY(-1px)}
+.ico svg{width:19px;height:19px}
+.ico.bell{position:relative}
+.ico.bell b{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--status-live,#3DDC7A);border:2px solid #fff}
+.av{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:radial-gradient(circle at 34% 30%,var(--sphere-lt),var(--sphere) 54%,var(--sphere-dp));display:flex;align-items:center;justify-content:center;font-family:var(--ser);font-size:17px;color:#fff;cursor:pointer;border:0;box-shadow:var(--shadow)}
+
+/* ---------- floating pill tab bar ---------- */
+#tabbar{position:absolute;left:0;right:0;bottom:0;z-index:40;pointer-events:none}
+.tabs{margin:0 20px 26px;height:64px;border-radius:9999px;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);
+  box-shadow:0 10px 30px rgba(0,0,0,.13);display:flex;align-items:center;padding:0 6px;pointer-events:auto}
+.tab{flex:1;background:none;border:0;color:var(--faint);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;
+  font-family:var(--sans);font-size:10px;font-weight:500;padding:8px 0;border-radius:9999px}
+.tab.on{color:#5B8FBF}
+.tab svg{width:21px;height:21px}
+
+/* ---------- surfaces ---------- */
+.card{background:var(--surf);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.rowcard{display:flex;gap:12px;align-items:center;background:var(--surf);border-radius:var(--r-lg);padding:12px;cursor:pointer;
+  box-shadow:var(--shadow);border:0;transition:.16s;font-family:var(--sans)}
+.rowcard:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(0,0,0,.11)}
+.divider{height:1px;background:var(--line)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:500;padding:5px 11px;border-radius:9999px;
+  background:rgba(0,0,0,.05);color:var(--ink2);white-space:nowrap}
+.chip.act{background:rgba(52,199,89,.14);color:#1F8F41}
+.chip.warn{background:rgba(232,161,59,.16);color:#9A6410}
+.chip.bad{background:rgba(229,83,61,.14);color:#B23A28}
+.chip.mute{color:var(--faint)}
+.pillbtn{font-family:var(--sans);font-size:13px;font-weight:500;padding:10px 16px;border-radius:9999px;background:var(--surf);
+  border:0;box-shadow:var(--shadow);color:var(--ink);cursor:pointer;white-space:nowrap;transition:.15s}
+.pillbtn:hover{transform:translateY(-1px)}
+.pillbtn.on{background:var(--em);color:#fff}
+
+/* ---------- buttons ---------- */
+.btn{width:100%;font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:-.1px;height:54px;padding:0 24px;
+  border-radius:9999px;border:0;cursor:pointer;background:var(--primary);color:#fff;transition:.16s}
+.btn:hover{background:var(--primary-active)}
+.btn:disabled{background:var(--primary-disabled);color:#fff;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink2);box-shadow:none}
+.btn.ghost:hover{background:rgba(0,0,0,.05)}
+.phone.home .btn.ghost{color:var(--on-hero-soft)}
+.phone.home .btn.ghost:hover{background:rgba(255,255,255,.14)}
+.btn.sm{height:48px;font-size:15px}
+.dock{position:sticky;bottom:0;padding:16px 20px 26px;z-index:15}
+.phone.cream .dock{background:linear-gradient(180deg,rgba(253,240,233,0),#F9E9DF 34%)}
+.phone.home .dock{background:linear-gradient(180deg,rgba(165,194,228,0),#B9D0E8 34%)}
+.phone.cool .dock{background:linear-gradient(180deg,rgba(195,201,215,0),#D3DAE4 34%)}
+
+/* ---------- rails ---------- */
+.rail-h{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:0 20px 8px;scroll-snap-type:x mandatory}
+.rail-h::-webkit-scrollbar{display:none}
+.rail-h>*{scroll-snap-align:start;flex:0 0 auto}
+
+/* ---------- art ---------- */
+.art{position:relative;overflow:hidden;background:var(--surf3)}
+.art .g{position:absolute;inset:0}
+.art .mk{position:absolute;right:-12px;bottom:-16px;opacity:.34}
+.art .mk svg{width:108px;height:108px}
+.art.hero .mk{right:-16px;bottom:-24px;opacity:.28}
+.art.hero .mk svg{width:192px;height:192px}
+.grain{position:absolute;inset:0;opacity:.35;mix-blend-mode:soft-light;
+  background-image:radial-gradient(rgba(255,255,255,.9) .5px,transparent .5px);background-size:3px 3px}
+
+.bigcard{width:256px;border-radius:var(--r);overflow:hidden;background:var(--surf);box-shadow:var(--shadow);cursor:pointer;border:0;transition:.18s;font-family:var(--sans);text-align:left;padding:0}
+.bigcard:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.14)}
+.bigcard .art{height:138px}
+.bigcard .bd{padding:14px 16px 16px}
+.midcard{width:172px;border-radius:var(--r-lg);overflow:hidden;background:var(--surf);box-shadow:var(--shadow);cursor:pointer;border:0;transition:.18s;font-family:var(--sans);text-align:left;padding:0}
+.midcard:hover{transform:translateY(-2px)}
+.midcard .art{height:92px}
+.midcard .bd{padding:12px 13px 14px}
+.thumb{width:58px;height:58px;flex:0 0 58px;border-radius:var(--r-md);overflow:hidden;position:relative}
+
+.catshort{width:70px;flex:0 0 70px;text-align:center;cursor:pointer;background:none;border:0;padding:0;font-family:var(--sans)}
+.catshort .d{width:62px;height:62px;margin:0 auto 8px;border-radius:9999px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;box-shadow:var(--shadow);transition:.16s}
+.catshort:hover .d{transform:translateY(-2px)}
+.catshort .d svg{width:26px;height:26px;position:relative;z-index:2}
+.catshort span{font-size:12px;line-height:1.25;color:var(--onc2);display:block}
+
+/* ---------- forms ---------- */
+.field{width:100%;background:var(--surf);border:0;box-shadow:var(--shadow);border-radius:var(--r-md);padding:14px 16px;
+  color:var(--ink);font-family:var(--sans);font-size:15px;outline:none;min-height:48px}
+.field::placeholder{color:var(--faint)}
+textarea.field{resize:none;min-height:92px;line-height:1.45}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;color:var(--onc2);display:block;margin-bottom:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;background:var(--surf);border:0;box-shadow:var(--shadow);border-radius:var(--r-md);
+  padding:14px 16px;cursor:pointer;transition:.16s;font-family:var(--sans);text-align:left;color:var(--ink)}
+.opt:hover{transform:translateY(-1px)}
+.opt .rd{width:20px;height:20px;flex:0 0 20px;border-radius:50%;border:1.5px solid #C5C0B8;margin-top:2px;position:relative}
+.opt.on{background:var(--em);color:#fff;--onc:#fff;--onc2:rgba(255,255,255,.82)}
+.opt.on .rd{border-color:#fff}
+.opt.on .rd::after{content:'';position:absolute;inset:4px;border-radius:50%;background:#fff}
+.dstrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.dstrip::-webkit-scrollbar{display:none}
+.dbtn{flex:0 0 auto;width:58px;padding:12px 0;border-radius:9999px;border:0;background:var(--surf);box-shadow:var(--shadow);
+  cursor:pointer;text-align:center;font-family:var(--sans);transition:.15s}
+.dbtn .dw{font-size:11px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;color:var(--faint)}
+.dbtn .dd{font-size:19px;font-weight:600;margin-top:3px;color:var(--ink);letter-spacing:-.3px}
+.dbtn.on{background:radial-gradient(circle at 40% 26%,var(--sphere-lt),var(--sphere) 58%,var(--sphere-dp))}
+.dbtn.on .dw{color:rgba(255,255,255,.9)}.dbtn.on .dd{color:#fff}
+.dbtn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.slot{padding:14px 0;border-radius:var(--r-md);border:0;background:var(--surf);box-shadow:var(--shadow);color:var(--ink);
+  font-family:var(--sans);font-size:15px;font-weight:500;cursor:pointer;transition:.15s;font-variant-numeric:tabular-nums}
+.slot:hover{transform:translateY(-1px)}
+.slot.on{background:var(--em);color:#fff}
+.slot:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through;box-shadow:none}
+
+/* ---------- misc ---------- */
+.steps{display:flex;gap:6px;padding:0 20px 14px}
+.steps i{flex:1;height:3px;border-radius:9999px;background:rgba(0,0,0,.1)}
+.phone.home .steps i{background:rgba(255,255,255,.28)}
+.steps i.on{background:var(--primary)}
+.phone.home .steps i.on{background:#fff}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv:last-child{border-bottom:0}
+.kv .k{color:var(--body-soft)}
+.kv .v{color:var(--ink);text-align:right;font-weight:600;font-size:15px}
+.acc{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;padding:16px 0;display:flex;justify-content:space-between;align-items:center;
+  font-size:17px;font-weight:600;letter-spacing:-.2px;color:var(--onc)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:'+';color:var(--faint);font-size:19px;font-weight:400}
+.acc[open] summary::after{content:'\2013'}
+.acc .bd{padding:0 0 18px}
+.tick{display:flex;gap:11px;align-items:flex-start;font-size:15px;line-height:1.45;color:var(--onc2);margin-bottom:10px}
+.tick svg{flex:0 0 17px;margin-top:3px;color:var(--mint)}
+.tick.no svg{color:var(--faint)}
+.num{display:flex;gap:13px;margin-bottom:16px}
+.num b{flex:0 0 26px;height:26px;border-radius:50%;background:var(--surf3);display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:var(--ink2);font-weight:600}
+.note{background:var(--surf2);border-radius:var(--r-lg);padding:16px;font-size:15px;line-height:1.45;color:var(--ink2);box-shadow:var(--shadow)}
+.note.warn{background:#FBEEDA;color:#7A5310}
+.note.bad{background:#FBE4E0;color:#8E3323}
+.note b{color:var(--ink)}
+.darktile{background:var(--dark);color:#fff;border-radius:var(--r-lg);--onc:#fff;--onc2:rgba(255,255,255,.72)}
+.empty{text-align:center;padding:56px 30px}
+.empty .cir{width:72px;height:72px;margin:0 auto 22px;border-radius:50%;background:var(--surf);box-shadow:var(--shadow);
+  display:flex;align-items:center;justify-content:center;color:var(--faint)}
+.empty .cir svg{width:26px;height:26px}
+.sk{background:linear-gradient(90deg,rgba(255,255,255,.55) 25%,rgba(255,255,255,.9) 50%,rgba(255,255,255,.55) 75%);
+  background-size:220% 100%;animation:sh 1.5s infinite;border-radius:var(--r-md)}
+@keyframes sh{0%{background-position:200% 0}100%{background-position:-40% 0}}
+.fade{animation:fi .35s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pop{animation:pp .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pp{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}
+.ring{width:88px;height:88px;margin:0 auto;border-radius:50%;background:var(--surf);box-shadow:var(--shadow);
+  display:flex;align-items:center;justify-content:center}
+.ring svg{width:34px;height:34px}
+
+.phone.dawn{background:linear-gradient(180deg,#F8E7DB 0%,#F3E7E1 22%,#EAEAEC 44%,#DCE5F0 62%,#B9CFE8 82%,#A3C0E3 100%);--onc:var(--ink);--onc2:var(--body-soft)}
+.appicon{width:88px;height:88px;border-radius:23px;display:flex;align-items:center;justify-content:center;color:#fff;
+  background:linear-gradient(165deg,#F0A867 0%,#EC9350 38%,#E07E3A 72%,#D2712F 100%);
+  box-shadow:0 12px 30px rgba(206,116,45,.3),inset 0 1px 0 rgba(255,255,255,.4)}
+.appicon svg{width:42px;height:42px;stroke-width:2.1}
+.seg{display:flex;padding:6px;border-radius:9999px;background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1px rgba(0,0,0,.05),var(--shadow)}
+.segbtn{flex:1;height:52px;border:0;border-radius:9999px;background:transparent;cursor:pointer;color:var(--body-soft);
+  font-family:var(--sans);font-size:16px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:9px;transition:.18s}
+.segbtn.on{background:var(--primary);color:#fff;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.segi{width:19px;height:19px;display:block;flex:0 0 19px}
+.segi svg{width:19px;height:19px}
+.slide{position:relative;height:68px;border-radius:9999px;background:var(--primary);display:flex;align-items:center;
+  justify-content:center;overflow:hidden;touch-action:none;box-shadow:0 10px 26px rgba(0,0,0,.24)}
+.slide::after{content:'';position:absolute;inset:0;border-radius:9999px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,.14),transparent 42%);opacity:.6}
+.slide-lbl{color:#fff;font-size:16px;font-weight:600;letter-spacing:-.1px;display:flex;align-items:center;gap:10px;pointer-events:none;padding-left:44px}
+.knob{position:absolute;left:6px;top:6px;width:56px;height:56px;border-radius:50%;border:0;cursor:grab;padding:0;
+  background:radial-gradient(circle at 36% 28%,#FFD9A0,#F09B3D 48%,#E07E2A);color:#fff;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.3);touch-action:none;z-index:2}
+.knob:active{cursor:grabbing}
+.knob svg{width:22px;height:22px;stroke-width:2}
+.slide.armed .knob{cursor:default}
+@media (prefers-reduced-motion:reduce){.knob{transition:none!important}}
+
+/* ---------- ambient motion (intro backdrops) ---------- */
+
+/* ---------- splash background photo ---------- */
+.heroimg{position:absolute;inset:0;background-size:cover;background-position:50% 40%;opacity:0;transition:opacity .7s ease;
+  animation:heroDrift 42s ease-in-out infinite alternate;will-change:transform}
+@keyframes heroDrift{from{transform:scale(1.06) translateY(0)}to{transform:scale(1.17) translateY(-12px)}}
+.heroimg.ok{opacity:1}
+.herowash{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s ease;background:linear-gradient(180deg,
+  rgba(248,231,219,.60) 0%,rgba(243,231,225,.62) 20%,rgba(234,234,236,.68) 42%,
+  rgba(220,229,240,.80) 60%,rgba(185,207,232,.90) 80%,rgba(163,192,227,.96) 100%)}
+.herowash::after{content:'';position:absolute;inset:0;
+  background:radial-gradient(115% 62% at 50% 24%,rgba(255,255,255,.46),transparent 64%)}
+.herowash.ok{opacity:1}
+@media (prefers-reduced-motion:reduce){.heroimg{animation:none;transform:scale(1.06)}}
+
+/* ---------- Home discovery feed ---------- */
+
+.opener{font-size:18px;line-height:1.45;letter-spacing:-.1px;color:var(--onc2);max-width:310px}
+.opener .hl{font-family:var(--ser);font-weight:400;font-size:26px;color:var(--on-hero);letter-spacing:-.4px;
+  padding:0 3px;position:relative;top:2px}
+.opener .hl2{color:var(--on-hero);font-weight:600}
+.seeall{background:none;border:0;cursor:pointer;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--onc);
+  display:flex;align-items:center;gap:4px;padding:0;opacity:.9}
+.seeall span{width:15px;height:15px;display:block}
+.seeall span svg{width:15px;height:15px}
+.savebtn{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);
+  box-shadow:0 4px 12px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;color:var(--ink2);cursor:pointer;z-index:3}
+.savebtn svg{width:16px;height:16px}
+.savebtn.on{background:var(--primary);color:#fff}
+.savebtn.on svg{fill:#fff}
+.bigcard,.midcard,.collcard,.needcard,.banner{position:relative}
+.why{display:flex;gap:7px;align-items:flex-start;font-size:13px;line-height:1.35;color:var(--em)}
+.why svg{width:14px;height:14px;flex:0 0 14px;margin-top:2px}
+.catn{display:block;font-size:11px;font-weight:600;color:var(--faint);margin-top:2px}
+.needgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.needcard{position:relative;overflow:hidden;border:0;border-radius:var(--r-lg);padding:14px 14px 16px;min-height:104px;
+  text-align:left;cursor:pointer;box-shadow:var(--shadow);font-family:var(--sans);display:flex;flex-direction:column;justify-content:flex-end}
+.needcard .g{position:absolute;inset:0}
+.needcard .ng{position:absolute;top:10px;left:12px;width:22px;height:22px;opacity:.65}
+.needcard .ng svg{width:22px;height:22px}
+.needcard .nt{position:relative;font-family:var(--ser);font-size:18px;line-height:1.15;color:var(--ink)}
+.needcard .ns{position:relative;font-size:12px;color:var(--body-soft);margin-top:4px}
+.rank{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:var(--surf3);display:flex;align-items:center;justify-content:center;
+  font-family:var(--ser);font-size:16px;color:var(--ink)}
+.usebar{height:6px;border-radius:9999px;background:var(--surf3);overflow:hidden}
+.usebar i{display:block;height:100%;border-radius:9999px;background:var(--mint)}
+.usebar.big{height:8px}
+.banner{border-radius:var(--r);overflow:hidden;min-height:236px;cursor:pointer;box-shadow:var(--shadow);border:0;display:block;width:100%;text-align:left;padding:0}
+.banner .g{position:absolute;inset:0}
+.banner .bg2{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,.06) 0%,rgba(20,20,20,.52) 52%,rgba(20,20,20,.78) 100%)}
+.banner .bc{position:relative;padding:20px;padding-top:96px}
+.miss{display:flex;gap:12px;align-items:center;background:var(--surf);border-radius:var(--r-lg);padding:14px;box-shadow:var(--shadow);--onc:var(--ink);--onc2:var(--body-soft)}
+.miss .md{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:var(--em)}
+.miss .md.w{background:var(--amber)}
+.minipill{border:0;border-radius:9999px;background:var(--primary);color:#fff;font-family:var(--sans);font-size:13px;font-weight:600;
+  padding:9px 14px;cursor:pointer;white-space:nowrap}
+.collcard{width:250px;border-radius:var(--r);overflow:hidden;background:var(--surf);box-shadow:var(--shadow);border:0;cursor:pointer;
+  text-align:left;padding:0;font-family:var(--sans);min-height:224px}
+.collcard .g{position:absolute;left:0;right:0;top:0;height:96px}
+.collcard .cg{position:absolute;top:26px;left:20px;width:38px;height:38px;opacity:.6}
+.collcard .cg svg{width:38px;height:38px}
+.collcard .cb{position:relative;margin-top:76px;background:var(--surf);border-radius:var(--r) var(--r) 0 0;padding:16px 18px 18px}
+.newtag{position:absolute;top:10px;left:10px;z-index:3;font-size:10px;font-weight:700;letter-spacing:.9px;padding:4px 8px;
+  border-radius:9999px;background:var(--primary);color:#fff}
+.statstrip{display:flex;gap:10px}
+.statstrip>div{flex:1;background:var(--surf2);border-radius:var(--r-md);padding:10px 8px;text-align:center}
+.statstrip b{display:block;font-family:var(--ser);font-size:24px;font-weight:400;color:var(--ink);line-height:1}
+.statstrip span{display:block;font-size:11px;color:var(--body-soft);margin-top:4px}
+.story{width:276px;background:var(--surf);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px 18px;cursor:pointer;
+  --onc:var(--ink);--onc2:var(--body-soft)}
+.sav{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--ser);font-size:16px;color:#fff;background:radial-gradient(circle at 34% 30%,var(--sphere-lt),var(--sphere) 54%,var(--sphere-dp))}
+.tagpill{font-size:11px;font-weight:600;padding:3px 9px;border-radius:9999px;background:rgba(239,134,17,.14);color:#9A5A10}
+.amb{position:absolute;inset:0;overflow:hidden;animation:ambBreathe 34s ease-in-out infinite alternate;will-change:transform}
+.amb .b{position:absolute;border-radius:50%;filter:blur(44px);mix-blend-mode:screen;will-change:transform,opacity}
+.amb .b1{width:300px;height:300px;left:-60px;top:-40px;background:var(--c1);animation:ambA 26s ease-in-out infinite alternate}
+.amb .b2{width:250px;height:250px;right:-70px;top:40px;background:var(--c2);animation:ambB 33s ease-in-out infinite alternate}
+.amb .b3{width:320px;height:320px;left:20px;bottom:-90px;background:var(--c3);animation:ambC 29s ease-in-out infinite alternate}
+.amb .b4{width:180px;height:180px;right:20px;bottom:10px;background:var(--c4);animation:ambD 21s ease-in-out infinite alternate}
+.amb .b5{width:150px;height:150px;left:120px;top:120px;background:var(--c5);animation:ambE 38s ease-in-out infinite alternate;filter:blur(58px)}
+.amb .veil{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 18%,rgba(255,255,255,.34),transparent 62%)}
+.amb .gr{position:absolute;inset:0;opacity:.4;mix-blend-mode:soft-light;
+  background-image:radial-gradient(rgba(255,255,255,.85) .5px,transparent .5px);background-size:3px 3px;
+  animation:ambGrain 5.5s steps(4) infinite}
+.amb0{background:linear-gradient(165deg,#EFF5FB,#DCE9F6 46%,#C6D9EE);--c1:#7FA9D8;--c2:#F6D3AE;--c3:#A9C8E9;--c4:#FFE3BE;--c5:#8FC9D9}
+.amb1{background:linear-gradient(165deg,#FDF2EA,#F8E3D4 48%,#EFD2BE);--c1:#F3C79A;--c2:#EFA96A;--c3:#F7DCC6;--c4:#E8CBB4;--c5:#FFD9A0}
+.amb2{background:linear-gradient(165deg,#EAF2F3,#D9E7EE 44%,#C2D8E6);--c1:#8FD8B6;--c2:#8CB6DE;--c3:#CFE6DC;--c4:#A5C2E4;--c5:#6EE7B7}
+@keyframes ambBreathe{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.11) translateY(-14px)}}
+@keyframes ambA{0%{transform:translate(0,0) scale(1);opacity:.85}50%{transform:translate(70px,58px) scale(1.16);opacity:.62}100%{transform:translate(24px,120px) scale(.94);opacity:.9}}
+@keyframes ambB{0%{transform:translate(0,0) scale(1.05);opacity:.7}50%{transform:translate(-84px,72px) scale(.9);opacity:.92}100%{transform:translate(-30px,150px) scale(1.18);opacity:.66}}
+@keyframes ambC{0%{transform:translate(0,0) scale(1);opacity:.78}50%{transform:translate(84px,-56px) scale(1.14);opacity:.58}100%{transform:translate(-46px,-16px) scale(1.02);opacity:.84}}
+@keyframes ambD{0%{transform:translate(0,0) scale(.94);opacity:.6}50%{transform:translate(-56px,-88px) scale(1.24);opacity:.85}100%{transform:translate(28px,-40px) scale(1);opacity:.55}}
+@keyframes ambE{0%{transform:translate(0,0) scale(1.1);opacity:.5}50%{transform:translate(96px,86px) scale(.86);opacity:.74}100%{transform:translate(-58px,54px) scale(1.2);opacity:.46}}
+@keyframes ambGrain{0%{transform:translate(0,0)}25%{transform:translate(-1px,1px)}50%{transform:translate(1px,-1px)}75%{transform:translate(-1px,-1px)}100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){.amb,.amb .b,.amb .gr{animation:none!important}.amb{transform:scale(1.04)}}
+.livedot{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--live);position:relative;flex:0 0 22px}
+.livedot::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--live);animation:pulse 2.4s ease-in-out infinite}
+.livering{position:relative}
+.livering::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--live);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:.3;transform:scale(1.07)}}
+.spin{width:34px;height:34px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sp .8s linear infinite;margin:0 auto}
+.phone.cream .spin{border-color:rgba(0,0,0,.12);border-top-color:var(--ink)}
+@keyframes sp{to{transform:rotate(360deg)}}
+.sphere{border-radius:50%;background:radial-gradient(circle at 34% 28%,#FFF0D6,var(--sphere-lt) 22%,var(--sphere) 58%,var(--sphere-dp));
+  box-shadow:0 12px 30px rgba(239,134,17,.4)}
+.sheetwrap{position:absolute;inset:0;z-index:60;display:none}
+.sheetwrap.open{display:block}
+.sheetwrap .bk{position:absolute;inset:0;background:rgba(20,20,20,.34);backdrop-filter:blur(3px)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surf2);border-radius:var(--sheetr) var(--sheetr) 0 0;
+  padding:8px 20px 28px;max-height:78%;overflow-y:auto;animation:up .3s cubic-bezier(.2,.9,.3,1)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.grab{width:38px;height:5px;border-radius:9999px;background:rgba(0,0,0,.14);margin:6px auto 18px}
+.mb4{margin-bottom:4px}.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}
+.mb20{margin-bottom:20px}.mb24{margin-bottom:24px}.mb32{margin-bottom:32px}
+.mt4{margin-top:4px}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt24{margin-top:24px}.mt32{margin-top:32px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stack>*+*{margin-top:10px}
+.privacy{text-align:center;font-size:13px;color:var(--faint);padding:22px 20px 0}
+@media(max-width:900px){.rail{display:none}.stage{align-items:flex-start;background:none}.phone{width:100%;height:100vh;border-radius:0;box-shadow:none}}
+</style>
+</head>
+<body>
+
+<nav class="rail">
+  <div class="brand">Work<span>Perks</span></div>
+  <div class="sub">Employee app · prototype</div>
+  <div id="railnav"></div>
+</nav>
+
+<div class="stage">
+  <div class="phone">
+    <div class="notch"><span id="clock">9:41</span><span class="dots"><i></i></span></div>
+    <div class="scr" id="scr"></div>
+    <div id="tabbar"></div>
+    <div class="sheetwrap" id="sheetwrap"><div class="bk" data-act="closesheet"></div><div class="sheet" id="sheet"></div></div>
+  </div>
+</div>
+
+<script>
+
+/* ---- Splash background photo. Swap HERO to any image URL, or a local file next to this HTML. ---- */
+const HEROES={
+  movement:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?fm=jpg&q=70&w=1200&auto=format&fit=crop',
+  studio:'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?fm=jpg&q=70&w=1200&auto=format&fit=crop',
+  abstract:'https://images.unsplash.com/photo-1487088678257-3a541e6e3922?fm=jpg&q=70&w=1200&auto=format&fit=crop'
+};
+const HERO=HEROES.movement;
+const CAT=[{"n":"Fitness & Movement","d":"Gyms, studios, courts and kit — from a single class to an annual membership.","s":[{"id":"b00","t":"Gym & fitness memberships","f":"flexi","act":"Subscribe","ph":1,"amt":"₹24,000 / year","st":"Cashless from your flexi allowance","why":"The Health or Gym Membership head is the largest serviceable amount on the flexi menu and the most consistently unclaimed. Book directly and it deducts as you go, instead of paying a year upfront and claiming back.","inc":["Annual membership at the negotiated corporate rate","Access to all standard equipment and floor areas","Group classes on the gym timetable","Multi-branch and multi-city access where the chain offers it"],"exc":["Monthly and quarterly terms — the corporate rate is annual","Personal training packages — billed by the gym directly","Locker rental, towel service and café spend"],"v":["Annual gym membership","Premium chain annual membership"],"vend":["cult.fit","FITPASS","Fitness First India","Anytime Fitness","Snap Fitness","Gold’s Gym"],"cl":"Fitness network"},{"id":"b01","t":"Studios & group classes","f":"flexi","act":"Book","ph":1,"amt":"From your ₹24,000 head","st":"Cashless, per session or pack","why":"Same head, taken as sessions rather than a membership — the format most people actually want and the one claiming back handles worst — a ₹400 class is never worth a formt worth a claim form.","inc":["The session or class pack at the negotiated rate","Mat, props and studio equipment","Beginner-friendly and single-session slots","Both in-studio and online formats where offered"],"exc":["Teacher-training and certification courses","Retreats and offsite intensives","Missed-class fees where the studio charges them"],"v":["Yoga","Pilates & barre","CrossFit & functional","Dance","Martial arts & boxing"],"vend":["cult.fit","FITPASS","Sarva Yoga","The Yoga Institute","Zumba India network","city studio panel"],"cl":"Fitness network"},{"id":"b02","t":"Fitness tracking & digital workouts","f":"member","act":"Subscribe","ph":1,"amt":"Member price","st":"Goods — no tax exemption applies","why":"Wearables and a digital workout subscription. Home equipment was dropped — Amazon competes on price and the employee can check in one tap. At-home personal trainers were dropped too: vetting individuals who enter someone’s home is a safety ","inc":["The device or equipment itself","Manufacturer warranty","Delivery and standard installation","Companion app subscription where bundled"],"exc":["Extended warranty and AMC","Accessories bought separately","Repair after the warranty lapses"],"v":["Fitness wearable","Smart scale","Digital fitness subscription — at-home workouts"],"vend":["Dr Store (owned)","Decathlon","Cultsport","Noise","boAt","Fire-Boltt"],"cl":"Electronics & marketplace goods"}]},{"n":"Health & Clinical Care","d":"Cover, consultations, tests, pharmacy, dental, vision and structured health programmes.","s":[{"id":"b03","t":"Doctor consultations","f":"member","act":"Book","ph":1,"amt":"Member price","st":"Not covered by your policy","why":"Outpatient treatment is a named exclusion on the group policy and there is no OPD head. Everything here is out of pocket today, at whatever the clinic charges.","inc":["The consult — video or in-clinic","Digital prescription","A follow-up inside the standard window","Referral to a specialist where needed"],"exc":["Medicines and tests prescribed at the consult","Procedures done during the visit","Home visits"],"v":["Online doctor consultation","General physician (OPD)","Specialist consult (OPD)","Psychiatrist consult","Follow-up consult"],"vend":["Bajaj Health (owned)","Vidal Quick Consult (in-group)","Practo","Apollo 24|7","Tata 1mg","MediBuddy"],"cl":"Clinical — owned supply"},{"id":"b04","t":"Diagnostics & lab tests","f":"member","act":"Book","ph":1,"amt":"Member price","st":"Covered only around a hospital stay","why":"Your policy pays for tests 30 days before and 60 days after a hospitalisation. A standalone test — the kind you actually book — is entirely unfunded.","inc":["Home sample collection in serviced pin codes","The test panel as listed","Digital report","Doctor interpretation where bundled"],"exc":["Imaging that needs a hospital visit — MRI, CT, PET","Repeat tests inside the same cycle","Reports needed for visa, insurance or employment"],"v":["Home sample collection","Full-body health panel","Targeted panel","Imaging & scans","Family bundle"],"vend":["Bajaj Health (owned)","Healthians","Thyrocare","Dr Lal PathLabs","Metropolis","Redcliffe Labs"],"cl":"Clinical — owned supply"},{"id":"b05","t":"Preventive health checks","f":"member","act":"Book","ph":1,"amt":"You pay","st":"Your company has no programme yet","why":"Absent from every company policy today. The OSH Code 2020 obliges employers with 20 or more staff to arrange periodic medical examination — this is a compliance requirement before it is a perk.","inc":["The panel appropriate to age and gender","Sample collection at centre, on-site or at home","Physician review of the report","Employer-level aggregate reporting, never individual"],"exc":["Follow-up treatment for anything found","Specialist referrals","Dependants, unless the employer extends the programme"],"v":["Master health check-up","Executive health check-up","On-site health camp","Statutory occupational health examination","Health risk assessment"],"vend":["Bajaj Health (owned)","Vidal HRA (in-group)","Healthians","Thyrocare","Apollo Health Check","Dr Lal PathLabs"],"cl":"Clinical — owned supply"},{"id":"b06","t":"Pharmacy & medical supplies","f":"member","act":"Buy","ph":1,"amt":"Member price","st":"Delivered, negotiated rate","why":"Goods. The device range is already stocked, so this shelf needs filling rather than sourcing.","inc":["The medicine or device at the negotiated rate","Home delivery in serviced pin codes","Prescription validation","Manufacturer warranty on devices"],"exc":["Schedule X and narcotic drugs","Anything without a valid prescription where one is required","Consumables and refills after the first pack"],"v":["Chronic medicine refill","Over-the-counter & wellness","BP monitor","Glucometer & strips","CGM system"],"vend":["Indevice (existing)","Dr Store (owned)","Tata 1mg","PharmEasy","Apollo Pharmacy","Netmeds"],"cl":"Pharmacy & nutrition goods"},{"id":"b07","t":"Dental & eye care","f":"member","act":"Book","ph":3,"amt":"Member price","st":"Explicitly excluded from cover","why":"Corrective dental work, spectacles and Lasik are all named exclusions on your group policy, so nothing here is claimable. Dental is worth listing because clinics have idle chairs and do not publish prices — corporate rates run well below wa","inc":["Consultation and diagnosis","The procedure at the negotiated rate","Standard materials"],"exc":["Cosmetic dentistry — whitening, veneers, aligners for appearance","All of it is excluded from your group policy, so nothing here is claimable","Frames, contact lenses and Lasik — priced separately by the optician"],"v":["Dental check-up & cleaning","Fillings & root canal","Orthodontics","Eye test"],"vend":["Clove Dental","Sabka Dentist","FMS Dental","Lenskart","Titan Eyeplus","Specsmakers"],"cl":"Dental & vision chains"},{"id":"b08","t":"Health programmes & assessments","f":"member","act":"Enrol","ph":1,"amt":"You pay","st":"Not funded at your company","why":"Coach-led programmes with tracking between sessions, run as owned supply. Deliberately the generic set an employer will fund for a whole population rather than a long clinical menu — the two cessation programmes plus the metabolic condition","inc":["Baseline assessment and goal setting","Coach or counsellor sessions across the programme","Tracking and check-ins between sessions","Programme materials and app access"],"exc":["Nothing at your company funds this today","Medicines, nicotine replacement and supplements","Diagnostic tests ordered during the programme"],"v":["Quit smoking & tobacco cessation","Alcohol use assessment","Pre-diabetes","Diabetes","Cholesterol & cardiac risk"],"vend":["Bajaj Health care programmes (owned)","Fitterfly","HealthifyMe","Wellthy Therapeutics","Zyla Health","BeatO"],"cl":"Clinical — owned supply"}]},{"n":"Mind & Emotional Wellbeing","d":"One assistance programme covering counselling, self-help and assessment — plus the sessions a company runs for everyone.","s":[{"id":"b09","t":"Employee Assistance Programme","f":"member","act":"Book","ph":2,"amt":"You pay","st":"No programme at your company today","why":"An employer does not buy therapy — it buys an EAP, and the counselling sits inside it along with the helpline, the self-help app and the assessment. One contract, one vendor. Indian panels run 13 to 20 Indian languages with NIMHANS-validate","inc":["Confidential sessions with a qualified counsellor","13+ Indian languages across the panel","Video, audio, chat or in-person, your choice","Continuity with the same counsellor across sessions"],"exc":["Nothing at your company funds this today","Psychiatric treatment and medication — that is clinical care","Inpatient or rehabilitation admission"],"v":["Counselling sessions","Wellbeing app subscription","Wellbeing assessment & survey"],"vend":["Mindsure (owned)","1to1help","YourDOST","Amaha (formerly InnerHour)","Silver Oak Health","TalktoAngel"],"cl":"EAP panel"},{"id":"b10","t":"Workshops & sensitisation","f":"budget","act":"Arrange","ph":2,"amt":"Free for you","st":"HR buys it — no cost to you","why":"Cohort delivery, priced per session rather than per head — the format that reaches people who would never book a counsellor. POSH leads because it is the one session an Indian employer must run: the 2013 Act obliges any workplace with 10 or","inc":["Facilitator and session delivery, onsite or virtual","Session materials and handouts","Attendance reporting at group level","Recording where the facilitator permits"],"exc":["One-to-one follow-up arising from a session — that sits in the assistance programme","Bereavement and grief support — individual and reactive, not something scheduled on a calendar","Statutory Internal Committee constitution and case handling — POSH training is not POSH compliance"],"v":["POSH awareness & sensitisation","Mental health & burnout awareness session","Manager sensitisation — spotting distress","Women’s wellbeing session","Mindfulness & focus session"],"vend":["1to1help","YourDOST","Silver Oak Health","Manah Wellness","Rainmaker (POSH)","Complykaro (POSH)"],"cl":"EAP panel"}]},{"n":"Nutrition & Food","d":"Diet guidance, supplements and the meals a company already pays for.","s":[{"id":"b11","t":"Diet & nutrition consults","f":"member","act":"Book","ph":1,"amt":"You pay","st":"Not funded at your company","why":"Programmes at 30, 60, 90 and 365 days already exist and are running — dietitian-led, with tracking between sessions.","inc":["Consultation with a qualified dietitian","A single consult, or an ongoing plan with check-ins and revisions","A personalised plan for the programme term","App-based logging and tracking"],"exc":["Nothing at your company funds this today","Food, meal kits and groceries","Supplements recommended in the plan"],"v":["Single dietitian consult","30-day plan","90-day plan","Annual plan","Condition-linked clinical diet"],"vend":["Bajaj Health (owned)","HealthifyMe","Fitelo","Fitterfly","Zyla Health","Cloudnine Nutrition"],"cl":"Clinical — owned supply"},{"id":"b12","t":"Sports nutrition & supplements","f":"member","act":"Buy","ph":1,"amt":"Member price","st":"Goods — negotiated rate","why":"The biggest block of stock already on the shelf: thirty-three SKUs across two suppliers. An attachment to a fitness booking, not a destination.","inc":["The product at the negotiated rate","Delivery in serviced pin codes","Manufacturer authenticity guarantee"],"exc":["Dietitian guidance on what to take — that is a separate consult","Returns on opened tubs","Anything requiring a prescription"],"v":["Whey & protein","Multivitamins","Creatine","Omega-3","Protein snacks"],"vend":["Nutriworld (owned)","HealthKart","MuscleBlaze","Optimum Nutrition India","GNC India","Fast&Up"],"cl":"Pharmacy & nutrition goods"}]},{"n":"Family, Kids & Care","d":"Childcare, maternity, child development, elder care and specialist therapy.","s":[{"id":"b13","t":"Childcare & crèche","f":"member","act":"Enrol","ph":3,"amt":"You pay","st":"No crèche head or policy exists","why":"No crèche head, no daycare policy, and no reference to the Maternity Benefit Act crèche obligation anywhere. This is India's hardest structural supply gap and the one parents ask about first.","inc":["Centre fee for the booked days or seat","Meals and snacks at the centre","Daily activity and development updates","CCTV-enabled premises and background-verified staff"],"exc":["Admission fee, deposit and annual charges — usually on the parent","Transport between home, centre and office","Nappies, formula and personal supplies"],"v":["Full-day daycare","Half-day daycare","At-home nanny or aaya"],"vend":["KLAY","Footprints Childcare","ProEves","Sunshine Preschools","Podar Jumbo Kids","EuroKids"],"cl":"Childcare network"},{"id":"b14","t":"Maternity & new parent","f":"ins","act":"Book","ph":1,"amt":"₹50,000 – ₹75,000","st":"Cashless at network hospitals","why":"₹50,000 for a normal delivery and ₹75,000 for a caesarean, first two deliveries. Twins at 150% and triplets at 200%. Pre and post-natal OPD up to ₹5,000 sits inside that limit.","inc":["Delivery at a network hospital, cashless","Pre and post-natal OPD inside the maternity limit","Lactation and new-parent guidance","Newborn covered from day one, if enrolled within 15 days"],"exc":["Anything above the maternity limit","Fertility and assisted conception — a named policy exclusion","Nine-month waiting period applies"],"v":["Delivery at a network hospital","Pre-natal consults","Post-natal care","Lactation support","Birthing & parenting class"],"vend":["Vidal Femme Connect (in-group)","Cloudnine","Apollo Cradle","Motherhood Hospitals","Nurture by Proactive","Maater"],"cl":"Insurance & TPA"},{"id":"b15","t":"Elder & parent care","f":"member","act":"Book","ph":3,"amt":"Member price","st":"Only insurance enrolment exists","why":"Parents appear in exactly one place — an insurance enrolment you pay for yourself, ₹19,562 to ₹35,776 for ₹2 to ₹5 lakh of cover. Everything else here is unfunded.","inc":["The visit, session or programme as booked","Trained attendant or nurse for the booked hours","Care plan and family updates"],"exc":["Medicines, consumables and equipment","Hospitalisation — that runs through the parent insurance policy","Round-the-clock live-in care unless separately contracted"],"v":["Parent health check","Home nursing visit","Physiotherapy at home","Emergency response"],"vend":["Emoha","Portea Medical","Anvayaa","KITES Senior Care","Care24","Tribeca Care"],"cl":"Eldercare & home health"}]},{"n":"Learning & Development","d":"Courses, certifications, degrees, reading and the skills either side of them.","s":[{"id":"b16","t":"Short courses","f":"policy","act":"Enrol","ph":2,"amt":"₹30,000 / year","st":"Company pays 75%, you pay 25%","why":"Any number of courses inside the annual cap, from approved platforms. Business Head approval is needed before you enrol, and the company share is paid directly.","inc":["Course fee, 75% employer and 25% employee","Platform access for the course duration","Certificate of completion","Any number of courses inside the annual cap"],"exc":["Platforms outside the approved partner list","Courses with no stated link to the current role","Anything above the annual cap"],"v":["Technical skills course","Business & management course","Data & analytics course","Design & product course","Role-specific compliance course"],"vend":["Coursera","LinkedIn Learning","Udemy","upGrad","Great Learning","Simplilearn"],"cl":"Learning platforms"},{"id":"b17","t":"Certifications","f":"policy","act":"Enrol","ph":2,"amt":"₹1L – ₹2L by band","st":"Company pays 75%, you pay 25%","why":"₹1,00,000 for GB02 to GB04 and ₹2,00,000 for GB05 to GB06, case-by-case above that. Six months as a full-time employee. Fees go direct to the institute; your share comes out of salary over 6 to 12 months.","inc":["Fee paid direct to the institute, 75% employer share","Study materials the institute includes","One exam attempt"],"exc":["Re-examination and re-registration fees","Travel and stay for classroom sessions","Membership renewal after certification"],"v":["Technical certification","Functional certification","Institute programme — online","Institute programme — classroom","Exam & renewal fee"],"vend":["Simplilearn","Great Learning","upGrad","NIIT","Edureka","Henry Harvin"],"cl":"Learning platforms"},{"id":"b18","t":"Higher education","f":"policy","act":"Enrol","ph":2,"amt":"Up to ₹5,00,000","st":"Company pays 75%, you pay 25%","why":"₹2.5 lakh for GB02 to GB04, ₹5 lakh for GB05 and above. Twelve months as a full-time employee and an A+ or A rating, with B admitted on Business Head approval.","inc":["Tuition up to the band cap, 75% employer share","Fee paid direct to the institute","Employee share recovered over 6 to 12 salary instalments"],"exc":["Hostel, mess and living costs","Fees above the cap","Programmes started before approval"],"v":["Degree","Diploma","Executive programme","Campus visit travel & stay"],"vend":["upGrad","Emeritus","Jaro Education","Talentedge","IIM/ISB/BITS online","institute direct"],"cl":"Learning platforms"},{"id":"b19","t":"Books & periodicals","f":"flexi","act":"Buy","ph":1,"amt":"₹12,000 / year","st":"Cashless from your flexi allowance","why":"A ₹12,000 head with no written rules behind it — an amount without guidance, which is exactly why so little of it gets claimed.","inc":["Print, digital and audio titles","Journal and periodical subscriptions","Delivery in serviced pin codes"],"exc":["Anything above the annual head","Stationery and non-book items","Gift purchases for others"],"v":["Print books","E-books","Audiobooks","Journals & periodicals","Research access"],"vend":["Amazon","Kindle","Audible","Storytel","Kuku FM","Crossword"],"cl":"Electronics & marketplace goods"},{"id":"b20","t":"Software, subscriptions & memberships","f":"member","act":"Subscribe","ph":3,"amt":"You pay","st":"Not funded at your company","why":"Everything you subscribe to for work, in one place — AI and productivity tools, professional bodies, publications. Nothing in your policies funds any of it: the laptop policy is hardware-only and bars non-approved installs, and the educatio","inc":["The licence or membership at list or negotiated rate","Standard support from the provider","Renewal reminders before the subscription lapses","Both individual seats and single-user memberships"],"exc":["Nothing at your company funds this today","Enterprise or team seats — those go through IT procurement","Anything the laptop policy bars from being installed"],"v":["AI assistant subscription","Coding assistant","Design & creative tools","Productivity suite","Cloud storage"],"vend":["direct","Zoho","Freshworks","professional bodies","ICAI / ICSI / IEI / PMI India","conference organisers"],"cl":"IT asset & software"}]},{"n":"Devices & Connectivity","d":"Handset, laptop, home internet, software and the kit around them.","s":[{"id":"b21","t":"Mobile handset","f":"flexi","act":"Buy","ph":1,"amt":"₹48,000 / year","st":"Cashless from your flexi allowance","why":"The largest goods head on the flexi menu. No written policy behind it, so what qualifies is anyone's guess until you try to claim.","inc":["The handset at the negotiated rate","Manufacturer warranty","Delivery and standard setup","Exchange value where a trade-in applies"],"exc":["Anything above the annual head","Accessories bought separately","Screen protection and damage cover unless bought as an add-on"],"v":["Flagship handset","Mid-range handset","Handset on EMI","Trade-in & upgrade","Extended warranty"],"vend":["Amazon","Flipkart","Croma","Reliance Digital","Vijay Sales","ONDC electronics rail"],"cl":"Electronics & marketplace goods"},{"id":"b22","t":"Work laptop & IT asset","f":"policy","act":"Request","ph":2,"amt":"Company issued","st":"No cost to you as standard","why":"Company-procured, with the default configuration set by your band and role. Refreshed at three years for Windows machines and four for a MacBook. A higher spec is yours to fund over 36 monthly deductions.","inc":["Company-procured device at the standard configuration for the band","Warranty and support for the asset life","Repair inside warranty","Standby device while yours is being fixed"],"exc":["A higher configuration — funded by the employee over 36 salary instalments","50% of any out-of-warranty damage cost","Damage not reported within 15 days"],"v":["Higher-spec upgrade on EMI","Accessory replacement","Repair & servicing","Standby device","End-of-term buyout"],"vend":["existing IT procurement","Redington","Ingram Micro"],"cl":"IT asset & software"},{"id":"b23","t":"Accessories & peripherals","f":"member","act":"Buy","ph":1,"amt":"Member price","st":"Goods — negotiated rate","why":"Employee-funded and already reachable through existing supply. Stocking work, not a negotiation.","inc":["The item at the negotiated rate","Manufacturer warranty","Delivery"],"exc":["Anything above the flexi head","Extended warranty and AMC","Repair after warranty"],"v":["Headphones","External monitor","Keyboard & mouse","Docking station","Chargers & cables"],"vend":["Amazon","Croma","boAt","Portronics","Zebronics","ONDC electronics rail"],"cl":"Electronics & marketplace goods"}]},{"n":"Travel","d":"Business travel, personal travel and getaways — flights, stays and everything booked around them.","s":[{"id":"b24","t":"Domestic business travel","f":"policy","act":"Book","ph":2,"amt":"₹2,500 – ₹11,000 / night","st":"Cashless to your band cap","why":"Flights and hotels booked with manager approval in the flow. Limits run by band and city tier. A company guest house is first preference wherever one exists, and self-arranged stay pays 25% of your limit.","inc":["Flight or train at the class set by band","Hotel up to the band and city-tier cap","Company guest house where one exists — first preference","Meals and laundry allowance on tour"],"exc":["Flights between Mumbai and Pune below GB08A","Alcohol, unless Business Head approved","Personal extensions and companions"],"v":["Flight — class by band","Train","Hotel to band cap","Company guest house","Intra-city while on tour"],"vend":["MakeMyTrip myBiz","Yatra for Business","Cleartrip for Business","EaseMyTrip","TravelPerk (via partner)","ITILITE"],"cl":"Corporate travel desk"},{"id":"b25","t":"International & contest travel","f":"policy","act":"Book","ph":2,"amt":"₹11,000 – ₹22,000 / night","st":"Cashless to the trip budget","why":"GB05A and above for business travel, GB03A and above for contest trips. Daily allowance of ₹6,000 to ₹10,000 against actual bills, two trips a financial year at most.","inc":["Flight at the class set by band","Hotel and occupancy by band","Visa processing and travel insurance","Group itinerary and sightseeing"],"exc":["Pre and post-trip personal extensions","Family, unless invited as part of the contest","Shopping and personal spend"],"v":["Flight — class by band","Hotel — occupancy by band","Visa processing","Travel insurance","Sightseeing & itinerary"],"vend":["MakeMyTrip myBiz","Thomas Cook India","SOTC","ITILITE","contest travel partner"],"cl":"Corporate travel desk"},{"id":"b26","t":"Personal & family travel","f":"flexi","act":"Book","ph":2,"amt":"₹50,000 – ₹1,50,000","st":"Slab by band · GB04 and above","why":"A fixed slab inside your salary rather than something you declare — ₹1.5 lakh at GB08 and above, down to nothing at GB01 to GB03. No written claim rules exist, which is the first thing to fix.","inc":["Flight, train or stay booked against the LTA slab","Booking for declared dependants travelling with you","Slab by band — ₹1.5L at GB08+, down to nil at GB01–03","Fare only, which is all the exemption ever covered"],"exc":["The LTA exemption does not exist under the new tax regime — verify the employee’s regime before treating this as a benefit","International travel — the exemption is domestic only","Only travel fare qualifies, never hotels, food or sightseeing"],"v":["Domestic flight","Train","Hotel & stay","Holiday package","Booking for dependants"],"vend":["MakeMyTrip","Yatra","Cleartrip","IRCTC","EaseMyTrip","Ixigo"],"cl":"Corporate travel desk"}]},{"n":"Relocation & Living","d":"Moving a household and setting it up again, from the truck to the furniture in it.","s":[{"id":"b27","t":"Intercity relocation","f":"policy","act":"Arrange","ph":2,"amt":"₹20,000 – ₹1,80,000","st":"Cashless to your band and distance cap","why":"Household goods and vehicle transport, with the limit set by your band and the distance moved across 250, 500, 1000 and 1500-plus kilometre slabs. Insurance, packing and taxes are inside that figure.","inc":["Packing materials and labour","Dismantling and reassembly of furniture","Loading, transport and unloading","Transit insurance"],"exc":["Anything above the band and distance cap","Last-minute additions on move day — paid upfront, claimed after","AC, TV and appliance installation at the new home"],"v":["Packers & movers","Vehicle transport","Packing & unpacking","Transit insurance","Loading & unloading"],"vend":["Agarwal Packers & Movers","Writer Relocations","Leo Packers","Allied Lemuir","NoBroker Move","Porter"],"cl":"Packers & movers"},{"id":"b28","t":"Relocation travel & stay","f":"policy","act":"Book","ph":2,"amt":"₹2,000 – ₹11,000 / night","st":"Cashless to your band cap","why":"Travel for you plus up to four, or four plus two if married. Seven days of accommodation across at most two breaks within 90 days. Women are eligible for one band up on the accommodation limit.","inc":["Travel for the employee plus up to four, or four plus two if married","Seven days of accommodation across up to two breaks in 90 days","Company guest house where available","Meals and laundry during the stay"],"exc":["Extension beyond seven days — charged at 50%","Hotel extras, laundry beyond the cap and minibar","A second reconnaissance trip"],"v":["Travel for you & family","Temporary accommodation","Company guest house","Reconnaissance trip"],"vend":["company guest house (owned)","OYO","Treebo","FabHotels","MakeMyTrip","Ginger Hotels"],"cl":"Stays & serviced apartments"},{"id":"b29","t":"Home setup","f":"policy","act":"Arrange","ph":2,"amt":"₹10,000 – ₹70,000","st":"Cashless to band cap · taxed as perquisite","why":"Brokerage is capped at one month of rent excluding GST against a registered agreement, added to income and taxed at slab. Everything after it is fit-out with a real supplier behind it. The paperwork — rent agreement, police verification, so","inc":["Brokerage up to the band cap, against a registered agreement","Trained, background-verified technicians","Materials and equipment for the fit-out","30-day workmanship warranty"],"exc":["Security deposit and advance rent — always on the employee","Furniture and appliances themselves","Civil, structural and waterproofing work"],"v":["Brokerage","Pre-move-in deep clean","Pest control","Carpentry & modular fittings","Appliance installation — AC, TV, washing machine"],"vend":["NoBroker","Housing.com","MagicBricks","Urban Company (fit-out)","HICARE (pest)","Livspace (carpentry)"],"cl":"Home services & fit-out"},{"id":"b30","t":"Furniture & appliance rental","f":"member","act":"Subscribe","ph":3,"amt":"Member price","st":"Monthly rental, cancel any time","why":"Not in the relocation policy at all. A recurring commitment sitting under controls that assume it isn't — deposit, lock-in and mid-term exit all need answering first.","inc":["Monthly rental for the chosen pack","Delivery, installation and free relocation within the city","Maintenance and replacement during the term"],"exc":["Nothing at your company funds this today","Refundable deposit — paid by the employee","Damage beyond fair wear and tear"],"v":["Starter pack — bed, wardrobe, dining","Essential pack — plus sofa and fridge","Complete home","Individual items"],"vend":["Furlenco","Rentomojo","CityFurnish","Fabrento","RentSetGo"],"cl":"Furniture rental"},{"id":"b31","t":"Local move & storage","f":"member","act":"Arrange","ph":3,"amt":"Member price","st":"Deliberately outside the policy","why":"Employee-initiated moves, promotions and upgradations are all explicitly excluded from the relocation policy. A same-city voluntary move has no head and a weak tax basis — so it lists at the negotiated rate.","inc":["Packing, loading, transport and unloading","Labour for the move","Basic transit cover"],"exc":["Deliberately outside the relocation policy — employee-initiated moves, promotions and upgradations are all excluded","AC and TV installation, plumbing and electrical work","Furniture repair"],"v":["Local move — 1BHK to villa","Single-item shift","Short-term storage","Long-term storage","Home essentials starter pack"],"vend":["Porter","NoBroker Move","Boxigo","Safexpress","Agarwal Packers","Storage Sutra"],"cl":"Packers & movers"}]},{"n":"Experiences, Events & Recognition","d":"Things to do, occasions to mark, and the ways a company says thank you.","s":[{"id":"b32","t":"Company events & offsites","f":"budget","act":"Arrange","ph":3,"amt":"Free for you","st":"HR buys it — no cost to you","why":"Employer budget, priced per event rather than per head. Direct vendors, no marketplace in between.","inc":["Venue, facilitation and event management","Activities and materials on the day","Coordination and on-ground support"],"exc":["Travel and stay for attendees unless separately budgeted","Alcohol, subject to company policy","Family and plus-ones"],"v":["Team offsite","Festive celebration","Family day","Sports day","Awards night"],"vend":["Thrillophilia","WanderOn","Kaleidoscope","Team Bonding India","regional event vendors"],"cl":"Events & experiences"},{"id":"b33","t":"Recognition & gifting","f":"policy","act":"Buy","ph":2,"amt":"Free for you","st":"HR buys it — no cost to you","why":"Gifting sits inside the business expense policy — dealer, vendor, partner, customer and off-roll gifting, plus sweet distribution to teams. Actuals above GB08A with approval.","inc":["Personalisation and packaging","Delivery to office or home address","Band cap of ₹1,400–₹7,500 is what HR may spend, not a cost to you"],"exc":["Gift cards and vouchers — fungible value breaks the closed loop","Anything above the band cap without GB08A approval","Cash and cash-equivalents"],"v":["Milestone gift","Spot award","Festive hamper","Team celebration","Vendor & partner gifting"],"vend":["Ferns N Petals","IGP","Bigsmall","Chumbak","The Gift Studio","Boxup"],"cl":"Gifting"},{"id":"b34","t":"Digital challenges","f":"budget","act":"Arrange","ph":1,"amt":"Free for you","st":"HR buys it — no cost to you","why":"Run for the whole workforce on a platform, not booked person by person. HR buys the campaign and everyone takes part at no cost. Hobby clubs and volunteering drives came out — no supplier sits behind either, and neither is a digital challen","inc":["Platform setup, tracking and leaderboards","Communication and nudges through the campaign","Aggregate participation reporting","Run across the whole workforce, not per person"],"exc":["Nothing at your company runs this today","Prizes and rewards unless separately budgeted","Wearables and trackers"],"v":["Step challenge","Fitness cohort","Sleep & hydration challenge","Wellness month campaign"],"vend":["Step Tracker (owned)","GOQii","Stepathlon","Vantage Fit","Wellness360"],"cl":"Events & experiences"}]}];
+
+/* ========== icons ========== */
+const sv=(p,f)=>'<svg viewBox="0 0 24 24" fill="'+(f||'none')+'" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+const I={
+  home:sv('<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/>'),
+  grid:sv('<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>'),
+  box:sv('<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>'),
+  user:sv('<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/>'),
+  bell:sv('<path d="M6.5 9.5a5.5 5.5 0 0 1 11 0c0 4 1.5 5.5 1.5 5.5h-14s1.5-1.5 1.5-5.5Z"/><path d="M10 18.5a2.2 2.2 0 0 0 4 0"/>'),
+  search:sv('<circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 3.6 3.6"/>'),
+  back:sv('<path d="M14.5 5 8 12l6.5 7"/>'),
+  x:sv('<path d="m6 6 12 12M18 6 6 18"/>'),
+  chev:sv('<path d="m9 5 7 7-7 7"/>'),
+  check:sv('<path d="M4.5 12.5 9.5 17.5 19.5 6.5"/>'),
+  minus:sv('<path d="M6 12h12"/>'),
+  clock:sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+  pin:sv('<path d="M12 21s6.5-5.6 6.5-10.2A6.5 6.5 0 0 0 5.5 10.8C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.6" r="2.4"/>'),
+  spark:sv('<path d="M12 3.5 13.9 9.4 20 11.3l-6.1 1.9L12 19l-1.9-5.8L4 11.3l6.1-1.9z"/>'),
+  alert:sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v5M12 16h.01"/>'),
+  mail:sv('<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.6 7 8.4 6 8.4-6"/>'),
+  phone:sv('<path d="M8.4 3.7 10.6 8l-2 2.2a12 12 0 0 0 5.2 5.2l2.2-2 4.3 2.2-.6 3.4a1.6 1.6 0 0 1-1.8 1.3C10.6 19.4 4.6 13.4 3.7 5.3A1.6 1.6 0 0 1 5 3.5Z"/>'),
+  arrow:sv('<path d="M4.5 12h14"/><path d="m13 6.5 5.5 5.5L13 17.5"/>'),
+  bookmark:sv('<path d="M6.5 4.5h11v15l-5.5-4-5.5 4z"/>'),
+  off:sv('<path d="M4 4 20 20"/><path d="M8.8 8.9A9.6 9.6 0 0 0 3.5 11"/><path d="M20.5 11a13 13 0 0 0-5.2-2.7"/><path d="M7 14.5a7.6 7.6 0 0 1 2.2-1.3"/><path d="M12 19h.01"/>')
+};
+const GLY=[
+  '<path d="M6 9v6M18 9v6M4 10.5v3M20 10.5v3M6 12h12"/>',
+  '<path d="M12 6v12M6 12h12"/><circle cx="12" cy="12" r="9"/>',
+  '<circle cx="12" cy="12" r="8.5"/><path d="M6.5 13c2-3.2 3.4 3.2 5.5 0s3.5 3.2 5.5 0"/>',
+  '<path d="M12 20c-4 0-7-3-7-7s3-8 7-8 7 4 7 8-3 7-7 7Z"/><path d="M12 20V9"/>',
+  '<circle cx="8.5" cy="9" r="3"/><circle cx="16" cy="10.5" r="2.4"/><path d="M3.5 19c.6-3 2.6-4.6 5-4.6s4.4 1.6 5 4.6M14 19c.4-2.2 1.7-3.4 3.4-3.4s3 1.2 3.4 3.4"/>',
+  '<path d="M12 7.5C10 6 7.5 5.5 4.5 5.8v11.4c3-.3 5.5.2 7.5 1.8 2-1.6 4.5-2.1 7.5-1.8V5.8c-3-.3-5.5.2-7.5 1.7Z"/><path d="M12 7.5V19"/>',
+  '<rect x="7" y="3.5" width="10" height="17" rx="2.5"/><path d="M10.5 17.5h3"/>',
+  '<path d="M3.5 13.5 20.5 5l-4 9-9 1.5-1 4-1.5-3z"/>',
+  '<path d="M4 11 12 4.5 20 11"/><path d="M6 10v9.5h12V10"/><path d="M10.5 19.5v-5h3v5"/>',
+  '<path d="M12 3.5 14 9.2l6 .3-4.7 3.8 1.6 5.8L12 15.9 7.1 19.1l1.6-5.8L4 9.5l6-.3z"/>'
+];
+const HUE=[152,168,190,110,28,262,206,196,140,44];
+const gly=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">'+GLY[i]+'</svg>';
+const grad=i=>{const h=HUE[i%10];return 'background:linear-gradient(150deg,hsl('+h+' 54% 84%),hsl('+((h+22)%360)+' 46% 91%) 56%,hsl('+((h+38)%360)+' 40% 96%))'};
+const amb=i=>'<div class="amb amb'+i+'"><span class="b b1"></span><span class="b b2"></span><span class="b b3"></span><span class="b b4"></span><span class="b b5"></span><div class="veil"></div><div class="gr"></div></div>';
+const art=(ci,cls)=>'<div class="art '+(cls||'')+'"><div class="g" style="'+grad(ci)+'"></div><div class="grain"></div><div class="mk" style="color:hsl('+HUE[ci%10]+' 46% 44%)">'+gly(ci)+'</div></div>';
+
+/* ========== catalogue index ========== */
+const ALL=[];CAT.forEach((c,ci)=>c.s.forEach(b=>{b.ci=ci;b.cat=c.n;ALL.push(b)}));
+const byId=id=>ALL.find(b=>b.id===id);
+const FUND={
+  flexi:{lbl:'From your allowance',elig:'You set money aside for this in your flexi declaration.',how:'Cashless. The amount comes off the head as you use it — nothing to claim back.'},
+  policy:{lbl:'Company policy',elig:'Open to your band under company policy.',how:'Approved against your band cap, then arranged for you.'},
+  budget:{lbl:'Free for you',elig:'Open to everyone at WorkPerks.',how:'Paid for by your company. Nothing comes off your allowance.'},
+  ins:{lbl:'Cashless cover',elig:'Covered under your group policy.',how:'Settled directly with the provider. You show your ID and nothing else.'},
+  member:{lbl:'Corporate rate',elig:'Open to everyone at WorkPerks.',how:'You pay the negotiated rate — lower than the public price, no claim to file.'}
+};
+const AVAIL=b=>b.id==='b11'?'nocity':b.id==='b20'?'notplan':(b.ph<=2?'live':'soon');
+const ACTS={Book:'Book',Buy:'Buy',Subscribe:'Subscribe',Enrol:'Enrol',Arrange:'Arrange',Request:'Request'};
+const strip=s=>(s||'').replace(/₹\s?[\d,]+(\s?[–-]\s?₹?\s?[\d,]+)?(\s?\/\s?\w+)?/g,'').replace(/\bUp to\b\s*/gi,'').replace(/\s{2,}/g,' ').replace(/^[·,\s]+|[·,\s]+$/g,'').trim();
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+/* ========== state ========== */
+const ORD=[
+ {id:'o1',b:'b00',st:'active',   when:'Renews 31 Mar',      det:'Cult.fit Koregaon Park · Member ID WP-4471'},
+ {id:'o2',b:'b04',st:'upcoming', when:'Thu 13 Aug, 8:30 am',det:'Metropolis · Baner Road, Pune'},
+ {id:'o3',b:'b21',st:'progress', when:'Arrives Wed 12 Aug', det:'Dispatched · Reliance Digital'},
+ {id:'o4',b:'b17',st:'pending',  when:'Sent 6 Aug',         det:'With Meera Iyer for approval'},
+ {id:'o5',b:'b29',st:'quote',    when:'Quote ready',        det:'Livspace · valid until 18 Aug'},
+ {id:'o6',b:'b01',st:'done',     when:'Sat 26 Jul',         det:'The Yoga House · Aundh'},
+ {id:'o7',b:'b18',st:'rejected', when:'Decided 22 Jul',     det:'Outside this year\u2019s L&D budget'},
+ {id:'o8',b:'b03',st:'cancelled',when:'Cancelled 18 Jul',   det:'Clinic cancelled · nothing was taken'}
+];
+const OST={
+ active:{l:'Active',c:'act'},upcoming:{l:'Upcoming',c:'act'},progress:{l:'On its way',c:'act'},
+ pending:{l:'Awaiting approval',c:'warn'},quote:{l:'Quote ready',c:'warn'},
+ done:{l:'Completed',c:'mute'},rejected:{l:'Not approved',c:'bad'},cancelled:{l:'Cancelled',c:'bad'}
+};
+const NOTIF=[
+ {i:'check',t:'Your lab test is confirmed',s:'Metropolis, Baner Road · Thu 13 Aug, 8:30 am',w:'2h',go:'order:o2',un:1},
+ {i:'alert',t:'Livspace sent your quote',s:'Home setup · a decision is needed by 18 Aug',w:'5h',go:'order:o5',un:1},
+ {i:'clock',t:'Your certification is with Meera',s:'Sent 6 Aug · you\u2019ll hear as soon as it\u2019s decided',w:'1d',go:'order:o4'},
+ {i:'box',t:'Your handset has been dispatched',s:'Reliance Digital · arriving Wed 12 Aug',w:'1d',go:'order:o3'},
+ {i:'spark',t:'Three new studios opened in Pune',s:'Yoga, pilates and strength — all bookable now',w:'2d',go:'cat:0'},
+ {i:'clock',t:'Your gym membership renews soon',s:'Cult.fit · renews 31 Mar. Renew or stop',w:'4d',go:'order:o1'},
+ {i:'bell',t:'Mental health week starts Monday',s:'Six sessions, open to everyone, nothing to pay',w:'6d',go:'cat:2'}
+];
+const S={auth:'email',saved:[],viewed:[],r:'splash',stack:[],tab:'home',ints:[],notif:false,flow:null,ord:ORD.slice(),seen:false,q:'',bfilter:{cat:null,act:null},otab:'upcoming'};
+
+/* ========== router ========== */
+function go(r,replace){if(r.indexOf('detail:')===0){var vid=r.slice(7);S.viewed=[vid].concat(S.viewed.filter(function(x){return x!==vid})).slice(0,8)}
+ if(!replace&&S.r!==r)S.stack.push(S.r);S.r=r;draw(true)}
+function back(){S.r=S.stack.pop()||'home';draw(true)}
+function tab(t){S.tab=t;S.stack=[];S.r=t;draw(true)}
+function sheet(html){document.getElementById('sheet').innerHTML='<div class="grab"></div>'+html;document.getElementById('sheetwrap').classList.add('open')}
+function closesheet(){document.getElementById('sheetwrap').classList.remove('open')}
+
+/* ========== chrome ========== */
+function hdr(o){o=o||{};
+  const L=o.back?'<button class="ico" data-act="back" aria-label="Back">'+I.back+'</button>':(o.left||'');
+  return '<div class="hdr" id="hdr"><div class="hdr-row">'+L+
+    '<div style="flex:1;min-width:0">'+(o.title?'<div class="h3" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+o.title+'</div>':'')+
+    (o.sub?'<div class="sm" style="margin-top:1px">'+o.sub+'</div>':'')+'</div>'+(o.right||'')+'</div>'+(o.steps||'')+'</div>'}
+function bell(){return '<button class="ico bell" data-go="notifs" aria-label="Notifications">'+I.bell+(S.seen?'':'<b></b>')+'</button>'}
+function steps(n,t){let h='<div class="steps">';for(let i=0;i<t;i++)h+='<i class="'+(i<=n?'on':'')+'"></i>';return h+'</div>'}
+const TABS=[['home','Home',I.home],['benefits','Benefits',I.grid],['orders','Orders',I.box],['profile','Profile',I.user]];
+function tabbar(){const on=['home','benefits','orders','profile','notifs'].includes(S.tab);
+  if(!on)return '';
+  return '<div class="tabs">'+TABS.map(t=>'<button class="tab '+(S.tab===t[0]?'on':'')+'" data-tab="'+t[0]+'">'+t[2]+'<span>'+t[1]+'</span></button>').join('')+'</div>'}
+
+/* ========== onboarding ========== */
+const SCREENS={};
+SCREENS.splash=()=>({tabless:1,html:
+  '<div class="heroimg" style="background-image:url('+HERO+')"></div><div class="herowash"></div>'+
+  '<div style="position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:0 24px 40px">'+
+  '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center">'+
+  '<div class="appicon pop">'+sv('<path d="M2.5 12h4l2.5-7 4 14 2.8-7h5.7"/>')+'</div>'+
+  '<div class="h1 fade" style="text-align:center;font-size:34px;margin-top:20px">WorkPerks</div>'+
+  '<div class="fade" style="text-align:center;font-size:16px;color:var(--ink2);margin-top:7px">Make Your Benefits Work</div>'+
+  '</div>'+
+  '<div class="fade" style="flex:0 0 auto">'+
+  '<div class="seg mb16">'+[['email','Work Email','mail'],['phone','Phone','phone']].map(o=>
+    '<button class="segbtn '+(S.auth===o[0]?'on':'')+'" data-auth="'+o[0]+'"><span class="segi">'+I[o[2]]+'</span>'+o[1]+'</button>').join('')+'</div>'+
+  '<div class="slide" id="slide" role="group" aria-label="Slide to continue">'+
+    '<span class="slide-lbl" id="slidelbl"><span class="segi">'+I[S.auth==='email'?'mail':'phone']+'</span>Continue with '+(S.auth==='email'?'Work Email':'Phone')+'</span>'+
+    '<button class="knob" id="knob" aria-label="Slide or tap to continue">'+I.arrow+'</button>'+
+  '</div>'+
+  '<div class="privacy" style="padding-top:20px">Your data is protected and stored securely.</div>'+
+  '</div></div>',
+ after:()=>{
+  var hi=document.querySelector('.heroimg'),hw=document.querySelector('.herowash');
+  if(hi&&typeof Image!=='undefined'){var im=new Image();
+    im.onload=function(){hi.classList.add('ok');if(hw)hw.classList.add('ok')};
+    im.onerror=function(){if(hi)hi.style.display='none';if(hw)hw.style.display='none'};
+    im.src=HERO}
+  var sl=document.getElementById('slide'),kn=document.getElementById('knob'),lb=document.getElementById('slidelbl');
+  if(!sl||!kn)return;
+  var x=0,sx=0,moved=0,dragging=false;
+  var max=function(){return Math.max(0,sl.clientWidth-kn.offsetWidth-12)};
+  function set(v){x=Math.max(0,Math.min(max(),v));kn.style.transform='translateX('+x+'px)';
+    if(lb)lb.style.opacity=String(Math.max(0,1-(x/Math.max(1,max()))*1.6))}
+  function done(){kn.style.transition='transform .22s cubic-bezier(.2,.9,.3,1)';set(max());
+    sl.classList.add('armed');setTimeout(function(){go('intro')},200)}
+  function reset(){kn.style.transition='transform .3s cubic-bezier(.2,1.2,.4,1)';set(0)}
+  if(kn.addEventListener){
+   kn.addEventListener('pointerdown',function(e){dragging=true;moved=0;sx=e.clientX-x;kn.style.transition='none';
+     if(kn.setPointerCapture)kn.setPointerCapture(e.pointerId)});
+   kn.addEventListener('pointermove',function(e){if(!dragging)return;moved=Math.max(moved,Math.abs(e.clientX-sx-x));set(e.clientX-sx)});
+   var end=function(){if(!dragging)return;dragging=false;(x>max()*0.55||moved<6)?done():reset()};
+   kn.addEventListener('pointerup',end);kn.addEventListener('pointercancel',end);
+   kn.addEventListener('click',function(e){e.preventDefault();if(!dragging&&x===0)done()});
+   kn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();done()}});
+  }
+ }});
+
+const INTRO=[
+ {g:9,t:'Your workplace, unwrapped.',p:'Gyms, doctors, courses, travel, home setup — the things your company already arranges for you, in one place.'},
+ {g:2,t:'No claiming. No forms.',p:'Choose what you want, tap once, and turn up. We settle it with the supplier so you never file anything.'},
+ {g:0,t:'Made for you, not for HR.',p:'What we show you depends on where you work, where you live and what you actually like.'}
+];
+SCREENS['intro']=()=>introAt(0);SCREENS['intro:1']=()=>introAt(1);SCREENS['intro:2']=()=>introAt(2);
+function introAt(i){const s=INTRO[i];
+ return {tabless:1,html:'<div style="height:100%;display:flex;flex-direction:column">'+
+  '<div style="flex:1;position:relative;overflow:hidden;min-height:300px">'+amb(i)+
+  '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(253,240,233,0) 34%,#FDF0E9 97%)"></div></div>'+
+  '<div class="pad" style="padding-bottom:34px;margin-top:-70px;position:relative">'+
+  '<div style="display:flex;gap:5px;margin-bottom:18px">'+[0,1,2].map(k=>'<i style="width:'+(k===i?18:6)+'px;height:6px;border-radius:9999px;background:'+(k===i?'var(--primary)':'rgba(0,0,0,.14)')+';display:block;transition:.2s"></i>').join('')+'</div>'+
+  '<div class="h1 mb12">'+s.t+'</div><div class="p mb24">'+s.p+'</div>'+
+  '<button class="btn" data-go="'+(i<2?'intro:'+(i+1):'interests')+'">'+(i<2?'Next':'Continue')+'</button>'+
+  (i<2?'<button class="btn ghost sm mt12" data-go="interests">Skip</button>':'')+'</div></div>'}}
+
+const INTS=[['Staying fit',0],['Doctors & tests',1],['Headspace',2],['Eating better',3],['Family & kids',4],['Learning',5],['New devices',6],['Getting away',7],['Setting up home',8],['Events',9]];
+SCREENS.interests=()=>({tabless:1,html:hdr({back:1,right:'<button class="pillbtn" data-go="permission">Skip</button>'})+
+ '<div class="pad" style="padding-bottom:110px"><div class="h1 mb12" style="margin-top:6px">What are you into?</div>'+
+ '<div class="p mb24">Pick a few and your Home fills up with things you\u2019d actually use. You can change this any time.</div>'+
+ '<div style="display:flex;flex-wrap:wrap;gap:9px">'+INTS.map(x=>'<button class="pillbtn '+(S.ints.includes(x[1])?'on':'')+'" data-int="'+x[1]+'">'+x[0]+'</button>').join('')+'</div></div>'+
+ '<div class="dock"><button class="btn" data-go="permission">'+(S.ints.length?'Continue with '+S.ints.length+' selected':'Continue')+'</button></div>'});
+
+SCREENS.permission=()=>({tabless:1,html:'<div class="pad" style="height:100%;display:flex;flex-direction:column;justify-content:center;padding-bottom:60px">'+
+ '<div class="ring mb24" style="margin-left:0">'+'<div style="color:var(--em)">'+I.bell+'</div></div>'+
+ '<div class="h1 mb12">Only when it matters.</div>'+
+ '<div class="p mb24">A confirmation when something is booked. A nudge when an approval lands or a benefit is about to close. Nothing else — no marketing, no daily digest.</div>'+
+ '<div class="stack mb32">'+[['Booking and delivery updates'],['Approvals and quotes'],['Something you have is about to expire']].map(x=>'<div class="tick">'+I.check+'<span>'+x[0]+'</span></div>').join('')+'</div>'+
+ '<button class="btn" data-act="allow">Turn on notifications</button>'+
+ '<button class="btn ghost sm mt12" data-go="loading">Not now</button>'+
+ '<div class="privacy">Encrypted and visible only to you.</div></div>'});
+
+SCREENS.loading=()=>({tabless:1,html:'<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px">'+
+ '<div class="spin mb24"></div><div class="h2" style="text-align:center">Setting up your Home</div>'+
+ '<div class="sm mt8" style="text-align:center">Finding what\u2019s available in Pune</div></div>',after:()=>setTimeout(()=>{if(S.r==='loading'){S.tab='home';go('home',1)}},1500)});
+
+/* ========== home ========== */
+function recFor(){
+  const live=ALL.filter(b=>AVAIL(b)==='live');
+  if(!S.ints.length)return [live[0],live[3],live[11],live[8]].filter(Boolean);
+  const mine=live.filter(b=>S.ints.includes(b.ci));
+  return (mine.length?mine:live).slice(0,6)}
+function bigcard(b){return '<button class="bigcard" data-go="detail:'+b.id+'">'+art(b.ci)+
+ '<div class="bd"><div class="sec" style="margin-bottom:8px">'+esc(b.cat)+'</div>'+
+ '<div class="serif" style="font-size:22px;line-height:1.2;letter-spacing:-.2px;color:var(--ink)">'+esc(b.t)+'</div>'+
+ '<div class="row mt12"><span class="chip act">'+ACTS[b.act]+'</span><span class="sm" style="text-align:right;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(strip(b.st))+'</span></div></div></button>'}
+function midcard(b){return '<button class="midcard" data-go="detail:'+b.id+'">'+art(b.ci)+
+ '<div class="bd"><div class="serif" style="font-size:17px;line-height:1.25;height:42px;overflow:hidden;color:var(--ink)">'+esc(b.t)+'</div>'+
+ '<div class="sec mt8" style="color:var(--em)">'+ACTS[b.act]+'</div></div></button>'}
+function rowcard(b,extra){return '<button class="rowcard" style="width:100%;text-align:left" data-go="detail:'+b.id+'">'+
+ '<div class="thumb">'+art(b.ci)+'</div><div style="flex:1;min-width:0">'+
+ '<div class="h3" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(b.t)+'</div>'+
+ '<div class="sm" style="margin-top:2px">'+(extra||esc(b.cat))+'</div></div>'+
+ '<span class="chip">'+ACTS[b.act]+'</span></button>'}
+function railSec(title,sub,body,go2){return '<div class="mb32"><div class="pad row mb16"><div><div class="h2" style="font-size:24px">'+title+'</div>'+
+ (sub?'<div class="sm mt4">'+sub+'</div>':'')+'</div>'+(go2?'<button class="pillbtn" data-go="'+go2+'">All</button>':'')+'</div>'+body+'</div>'}
+
+
+/* ---------- Home content model ---------- */
+const COLLS=[
+ {t:'Your wellness month',d:'Small things that compound \u2014 a class, a check, a better night\u2019s sleep.',k:'AUGUST EDIT',ids:['b01','b05','b09','b11'],hue:2},
+ {t:'Benefits for parents',d:'Cover, care and the bits nobody tells you about until you need them.',k:'LIFE STAGE',ids:['b14','b13','b15'],hue:4},
+ {t:'Weekend perks',d:'Things worth doing before Monday shows up again.',k:'OFF THE CLOCK',ids:['b01','b26','b32'],hue:9},
+ {t:'Financial wellbeing',d:'What your company already sets aside, and how people actually use it.',k:'QUIETLY VALUABLE',ids:['b00','b19','b21'],hue:5},
+ {t:'Moving city',d:'Everything that kicks in the moment your address changes.',k:'BIG MOVES',ids:['b27','b28','b29'],hue:8}
+];
+const NEEDS=[
+ {t:'Feeling run down',s:'Checks, doctors, headspace',ids:['b03','b05','b09'],hue:1},
+ {t:'Getting fitter',s:'Gyms, studios, trackers',ids:['b00','b01','b02'],hue:0},
+ {t:'Learning something',s:'Courses, certifications, books',ids:['b16','b17','b19'],hue:5},
+ {t:'A new arrival',s:'Cover, cr\u00e8che, care',ids:['b14','b13'],hue:4},
+ {t:'Kitting out',s:'Handset, laptop, accessories',ids:['b21','b23'],hue:6},
+ {t:'Getting away',s:'Travel, stays, experiences',ids:['b26','b25','b32'],hue:7}
+];
+const STORIES=[
+ {n:'Rhea K.',r:'Product Manager \u00b7 Pune',b:'b01',tag:'Trailblazer',
+  q:'Squeezed in a 6am pilates class before the sprint review. Booked it the night before and just turned up \u2014 no forms, no bill to chase.',l:58,c:14},
+ {n:'Varun N.',r:'Engineering Manager \u00b7 Pune',b:'b17',tag:'Bookworm',
+  q:'Put the certification through in ten minutes. My manager approved it the same afternoon and the platform access landed the next morning.',l:41,c:9},
+ {n:'Fatima S.',r:'Design Lead \u00b7 Mumbai',b:'b29',tag:'Settled in',
+  q:'They quoted the whole move, packed it, and set the new place up. I did not lift a box or file a single claim.',l:76,c:23}
+];
+const USED=b=>210+((parseInt(b.id.slice(1),10)*137)%640);
+const LOVE=b=>86+((parseInt(b.id.slice(1),10)*17)%13);
+const saved=id=>S.saved.indexOf(id)>-1;
+function savebtn(id){return '<span class="savebtn'+(saved(id)?' on':'')+'" data-save="'+id+'" role="button" aria-label="Save">'+I.bookmark+'</span>'}
+function secHead(kick,title,cta,route){
+ return '<div class="pad row mb16" style="align-items:flex-end"><div style="flex:1"><div class="sec mb4">'+kick+'</div>'+
+  '<div class="h2" style="font-size:26px">'+title+'</div></div>'+
+  (cta?'<button class="seeall" data-go="'+route+'">'+cta+' <span>'+I.chev+'</span></button>':'')+'</div>'}
+
+SCREENS.home=()=>{
+ const live=ALL.filter(b=>AVAIL(b)==='live');
+ const act=S.ord.filter(o=>['upcoming','progress','quote','pending'].includes(o.st));
+ const pop=[live[4],live[0],live[9],live[1],live[12]].filter(Boolean);
+ const fresh=[live[8],live[13],live[16],live[11]].filter(Boolean);
+ const viewed=S.viewed.map(byId).filter(Boolean).slice(0,6);
+ const savedL=S.saved.map(byId).filter(Boolean);
+ const usedCount=S.ord.filter(o=>['active','done','upcoming','progress'].includes(o.st)).length;
+
+ return {html:hdr({left:'<div style="flex:1"><div class="sm">Tuesday, 11 August</div></div>',right:bell()+'<button class="av" data-tab="profile">A</button>'})+
+
+  /* ---- greeting ---- */
+ '<div class="pad" style="padding-bottom:20px"><div class="h2 mb4">Good morning, <em>Arushi</em></div>'+
+ '<div class="sm mb16">Bajaj Finserv Health \u00b7 Pune \u00b7 Band 3</div>'+
+ '<div class="opener"><b class="hl">'+live.length+'</b> things are open to you right now.'+
+ (act.length?' <span class="hl2">'+(act.length===1?'One of them needs':(act.length===2?'Two of them need':act.length+' of them need'))+' you today.</span>':'')+'</div></div>'+
+ '<div class="pad mb32"><button class="rowcard" style="width:100%;padding:15px 16px" data-go="search"><span style="color:var(--faint);width:19px;height:19px;display:block">'+I.search+'</span><span class="p" style="flex:1;text-align:left;color:var(--body-soft)">Try \u201cdentist\u201d, \u201cyoga\u201d or \u201claptop bag\u201d</span></button></div>'+
+
+ /* ---- EXPLORE BENEFITS ---- */
+ secHead('EVERYTHING OPEN TO YOU','Explore benefits','All 10','benefits')+
+ '<div class="rail-h mb24">'+CAT.map((c,i)=>{const n=c.s.filter(b=>AVAIL(b)==='live').length;
+   return '<button class="catshort" data-go="cat:'+i+'"><div class="d"><div class="g" style="position:absolute;inset:0;'+grad(i)+'"></div>'+
+   '<span style="color:hsl('+HUE[i%10]+' 46% 40%)">'+gly(i)+'</span></div><span>'+esc(c.n.split(' ')[0].replace('&',''))+'</span>'+
+   '<span class="catn">'+(n||'\u2014')+'</span></button>'}).join('')+'</div>'+
+ '<div class="pad mb32"><div class="sec mb12">Explore by what you need</div><div class="needgrid">'+
+   NEEDS.map((nd,i)=>'<button class="needcard" data-go="coll:n'+i+'"><div class="g" style="'+grad(nd.hue)+'"></div>'+
+   '<span class="ng" style="color:hsl('+HUE[nd.hue%10]+' 46% 38%)">'+gly(nd.hue)+'</span>'+
+   '<div class="nt">'+nd.t+'</div><div class="ns">'+nd.s+'</div></button>').join('')+'</div></div>'+
+
+ /* ---- POPULAR AT WORK ---- */
+ secHead('AT BAJAJ FINSERV HEALTH','Popular at work','View all','benefits')+
+ '<div class="pad mb32"><div class="stack">'+pop.slice(0,4).map((b,i)=>{const u=USED(b),pct=Math.min(96,32+i*13+(u%22));
+   return '<button class="rowcard" style="width:100%;text-align:left;align-items:flex-start" data-go="detail:'+b.id+'">'+
+   '<div class="rank">'+(i+1)+'</div><div style="flex:1;min-width:0">'+
+   '<div class="h3" style="font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(b.t)+'</div>'+
+   '<div class="sm" style="margin-top:2px">'+u+' people used this in the last 30 days</div>'+
+   '<div class="usebar mt8"><i style="width:'+pct+'%"></i></div></div>'+
+   '<span class="chip act">'+ACTS[b.act]+'</span></button>'}).join('')+'</div></div>'+
+
+ /* ---- MOST LOVED: feature banner ---- */
+ '<div class="pad mb32"><div class="banner" data-go="detail:'+live[0].id+'"><div class="g" style="'+grad(0)+'"></div>'+
+ '<div class="bg2"></div><div class="bc">'+
+ '<div class="sec mb8" style="color:rgba(255,255,255,.82)">MOST LOVED THIS QUARTER</div>'+
+ '<div class="serif" style="font-size:30px;line-height:1.12;color:#fff">'+esc(live[0].t)+'</div>'+
+ '<div class="p mt8" style="color:rgba(255,255,255,.88);max-width:250px">'+LOVE(live[0])+'% of the people who started it are still going three months later.</div>'+
+ '<div class="row mt16" style="justify-content:flex-start;gap:10px"><span class="chip" style="background:rgba(255,255,255,.92)">'+ACTS[live[0].act]+' \u00b7 2 min</span>'+
+ '<span class="chip" style="background:rgba(255,255,255,.18);color:#fff">9 gyms near you</span></div></div></div></div>'+
+
+ /* ---- DON'T MISS ---- */
+ secHead('NEEDS YOU','Don\u2019t miss out','Orders','orders')+
+ '<div class="pad mb32"><div class="stack">'+[
+   ['quote','Livspace sent your quote','Home setup \u00b7 decide by 18 August','Review','order:o5'],
+   ['pending','Your certification is with Meera','Sent 6 August \u00b7 nothing taken yet','Track','order:o4'],
+   ['warn','Mental health week closes Friday','Six sessions, open to everyone','Book','detail:b09'],
+   ['warn','Your allowance year ends 31 March','Anything unused goes back to the company','See what\u2019s left','profile']
+ ].map(r=>'<div class="miss"><span class="md '+(r[0]==='warn'?'w':'')+'"></span><div style="flex:1;min-width:0">'+
+   '<div class="h3" style="font-size:15px">'+r[1]+'</div><div class="sm mt4">'+r[2]+'</div></div>'+
+   '<button class="minipill" data-go="'+r[4]+'">'+r[3]+'</button></div>').join('')+'</div></div>'+
+
+ /* ---- COLLECTIONS ---- */
+ secHead('PUT TOGETHER FOR YOU','Collections','','')+
+ '<div class="rail-h mb32">'+COLLS.map((c,i)=>'<button class="collcard" data-go="coll:c'+i+'"><div class="g" style="'+grad(c.hue)+'"></div>'+
+   '<span class="cg" style="color:hsl('+HUE[c.hue%10]+' 46% 40%)">'+gly(c.hue)+'</span><div class="cb">'+
+   '<div class="sec mb4">'+c.k+'</div><div class="serif" style="font-size:23px;line-height:1.15;color:var(--ink)">'+c.t+'</div>'+
+   '<div class="sm mt8">'+c.d+'</div>'+
+   '<div class="mono mt12">'+c.ids.length+' benefits \u00b7 Explore</div></div></button>').join('')+'</div>'+
+
+ /* ---- NEW ---- */
+ secHead('JUST ADDED','New this month','','')+
+ '<div class="rail-h mb32">'+fresh.map((b,i)=>'<div class="midcard" data-go="detail:'+b.id+'">'+art(b.ci)+
+   '<span class="newtag">NEW</span><div class="bd">'+
+   '<div class="serif" style="font-size:17px;line-height:1.25;height:42px;overflow:hidden;color:var(--ink)">'+esc(b.t)+'</div>'+
+   '<div class="sec mt8" style="color:var(--em)">'+ACTS[b.act]+'</div></div></div>').join('')+'</div>'+
+
+ /* ---- YOUR ACTIVITY ---- */
+ secHead('WHERE YOU\u2019VE GOT TO','Your benefits journey','Orders','orders')+
+ '<div class="pad mb32"><div class="card" style="padding:18px 20px">'+
+ '<div class="row mb12"><div class="h3">You\u2019ve used '+usedCount+' of '+live.length+' things open to you</div></div>'+
+ '<div class="usebar big"><i style="width:'+Math.round(usedCount/live.length*100)+'%"></i></div>'+
+ '<div class="statstrip mt16">'+
+   '<div><b>'+usedCount+'</b><span>Used</span></div>'+
+   '<div><b>'+viewed.length+'</b><span>Viewed</span></div>'+
+   '<div><b>'+savedL.length+'</b><span>Saved</span></div>'+
+   '<div><b>'+act.length+'</b><span>In flight</span></div></div>'+
+ '<div class="sm mt16">Two of your allowances haven\u2019t been touched this year. They don\u2019t carry over.</div></div></div>'+
+ (viewed.length?'<div class="pad mb32"><div class="sec mb12">Picked back up</div><div class="stack">'+viewed.slice(0,3).map(b=>rowcard(b)).join('')+'</div></div>':'')+
+ (savedL.length?'<div class="pad mb32"><div class="sec mb12">Saved for later</div><div class="stack">'+savedL.slice(0,3).map(b=>rowcard(b)).join('')+'</div></div>':'')+
+
+ /* ---- STORIES ---- */
+ secHead('FROM PEOPLE HERE','How people actually<br>use this','','')+
+ '<div class="rail-h" style="padding-bottom:12px">'+STORIES.map((s,i)=>{const b=byId(s.b);
+   return '<div class="story" data-story="'+i+'"><div class="row" style="justify-content:flex-start;gap:10px">'+
+   '<span class="sav">'+s.n.charAt(0)+'</span><div style="flex:1;min-width:0">'+
+   '<div class="row" style="justify-content:flex-start;gap:7px"><span class="h3" style="font-size:15px">'+s.n+'</span><span class="tagpill">'+s.tag+'</span></div>'+
+   '<div class="sm" style="margin-top:1px">'+s.r+'</div></div></div>'+
+   '<div class="p mt12" style="color:var(--ink)">\u201c'+s.q+'\u201d</div>'+
+   '<div class="row mt16"><span class="chip mute">'+esc(b.t)+'</span><span class="sm">'+s.l+' liked this</span></div></div>'}).join('')+'</div>'+
+ '<div class="pad" style="padding-bottom:20px"><div class="note">Not sure what you\u2019re entitled to? <button class="mint" style="background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline" data-tab="profile">See everything open to you</button></div></div>'}};
+
+SCREENS['coll:']=(key)=>{
+ const isNeed=key.charAt(0)==='n',i=+key.slice(1);
+ const c=isNeed?NEEDS[i]:COLLS[i];
+ const list=c.ids.map(byId).filter(Boolean);
+ return {tabless:1,html:'<div style="position:relative;height:190px"><div class="art hero"><div class="g" style="'+grad(c.hue)+'"></div><div class="grain"></div>'+
+ '<div class="mk" style="color:hsl('+HUE[c.hue%10]+' 46% 44%)">'+gly(c.hue)+'</div></div>'+
+ '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(253,240,233,0) 38%,#FDF0E9 98%)"></div>'+
+ '<div style="position:absolute;top:12px;left:20px"><button class="ico" data-act="back">'+I.back+'</button></div>'+
+ '<div style="position:absolute;bottom:16px;left:20px;right:20px"><div class="h1" style="font-size:30px">'+(isNeed?c.t:c.t)+'</div></div></div>'+
+ '<div class="pad" style="padding-bottom:34px"><div class="p mb24">'+(isNeed?c.s:c.d)+'</div>'+
+ '<div class="sec mb12">'+list.length+' benefits</div><div class="stack">'+list.map(b=>rowcard(b,FUND[b.f].lbl+' \u00b7 '+ACTS[b.act])).join('')+'</div></div>'}};
+
+SCREENS['home:loading']=()=>({html:hdr({left:'<div style="flex:1"><div class="sk" style="height:11px;width:100px"></div><div class="sk mt8" style="height:22px;width:190px"></div></div>'})+
+ '<div class="pad"><div class="sk mb24" style="height:46px"></div><div style="display:flex;gap:12px;margin-bottom:32px">'+[0,1,2,3,4].map(()=>'<div class="sk" style="width:60px;height:60px;border-radius:20px;flex:0 0 60px"></div>').join('')+'</div>'+
+ '<div class="sk mb12" style="height:22px;width:200px"></div><div style="display:flex;gap:12px">'+[0,1].map(()=>'<div class="sk" style="width:252px;height:210px;flex:0 0 252px"></div>').join('')+'</div>'+
+ '<div class="sk mt32 mb12" style="height:22px;width:160px"></div><div style="display:flex;gap:12px">'+[0,1].map(()=>'<div class="sk" style="width:170px;height:150px;flex:0 0 170px"></div>').join('')+'</div></div>'});
+
+SCREENS['home:error']=()=>({html:hdr({left:'<div style="flex:1"><div class="h2">Good morning, <em>Arushi</em></div></div>',right:bell()+'<button class="av" data-tab="profile">A</button>'})+
+ '<div class="empty" style="padding-top:110px"><div class="cir">'+I.alert+'</div><div class="h2 mb12">We couldn\u2019t load your Home</div>'+
+ '<div class="p mb24">Something went wrong on our side, not yours. Nothing you\u2019ve booked is affected.</div>'+
+ '<button class="btn" data-go="home">Try again</button><button class="btn ghost sm mt12" data-tab="orders">Go to your orders</button></div>'});
+
+/* ========== search ========== */
+const SUGG=['Gym near me','Full body check','Therapy session','Yoga classes','New laptop bag','Dentist'];
+function hits(q){q=q.toLowerCase().trim();if(!q)return[];
+ return ALL.filter(b=>(b.t+' '+b.cat+' '+(b.vend||[]).join(' ')+' '+(b.v||[]).join(' ')).toLowerCase().includes(q))}
+SCREENS.search=()=>{const r=hits(S.q);
+ return {tabless:1,html:hdr({back:1,left:'<button class="ico" data-act="back">'+I.back+'</button>',
+   right:'<div style="flex:1"><input class="field" id="q" placeholder="What are you looking for?" value="'+esc(S.q)+'" autocomplete="off"></div>'})+
+ '<div class="pad" style="padding-top:8px">'+
+ (!S.q?'<div class="sec mb12">Try</div><div style="display:flex;flex-wrap:wrap;gap:8px" class="mb32">'+SUGG.map(s=>'<button class="pillbtn" data-q="'+s+'">'+s+'</button>').join('')+'</div>'+
+   '<div class="sec mb12">Recently viewed</div><div class="stack">'+[ALL[0],ALL[4]].map(b=>rowcard(b)).join('')+'</div>'
+  :(r.length?'<div class="sec mb12">'+r.length+' result'+(r.length>1?'s':'')+'</div><div class="stack">'+r.slice(0,12).map(b=>rowcard(b,esc(b.cat)+' · '+ACTS[b.act])).join('')+'</div>'
+   :'<div class="empty"><div class="cir">'+I.search+'</div><div class="h2 mb12">Nothing matches \u201c'+esc(S.q)+'\u201d</div>'+
+    '<div class="p mb24">We only show things your company actually offers, so the list is smaller than the internet.</div>'+
+    '<div class="stack" style="text-align:left">'+[ALL[0],ALL[9]].map(b=>rowcard(b)).join('')+'</div></div>'))+'</div>',
+ after:()=>{const el=document.getElementById('q');if(!el)return;el.focus();el.selectionStart=el.value.length;
+  el.oninput=e=>{S.q=e.target.value;const sc=document.getElementById('scr').scrollTop;draw();document.getElementById('scr').scrollTop=sc}}}};
+
+/* ========== benefits ========== */
+SCREENS.benefits=()=>{
+ let list=ALL.slice();
+ if(S.bfilter.cat!==null)list=list.filter(b=>b.ci===S.bfilter.cat);
+ if(S.bfilter.act)list=list.filter(b=>b.act===S.bfilter.act);
+ const live=list.filter(b=>AVAIL(b)==='live'), rest=list.filter(b=>AVAIL(b)!=='live');
+ const filtered=S.bfilter.cat!==null||S.bfilter.act;
+ return {html:hdr({left:'<div style="flex:1"><div class="h2">Benefits</div></div>',right:bell()})+
+ '<div class="pad mb16"><button class="rowcard" style="width:100%;padding:12px 14px" data-go="search"><span style="color:var(--faint);width:18px;height:18px;display:block">'+I.search+'</span><span class="p" style="flex:1;text-align:left">Search benefits and brands</span></button></div>'+
+ '<div class="rail-h mb12">'+['Book','Buy','Subscribe','Enrol','Arrange','Request'].map(a=>'<button class="pillbtn '+(S.bfilter.act===a?'on':'')+'" data-act2="'+a+'">'+a+'</button>').join('')+'</div>'+
+ '<div class="rail-h mb24">'+'<button class="pillbtn '+(S.bfilter.cat===null?'on':'')+'" data-cat="all">All</button>'+
+   CAT.map((c,i)=>'<button class="pillbtn '+(S.bfilter.cat===i?'on':'')+'" data-cat="'+i+'">'+esc(c.n)+'</button>').join('')+'</div>'+
+ (!filtered?railSec('Popular right now','','<div class="rail-h">'+[ALL[0],ALL[4],ALL[10],ALL[19]].map(midcard).join('')+'</div>'):'')+
+ (!filtered?'<div class="pad mb32"><div class="h2 mb12">Browse by category</div><div class="stack">'+CAT.map((c,i)=>{
+    const n=c.s.filter(b=>AVAIL(b)==='live').length;
+    return '<button class="rowcard" style="width:100%;text-align:left" data-go="cat:'+i+'"><div class="thumb">'+art(i)+'</div>'+
+    '<div style="flex:1;min-width:0"><div class="h3" style="font-size:13.5px">'+esc(c.n)+'</div>'+
+    '<div class="sm" style="margin-top:3px">'+(n?n+' ready to use':'Nothing open to you yet')+'</div></div>'+
+    '<span style="color:var(--faint);width:16px;height:16px;display:block">'+I.chev+'</span></button>'}).join('')+'</div></div>':'')+
+ '<div class="pad" style="padding-bottom:30px">'+
+ (live.length?'<div class="sec mb12">'+(filtered?live.length+' available to you':'Ready to use')+'</div><div class="stack mb24">'+live.slice(0,filtered?30:6).map(b=>rowcard(b,esc(b.cat)+' · '+FUND[b.f].lbl)).join('')+'</div>':
+   '<div class="empty"><div class="cir">'+I.grid+'</div><div class="h2 mb12">Nothing here yet</div><div class="p mb24">No '+(S.bfilter.act?S.bfilter.act.toLowerCase():'')+' benefits are open to you in this category right now.</div><button class="btn ghost sm" data-cat="all">Clear filters</button></div>')+
+ (rest.length&&filtered?'<div class="sec mb12">Not open to you</div><div class="stack">'+rest.slice(0,12).map(b=>'<button class="rowcard" style="width:100%;text-align:left;opacity:.55" data-go="detail:'+b.id+'"><div class="thumb">'+art(b.ci)+'</div><div style="flex:1;min-width:0"><div class="h3" style="font-size:13.5px">'+esc(b.t)+'</div><div class="sm" style="margin-top:3px">'+(AVAIL(b)==='soon'?'Coming later this year':'Not part of your plan')+'</div></div></button>').join('')+'</div>':'')+
+ '</div>'}};
+
+SCREENS['benefits:empty']=()=>({html:hdr({left:'<div style="flex:1"><div class="h2">Benefits</div></div>',right:bell()})+
+ '<div class="pad"><button class="rowcard mb24" style="width:100%;padding:12px 14px" data-go="search"><span style="color:var(--faint);width:18px;height:18px;display:block">'+I.search+'</span><span class="p" style="flex:1;text-align:left">Search benefits and brands</span></button>'+
+ '<div class="empty"><div class="cir">'+I.grid+'</div><div class="h2 mb12">Your company hasn\u2019t set this up yet</div>'+
+ '<div class="p mb24">Nothing has been switched on for your team. Your HR team decides what appears here — we\u2019ll let you know the moment something does.</div>'+
+ '<button class="btn ghost sm" data-go="profile">Contact your HR team</button></div></div>'});
+
+/* ========== category ========== */
+SCREENS['cat:']=(i)=>{const ci=+i,c=CAT[ci];
+ const live=c.s.filter(b=>AVAIL(b)==='live'),soon=c.s.filter(b=>AVAIL(b)==='soon'),no=c.s.filter(b=>AVAIL(b)==='notplan');
+ return {tabless:1,html:'<div style="position:relative;height:190px">'+art(ci,'hero')+
+ '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(253,240,233,0) 38%,#FDF0E9 98%)"></div>'+
+ '<div style="position:absolute;top:12px;left:20px"><button class="ico" data-act="back">'+I.back+'</button></div>'+
+ '<div style="position:absolute;bottom:16px;left:20px;right:20px"><div class="h1">'+esc(c.n)+'</div></div></div>'+
+ '<div class="pad" style="padding-bottom:34px"><div class="p mb24">'+esc(c.d)+'</div>'+
+ (live.length?'<div class="sec mb12">Ready to use</div><div class="stack mb32">'+live.map(b=>rowcard(b,FUND[b.f].lbl+' · '+ACTS[b.act])).join('')+'</div>'
+  :'<div class="note warn mb32">Nothing in '+esc(c.n.toLowerCase())+' is open to you right now. It\u2019s here because other companies on WorkPerks offer it — yours may add it later.</div>')+
+ (soon.length?'<div class="sec mb12">Coming later this year</div><div class="stack mb32">'+soon.map(b=>'<button class="rowcard" style="width:100%;text-align:left" data-go="detail:'+b.id+'"><div class="thumb" style="opacity:.6">'+art(b.ci)+'</div><div style="flex:1;min-width:0"><div class="h3" style="font-size:13.5px">'+esc(b.t)+'</div><div class="sm" style="margin-top:3px">Tell me when it opens</div></div></button>').join('')+'</div>':'')+
+ (no.length?'<details class="acc"><summary>Not part of your plan <span class="chip mute" style="margin-left:8px">'+no.length+'</span></summary><div class="bd stack">'+no.map(b=>'<div class="rowcard" style="opacity:.5;cursor:default"><div class="thumb">'+art(b.ci)+'</div><div style="flex:1"><div class="h3" style="font-size:13px">'+esc(b.t)+'</div><div class="sm mt4">Other companies offer this</div></div></div>').join('')+'</div></details>':'')+
+ '</div>'}};
+
+/* ========== benefit detail ========== */
+const HOWTO={
+ Book:['Pick a place near you','Choose a date and time','Confirm — the slot is held for you','Turn up. Your name is at the desk'],
+ Buy:['Choose what you want','Tell us where to send it','Confirm your order','Track it until it arrives'],
+ Subscribe:['Choose a plan','Confirm to start','Your membership goes live','Manage or stop it any time'],
+ Enrol:['Check you\u2019re eligible','Tell us why it helps your work','Your manager decides','You\u2019re enrolled and sent access'],
+ Arrange:['Tell us what you need','We come back with a quote','You agree the quote','We schedule it and see it through'],
+ Request:['Tell us what you need and why','Submit it','It\u2019s raised with the right team','You\u2019re told when it\u2019s issued']
+};
+SCREENS['detail:']=(id)=>{const b=byId(id);if(!b)return{html:'<div class="empty">Not found</div>'};
+ const av=AVAIL(b),f=FUND[b.f];
+ const cta=av==='live'?'<button class="btn" data-go="flow:'+b.id+':0">'+ACTS[b.act]+' '+(b.act==='Book'?'now':b.act==='Buy'?'this':b.act==='Subscribe'?'':'').trim()+'</button>'
+   :av==='soon'?'<button class="btn ghost" data-act="notifyme">Tell me when it opens</button>'
+   :av==='nocity'?'<button class="btn ghost" data-act="notifyme">Tell me when it reaches Pune</button>'
+   :'<button class="btn" disabled>Not part of your plan</button>';
+ const banner=av==='live'?'':'<div class="note '+(av==='notplan'?'':'warn')+' mb24">'+
+   (av==='soon'?'<b>Coming later this year.</b> We\u2019re still signing up suppliers for this one. You can ask to be told the day it opens.'
+   :av==='nocity'?'<b>Not in Pune yet.</b> This is open to you, but no supplier near you has joined. It\u2019s live in Mumbai and Bengaluru today.'
+   :'<b>Not part of your plan.</b> Your company hasn\u2019t included this. It\u2019s here because other companies on WorkPerks offer it.')+'</div>';
+ return {tabless:1,html:'<div style="position:relative;height:250px">'+art(b.ci,'hero')+
+ '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(253,240,233,0) 36%,#FDF0E9 98%)"></div>'+
+ '<div style="position:absolute;top:12px;left:20px;right:20px" class="row"><button class="ico" data-act="back">'+I.back+'</button><button class="ico" data-go="search">'+I.search+'</button></div>'+
+ '<div style="position:absolute;bottom:16px;left:20px;right:20px">'+
+ '<div class="sec mb8" style="color:hsl('+HUE[b.ci%10]+' 46% 36%)">'+esc(b.cat).toUpperCase()+'</div>'+
+ '<div class="h1">'+esc(b.t)+'</div></div></div>'+
+ '<div class="pad" style="padding-bottom:120px">'+
+ '<div class="row mb24" style="gap:8px;flex-wrap:wrap;justify-content:flex-start">'+
+   '<span class="chip act">'+ACTS[b.act]+'</span><span class="chip">'+f.lbl+'</span>'+(b.cl?'<span class="chip mute">'+esc(b.cl)+'</span>':'')+'</div>'+
+ banner+
+ '<div class="sec mb12">What you get</div><div class="mb32">'+(b.inc||[]).map(x=>'<div class="tick">'+I.check+'<span>'+esc(x)+'</span></div>').join('')+'</div>'+
+ (b.why?'<div class="sec mb12">Why this one</div><div class="p mb32" style="font-family:var(--ser);font-size:17px;line-height:1.5;color:var(--ink)">'+esc(b.why)+'</div>':'')+
+ (b.v&&b.v.length?'<div class="sec mb12">Choose from</div><div class="rail-h mb32" style="padding-left:0">'+b.v.map(v=>'<div class="chip" style="padding:9px 13px;font-family:var(--sans);font-size:12px;letter-spacing:0;text-transform:none">'+esc(v)+'</div>').join('')+'</div>':'')+
+ (b.vend&&b.vend.length?'<div class="sec mb12">Who provides it</div><div class="rail-h mb32" style="padding-left:0">'+b.vend.map(v=>'<div class="card" style="padding:14px 16px;min-width:112px"><div style="height:22px;width:22px;color:var(--mint);opacity:.8;margin-bottom:9px">'+gly(b.ci)+'</div><div style="font-size:12.5px;font-weight:600;line-height:1.3">'+esc(v)+'</div></div>').join('')+'</div>':'')+
+ '<div class="sec mb12">How it works</div><div class="mb32">'+HOWTO[b.act].map((x,i)=>'<div class="num"><b>'+(i+1)+'</b><span class="p" style="color:var(--ink)">'+x+'</span></div>').join('')+'</div>'+
+ '<details class="acc" open><summary>Am I eligible?</summary><div class="bd"><div class="p mb12">'+f.elig+'</div>'+
+   '<div class="kv"><span class="k">Your band</span><span class="v">Band 3 · Senior Analyst</span></div>'+
+   '<div class="kv"><span class="k">Your city</span><span class="v">Pune'+(av==='nocity'?' — no supplier yet':'')+'</span></div>'+
+   '<div class="kv"><span class="k">Status</span><span class="v">'+(av==='live'?'Open to you':av==='soon'?'Opens later this year':av==='nocity'?'Open, not yet supplied':'Not in your plan')+'</span></div></div></details>'+
+ '<details class="acc"><summary>What it costs you</summary><div class="bd">'+
+   '<div class="p mb12">'+f.how+'</div>'+
+   '<div class="kv"><span class="k">'+(b.f==='member'?'Rate':'Covered up to')+'</span><span class="v">'+esc(b.amt)+'</span></div>'+
+   (b.claim?'<div class="kv"><span class="k">Comes from</span><span class="v">'+esc(b.claim)+'</span></div>':'')+
+   '<div class="kv"><span class="k">You pay</span><span class="v">'+(b.f==='member'?'At the corporate rate':b.f==='budget'||b.f==='ins'?'Nothing':'Nothing, unless you go over')+'</span></div></div></details>'+
+ ((b.exc||[]).length?'<details class="acc"><summary>What\u2019s not included</summary><div class="bd">'+b.exc.map(x=>'<div class="tick no">'+I.minus+'<span>'+esc(x)+'</span></div>').join('')+'</div></details>':'')+
+ '<details class="acc"><summary>Cancelling and changes</summary><div class="bd"><div class="p">Change or cancel up to 24 hours before, from Orders. Nothing is taken until it\u2019s confirmed, and anything taken goes straight back where it came from.</div></div></details>'+
+ '</div><div class="dock">'+cta+'</div>'}};
+
+SCREENS.offline=()=>({html:hdr({left:'<div style="flex:1"><div class="h2">Good morning, <em>Arushi</em></div></div>'})+
+ '<div class="pad"><div class="note warn mb24">'+'You\u2019re offline. This is what we saved last — you can look, but you can\u2019t book until you\u2019re back on.</div>'+
+ '<div class="empty" style="padding:40px 20px"><div class="cir">'+I.off+'</div><div class="h2 mb12">No connection</div>'+
+ '<div class="p">Your orders are still below and stay readable offline.</div><button class="btn ghost sm mt24" data-tab="orders">See your orders</button></div></div>'});
+
+/* ========== flow engine ========== */
+const FLOWS={
+ Book:[{k:'pick',t:'Where would you like to go?',sub:'Places near you in Pune',src:'vend'},
+       {k:'date',t:'Pick a day'},{k:'slot',t:'Choose a time'},{k:'review'},
+       {k:'done',h:'You\u2019re booked',w:'The venue is expecting you',c:'act'}],
+ Buy:[{k:'pick',t:'Choose an option',src:'v'},{k:'addr',t:'Where should it go?'},{k:'review'},
+      {k:'done',h:'Order placed',w:'It\u2019s on its way',c:'act'}],
+ Subscribe:[{k:'pick',t:'Choose a plan',src:'v'},{k:'review'},
+      {k:'done',h:'Your membership is active',w:'Show your member ID at the desk',c:'act'}],
+ Enrol:[{k:'elig',t:'Before you apply'},
+      {k:'form',t:'Tell us a little more',f:[{l:'Course or programme',ph:'e.g. AWS Solutions Architect'},{l:'How it helps your work',ta:1,ph:'Two or three lines is plenty'}]},
+      {k:'review'},{k:'done',h:'Sent for approval',w:'With Meera Iyer, your manager',c:'warn',pend:1}],
+ Arrange:[{k:'form',t:'What do you need?',f:[{l:'Where you\u2019re moving from',ph:'Current address'},{l:'Where you\u2019re moving to',ph:'New address'},{l:'Anything we should know',ta:1,ph:'Optional'}]},
+      {k:'review',sub:1},{k:'quote',t:'Your quote is ready'},{k:'date',t:'Pick a day'},
+      {k:'done',h:'It\u2019s scheduled',w:'Your coordinator will call you before',c:'act'}],
+ Request:[{k:'form',t:'What do you need?',f:[{l:'What you need',ph:'e.g. Replacement laptop'},{l:'Why you need it',ta:1,ph:'A line or two'}]},
+      {k:'review',sub:1},{k:'done',h:'Request raised',w:'Ticket WP-2291 · with IT Assets',c:'warn',pend:1}]
+};
+const DAYS=['Wed','Thu','Fri','Sat','Sun','Mon','Tue'],DNUM=[12,13,14,15,16,17,18];
+const SLOTS=['7:00 am','8:30 am','10:00 am','12:30 pm','4:00 pm','6:30 pm','7:30 pm','8:30 pm'];
+const F=()=>S.flow||{};
+function moneyRows(b){const f=b.f;
+ if(f==='budget')return '<div class="kv"><span class="k">What you pay</span><span class="v mint">Nothing \u2014 your company covers it</span></div>';
+ if(f==='ins')return '<div class="kv"><span class="k">Settled by</span><span class="v">Your group cover \u2014 '+esc(b.amt)+'</span></div><div class="kv"><span class="k">What you pay</span><span class="v mint">Nothing at the counter</span></div>';
+ if(f==='member')return '<div class="kv"><span class="k">Corporate rate</span><span class="v">'+esc(b.amt)+'</span></div><div class="kv"><span class="k">Public price</span><span class="v" style="color:var(--faint);text-decoration:line-through">Higher everywhere else</span></div>';
+ if(f==='policy')return '<div class="kv"><span class="k">Covered up to</span><span class="v">'+esc(b.amt)+'</span></div><div class="kv"><span class="k">What you pay</span><span class="v mint">Nothing within the cap</span></div>';
+ return '<div class="kv"><span class="k">Comes off</span><span class="v">'+esc(b.claim||'Your flexi allowance')+'</span></div>'+
+        '<div class="kv"><span class="k">Set aside this year</span><span class="v">'+esc(b.amt)+'</span></div>'+
+        '<div class="kv"><span class="k">What you pay today</span><span class="v mint">Nothing \u2014 it\u2019s cashless</span></div>'}
+SCREENS['flow:']=(id,n)=>{const b=byId(id),st=+n,fl=FLOWS[b.act],s=fl[st];
+ if(!S.flow||S.flow.id!==id)S.flow={id:id,pick:null,day:1,slot:null,form:{}};
+ const f=F(),last=fl.length-1;
+ const H=hdr({back:1,title:ACTS[b.act]+' \u00b7 '+b.t,steps:steps(st,fl.length)});
+ const next='flow:'+id+':'+(st+1);
+ const cont=(ok,label)=>'<div class="dock"><button class="btn" '+(ok?'data-go="'+next+'"':'disabled')+'>'+(label||'Continue')+'</button></div>';
+
+ if(s.k==='pick'){const opts=(s.src==='vend'?b.vend:b.v)||[];
+  return {tabless:1,html:H+'<div class="pad" style="padding-bottom:110px"><div class="h1 mb8" style="margin-top:4px">'+s.t+'</div>'+
+   (s.sub?'<div class="p mb24">'+s.sub+'</div>':'<div class="mb24"></div>')+
+   '<div class="stack">'+opts.map((o,i)=>'<button class="opt '+(f.pick===i?'on':'')+'" data-pick="'+i+'" style="width:100%;text-align:left">'+
+     '<span class="rd"></span><span style="flex:1"><span class="h3" style="font-size:14px;display:block">'+esc(o)+'</span>'+
+     '<span class="sm" style="display:block;margin-top:3px">'+(s.src==='vend'?['Koregaon Park · 2.1 km','Baner · 4.6 km','Viman Nagar · 7.2 km','Kothrud · 8.8 km','Hinjewadi · 14 km','Camp · 5.4 km'][i%6]:'Available now')+'</span></span>'+
+     (s.src==='vend'?'<span class="chip mute">Open</span>':'')+'</button>').join('')+'</div></div>'+cont(f.pick!==null)}}
+
+ if(s.k==='date')return {tabless:1,html:H+'<div class="pad" style="padding-bottom:110px"><div class="h1 mb24" style="margin-top:4px">'+s.t+'</div>'+
+   '<div class="dstrip mb24">'+DAYS.map((d,i)=>'<button class="dbtn '+(f.day===i?'on':'')+'" data-date="'+i+'" '+(i===0?'disabled':'')+'><div class="dw">'+d+'</div><div class="dd">'+DNUM[i]+'</div></button>').join('')+'</div>'+
+   '<div class="note">Today is full. The earliest we can get you in is tomorrow.</div></div>'+cont(f.day!==null,'Continue')}
+
+ if(s.k==='slot')return {tabless:1,html:H+'<div class="pad" style="padding-bottom:110px"><div class="h1 mb4" style="margin-top:4px">'+s.t+'</div>'+
+   '<div class="p mb24">'+DAYS[f.day]+' '+DNUM[f.day]+' August \u00b7 '+esc((b.vend||[])[f.pick||0]||'')+'</div>'+
+   '<div class="slots">'+SLOTS.map((t,i)=>'<button class="slot '+(f.slot===i?'on':'')+'" data-slot="'+i+'" '+([2,6].includes(i)?'disabled':'')+'>'+t+'</button>').join('')+'</div>'+
+   '<div class="sm mt16">Crossed-out times are already taken.</div></div>'+cont(f.slot!==null)}
+
+ if(s.k==='addr')return {tabless:1,html:H+'<div class="pad" style="padding-bottom:110px"><div class="h1 mb24" style="margin-top:4px">'+s.t+'</div>'+
+   '<div class="stack mb24">'+
+   '<button class="opt '+(f.pick2!==1?'on':'')+'" data-addr="0" style="width:100%;text-align:left"><span class="rd"></span><span style="flex:1">'+
+     '<span class="h3" style="font-size:14px;display:block">Home</span><span class="sm" style="display:block;margin-top:3px">B-704, Rohan Abhilasha, Wagholi, Pune 412207</span></span></button>'+
+   '<button class="opt '+(f.pick2===1?'on':'')+'" data-addr="1" style="width:100%;text-align:left"><span class="rd"></span><span style="flex:1">'+
+     '<span class="h3" style="font-size:14px;display:block">Office</span><span class="sm" style="display:block;margin-top:3px">WorkPerks, Tower B, Magarpatta City, Pune 411028</span></span></button></div>'+
+   '<button class="btn ghost sm" data-act="newaddr">Send it somewhere else</button></div>'+cont(1)}
+
+ if(s.k==='elig')return {tabless:1,html:H+'<div class="pad" style="padding-bottom:110px"><div class="h1 mb24" style="margin-top:4px">'+s.t+'</div>'+
+   '<div class="stack mb24">'+[['You\u2019ve been here over 12 months',1],['Your band is eligible for this cap',1],['You haven\u2019t used this allowance this year',1],['Your manager needs to approve it',0]].map(x=>
+     '<div class="rowcard" style="cursor:default"><span style="width:18px;height:18px;color:'+(x[1]?'var(--mint)':'var(--amber)')+'">'+(x[1]?I.check:I.clock)+'</span><span class="p" style="flex:1;color:var(--ink)">'+x[0]+'</span></div>').join('')+'</div>'+
+   '<div class="note warn">Approvals usually come back within a few working days. Nothing is taken from anywhere until it\u2019s approved.</div></div>'+cont(1,'Start my application')}
+
+ if(s.k==='form')return {tabless:1,html:H+'<div class="pad" style="padding-bottom:110px"><div class="h1 mb24" style="margin-top:4px">'+s.t+'</div>'+
+   s.f.map((fd,i)=>'<div class="mb16"><label class="lbl">'+fd.l+'</label>'+(fd.ta?'<textarea class="field" data-form="'+i+'" placeholder="'+fd.ph+'">'+esc(f.form[i]||'')+'</textarea>':'<input class="field" data-form="'+i+'" placeholder="'+fd.ph+'" value="'+esc(f.form[i]||'')+'">')+'</div>').join('')+
+   '</div>'+cont(1,'Continue')}
+
+ if(s.k==='quote')return {tabless:1,html:H+'<div class="pad" style="padding-bottom:110px">'+
+   '<div class="h1 mb8" style="margin-top:4px">'+s.t+'</div><div class="p mb24">Livspace came back with a price for what you described. Nothing is committed until you agree it.</div>'+
+   '<div class="card mb24" style="padding:16px 18px">'+
+   '<div class="kv"><span class="k">Packing and transport</span><span class="v">\u20b942,000</span></div>'+
+   '<div class="kv"><span class="k">Setup at the new place</span><span class="v">\u20b918,500</span></div>'+
+   '<div class="kv"><span class="k">Total quoted</span><span class="v">\u20b960,500</span></div>'+
+   '<div class="kv"><span class="k">Your band covers</span><span class="v mint">Up to \u20b970,000</span></div>'+
+   '<div class="kv"><span class="k">What you pay</span><span class="v mint">Nothing</span></div></div>'+
+   '<div class="note">The quote holds until 18 August. After that we\u2019ll ask them to price it again.</div></div>'+cont(1,'Agree this quote')}
+
+ if(s.k==='review'){const pickTxt=f.pick!==null?((s.src==='vend'?b.vend:b.v)||[])[f.pick]:null;
+  const opts=(FLOWS[b.act][0].src==='vend'?b.vend:b.v)||[];
+  return {tabless:1,html:H+'<div class="pad" style="padding-bottom:120px">'+
+   '<div class="h1 mb24" style="margin-top:4px">Check this over</div>'+
+   '<div class="card mb16" style="padding:0"><div style="display:flex;gap:12px;padding:14px"><div class="thumb">'+art(b.ci)+'</div>'+
+   '<div style="flex:1"><div class="h3" style="font-size:14px">'+esc(b.t)+'</div><div class="sm mt4">'+esc(b.cat)+'</div></div></div>'+
+   '<div class="divider"></div><div style="padding:4px 16px 12px">'+
+   (f.pick!==null&&opts[f.pick]?'<div class="kv"><span class="k">'+(FLOWS[b.act][0].src==='vend'?'Where':'What')+'</span><span class="v">'+esc(opts[f.pick])+'</span></div>':'')+
+   (b.act==='Book'?'<div class="kv"><span class="k">When</span><span class="v">'+DAYS[f.day]+' '+DNUM[f.day]+' Aug, '+(SLOTS[f.slot]||'')+'</span></div>':'')+
+   (b.act==='Buy'?'<div class="kv"><span class="k">Delivering to</span><span class="v">'+(f.pick2===1?'Office \u00b7 Magarpatta':'Home \u00b7 Wagholi')+'</span></div>':'')+
+   (b.act==='Arrange'?'<div class="kv"><span class="k">Request</span><span class="v">'+esc(f.form[0]||'Wagholi')+' \u2192 '+esc(f.form[1]||'Baner')+'</span></div>':'')+
+   (b.act==='Enrol'?'<div class="kv"><span class="k">Programme</span><span class="v">'+esc(f.form[0]||'AWS Solutions Architect')+'</span></div><div class="kv"><span class="k">Goes to</span><span class="v">Meera Iyer</span></div>':'')+
+   (b.act==='Request'?'<div class="kv"><span class="k">Request</span><span class="v">'+esc(f.form[0]||'Replacement laptop')+'</span></div>':'')+
+   moneyRows(b)+'</div></div>'+
+   '<div class="note mb16">'+(b.act==='Enrol'?'Submitting doesn\u2019t take anything from anywhere. That only happens once your manager approves it.'
+     :b.act==='Arrange'||b.act==='Request'?'This is a request, not an order. Nothing is committed until you agree what comes back.'
+     :b.f==='member'?'You\u2019ll pay the corporate rate at the counter. There\u2019s nothing to claim afterwards.'
+     :'Nothing to pay, nothing to claim. We settle it with them directly.')+'</div>'+
+   '<button class="btn ghost sm" data-go="flow-err:'+id+'">Simulate a failure</button>'+
+   '</div><div class="dock"><button class="btn" data-go="'+next+'">'+(s.sub?'Submit request':b.act==='Book'?'Confirm booking':b.act==='Buy'?'Place order':b.act==='Subscribe'?'Start membership':'Confirm')+'</button></div>'}}
+
+ if(s.k==='done'){const opts=(FLOWS[b.act][0].src==='vend'?b.vend:b.v)||[];
+  return {tabless:1,html:'<div class="pad" style="padding-top:70px;padding-bottom:40px;text-align:center">'+
+   '<div class="ring pop mb24" ><div style="color:'+(s.pend?'var(--amber)':'var(--mint)')+'">'+(s.pend?I.clock:I.check)+'</div></div>'+
+   '<div class="h1 mb8">'+s.h+'</div><div class="p mb32">'+s.w+'</div>'+
+   '<div class="card mb24" style="text-align:left;padding:4px 16px 10px">'+
+   '<div class="kv"><span class="k">What</span><span class="v">'+esc(b.t)+'</span></div>'+
+   (opts[f.pick]?'<div class="kv"><span class="k">'+(FLOWS[b.act][0].src==='vend'?'Where':'Plan')+'</span><span class="v">'+esc(opts[f.pick])+'</span></div>':'')+
+   (b.act==='Book'?'<div class="kv"><span class="k">When</span><span class="v">'+DAYS[f.day]+' '+DNUM[f.day]+' Aug, '+(SLOTS[f.slot]||'')+'</span></div><div class="kv"><span class="k">Show at the desk</span><span class="v">WP-'+(4400+(f.slot||0)*7)+'</span></div>':'')+
+   (b.act==='Buy'?'<div class="kv"><span class="k">Arrives</span><span class="v">Wed 12 Aug</span></div>':'')+
+   (b.act==='Subscribe'?'<div class="kv"><span class="k">Member ID</span><span class="v">WP-4471</span></div><div class="kv"><span class="k">Renews</span><span class="v">31 March</span></div>':'')+
+   (s.pend?'<div class="kv"><span class="k">Status</span><span class="v" style="color:var(--amber)">Waiting on a decision</span></div>':'')+
+   '</div>'+
+   '<div class="mt24"><button class="btn" data-tab="orders">See it in Orders</button>'+
+   '<button class="btn ghost sm mt12" data-tab="home">Back to Home</button></div></div>'}}
+ return {html:''}};
+
+SCREENS['flow-err:']=(id)=>{const b=byId(id);
+ return {tabless:1,html:hdr({back:1,title:'Something went wrong'})+
+ '<div class="pad" style="padding-top:50px;text-align:center">'+
+ '<div class="ring mb24"><div style="color:var(--rose)">'+I.alert+'</div></div>'+
+ '<div class="h1 mb12">We couldn\u2019t finish that</div>'+
+ '<div class="p mb24">The slot was taken while you were deciding. Nothing was taken from your allowance \u2014 it\u2019s exactly where it was.</div>'+
+ '<div class="note bad mb24" style="text-align:left">Held for 4 minutes, then released. You\u2019re free to pick another time.</div>'+
+ '<button class="btn" data-go="flow:'+id+':1">Pick another time</button>'+
+ '<button class="btn ghost sm mt12" data-go="detail:'+id+'">Back to '+esc(b.t)+'</button></div>'}};
+
+/* ========== orders ========== */
+const OTABS=[['upcoming','Upcoming',['upcoming','active']],['progress','In progress',['progress','pending','quote']],['done','Completed',['done']],['cancelled','Cancelled',['cancelled','rejected']]];
+SCREENS.orders=()=>{const t=OTABS.find(x=>x[0]===S.otab)||OTABS[0];
+ const list=S.ord.filter(o=>t[2].includes(o.st));
+ return {html:hdr({left:'<div style="flex:1"><div class="h2">Orders</div></div>',right:bell()})+
+ '<div class="rail-h mb24">'+OTABS.map(x=>'<button class="pillbtn '+(S.otab===x[0]?'on':'')+'" data-otab="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'+
+ '<div class="pad" style="padding-bottom:30px">'+
+ (list.length?'<div class="stack">'+list.map(o=>{const b=byId(o.b);return '<button class="rowcard" style="width:100%;text-align:left;align-items:flex-start" data-go="order:'+o.id+'">'+
+   '<div class="thumb">'+art(b.ci)+'</div><div style="flex:1;min-width:0">'+
+   '<div class="row" style="align-items:flex-start"><div class="h3" style="font-size:13.5px;flex:1">'+esc(b.t)+'</div><span class="chip '+OST[o.st].c+'">'+OST[o.st].l+'</span></div>'+
+   '<div class="sm" style="margin-top:5px">'+o.det+'</div>'+
+   '<div class="mono mt8" style="color:var(--ink2)">'+o.when+'</div>'+
+   (o.st==='quote'?'<div class="mono mt8" style="color:var(--amber)">Needs you to agree it</div>':'')+
+   '</div></button>'}).join('')+'</div>'
+  :'<div class="empty"><div class="cir">'+I.box+'</div><div class="h2 mb12">Nothing '+t[1].toLowerCase()+'</div>'+
+   '<div class="p mb24">When you book, buy or apply for something, it shows up here so you can follow it.</div>'+
+   '<button class="btn" data-tab="benefits">Browse benefits</button></div>')+'</div>'}};
+
+SCREENS['orders:empty']=()=>({html:hdr({left:'<div style="flex:1"><div class="h2">Orders</div></div>',right:bell()})+
+ '<div class="rail-h mb24">'+OTABS.map(x=>'<button class="pillbtn '+(x[0]==='upcoming'?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+
+ '<div class="empty"><div class="cir">'+I.box+'</div><div class="h2 mb12">You haven\u2019t used anything yet</div>'+
+ '<div class="p mb24">There\u2019s a fair amount sitting there for you. Start with something small \u2014 a class, a health check, a book.</div>'+
+ '<button class="btn" data-tab="benefits">See what\u2019s available</button></div>'});
+
+SCREENS['order:']=(oid)=>{const o=S.ord.find(x=>x.id===oid),b=byId(o.b),ost=OST[o.st];
+ const timeline={
+  active:[['Started','26 Jul'],['Active now','Renews 31 Mar']],
+  upcoming:[['Booked','9 Aug'],['Confirmed by Metropolis','9 Aug'],['Your appointment','Thu 13 Aug, 8:30 am']],
+  progress:[['Ordered','8 Aug'],['Packed','10 Aug'],['On its way','11 Aug'],['Arriving','Wed 12 Aug']],
+  pending:[['Applied','6 Aug'],['With Meera Iyer','Since 6 Aug'],['Decision','Not yet']],
+  quote:[['Requested','4 Aug'],['Livspace visited','7 Aug'],['Quote ready','9 Aug'],['Your call','By 18 Aug']],
+  done:[['Booked','20 Jul'],['Attended','26 Jul'],['Completed','26 Jul']],
+  rejected:[['Applied','14 Jul'],['With Meera Iyer','14 Jul'],['Not approved','22 Jul']],
+  cancelled:[['Booked','12 Jul'],['Clinic cancelled','18 Jul'],['Nothing taken','18 Jul']]
+ }[o.st]||[];
+ const act=o.st==='quote'?'<button class="btn" data-go="flow:'+o.b+':3">Agree the quote</button>'
+  :o.st==='upcoming'?'<button class="btn ghost" data-act="cancelord">Cancel this booking</button>'
+  :o.st==='active'?'<button class="btn ghost" data-act="cancelord">Manage membership</button>'
+  :o.st==='rejected'?'<button class="btn ghost" data-go="detail:'+o.b+'">Apply again</button>'
+  :o.st==='done'?'<button class="btn" data-go="detail:'+o.b+'">Book it again</button>':'';
+ return {tabless:1,html:hdr({back:1,title:'Your order',sub:'WP-'+oid.toUpperCase()+'2291'})+
+ '<div class="pad" style="padding-bottom:110px">'+
+ '<div class="card mb24" style="padding:0">'+'<div style="display:flex;gap:12px;padding:14px"><div class="thumb">'+art(b.ci)+'</div>'+
+ '<div style="flex:1"><div class="h3" style="font-size:14.5px">'+esc(b.t)+'</div><div class="sm mt4">'+o.det+'</div></div></div>'+
+ '<div class="divider"></div><div style="padding:12px 14px" class="row"><span class="chip '+ost.c+'">'+ost.l+'</span><span class="mono" style="color:var(--ink2)">'+o.when+'</span></div></div>'+
+ (o.st==='rejected'?'<div class="note bad mb24"><b>Not approved.</b> '+o.det+'. Nothing was taken from anywhere, and you can apply again next cycle.</div>':'')+
+ (o.st==='cancelled'?'<div class="note mb24"><b>The clinic cancelled.</b> Nothing was taken from your allowance \u2014 it went straight back where it came from.</div>':'')+
+ (o.st==='quote'?'<div class="note warn mb24"><b>A decision is needed by 18 August.</b> After that the quote expires and we\u2019ll ask them to price it again.</div>':'')+
+ '<div class="sec mb12">What\u2019s happened</div><div class="mb24">'+timeline.map((t,i)=>'<div class="num"><b style="'+(i<timeline.length-1?'color:var(--mint)':'')+'">'+(i<timeline.length-1?'\u2713':(i+1))+'</b>'+
+   '<div style="flex:1"><div style="font-size:13.5px;font-weight:500">'+t[0]+'</div><div class="sm mt4">'+t[1]+'</div></div></div>').join('')+'</div>'+
+ (o.st==='upcoming'?'<div class="card mb24" style="padding:16px 18px;text-align:center"><div class="sec mb12">Show this at the desk</div>'+
+   '<div class="h1" style="font-size:40px;letter-spacing:-.5px">WP-4471</div><div class="sm mt8">Your name is already on their list</div></div>':'')+
+ '<details class="acc"><summary>What this cost you</summary><div class="bd">'+moneyRows(b)+'</div></details>'+
+ '<details class="acc"><summary>Need help with this?</summary><div class="bd"><div class="p">Message us and we\u2019ll pick it up with '+esc((b.vend||['the supplier'])[0])+' directly. You don\u2019t have to chase them.</div>'+
+ '<button class="btn ghost sm mt12" data-act="help">Message us about this order</button></div></details>'+
+ '</div>'+(act?'<div class="dock">'+act+'</div>':'')}};
+
+/* ========== notifications ========== */
+SCREENS.notifs=()=>({html:hdr({left:'<div style="flex:1"><div class="h2">Notifications</div></div>',right:'<button class="pillbtn" data-act="readall">Mark all read</button>'})+
+ '<div class="pad" style="padding-bottom:30px"><div class="stack">'+NOTIF.map((n,i)=>'<button class="rowcard" style="width:100%;text-align:left;align-items:flex-start;'+(n.un&&!S.seen?'border-color:var(--line2);background:var(--surf2)':'')+'" data-go="'+n.go+'">'+
+ '<span style="width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:var(--surf2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--mint)"><span style="width:17px;height:17px;display:block">'+I[n.i]+'</span></span>'+
+ '<span style="flex:1;min-width:0"><span class="h3" style="font-size:13.5px;display:block;line-height:1.35">'+n.t+'</span>'+
+ '<span class="sm" style="display:block;margin-top:4px">'+n.s+'</span></span>'+
+ '<span class="mono" style="color:var(--faint);font-size:9.5px">'+n.w+'</span></button>').join('')+'</div></div>'});
+
+SCREENS['notifs:empty']=()=>({html:hdr({left:'<div style="flex:1"><div class="h2">Notifications</div></div>'})+
+ '<div class="empty"><div class="cir">'+I.bell+'</div><div class="h2 mb12">Nothing to tell you</div>'+
+ '<div class="p">We\u2019ll only get in touch when something you\u2019ve done needs you \u2014 a confirmation, an approval, or something about to close.</div></div>'});
+
+/* ========== profile ========== */
+SCREENS.profile=()=>({html:hdr({left:'<div style="flex:1"><div class="h2">You</div></div>'})+
+ '<div class="pad" style="padding-bottom:34px">'+
+ '<div class="row mb32" style="gap:14px;justify-content:flex-start"><div class="av" style="width:58px;height:58px;flex:0 0 58px;font-size:24px">A</div>'+
+ '<div><div class="h2">Arushi Rao</div><div class="sm mt4">Senior Analyst \u00b7 Band 3 \u00b7 Pune</div></div></div>'+
+ '<div class="card mb24" style="padding:16px 18px">'+
+ '<div class="sec mb12">What\u2019s open to you</div>'+
+ '<div class="p mb16">Nine things are ready to use right now, across fitness, health, learning and devices.</div>'+
+ '<button class="btn ghost sm" data-tab="benefits">See all of it</button></div>'+
+ '<div class="stack mb24">'+[
+   ['Your interests',S.ints.length?S.ints.length+' selected':'Nothing selected yet','interests'],
+   ['Notifications',S.notif?'On \u2014 only for things you\u2019ve done':'Off','permission'],
+   ['Where you are','Pune \u00b7 changing this changes what\u2019s available',''],
+   ['Your details','Read from your company\u2019s HR system',''],
+   ['Privacy and data','What we read, and what we never do','']
+ ].map(x=>'<button class="rowcard" style="width:100%;text-align:left" '+(x[2]?'data-go="'+x[2]+'"':'')+'>'+
+   '<div style="flex:1"><div class="h3" style="font-size:13.5px">'+x[0]+'</div><div class="sm mt4">'+x[1]+'</div></div>'+
+   '<span style="color:var(--faint);width:16px;height:16px;display:block">'+I.chev+'</span></button>').join('')+'</div>'+
+ '<div class="note mb24">Anything you can\u2019t find here is set by your HR team, not by us. We only show what they\u2019ve switched on.</div>'+
+ '<button class="btn ghost sm" data-act="reset">Restart the prototype</button>'+
+ '<div class="privacy">Encrypted and visible only to you.</div></div>'});
+
+/* ========== runtime ========== */
+function resolve(r){
+ if(SCREENS[r])return SCREENS[r]();
+ const i=r.indexOf(':');
+ if(i>0){const p=r.slice(0,i+1),a=r.slice(i+1).split(':');if(SCREENS[p])return SCREENS[p].apply(null,a)}
+ return {html:'<div class="empty"><div class="h2">Screen not found</div></div>'}}
+const ROOTS=['home','benefits','orders','profile','notifs'];
+function canvasFor(r){
+ if(r==='splash')return 'dawn';
+ if(r==='home'||r.indexOf('home:')===0||r==='offline')return 'home';
+ if(r==='orders'||r.indexOf('orders:')===0||r.indexOf('order:')===0||r==='notifs'||r.indexOf('notifs:')===0)return 'cool';
+ return 'cream'}
+function draw(top){
+ if(ROOTS.includes(S.r))S.tab=S.r;
+ const sc=resolve(S.r);
+ const scr=document.getElementById('scr');
+ document.querySelector('.phone').className='phone '+canvasFor(S.r);
+ scr.innerHTML=sc.html+(sc.tabless?'':'<div style="height:104px"></div>');
+ document.getElementById('tabbar').innerHTML=sc.tabless?'':tabbar();
+ if(top)scr.scrollTop=0;
+ scr.onscroll=()=>{const h=document.getElementById('hdr');if(h)h.classList.toggle('solid',scr.scrollTop>8)};
+ [].forEach.call(document.querySelectorAll('.rail button'),b=>b.classList.toggle('on',b.dataset.r===S.r));
+ if(sc.after)sc.after();
+}
+document.body.addEventListener('click',e=>{
+ const t=e.target.closest('[data-go],[data-tab],[data-auth],[data-save],[data-story],[data-act],[data-int],[data-cat],[data-act2],[data-q],[data-pick],[data-date],[data-slot],[data-addr],[data-otab],[data-r]');
+ if(!t)return;const d=t.dataset;
+ if(d.r){S.stack=[];S.q='';S.r=d.r;draw(true);return}
+ if(d.go){if(d.go==='notifs'){S.seen=true}go(d.go);return}
+ if(d.tab){tab(d.tab);return}
+ if(d.otab){S.otab=d.otab;draw();return}
+ if(d.int!==undefined){const v=+d.int;S.ints.includes(v)?S.ints.splice(S.ints.indexOf(v),1):S.ints.push(v);draw();return}
+ if(d.cat!==undefined){S.bfilter.cat=d.cat==='all'?null:+d.cat;if(d.cat==='all')S.bfilter.act=null;draw(true);return}
+ if(d.act2){S.bfilter.act=S.bfilter.act===d.act2?null:d.act2;draw(true);return}
+ if(d.save!==undefined){var si=S.saved.indexOf(d.save);si>-1?S.saved.splice(si,1):S.saved.push(d.save);const sc=document.getElementById('scr').scrollTop;draw();document.getElementById('scr').scrollTop=sc;return}
+ if(d.story!==undefined){var st=STORIES[+d.story],sb=byId(st.b);
+  sheet('<div class="row mb16" style="justify-content:flex-start;gap:12px"><span class="sav" style="width:44px;height:44px;font-size:18px">'+st.n.charAt(0)+'</span><div><div class="h3">'+st.n+'</div><div class="sm mt4">'+st.r+'</div></div></div>'+
+   '<div class="h2 mb16" style="font-size:22px">\u201c'+st.q+'\u201d</div>'+
+   '<div class="sm mb20">'+st.l+' liked this \u00b7 '+st.c+' comments</div>'+
+   '<button class="btn" data-go="detail:'+st.b+'">Look at '+esc(sb.t)+'</button>');return}
+ if(d.auth){S.auth=d.auth;draw();return}
+ if(d.q){S.q=d.q;draw();return}
+ if(d.pick!==undefined){S.flow.pick=+d.pick;draw();return}
+ if(d.addr!==undefined){S.flow.pick2=+d.addr;draw();return}
+ if(d.date!==undefined){S.flow.day=+d.date;draw();return}
+ if(d.slot!==undefined){S.flow.slot=+d.slot;draw();return}
+ if(d.act){const a=d.act;
+  if(a==='back')back();
+  else if(a==='closesheet')closesheet();
+  else if(a==='allow'){S.notif=true;go('loading')}
+  else if(a==='readall'){S.seen=true;draw()}
+  else if(a==='reset'){S.ints=[];S.notif=false;S.auth='email';S.saved=[];S.viewed=[];S.seen=false;S.ord=ORD.slice();S.stack=[];S.q='';S.bfilter={cat:null,act:null};S.r='splash';draw(true)}
+  else if(a==='notifyme')sheet('<div class="h2 mb12">We\u2019ll tell you</div><div class="p mb24">The day this opens up for you, you\u2019ll get one notification. Nothing else.</div><button class="btn" data-act="closesheet">Got it</button>');
+  else if(a==='newaddr')sheet('<div class="h2 mb16">Send it somewhere else</div><label class="lbl">Address</label><textarea class="field mb16" placeholder="Flat, building, street, area"></textarea><label class="lbl">Pincode</label><input class="field mb24" placeholder="411001"><button class="btn" data-act="closesheet">Save address</button>');
+  else if(a==='help')sheet('<div class="h2 mb12">We\u2019ll pick this up</div><div class="p mb24">Tell us what\u2019s wrong and we\u2019ll take it up with the supplier. You won\u2019t have to chase anyone.</div><textarea class="field mb16" placeholder="What\u2019s the problem?"></textarea><button class="btn" data-act="closesheet">Send message</button>');
+  else if(a==='cancelord')sheet('<div class="h2 mb12">Cancel this?</div><div class="p mb24">Anything taken goes straight back to where it came from, today. You can book it again whenever you like.</div><button class="btn ghost mb12" data-act="closesheet">Keep it</button><button class="btn" data-act="closesheet">Yes, cancel it</button>');
+  return}
+});
+document.body.addEventListener('input',e=>{const t=e.target;if(t.dataset.form!==undefined&&S.flow)S.flow.form[t.dataset.form]=t.value});
+
+/* ---- dev rail ---- */
+const RAIL=[
+ ['Onboarding',[['splash','Splash'],['intro','Intro \u00b7 1'],['intro:1','Intro \u00b7 2'],['intro:2','Intro \u00b7 3'],['interests','Interests'],['permission','Notifications'],['loading','Setting up']]],
+ ['Home',[['home','Home'],['home:loading','Home \u00b7 loading'],['home:error','Home \u00b7 error'],['offline','Home \u00b7 offline'],['search','Search'],['notifs','Notifications'],['notifs:empty','Notifications \u00b7 empty']]],
+ ['Browse',[['coll:c0','Collection'],['coll:n1','Explore by need'],['benefits','Benefits'],['benefits:empty','Benefits \u00b7 nothing set up'],['cat:0','Category \u00b7 Fitness'],['cat:8','Category \u00b7 Relocation']]],
+ ['Benefit detail',[['detail:b00','Flexi \u00b7 Subscribe'],['detail:b04','Member rate \u00b7 Book'],['detail:b10','Free for you \u00b7 Enrol'],['detail:b14','Insurance \u00b7 Arrange'],['detail:b17','Policy cap \u00b7 Enrol'],['detail:b11','Not in Pune yet'],['detail:b07','Coming soon'],['detail:b20','Not in your plan']]],
+ ['Book',[['flow:b04:0','Where'],['flow:b04:1','When'],['flow:b04:2','Time'],['flow:b04:3','Review'],['flow:b04:4','Booked'],['flow-err:b04','Slot gone \u00b7 error']]],
+ ['Buy',[['flow:b21:0','Choose'],['flow:b21:1','Address'],['flow:b21:2','Review'],['flow:b21:3','Placed']]],
+ ['Subscribe',[['flow:b00:0','Plan'],['flow:b00:1','Review'],['flow:b00:2','Active']]],
+ ['Enrol',[['flow:b17:0','Eligibility'],['flow:b17:1','Apply'],['flow:b17:2','Review'],['flow:b17:3','Pending']]],
+ ['Arrange',[['flow:b29:0','Requirements'],['flow:b29:1','Submit'],['flow:b29:2','Quote'],['flow:b29:3','Schedule'],['flow:b29:4','Scheduled']]],
+ ['Request',[['flow:b22:0','Request'],['flow:b22:1','Review'],['flow:b22:2','Raised']]],
+ ['Orders',[['orders','Orders'],['orders:empty','Orders \u00b7 empty'],['order:o2','Upcoming'],['order:o3','On its way'],['order:o4','Awaiting approval'],['order:o5','Quote ready'],['order:o1','Active membership'],['order:o6','Completed'],['order:o7','Not approved'],['order:o8','Cancelled']]],
+ ['You',[['profile','Profile']]]
+];
+document.getElementById('railnav').innerHTML=RAIL.map(g=>'<h6>'+g[0]+'</h6>'+g[1].map(x=>'<button data-r="'+x[0]+'">'+x[1]+'</button>').join('')).join('');
+draw(true);
+</script>
+</body>
+</html>

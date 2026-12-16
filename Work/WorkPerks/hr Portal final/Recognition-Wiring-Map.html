@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Function-by-function map of the Recognition prototype's mock adapter against the live WorkPerks Supabase backend.">
+<title>Recognition Wiring Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<style>*,*::before,*::after{box-sizing:border-box}
+img,svg{max-width:100%;height:auto}</style>
+<style>
+/* ============================================================
+   Palette taken from the prototype's own certificate templates:
+   TPL-SPOT #0b57d0 · TPL-EOM #146c2e · TPL-BAD #a8560c · TPL-CLASSIC #5b3ea8
+   Neutrals are biased toward the blue so they read as chosen.
+   ============================================================ */
+:root{
+  --paper:#f6f7f9;
+  --surface:#ffffff;
+  --surface-2:#eef1f5;
+  --ink:#151a21;
+  --ink-2:#4a5462;
+  --ink-3:#78828f;
+  --rule:#dde2e9;
+  --rule-2:#c9d1db;
+
+  --accent:#0b57d0;
+  --accent-soft:#e5ecfb;
+
+  --live:#146c2e;
+  --live-soft:#e2f0e6;
+  --part:#a8560c;
+  --part-soft:#fbeddd;
+  --none:#5b3ea8;
+  --none-soft:#ece7f8;
+  --unk:#5a6472;
+  --unk-soft:#e8ebef;
+
+  --shadow:0 1px 2px rgba(21,26,33,.06),0 4px 12px rgba(21,26,33,.04);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e1116;
+    --surface:#161b22;
+    --surface-2:#1d232c;
+    --ink:#e8ecf1;
+    --ink-2:#a9b3c0;
+    --ink-3:#7b8695;
+    --rule:#262d37;
+    --rule-2:#333c48;
+
+    --accent:#7ba6f5;
+    --accent-soft:#16233c;
+
+    --live:#6fce8d;
+    --live-soft:#12271a;
+    --part:#e5a45c;
+    --part-soft:#2c1e0f;
+    --none:#b49df0;
+    --none-soft:#211a35;
+    --unk:#939dab;
+    --unk-soft:#1e242d;
+
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e1116;
+  --surface:#161b22;
+  --surface-2:#1d232c;
+  --ink:#e8ecf1;
+  --ink-2:#a9b3c0;
+  --ink-3:#7b8695;
+  --rule:#262d37;
+  --rule-2:#333c48;
+
+  --accent:#7ba6f5;
+  --accent-soft:#16233c;
+
+  --live:#6fce8d;
+  --live-soft:#12271a;
+  --part:#e5a45c;
+  --part-soft:#2c1e0f;
+  --none:#b49df0;
+  --none-soft:#211a35;
+  --unk:#939dab;
+  --unk-soft:#1e242d;
+
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:56px 28px 96px;display:flex;flex-direction:column;gap:52px}
+
+/* ---------- masthead ---------- */
+.mast{display:flex;flex-direction:column;gap:18px;padding-bottom:32px;border-bottom:2px solid var(--ink)}
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:500;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--accent);
+}
+h1{
+  font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;
+  font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:0;letter-spacing:-.02em;
+  text-wrap:balance;
+}
+.standfirst{font-size:1.075rem;color:var(--ink-2);max-width:64ch;margin:0}
+.meta{
+  display:flex;flex-wrap:wrap;gap:8px 22px;font-family:"IBM Plex Mono",monospace;
+  font-size:12.5px;color:var(--ink-3);padding-top:6px;
+}
+.meta b{color:var(--ink-2);font-weight:500}
+
+/* ---------- verdict ---------- */
+.verdict{
+  background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--accent);
+  border-radius:3px;padding:26px 28px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:12px;
+}
+.verdict h2{
+  font-family:"IBM Plex Serif",Georgia,serif;font-size:1.35rem;font-weight:600;
+  margin:0;line-height:1.25;text-wrap:balance;
+}
+.verdict p{margin:0;color:var(--ink-2);max-width:70ch}
+.verdict strong{color:var(--ink);font-weight:600}
+
+/* ---------- tallies ---------- */
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.tile{
+  background:var(--surface);border:1px solid var(--rule);border-radius:3px;
+  padding:18px 20px;display:flex;flex-direction:column;gap:5px;position:relative;overflow:hidden;
+}
+.tile::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--bar,var(--rule-2))}
+.tile .n{
+  font-family:"IBM Plex Mono",monospace;font-size:2.1rem;font-weight:600;line-height:1;
+  font-variant-numeric:tabular-nums;color:var(--bar,var(--ink));
+}
+.tile .k{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);
+}
+.tile .c{font-size:13.5px;color:var(--ink-2);line-height:1.45}
+
+/* ---------- sections ---------- */
+section{display:flex;flex-direction:column;gap:18px}
+.sec-head{display:flex;flex-direction:column;gap:7px;padding-bottom:12px;border-bottom:1px solid var(--rule-2)}
+h2.sh{
+  font-family:"IBM Plex Serif",Georgia,serif;font-size:1.6rem;font-weight:600;
+  margin:0;line-height:1.2;letter-spacing:-.015em;text-wrap:balance;
+}
+.sec-head p{margin:0;color:var(--ink-2);font-size:15px;max-width:70ch}
+
+/* ---------- tables ---------- */
+.scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+thead th{
+  background:var(--surface-2);text-align:left;padding:11px 16px;
+  font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);
+  border-bottom:1px solid var(--rule-2);white-space:nowrap;
+}
+tbody td{padding:13px 16px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+tbody tr:last-child td{border-bottom:none}
+td.mono,th.mono{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink)}
+td.mono b{font-weight:600}
+td .note{display:block;font-size:12.5px;color:var(--ink-3);margin-top:3px;line-height:1.45}
+
+td.num{
+  font-family:"IBM Plex Mono",monospace;font-size:13px;
+  font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink);
+}
+.grp{
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--accent);
+  margin:10px 0 -6px;display:flex;align-items:center;gap:10px;
+}
+.grp::after{content:"";flex:1;height:1px;background:var(--rule)}
+.dimtxt{color:var(--ink-3);font-size:.92em}
+
+/* ---------- chips ---------- */
+.chip{
+  display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;
+  letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:2px;white-space:nowrap;
+}
+.c-live{background:var(--live-soft);color:var(--live)}
+.c-part{background:var(--part-soft);color:var(--part)}
+.c-none{background:var(--none-soft);color:var(--none)}
+.c-unk{background:var(--unk-soft);color:var(--unk)}
+
+/* ---------- mismatch cards ---------- */
+.cards{display:flex;flex-direction:column;gap:14px}
+.card{
+  background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:20px 22px;
+  display:flex;flex-direction:column;gap:11px;
+}
+.card h3{
+  font-family:"IBM Plex Sans",sans-serif;font-size:1.05rem;font-weight:600;margin:0;
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;color:var(--ink);
+}
+.card p{margin:0;font-size:14.5px;color:var(--ink-2);max-width:72ch}
+.card p:last-child{margin-bottom:0}
+.vs{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:stretch;
+  border:1px solid var(--rule);border-radius:3px;overflow:hidden;font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+}
+.vs>div{padding:11px 14px;background:var(--surface-2);min-width:0;overflow-wrap:anywhere}
+.vs .lbl{
+  display:block;font-size:10px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:4px;font-weight:600;
+}
+.vs .arrow{
+  background:var(--surface);display:flex;align-items:center;justify-content:center;
+  color:var(--ink-3);padding:0 12px;border-left:1px solid var(--rule);border-right:1px solid var(--rule);
+}
+@media(max-width:620px){
+  .vs{grid-template-columns:1fr}
+  .vs .arrow{border-left:none;border-right:none;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:6px}
+}
+code{
+  font-family:"IBM Plex Mono",monospace;font-size:.885em;
+  background:var(--surface-2);padding:1.5px 5px;border-radius:2px;color:var(--ink);
+}
+.card code{border:1px solid var(--rule)}
+
+/* ---------- callout ---------- */
+.callout{
+  border:1px solid var(--rule);border-left:4px solid var(--part);background:var(--surface);
+  border-radius:3px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;
+}
+.callout.good{border-left-color:var(--live)}
+.callout h3{font-size:1.02rem;font-weight:600;margin:0;color:var(--ink)}
+.callout p{margin:0;font-size:14.5px;color:var(--ink-2);max-width:72ch}
+.callout ul{margin:2px 0 0;padding-left:19px;color:var(--ink-2);font-size:14.5px;display:flex;flex-direction:column;gap:6px}
+
+/* ---------- seam diagram ---------- */
+.seam{
+  background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:22px;
+  font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.85;
+  overflow-x:auto;color:var(--ink-2);
+}
+.seam .hl{color:var(--accent);font-weight:600}
+.seam .dim{color:var(--ink-3)}
+.seam pre{margin:0;white-space:pre}
+
+/* ---------- footer ---------- */
+footer{
+  border-top:1px solid var(--rule-2);padding-top:24px;
+  font-size:13.5px;color:var(--ink-3);display:flex;flex-direction:column;gap:8px;
+}
+footer b{color:var(--ink-2);font-weight:500}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="eyebrow">Integration survey · read-only</div>
+    <h1>Recognition Wiring Map</h1>
+    <p class="standfirst">What the single-file Recognition prototype asks of a backend, set against what the live WorkPerks database actually exposes today — function by function, with every unverifiable claim marked as such.</p>
+    <div class="meta">
+      <span><b>Frontend</b> Recognition-Demo1 (1).html · 8,290 lines</span>
+      <span><b>Backend</b> vkyxfntunmbxeujpnnjd · public schema</span>
+      <span><b>Read</b> 25 Aug 2026</span>
+      <span><b>Writes</b> none</span>
+    </div>
+  </header>
+
+  <div class="verdict">
+    <h2>The two halves don't overlap — they complement</h2>
+    <p>The backend work done so far is the <strong>employee-facing</strong> half: <code>my_wallet</code>, <code>my_reward_grants</code>, <code>my_certificates</code>, <code>my_orders</code>, <code>my_claims</code>. Every one of those views is scoped through <code>current_employee_id()</code> — they answer “what did <em>I</em> get?”</p>
+    <p>The Recognition prototype is the <strong>HR-facing</strong> half. It answers “what is everyone getting, who is waiting on me, and where is the budget going?” That needs company-wide reads over the same tables — and no such view is exposed. So even the two endpoints that match are the wrong <em>scope</em> for this frontend, not just the wrong shape.</p>
+  </div>
+
+  <section>
+    <div class="sec-head">
+      <h2 class="sh">Coverage at a glance</h2>
+      <p>Across the ten functions in the prototype's <code>MOCK</code> adapter.</p>
+    </div>
+    <div class="tally">
+      <div class="tile" style="--bar:var(--live)">
+        <div class="k">Drop-in</div><div class="n">0</div>
+        <div class="c">No frontend call maps to a backend endpoint without change.</div>
+      </div>
+      <div class="tile" style="--bar:var(--part)">
+        <div class="k">Partial</div><div class="n">2</div>
+        <div class="c"><code>meContext</code> and <code>grant</code> have real counterparts with gaps.</div>
+      </div>
+      <div class="tile" style="--bar:var(--none)">
+        <div class="k">No endpoint</div><div class="n">8</div>
+        <div class="c">Approvals, nominations, budgets, bands, templates, teams.</div>
+      </div>
+      <div class="tile" style="--bar:var(--unk)">
+        <div class="k">Unverifiable</div><div class="n">6</div>
+        <div class="c">Return shapes behind the schema wall; see the last section.</div>
+      </div>
+      <div class="tile" style="--bar:var(--accent)">
+        <div class="k">Relations picked</div><div class="n">22<span style="font-size:1.1rem;color:var(--ink-3)"> / 54</span></div>
+        <div class="c">Named in full in the next section; the other 32 belong to other products.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2 class="sh">The picked set — 22 of 54 relations</h2>
+      <p>Everything in <code>public</code> that the HR portal can actually use, named. Row counts are live as of the read. “Self-scoped” means the view filters on <code>current_employee_id()</code> and returns nothing without a session.</p>
+    </div>
+
+    <p class="grp">A · Reward and wallet — the API half that already exists</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="mono">Relation</th><th>Rows</th><th class="mono">Serves</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td class="mono"><b>my_reward_grants</b><span class="note">view</span></td><td class="num">self-scoped</td><td class="mono">DB.grants<br>DB.awardTypes</td><td>Awards given · History. Carries <code>award_label</code>, <code>value_kind</code>, <code>amount</code>, <code>points</code>, <code>citation</code>, <code>status</code>, <code>grantor_name</code> — nearly the frontend's shape.</td></tr>
+          <tr><td class="mono"><b>my_certificates</b><span class="note">view</span></td><td class="num">self-scoped</td><td class="mono">DB.certificates</td><td>Certificates screen. Has <code>serial</code>, <code>rendered_values</code>, <code>template_version</code>, <code>revoked_at</code>.</td></tr>
+          <tr><td class="mono"><b>my_wallet_ledger</b><span class="note">view</span></td><td class="num">self-scoped</td><td class="mono">— nothing yet</td><td><strong>New capability.</strong> <code>taxable</code> + <code>period_key</code> + <code>benefit_id</code> — this is what backs Reports&nbsp;›&nbsp;Tax and the payroll file.</td></tr>
+          <tr><td class="mono"><b>my_claims</b><span class="note">view</span></td><td class="num">self-scoped</td><td class="mono">— nothing yet</td><td><strong>New capability.</strong> Voucher issue → redeem → expire, paired with <code>reveal_claim_code()</code>.</td></tr>
+          <tr><td class="mono"><b>my_orders</b><span class="note">view</span></td><td class="num">self-scoped</td><td class="mono">— nothing yet</td><td><strong>New capability.</strong> What the employee actually bought with a reward.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="grp">B · Catalogue — what a budget or an award actually buys</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="mono">Relation</th><th>Rows</th><th class="mono">Serves</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td class="mono"><b>listing</b><span class="note">materialized view</span></td><td class="num">158</td><td class="mono">— nothing yet</td><td>The reward catalogue, pre-joined. <strong>58 rows are employer-funded.</strong> Stale until <code>refresh_listing()</code> runs.</td></tr>
+          <tr><td class="mono"><b>taxonomy</b></td><td class="num">50</td><td class="mono">— nothing yet</td><td>12 categories + 38 benefits. <code>funded_by</code> marks which are employer-paid; <code>SUB-REC</code> is “Recognition &amp; gifting”.</td></tr>
+          <tr><td class="mono"><b>catalogue</b></td><td class="num">158</td><td class="mono">— nothing yet</td><td>The service. Base table under <code>listing</code>. Tags live in four <code>tag_*</code> columns, merged only in the view.</td></tr>
+          <tr><td class="mono"><b>variant</b></td><td class="num">457</td><td class="mono">— nothing yet</td><td>Price options. Spot award has three: Standard ₹2,640 · Bundle of 2 ₹4,880 · Family pack ₹9,240, all GST 18%.</td></tr>
+          <tr><td class="mono"><b>provider</b></td><td class="num">187</td><td class="mono">— nothing yet</td><td>The vendor behind a reward. Ferns N Petals, IGP, Bigsmall, Chumbak for gifting.</td></tr>
+          <tr><td class="mono"><b>center</b></td><td class="num">347</td><td class="mono">— nothing yet</td><td>Where it's delivered. 12 kinds — retail 77, clinic 44, hotel 42, mover 35.</td></tr>
+          <tr><td class="mono"><b>center_service</b></td><td class="num">744</td><td class="mono">— nothing yet</td><td>Which branch delivers which service. The join that connects sellers to locations.</td></tr>
+          <tr><td class="mono"><b>occurrence</b></td><td class="num">26,608</td><td class="mono">— nothing yet</td><td>Dated bookable slots. <code>seats_left</code> is generated — write <code>seats_taken</code>.</td></tr>
+          <tr><td class="mono"><b>occurrence_open</b><span class="note">view</span></td><td class="num">filtered</td><td class="mono">— nothing yet</td><td>What is genuinely bookable — live, future, not full, inside the window, price resolved. Read this, not the base table.</td></tr>
+          <tr><td class="mono"><b>center_directory</b><span class="note">view</span></td><td class="num">347</td><td class="mono">— nothing yet</td><td>Centres with PostGIS <code>geo</code>. Pairs with <code>listings_near()</code> for “near the office”.</td></tr>
+          <tr><td class="mono"><b>schedule</b></td><td class="num">9</td><td class="mono">— nothing yet</td><td>Recurring weekly patterns. Nearly empty; the right home for class timetables.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="grp">C · Identity and orders — the seam to an employee</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="mono">Relation</th><th>Rows</th><th class="mono">Serves</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td class="mono"><b>customer</b></td><td class="num">1</td><td class="mono">DB.employees<br><span style="color:var(--part)">partial only</span></td><td>The only employee-shaped row visible. Has <code>employee_id</code>, <code>company</code>, <code>mobile</code>, <code>email</code>. One test row: “Test Buyer”, Bajaj Finserv Health. <strong>Not an HR roster</strong> — it's the storefront buyer.</td></tr>
+          <tr><td class="mono"><b>storefront_order</b></td><td class="num">6</td><td class="mono">— nothing yet</td><td>Already carries <code>client_id</code>, <code>employee_id</code>, <code>approval_request_id</code>, <code>idempotency_key</code>, <code>fulfilment_kind</code> — all null. The HR columns are laid in and unused.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="grp">D · Form registry — a pattern worth copying, not data to read</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="mono">Relation</th><th>Rows</th><th class="mono">Serves</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td class="mono"><b>field_definition</b></td><td class="num">75</td><td class="mono">— pattern</td><td>Per-type forms without migrations. <code>requirement</code> has four values including <code>not_applicable</code> — the same distinction the prototype's <code>set-levels</code> flow needs. Scopes are <code>center</code> and <code>service</code> only, so no HR fields exist yet.</td></tr>
+          <tr><td class="mono"><b>field_value</b></td><td class="num">618</td><td class="mono">— pattern</td><td>The answers.</td></tr>
+          <tr><td class="mono"><b>center_missing_fields</b><span class="note">view</span></td><td class="num">492</td><td class="mono">— pattern</td><td>Drives <code>center_guard_activation</code>, which blocks going live with mandatory fields blank. <strong>This is the exact shape the Go-live checklist needs.</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="grp">E · Internal ops — visible, but do not wire it in</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="mono">Relation</th><th>Rows</th><th class="mono">Serves</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td class="mono"><b>ops_users</b></td><td class="num">4</td><td class="mono"><span style="color:var(--none)">not DB.ctx</span></td><td>WorkPerks' own staff — ops.admin, one approver, two reviewers, all <code>@workperks.in</code>. These are <em>your</em> people, not the client's HR team. Wiring <code>DB.ctx.user</code> to this would put Acme's HR admin in your internal console.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="callout good">
+    <h3>The unexpected asset: 58 listings the employer already pays for</h3>
+    <p>The prototype gives cash, points and thank-yous — abstractions with nothing behind them. The database has a live catalogue of things an HR budget actually buys, already priced with GST, already tied to real vendors:</p>
+    <ul>
+      <li><b>Company events &amp; offsites</b> <span class="dimtxt">(funded_by <code>budget</code>)</span> — Team offsite ₹2,760 · Family day ₹5,880 · Sports day ₹7,440 · Festive celebration ₹4,320</li>
+      <li><b>Digital challenges</b> <span class="dimtxt">(<code>budget</code>)</span> — Step challenge ₹300 · Fitness cohort ₹450 · Wellness month ₹750 · Sleep &amp; hydration ₹600</li>
+      <li><b>Recognition &amp; gifting</b> <span class="dimtxt">(<code>policy</code>)</span> — Spot award ₹2,640 · Milestone gift ₹1,520 · Festive hamper ₹3,760 · Team celebration ₹4,880</li>
+      <li><b>Certifications &amp; courses</b> <span class="dimtxt">(<code>policy</code>)</span> — Technical ₹21,600 · Functional ₹31,200 · Institute programme ₹40,800–50,400</li>
+    </ul>
+    <p>The prototype has no screen for any of this, and <code>catalogue.action</code> already carries the verb each one needs — <code>arrange</code> for an offsite, <code>buy</code> for a gift, <code>enrol</code> for a course. This is the most valuable thing in the database for an HR portal and it is fully readable today.</p>
+  </div>
+
+  <section>
+    <div class="sec-head">
+      <h2 class="sh">The 32 left out, and why</h2>
+      <p>Named so nobody re-derives this. None of it is wrong — it belongs to other products in the same database.</p>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Group</th><th class="mono">Relations</th><th>Why not</th></tr></thead>
+        <tbody>
+          <tr><td><b>Vendor sourcing</b><span class="note">17 relations</span></td><td class="mono">prospect · prospect_review · prospect_photo · prospect_activity · prospect_list · prospect_queue · prospect_stats · prospect_funnel · prospect_facet_values · prospect_review_digest · prospect_possible_duplicates · prospect_cover_photo · pincode_target · places_sweep · scoring_weight · scoring_contribution · review_theme</td><td>Google Places leads and the lead-scoring model. Pre-contact vendor acquisition — no HR surface touches it.</td></tr>
+          <tr><td><b>Vendor onboarding</b><span class="note">6 relations</span></td><td class="mono">suppliers · documents · commercial_terms · vendor_draft · vendor_users · activity_log</td><td>The 9-stage supplier pipeline. <code>activity_log</code> is tempting for <code>DB.audit</code> but it's keyed on <code>supplier_id</code>.</td></tr>
+          <tr><td><b>Vendor operations</b><span class="note">5 relations</span></td><td class="mono">facilities · sessions · bookings · settlements · compliance_issues</td><td><code>bookings</code> looks like the recognition order layer but isn't — <code>supplier_id</code> is <code>NOT NULL</code> and it points at <code>sessions</code>, a vendor's class register.</td></tr>
+          <tr><td><b>Infrastructure</b><span class="note">4 relations</span></td><td class="mono">center_maps_pending · spatial_ref_sys · geometry_columns · geography_columns</td><td>PostGIS reference data and a maps-link work queue.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2 class="sh">Writes — the ten <code>MOCK</code> functions</h2>
+      <p>Frontend signatures are from lines 1947–2120. Backend signatures are read from the live OpenAPI spec, so the argument names are exact. Return shapes are not, wherever marked.</p>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th class="mono">Frontend call</th><th>State</th><th class="mono">Backend</th><th>What's missing</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono"><b>meContext()</b></td>
+            <td><span class="chip c-part">Partial</span></td>
+            <td class="mono">me_context()</td>
+            <td>Envelope matches — <code>client</code>, <code>modules</code>, <code>employee</code>. But it returns <code>roles[]</code> where the frontend reads <code>permissions[]</code>.<span class="note">Backend <code>modules</code> is a superset: adds approvals, hrms_sync, certificates.</span></td>
+          </tr>
+          <tr>
+            <td class="mono"><b>grant(</b>award_type_id,<br>recipient_employee_id,<br>citation, budget_id, idem<b>)</b></td>
+            <td><span class="chip c-part">Partial</span></td>
+            <td class="mono">give_reward(<br>p_award_type_id,<br>p_recipient_employee_id,<br>p_citation,<br>p_idempotency_key)</td>
+            <td>Four of five arguments line up exactly. <strong>No <code>budget_id</code></strong> — so budget selection either happens server-side or doesn't exist.<span class="note">Return shape unverified. The frontend branches on <code>status: 'issued' | 'pending_approval'</code> and needs <code>certificate_id</code> back.</span></td>
+          </tr>
+          <tr>
+            <td class="mono"><b>approve(</b>id, note<b>)</b></td>
+            <td><span class="chip c-none">No endpoint</span></td>
+            <td class="mono">—</td>
+            <td>No approvals RPC or table in <code>public</code>. <code>storefront_order.approval_request_id</code> and <code>modules.approvals</code> imply one exists out of reach.</td>
+          </tr>
+          <tr>
+            <td class="mono"><b>reject(</b>id, reason<b>)</b></td>
+            <td><span class="chip c-none">No endpoint</span></td>
+            <td class="mono">—</td>
+            <td>Same as above. Frontend also refunds the budget inline on reject — needs a server equivalent.</td>
+          </tr>
+          <tr>
+            <td class="mono"><b>decide(</b>id, outcome, note<b>)</b></td>
+            <td><span class="chip c-none">No endpoint</span></td>
+            <td class="mono">—</td>
+            <td>Nominations are absent entirely — no table, view or function.</td>
+          </tr>
+          <tr>
+            <td class="mono"><b>revokeCert(</b>id, reason<b>)</b></td>
+            <td><span class="chip c-none">No endpoint</span></td>
+            <td class="mono">—</td>
+            <td>No function — but <code>my_certificates.revoked_at</code> exists, so the underlying table already models revocation.</td>
+          </tr>
+          <tr>
+            <td class="mono"><b>saveTemplate(</b>name,<br>message, extra<b>)</b></td>
+            <td><span class="chip c-none">No endpoint</span></td>
+            <td class="mono">—</td>
+            <td>No function — but <code>my_certificates.template_id</code> and <code>template_version</code> exist, so templates are modelled and versioned somewhere.</td>
+          </tr>
+          <tr>
+            <td class="mono"><b>editAwardType(</b>id, patch<b>)</b></td>
+            <td><span class="chip c-none">No endpoint</span></td>
+            <td class="mono">—</td>
+            <td>Award types clearly exist (<code>give_reward</code> takes a uuid for one) but nothing reads or writes them from <code>public</code>.</td>
+          </tr>
+          <tr>
+            <td class="mono"><b>createBand(</b>code, label, rank<b>)</b></td>
+            <td><span class="chip c-none">No endpoint</span></td>
+            <td class="mono">—</td>
+            <td>No band ladder anywhere in <code>public</code>.</td>
+          </tr>
+          <tr>
+            <td class="mono"><b>deleteDept(</b>id<b>)</b></td>
+            <td><span class="chip c-none">No endpoint</span></td>
+            <td class="mono">—</td>
+            <td>No department table in <code>public</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2 class="sh">Reads — where each <code>DB</code> collection would come from</h2>
+      <p>The prototype renders every screen off one in-memory <code>DB</code> object. This is what each collection has to be fed by.</p>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th class="mono">DB collection</th><th>State</th><th class="mono">Backend source</th><th>Note</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono"><b>DB.grants</b></td><td><span class="chip c-part">Wrong scope</span></td><td class="mono">my_reward_grants</td><td>Columns line up well — <code>award_label</code>, <code>value_kind</code>, <code>amount</code>, <code>points</code>, <code>citation</code>, <code>status</code>, <code>grantor_name</code>. But it returns only the caller's own grants. HR needs all of them.</td></tr>
+          <tr><td class="mono"><b>DB.certificates</b></td><td><span class="chip c-part">Wrong scope</span></td><td class="mono">my_certificates</td><td>Has <code>serial</code>, <code>rendered_values</code>, <code>template_version</code>, <code>revoked_at</code> — a close match to the frontend's shape. Same self-scoping problem.</td></tr>
+          <tr><td class="mono"><b>DB.awardTypes</b></td><td><span class="chip c-unk">Behind the wall</span></td><td class="mono">— (fields visible via view)</td><td><code>award_type_id</code>, <code>award_code</code>, <code>award_label</code>, <code>value_kind</code>, <code>icon</code> all surface through <code>my_reward_grants</code>, so the table exists with roughly the frontend's columns.</td></tr>
+          <tr><td class="mono"><b>DB.ctx</b></td><td><span class="chip c-part">Partial</span></td><td class="mono">me_context()</td><td>See the permissions mismatch below.</td></tr>
+          <tr><td class="mono"><b>DB.rules</b></td><td><span class="chip c-unk">Unverified</span></td><td class="mono">my_grantable()</td><td>Name strongly implies the resolved “what may I give, to whom” list. Returned <code>[]</code> without a session, so the shape is unknown.</td></tr>
+          <tr><td class="mono"><b>DB.employees</b></td><td><span class="chip c-none">Not in public</span></td><td class="mono">—</td><td><code>GET /rest/v1/employee</code> → <code>PGRST205</code>. Only <code>customer</code> (1 row) is visible, and it has an <code>employee_id text</code> column.</td></tr>
+          <tr><td class="mono"><b>DB.bands</b> · <b>DB.departments</b></td><td><span class="chip c-none">Not in public</span></td><td class="mono">—</td><td>Nothing exposed.</td></tr>
+          <tr><td class="mono"><b>DB.budgets</b></td><td><span class="chip c-none">Not in public</span></td><td class="mono">—</td><td>No budget table. Note <code>funded_by</code> includes a <code>budget</code> value, so the concept exists in the marketplace enum.</td></tr>
+          <tr><td class="mono"><b>DB.approvals</b> · <b>DB.nominations</b></td><td><span class="chip c-none">Not in public</span></td><td class="mono">—</td><td>Nothing exposed.</td></tr>
+          <tr><td class="mono"><b>DB.templates</b></td><td><span class="chip c-none">Not in public</span></td><td class="mono">—</td><td>Implied by <code>my_certificates.template_id</code>.</td></tr>
+          <tr><td class="mono"><b>DB.importBatch</b> · <b>DB.syncRuns</b></td><td><span class="chip c-none">Not in public</span></td><td class="mono">—</td><td><code>me_context().modules.hrms_sync</code> exists as a flag, so this is planned but not exposed.</td></tr>
+          <tr><td class="mono"><b>DB.teamStats</b>, <b>monthly</b>,<br><b>quietManagers</b>, <b>lapse</b>, <b>cal</b></td><td><span class="chip c-none">Nothing</span></td><td class="mono">—</td><td>All analytics are mock. The prototype's own journey map already flags these as unbacked — that remains accurate.</td></tr>
+          <tr><td class="mono"><b>DB.hrRequests</b></td><td><span class="chip c-none">Not in public</span></td><td class="mono">—</td><td>The admin-asks-owner flow. <code>modules.approvals</code> suggests a home for it.</td></tr>
+          <tr><td class="mono"><b>DB.audit</b></td><td><span class="chip c-none">Wrong actor</span></td><td class="mono">ops_log_action()</td><td>Exists, but keyed on <code>p_ops_user_id</code> — the internal ops console, not the client's HR staff. The prototype's <code>rep-history</code> node calls out exactly this.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2 class="sh">Four mismatches that will bite</h2>
+      <p>These hold regardless of what's behind the schema wall — they're visible in data I read directly.</p>
+    </div>
+    <div class="cards">
+
+      <div class="card">
+        <h3>Money is in different units <span class="chip c-part">100× error</span></h3>
+        <p>The prototype stores <strong>integer paise</strong> everywhere — <code>paise(2500)</code> is <code>250000</code>, and <code>fmt()</code> divides by 100 to display. The backend stores <strong>numeric rupees</strong>. A live order row reads <code>total_price: 250.0</code> for a ₹250 booking.</p>
+        <div class="vs">
+          <div><span class="lbl">Frontend</span>amount: 250000 <span style="color:var(--ink-3)">// ₹2,500.00</span></div>
+          <div class="arrow">≠</div>
+          <div><span class="lbl">Backend</span>amount: numeric <span style="color:var(--ink-3)">// 2500.00</span></div>
+        </div>
+        <p>Convert at the adapter boundary, in one place, or every figure on every screen is wrong by two orders of magnitude.</p>
+      </div>
+
+      <div class="card">
+        <h3>Identifiers are a different type <span class="chip c-part">Needs a lookup</span></h3>
+        <p>The prototype uses readable string keys — <code>'AWD-SPOT'</code>, <code>'EMP-8821'</code>, <code>'BDG-ENG-Q3'</code>. The backend takes <code>p_award_type_id uuid</code>, so award types need a real lookup rather than a rename.</p>
+        <p>Employees are gentler: <code>p_recipient_employee_id</code> is <code>text</code>, and <code>customer.employee_id</code> is <code>text</code> too. The plausible join key is the prototype's <code>hrms_employee_id</code> (<code>'ACME-44192'</code>) — <em>not</em> its internal <code>id</code> (<code>'EMP-8821'</code>). Worth confirming before you wire it.</p>
+      </div>
+
+      <div class="card">
+        <h3>The error envelope doesn't match <span class="chip c-part">Needs translation</span></h3>
+        <p>The prototype's whole error UX depends on domain codes it can look up in <code>ERRTEXT</code> — <code>budget_exhausted</code>, <code>stage_conflict</code>, <code>department_not_empty</code> — plus a <code>details</code> object it reads to compose messages like “short by ₹4,000”.</p>
+        <div class="vs">
+          <div><span class="lbl">Frontend expects</span>{error:{code, message, details}}</div>
+          <div class="arrow">≠</div>
+          <div><span class="lbl">PostgREST returns</span>{code, message, details, hint}</div>
+        </div>
+        <p>PostgREST's <code>code</code> is a SQLSTATE or <code>PGRST…</code> string, not a domain code. Either the RPCs return domain errors in their payload, or the adapter maps SQLSTATE to <code>ERRTEXT</code> keys. That mapping is real work and it's where the good error copy lives.</p>
+      </div>
+
+      <div class="card">
+        <h3>Permissions vs roles <span class="chip c-part">Shape mismatch</span></h3>
+        <p><code>can(p)</code> tests <code>CTX.permissions.includes(p)</code> against strings like <code>'reward.grant'</code> and <code>'hr.config.write'</code>. <code>me_context()</code> returns <code>roles: []</code> instead. Either expand roles to permissions in the adapter, or change <code>can()</code>.</p>
+        <p>Modules are compatible in the good direction: the frontend reads <code>{flexi, rewards, voucherify}</code> and the backend returns those plus <code>approvals</code>, <code>hrms_sync</code> and <code>certificates</code>.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2 class="sh">Two things the prototype says that are no longer true</h2>
+      <p>The journey map <code>T</code> declares these gaps. The live database has moved past them — worth correcting in the file, because both currently read as “don't bother”.</p>
+    </div>
+    <div class="callout good">
+      <h3>Tax is not, in fact, absent</h3>
+      <p>Node <code>rep-tax</code> says “Nothing tax related exists anywhere in the backend”, and <code>month-payroll</code> says “No counter, no taxable flag, no payroll export kind.”</p>
+      <p>But <code>my_wallet_ledger</code> carries a <code>taxable boolean</code> alongside <code>period_key</code>, <code>benefit_id</code>, <code>direction</code> and <code>entry_type</code>. A per-person, per-period taxable-value counter is derivable from it today. The gap is narrower than the prototype claims.</p>
+    </div>
+    <div class="callout">
+      <h3>A wallet layer exists that the prototype doesn't model at all</h3>
+      <p>Pockets, a ledger, claims and affordability checks are live: <code>my_wallet()</code>, <code>my_wallet_ledger</code>, <code>my_claims</code>, <code>check_affordability()</code>, <code>reveal_claim_code()</code>, <code>cancel_order()</code>.</p>
+      <p>The marketplace side is already shaped for employer-funded recognition too — <code>order_journey</code> includes an <code>hr</code> value, <code>funded_by</code> includes <code>budget</code> and <code>policy</code>, and <code>storefront_order</code> has gained <code>client_id</code>, <code>employee_id</code> and <code>approval_request_id</code> (all null across its six rows). There are four live listings under <em>Recognition &amp; gifting</em>, including a <strong>“Spot award”</strong> from IGP at ₹2,640 — a purchasable gift, which is what a points award would redeem <em>into</em>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2 class="sh">The seam is already in the right place</h2>
+      <p>The prototype was built for this. One function is the entire swap surface.</p>
+    </div>
+    <div class="seam"><pre><span class="dim">// line 2128 — everything above this is untouched by integration</span>
+async function <span class="hl">api</span>(fn, args){
+  const res = await MOCK.call(() =&gt; MOCK[fn](...args));
+  return res;
+}
+
+<span class="dim">// the replacement shape</span>
+async function <span class="hl">api</span>(fn, args){
+  const res = await <span class="hl">ADAPTER</span>[fn](...args);   <span class="dim">// fetch → PostgREST</span>
+  return <span class="hl">toEnvelope</span>(res);               <span class="dim">// SQLSTATE → ERRTEXT code</span>
+}</pre></div>
+    <p style="margin:0;color:var(--ink-2);font-size:14.5px;max-width:72ch">Every screen calls <code>api()</code> and branches on <code>isErr()</code>. Nothing reads <code>MOCK</code> directly. The two conversions that belong here and nowhere else: <strong>paise ⇄ rupees</strong>, and <strong>error code translation</strong>.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2 class="sh">What I could not verify, and why</h2>
+      <p>Marked honestly rather than guessed. Everything here needs one query you run yourself.</p>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Unknown</th><th>Why it's unreachable</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">give_reward() return shape</td><td rowspan="6" style="vertical-align:middle">Only <code>public</code> and <code>graphql_public</code> are exposed to PostgREST — every other schema answers <code>406</code> on <code>Accept-Profile</code>, verified against <code>auth</code> and <code>storage</code>, which certainly exist. The reward tables aren't in <code>public</code>. And the five <code>my_*</code> views filter on <code>current_employee_id()</code>, which is <code>null</code> for the service role, so all five return zero rows.</td></tr>
+          <tr><td class="mono">my_grantable() return shape</td></tr>
+          <tr><td class="mono">my_wallet() pocket structure</td></tr>
+          <tr><td class="mono">award_type columns &amp; row count</td></tr>
+          <tr><td class="mono">Whether budgets/approvals exist at all</td></tr>
+          <tr><td class="mono">Employee identity &amp; join key</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <h3>The one query that closes all six</h3>
+      <p>Run in the Supabase SQL editor — read-only, no credential leaves your dashboard.</p>
+      <div class="seam" style="margin-top:2px"><pre>select table_schema, table_name, column_name, data_type
+from information_schema.columns
+where table_schema not in ('pg_catalog','information_schema')
+  and table_name ~* 'award|grant|budget|approval|nomination|employee|band|wallet|pocket'
+order by table_schema, table_name, ordinal_position;</pre></div>
+    </div>
+  </section>
+
+  <footer>
+    <div><b>Method.</b> Every call was a <code>GET</code>. Functions were called via <code>GET /rpc/…</code>, which PostgREST refuses on <code>VOLATILE</code> functions — so no mutating function could have run. Row counts came from <code>Prefer: count=exact</code> response headers. Nothing was written, altered or refreshed.</div>
+    <div><b>Caveat.</b> SCHEMA 2.md was read on 14 August and has drifted. Suppliers with verified bank details went 0 → 21, PAN 0 → 21, GSTIN 0 → 20, and stage <code>Live</code> 64 → 77. Read the database, not the document.</div>
+  </footer>
+
+</div>
+</body>
+</html>

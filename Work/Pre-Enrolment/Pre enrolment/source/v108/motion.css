@@ -1,0 +1,141 @@
+/* ===================================================================================================
+   v108 · motion and interaction layer. One easing, short distances, nothing that loops on evidence except the
+   02.1 focus walk (which pauses on hover and stops once the reader takes over). ?static and reduced motion
+   show the final state.
+   =================================================================================================== */
+:root { --e: cubic-bezier(.22, 1, .36, 1); }
+
+/* ---------- 02.1 · portal focus ---------- */
+.pfocus { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: center; margin-top: clamp(2rem, 4vw, 3rem); }
+.pf-fig { margin: 0; display: grid; gap: .8rem; }
+.pf-view { position: relative; aspect-ratio: 4 / 3.3; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -40px rgba(20, 36, 14, .35); }
+.pf-canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: transform 1.05s var(--e); will-change: transform; }
+.pf-canvas img { display: block; width: 100%; height: 100%; }
+.pf-hl { position: absolute; border-radius: calc(8px / var(--s, 1)); outline: calc(2px / var(--s, 1)) solid var(--accent); outline-offset: calc(3px / var(--s, 1)); background: rgba(69, 118, 40, .06); opacity: 0; transition: opacity .45s var(--e), left .9s var(--e), top .9s var(--e), width .9s var(--e), height .9s var(--e); pointer-events: none; }
+.pfocus.focused .pf-hl { opacity: 1; transition-delay: .35s, 0s, 0s, 0s, 0s; }
+.pf-pin { position: absolute; left: var(--x); top: var(--y); z-index: 2; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--ink); color: #fff; font: 500 .74rem/1 var(--mono); cursor: pointer; box-shadow: 0 0 0 3px #fff, 0 6px 14px -6px rgba(0, 0, 0, .4);
+  transform: translate(-50%, -50%) scale(calc(1 / var(--s, 1))); transition: background-color .3s var(--e), transform 1.05s var(--e), opacity .4s var(--e); }
+.pf-pin:hover { background: var(--accent); }
+.pf-pin.on { background: var(--accent); }
+.pf-pin.on::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--accent); animation: pinPulse 1.8s var(--e) infinite; }
+.pfocus.focused .pf-pin:not(.on) { opacity: .45; }
+@keyframes pinPulse { 0% { opacity: .9; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.6); } }
+.pf-cap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font: 400 .74rem/1.4 var(--mono); color: var(--mute); }
+.pf-now { color: var(--ink); }
+.pf-all { flex: none; padding: .45rem .85rem; border-radius: 99px; border: 1px solid var(--line); background: #fff; color: var(--fg); font: 500 .76rem/1 var(--sans); cursor: pointer; transition: background-color .3s var(--e), color .3s var(--e), border-color .3s var(--e); }
+.pf-all:hover { border-color: var(--ink); color: var(--ink); }
+.pf-all[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.pf-obs li, .pf-obs li:first-child, .pf-obs li:last-child { display: block; padding: 0; border-top: 1px solid var(--line); }
+.pf-obs li:first-child { border-top-color: transparent; }
+.pf-ob { position: relative; display: grid; grid-template-columns: 2.3rem minmax(0, 1fr); row-gap: .3rem; width: 100%; padding: 1.15rem .9rem 1.2rem 0; border: 0; background: none; text-align: left; cursor: pointer; color: inherit; font: inherit; border-radius: 0; transition: padding-left .5s var(--e); }
+.pf-ob .n { grid-row: span 3; padding-top: .32rem; font: 500 .72rem/1 var(--mono); color: var(--mute); transition: color .35s var(--e); }
+.pf-ob b { color: var(--fg); font-weight: 500; font-size: 1.15rem; line-height: 1.25; letter-spacing: -.01em; transition: color .35s var(--e); }
+.pf-ob p { font-size: .96rem; line-height: 1.55; color: var(--mute); max-width: 22rem; transition: color .35s var(--e); }
+.pf-ob small { font: 400 .68rem/1 var(--mono); letter-spacing: .06em; color: var(--mute); opacity: 0; transform: translateY(-4px); transition: opacity .4s var(--e), transform .4s var(--e); }
+.pf-ob:hover b, .pf-ob:focus-visible b { color: var(--ink); }
+.pf-ob.on .n, .pf-ob.on small { color: var(--accent); }
+.pf-ob.on b { color: var(--ink); }
+.pf-ob.on p { color: var(--fg); }
+.pf-ob.on small { opacity: 1; transform: none; }
+.pf-ob .pf-t { position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+.pf-ob.on .pf-t { transform: scaleX(1); transition: transform .5s var(--e); }
+.pfocus.auto .pf-ob.on .pf-t { transform: scaleX(0); transition: none; animation: fill 4.6s linear forwards; }
+.pfocus.auto.hold .pf-ob.on .pf-t { animation-play-state: paused; }
+.pf-ob:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 860px) {
+  .pfocus { grid-template-columns: minmax(0, 1fr); }
+  .pf-view { aspect-ratio: 4 / 4.2; }
+}
+
+/* ---------- headlines: rise out of a mask; the accent clause colours in after ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.opener, .why, .p-hero, .act-head, .sub-head) h2.rv, .p-state.rv, :is(.act-head, .sub-head).rv h3 { clip-path: inset(-10% -5% 100% -5%); transition: opacity .8s var(--e), transform 1s var(--e), clip-path 1.1s var(--e); }
+  :is(.opener, .why, .p-hero, .act-head, .sub-head) h2.rv.in, .p-state.rv.in, :is(.act-head, .sub-head).rv.in h3 { clip-path: inset(-10% -5% -10% -5%); }
+  h2.rv em, .p-state.rv em, :is(.act-head, .sub-head).rv h3 em { color: var(--ink); transition: color 1s var(--e) .55s; }
+  h2.rv.in em, .p-state.rv.in em, :is(.act-head, .sub-head).rv.in h3 em { color: var(--accent); }
+  .mk.rv { transform: translateX(-10px); }
+  .mk.rv.in { transform: none; }
+  .lede.rv, .p-sub.rv { transition-delay: .18s; }
+}
+
+/* ---------- staggered groups ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .stg > * { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--e), transform .8s var(--e), background-color .3s var(--e); transition-delay: calc(var(--i, 0) * 80ms + .1s); }
+  .stg.go > * { opacity: 1; transform: none; }
+}
+.four li, .prin li { position: relative; transition: background-color .3s var(--e); }
+.four li::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--e); }
+.four li:hover::before { transform: scaleX(1); }
+.four li:hover .n, .prin li:hover > i { color: var(--accent); }
+.rules tbody tr { transition: background-color .25s var(--e); }
+.rules tbody tr:hover { background: rgba(69, 118, 40, .05); }
+.rules tbody tr:hover td:first-child { color: var(--accent); }
+
+/* ---------- windows and crops: a lift on hover, a settle on reveal ---------- */
+.approach li, .route li, .ev3 figure { transition: transform .5s var(--e); }
+.approach .crop, .route .ph.dk, .ev3 img { transition: box-shadow .5s var(--e), transform .5s var(--e); }
+.approach .crop img, .route .ph.dk .sc > img { transition: transform .9s var(--e); }
+.approach li:hover { transform: translateY(-4px); }
+.approach li:hover .crop { box-shadow: 0 22px 40px -26px rgba(20, 36, 14, .45); }
+.approach li:hover .crop img { transform: scale(1.04); }
+.approach li:hover .n { color: var(--ink); }
+.route li:hover .ph.dk { transform: translateY(-4px); box-shadow: 0 0 0 1px rgba(69, 118, 40, .35), 0 22px 40px -26px rgba(20, 36, 14, .45); }
+.route li:hover .ph.dk .sc > img { transform: scale(1.05); }
+.ev3 figure:hover img { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(69, 118, 40, .35), 0 20px 36px -24px rgba(20, 36, 14, .4); }
+@media (prefers-reduced-motion: no-preference) {
+  .win-fig.rv .ph.dk, .film-win.rv .ph.dk { transform: scale(.97); transition: transform 1.1s var(--e); }
+  .pstep.rv.in .win-fig .ph.dk, .film-win.rv.in .ph.dk { transform: none; }
+}
+
+/* ---------- hero: windows arrive in turn, the centre one cross-fades with a slow settle ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-stage.dk-stage .ph.dk.main { animation: winIn 1.1s var(--e) .15s both; }
+  .hero-stage.dk-stage .ph.dk.side:first-child { animation: winIn 1.1s var(--e) .4s both; }
+  .hero-stage.dk-stage .ph.dk.side:nth-child(3) { animation: winIn 1.1s var(--e) .55s both; }
+  .hero-stage.dk-stage .cyc > img { transform: scale(1.04); transition: opacity .8s var(--e), transform 3.4s cubic-bezier(.2, .6, .2, 1); }
+  .hero-stage.dk-stage .cyc > img.on { transform: none; }
+}
+@keyframes winIn { from { opacity: 0; transform: translateY(36px) scale(.96); } to { opacity: 1; transform: none; } }
+.hero-q li { transition: transform .35s var(--e), box-shadow .35s var(--e), border-color .35s var(--e); }
+.hero-q li:hover { transform: translateY(-2px); border-color: rgba(69, 118, 40, .35); box-shadow: 0 10px 22px -16px rgba(20, 36, 14, .45); }
+
+/* ---------- before / after: a wipe from the right instead of a slide ---------- */
+.flip .sc > img.b { opacity: 1 !important; transform: none !important; filter: none !important; }
+.flip .sc > img.a { opacity: 1 !important; transform: none !important; z-index: 2; clip-path: inset(0 0 0 100%); transition: clip-path .95s var(--e) !important; }
+.flip.after .sc > img.a { clip-path: inset(0 0 0 0); }
+.flip .ph.dk .sc::after { content: ""; position: absolute; z-index: 3; top: 0; bottom: 0; left: 100%; width: 2px; margin-left: -1px; background: var(--accent); box-shadow: 0 0 0 4px rgba(69, 118, 40, .12); opacity: 0; transition: left .95s var(--e), opacity .3s var(--e) .65s; }
+.flip.after .ph.dk .sc::after { left: 0; }
+.flip:not(.after) .ph.dk .sc::after { left: 100%; }
+.flip .sc.wiping::after { opacity: 1; transition: left .95s var(--e), opacity .15s; }
+.panel .why > div { transition: opacity .5s var(--e), transform .6s var(--e); }
+@media (prefers-reduced-motion: no-preference) {
+  .panel.in .why > div { animation: up .6s var(--e) both; }
+  .panel.in .why > div:nth-child(2) { animation-delay: .08s; }
+  .panel.in .why > div:nth-child(3) { animation-delay: .16s; }
+}
+
+/* ---------- numbers: a bar draws to each percentage ---------- */
+.pct-bar { display: block; height: 3px; margin-top: .9rem; border-radius: 3px; background: var(--line); overflow: hidden; position: relative; }
+.pct-bar::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.4s var(--e) .1s; }
+.drawn .pct-bar::after { transform: scaleX(var(--v)); }
+.co2 dl > div { transition: background-color .25s var(--e); }
+.co2 dl > div:hover { background: rgba(69, 118, 40, .05); }
+
+/* ---------- small affordances ---------- */
+.tabs button { transition: color .25s var(--e), border-color .25s var(--e); }
+.learn > div h4 { transition: color .3s var(--e); }
+.learn > div:hover h4 { color: var(--accent); }
+.close a { transition: color .3s var(--e), border-color .3s var(--e), transform .3s var(--e); }
+.close a:hover { transform: translateY(-2px); }
+:where(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- static / reduced motion ---------- */
+.static .stg > *, .static .pf-canvas, .static .pf-hl { transition: none !important; opacity: 1 !important; }
+.static .stg > * { transform: none !important; }
+.static :is(h2, h3).rv, .static .p-state.rv { clip-path: none !important; }
+.static h2.rv em, .static .p-state.rv em, .static h3 em { color: var(--accent) !important; }
+@media (prefers-reduced-motion: reduce) {
+  .pf-canvas, .pf-hl, .pf-pin, .pct-bar::after, .flip .sc > img.a, .flip .ph.dk .sc::after { transition: none !important; }
+  .pf-pin.on::after { animation: none; }
+}

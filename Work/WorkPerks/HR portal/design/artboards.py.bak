@@ -1,0 +1,364 @@
+#!/usr/bin/env python3
+"""Bodies for each artboard. Run: python3 artboards.py
+
+Content is grounded in workperks-api-reference: real endpoints, real field
+names, real enum values, and the example figures from the response samples
+(paise converted to rupees for display).
+"""
+
+from build import write, page_head, CSS, TEMPLATE
+
+# ---------------------------------------------------------------- Home
+
+HOME = (
+    page_head(
+        "Opened daily",
+        "Home",
+        "One boot call renders this shell — GET /api/me/context returns the user, the client, "
+        "the flat permission list and the module switches. Everything below is read only.",
+    )
+    + """
+      <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 32px">
+        <div class="fld" style="margin: 0; width: 180px">
+          <label>Period</label>
+          <div class="in">2026-Q3
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 6l4 4 4-4"/></svg>
+          </div>
+        </div>
+        <span class="t-helper" style="align-self: flex-end; padding-bottom: 12px">Buckets are 2026-Q3 · 2026-08 · FY2027</span>
+      </div>
+
+      <div class="note note-warn" style="margin-bottom: 32px">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="#f1c21b" style="flex-shrink: 0"><path d="M10 2 1 17.5h18Z"/><path d="M9.3 7.5h1.4v5.2H9.3zM9.3 13.6h1.4V15H9.3z" fill="#161616"/></svg>
+        <div style="flex: 1">
+          <div class="t-h01">Roster import IMB-2033 finished with 12 rejected rows</div>
+          <div class="t-body" style="margin-top: 2px">840 of 852 rows applied. Rejected rows changed nothing — the batch is not partially applied, those 12 employees simply do not exist yet.</div>
+        </div>
+        <a href="#" class="t-body" style="align-self: flex-start; white-space: nowrap">See the rows</a>
+      </div>
+
+      <section class="sec">
+        <div class="sec-h">
+          <h2 class="t-h03">Needs action</h2>
+          <span class="t-helper">Oldest first — act on the stalest</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 1px; background: var(--bs)">
+          <div style="display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--layer)">
+            <span class="t-h03" style="min-width: 40px">3</span>
+            <div style="flex: 1">
+              <div class="t-h01">Awaiting your signature</div>
+              <div class="t-helper">GET /api/approvals/inbox · oldest waiting 4 days</div>
+            </div>
+            <span class="btn btn-g btn-sm">Open</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--layer)">
+            <span class="t-h03" style="min-width: 40px">12</span>
+            <div style="flex: 1">
+              <div class="t-h01">Import rows rejected <span class="tag tag-red" style="margin-left: 8px">Blocks onboarding</span></div>
+              <div class="t-helper">unknown department_code &#39;ENGG&#39; · duplicate email · missing hrms_employee_id</div>
+            </div>
+            <span class="btn btn-g btn-sm">Open</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--layer)">
+            <span class="t-h03" style="min-width: 40px">1</span>
+            <div style="flex: 1">
+              <div class="t-h01">Export EXP-5590 is ready</div>
+              <div class="t-helper">reward_grants · 2026-Q3 · 41 rows · signed link expires in about 15 minutes</div>
+            </div>
+            <span class="btn btn-g btn-sm">Download</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-h">
+          <h2 class="t-h03">Where the programme is</h2>
+          <span class="t-helper">Displayed here, calculated by the two summary endpoints</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--bs); border: 1px solid var(--bs)">
+          <div class="tile metric">
+            <div>
+              <div class="t-label" style="color: var(--tx2); margin-bottom: 8px">Flexi allocated · FY2027</div>
+              <div class="t-h06">&#8377;76.3L</div>
+            </div>
+            <div class="t-helper">&#8377;29.1L spent · &#8377;0 lapsed<br>reports/wallet-summary</div>
+          </div>
+          <div class="tile metric">
+            <div>
+              <div class="t-label" style="color: var(--tx2); margin-bottom: 8px">Flexi spent</div>
+              <div class="t-h06">38.2%</div>
+            </div>
+            <div>
+              <div class="bar" style="margin-bottom: 8px"><i style="width: 38%"></i></div>
+              <div class="t-helper">Of everything allocated this plan year</div>
+            </div>
+          </div>
+          <div class="tile metric">
+            <div>
+              <div class="t-label" style="color: var(--tx2); margin-bottom: 8px">Budget utilisation · 2026-Q3</div>
+              <div class="t-h06">17.1%</div>
+            </div>
+            <div>
+              <div class="bar" style="margin-bottom: 8px"><i style="width: 17%"></i></div>
+              <div class="t-helper">&#8377;1,02,500 of &#8377;6,00,000 · BDG-ENG-Q3</div>
+            </div>
+          </div>
+          <div class="tile metric">
+            <div>
+              <div class="t-label" style="color: var(--tx2); margin-bottom: 8px">Grants issued</div>
+              <div class="t-h06">41</div>
+            </div>
+            <div class="t-helper">All SPOT so far · reports/reward-summary</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" style="margin-bottom: 0">
+        <div class="note note-info" style="max-width: 720px">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="#0043ce" style="flex-shrink: 0"><circle cx="10" cy="10" r="9"/><path d="M9.3 8.5h1.4V15H9.3zM9.3 5h1.4v1.6H9.3z" fill="#edf5ff"/></svg>
+          <div>
+            <div class="t-h01">Two numbers the spec asks for do not exist yet</div>
+            <div class="t-body" style="margin-top: 4px">There is no coverage endpoint — nothing returns distinct people recognised over everyone eligible — and no payroll or perquisite endpoint anywhere in the API. Both are named in the requirements. Neither is on this screen because neither can be calculated.</div>
+          </div>
+        </div>
+      </section>"""
+)
+
+# ---------------------------------------------------------------- Approvals
+
+APPROVALS = (
+    page_head(
+        "Opened daily",
+        "Approvals",
+        "GET /api/approvals/inbox returns only requests whose current step resolves to you — "
+        "not everything you can see, only what you must act on.",
+    )
+    + """
+      <div style="border: 1px solid var(--bs); margin-bottom: 32px">
+        <div class="dt tb">
+          <span class="t-h01" style="flex: 1">3 waiting</span>
+          <span class="tag tag-blue" style="margin-right: 8px">reward_grant</span>
+          <span class="tag" style="margin-right: 16px">All types</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+        </div>
+        <table class="dt">
+          <thead>
+            <tr><th style="width: 40px"></th><th>Request</th><th style="width: 150px">Subject</th><th style="width: 130px">Requested by</th><th style="width: 110px">Step</th><th style="width: 110px">Waiting</th><th style="width: 190px"></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div style="width: 16px; height: 16px; border: 1px solid var(--tx); background: var(--int)"></div></td>
+              <td>
+                <div class="t-h01">Spot award &#8377;2,500 to Rahul Menon</div>
+                <div class="mono" style="color: var(--txh); margin-top: 4px">APR-771 &middot; GRT-1181</div>
+              </td>
+              <td><span class="tag tag-blue">reward_grant</span></td>
+              <td>EMP-4410</td>
+              <td>1 of 2</td>
+              <td>4 days</td>
+              <td>
+                <span class="btn btn-g btn-sm">Approve</span>
+                <span class="btn btn-g btn-sm">Reject</span>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="7" style="background: #ffffff; padding: 16px 16px 24px 72px">
+                <div class="t-label" style="color: var(--tx2); margin-bottom: 12px">CHAIN, RESOLVED FROM THE ORG CHART</div>
+                <div style="display: flex; align-items: stretch; gap: 0">
+                  <div style="flex: 1; border-left: 2px solid var(--ok); padding: 0 16px">
+                    <div class="t-h01">Step 1 &middot; Reporting manager</div>
+                    <div class="t-helper" style="margin-top: 2px">approver_role &rarr; EMP-4410 &rarr; walks manager_employee_id up</div>
+                    <div class="t-body" style="margin-top: 6px">Priya Nambiar &middot; <span class="tag tag-blue">pending &mdash; you</span></div>
+                  </div>
+                  <div style="flex: 1; border-left: 2px solid var(--bs); padding: 0 16px">
+                    <div class="t-h01" style="color: var(--tx2)">Step 2 &middot; Band M4 and above</div>
+                    <div class="t-helper" style="margin-top: 2px">Resolves when step 1 completes, not before</div>
+                    <div class="t-body" style="margin-top: 6px; color: var(--tx2)">Not yet resolved</div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><div style="width: 16px; height: 16px; border: 1px solid var(--bstrong)"></div></td>
+              <td>
+                <div class="t-h01">Employee of the month to Sneha Kulkarni</div>
+                <div class="mono" style="color: var(--txh); margin-top: 4px">APR-774 &middot; GRT-1190</div>
+              </td>
+              <td><span class="tag tag-blue">reward_grant</span></td>
+              <td>EMP-3320</td>
+              <td>1 of 1</td>
+              <td>2 days</td>
+              <td>
+                <span class="btn btn-g btn-sm">Approve</span>
+                <span class="btn btn-g btn-sm">Reject</span>
+              </td>
+            </tr>
+            <tr>
+              <td><div style="width: 16px; height: 16px; border: 1px solid var(--bstrong); background: var(--bs)"></div></td>
+              <td>
+                <div class="t-h01">Gym &amp; fitness claim &#8377;4,000 &mdash; Imran Qureshi</div>
+                <div class="mono" style="color: var(--txh); margin-top: 4px">APR-780 &middot; ORD-9921</div>
+              </td>
+              <td><span class="tag">order</span></td>
+              <td>EMP-1188</td>
+              <td>1 of 1</td>
+              <td>1 day</td>
+              <td>
+                <span class="t-helper">Chain broken &mdash; no approver</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1040px">
+        <div class="note note-err">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="#da1e28" style="flex-shrink: 0"><circle cx="10" cy="10" r="9"/><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" stroke="#fff1f1" stroke-width="1.5"/></svg>
+          <div>
+            <div class="t-h01">One chain cannot resolve</div>
+            <div class="t-body" style="margin-top: 4px">APR-780&#39;s requester has no manager_employee_id, so walking the chain finds nobody. The request is not rejected — it is stuck, and stuck is invisible unless the queue says so.</div>
+          </div>
+        </div>
+        <div class="note note-info">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="#0043ce" style="flex-shrink: 0"><circle cx="10" cy="10" r="9"/><path d="M9.3 8.5h1.4V15H9.3zM9.3 5h1.4v1.6H9.3z" fill="#edf5ff"/></svg>
+          <div>
+            <div class="t-h01">Approvers are the org chart, not a setting</div>
+            <div class="t-body" style="margin-top: 4px">A step names a role or a band threshold; resolution walks manager_employee_id up from the requester. Reorganise in the HRMS and the chain changes with it — there is no approver list to maintain in Setup.</div>
+          </div>
+        </div>
+      </div>"""
+)
+
+# ---------------------------------------------------------------- Rewards
+
+REWARDS = (
+    page_head(
+        "Set up once, watched",
+        "Rewards",
+        "Programmes, award types, granting rules, grants and nominations. "
+        "Whether an award carries money is the value_kind, chosen when the type is created.",
+    )
+    + """
+      <div style="display: flex; gap: 0; border-bottom: 1px solid var(--bs); margin-bottom: 32px">
+        <div style="padding: 12px 16px; border-bottom: 2px solid var(--int); font-size: 14px; font-weight: 600; letter-spacing: 0.16px">Award types</div>
+        <div style="padding: 12px 16px; font-size: 14px; letter-spacing: 0.16px; color: var(--tx2)">Grants</div>
+        <div style="padding: 12px 16px; font-size: 14px; letter-spacing: 0.16px; color: var(--tx2)">Nominations</div>
+        <div style="padding: 12px 16px; font-size: 14px; letter-spacing: 0.16px; color: var(--tx2)">Rules</div>
+        <div style="padding: 12px 16px; font-size: 14px; letter-spacing: 0.16px; color: var(--tx2)">Programmes</div>
+      </div>
+
+      <div style="border: 1px solid var(--bs); margin-bottom: 32px">
+        <div class="dt tb">
+          <span class="t-h01" style="flex: 1">Award types &mdash; active first</span>
+          <span class="btn btn-p btn-sm" style="padding: 0 16px; gap: 8px">Create award type</span>
+        </div>
+        <table class="dt">
+          <thead>
+            <tr><th style="width: 90px">Code</th><th>Label</th><th style="width: 130px">value_kind</th><th style="width: 130px">Value</th><th style="width: 190px">Certificate</th><th style="width: 160px">Reachable by</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">SPOT</td>
+              <td class="t-h01">Spot award</td>
+              <td><span class="tag tag-green">money</span></td>
+              <td>&#8377;2,500</td>
+              <td>TPL-SPOT-01</td>
+              <td>Direct grant</td>
+            </tr>
+            <tr>
+              <td class="mono">EOM</td>
+              <td class="t-h01">Employee of the month</td>
+              <td><span class="tag tag-green">money</span></td>
+              <td>&#8377;10,000</td>
+              <td>TPL-EOM-01</td>
+              <td><span class="tag tag-mag">Nomination only</span></td>
+            </tr>
+            <tr>
+              <td class="mono">KUDOS</td>
+              <td class="t-h01">Kudos</td>
+              <td><span class="tag tag-blue">points</span></td>
+              <td>250 points</td>
+              <td class="t-helper" style="color: var(--txh)">None</td>
+              <td>Direct grant</td>
+            </tr>
+            <tr>
+              <td class="mono">VALUES</td>
+              <td class="t-h01">Living our values</td>
+              <td><span class="tag">symbolic</span></td>
+              <td class="t-helper" style="color: var(--txh)">No value</td>
+              <td>TPL-VAL-01</td>
+              <td>Direct grant</td>
+            </tr>
+            <tr>
+              <td class="mono">SVC5</td>
+              <td class="t-h01">Five years with us</td>
+              <td><span class="tag tag-green">money</span></td>
+              <td>&#8377;25,000</td>
+              <td>TPL-SVC-05</td>
+              <td>Direct grant</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 380px 1fr; gap: 40px">
+        <div>
+          <h2 class="t-h03" style="margin-bottom: 4px">New award type</h2>
+          <p class="t-helper" style="margin-bottom: 24px">POST /api/rewards/award-types</p>
+
+          <div class="fld">
+            <label>Code</label>
+            <div class="in"><span class="mono">SPOT</span></div>
+            <div class="hint">Unique per client. Import files and exports reference this, never the id.</div>
+          </div>
+          <div class="fld">
+            <label>Label</label>
+            <div class="in">Spot award</div>
+          </div>
+          <div class="fld">
+            <label>value_kind</label>
+            <div style="display: flex; gap: 1px; background: var(--bs); border: 1px solid var(--bs)">
+              <div style="flex: 1; text-align: center; padding: 10px 0; background: var(--int); color: #fff; font-size: 14px">money</div>
+              <div style="flex: 1; text-align: center; padding: 10px 0; background: var(--layer); font-size: 14px">points</div>
+              <div style="flex: 1; text-align: center; padding: 10px 0; background: var(--layer); font-size: 14px">symbolic</div>
+            </div>
+            <div class="hint">Chosen first — every field below changes with it, and value_amount is null unless this is money.</div>
+          </div>
+          <div class="fld">
+            <label>value_amount</label>
+            <div class="in">&#8377;2,500.00</div>
+            <div class="hint">Stored as 250000 paise. Every money figure in this API is an integer in paise.</div>
+          </div>
+          <div style="display: flex; gap: 8px; margin-top: 32px">
+            <span class="btn btn-p">Create</span>
+            <span class="btn btn-g">Cancel</span>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="t-h03" style="margin-bottom: 4px">Recent grants</h2>
+          <p class="t-helper" style="margin-bottom: 16px">GET /api/rewards/grants &mdash; cursor paged</p>
+          <table class="dt" style="border: 1px solid var(--bs)">
+            <thead><tr><th>Recipient</th><th style="width: 110px">Type</th><th style="width: 110px">Amount</th><th style="width: 130px">Budget</th><th style="width: 120px">Status</th></tr></thead>
+            <tbody>
+              <tr><td class="t-h01">Rahul Menon<div class="mono" style="color: var(--txh); margin-top: 4px">GRT-1181</div></td><td class="mono">SPOT</td><td>&#8377;2,500</td><td class="mono">BDG-ENG-Q3</td><td><span class="tag tag-blue">awaiting</span></td></tr>
+              <tr><td class="t-h01">Divya Raman<div class="mono" style="color: var(--txh); margin-top: 4px">GRT-1179</div></td><td class="mono">VALUES</td><td class="t-helper" style="color: var(--txh)">&mdash;</td><td class="t-helper" style="color: var(--txh)">&mdash;</td><td><span class="tag tag-green">issued</span></td></tr>
+              <tr><td class="t-h01">Nikhil Shetty<div class="mono" style="color: var(--txh); margin-top: 4px">GRT-1176</div></td><td class="mono">KUDOS</td><td>250 pts</td><td class="t-helper" style="color: var(--txh)">&mdash;</td><td><span class="tag tag-green">issued</span></td></tr>
+              <tr><td class="t-h01">Sameer Kaul<div class="mono" style="color: var(--txh); margin-top: 4px">GRT-1170</div></td><td class="mono">SVC5</td><td>&#8377;25,000</td><td class="mono">BDG-CLI-Q3</td><td><span class="tag tag-green">issued</span></td></tr>
+            </tbody>
+          </table>
+          <div class="note note-info" style="margin-top: 24px">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="#0043ce" style="flex-shrink: 0"><circle cx="10" cy="10" r="9"/><path d="M9.3 8.5h1.4V15H9.3zM9.3 5h1.4v1.6H9.3z" fill="#edf5ff"/></svg>
+            <div>
+              <div class="t-h01">A symbolic award never touches a budget</div>
+              <div class="t-body" style="margin-top: 4px">value_amount and budget_id are both null. That is the whole product for a client who bought recognition without money.</div>
+            </div>
+          </div>
+        </div>
+      </div>"""
+)
+
+if __name__ == "__main__":
+    write("Main.dc.html", "home", HOME)
+    write("Approvals.dc.html", "approvals", APPROVALS)
+    write("Rewards.dc.html", "rewards", REWARDS)

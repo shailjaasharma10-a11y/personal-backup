@@ -1,0 +1,14 @@
+[
+  {
+    "id": "ACR-c5ad62",
+    "employee_id": "EMP-NEW7",
+    "employee_name": "Nikhil Desai",
+    "asked_for": "manager",
+    "reason": "Joined the Platform team this week.",
+    "status": "allowed",
+    "requested_at": "2026-08-30T22:33:12.767Z",
+    "decided_by": "EMP-8821",
+    "decided_at": "2026-08-30T22:33:15.987Z",
+    "note": null
+  }
+]

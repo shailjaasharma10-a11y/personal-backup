@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Bash(npm install *)",
+      "Bash(node -e ' *)",
+      "Bash(node -e \"const t=require\\('/Users/shailja.sharma/Desktop/HR portal/workperks-portal/node_modules/@carbon/themes'\\); const w=t.white; console.log\\(Object.keys\\(w\\).filter\\(k=>/Green|Red|Blue|CoolGray|Magenta/.test\\(k\\)\\).slice\\(0,40\\).join\\('\\\\n'\\)\\)\")",
+      "Bash(grep -n 'header-size-default\\\\|header-size-sm\\\\|$spacing-09\\\\|block-size' _functions.scss _mixins.scss header/_header.scss)",
+      "Bash(node \"/private/tmp/claude-502/bundled-skills/2.1.234/9be391b2f0c5a9be4aca7b190d4c8a9e/design/seed-canvas.mjs\" --template \"/private/tmp/claude-502/bundled-skills/2.1.234/9be391b2f0c5a9be4aca7b190d4c8a9e/design/payload.template.html\" --out workperks-hr-portal.html --title \"WorkPerks HR Portal\" --artboard Main.dc.html --artboard Approvals.dc.html --artboard Rewards.dc.html --artboard Budgets.dc.html --artboard Flexi.dc.html --artboard People.dc.html --artboard Reports.dc.html --artboard Setup.dc.html --artboard Foundations.dc.html --canvas canvas.json)",
+      "Bash(node \"/private/tmp/claude-502/bundled-skills/2.1.234/9be391b2f0c5a9be4aca7b190d4c8a9e/design/seed-canvas.mjs\" --check workperks-hr-portal.html)",
+      "Artifact"
+    ]
+  }
+}

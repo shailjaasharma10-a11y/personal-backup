@@ -1,0 +1,256 @@
+{
+  "source": "https://vkyxfntunmbxeujpnnjd.supabase.co",
+  "takenAt": "2026-08-30T22:04:50.825Z",
+  "limit": 500,
+  "relations": {
+    "center": {
+      "rows": 347,
+      "inSource": 347,
+      "truncated": false
+    },
+    "vendor_draft": {
+      "rows": 0,
+      "inSource": 0,
+      "truncated": false
+    },
+    "my_reward_grants": {
+      "rows": 0,
+      "inSource": 0,
+      "truncated": false
+    },
+    "review_theme": {
+      "rows": 10,
+      "inSource": 10,
+      "truncated": false
+    },
+    "field_value": {
+      "rows": 500,
+      "inSource": 618,
+      "truncated": true
+    },
+    "provider": {
+      "rows": 187,
+      "inSource": 187,
+      "truncated": false
+    },
+    "my_certificates": {
+      "rows": 0,
+      "inSource": 0,
+      "truncated": false
+    },
+    "my_gyftr_vouchers": {
+      "rows": 0,
+      "inSource": 0,
+      "truncated": false
+    },
+    "prospect": {
+      "rows": 500,
+      "inSource": 2266,
+      "truncated": true
+    },
+    "activity_log": {
+      "rows": 15,
+      "inSource": 15,
+      "truncated": false
+    },
+    "my_wallet_ledger": {
+      "rows": 0,
+      "inSource": 0,
+      "truncated": false
+    },
+    "prospect_funnel": {
+      "rows": 102,
+      "inSource": 102,
+      "truncated": false
+    },
+    "prospect_photo": {
+      "rows": 500,
+      "inSource": 4742,
+      "truncated": true
+    },
+    "prospect_activity": {
+      "rows": 500,
+      "inSource": 3321,
+      "truncated": true
+    },
+    "schedule": {
+      "rows": 9,
+      "inSource": 9,
+      "truncated": false
+    },
+    "prospect_list": {
+      "rows": 500,
+      "inSource": 2266,
+      "truncated": true
+    },
+    "bookings": {
+      "rows": 48,
+      "inSource": 48,
+      "truncated": false
+    },
+    "my_orders": {
+      "rows": 0,
+      "inSource": 0,
+      "truncated": false
+    },
+    "error_catalogue": {
+      "rows": 25,
+      "inSource": 25,
+      "truncated": false
+    },
+    "facilities": {
+      "rows": 21,
+      "inSource": 21,
+      "truncated": false
+    },
+    "storefront_order": {
+      "rows": 6,
+      "inSource": 6,
+      "truncated": false
+    },
+    "field_definition": {
+      "rows": 75,
+      "inSource": 75,
+      "truncated": false
+    },
+    "catalogue": {
+      "rows": 158,
+      "inSource": 158,
+      "truncated": false
+    },
+    "suppliers": {
+      "rows": null,
+      "note": "not readable"
+    },
+    "prospect_cover_photo": {
+      "rows": 500,
+      "inSource": 925,
+      "truncated": true
+    },
+    "listing": {
+      "rows": 158,
+      "inSource": 158,
+      "truncated": false
+    },
+    "prospect_stats": {
+      "rows": 1,
+      "inSource": 1,
+      "truncated": false
+    },
+    "commercial_terms": {
+      "rows": 21,
+      "inSource": 21,
+      "truncated": false
+    },
+    "center_maps_pending": {
+      "rows": 64,
+      "inSource": 64,
+      "truncated": false
+    },
+    "prospect_possible_duplicates": {
+      "rows": 1,
+      "inSource": 1,
+      "truncated": false
+    },
+    "customer": {
+      "rows": 1,
+      "inSource": 1,
+      "truncated": false
+    },
+    "scoring_contribution": {
+      "rows": 9,
+      "inSource": 9,
+      "truncated": false
+    },
+    "center_service": {
+      "rows": 500,
+      "inSource": 744,
+      "truncated": true
+    },
+    "variant": {
+      "rows": 457,
+      "inSource": 457,
+      "truncated": false
+    },
+    "ops_users": {
+      "rows": 4,
+      "inSource": 4,
+      "truncated": false
+    },
+    "prospect_review": {
+      "rows": 500,
+      "inSource": 5899,
+      "truncated": true
+    },
+    "scoring_weight": {
+      "rows": 9,
+      "inSource": 9,
+      "truncated": false
+    },
+    "settlements": {
+      "rows": 18,
+      "inSource": 18,
+      "truncated": false
+    },
+    "my_claims": {
+      "rows": 0,
+      "inSource": 0,
+      "truncated": false
+    },
+    "documents": {
+      "rows": 63,
+      "inSource": 63,
+      "truncated": false
+    },
+    "vendor_users": {
+      "rows": 21,
+      "inSource": 21,
+      "truncated": false
+    },
+    "sessions": {
+      "rows": 15,
+      "inSource": 15,
+      "truncated": false
+    },
+    "prospect_review_digest": {
+      "rows": 500,
+      "inSource": 1244,
+      "truncated": true
+    },
+    "taxonomy": {
+      "rows": 50,
+      "inSource": 50,
+      "truncated": false
+    },
+    "center_missing_fields": {
+      "rows": 492,
+      "inSource": 492,
+      "truncated": false
+    },
+    "prospect_queue": {
+      "rows": 500,
+      "inSource": 2202,
+      "truncated": true
+    },
+    "prospect_facet_values": {
+      "rows": 196,
+      "inSource": 196,
+      "truncated": false
+    },
+    "center_directory": {
+      "rows": 347,
+      "inSource": 347,
+      "truncated": false
+    },
+    "compliance_issues": {
+      "rows": 12,
+      "inSource": 12,
+      "truncated": false
+    }
+  },
+  "rpcs": {
+    "api_contract": "object",
+    "me_context": "object",
+    "my_grantable": 0
+  }
+}

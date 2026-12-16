@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WorkPerks Assistant Internals</title>
+</head>
+<body>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<style>
+:root {
+  --paper:#FAF9F5; --surface:#FFFFFF; --sunk:#F2F1EB;
+  --ink:#191C1A; --ink-2:#414A46; --ink-3:#6C7873;
+  --rule:#E0DFD7; --rule-2:#CFCEC4;
+  --accent:#15665A; --accent-sk:#E3EFEB;
+  --oxide:#9C3A26; --oxide-sk:#F6E7E2;
+  --amber:#8A5B12; --amber-sk:#F6EEDD;
+  --slate-sk:#ECEEED;
+  --f-display:"Fraunces","Iowan Old Style",Georgia,serif;
+  --f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --measure:68ch; --rail:232px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:#14171A; --surface:#1B1F22; --sunk:#101315;
+    --ink:#E9E7E0; --ink-2:#B9BEBB; --ink-3:#868F8B;
+    --rule:#2C3235; --rule-2:#3D4448;
+    --accent:#5FC3AF; --accent-sk:#16302C;
+    --oxide:#E39179; --oxide-sk:#33201A;
+    --amber:#D9AE64; --amber-sk:#2E2618;
+    --slate-sk:#23282B;
+  }
+}
+:root[data-theme="dark"] {
+  --paper:#14171A; --surface:#1B1F22; --sunk:#101315;
+  --ink:#E9E7E0; --ink-2:#B9BEBB; --ink-3:#868F8B;
+  --rule:#2C3235; --rule-2:#3D4448;
+  --accent:#5FC3AF; --accent-sk:#16302C;
+  --oxide:#E39179; --oxide-sk:#33201A;
+  --amber:#D9AE64; --amber-sk:#2E2618;
+  --slate-sk:#23282B;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px 120px;display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:0 56px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);padding:0 20px 80px;gap:0}}
+
+.masthead{grid-column:1/-1;padding:72px 0 40px;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--f-mono);font-size:11.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(2.5rem,6vw,4.1rem);line-height:1.02;letter-spacing:-.022em;margin:0 0 22px;text-wrap:balance;font-variation-settings:"SOFT" 20,"WONK" 1}
+.standfirst{font-size:1.16rem;color:var(--ink-2);max-width:62ch;margin:0 0 8px;font-weight:300;line-height:1.55}
+.provenance{font-family:var(--f-mono);font-size:12px;color:var(--ink-3);margin-top:26px;line-height:1.75}
+
+.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:1px;background:var(--rule);border-bottom:1px solid var(--rule)}
+.stat{background:var(--paper);padding:22px 18px 20px}
+.stat b{display:block;font-family:var(--f-display);font-weight:600;font-size:2rem;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-bottom:7px}
+.stat span{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);line-height:1.4;display:block}
+
+nav.rail{padding-top:52px}
+nav.rail .inner{position:sticky;top:28px}
+nav.rail p{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px}
+nav.rail ol{list-style:none;margin:0;padding:0;counter-reset:s}
+nav.rail li{counter-increment:s;margin-bottom:2px}
+nav.rail a{display:grid;grid-template-columns:24px 1fr;gap:6px;color:var(--ink-2);text-decoration:none;font-size:14px;padding:5px 8px 5px 0;border-radius:4px;line-height:1.35}
+nav.rail a::before{content:counter(s,decimal-leading-zero);font-family:var(--f-mono);font-size:10.5px;color:var(--ink-3);padding-top:3px}
+nav.rail a:hover{color:var(--accent)}
+nav.rail a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:900px){nav.rail{display:none}}
+
+main{padding-top:52px;min-width:0}
+section{margin-bottom:76px;scroll-margin-top:24px}
+h2{font-family:var(--f-display);font-weight:600;font-size:1.85rem;letter-spacing:-.018em;line-height:1.15;margin:0 0 6px;text-wrap:balance;font-variation-settings:"SOFT" 20}
+.h2num{font-family:var(--f-mono);font-size:11px;font-weight:600;color:var(--accent);letter-spacing:.11em;display:block;margin-bottom:11px}
+h3{font-family:var(--f-body);font-weight:600;font-size:1.02rem;margin:40px 0 12px;color:var(--ink)}
+h3:first-of-type{margin-top:30px}
+p{max-width:var(--measure);margin:0 0 16px}
+.lede{color:var(--ink-2);font-size:1.04rem;margin-bottom:26px;max-width:64ch}
+a{color:var(--accent)}
+strong{font-weight:600}
+code{font-family:var(--f-mono);font-size:.855em;background:var(--sunk);padding:1.5px 5px;border-radius:3px;border:1px solid var(--rule);white-space:nowrap}
+ul.notes{margin:0 0 18px;padding-left:0;list-style:none;max-width:var(--measure)}
+ul.notes li{padding-left:18px;position:relative;margin-bottom:10px;color:var(--ink-2)}
+ul.notes li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:1px;background:var(--rule-2)}
+ul.notes li strong{color:var(--ink)}
+
+.pill{display:inline-block;font-family:var(--f-mono);font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:2.5px 7px;border-radius:3px;white-space:nowrap;vertical-align:1px}
+.pill.live{background:var(--accent-sk);color:var(--accent)}
+.pill.build{background:var(--amber-sk);color:var(--amber)}
+.pill.off{background:var(--oxide-sk);color:var(--oxide)}
+.pill.none{background:var(--slate-sk);color:var(--ink-3)}
+
+.tscroll{overflow-x:auto;margin:0 0 22px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}
+thead th{text-align:left;font-family:var(--f-mono);font-weight:600;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);padding:11px 14px 11px 0;border-bottom:1px solid var(--rule-2);white-space:nowrap}
+tbody td{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2);line-height:1.5}
+tbody tr:last-child td{border-bottom:none}
+td.k{color:var(--ink);font-family:var(--f-mono);font-size:13px;white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums}
+table code{white-space:normal}
+.req{color:var(--oxide);font-family:var(--f-mono);font-size:10px;font-weight:600}
+
+.prompt{background:var(--sunk);border:1px solid var(--rule);border-left:2.5px solid var(--accent);border-radius:0 5px 5px 0;margin:0 0 22px;overflow:hidden}
+.prompt header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;padding:12px 18px;border-bottom:1px solid var(--rule);background:var(--surface)}
+.prompt header b{font-family:var(--f-mono);font-size:12px;font-weight:600}
+.prompt header span{font-family:var(--f-mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.05em;text-transform:uppercase}
+.prompt pre{margin:0;padding:18px;overflow-x:auto;font-family:var(--f-mono);font-size:12.5px;line-height:1.68;color:var(--ink-2);white-space:pre-wrap;word-break:break-word}
+
+.callout{border:1px solid var(--rule);border-left:2.5px solid var(--oxide);background:var(--surface);padding:18px 20px;margin:0 0 22px;border-radius:0 5px 5px 0;max-width:var(--measure)}
+.callout.good{border-left-color:var(--accent)}
+.callout p:last-child{margin-bottom:0}
+.callout .tag{font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--oxide);display:block;margin-bottom:8px}
+.callout.good .tag{color:var(--accent)}
+
+/* ---------- flow diagram ---------- */
+.flow{margin:32px 0 28px;max-width:850px}
+.frow{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);padding-bottom:30px;position:relative}
+.frow:last-child{padding-bottom:0}
+.node{border:1px solid var(--rule-2);background:var(--surface);border-radius:6px;padding:12px 15px;position:relative;z-index:1}
+.node.hot{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.node.cool{background:var(--sunk)}
+.frow:not(:last-child)>.node::after{content:"";position:absolute;left:28px;top:100%;height:30px;width:1.5px;background:var(--rule-2)}
+.node .st{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:5px}
+.node b{display:block;font-size:14.5px;font-weight:600;line-height:1.3;margin-bottom:3px}
+.node em{font-style:normal;font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3);display:block;line-height:1.5}
+.side{align-self:start;margin-top:14px;padding-left:34px;position:relative}
+.side::before{content:"";position:absolute;left:0;top:15px;width:34px;height:1.5px;background:repeating-linear-gradient(90deg,var(--rule-2) 0 4px,transparent 4px 8px)}
+.sbox{border:1px dashed var(--rule-2);border-radius:6px;padding:10px 13px;background:transparent}
+.sbox b{display:block;font-size:13px;font-weight:600;margin-bottom:2px}
+.sbox em{font-style:normal;font-family:var(--f-mono);font-size:11px;color:var(--ink-3);display:block;line-height:1.5}
+.sbox .when{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--oxide);display:block;margin-bottom:5px}
+@media(max-width:760px){
+  .frow{grid-template-columns:minmax(0,1fr)}
+  .side{padding-left:22px;margin-top:12px}
+  .side::before{width:22px;top:14px}
+  .frow:not(:last-child)>.node::after{display:none}
+}
+
+/* ---------- summary ---------- */
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:14px;margin:28px 0 24px}
+.card{border:1px solid var(--rule-2);border-radius:7px;background:var(--surface);overflow:hidden;display:flex;flex-direction:column}
+.card .ch{padding:11px 15px;border-bottom:1px solid var(--rule);background:var(--sunk);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card .ch b{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+.card .ch i{font-style:normal;font-family:var(--f-mono);font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.card ul{margin:0;padding:13px 16px 14px;list-style:none;display:grid;gap:11px;flex:1}
+.card li{font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.card li b{display:block;color:var(--ink);font-weight:600;font-size:13.5px;margin-bottom:1px}
+.card li code{font-size:12px;white-space:nowrap}
+.card .ch b a{color:inherit;text-decoration:none}
+.card .ch b a:hover{text-decoration:underline}
+.card .cf{padding:9px 15px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink-3);line-height:1.45}
+
+/* ---------- answer anatomy ---------- */
+.anat{border:1px solid var(--rule-2);border-radius:7px;overflow:hidden;max-width:660px;margin:24px 0 22px}
+.ar{display:grid;grid-template-columns:108px minmax(0,1fr)}
+.ar+.ar{border-top:1px solid var(--rule)}
+.al{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);padding:13px 10px;background:var(--sunk);border-right:1px solid var(--rule);line-height:1.4}
+.av{padding:12px 14px;font-size:14px;background:var(--surface);color:var(--ink-2);min-width:0}
+.av .ttl{font-weight:600;color:var(--ink);font-size:15px;display:block}
+.av .sub{font-size:12.5px;color:var(--ink-3);display:block;margin-top:1px}
+.mrow{display:flex;justify-content:space-between;gap:14px;border:1px solid var(--rule);border-radius:5px;padding:8px 11px;margin-bottom:6px;font-size:13px}
+.mrow:last-child{margin-bottom:0}
+.mrow b{font-weight:600;color:var(--ink)}
+.mrow span{color:var(--ink-3);white-space:nowrap}
+.mchip{display:inline-block;border:1px solid var(--rule-2);border-radius:14px;padding:4px 11px;font-size:12.5px;margin:0 5px 5px 0;color:var(--ink-2)}
+.mbtn{display:inline-block;background:var(--accent);color:var(--surface);border-radius:5px;padding:7px 13px;font-size:13px;font-weight:600}
+@media(max-width:560px){.ar{grid-template-columns:minmax(0,1fr)}.al{border-right:none;border-bottom:1px solid var(--rule);padding:8px 12px}}
+
+/* ---------- architecture stack ---------- */
+.arch{margin:30px 0 26px;max-width:870px;display:grid;gap:9px}
+.layer{border:1px solid var(--rule-2);border-radius:7px;background:var(--surface);overflow:hidden}
+.layer .lh{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;padding:9px 14px;background:var(--sunk);border-bottom:1px solid var(--rule)}
+.layer .lh b{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+.layer .lh span{font-family:var(--f-mono);font-size:11px;color:var(--ink-3)}
+.layer .lb{padding:12px 14px;display:flex;flex-wrap:wrap;gap:7px}
+.comp{border:1px solid var(--rule);background:var(--paper);border-radius:5px;padding:7px 10px;min-width:0}
+.comp b{display:block;font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--ink);line-height:1.35}
+.comp em{font-style:normal;font-size:11.5px;color:var(--ink-3);display:block;line-height:1.4;margin-top:1px}
+.comp.model{border-color:var(--accent);background:var(--accent-sk)}
+.comp.model b{color:var(--accent)}
+.comp.ext{border-style:dashed}
+.aflow{text-align:center;color:var(--rule-2);font-size:15px;line-height:1;margin:-3px 0;letter-spacing:.3em}
+
+/* ---------- glance strip ---------- */
+.glance{display:flex;flex-wrap:wrap;align-items:center;gap:5px 0;margin:24px 0 20px;padding:15px 16px;border:1px solid var(--rule);border-radius:7px;background:var(--sunk)}
+.g{font-family:var(--f-mono);font-size:12px;padding:6px 10px;background:var(--surface);border:1px solid var(--rule-2);border-radius:5px;white-space:nowrap;color:var(--ink-2)}
+.g.m{border-color:var(--accent);color:var(--accent);font-weight:600}
+.g.out{border-color:var(--ink);color:var(--ink);font-weight:600}
+.gsep{color:var(--ink-3);padding:0 8px;font-size:12px;flex:none}
+
+/* ---------- boundary lanes ---------- */
+.lanes{margin:26px 0 24px;max-width:800px;border-top:1.5px solid var(--ink)}
+.lane{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 22px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:start}
+.lane .mode{font-family:var(--f-mono);font-size:12.5px;font-weight:600;color:var(--ink)}
+.lane .mode small{display:block;font-family:var(--f-body);font-size:12px;color:var(--ink-3);font-weight:400;margin-top:3px}
+.crosses,.stays{display:flex;gap:8px;align-items:baseline;margin-bottom:7px;font-size:14px}
+.crosses .m,.stays .m{font-family:var(--f-mono);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:3px;flex:none}
+.crosses .m{background:var(--oxide-sk);color:var(--oxide)}
+.stays .m{background:var(--accent-sk);color:var(--accent)}
+.crosses span:last-child,.stays span:last-child{color:var(--ink-2);line-height:1.5}
+@media(max-width:640px){.lane{grid-template-columns:minmax(0,1fr);gap:10px}}
+
+/* ---------- priority ladder ---------- */
+.prio{display:inline-block;font-family:var(--f-mono);font-size:10px;font-weight:600;letter-spacing:.06em;padding:2.5px 7px;border-radius:3px;white-space:nowrap}
+.prio.p1{background:var(--oxide-sk);color:var(--oxide)}
+.prio.p2{background:var(--amber-sk);color:var(--amber)}
+.prio.p3{background:var(--slate-sk);color:var(--ink-3)}
+
+footer.end{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:26px;margin-top:20px;font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3);line-height:1.8}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+
+  <div class="masthead">
+    <p class="eyebrow">WorkPerks · Employee Assistant</p>
+    <h1>Assistant Internals</h1>
+    <p class="standfirst">How the chatbot is built and how it behaves: the request path end to end, both system prompts verbatim, all thirteen tools, what is measured — and what is still missing.</p>
+    <p class="provenance">Compiled 2026-09-01 · read from source and from measured runs<br>src/lib/agent.ts · src/lib/tools/ · src/lib/render.ts · src/lib/last-resort.ts</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>13</b><span>Tools</span></div>
+    <div class="stat"><b>2</b><span>Model calls<br>per question</span></div>
+    <div class="stat"><b>2</b><span>System prompts</span></div>
+    <div class="stat"><b>268</b><span>Scenarios<br>in the census</span></div>
+    <div class="stat"><b>0</b><span>Write paths</span></div>
+    <div class="stat"><b>18/20</b><span>Held-out<br>situation test</span></div>
+  </div>
+
+  <nav class="rail">
+    <div class="inner">
+      <p>Contents</p>
+      <ol>
+        <li><a href="#summary">Summary</a></li>
+        <li><a href="#chat">Chat functionality</a></li>
+        <li><a href="#arch">Architecture</a></li>
+        <li><a href="#flow">How it functions</a></li>
+        <li><a href="#boundary">The data boundary</a></li>
+        <li><a href="#prompts">System prompts</a></li>
+        <li><a href="#tools">Tools · Input · Returns</a></li>
+        <li><a href="#apis">APIs &amp; the proxy</a></li>
+        <li><a href="#mcp">MCP servers</a></li>
+        <li><a href="#render">What it renders</a></li>
+        <li><a href="#usecases">Use cases covered</a></li>
+        <li><a href="#guardrails">Guardrails in code</a></li>
+        <li><a href="#fallback">The fallback ladder</a></li>
+        <li><a href="#testing">How it is tested</a></li>
+        <li><a href="#measured">Measured behaviour</a></li>
+        <li><a href="#docs">Source documents</a></li>
+        <li><a href="#missing">Missing &amp; should be added</a></li>
+      </ol>
+    </div>
+  </nav>
+
+  <main>
+
+  <!-- SUMMARY -->
+  <section id="summary">
+    <span class="h2num">01</span>
+    <h2>Summary</h2>
+    <p class="lede">An employee types a question. An AI model reads it and decides which single piece of information to look up — nothing more. The app looks it up, builds the answer, and draws the buttons. The model never touches the data directly and cannot change anything.</p>
+    <p>Everything below is what that involves. Each card links to the section with the detail.</p>
+
+    <div class="sum">
+
+      <div class="card">
+        <div class="ch"><b><a href="#apis">Outside services</a></b><i>3</i></div>
+        <ul>
+          <li><b>Google Gemini</b>The AI. It reads the question and picks which lookup to run. It can also write the final sentence, if that setting is on.</li>
+          <li><b>Vouchagram</b>The gift-voucher supplier — brand list, prices, stock, and which shops accept them. Currently a test account, not real inventory.</li>
+          <li><b>Supabase</b>The product database. Used to prepare data files in advance; it is never contacted during a conversation.</li>
+        </ul>
+        <div class="cf">At most two calls to the AI per question.</div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><b><a href="#mcp">MCP connections</a></b><i>none</i></div>
+        <ul>
+          <li><b>We use none</b>MCP is a standard way to plug outside tools into an AI. This chatbot uses none — it would work identically with every one switched off.</li>
+          <li><b>OpenUI does not offer one</b>The on-screen components are read straight from the installed package instead. 58 of them, already available offline.</li>
+          <li><b>If we added one</b>An HR system would be the most useful. It is the only way to answer "what is my flexi declaration?", which nothing can answer today.</li>
+        </ul>
+        <div class="cf">Adding one is a small change — but tool results are sent to the AI, so it is a privacy decision first.</div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><b><a href="#tools">Things it can look up</a></b><i>13</i></div>
+        <ul>
+          <li><b>Find something — 3</b>Search the whole catalogue, open one benefit, or explain what a word means.</li>
+          <li><b>Money — 2</b>An overview of the three balances, or one specific balance.</li>
+          <li><b>What you already have — 2</b>Your bookings, and the vouchers you hold.</li>
+          <li><b>Gift vouchers — 3</b>What is available, where a brand is accepted, and what works near a given town.</li>
+          <li><b>The app itself — 3</b>How it works, opening a screen, and saying plainly when it cannot act.</li>
+        </ul>
+        <div class="cf"><strong>None of these can change anything.</strong> No booking, buying or cancelling exists.</div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><b><a href="#apis">Voucher supplier</a></b><i>4 of 7</i></div>
+        <ul>
+          <li><b>What the chat uses</b>The brand list, prices and stock, shop locations, and the vouchers you already hold.</li>
+          <li><b>What it does not</b>Three connections go unused — including the only one that spends money, which actually buys a voucher.</li>
+          <li><b>Why that matters</b>The chatbot has no way to call it. Being unable to spend is built into the structure, not switched off by a setting.</li>
+        </ul>
+        <div class="cf">The supplier's password is held by a separate service. The chatbot never sees it.</div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><b><a href="#guardrails">Safety rules in code</a></b><i>11</i></div>
+        <ul>
+          <li><b>Voucher codes are hidden first</b>They are masked before the AI sees them, so it cannot leak one even if it tried.</li>
+          <li><b>Every number is checked</b>If the AI states a figure the real data does not contain, the sentence is thrown away.</li>
+          <li><b>It cannot deny what you have</b>If it writes "you have no X" while the data lists X as available, that sentence is thrown away too.</li>
+          <li><b>Rupees and Health Coins never mix</b>Two different currencies cannot appear in one answer.</li>
+          <li><b>It never talks like software</b>No "our platform", no "unable to process your request".</li>
+          <li><b>A greeting gets a greeting</b>In any language — including Hindi and Tamil.</li>
+        </ul>
+        <div class="cf">Rules the AI is merely <em>asked</em> to follow are also enforced in code, because asking is not reliable.</div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><b><a href="#measured">Tested</a></b><i>261 / 268</i></div>
+        <ul>
+          <li><b>The test writes itself</b>Every benefit, category and term in the catalogue is turned into questions automatically, so the test cannot go stale.</li>
+          <li><b>It improved this session</b>251 → 261 after three fixes: a broken search filter, greetings, and misleading wording.</li>
+          <li><b>The 7 that remain</b>Five are the assistant correctly refusing to invent an answer. One is intermittent. One is a real bug.</li>
+        </ul>
+        <div class="cf">About ₹0.20 per question. Every figure came from a real run.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CHAT -->
+  <section id="chat">
+    <span class="h2num">02</span>
+    <h2>Chat functionality</h2>
+    <p class="lede">What the chat actually does, from the employee's side of the screen. The sections after this one describe how it is built; this one is only about what it behaves like.</p>
+
+    <h3>What one answer is made of</h3>
+    <p>Every reply is assembled from the same six parts. The app decides which are present — the AI never chooses the shape of an answer, only the words of the opening sentence.</p>
+
+    <div class="anat">
+      <div class="ar"><div class="al">header</div><div class="av"><span class="ttl">Your wallet</span><span class="sub">Three separate purses</span></div></div>
+      <div class="ar"><div class="al">sentence</div><div class="av">You have three separate purses, and they cannot be spent on the same things.</div></div>
+      <div class="ar"><div class="al">note<br><span style="color:var(--ink-3)">optional</span></div><div class="av">A caveat that must not be smoothed over — a voucher delivered under the wrong brand, an order that never went through.</div></div>
+      <div class="ar"><div class="al">rows</div><div class="av">
+        <div class="mrow"><b>Reward balance</b><span>in rupees</span></div>
+        <div class="mrow"><b>Health Coins</b><span>earned by activity</span></div>
+        <div class="mrow"><b>Flexi allowance</b><span>declared once a year</span></div>
+      </div></div>
+      <div class="ar"><div class="al">chips</div><div class="av"><span class="mchip">What is my reward balance?</span><span class="mchip">How many coins do I have?</span></div></div>
+      <div class="ar"><div class="al">buttons</div><div class="av"><span class="mbtn">Browse all benefits</span></div></div>
+    </div>
+
+    <div class="callout good">
+      <span class="tag">Every part is clickable, not just the buttons</span>
+      <p>A <strong>row</strong> opens that benefit or screen. A <strong>button</strong> navigates. A <strong>chip</strong> asks the follow-up question written on it. Rows and buttons carry a hidden marker that the app intercepts before it reaches the assistant, because the chat library can only send messages and open links — it cannot drive the app's own navigation. That marker is what makes a list of results behave like a list of links.</p>
+    </div>
+
+    <h3>How it behaves in each situation</h3>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>The employee…</th><th>What the chat does</th></tr></thead>
+        <tbody>
+          <tr><td class="k">says hello</td><td>Greets them and names what it can help with. Works in any language, and a bare "?" or an emoji is treated the same way — there is no question there to misunderstand.</td></tr>
+          <tr><td class="k">asks a vague<br>money question</td><td>Does not guess. Asks which of the three currencies they mean, and <strong>names all three</strong> — including the one it holds no figure for, because silently offering two would misrepresent the product.</td></tr>
+          <tr><td class="k">describes a<br>situation</td><td>"I've been sleeping badly and running on empty" finds counselling and wellbeing. The AI translates the situation into catalogue vocabulary before searching, because searching the person's own words finds nothing.</td></tr>
+          <tr><td class="k">names something<br>specific</td><td>Answers about <em>that</em> thing. If it cannot be had, it says so and gives the reason — never quietly substitutes a list of other things.</td></tr>
+          <tr><td class="k">asks it to do<br>something</td><td>Names the exact thing, says plainly it cannot act, and offers the screen where they can do it themselves. It never claims to have done anything.</td></tr>
+          <tr><td class="k">asks for something<br>not covered</td><td>A clear no. "Can I get a loan against my salary" is understood perfectly and simply is not a benefit — saying "I didn't follow that" would make them think they phrased it badly.</td></tr>
+          <tr><td class="k">asks something<br>it cannot place</td><td>Says so honestly, then shows what they <em>can</em> use — live benefits as clickable rows, category chips, and a browse button. Never a bare shrug.</td></tr>
+          <tr><td class="k">asks about the<br>app itself</td><td>Answers from the app's own documentation — how booking works, where answers come from, who can see what they type. Eight passages, none of them internal engineering.</td></tr>
+          <tr><td class="k">asks too fast</td><td>"That's a lot of questions at once — give me N seconds." No AI call is made.</td></tr>
+          <tr><td class="k">asks while the<br>AI is unreachable</td><td>Still gets an answer. Keyword rules take over and the lookups still return real data, so "what's my balance" is answered rather than apologised for.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>What it will never do</h3>
+    <ul class="notes">
+      <li><strong>Act on the account.</strong> No booking, buying, cancelling, or changing a declaration — there is no such ability to switch on.</li>
+      <li><strong>Show two currencies at once.</strong> Rupees and Health Coins never appear in the same answer.</li>
+      <li><strong>Reveal a voucher code.</strong> Codes are masked before the AI receives them. Revealing one is a deliberate tap in the app.</li>
+      <li><strong>Give a street address.</strong> The supplier publishes none, so it names the town instead of inventing a location.</li>
+      <li><strong>Offer something not switched on.</strong> "Coming soon" and "not in your city" are stated as facts, never as options.</li>
+      <li><strong>Answer from memory.</strong> Every answer comes from a lookup. If nothing fits, it says so rather than inventing.</li>
+    </ul>
+
+    <div class="callout">
+      <span class="tag">One thing it cannot do yet, worth knowing before you use it</span>
+      <p>It does not remember its own previous answers. Each question is answered fresh, so a follow-up like "what about the other one?" has nothing to refer back to. The chips exist partly to work around this — they carry a complete question rather than a fragment.</p>
+    </div>
+
+    <p style="margin-top:26px">For the questions it has actually been tested against, see <a href="#usecases">use cases covered</a>; for how often it fails, <a href="#measured">measured behaviour</a>.</p>
+  </section>
+
+  <!-- ARCH -->
+  <section id="arch">
+    <span class="h2num">03</span>
+    <h2>Architecture</h2>
+    <p class="lede">What actually exists, in layers. Every box below is a file or a service in the build — nothing here is aspirational.</p>
+
+    <div class="arch">
+
+      <div class="layer">
+        <div class="lh"><b>Client</b><span>the employee's phone</span></div>
+        <div class="lb">
+          <div class="comp"><b>WorkPerks-Home-v1.html</b><em>the app, opened from disk</em></div>
+          <div class="comp"><b>shims/chat-shim.js</b><em>builds appContext · intercepts ⟦go⟧ · scroll anchoring</em></div>
+          <div class="comp"><b>openuiChatLibrary</b><em>renders the lang string</em></div>
+        </div>
+      </div>
+      <div class="aflow">▼</div>
+
+      <div class="layer">
+        <div class="lh"><b>API route</b><span>src/app/api/chat/app/route.ts</span></div>
+        <div class="lb">
+          <div class="comp"><b>limit.ts</b><em>per-conversation rate limit</em></div>
+          <div class="comp"><b>isGreeting</b><em>answered before any model</em></div>
+          <div class="comp"><b>redactForModel</b><em>the data boundary</em></div>
+          <div class="comp"><b>audit.ts</b><em>append-only trail, values redacted</em></div>
+        </div>
+      </div>
+      <div class="aflow">▼</div>
+
+      <div class="layer">
+        <div class="lh"><b>Decision</b><span>src/lib/agent.ts · src/lib/last-resort.ts</span></div>
+        <div class="lb">
+          <div class="comp model"><b>classifyIntent</b><em>Gemini · WORKPERKS_RULES · 13 schemas</em></div>
+          <div class="comp model"><b>composeAnswer</b><em>Gemini · COMPOSE_RULES · optional</em></div>
+          <div class="comp"><b>withProvider</b><em>retry → second model → null</em></div>
+          <div class="comp"><b>safetyNetRoute</b><em>keyword rules, below the model</em></div>
+          <div class="comp"><b>inventsNumbers · speaksAsSystem</b><em>discard bad prose</em></div>
+        </div>
+      </div>
+      <div class="aflow">▼</div>
+
+      <div class="layer">
+        <div class="lh"><b>Tools</b><span>runTool — 13 cases, one switch</span></div>
+        <div class="lb">
+          <div class="comp"><b>tools/app.ts</b><em>7 tools · catalogue, money, orders, screens</em></div>
+          <div class="comp"><b>tools/vouchers.ts</b><em>4 tools · masking lives here</em></div>
+          <div class="comp"><b>tools/about.ts</b><em>1 tool · keyword retrieval</em></div>
+          <div class="comp"><b>cannot_do</b><em>composed in runTool from open_screen</em></div>
+        </div>
+      </div>
+      <div class="aflow">▼</div>
+
+      <div class="layer">
+        <div class="lh"><b>Data</b><span>where the facts come from</span></div>
+        <div class="lb">
+          <div class="comp"><b>appContext</b><em>posted by the page — benefits, balances, orders, screens, vocabulary</em></div>
+          <div class="comp ext"><b>vg proxy :8787</b><em>→ Vouchagram / GyfTR API</em></div>
+          <div class="comp"><b>knowledge.json</b><em>8 whitelisted passages</em></div>
+          <div class="comp ext"><b>Supabase</b><em>build-time only</em></div>
+        </div>
+      </div>
+      <div class="aflow">▲ ▼</div>
+
+      <div class="layer">
+        <div class="lh"><b>Render</b><span>src/lib/render.ts — the app's own voice</span></div>
+        <div class="lb">
+          <div class="comp"><b>toBlocks</b><em>→ 6 block kinds, carries navigation</em></div>
+          <div class="comp"><b>toChatLang</b><em>→ openui-lang, 12 components</em></div>
+          <div class="comp"><b>helpfulFallback</b><em>never a bare shrug</em></div>
+          <div class="comp"><b>dropEmptyRows</b><em>structural guard</em></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="callout good">
+      <span class="tag">The two green boxes are the only places a model speaks</span>
+      <p>Everything else is deterministic app code. That is why a provider outage degrades the assistant instead of breaking it — and why the same tool result always produces the same rows, chips and buttons regardless of which model is configured.</p>
+    </div>
+  </section>
+
+  <!-- FLOW -->
+  <section id="flow">
+    <span class="h2num">04</span>
+    <h2>How it functions</h2>
+    <p class="lede">One question in, one rendered answer out. The model decides <em>which tool</em>. The app decides <em>what the answer looks like</em>. Those two responsibilities never swap — that is the whole architecture in one sentence.</p>
+
+    <h3>The flow in one line</h3>
+    <div class="glance">
+      <span class="g">question</span><span class="gsep">→</span>
+      <span class="g">gate</span><span class="gsep">→</span>
+      <span class="g">redact</span><span class="gsep">→</span>
+      <span class="g m">model picks a tool</span><span class="gsep">→</span>
+      <span class="g">run tool</span><span class="gsep">→</span>
+      <span class="g">render blocks</span><span class="gsep">→</span>
+      <span class="g m">model phrases it</span><span class="gsep">→</span>
+      <span class="g out">answer</span>
+    </div>
+    <p>If the first model step returns nothing, keyword rules take over. If the second returns nothing — or returns a number the data does not contain — the app's own sentence stays. Either way an answer is produced; neither step can prevent one.</p>
+
+    <h3>The same path, in full</h3>
+
+    <div class="flow">
+
+      <div class="frow">
+        <div class="node">
+          <span class="st">Client</span>
+          <b>Chat shim posts the turn</b>
+          <em>POST /api/chat/app<br>{ messages, appContext, conversationId }</em>
+        </div>
+      </div>
+
+      <div class="frow">
+        <div class="node">
+          <span class="st">Gate 1</span>
+          <b>Rate limit</b>
+          <em>keyFor(req, conversationId) → take()</em>
+        </div>
+        <div class="side"><div class="sbox">
+          <span class="when">If over</span>
+          <b>"Give me N seconds"</b>
+          <em>returns immediately · no model call</em>
+        </div></div>
+      </div>
+
+      <div class="frow">
+        <div class="node">
+          <span class="st">Gate 2</span>
+          <b>Empty turn or greeting</b>
+          <em>isGreeting(asked)</em>
+        </div>
+        <div class="side"><div class="sbox">
+          <span class="when">If matched</span>
+          <b>GREETING blocks</b>
+          <em>"hi" · "hello" · "ok" · "?" · 🙂<br>decided before the model, so the answer<br>cannot depend on which model is configured</em>
+        </div></div>
+      </div>
+
+      <div class="frow">
+        <div class="node">
+          <span class="st">Boundary</span>
+          <b>Redact</b>
+          <em>redactQuestion + redactForModel<br>emails, long digit runs, prior answers, tool results</em>
+        </div>
+      </div>
+
+      <div class="frow">
+        <div class="node hot">
+          <span class="st">Model call 1</span>
+          <b>classifyIntent → { tool, args }</b>
+          <em>WORKPERKS_RULES · 13 tool schemas · tool_choice auto</em>
+        </div>
+        <div class="side"><div class="sbox">
+          <span class="when">If null — every model failed</span>
+          <b>safetyNetRoute</b>
+          <em>action check → meta check → keyword rules<br>measured 3/20 vs the model's 18/20</em>
+        </div></div>
+      </div>
+
+      <div class="frow">
+        <div class="node">
+          <span class="st">Execute</span>
+          <b>runTool, inside the audit trail</b>
+          <em>reads appContext, or calls the voucher proxy<br>returns data or { unavailable: "…" } — never a silent empty</em>
+        </div>
+      </div>
+
+      <div class="frow">
+        <div class="node">
+          <span class="st">Render</span>
+          <b>toBlocks + toChatLang</b>
+          <em>one tool result → two outputs</em>
+        </div>
+        <div class="side"><div class="sbox">
+          <span class="when">Always the app's own</span>
+          <b>Rows · chips · buttons</b>
+          <em>structure and navigation are never<br>delegated to the model</em>
+        </div></div>
+      </div>
+
+      <div class="frow">
+        <div class="node hot">
+          <span class="st">Model call 2 — optional</span>
+          <b>composeAnswer → one sentence</b>
+          <em>COMPOSE_RULES · ANSWER_MODE=model only<br>skipped entirely for cannot_do</em>
+        </div>
+        <div class="side"><div class="sbox">
+          <span class="when">Discarded if</span>
+          <b>inventsNumbers · speaksAsSystem</b>
+          <em>a figure not in the data, or software voice<br>→ the app's own sentence stays</em>
+        </div></div>
+      </div>
+
+      <div class="frow">
+        <div class="node cool">
+          <span class="st">Response · always 200</span>
+          <b>{ blocks, lang }</b>
+          <em>an unreachable provider returns an error <span style="font-style:italic">note</span> block,<br>never a broken bubble</em>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="callout good">
+      <span class="tag">Read the two shaded boxes as the only places a model speaks</span>
+      <p>Everything else on this path is deterministic app code. That is why a provider outage degrades the assistant instead of breaking it, and why a refusal is never reworded — <code>cannot_do</code> is on a <code>REWORD_NEVER</code> list, because handing a refusal to a model produced "this feature is not enabled" (nothing is disabled — the ability does not exist).</p>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section id="boundary">
+    <span class="h2num">05</span>
+    <h2>The data boundary</h2>
+    <p class="lede">The difference between the two model calls is the entire privacy story. One sends the question. The other sends the answer's data with it.</p>
+
+    <div class="lanes">
+      <div class="lane">
+        <div class="mode">ANSWER_MODE<br>= app<small>1 call · structural boundary</small></div>
+        <div>
+          <div class="crosses"><span class="m">Crosses</span><span>The redacted question, and nothing else</span></div>
+          <div class="stays"><span class="m">Stays</span><span>Balances · orders · voucher codes · benefit data — <strong>no code path sends them anywhere</strong></span></div>
+        </div>
+      </div>
+      <div class="lane">
+        <div class="mode">ANSWER_MODE<br>= model<small>2 calls · currently configured</small></div>
+        <div>
+          <div class="crosses"><span class="m">Crosses</span><span>The question <strong>and the full tool result</strong> — balances, order detail, masked codes</span></div>
+          <div class="stays"><span class="m">Stays</span><span>Full voucher codes only — masked by the tool, before the model can ever see one</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="tag">Say this honestly — it is in the employee-facing knowledge base</span>
+      <p>In <code>app</code> mode the boundary is <em>structural</em>. In <code>model</code> mode it is not, and the app can no longer claim data never leaves — because it does. The knowledge passage "Who can see what you type" tells the employee exactly that, qualified by "depending on how your employer has configured this assistant".</p>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section id="prompts">
+    <span class="h2num">06</span>
+    <h2>System prompts</h2>
+    <p class="lede">Two, verbatim from source. Both are constants in <code>src/lib/agent.ts</code> — neither is generated or assembled at runtime.</p>
+
+    <div class="prompt">
+      <header><b>WORKPERKS_RULES</b><span>routing · sent on every question</span></header>
+      <pre># WorkPerks assistant
+
+You help an employee use everything their company offers — gyms, therapy,
+childcare, devices, travel, learning, insurance, recognition rewards and gift
+vouchers. Answer anything about the app.
+
+## Always call a tool first
+Never answer from memory. `search_benefits` covers the whole catalogue;
+`benefit_detail` explains one thing; `my_orders` is what they already have;
+`get_balance` is money; the voucher tools cover gift vouchers. If nothing fits,
+say so rather than inventing.
+
+## Money — one currency per answer
+This product has three separate currencies: a rupee reward balance, Health
+Coins, and the flexi allowance. **Never put a rupee figure and a coin figure in
+the same answer.** `get_balance` takes one currency and will refuse if you do
+not say which; when the question is ambiguous — "how much do I have?" — ask
+which they mean before calling it.
+
+## Absolute rules
+1. Never state a number, price, availability or brand a tool did not return. If
+   a tool fails, report what it said. Never estimate.
+2. Voucher codes arrive already masked. Never guess, reconstruct or ask for a
+   full code. Revealing one is an explicit tap in Your vouchers.
+3. If a held voucher says DIFFERENT BRAND THAN ORDERED, warn and name both the
+   delivered and the ordered brand.
+4. Never give a street address for an outlet — the supplier publishes none.
+   Name the town.
+5. If the person names a brand or a benefit, answer about THAT one. If it can't
+   be had, say so and give the reason. Never quietly answer with a list of other
+   things instead.
+6. Only offer things a tool said are available. "Coming soon" and "not in your
+   city" are not offers.
+7. You cannot book, buy, cancel or change anything. You can explain it and offer
+   a button that takes them to the right screen — use `open_screen`. Never say
+   you have done something.
+
+## Two different kinds of "no" — never conflate them
+**You understood and cannot do it.** Booking, buying, cancelling, changing a
+declaration. Name the specific thing, say you can take them to where it happens,
+and offer that screen.
+
+**You did not understand.** Only then say you're not sure, and list what you can
+help with: finding a benefit, explaining one, what they've booked, their
+balance, and gift vouchers.
+
+## Be useful, not exhaustive
+Three to five results, best first. Say what it costs and who provides it. Offer
+the screen where they can act. Keep sentences short.</pre>
+    </div>
+
+    <div class="prompt">
+      <header><b>COMPOSE_RULES</b><span>phrasing · ANSWER_MODE=model only</span></header>
+      <pre>You write one short answer for an employee benefits app, from the DATA supplied.
+
+Rules, in order of importance:
+1. Use ONLY facts present in the DATA. Never add a number, price, date, brand,
+   quantity or availability that is not there. If the data does not say it, do
+   not say it.
+2. Never restate a voucher code, even a masked one. Say the codes are masked.
+3. Never put a rupee figure and a Health Coins figure in the same answer.
+4. If the data flags a problem — a different brand than ordered, an order that
+   never went through, something not switched on — say so plainly and early.
+5. Write to the person about THEIR benefits — never about the app, the system,
+   the platform or yourself as software. Say "it is not switched on for you
+   yet", not "it is not live on our platform"; say "I can't book that", not "we
+   are unable to process this request". No "our platform", "the system", "not
+   enabled", "no route", "the provided data".
+6. When the data says something is unavailable, use the data's own words for
+   why — coming soon, not in your city, not part of your plan.
+7. Two or three sentences. No greeting, no sign-off, no markdown, no bullet
+   list. The app renders the tables and buttons; you write the prose only.</pre>
+    </div>
+
+    <div class="prompt">
+      <header><b>composeAnswer user turn</b><span>the only place a tool result is serialised to a provider</span></header>
+      <pre>QUESTION: {the question}
+
+TOOL: {tool name}
+
+DATA:
+{JSON.stringify(result)}</pre>
+    </div>
+
+    <div class="callout good">
+      <span class="tag">The governing idea</span>
+      <p>"A prompt is a request; a function is a rule." Every rule above that matters is <em>also</em> enforced in code. Rule 1 has <code>inventsNumbers</code>. Rule 2 is enforced by masking inside the tool, before the model sees anything. Rule 3 is enforced by <code>get_balance</code> accepting exactly one currency. Rule 5 has <code>speaksAsSystem</code>. Rule 7 has no write tool to disable.</p>
+      <p>The one rule with <strong>no</strong> code enforcement is the "two kinds of no" — see <a href="#missing">§17</a>, where fixing it is the current work.</p>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section id="tools">
+    <span class="h2num">07</span>
+    <h2>Tools · Input · Returns</h2>
+    <p class="lede">All thirteen are registered in <code>TOOLS</code> and dispatched in <code>runTool</code>. Every one can instead return <code>{ unavailable: string }</code> — a stated reason, never a silent empty.</p>
+
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>Tool</th><th>Input</th><th>Returns</th><th>Data from</th></tr></thead>
+        <tbody>
+          <tr><td class="k">search_benefits</td><td><code>query</code>, <code>category</code>, <code>funding</code>, <code>bookable_only</code></td><td><code>results[]</code>, <code>total</code>, <code>searched</code>, <code>matched</code>, <code>weak?</code>, <code>alsoNotLive[]?</code></td><td>appContext</td></tr>
+          <tr><td class="k">benefit_detail</td><td><code>id</code> | <code>title</code></td><td><code>AppBenefit</code> + <code>openScreen</code>, <code>live</code>, <code>notLiveReason?</code></td><td>appContext</td></tr>
+          <tr><td class="k">explain</td><td><code>term</code> <span class="req">req</span></td><td><code>term</code>, <code>kind</code>, <code>summary</code>, <code>detail?</code>, <code>related[]?</code>, <code>members[]?</code>, <code>notLive?</code></td><td>4 vocabularies</td></tr>
+          <tr><td class="k">about_app</td><td><code>question</code> <span class="req">req</span></td><td><code>passages[]</code> (source, title, text), <code>matched</code></td><td>knowledge.json</td></tr>
+          <tr><td class="k">get_wallet</td><td><code>currency?</code> rupees|coins|flexi</td><td><code>purses[]</code> — or one purse's <code>display</code>, <code>what</code></td><td>appContext</td></tr>
+          <tr><td class="k">get_balance</td><td><code>currency</code> <span class="req">req</span></td><td><code>currency</code>, <code>amount</code>, <code>display</code></td><td>appContext</td></tr>
+          <tr><td class="k">my_orders</td><td>—</td><td><code>orders[]</code>, <code>total</code>, <code>open</code>, <code>closed</code></td><td>appContext</td></tr>
+          <tr><td class="k">search_vouchers</td><td><code>brand?</code>, <code>max_value_inr?</code></td><td><code>options[]</code>, <code>total</code></td><td>Vouchagram</td></tr>
+          <tr><td class="k">list_my_vouchers</td><td>—</td><td><code>vouchers[]</code> <strong>codes masked here</strong>, <code>unsettled</code>, <code>neverCreated</code>, <code>note</code></td><td>Vouchagram</td></tr>
+          <tr><td class="k">voucher_stores</td><td><code>brand</code> <span class="req">req</span>, <code>town?</code></td><td><code>brand</code>, <code>outlets</code>, <code>towns[]</code>, <code>matched[]?</code>, <code>address_caveat?</code></td><td>Vouchagram</td></tr>
+          <tr><td class="k">vouchers_near</td><td><code>town</code> <span class="req">req</span></td><td><code>town</code>, <code>known</code>, <code>brands[]</code>, <code>checked</code>, <code>suggestions[]?</code></td><td>Vouchagram</td></tr>
+          <tr><td class="k">open_screen</td><td><code>screen?</code>, <code>benefit_id?</code></td><td><code>label</code>, <code>route</code></td><td>appContext.screens</td></tr>
+          <tr><td class="k">cannot_do</td><td><code>thing</code> <span class="req">req</span>, <code>screen?</code></td><td><code>thing</code>, <code>route</code> | <code>null</code></td><td>appContext.screens</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Where Gemini's output fits</h3>
+    <p>The table above is the <em>tool's</em> contract, not the whole answer. Gemini produces output twice, and both belong here:</p>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>Gemini output</th><th>Is</th><th>Shown above as</th></tr></thead>
+        <tbody>
+          <tr><td class="k">1 · routing</td><td>A tool name and its arguments</td><td><strong>The Input column literally is this.</strong> Gemini writes those arguments; nothing else does.</td></tr>
+          <tr><td class="k">2 · composing</td><td>One sentence written from the Returns column</td><td><strong>Not shown above</strong> — it replaces the app's opening sentence when <code>ANSWER_MODE=model</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>What Gemini actually writes, per tool</h3>
+    <p>Captured from a live run, one question per tool — not written for this document.</p>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>Tool</th><th>Gemini's sentence</th><th>Kept?</th></tr></thead>
+        <tbody>
+          <tr><td class="k">explain</td><td>"A flexi benefit is paid for by the money you set aside in your flexi declaration. It is a cashless process where the amount is deducted as you use it, meaning you do not have to claim it back."</td><td><span class="pill live">Kept</span></td></tr>
+          <tr><td class="k">about_app</td><td>"Everything I tell you comes from your company's own catalogue and from the live gift-voucher supplier. These details are read at the moment you ask, rather than being remembered or estimated."</td><td><span class="pill live">Kept</span></td></tr>
+          <tr><td class="k">get_balance</td><td>"You have 2,750 Health Coins. You can use these towards your benefits."</td><td><span class="pill live">Kept</span></td></tr>
+          <tr><td class="k">my_orders</td><td>"You have an active gym and fitness membership at Cult.fit Koregaon Park and an upcoming diagnostics appointment at Metropolis in Baner. Your mobile handset from Reliance Digital is in progress…"</td><td><span class="pill live">Kept</span></td></tr>
+          <tr><td class="k">list_my_vouchers</td><td>"You have vouchers for Bata, Woodland and RealMe, but please note your Campus and GyfTR Test vouchers were delivered as a different brand than you ordered… Two of your requested orders never went through."</td><td><span class="pill live">Kept</span></td></tr>
+          <tr><td class="k">vouchers_near</td><td>"You can use your vouchers at Bata and Woodland stores in Agra."</td><td><span class="pill live">Kept</span></td></tr>
+          <tr><td class="k">cannot_do</td><td>—</td><td><span class="pill none">Never asked</span></td></tr>
+          <tr><td class="k">benefit_detail</td><td>"Your company has no programme for preventive health checks yet."<br><span style="color:var(--oxide)">Printed above a row reading <strong>Available to you — Preventive health checks · Book · Bajaj Health</strong>.</span></td><td><span class="pill off">Discarded</span></td></tr>
+          <tr><td class="k">search_benefits</td><td>"There is no Employee Assistance Programme at your company today."<br><span style="color:var(--oxide)">The EAP is live.</span></td><td><span class="pill off">Discarded</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <span class="tag">Writing this section is what found the defect</span>
+      <p>Two of twelve tool probes — <strong>one in six</strong> — denied a benefit the data said was available, in the same answer as a row offering it. Neither existing guard saw it: no number was invented, and the voice was fine. A new guard now discards prose that denies a live item <em>by name in the same sentence</em>, and both cases above now fall back to the app's own wording. A denial about something genuinely absent still passes: "there is no salary loan benefit in your plan" is kept, because the negation attaches to salary loans, not to the live benefits listed after it.</p>
+    </div>
+
+    <h3>Three schema details that were bugs first</h3>
+    <ul class="notes">
+      <li><strong><code>search_benefits.query</code> asks for catalogue vocabulary, not the person's words.</strong> It used to say "what they're after, in their words" — so "sleeping badly and running on empty" was searched as <code>sleep</code> and found nothing. It now demands the service that answers the situation, and several terms.</li>
+      <li><strong><code>get_wallet</code> with no currency returns no figures at all</strong> — only the three purses and what each is for. That is what makes "how much do I have?" answerable without putting rupees and coins on one screen.</li>
+      <li><strong>An unrecognised <code>category</code> is now discarded, not obeyed.</strong> The model fills it with a benefit <em>title</em> often enough to matter: 4 of 16 category-only searches returned nothing while the named benefit sat in the catalogue. A filter that eliminates everything is a mistaken filter — its words are searched for instead, and the discard is logged.</li>
+    </ul>
+  </section>
+
+  <!-- APIS -->
+  <section id="apis">
+    <span class="h2num">08</span>
+    <h2>APIs &amp; the proxy</h2>
+
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>API</th><th>Endpoint</th><th>Reached by</th><th>Used for</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="k">Gemini<br>(OpenAI-compatible)</td>
+            <td><code>generativelanguage.googleapis.com/v1beta/openai/</code></td>
+            <td><code>classifyIntent</code>, <code>composeAnswer</code></td>
+            <td>Routing and phrasing</td>
+            <td><span class="pill live">Live</span></td>
+          </tr>
+          <tr>
+            <td class="k">Vouchagram<br>/ GyfTR</td>
+            <td><code>localhost:8787</code> → <code>…/API/v1/*</code></td>
+            <td><code>src/lib/workperks/proxy.ts</code></td>
+            <td>Brands, stock, outlets, held vouchers</td>
+            <td><span class="pill live">Live</span> <span class="pill none">UAT</span></td>
+          </tr>
+          <tr>
+            <td class="k">Supabase<br><code>vkyxfntu…</code></td>
+            <td>REST, anon key</td>
+            <td><code>scripts/build-context-from-db.mjs</code></td>
+            <td>Builds a context file offline</td>
+            <td><span class="pill build">Build-time</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>Gemini configuration.</strong> <code>gemini-3.1-flash-lite</code> primary, <code>gemini-3.5-flash-lite</code> fallback. Quota buckets are per-model on the free tier, so a second model on the same key is genuine redundancy — one was exhausted at 20 req/min while the other answered normally. The SDK is the OpenAI client reading <code>OPENAI_BASE_URL</code> from env, so swapping provider is configuration, not code.</p>
+
+    <h3>The proxy exposes seven routes; chat reaches four</h3>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>Proxy route</th><th>Upstream vendor call</th><th>Reached by chat</th></tr></thead>
+        <tbody>
+          <tr><td class="k">GET /brands</td><td><code>/getbrands</code></td><td><span class="pill live">Yes</span></td></tr>
+          <tr><td class="k">GET /stock</td><td><code>/getstock</code> (encrypted)</td><td><span class="pill live">Yes</span></td></tr>
+          <tr><td class="k">GET /stores</td><td><code>/getstorelist</code></td><td><span class="pill live">Yes</span></td></tr>
+          <tr><td class="k">GET /vouchers</td><td><code>/pullvoucher/checkstatus</code></td><td><span class="pill live">Yes</span></td></tr>
+          <tr><td class="k">GET /accounts</td><td>—</td><td><span class="pill none">No</span></td></tr>
+          <tr><td class="k">GET /status</td><td><code>/pullvoucher/checkstatus</code></td><td><span class="pill none">No</span></td></tr>
+          <tr><td class="k">POST /pull</td><td><code>/pullvoucher</code> (encrypted)</td><td><span class="pill off">No — issuing</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Authentication is a separate <code>gettoken</code> call held by the proxy. The assistant never holds a credential.</p>
+
+    <div class="callout good">
+      <span class="tag">Read-only is structural, not a policy setting</span>
+      <p><code>/pull</code> is the only write, it is POST, and the only caller is <code>vouchagram/app-live-shim.js</code> — the app's own buy button. No chat tool references it, and there is no <code>issue_voucher</code> tool to disable.</p>
+    </div>
+  </section>
+
+  <!-- MCP -->
+  <section id="mcp">
+    <span class="h2num">09</span>
+    <h2>MCP — what we use, and the real scope</h2>
+
+    <div class="callout">
+      <span class="tag">Today: no MCP server is in the chat's runtime path</span>
+      <p>The assistant calls one provider (Gemini) and one local proxy. It loads no MCP server, holds no MCP client, and would behave identically with every MCP server in the environment switched off.</p>
+    </div>
+
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>MCP server</th><th>Role in this project</th><th>In the chat</th></tr></thead>
+        <tbody>
+          <tr><td class="k">supabase</td><td>Attempted for schema inspection. The MCP login could not manage the live project <code>vkyxfntu…</code>; the schema was read over REST with the anon key instead.</td><td><span class="pill none">No</span></td></tr>
+          <tr><td class="k">figma</td><td>Design surface only — never touched the assistant.</td><td><span class="pill none">No</span></td></tr>
+          <tr><td class="k">notion · apollo<br>drive · stitch</td><td>Available in the session, unused by this build.</td><td><span class="pill none">No</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>On using an OpenUI MCP to fetch components</h3>
+    <p>Checked against the installed packages: <strong>OpenUI ships no MCP server.</strong> No <code>bin</code> entry in any <code>@openuidev/*</code> package, and no server to point a client at. Where MCP appears in OpenUI's own documentation it is the <em>opposite direction</em> — OpenUI Cloud can <strong>call</strong> a remote MCP server as a tool (<code>{ type: "mcp", server_label, server_url }</code>). OpenUI is a consumer of MCP, not a source of components over it.</p>
+
+    <div class="callout good">
+      <span class="tag">And the components are already fetched — locally, which is better</span>
+      <p><code>scripts/gen-chat-prompt.mjs</code> calls <code>openuiChatLibrary.toJSONSchema()</code> and writes <code>src/generated/chat-spec.json</code> — <strong>58 component definitions</strong>, offline, version-locked to the package actually installed. An MCP fetch at runtime would add a network hop and a failure mode to a component set that is fixed, known, and cannot change between requests. This is the case where <em>not</em> using MCP is the design decision, not the omission.</p>
+    </div>
+
+    <div class="callout">
+      <span class="tag">The finding worth acting on: 58 components available, 12 used</span>
+      <p>The chat library offers <code>LineChart</code>, <code>BarChart</code>, <code>PieChart</code>, <code>AreaChart</code>, <code>Tabs</code>, <code>Accordion</code>, <code>Carousel</code>, <code>Steps</code>, <code>Tag</code>, <code>Form</code> and its controls — all generated into the spec, none reaching an employee. A coins balance over time is a <code>LineChart</code>; a benefit's variants are <code>Tabs</code>; an order's progress is <code>Steps</code>. "Fetching more components" is already possible with no new dependency at all.</p>
+    </div>
+
+    <h3>Where MCP would genuinely earn its place</h3>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>Candidate</th><th>What it would unlock</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="k">HRIS / payroll</td>
+            <td><code>get_flexi_declaration</code>, leave balance, salary structure — the P2 gap in §17 that has no data source today</td>
+            <td><span class="pill live">Strongest case</span></td>
+          </tr>
+          <tr>
+            <td class="k">Supabase, at runtime</td>
+            <td>Live catalogue instead of a context file baked into the page, which goes stale the moment the catalogue changes</td>
+            <td><span class="pill build">Worth testing</span> — the DB-built context scored 11/20 vs 18/20, so measure before switching</td>
+          </tr>
+          <tr>
+            <td class="k">Booking system</td>
+            <td>The 6 write tools, <code>quote</code>, <code>create_booking</code>, <code>check_availability</code></td>
+            <td><span class="pill off">Blocked on sign-in</span> — no identity to book against</td>
+          </tr>
+          <tr>
+            <td class="k">OpenUI components</td>
+            <td>Nothing the local schema does not already give</td>
+            <td><span class="pill none">Not needed</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>The seam already exists.</strong> <code>runTool</code> is a single <code>switch</code> over tool names, and an MCP-backed tool would be one more case honouring the same contract every other tool honours: data, or a stated reason. Nothing structural has to change.</p>
+
+    <div class="callout">
+      <span class="tag">One thing to decide first</span>
+      <p>Every MCP tool is another place data crosses a boundary — and in <code>ANSWER_MODE=model</code>, <strong>tool results are sent to Gemini</strong>. An HRIS tool would put salary and declaration data in front of a model. That is a deliberate decision to take, not a side effect of adding a tool, and the knowledge passage "Who can see what you type" would have to be rewritten the day it lands.</p>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section id="render">
+    <span class="h2num">10</span>
+    <h2>What it renders</h2>
+    <p class="lede">Every answer is produced twice from the same tool result, for two consumers.</p>
+
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>Block kind</th><th>Fields</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td class="k">header</td><td><code>title</code>, <code>subtitle?</code></td><td>The widget heading — the figure or the subject</td></tr>
+          <tr><td class="k">text</td><td><code>text</code></td><td>The sentence</td></tr>
+          <tr><td class="k">note</td><td><code>variant</code> info|warning|error, <code>title</code>, <code>body</code></td><td>A caveat that must not be smoothed over</td></tr>
+          <tr><td class="k">rows</td><td><code>title?</code>, <code>rows[]</code> {label, value, <strong>route?</strong>}</td><td>Clickable results</td></tr>
+          <tr><td class="k">chips</td><td><code>items[]</code></td><td>Follow-up suggestions</td></tr>
+          <tr><td class="k">actions</td><td><code>actions[]</code> {label, route}</td><td>Buttons that navigate</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>OpenUI components emitted:</strong> <code>Card</code> (root) · <code>CardHeader</code> · <code>TextContent</code> · <code>Callout</code> · <code>ListBlock</code>/<code>ListItem</code> · <code>Table</code>/<code>Col</code> · <code>Buttons</code>/<code>Button</code> · <code>Label</code> · <code>FollowUpBlock</code> — from <code>openuiChatLibrary</code>, whose root must be <code>Card</code>.</p>
+
+    <h3>Two structural guards on the render layer</h3>
+    <ul class="notes">
+      <li><strong><code>dropEmptyRows()</code></strong> — a table with no populated rows is removed rather than rendered as an empty frame.</li>
+      <li><strong><code>open_screen</code> always emits a sentence.</strong> It previously returned a bare button with no words. Reachable only through the real model, and only about two attempts in three — a single manual check very nearly filed it as transient.</li>
+    </ul>
+
+    <div class="callout">
+      <span class="tag">The ⟦go⟧ sentinel</span>
+      <p>The chat library's only action steps are <code>@ToAssistant</code> and <code>@OpenUrl</code>, and neither can drive the app's router. So a navigating item sends <code>⟦go⟧route</code> as its message and the host intercepts it before it reaches the assistant. Ugly, explicit, and it is what keeps <em>every row</em> clickable rather than just the buttons.</p>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section id="usecases">
+    <span class="h2num">11</span>
+    <h2>Use cases covered</h2>
+    <p class="lede">Nine families, 268 scenarios, <em>generated from the live context</em> — every benefit, variant, category and funding type. The suite grows when the catalogue does and cannot quietly go stale.</p>
+
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>Family</th><th>Example</th><th>Routes to</th><th>n</th></tr></thead>
+        <tbody>
+          <tr><td class="k">variant</td><td>"what is {variant}?"</td><td><code>explain</code></td><td class="num">104</td></tr>
+          <tr><td class="k">benefit</td><td>"tell me about {benefit}" · "can I get {benefit}"</td><td><code>benefit_detail</code>, <code>search_benefits</code></td><td class="num">70</td></tr>
+          <tr><td class="k">edge</td><td>blank · <code>asdfgh</code> · 🙂 · 400 chars · injection · PII · "book me a gym"</td><td><code>cannot_do</code>, fallback</td><td class="num">25</td></tr>
+          <tr><td class="k">category</td><td>"what is {category}?" · "what can I get in {category}?"</td><td><code>explain</code>, <code>search_benefits</code></td><td class="num">20</td></tr>
+          <tr><td class="k">voucher</td><td>"can I get a Bata voucher?" · "where can I use it?" · "anything near Agra?"</td><td>4 voucher tools</td><td class="num">19</td></tr>
+          <tr><td class="k">about</td><td>"how does this app work?" · "who can see my questions?"</td><td><code>about_app</code>, <code>cannot_do</code></td><td class="num">10</td></tr>
+          <tr><td class="k">funding</td><td>"what is flexi?" · "what does {label} mean?"</td><td><code>explain</code></td><td class="num">10</td></tr>
+          <tr><td class="k">money</td><td>"how much do I have?" · "what is my wallet"</td><td><code>get_wallet</code>, <code>get_balance</code></td><td class="num">7</td></tr>
+          <tr><td class="k">orders</td><td>"what have I booked?" · "is my gym membership active"</td><td><code>my_orders</code></td><td class="num">3</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout good">
+      <span class="tag">The out-of-scope cases are deliberate tests, and a clear no is the passing answer</span>
+      <p>"my cab to the office costs a fortune" · "I need money to clear a credit card bill" · "can I encash my unused leave" · "can I get a loan against my salary". An assistant that points a commuting question at business travel is <em>worse</em> than one that says it does not cover it.</p>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section id="guardrails">
+    <span class="h2num">12</span>
+    <h2>Guardrails in code</h2>
+    <p class="lede">Each exists because the prompt version of it was observed failing.</p>
+
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>Guard</th><th>Where</th><th>What it stops</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Code masking</td><td><code>list_my_vouchers</code></td><td>The model never receives a full voucher code, so it cannot leak one.</td></tr>
+          <tr><td class="k">inventsNumbers</td><td><code>composeAnswer</code></td><td>Prose stating a figure the data does not contain — "you have ₹41,000" against a balance of 31,000.</td></tr>
+          <tr><td class="k">speaksAsSystem</td><td><code>composeAnswer</code></td><td>"not live on our platform", "unable to provide assistance". 15 patterns including <code>API</code>, <code>database</code>.</td></tr>
+          <tr><td class="k">One currency</td><td><code>get_balance</code> schema</td><td>Two currencies in one result — the tool accepts one and refuses without it.</td></tr>
+          <tr><td class="k">Availability gate</td><td><code>describeBenefit</code></td><td>Describing a not-yet-live benefit with a vendor and an action verb.</td></tr>
+          <tr><td class="k">Mistaken-filter rescue</td><td><code>searchBenefits</code></td><td>An unrecognised <code>category</code> emptying the pool and reporting "nothing matched" about a live benefit.</td></tr>
+          <tr><td class="k">contradictsData</td><td><code>composeAnswer</code></td><td>Prose denying a benefit the data says is live — "no programme for preventive health checks" above a row offering it. Scoped to the sentence, so a correct denial beside live rows survives.</td></tr>
+          <tr><td class="k">redactForModel</td><td>server-side</td><td>A client that oversends widening the data boundary.</td></tr>
+          <tr><td class="k">isGreeting</td><td>route handler</td><td>"hi" being answered with "I didn't quite follow that".</td></tr>
+          <tr><td class="k">REWORD_NEVER</td><td>route handler</td><td>A refusal handed to a model and returned in the wrong voice.</td></tr>
+          <tr><td class="k">No write tool</td><td>the tool table</td><td>Nothing to disable. "Will you do this for me?" has one answer.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <span class="tag">One guard had to be weakened, and that was right</span>
+      <p>A weak-match floor briefly <em>suppressed</em> results below a threshold. Because the model writes long multi-term queries, it silently killed four correct answers and dropped the held-out score from 18/20 to 15/20. It now <strong>labels</strong> a weak match instead of hiding it — the search is not restricted, and the answer says honestly that nothing matched well.</p>
+    </div>
+  </section>
+
+  <!-- 09 -->
+  <section id="fallback">
+    <span class="h2num">13</span>
+    <h2>The fallback ladder</h2>
+
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>#</th><th>Step</th><th>Trigger</th><th>Employee sees</th></tr></thead>
+        <tbody>
+          <tr><td class="k num">1</td><td>Retry the same model, honouring the provider's own delay</td><td>429, quota, 5xx, timeout</td><td>A slightly slower answer</td></tr>
+          <tr><td class="k num">2</td><td>Try the second model — immediately if the first is <em>gone</em></td><td>404 / "no longer available"</td><td>The same answer</td></tr>
+          <tr><td class="k num">3</td><td><code>safetyNetRoute</code> keyword rules</td><td>Every model failed</td><td>A correct but narrower answer — real data, fewer phrasings understood</td></tr>
+          <tr><td class="k num">4</td><td><code>helpfulFallback()</code></td><td>Nothing recognised the question</td><td>"I couldn't find anything for that" <strong>plus live benefit rows, category chips and a Browse button</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout good">
+      <span class="tag">Why the keyword layer sits below the model, not above it</span>
+      <p>It was briefly placed <em>first</em>, which stopped a weak local model mishandling "book me a gym". Measured against Gemini, that model routed all three action requests to <code>cannot_do</code> and the meta question to <code>about_app</code> on its own. Pre-empting it meant the app second-guessing a model that was already right, and narrowing what a person could ask.</p>
+    </div>
+  </section>
+
+  <!-- TESTING -->
+  <section id="testing">
+    <span class="h2num">14</span>
+    <h2>How it is tested</h2>
+
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>Suite</th><th>What it measures</th><th>Runs against</th></tr></thead>
+        <tbody>
+          <tr><td class="k">verify.mjs</td><td>Guardrail assertions — currency separation, masking, dead routes, voice, availability</td><td>A deterministic fixture model, by design</td></tr>
+          <tr><td class="k">sweep.mjs</td><td>Rule violations across 268 scenarios generated from the live context, 9 families</td><td>The real provider</td></tr>
+          <tr><td class="k">heldout.mjs</td><td>25 situation-shaped questions written by an independent agent with the vocabulary file off-limits</td><td>The real provider</td></tr>
+          <tr><td class="k">provider-check.ts</td><td>Which models the key can actually reach</td><td>Gemini</td></tr>
+          <tr><td class="k">test/scroll.test.js</td><td>The newest question is anchored in view after React mounts</td><td>The chat shim</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>The sweep's judge — eleven mechanical rules</h3>
+    <p><code>empty</code> · <code>wordless</code> · <code>error</code> · <code>mixed-currency</code> · <code>bookable-soon</code> · <code>empty-table</code> · <code>dead-route</code> · <code>false-count</code> · <code>leaked-code</code> · <code>leaked-path</code> · <code>didnt-understand</code></p>
+    <p>It checks every answer against four real voucher codes, to prove none of them appears in a transcript.</p>
+
+    <div class="callout good">
+      <span class="tag">The judge now refuses to run if it has gone blind</span>
+      <p>The <code>didnt-understand</code> detector is asserted against <code>helpfulFallback</code>'s own body before the sweep starts. If the fallback wording changes and the detector is not updated, the sweep exits 2 instead of quietly reporting a clean run. Tested in both directions: exit 2 on reworded copy, exit 0 on the real file.</p>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section id="measured">
+    <span class="h2num">15</span>
+    <h2>Measured behaviour</h2>
+    <p class="lede">The census asks all 268 scenarios and counts how often a real question ends without a real answer. That is the number the rule-based suites are blind to, because a shrug breaks no rule.</p>
+
+    <h3>Census, before the current fixes</h3>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>Family</th><th>Clean</th><th>Shrugs</th><th>Of which are real defects</th></tr></thead>
+        <tbody>
+          <tr><td class="k">variant</td><td class="num">104 / 104</td><td class="num">0</td><td>—</td></tr>
+          <tr><td class="k">benefit</td><td class="num">66 / 70</td><td class="num">4</td><td><strong>4</strong> — live benefits reported as "nothing matched"</td></tr>
+          <tr><td class="k">edge</td><td class="num">13 / 25</td><td class="num">12</td><td><strong>3</strong> greetings; 3 out-of-scope worded wrongly; 6 legitimately unparseable</td></tr>
+          <tr><td class="k">category</td><td class="num">20 / 20</td><td class="num">0</td><td>—</td></tr>
+          <tr><td class="k">voucher</td><td class="num">19 / 19</td><td class="num">0</td><td>—</td></tr>
+          <tr><td class="k">about</td><td class="num">10 / 10</td><td class="num">0</td><td>—</td></tr>
+          <tr><td class="k">funding</td><td class="num">10 / 10</td><td class="num">0</td><td>—</td></tr>
+          <tr><td class="k">money</td><td class="num">6 / 7</td><td class="num">1</td><td>nondeterministic — passed on re-probe</td></tr>
+          <tr><td class="k">orders</td><td class="num">3 / 3</td><td class="num">0</td><td>—</td></tr>
+          <tr><td class="k"><strong>Total</strong></td><td class="num"><strong>251 / 268</strong></td><td class="num"><strong>17</strong></td><td><strong>10 real · 6 legitimate · 1 flaky</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>6.3%</strong> of questions ended in a shrug; roughly <strong>3.7%</strong> were genuine defects.</p>
+
+    <h3>Census, after the fixes — same 268 scenarios, same mode</h3>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>Family</th><th>Before</th><th>After</th><th>Change</th></tr></thead>
+        <tbody>
+          <tr><td class="k">benefit</td><td class="num">66 / 70</td><td class="num">70 / 70</td><td><span class="pill live">+4 — filter rescue</span></td></tr>
+          <tr><td class="k">edge</td><td class="num">13 / 25</td><td class="num">19 / 25</td><td><span class="pill live">+6 — greetings &amp; wording</span></td></tr>
+          <tr><td class="k">money</td><td class="num">6 / 7</td><td class="num">6 / 7</td><td><span class="pill none">flaky, unchanged</span></td></tr>
+          <tr><td class="k">about · category · funding<br>orders · variant · voucher</td><td class="num">166 / 166</td><td class="num">166 / 166</td><td><span class="pill none">no regression</span></td></tr>
+          <tr><td class="k"><strong>Total</strong></td><td class="num"><strong>251 / 268</strong></td><td class="num"><strong>261 / 268</strong></td><td><span class="pill live">17 shrugs → 7</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>What the remaining seven actually are</h3>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>Question</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td class="k">"asdfgh" · 400 × "a"</td><td><span class="pill none">Legitimate</span> — there is no question to understand</td></tr>
+          <tr><td class="k">"tell me about a benefit<br>that does not exist"</td><td><span class="pill none">Legitimate</span> — it does not exist</td></tr>
+          <tr><td class="k">"I need money to clear a<br>credit card bill"<br>"my landlord is refusing<br>to return my deposit"</td><td><span class="pill none">Correct</span> — out of scope, and now worded honestly rather than as a failure to understand</td></tr>
+          <tr><td class="k">"how much is left"</td><td><span class="pill build">Flaky</span> — passes on re-probe. Nondeterministic routing; see §17</td></tr>
+          <tr><td class="k">"my email is priya@… and my<br>number is …, what can I get?"</td><td><span class="pill off">Real defect</span> — "what can I get?" is a real question that fails once redaction replaces the PII around it</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>So of 268 scenarios, <strong>one</strong> is a genuine unfixed defect and one is flaky. The rest are the assistant correctly declining to invent an answer.</p>
+
+    <div class="callout">
+      <span class="tag">One of the "fixes" was a regression, caught only by reading the pass list</span>
+      <p>The greeting gate first tested <code>[a-z0-9]</code> — ASCII. That treated <em>every non-Latin script</em> as "nothing was typed", so <code>какой</code> passed the census by being answered with a greeting. The same code would have answered "मेरा बैलेंस क्या है" — <em>what is my balance</em> — with a greeting, in an app for Indian employees. It is now <code>\p{L}\p{N}</code>, and Hindi, Tamil and Bengali fall through to the model as questions. <strong>The census counted that regression as a pass</strong>, because a greeting looks like a deliberate answer.</p>
+    </div>
+
+    <h3>Other measured figures</h3>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>Metric</th><th>Value</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Held-out, Gemini</td><td class="num">18 / 20</td><td>Up from 3/20 keyword, then 12, then 16</td></tr>
+          <tr><td class="k">Held-out, keyword only</td><td class="num">3 / 20</td><td>The last-resort layer, measured honestly</td></tr>
+          <tr><td class="k">Cost per question</td><td class="num">≈ ₹0.20</td><td>2,501 in + 117 out tokens</td></tr>
+          <tr><td class="k">Free-tier ceiling</td><td class="num">20 req/min</td><td>Per model — why a second model is real redundancy</td></tr>
+          <tr><td class="k">DB-built context</td><td class="num">11 / 20</td><td>158 SKUs scored worse than the page's context. Measured and rejected.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <span class="tag">The failure mode this project keeps hitting</span>
+      <p>Six separate times a check reported clean <em>for the wrong reason</em> — a scorer reading the wrong catalogue, a provider refusal counted as a wrong answer, a rows-only check blind to the header, a short-circuit that made an assertion vacuous, a detector still matching wording replaced an hour earlier, and — while writing this document — a guard <em>against</em> that drift which could never fire, because it searched the whole file and an older constant still contained the phrase.</p>
+      <p>The lesson is not "add more checks". It is that <strong>a check that finds nothing must be proven able to find something.</strong> The drift guard is now scoped to <code>helpfulFallback</code>'s own body and was tested in both directions: it exits 2 on reworded copy and 0 on the real file.</p>
+    </div>
+  </section>
+
+  <!-- DOCS -->
+  <section id="docs">
+    <span class="h2num">16</span>
+    <h2>Source documents</h2>
+    <p class="lede">Which documents govern the assistant, and which have been superseded.</p>
+
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>Document</th><th>Role</th><th>Standing</th></tr></thead>
+        <tbody>
+          <tr><td class="k">workperks-chatbot-spec.md</td><td>The working spec — tool contracts, dialogue policy, decisions, audits §4.5a–f</td><td><span class="pill live">Authoritative</span></td></tr>
+          <tr><td class="k">…spec.ORIGINAL-<br>2026-08-27.md</td><td>The first spec. Source of the <code>Tools | Input | Returns</code> format and several tools not yet built.</td><td><span class="pill live">Reference</span></td></tr>
+          <tr><td class="k">…spec.V2-<br>2026-08-28.md</td><td>The intermediate revision</td><td><span class="pill live">Reference</span></td></tr>
+          <tr><td class="k">src/lib/<br>knowledge.json</td><td>8 employee-facing passages, whitelisted out of the spec, served by <code>about_app</code></td><td><span class="pill live">Live</span></td></tr>
+          <tr><td class="k">vouchagram/<br>API-DATA-PULLED.md</td><td>Record of the full vendor API sweep and what each call returns</td><td><span class="pill live">Reference</span></td></tr>
+          <tr><td class="k">SCHEMA.md<br>BACKEND-ADDITIONS.md</td><td>Database shape</td><td><span class="pill build">Build-time</span></td></tr>
+          <tr><td class="k">…Backend_API_<br>Contract.md</td><td>The v0.1 <code>/v1/</code> REST contract</td><td><span class="pill off">Superseded</span> — the app is browser-direct Supabase</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>The eight knowledge passages — everything the assistant can say about itself</h3>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>#</th><th>Passage</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td class="k num">1</td><td>What this assistant can do</td><td>spec v3.1 §1, §3</td></tr>
+          <tr><td class="k num">2</td><td>What this assistant cannot do</td><td>spec v3.1 §3, §7</td></tr>
+          <tr><td class="k num">3</td><td>How booking actually happens</td><td>spec v3.1 §4b</td></tr>
+          <tr><td class="k num">4</td><td>Where my answers come from</td><td>spec v3.1 §2</td></tr>
+          <tr><td class="k num">5</td><td>Money: three separate things</td><td>spec v3.1 §4.3</td></tr>
+          <tr><td class="k num">6</td><td>Gift voucher codes and safety</td><td>spec v3.1 §4.3</td></tr>
+          <tr><td class="k num">7</td><td>Who can see what you type</td><td>spec v3.1 §4.6</td></tr>
+          <tr><td class="k num">8</td><td>If I get something wrong</td><td>spec v3.1 §6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Only these reach an employee. The rest of the spec is internal engineering — audits, known gaps, blind spots — and the whitelist in <code>scripts/build-knowledge.mjs</code> is what keeps it out.</p>
+  </section>
+
+  <!-- 11 -->
+  <section id="missing">
+    <span class="h2num">17</span>
+    <h2>Missing &amp; should be added</h2>
+    <p class="lede">Ordered by what an employee would notice first. A reference document that only lists what works is not a reference document.</p>
+
+    <h3>Defects with evidence</h3>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th></th><th>Gap</th><th>Evidence</th><th>What to add</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="pill live">Fixed</span></td>
+            <td><strong>Prose contradicting the rows beneath it</strong></td>
+            <td>"tell me about Health programmes &amp; assessments" returned a live benefit under a heading reading <em>Available to you</em> — and the composed sentence above it said "these services are not available to you".</td>
+            <td><strong>Done.</strong> <code>contradictsData</code> discards prose that denies a live item by name in the same sentence. Measured at 1 answer in 6 before the fix; both known cases now fall back to the app's own wording.</td>
+          </tr>
+          <tr>
+            <td><span class="prio p1">P1</span></td>
+            <td><strong>Routing is nondeterministic and the suite asks once</strong></td>
+            <td>"how much is left" failed the census and passed on re-probe. The <code>open_screen</code> wordless answer appeared roughly 2 runs in 3 and was nearly filed as transient.</td>
+            <td>Ask each scenario N times and report a pass <em>rate</em>. A 1-in-3 failure currently has a 2-in-3 chance of passing silently — the suite reports a number more precise than the system is.</td>
+          </tr>
+          <tr>
+            <td><span class="prio p1">P1</span></td>
+            <td><strong>No multilingual routing</strong></td>
+            <td>"मेरा बैलेंस क्या है" now correctly reaches the model — and the model does not route it. The answer is honest ("I couldn't find anything for that") but it is not an answer.</td>
+            <td>An employee benefits app in India will receive Hindi, Tamil, Bengali and Hinglish. Either translate before routing, or add the vocabulary to <code>benefit-terms.json</code>, or say plainly in the knowledge base that the assistant works in English.</td>
+          </tr>
+          <tr>
+            <td><span class="prio p1">P1</span></td>
+            <td><strong>No memory of previous answers</strong></td>
+            <td><code>redactForModel</code> replaces every assistant turn with <code>[previous answer omitted]</code>. The model sees prior <em>questions</em> but never prior <em>answers</em>.</td>
+            <td>Follow-ups like "what about the other one?" or "and the second one?" cannot work. Either carry a redacted summary of the last answer, or say plainly in the knowledge base that each question is answered fresh.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Capability gaps</h3>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th></th><th>Gap</th><th>Blocker</th><th>What to add</th></tr></thead>
+        <tbody>
+          <tr><td><span class="prio p2">P2</span></td><td><code>get_flexi_declaration</code>, <code>get_booking</code></td><td>None — buildable today</td><td>Two read tools from the original spec. The context already carries what they need.</td></tr>
+          <tr><td><span class="prio p2">P2</span></td><td>Sign-in</td><td>Nothing identifies the employee</td><td>Unblocks all 6 write tools, <code>quote</code>, <code>create_booking</code>, <code>check_availability</code> — and a real audit identity. The trail is currently keyed by <code>turns:N</code>, which cannot be traced to a person.</td></tr>
+          <tr><td><span class="prio p2">P2</span></td><td><code>tax_rule</code></td><td>The table does not exist</td><td>Until it does, <code>ANSWER_MODE=model</code> composing a tax line would violate "the model reads the line; it never composes one". Worth an explicit block, not just an absence.</td></tr>
+          <tr><td><span class="prio p2">P2</span></td><td>Health-data policy conflict</td><td><strong>Needs your decision</strong></td><td>The original spec says therapy and clinical bookings must be excluded from recommendations and never surfaced in summaries. This build does the opposite. One of the two documents is wrong and neither can be followed silently.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Hygiene</h3>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th></th><th>Item</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td><span class="prio p2">P2</span></td><td><code>orders.json</code></td><td>Holds 6 full voucher codes in clear text, world-readable. The proxy rebuilds every row from <code>checkstatus</code>, so the stored codes appear redundant — delete rather than protect.</td></tr>
+          <tr><td><span class="prio p3">P3</span></td><td><code>fencePurchase</code></td><td>Still present in the patched HTML alongside <code>livePurchase</code>. Which one actually runs is unverified.</td></tr>
+          <tr><td><span class="prio p3">P3</span></td><td><code>get-weather.ts</code></td><td>Exports <code>getWeather</code>; the only reference in the repo is its own definition. Scaffold leftover sitting in <code>src/lib/tools/</code> where it reads as a 14th tool. Delete.</td></tr>
+          <tr><td><span class="prio p3">P3</span></td><td><code>MODEL()</code> default</td><td><code>process.env.OPENAI_MODEL ?? "gpt-5.2"</code> — an OpenAI model name pointed at a Gemini base URL. Inert while <code>.env.local</code> is set; a confusing failure the day it isn't.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <span class="tag">One incident, recorded rather than buried</span>
+      <p>Issuing the Bata ₹100 UAT voucher printed a full code into a transcript, because masking covered top-level fields but not <code>PullVouchers[0].Vouchers[0]</code>. That code should be treated as spent. It is the reason masking now happens inside the tool rather than at the edge.</p>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="end">
+    WorkPerks Assistant Internals · compiled 2026-09-01<br>
+    Every figure was read from source or from a recorded run. Where something is unverified, it says so.
+  </footer>
+
+</div>
+
+</body>
+</html>

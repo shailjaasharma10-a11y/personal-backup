@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkPerks — platform architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A0A0A; --ink-2:#3D3D3D; --muted:#8B8B8B; --faint:#B4B4B4;
+  --rule:#E6E6E4; --page:#FFFFFF; --row:rgba(255,255,255,.7); --neutral:#F4F4F2;
+
+  /* COLOUR = TAXONOMY LAYER. one meaning, whole deck. */
+  --l1:#E7EFE7; --l1d:#2E4A33; --l1s:#7FA98A;   /* value mechanics */
+  --l2:#ECEAF6; --l2d:#39316E; --l2s:#9A93C9;   /* catalogue */
+  --l3:#E5EDF6; --l3d:#1B3F63; --l3s:#7FA3C4;   /* protection */
+  --l4:#F4EEE1; --l4d:#5B4413; --l4s:#C9AE79;   /* engagement */
+  --l5:#F5EAEC; --l5d:#5F2733; --l5s:#C79AA4;   /* service */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--page);color:var(--ink);
+     -webkit-font-smoothing:antialiased;scroll-snap-type:y mandatory;overflow-y:scroll;height:100vh}
+.slide{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;padding:6vh 5vw 0}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.2em;
+         text-transform:uppercase;color:var(--faint);margin-bottom:1.4rem}
+h1{font-size:clamp(36px,5vw,72px);font-weight:700;letter-spacing:-.04em;line-height:.98;margin-bottom:1rem}
+.dek{font-size:clamp(15px,1.15vw,18px);color:var(--muted);max-width:56ch;line-height:1.5;margin-bottom:2.4rem}
+.body{flex:1;display:flex;flex-direction:column}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center}
+.foot{margin-top:auto;border-top:1px solid var(--rule);padding:1.2rem 0 3vh;
+      font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--faint)}
+
+/* dots = layer legend */
+.dots{display:flex;gap:6px}
+.dot{width:11px;height:11px;border-radius:50%;display:block}
+.d1{background:var(--l1s)} .d2{background:var(--l2s)} .d3{background:var(--l3s)}
+.d4{background:var(--l4s)} .d5{background:var(--l5s)}
+.dot.off{background:#EAEAE8}
+.legend{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:2rem}
+.legend div{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink-2)}
+.legend i{width:12px;height:12px;border-radius:4px;display:block}
+
+/* hierarchy diagram */
+.hier{display:flex;flex-direction:column;gap:10px;max-width:920px;margin:0 auto}
+.hrow{display:grid;grid-template-columns:56px 1fr;gap:22px;align-items:center}
+.hrow .hn{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--faint);letter-spacing:.1em}
+.hbar{border-radius:16px;padding:20px 26px;background:var(--neutral);display:flex;
+      align-items:baseline;justify-content:space-between;gap:20px}
+.hbar b{font-size:22px;font-weight:600;letter-spacing:-.026em}
+.hbar span{font-size:14px;color:var(--muted);text-align:right}
+.hrow:nth-child(1) .hbar{background:var(--l1);width:100%}
+.hrow:nth-child(2) .hbar{background:var(--l2);width:92%}
+.hrow:nth-child(3) .hbar{background:var(--l3);width:84%}
+.hrow:nth-child(4) .hbar{background:var(--l4);width:76%}
+.hrow:nth-child(5) .hbar{background:var(--l5);width:68%}
+
+/* five layers */
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.lay{border-radius:22px;padding:26px 22px;min-height:320px;display:flex;flex-direction:column}
+.lay.a{background:var(--l1)} .lay.b{background:var(--l2)} .lay.c{background:var(--l3)}
+.lay.d{background:var(--l4)} .lay.e{background:var(--l5)}
+.lay .ln{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;opacity:.5;margin-bottom:12px}
+.lay .lt{font-size:23px;font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-bottom:20px}
+.lay.a .lt{color:var(--l1d)} .lay.b .lt{color:var(--l2d)} .lay.c .lt{color:var(--l3d)}
+.lay.d .lt{color:var(--l4d)} .lay.e .lt{color:var(--l5d)}
+.lay ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:auto}
+.lay li{background:var(--row);border-radius:10px;padding:10px 13px;font-size:13.5px;line-height:1.25;font-weight:500}
+
+/* three pools */
+.pools{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pool{border-radius:26px;padding:34px 30px;background:var(--l2);display:flex;flex-direction:column;min-height:400px}
+.pool .pn{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.18em;color:var(--l2d);opacity:.55;margin-bottom:14px}
+.pool h2{font-size:34px;font-weight:700;letter-spacing:-.035em;line-height:1;color:var(--l2d);margin-bottom:10px}
+.pool .big{font-size:64px;font-weight:700;letter-spacing:-.05em;color:var(--l2d);line-height:1;margin:auto 0 6px}
+.pool .cap{font-size:14px;color:var(--l2d);opacity:.6;margin-bottom:20px}
+.pool ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.pool li{background:var(--row);border-radius:11px;padding:11px 14px;font-size:13.5px;line-height:1.3;font-weight:500}
+.pool.p1{background:var(--l2)} .pool.p2{background:var(--l1)} .pool.p3{background:var(--l4)}
+.pool.p2 .pn,.pool.p2 h2,.pool.p2 .big,.pool.p2 .cap{color:var(--l1d)}
+.pool.p3 .pn,.pool.p3 h2,.pool.p3 .big,.pool.p3 .cap{color:var(--l4d)}
+
+/* surfaces */
+.surf{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sf{border-radius:22px;background:var(--neutral);padding:26px 24px;display:flex;flex-direction:column;min-height:190px}
+.sf .st{font-size:22px;font-weight:600;letter-spacing:-.028em;margin-bottom:6px}
+.sf .sw{font-size:13.5px;color:var(--muted);line-height:1.4}
+.sf .sd{margin-top:auto;padding-top:18px;display:flex;align-items:center;gap:10px}
+.sf .sd em{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:10px;
+           letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+
+/* matrix */
+.mx{width:100%;border-collapse:separate;border-spacing:0 8px}
+.mx th{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;
+       text-transform:uppercase;color:var(--faint);font-weight:400;padding:0 0 8px;text-align:center}
+.mx th.who{text-align:left;width:210px}
+.mx td{background:var(--neutral);padding:16px 12px;text-align:center;vertical-align:middle}
+.mx td.who{text-align:left;font-size:16.5px;font-weight:600;letter-spacing:-.02em;
+           border-radius:14px 0 0 14px;padding-left:22px}
+.mx td:last-child{border-radius:0 14px 14px 0}
+.cell{width:26px;height:26px;border-radius:8px;display:inline-block}
+.f1{background:var(--l1s)} .f2{background:var(--l2s)} .f3{background:var(--l3s)}
+.f4{background:var(--l4s)} .f5{background:var(--l5s)}
+.cell.hollow{background:transparent;border:1.5px solid #E0E0DE}
+
+/* capability grid */
+.caps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cap-c{border-radius:20px;padding:22px 20px;min-height:150px;display:flex;flex-direction:column}
+.cap-c .cn{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;opacity:.5;margin-bottom:10px}
+.cap-c .ct{font-size:19px;font-weight:600;letter-spacing:-.024em;line-height:1.12}
+.cap-c .cs{font-size:12.5px;line-height:1.35;opacity:.65;margin-top:7px}
+.cap-c .cd{margin-top:auto;padding-top:14px}
+.k1{background:var(--l1)} .k1 .ct{color:var(--l1d)}
+.k2{background:var(--l2)} .k2 .ct{color:var(--l2d)}
+.k3{background:var(--l3)} .k3 .ct{color:var(--l3d)}
+.k4{background:var(--l4)} .k4 .ct{color:var(--l4d)}
+.k5{background:var(--l5)} .k5 .ct{color:var(--l5d)}
+
+/* capability detail */
+.tape{height:8px;border-radius:5px;width:130px;margin-bottom:1.6rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.side{border-radius:26px;padding:34px 30px;display:flex;flex-direction:column}
+.side .sh{font-size:26px;font-weight:700;letter-spacing:-.032em;margin-bottom:3px}
+.side .sk{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;
+          text-transform:uppercase;opacity:.5;margin-bottom:24px}
+.side ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.side li{background:var(--row);border-radius:13px;padding:16px 18px;font-size:16px;
+         font-weight:600;letter-spacing:-.014em;line-height:1.25}
+.side li em{display:block;font-style:normal;font-size:13px;font-weight:400;color:var(--ink-2);
+            opacity:.62;margin-top:4px;line-height:1.35}
+.hrsd{background:var(--neutral)}
+
+/* services + connections chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--neutral);border-radius:13px;padding:16px 20px;font-size:16px;
+      font-weight:500;letter-spacing:-.012em}
+.groups{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.grp{border-radius:22px;padding:26px 22px;background:var(--neutral);display:flex;flex-direction:column;min-height:290px}
+.grp .gt{font-size:20px;font-weight:600;letter-spacing:-.026em;margin-bottom:4px}
+.grp .gk{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;
+         text-transform:uppercase;color:var(--faint);margin-bottom:18px}
+.grp ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.grp li{background:#fff;border-radius:10px;padding:10px 13px;font-size:13.5px;font-weight:500}
+
+/* full stack */
+.stack{display:flex;flex-direction:column;gap:9px}
+.band{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:center}
+.band .bl{font-size:15px;font-weight:600;letter-spacing:-.016em}
+.band .bl em{display:block;font-style:normal;font-family:'JetBrains Mono',monospace;
+             font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:3px}
+.band .br{display:flex;flex-wrap:wrap;gap:6px}
+.b{border-radius:9px;padding:11px 14px;font-size:13px;font-weight:500;background:var(--neutral);color:var(--ink-2)}
+.b.c1{background:var(--l1)} .b.c2{background:var(--l2)} .b.c3{background:var(--l3)}
+.b.c4{background:var(--l4)} .b.c5{background:var(--l5)}
+
+/* questions */
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.q{border-radius:22px;padding:30px 26px;background:var(--neutral);display:flex;flex-direction:column}
+.q .qn{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--faint);margin-bottom:14px}
+.q h3{font-size:24px;font-weight:600;letter-spacing:-.028em;line-height:1.12;margin-bottom:12px}
+.q p{font-size:14px;color:var(--muted);line-height:1.5}
+
+.title-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:6vh}
+.bar{display:flex;gap:6px;margin-top:2.8rem;max-width:700px}
+.bar i{height:13px;border-radius:7px;flex:1;display:block}
+.meta{display:flex;gap:44px;margin-top:2.6rem;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--muted)}
+.meta div span{display:block;color:var(--faint);font-size:10.5px;letter-spacing:.15em;
+               text-transform:uppercase;margin-bottom:6px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.r1{transition-delay:.05s} .r2{transition-delay:.11s} .r3{transition-delay:.17s}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media (max-width:1080px){
+  body{scroll-snap-type:none}
+  .slide{min-height:auto;padding:7vh 6vw 2vh}
+  .five,.pools,.surf,.caps,.split,.groups,.qs,.band{grid-template-columns:1fr}
+  .hrow .hbar{width:100%!important}
+  .mx,.mx tbody,.mx tr,.mx td{display:block;width:100%}
+  .mx thead{display:none}
+  .lay,.pool,.grp{min-height:0}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="slide">
+  <div class="eyebrow reveal">WorkPerks</div>
+  <div class="title-wrap">
+    <h1 class="reveal r1">Platform<br>architecture.</h1>
+    <p class="dek reveal r2">The taxonomy said what an employee gets.<br>This says what has to exist behind it.</p>
+    <div class="bar reveal r2">
+      <i style="background:var(--l1s)"></i><i style="background:var(--l2s)"></i>
+      <i style="background:var(--l3s)"></i><i style="background:var(--l4s)"></i>
+      <i style="background:var(--l5s)"></i>
+    </div>
+    <div class="meta reveal r3">
+      <div><span>Reads after</span>Employee touchpoints taxonomy</div>
+      <div><span>Colour means</span>Which layer it serves</div>
+      <div><span>Status</span>For review</div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Scroll to move through the deck</div>
+</section>
+
+<!-- HOW TO READ -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">How to read this</div>
+    <h1 class="reveal r1">Five questions,<br>top to bottom.</h1>
+    <div class="mid">
+      <div class="hier reveal r2">
+        <div class="hrow"><div class="hn">01</div>
+          <div class="hbar"><b>What we offer</b><span>The product, settled</span></div></div>
+        <div class="hrow"><div class="hn">02</div>
+          <div class="hbar"><b>Where people meet it</b><span>Surfaces</span></div></div>
+        <div class="hrow"><div class="hn">03</div>
+          <div class="hbar"><b>What powers those screens</b><span>Capabilities</span></div></div>
+        <div class="hrow"><div class="hn">04</div>
+          <div class="hbar"><b>What they all share</b><span>Common services</span></div></div>
+        <div class="hrow"><div class="hn">05</div>
+          <div class="hbar"><b>What we talk to</b><span>Connections</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Not in this deck — sequencing, estimates, or what is already built. That is the next conversation.</div>
+</section>
+
+<!-- 01 THE OFFER -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">01 · The offer</div>
+    <h1 class="reveal r1">This is the product.</h1>
+    <p class="dek reveal r1">Five layers. Every colour in this deck comes from here.</p>
+    <div class="five reveal r2">
+      <div class="lay a"><div class="ln">L1</div><div class="lt">Value<br>mechanics</div>
+        <ul><li>Flexi declaration</li><li>Employer allocation</li><li>Wallet · voucher · coin</li><li>Expiry &amp; rollover</li></ul></div>
+      <div class="lay b"><div class="ln">L2</div><div class="lt">Benefit<br>catalogue</div>
+        <ul><li>11 flexi heads</li><li>19 employer funded</li><li>6 discount verticals</li><li>5 into v1</li></ul></div>
+      <div class="lay c"><div class="ln">L3</div><div class="lt">Protection</div>
+        <ul><li>Policy &amp; e-card</li><li>Dependants</li><li>Claims &amp; status</li><li>Network locator</li></ul></div>
+      <div class="lay d"><div class="ln">L4</div><div class="lt">Engagement</div>
+        <ul><li>Recognition</li><li>Challenges</li><li>Nudges</li><li>Milestone gifting</li></ul></div>
+      <div class="lay e"><div class="ln">L5</div><div class="lt">Service &amp;<br>account</div>
+        <ul><li>Concierge</li><li>Utilisation history</li><li>Dependant record</li><li>Proof &amp; reimbursement</li></ul></div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Only L2 is a catalogue · the other four are platform</div>
+</section>
+
+<!-- POOLS -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">01 · The hinge</div>
+    <h1 class="reveal r1">Three pools.</h1>
+    <p class="dek reveal r1">The pool decides the entry point, the ledger and the tax line. Everything downstream forks here.</p>
+    <div class="pools reveal r2">
+      <div class="pool p1"><div class="pn">Pool 01</div><h2>Employee<br>flexi</h2>
+        <div class="big">11</div><div class="cap">salary-structured heads</div>
+        <ul><li>Employee declares</li><li>Tax-advantaged, old regime</li><li>Locks at payroll cutoff</li></ul></div>
+      <div class="pool p2"><div class="pn">Pool 02</div><h2>Employer<br>funded</h2>
+        <div class="big">19</div><div class="cap">company-paid categories</div>
+        <ul><li>HR allocates</li><li>Employee takes no action</li><li>Always on, no window</li></ul></div>
+      <div class="pool p3"><div class="pn">Pool 03</div><h2>Discount<br>only</h2>
+        <div class="big">6</div><div class="cap">zero-funding verticals</div>
+        <ul><li>Employee pays own money</li><li>No wallet debit</li><li>An offer, not a transaction</li></ul></div>
+    </div>
+  </div>
+  <div class="foot reveal r3">A category that cannot name its pool cannot be built</div>
+</section>
+
+<!-- 02 SURFACES -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">02 · Surfaces</div>
+    <h1 class="reveal r1">Six places people log in.</h1>
+    <p class="dek reveal r1">Dots show which layers each surface carries.</p>
+    <div class="surf reveal r2" style="row-gap:18px">
+      <div class="sf"><div class="st">Employee app</div>
+        <div class="sw">Balance, catalogue, claims, recognition, history.</div>
+        <div class="sd"><span class="dots"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i><i class="dot d4"></i><i class="dot d5"></i></span><em>All five</em></div></div>
+      <div class="sf"><div class="st">Employee web</div>
+        <div class="sw">Declaration season and desktop-bound workforces.</div>
+        <div class="sd"><span class="dots"><i class="dot d1"></i><i class="dot off"></i><i class="dot d3"></i><i class="dot off"></i><i class="dot d5"></i></span><em>Three</em></div></div>
+      <div class="sf"><div class="st">HR portal</div>
+        <div class="sw">Where budgets, categories, windows and eligibility are set.</div>
+        <div class="sd"><span class="dots"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i><i class="dot d4"></i><i class="dot d5"></i></span><em>All five</em></div></div>
+      <div class="sf"><div class="st">Supplier portal</div>
+        <div class="sw">Onboarding, inventory, redemption, settlement.</div>
+        <div class="sd"><span class="dots"><i class="dot off"></i><i class="dot d2"></i><i class="dot off"></i><i class="dot off"></i><i class="dot off"></i></span><em>Catalogue only</em></div></div>
+      <div class="sf"><div class="st">Finance console</div>
+        <div class="sw">Invoicing, payouts, margin, reconciliation.</div>
+        <div class="sd"><span class="dots"><i class="dot d1"></i><i class="dot d2"></i><i class="dot off"></i><i class="dot off"></i><i class="dot off"></i></span><em>Money layers</em></div></div>
+      <div class="sf"><div class="st">Support console</div>
+        <div class="sw">One queue across benefits, claims and bookings.</div>
+        <div class="sd"><span class="dots"><i class="dot off"></i><i class="dot d2"></i><i class="dot d3"></i><i class="dot off"></i><i class="dot d5"></i></span><em>Three</em></div></div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Two surfaces touch everything · four are specialised</div>
+</section>
+
+<!-- MATRIX -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">02 · Who does what</div>
+    <h1 class="reveal r1">Same layers,<br>different jobs.</h1>
+    <div class="legend reveal r1" style="margin-top:1.4rem">
+      <div><i style="background:var(--l1s)"></i>Value</div>
+      <div><i style="background:var(--l2s)"></i>Catalogue</div>
+      <div><i style="background:var(--l3s)"></i>Protection</div>
+      <div><i style="background:var(--l4s)"></i>Engagement</div>
+      <div><i style="background:var(--l5s)"></i>Service</div>
+    </div>
+    <div class="mid">
+    <table class="mx reveal r2">
+      <thead><tr><th class="who"></th><th>L1 Value</th><th>L2 Catalogue</th><th>L3 Protection</th><th>L4 Engagement</th><th>L5 Service</th></tr></thead>
+      <tbody>
+        <tr><td class="who">HR configures</td>
+          <td><i class="cell f1"></i></td><td><i class="cell f2"></i></td><td><i class="cell f3"></i></td><td><i class="cell f4"></i></td><td><i class="cell f5"></i></td></tr>
+        <tr><td class="who">Employee consumes</td>
+          <td><i class="cell f1"></i></td><td><i class="cell f2"></i></td><td><i class="cell f3"></i></td><td><i class="cell f4"></i></td><td><i class="cell f5"></i></td></tr>
+        <tr><td class="who">Supplier fulfils</td>
+          <td><i class="cell hollow"></i></td><td><i class="cell f2"></i></td><td><i class="cell hollow"></i></td><td><i class="cell hollow"></i></td><td><i class="cell hollow"></i></td></tr>
+        <tr><td class="who">Finance settles</td>
+          <td><i class="cell f1"></i></td><td><i class="cell f2"></i></td><td><i class="cell hollow"></i></td><td><i class="cell f4"></i></td><td><i class="cell hollow"></i></td></tr>
+        <tr><td class="who">Ops resolves</td>
+          <td><i class="cell hollow"></i></td><td><i class="cell f2"></i></td><td><i class="cell f3"></i></td><td><i class="cell hollow"></i></td><td><i class="cell f5"></i></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  <div class="foot reveal r3">HR and employee touch all five · that is why both need a full surface</div>
+</section>
+
+<!-- CAPABILITY MAP -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">03 · Capabilities</div>
+    <h1 class="reveal r1">Seven blocks<br>behind the screens.</h1>
+    <p class="dek reveal r1">Each coloured by the layer it serves.</p>
+    <div class="caps reveal r2" style="row-gap:16px">
+      <div class="cap-c k1"><div class="cn">C1</div><div class="ct">Benefits &amp; declaration</div>
+        <div class="cs">Heads, caps, windows, proof</div><div class="cd"><span class="dots"><i class="dot d1"></i></span></div></div>
+      <div class="cap-c k1"><div class="cn">C2</div><div class="ct">Wallet, coins &amp; ledger</div>
+        <div class="cs">Purses, vouchers, expiry, settlement</div><div class="cd"><span class="dots"><i class="dot d1"></i></span></div></div>
+      <div class="cap-c k2"><div class="cn">C3</div><div class="ct">Catalogue &amp; marketplace</div>
+        <div class="cs">Categories, booking, fulfilment</div><div class="cd"><span class="dots"><i class="dot d2"></i></span></div></div>
+      <div class="cap-c k2"><div class="cn">C4</div><div class="ct">Supplier &amp; commercial</div>
+        <div class="cs">Onboarding, contracts, pricing</div><div class="cd"><span class="dots"><i class="dot d2"></i></span></div></div>
+      <div class="cap-c k3"><div class="cn">C5</div><div class="ct">Protection</div>
+        <div class="cs">Policy, dependants, claims</div><div class="cd"><span class="dots"><i class="dot d3"></i></span></div></div>
+      <div class="cap-c k4"><div class="cn">C6</div><div class="ct">Engagement &amp; rewards</div>
+        <div class="cs">Recognition, challenges, nudges</div><div class="cd"><span class="dots"><i class="dot d4"></i></span></div></div>
+      <div class="cap-c k5"><div class="cn">C7</div><div class="ct">Service &amp; account</div>
+        <div class="cs">Concierge, history, profile</div><div class="cd"><span class="dots"><i class="dot d5"></i></span></div></div>
+      <div class="cap-c" style="background:#F9F9F7;border:1px dashed #E0E0DE"><div class="cn">Next</div>
+        <div class="ct" style="color:var(--muted)">Each one, in turn</div>
+        <div class="cs">What HR sets · what the employee does</div></div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Order runs money → catalogue → cover → usage → service</div>
+</section>
+
+<!-- C1 -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">C1 · Benefits &amp; declaration</div>
+    <div class="tape reveal" style="background:var(--l1s)"></div>
+    <h1 class="reveal r1">Eleven heads,<br>one window.</h1>
+    <div class="mid">
+      <div class="split reveal r2">
+        <div class="side hrsd"><div class="sh">HR sets</div><div class="sk">Employer</div>
+          <ul><li>Which heads are on<em>Eleven available</em></li>
+              <li>Cap per head<em>Statutory plus policy</em></li>
+              <li>Window and cutoff<em>Annual plus one change</em></li></ul></div>
+        <div class="side" style="background:var(--l1)"><div class="sh">Employee does</div><div class="sk">App</div>
+          <ul><li>Picks tax regime<em>Decides if this has value</em></li>
+              <li>Declares per head<em>Within cap, before cutoff</em></li>
+              <li>Uploads proof<em>Bills against the head claimed</em></li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Rule — payroll cutoff is immovable, so this module has the least schedule slack</div>
+</section>
+
+<!-- C2 -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">C2 · Wallet, coins &amp; ledger</div>
+    <div class="tape reveal" style="background:var(--l1s)"></div>
+    <h1 class="reveal r1">Money held,<br>money moved.</h1>
+    <div class="mid">
+      <div class="split reveal r2">
+        <div class="side hrsd"><div class="sh">HR sets</div><div class="sk">Employer</div>
+          <ul><li>Budget per pool<em>By grade, location, tenure</em></li>
+              <li>Expiry and rollover<em>Per pool, never per platform</em></li>
+              <li>Top-up triggers<em>Joining, anniversary, events</em></li></ul></div>
+        <div class="side" style="background:var(--l1)"><div class="sh">Employee sees</div><div class="sk">App</div>
+          <ul><li>Balance by pool<em>What is mine, what expires when</em></li>
+              <li>Coins, held apart<em>Own ledger, own tax line</em></li>
+              <li>Nothing to do<em>Pool 2 is push, not browse</em></li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Rule — coins and wallet look alike on screen and behave nothing alike in the ledger</div>
+</section>
+
+<!-- C3 -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">C3 · Catalogue &amp; marketplace</div>
+    <div class="tape reveal" style="background:var(--l2s)"></div>
+    <h1 class="reveal r1">What is on offer,<br>and how it is fulfilled.</h1>
+    <div class="mid">
+      <div class="split reveal r2">
+        <div class="side hrsd"><div class="sh">HR sets</div><div class="sk">Employer</div>
+          <ul><li>Categories switched on<em>From 19 funded plus 6 discount</em></li>
+              <li>Budget and dependant scope<em>Per category</em></li>
+              <li>Eligibility and cities<em>Who, and where supply exists</em></li></ul></div>
+        <div class="side" style="background:var(--l2)"><div class="sh">Employee does</div><div class="sk">App</div>
+          <ul><li>Says who it is for<em>Self, spouse, child, parent</em></li>
+              <li>Books or checks in<em>Slot, or QR at the venue</em></li>
+              <li>Pays — pool 3 only<em>Own money, no wallet debit</em></li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Rule — pool 3 needs its own path, since every other category assumes funded spend</div>
+</section>
+
+<!-- C4 -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">C4 · Supplier &amp; commercial</div>
+    <div class="tape reveal" style="background:var(--l2s)"></div>
+    <h1 class="reveal r1">Three tiers<br>of supplier.</h1>
+    <div class="mid">
+      <div class="split reveal r2">
+        <div class="side hrsd"><div class="sh">We set</div><div class="sk">Internal</div>
+          <ul><li>Net rate and margin band<em>Volume-banded ratchet</em></li>
+              <li>Integration tier<em>API · portal · QR</em></li>
+              <li>Scorecard and SLA<em>Fulfilment quality</em></li></ul></div>
+        <div class="side" style="background:var(--l2)"><div class="sh">Supplier does</div><div class="sk">Portal</div>
+          <ul><li>Onboards and contracts<em>Rate card, cities, capacity</em></li>
+              <li>Confirms redemption<em>Booking or check-in</em></li>
+              <li>Raises settlement<em>Against confirmed usage</em></li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Rule — the tier decides the integration cost, so it is set before onboarding, not after</div>
+</section>
+
+<!-- C5 -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">C5 · Protection</div>
+    <div class="tape reveal" style="background:var(--l3s)"></div>
+    <h1 class="reveal r1">The layer that<br>makes it not a perks app.</h1>
+    <div class="mid">
+      <div class="split reveal r2">
+        <div class="side hrsd"><div class="sh">HR sets</div><div class="sk">Employer</div>
+          <ul><li>Policy master<em>Health, term life, accident</em></li>
+              <li>Sum assured bands<em>By grade, with dependant rules</em></li>
+              <li>Enrolment windows<em>Joining, marriage, birth, exit</em></li></ul></div>
+        <div class="side" style="background:var(--l3)"><div class="sh">Employee does</div><div class="sk">App</div>
+          <ul><li>Adds dependants and nominee<em>The shared record</em></li>
+              <li>Opts into top-up<em>Employee-paid uplift</em></li>
+              <li>Raises and tracks a claim<em>Cashless or reimbursement</em></li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Rule — the dependant model comes before the catalogue, or the platform gets rebuilt around it</div>
+</section>
+
+<!-- C6 -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">C6 · Engagement &amp; rewards</div>
+    <div class="tape reveal" style="background:var(--l4s)"></div>
+    <h1 class="reveal r1">None of this<br>is a benefit.</h1>
+    <div class="mid">
+      <div class="split reveal r2">
+        <div class="side hrsd"><div class="sh">HR sets</div><div class="sk">Employer</div>
+          <ul><li>Recognition budget<em>Who nominates, ceilings, approvals</em></li>
+              <li>Challenge setup<em>Team level only</em></li>
+              <li>Gifting calendar<em>Automated from HRMS dates</em></li></ul></div>
+        <div class="side" style="background:var(--l4)"><div class="sh">Employee does</div><div class="sk">App</div>
+          <ul><li>Nominates and receives<em>Peer and manager driven</em></li>
+              <li>Opts into challenges<em>Consent before health data ranks</em></li>
+              <li>Joins communities<em>Zero supply cost</em></li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Rule — recognition never debits the benefit wallet. Different funder, expiry and tax line.</div>
+</section>
+
+<!-- C7 -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">C7 · Service &amp; account</div>
+    <div class="tape reveal" style="background:var(--l5s)"></div>
+    <h1 class="reveal r1">One queue,<br>every category.</h1>
+    <div class="mid">
+      <div class="split reveal r2">
+        <div class="side hrsd"><div class="sh">HR sets</div><div class="sk">Employer</div>
+          <ul><li>Escalation and SLA<em>Across benefits, claims, bookings</em></li>
+              <li>Who gets concierge<em>Everyone, or a senior tier</em></li>
+              <li>Reporting access<em>Aggregate only — EAP never individual</em></li></ul></div>
+        <div class="side" style="background:var(--l5)"><div class="sh">Employee does</div><div class="sk">App</div>
+          <ul><li>Raises a request<em>Slot, reschedule, chase a claim</em></li>
+              <li>Manages profile<em>The record every layer reads</em></li>
+              <li>Sees one history<em>Every category, one timeline</em></li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Rule — it is a service, not a benefit. Employees never allocate rupees to it.</div>
+</section>
+
+<!-- COMMON SERVICES -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">04 · Common services</div>
+    <h1 class="reveal r1">Built once.<br>Used by all seven.</h1>
+    <p class="dek reveal r1">The reason each capability above stays thin.</p>
+    <div class="mid">
+      <div class="chips reveal r2">
+        <span class="chip">Identity &amp; access</span>
+        <span class="chip">Rules &amp; eligibility engine</span>
+        <span class="chip">Notifications</span>
+        <span class="chip">API gateway</span>
+        <span class="chip">Search</span>
+        <span class="chip">Content &amp; catalogue CMS</span>
+        <span class="chip">Data platform</span>
+        <span class="chip">Consent, audit &amp; compliance</span>
+        <span class="chip">Analytics &amp; utilisation</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot reveal r3">If a capability builds its own version of any of these, we have made a mistake</div>
+</section>
+
+<!-- CONNECTIONS -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">05 · Connections</div>
+    <h1 class="reveal r1">What we talk to.</h1>
+    <p class="dek reveal r1">Per-client implementation, not one-time platform cost.</p>
+    <div class="groups reveal r2">
+      <div class="grp"><div class="gt">People &amp; pay</div><div class="gk">Per client</div>
+        <ul><li>HRMS</li><li>Payroll</li><li>SSO</li></ul></div>
+      <div class="grp"><div class="gt">Risk &amp; cover</div><div class="gk">Regulated</div>
+        <ul><li>Insurer</li><li>TPA claims</li><li>Hospital network</li></ul></div>
+      <div class="grp"><div class="gt">Supply</div><div class="gk">Three tiers</div>
+        <ul><li>Chains — API</li><li>Mid-size — portal</li><li>Independents — QR</li></ul></div>
+      <div class="grp"><div class="gt">Money</div><div class="gk">Finance</div>
+        <ul><li>Payment rails</li><li>Finance &amp; GL</li><li>Tax, GST, e-invoicing</li></ul></div>
+      <div class="grp"><div class="gt">Comms</div><div class="gk">Utilisation</div>
+        <ul><li>WhatsApp · SMS</li><li>Email · push</li><li>Slack · Teams</li></ul></div>
+    </div>
+  </div>
+  <div class="foot reveal r3">HRMS is the one that sets sales cycle length · every client asks in the first meeting</div>
+</section>
+
+<!-- FULL STACK -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">06 · The whole thing</div>
+    <h1 class="reveal r1">One page.</h1>
+    <div class="mid">
+      <div class="stack reveal r2">
+        <div class="band"><div class="bl">Surfaces<em>Where people log in</em></div>
+          <div class="br"><span class="b">Employee app</span><span class="b">Employee web</span><span class="b">HR portal</span>
+            <span class="b">Supplier portal</span><span class="b">Finance console</span><span class="b">Support console</span></div></div>
+        <div class="band"><div class="bl">Capabilities<em>What powers them</em></div>
+          <div class="br"><span class="b c1">Benefits &amp; declaration</span><span class="b c1">Wallet, coins &amp; ledger</span>
+            <span class="b c2">Catalogue &amp; marketplace</span><span class="b c2">Supplier &amp; commercial</span>
+            <span class="b c3">Protection</span><span class="b c4">Engagement &amp; rewards</span><span class="b c5">Service &amp; account</span></div></div>
+        <div class="band"><div class="bl">Common services<em>Built once</em></div>
+          <div class="br"><span class="b">Identity</span><span class="b">Rules &amp; eligibility</span><span class="b">Notifications</span>
+            <span class="b">API gateway</span><span class="b">Search</span><span class="b">CMS</span><span class="b">Data</span>
+            <span class="b">Consent &amp; audit</span><span class="b">Analytics</span></div></div>
+        <div class="band"><div class="bl">Connections<em>External</em></div>
+          <div class="br"><span class="b">HRMS</span><span class="b">Payroll</span><span class="b">SSO</span><span class="b">Insurer</span>
+            <span class="b">TPA</span><span class="b">Hospital network</span><span class="b">Suppliers</span><span class="b">Payment rails</span>
+            <span class="b">Tax &amp; GST</span><span class="b">Comms</span></div></div>
+        <div class="band"><div class="bl">Ecosystem<em>Counterparties</em></div>
+          <div class="br"><span class="b">Insurers</span><span class="b">Suppliers</span><span class="b">Government APIs</span><span class="b">Employer clients</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Colour still means the same thing — which layer of the offer it serves</div>
+</section>
+
+<!-- OPEN -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">07 · Open</div>
+    <h1 class="reveal r1">Three structural<br>questions.</h1>
+    <p class="dek reveal r1">Not build questions — those come next, with Arpit.</p>
+    <div class="mid">
+      <div class="qs reveal r2">
+        <div class="q"><div class="qn">01</div><h3>Does Protection stand alone?</h3>
+          <p>Its own capability block, or folded into Benefits. Standing alone signals it is core; folding in signals it is a feature.</p></div>
+        <div class="q"><div class="qn">02</div><h3>Do card rails stay in scope?</h3>
+          <p>The taxonomy excludes meal, fuel and broadband on purpose — and those are the only heads that need a card programme.</p></div>
+        <div class="q"><div class="qn">03</div><h3>Is Employee Web a surface?</h3>
+          <p>A separate build, or a responsive view of the app. It changes the surface count from six to five.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Answer these three and the architecture is settled enough to estimate</div>
+</section>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

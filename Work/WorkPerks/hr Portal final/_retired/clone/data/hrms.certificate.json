@@ -1,0 +1,50 @@
+[
+  {
+    "id": "CRT-2201",
+    "grant_id": "GRT-1180",
+    "template_id": "TPL-SPOT",
+    "template_version": 3,
+    "serial": "WPC-2026-08-004417",
+    "issued_at": "2026-08-19T07:42:00Z",
+    "revoked_at": null,
+    "rendered_values": {
+      "recipient_name": "Rahul Menon",
+      "award_label": "Spot award",
+      "citation": "Shipped the migration a week early.",
+      "grantor_name": "Sneha Kulkarni",
+      "issued_on": "2026-08-19"
+    }
+  },
+  {
+    "id": "CRT-2198",
+    "grant_id": "GRT-1174",
+    "template_id": "TPL-CLASSIC",
+    "template_version": 1,
+    "serial": "WPC-2026-08-004402",
+    "issued_at": "2026-08-18T11:02:00Z",
+    "revoked_at": null,
+    "rendered_values": {
+      "recipient_name": "Sameer Joshi",
+      "award_label": "Kudos",
+      "citation": "Stayed with the on-call bridge until it was actually fixed.",
+      "grantor_name": "Rahul Menon",
+      "issued_on": "2026-08-18"
+    }
+  },
+  {
+    "id": "CRT-2150",
+    "grant_id": "GRT-1102",
+    "template_id": "TPL-SPOT",
+    "template_version": 2,
+    "serial": "WPC-2026-07-003991",
+    "issued_at": "2026-07-30T09:10:00Z",
+    "revoked_at": "2026-08-02T10:11:00Z",
+    "rendered_values": {
+      "recipient_name": "Sneha Kulkani",
+      "award_label": "Spot award",
+      "citation": "Name misspelled — reissued.",
+      "grantor_name": "Vikram Shah",
+      "issued_on": "2026-07-30"
+    }
+  }
+]

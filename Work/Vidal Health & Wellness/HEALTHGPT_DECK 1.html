@@ -1,0 +1,4571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BHealthy — Project Overview</title>
+    <style>
+        :root {
+            --primary: #0F2B46;
+            --accent: #2563EB;
+            --accent-light: #3B82F6;
+            --green: #059669;
+            --green-light: #D1FAE5;
+            --orange: #D97706;
+            --orange-light: #FEF3C7;
+            --red: #DC2626;
+            --red-light: #FEE2E2;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: var(--gray-800);
+            background: #fff;
+            line-height: 1.6;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #1E3A5F 50%, var(--accent) 100%);
+            color: white;
+            padding: 80px 60px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -200px; right: -200px;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(37,99,235,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -150px; left: -150px;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(5,150,105,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            backdrop-filter: blur(4px);
+        }
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            max-width: 700px;
+        }
+        .hero h1 span { color: #60A5FA; }
+        .hero p.subtitle {
+            font-size: 20px;
+            color: rgba(255,255,255,0.8);
+            max-width: 600px;
+            line-height: 1.6;
+            margin-bottom: 48px;
+        }
+        .hero-meta {
+            display: flex;
+            gap: 32px;
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* ── SLIDES ── */
+        .slide {
+            padding: 80px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            page-break-before: always;
+        }
+        .slide-full {
+            padding: 80px 60px;
+            max-width: 100%;
+            page-break-before: always;
+        }
+        .slide-dark {
+            background: var(--primary);
+            color: white;
+            padding: 80px 60px;
+            page-break-before: always;
+        }
+        .slide-accent {
+            background: linear-gradient(135deg, #EFF6FF 0%, #F0FDF4 100%);
+            padding: 80px 60px;
+            page-break-before: always;
+        }
+
+        .slide-number {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+        .slide-dark .slide-number { color: #60A5FA; }
+        .slide-accent .slide-number { color: var(--accent); }
+
+        h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+        h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            margin-top: 36px;
+            color: var(--gray-800);
+        }
+        .slide-dark h3 { color: #93C5FD; }
+
+        .slide-subtitle {
+            font-size: 18px;
+            color: var(--gray-500);
+            margin-bottom: 48px;
+            max-width: 700px;
+        }
+        .slide-dark .slide-subtitle { color: rgba(255,255,255,0.6); }
+
+        /* ── DIVIDER ── */
+        .divider {
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--green));
+            border: none;
+            margin: 0;
+        }
+
+        /* ── PROBLEM CARDS ── */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin: 32px 0;
+            max-width: 1100px;
+        }
+        .problem-card {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 28px;
+            border-left: 4px solid var(--red);
+        }
+        .problem-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--red);
+            margin-bottom: 8px;
+        }
+        .problem-card p {
+            font-size: 15px;
+            color: var(--gray-600);
+            line-height: 1.5;
+        }
+
+        /* ── WHY SEPARATE APP ── */
+        .reason-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin: 36px 0;
+            max-width: 1100px;
+        }
+        .reason-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+        .reason-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--green));
+        }
+        .reason-card .icon {
+            width: 44px; height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+        .reason-card .icon.blue { background: #EFF6FF; }
+        .reason-card .icon.green { background: #F0FDF4; }
+        .reason-card .icon.purple { background: #F5F3FF; }
+        .reason-card .icon.orange { background: #FFF7ED; }
+        .reason-card .icon.rose { background: #FFF1F2; }
+        .reason-card .icon.teal { background: #F0FDFA; }
+        .reason-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--gray-800);
+        }
+        .reason-card p {
+            font-size: 14px;
+            color: var(--gray-500);
+            line-height: 1.5;
+        }
+
+        /* ── COMPARISON TABLE ── */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 32px 0;
+            font-size: 15px;
+            max-width: 1100px;
+        }
+        .comparison-table th {
+            text-align: left;
+            padding: 14px 20px;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--gray-200);
+        }
+        .comparison-table th:nth-child(2) { color: var(--gray-400); }
+        .comparison-table th:nth-child(3) { color: var(--accent); }
+        .comparison-table td {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--gray-100);
+            vertical-align: top;
+        }
+        .comparison-table td:first-child {
+            font-weight: 600;
+            color: var(--gray-700);
+            width: 160px;
+        }
+        .comparison-table td:nth-child(2) { color: var(--gray-400); }
+        .comparison-table td:nth-child(3) { color: var(--gray-700); }
+        .comparison-table tr:hover { background: var(--gray-50); }
+
+        /* ── DARK TABLE ── */
+        .dark-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 32px 0;
+            font-size: 15px;
+            max-width: 1100px;
+        }
+        .dark-table th {
+            text-align: left;
+            padding: 14px 20px;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid rgba(255,255,255,0.15);
+            color: #60A5FA;
+        }
+        .dark-table td {
+            padding: 14px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            vertical-align: top;
+            color: rgba(255,255,255,0.8);
+        }
+        .dark-table td:first-child {
+            font-weight: 600;
+            color: white;
+            width: 180px;
+        }
+        .dark-table .lotus-col { color: rgba(255,255,255,0.4); }
+        .dark-table .hgpt-col { color: #86EFAC; }
+
+        /* ── CAPABILITY LAYERS ── */
+        .layer-section {
+            margin: 32px auto;
+            max-width: 1100px;
+        }
+        .layer-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .layer-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gray-800);
+        }
+        .layer-badge {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+        .layer-badge.understand { background: #DBEAFE; color: #1D4ED8; }
+        .layer-badge.guide { background: #D1FAE5; color: #047857; }
+        .layer-badge.act { background: #FEF3C7; color: #B45309; }
+        .layer-badge.memory { background: #F3E8FF; color: #7C3AED; }
+
+        .capability-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .capability-card {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 24px 26px;
+        }
+        .capability-card h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--gray-800);
+        }
+        .capability-card p {
+            font-size: 14px;
+            color: var(--gray-500);
+            line-height: 1.6;
+        }
+
+        /* ── MOAT LIST ── */
+        .moat-list {
+            list-style: none;
+            margin: 28px 0;
+            max-width: 1100px;
+        }
+        .moat-list li {
+            padding: 14px 0;
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            font-size: 15px;
+        }
+        .moat-list li:last-child { border-bottom: none; }
+        .moat-check {
+            width: 24px; height: 24px;
+            background: var(--green-light);
+            color: var(--green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .moat-cross {
+            width: 24px; height: 24px;
+            background: var(--red-light);
+            color: var(--red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* ── CROSS-SELL FLOW ── */
+        .crosssell-grid {
+            display: grid;
+            grid-template-columns: 1fr 40px 1fr;
+            gap: 8px;
+            margin: 32px 0;
+            max-width: 1000px;
+        }
+        .crosssell-left, .crosssell-right {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .crosssell-arrow-col {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+            justify-content: center;
+        }
+        .crosssell-item {
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .crosssell-free {
+            background: #EFF6FF;
+            color: #1E40AF;
+            border: 1px solid #BFDBFE;
+        }
+        .crosssell-revenue {
+            background: #F0FDF4;
+            color: #166534;
+            border: 1px solid #BBF7D0;
+        }
+        .crosssell-arrow {
+            color: var(--gray-300);
+            font-size: 18px;
+        }
+
+        /* ── FUNNEL ── */
+        .funnel-container {
+            max-width: 1100px;
+            margin: 40px 0;
+        }
+        .funnel-step {
+            display: flex;
+            gap: 28px;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            position: relative;
+        }
+        .funnel-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 23px;
+            top: 52px;
+            bottom: -8px;
+            width: 2px;
+            background: var(--gray-200);
+        }
+        .funnel-number {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            flex-shrink: 0;
+            z-index: 1;
+        }
+        .funnel-number.s1 { background: #DBEAFE; color: #1D4ED8; }
+        .funnel-number.s2 { background: #D1FAE5; color: #047857; }
+        .funnel-number.s3 { background: #FEF3C7; color: #B45309; }
+        .funnel-number.s4 { background: #FDE68A; color: #92400E; }
+        .funnel-number.s5 { background: #D1FAE5; color: #065F46; }
+        .funnel-content {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 22px 28px;
+            flex: 1;
+            margin-bottom: 12px;
+        }
+        .funnel-content h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .funnel-content .funnel-tag {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+        .funnel-content .funnel-tag.free { color: var(--accent); }
+        .funnel-content .funnel-tag.value { color: var(--green); }
+        .funnel-content .funnel-tag.data { color: var(--orange); }
+        .funnel-content .funnel-tag.rev { color: #7C3AED; }
+        .funnel-content .funnel-tag.convert { color: var(--green); }
+        .funnel-content p {
+            font-size: 14px;
+            color: var(--gray-500);
+            line-height: 1.5;
+        }
+
+        /* ── FLYWHEEL ── */
+        .flywheel-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 48px 0;
+        }
+        .flywheel {
+            position: relative;
+            width: 480px;
+            height: 480px;
+        }
+        .flywheel-center {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px; height: 140px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.3;
+            z-index: 2;
+            box-shadow: 0 4px 24px rgba(15,43,70,0.3);
+        }
+        .flywheel-node {
+            position: absolute;
+            width: 130px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-700);
+            line-height: 1.3;
+        }
+        .flywheel-node .fw-icon {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .flywheel-node:nth-child(2) { top: 0; left: 50%; transform: translateX(-50%); }
+        .flywheel-node:nth-child(3) { top: 18%; right: 0; }
+        .flywheel-node:nth-child(4) { bottom: 18%; right: 0; }
+        .flywheel-node:nth-child(5) { bottom: 0; left: 50%; transform: translateX(-50%); }
+        .flywheel-node:nth-child(6) { bottom: 18%; left: 0; }
+        .flywheel-node:nth-child(7) { top: 18%; left: 0; }
+        .flywheel-ring {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 340px; height: 340px;
+            border: 2px dashed var(--gray-200);
+            border-radius: 50%;
+        }
+        .flywheel-arrow-ring {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 340px; height: 340px;
+            border: 3px solid var(--accent);
+            border-radius: 50%;
+            border-right-color: transparent;
+            border-bottom-color: transparent;
+            animation: spin 12s linear infinite;
+            opacity: 0.3;
+        }
+        @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+        /* ── B2B vs B2C TABLE ── */
+        .vs-table {
+            width: 100%;
+            max-width: 1100px;
+            border-collapse: collapse;
+            margin: 32px 0;
+            font-size: 15px;
+        }
+        .vs-table th {
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+        .vs-table th:nth-child(1) { width: 160px; }
+        .vs-table th.old { color: var(--gray-400); border-bottom: 2px solid var(--gray-200); }
+        .vs-table th.new { color: var(--green); border-bottom: 2px solid var(--green); }
+        .vs-table td {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--gray-100);
+            vertical-align: top;
+        }
+        .vs-table td:first-child { font-weight: 600; color: var(--gray-700); }
+        .vs-table td.old-val { color: var(--gray-400); }
+        .vs-table td.new-val { color: var(--gray-700); }
+
+        /* ── CALLOUT BOX ── */
+        .callout {
+            background: linear-gradient(135deg, #EFF6FF, #F0FDF4);
+            border: 1px solid #BFDBFE;
+            border-radius: 12px;
+            padding: 28px 32px;
+            margin: 32px 0;
+            max-width: 1100px;
+        }
+        .callout-dark {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 12px;
+            padding: 28px 32px;
+            margin: 32px 0;
+            max-width: 1100px;
+        }
+        .callout p, .callout-dark p {
+            font-size: 17px;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+        .callout-dark p { color: rgba(255,255,255,0.9); }
+        .callout strong { color: var(--accent); }
+
+        /* ── FOOTER ── */
+        .footer {
+            background: var(--gray-50);
+            border-top: 1px solid var(--gray-200);
+            padding: 40px 60px;
+            text-align: center;
+            color: var(--gray-400);
+            font-size: 13px;
+        }
+
+        /* ── SECTION BREAK ── */
+        .section-break {
+            background: var(--primary);
+            color: white;
+            padding: 60px;
+            text-align: center;
+        }
+        .section-break h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .section-break p {
+            color: rgba(255,255,255,0.5);
+            font-size: 15px;
+        }
+
+        /* ── STAT ROW ── */
+        .stat-row {
+            display: flex;
+            gap: 32px;
+            margin: 36px 0;
+            max-width: 1100px;
+        }
+        .stat-box {
+            flex: 1;
+            text-align: center;
+            padding: 28px;
+            background: var(--gray-50);
+            border-radius: 12px;
+            border: 1px solid var(--gray-200);
+        }
+        .stat-box .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+        .stat-box .stat-label {
+            font-size: 13px;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── WRAPPER ── */
+        .content-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* ── HIGHLIGHT TEXT ── */
+        .highlight { color: var(--accent); font-weight: 600; }
+        .highlight-green { color: var(--green); font-weight: 600; }
+
+        /* ── SHIFT STATS ── */
+        .shift-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 36px 0;
+            max-width: 1100px;
+        }
+        .shift-stat {
+            text-align: center;
+            padding: 24px 16px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--gray-200);
+        }
+        .shift-stat .ss-number {
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+        .shift-stat .ss-number.blue { color: var(--accent); }
+        .shift-stat .ss-number.green { color: var(--green); }
+        .shift-stat .ss-number.orange { color: var(--orange); }
+        .shift-stat .ss-number.purple { color: #7C3AED; }
+        .shift-stat .ss-label {
+            font-size: 12px;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+        }
+        .shift-stat .ss-source {
+            font-size: 11px;
+            color: var(--gray-400);
+            margin-top: 4px;
+        }
+
+        /* ── PLAYER CARDS ── */
+        .player-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin: 32px 0;
+            max-width: 1100px;
+        }
+        .player-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+        .player-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+        }
+        .player-card.openai::before { background: #10A37F; }
+        .player-card.anthropic::before { background: #D97706; }
+        .player-card.lotus::before { background: #EC4899; }
+        .player-card.google::before { background: #4285F4; }
+        .player-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .player-logo {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .player-logo.openai { background: #E6F7F1; }
+        .player-logo.anthropic { background: #FEF3C7; }
+        .player-logo.lotus { background: #FCE7F3; }
+        .player-logo.google { background: #EFF6FF; }
+        .player-header h4 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin: 0;
+        }
+        .player-header .player-date {
+            font-size: 12px;
+            color: var(--gray-400);
+            font-weight: 500;
+        }
+        .player-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .player-card ul li {
+            padding: 5px 0;
+            font-size: 14px;
+            color: var(--gray-600);
+            line-height: 1.45;
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+        .player-card ul li .bullet {
+            color: var(--gray-300);
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .player-card .player-highlight {
+            margin-top: 14px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .player-card.openai .player-highlight { background: #E6F7F1; color: #065F46; }
+        .player-card.anthropic .player-highlight { background: #FEF3C7; color: #92400E; }
+        .player-card.lotus .player-highlight { background: #FCE7F3; color: #9D174D; }
+        .player-card.google .player-highlight { background: #EFF6FF; color: #1E40AF; }
+
+        /* ── MARKET TABLE ── */
+        .market-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 32px 0;
+            font-size: 14px;
+            max-width: 1100px;
+        }
+        .market-table th {
+            text-align: left;
+            padding: 12px 18px;
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-500);
+            border-bottom: 2px solid var(--gray-200);
+            background: var(--gray-50);
+        }
+        .market-table td {
+            padding: 12px 18px;
+            border-bottom: 1px solid var(--gray-100);
+            vertical-align: top;
+        }
+        .market-table td:first-child { font-weight: 600; color: var(--gray-700); }
+        .market-table td:nth-child(2) { font-weight: 700; color: var(--accent); }
+        .market-table tr:hover { background: var(--gray-50); }
+
+        /* ── PILLAR CARDS ── */
+        .pillar-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin: 32px 0;
+            max-width: 1100px;
+        }
+        .pillar-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 14px;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 5px; height: 100%;
+        }
+        .pillar-card.network::before { background: var(--accent); }
+        .pillar-card.medicine::before { background: var(--green); }
+        .pillar-card.clinical::before { background: #7C3AED; }
+        .pillar-card.data::before { background: var(--orange); }
+        .pillar-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        .pillar-card.network .pillar-num { background: #EFF6FF; color: var(--accent); }
+        .pillar-card.medicine .pillar-num { background: #F0FDF4; color: var(--green); }
+        .pillar-card.clinical .pillar-num { background: #F5F3FF; color: #7C3AED; }
+        .pillar-card.data .pillar-num { background: #FFF7ED; color: var(--orange); }
+        .pillar-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 10px;
+        }
+        .pillar-card p {
+            font-size: 14px;
+            color: var(--gray-500);
+            line-height: 1.55;
+            margin-bottom: 0;
+        }
+        .pillar-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 12px 0 0 0;
+        }
+        .pillar-card ul li {
+            padding: 6px 0;
+            font-size: 14px;
+            color: var(--gray-600);
+            line-height: 1.45;
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        .pillar-card ul li:last-child { border-bottom: none; }
+        .pillar-card ul li .p-bullet {
+            flex-shrink: 0;
+            margin-top: 2px;
+            font-size: 13px;
+        }
+        .pillar-card.network .p-bullet { color: var(--accent); }
+        .pillar-card.medicine .p-bullet { color: var(--green); }
+        .pillar-card.clinical .p-bullet { color: #7C3AED; }
+        .pillar-card.data .p-bullet { color: var(--orange); }
+        .pillar-card .pillar-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-top: 14px;
+        }
+        .pillar-card.network .pillar-tag { background: #EFF6FF; color: #1E40AF; }
+        .pillar-card.medicine .pillar-tag { background: #F0FDF4; color: #166534; }
+        .pillar-card.clinical .pillar-tag { background: #F5F3FF; color: #5B21B6; }
+        .pillar-card.data .pillar-tag { background: #FFF7ED; color: #9A3412; }
+
+        /* ── BOTTOM LINE GRID ── */
+        .bottomline-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            margin: 32px 0;
+            max-width: 1100px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+        }
+        .bl-col {
+            padding: 28px;
+        }
+        .bl-col.competitors {
+            background: var(--gray-50);
+        }
+        .bl-col.bfhl {
+            background: linear-gradient(135deg, #EFF6FF, #F0FDF4);
+        }
+        .bl-col h4 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+        }
+        .bl-col.competitors h4 { color: var(--gray-400); }
+        .bl-col.bfhl h4 { color: var(--accent); }
+        .bl-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .bl-col ul li {
+            padding: 8px 0;
+            font-size: 14px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+        .bl-col ul li:last-child { border-bottom: none; }
+        .bl-col.competitors ul li { color: var(--gray-400); }
+        .bl-col.bfhl ul li { color: var(--gray-700); }
+
+        /* ══════════════════════════════════════════
+           SLIDE 04 — THE EXPERIENCE
+           Light theme · Precision medical aesthetic
+           ══════════════════════════════════════════ */
+
+        .s4-wrap {
+            padding: 80px 60px 64px;
+            max-width: 100%;
+            page-break-before: always;
+            background: linear-gradient(180deg, #fff 0%, #F8FAFC 100%);
+            position: relative;
+        }
+
+        /* — Header — */
+        .s4-head { text-align: center; margin-bottom: 52px; }
+        .s4-head h2 {
+            font-size: 36px !important;
+            color: var(--gray-800) !important;
+            margin-bottom: 10px !important;
+        }
+        .s4-head p {
+            font-size: 17px !important;
+            color: var(--gray-500) !important;
+        }
+
+        /* — Grid — */
+        .s4-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .s4-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: s4Rise .5s cubic-bezier(.2,.8,.3,1) both;
+        }
+        .s4-col:nth-child(1){animation-delay:0s}
+        .s4-col:nth-child(2){animation-delay:.08s}
+        .s4-col:nth-child(3){animation-delay:.16s}
+        .s4-col:nth-child(4){animation-delay:.24s}
+        @keyframes s4Rise {
+            from { opacity:0; transform:translateY(20px) }
+            to   { opacity:1; transform:translateY(0) }
+        }
+
+        /* — Category tags — */
+        .s4-tag {
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 100px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .s4-tag.purple { background: #F3F0FF; color: #7C3AED; border: 1px solid #DDD6FE; }
+        .s4-tag.orange { background: #FFF7ED; color: #C2410C; border: 1px solid #FED7AA; }
+        .s4-tag.green-t { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+        .s4-tag.blue-t { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+
+        /* ───── iPhone 15 Pro Frame ───── */
+        .s4-device {
+            width: 100%;
+            position: relative;
+            border-radius: 42px;
+            padding: 3px;
+            background: linear-gradient(160deg, #A1A1A6 0%, #78788C 25%, #5A5A6E 50%, #78788C 75%, #A1A1A6 100%);
+            box-shadow:
+                0 1px 2px rgba(0,0,0,0.12),
+                0 8px 24px rgba(0,0,0,0.10),
+                0 24px 48px rgba(0,0,0,0.06);
+            overflow: visible;
+        }
+        .s4-device-inner {
+            background: #1C1C1E;
+            border-radius: 40px;
+            padding: 3px;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Dynamic Island */
+        .s4-device-inner::before {
+            content: '';
+            position: absolute;
+            top: 5px; left: 50%;
+            transform: translateX(-50%);
+            width: 56px; height: 15px;
+            background: #1C1C1E;
+            border-radius: 10px;
+            z-index: 10;
+        }
+        /* Camera lens */
+        .s4-device-inner::after {
+            content: '';
+            position: absolute;
+            top: 8px; left: 50%;
+            transform: translateX(-50%) translateX(16px);
+            width: 5px; height: 5px;
+            background: radial-gradient(circle, #2C2C2E 40%, #1C1C1E 100%);
+            border-radius: 50%;
+            z-index: 11;
+        }
+        /* Hardware buttons */
+        .s4-device > .s4-hw { position: absolute; background: linear-gradient(180deg,#A1A1A6,#78788C,#A1A1A6); }
+        .s4-device > .s4-hw-r { right: -2px; top: 88px; width: 2px; height: 32px; border-radius: 0 1.5px 1.5px 0; }
+        .s4-device > .s4-hw-l1 { left: -2px; top: 68px; width: 2px; height: 16px; border-radius: 1.5px 0 0 1.5px; }
+        .s4-device > .s4-hw-l2 { left: -2px; top: 90px; width: 2px; height: 16px; border-radius: 1.5px 0 0 1.5px; }
+
+        .s4-screen {
+            background: #fff;
+            border-radius: 37px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        /* Home indicator */
+        .s4-screen::after {
+            content: '';
+            position: absolute;
+            bottom: 5px; left: 50%;
+            transform: translateX(-50%);
+            width: 36%; height: 3px;
+            background: #D1D5DB;
+            border-radius: 3px;
+            z-index: 5;
+        }
+
+        /* ───── App Header ───── */
+        .s4-hdr {
+            background: linear-gradient(145deg, #0B2139, #0F2B46, #11304D);
+            padding: 24px 12px 9px;
+            text-align: center;
+            position: relative;
+        }
+        .s4-hdr::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 12%; right: 12%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(96,165,250,0.2), transparent);
+        }
+        .s4-hdr span { font-size: 12px; font-weight: 700; color: #fff; letter-spacing: -.2px; }
+        .s4-hdr span em { font-style: normal; color: #60A5FA; }
+
+        /* ───── Chat Area ───── */
+        .s4-chat {
+            padding: 10px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-height: 360px;
+            background: #F6F8FA;
+        }
+
+        /* ───── User Bubble ───── */
+        .s4-u {
+            align-self: flex-end;
+            background: #007AFF;
+            color: #fff;
+            padding: 7px 12px;
+            border-radius: 18px 18px 4px 18px;
+            font-size: 10.5px;
+            max-width: 86%;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        /* ───── Bot Text Bubble (short replies) ───── */
+        .s4-bt {
+            align-self: flex-start;
+            background: #E8EAED;
+            color: #1F2937;
+            padding: 7px 12px;
+            border-radius: 4px 18px 18px 18px;
+            font-size: 10.5px;
+            max-width: 90%;
+            line-height: 1.5;
+        }
+
+        /* ───── Rich Card ───── */
+        .s4-rc {
+            align-self: flex-start;
+            width: 95%;
+            border-radius: 12px;
+            border: 1px solid #E2E5E9;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+        .s4-rc-hdr {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 10px;
+            background: #F8F9FA;
+            border-bottom: 1px solid #EEF0F2;
+            font-size: 8px;
+            font-weight: 800;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: .8px;
+        }
+        .s4-rc-hdr::before {
+            content: '';
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            background: #22C55E;
+            flex-shrink: 0;
+            box-shadow: 0 0 3px rgba(34,197,94,0.5);
+        }
+        .s4-rc-body {
+            padding: 10px 10px 8px;
+            font-size: 10px;
+            line-height: 1.6;
+            color: #374151;
+        }
+
+        /* ── Scores ── */
+        .s4-scores { display: flex; gap: 5px; margin: 8px 0 6px; flex-wrap: wrap; }
+        .s4-score {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 9.5px;
+            font-weight: 800;
+        }
+        .s4-score.blue { background: #EFF6FF; color: #1E40AF; border: 1px solid #DBEAFE; }
+        .s4-score.green { background: #F0FDF4; color: #065F46; border: 1px solid #D1FAE5; }
+
+        /* ── Metric callout ── */
+        .s4-metric {
+            display: flex;
+            align-items: flex-start;
+            gap: 5px;
+            padding: 6px 8px;
+            margin: 6px 0;
+            background: #FFFBEB;
+            border-radius: 8px;
+            border-left: 3px solid #F59E0B;
+            font-size: 9px;
+            color: #92400E;
+            line-height: 1.5;
+        }
+
+        /* ── Progress bar ── */
+        .s4-progress { margin: 6px 0; display: flex; align-items: center; gap: 5px; font-size: 9px; }
+        .s4-progress-bar { flex: 1; height: 4px; background: #E5E7EB; border-radius: 4px; overflow: hidden; }
+        .s4-progress-fill { height: 100%; border-radius: 4px; }
+
+        /* ── Organ badges ── */
+        .s4-organs { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+        .s4-organ {
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 8.5px;
+            font-weight: 700;
+            background: #F3F4F6;
+            color: #4B5563;
+            border: 1px solid #E5E7EB;
+        }
+        .s4-organ strong { color: var(--accent); }
+
+        /* ── Alert badge ── */
+        .s4-alert {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 9px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .s4-alert.warn { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+        .s4-alert.info { background: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE; }
+
+        /* ── Meal rows ── */
+        .s4-meal {
+            display: flex;
+            align-items: flex-start;
+            gap: 5px;
+            padding: 4px 0;
+            font-size: 9.5px;
+            border-bottom: 1px solid #F3F4F6;
+        }
+        .s4-meal:last-of-type { border-bottom: none; }
+        .s4-meal-icon { font-size: 11px; line-height: 1.2; flex-shrink: 0; }
+        .s4-meal-text { line-height: 1.45; }
+        .s4-meal-text strong { color: #1F2937; }
+
+        /* ── Tip box ── */
+        .s4-tip {
+            margin-top: 8px;
+            padding: 6px 9px;
+            background: #F0FDF4;
+            border-radius: 8px;
+            font-size: 9px;
+            color: #065F46;
+            border: 1px solid #BBF7D0;
+            line-height: 1.55;
+        }
+
+        /* ── Test list block ── */
+        .s4-tests {
+            margin: 4px 0;
+            padding: 5px 8px;
+            background: #F9FAFB;
+            border-radius: 6px;
+            font-size: 9px;
+            line-height: 1.7;
+            color: #374151;
+        }
+        .s4-tests strong { color: #1F2937; }
+
+        /* ── Action button ── */
+        .s4-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 8px;
+            padding: 6px 13px;
+            background: var(--accent);
+            color: #fff;
+            border-radius: 100px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .2px;
+            box-shadow: 0 1px 4px rgba(37,99,235,0.2);
+        }
+
+        /* ── Crisis box ── */
+        .s4-crisis {
+            margin-top: 6px;
+            padding: 5px 8px;
+            background: #FEF2F2;
+            border-radius: 6px;
+            border-left: 3px solid #EF4444;
+            font-size: 8.5px;
+            color: #991B1B;
+            line-height: 1.55;
+        }
+
+        /* ── Typing dots ── */
+        .s4-dots {
+            align-self: flex-start;
+            display: flex;
+            gap: 4px;
+            padding: 8px 14px;
+            background: #E8EAED;
+            border-radius: 4px 18px 18px 18px;
+        }
+        .s4-dots i {
+            width: 5px; height: 5px;
+            background: #9CA3AF;
+            border-radius: 50%;
+            animation: s4typ 1.4s ease-in-out infinite;
+        }
+        .s4-dots i:nth-child(2){animation-delay:.2s}
+        .s4-dots i:nth-child(3){animation-delay:.4s}
+        @keyframes s4typ {
+            0%,60%,100% { opacity:.3; transform:translateY(0) }
+            30% { opacity:1; transform:translateY(-3px) }
+        }
+
+        /* ── Input bar ── */
+        .s4-input {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 9px 14px;
+            border-top: 1px solid #F1F5F9;
+            background: #fff;
+            border-radius: 0 0 37px 37px;
+        }
+        .s4-input-box {
+            flex: 1;
+            background: #F1F5F9;
+            border-radius: 100px;
+            padding: 6px 11px;
+            font-size: 9.5px;
+            color: #9CA3AF;
+        }
+        .s4-input-send {
+            width: 24px; height: 24px;
+            background: #007AFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 10px;
+        }
+
+        /* ── Footer callout ── */
+        .s4-footer {
+            text-align: center;
+            max-width: 700px;
+            margin: 48px auto 0;
+        }
+        .s4-footer p {
+            font-size: 16px !important;
+            color: var(--gray-500) !important;
+            line-height: 1.6 !important;
+        }
+        .s4-footer strong {
+            color: var(--gray-800) !important;
+        }
+
+        /* ══════════════════════════════════════════
+           SLIDE 05 — HOW IT WORKS
+           3-column architecture · Light theme
+           ══════════════════════════════════════════ */
+
+        .s5-wrap {
+            padding: 80px 60px 64px;
+            background: linear-gradient(180deg, #fff 0%, #F8FAFC 100%);
+            page-break-before: always;
+        }
+        .s5-head { text-align: center; margin-bottom: 48px; }
+        .s5-head h2 {
+            font-size: 36px !important;
+            color: var(--gray-800) !important;
+            margin-bottom: 10px !important;
+        }
+        .s5-head p {
+            font-size: 17px !important;
+            color: var(--gray-500) !important;
+        }
+
+        /* 3-column pipeline */
+        .s5-cols {
+            display: grid;
+            grid-template-columns: 1fr 40px 1.6fr 40px 1fr;
+            align-items: stretch;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Side columns */
+        .s5-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: s5Rise .5s cubic-bezier(.2,.8,.3,1) both;
+        }
+
+        /* Arrow connectors */
+        .s5-conn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .s5-conn::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-right: 2.5px solid var(--gray-300);
+            border-bottom: 2.5px solid var(--gray-300);
+            transform: rotate(-45deg);
+        }
+
+        @keyframes s5Rise {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Side column icon */
+        .s5-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .s5-icon.blue { background: #EFF6FF; }
+        .s5-icon.indigo { background: #EEF2FF; }
+
+        /* Side column card */
+        .s5-card {
+            background: #fff;
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 20px 16px;
+            text-align: center;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            flex: 1;
+        }
+        .s5-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+        }
+        .s5-card.c-blue::before { background: var(--accent); }
+        .s5-card.c-indigo::before { background: #4F46E5; }
+
+        .s5-card h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 10px;
+        }
+        .s5-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .s5-card ul li {
+            font-size: 12px;
+            color: var(--gray-600);
+            padding: 3px 0;
+            line-height: 1.5;
+        }
+
+        /* Center engine container */
+        .s5-engine {
+            background: var(--gray-50);
+            border: 2px solid var(--gray-200);
+            border-radius: 16px;
+            padding: 20px;
+            animation: s5Rise .5s cubic-bezier(.2,.8,.3,1) .08s both;
+        }
+        .s5-engine-tag {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 4px 14px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+        }
+
+        /* Bricks inside engine */
+        .s5-brick {
+            background: #fff;
+            border: 1px solid var(--gray-200);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        .s5-brick:last-child { margin-bottom: 0; }
+        .s5-brick::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; bottom: 0;
+            width: 3px;
+        }
+        .s5-brick.b-amber::before { background: #F59E0B; }
+        .s5-brick.b-purple::before { background: #7C3AED; }
+        .s5-brick.b-green::before { background: var(--green); }
+        .s5-brick.b-blue::before { background: var(--accent); }
+
+        .s5-brick h4 {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .s5-brick.b-amber h4 { color: #B45309; }
+        .s5-brick.b-purple h4 { color: #7C3AED; }
+        .s5-brick.b-green h4 { color: var(--green); }
+        .s5-brick.b-blue h4 { color: var(--accent); }
+
+        .s5-brick-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px 6px;
+        }
+        .s5-brick-items span {
+            font-size: 11px;
+            color: var(--gray-600);
+            line-height: 1.5;
+        }
+        .s5-brick-items .dot {
+            color: var(--gray-300);
+        }
+
+        /* Detail panels */
+        .s5-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            max-width: 1100px;
+            margin: 40px auto 0;
+        }
+        .s5-detail {
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid var(--gray-200);
+        }
+        .s5-detail.ai {
+            background: linear-gradient(145deg, #FDFCFF, #F5F3FF);
+            border-color: #E9E5F5;
+        }
+        .s5-detail.compute {
+            background: linear-gradient(145deg, #F9FEFC, #F0FDF4);
+            border-color: #D1FAE5;
+        }
+        .s5-detail h4 {
+            font-size: 14px !important;
+            font-weight: 700 !important;
+            margin-bottom: 14px !important;
+        }
+        .s5-detail.ai h4 { color: #7C3AED !important; }
+        .s5-detail.compute h4 { color: var(--green) !important; }
+
+        /* LLM routing grid */
+        .s5-llm-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .s5-llm {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 10px;
+            background: #fff;
+            border-radius: 8px;
+            border: 1px solid #EDE9F7;
+        }
+        .s5-llm-badge {
+            font-size: 8.5px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 4px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            letter-spacing: .3px;
+        }
+        .s5-llm-badge.claude { background: #F3F0FF; color: #7C3AED; }
+        .s5-llm-badge.gpt { background: #F0FDF4; color: #047857; }
+        .s5-llm-badge.gemini { background: #EFF6FF; color: #1D4ED8; }
+        .s5-llm-task {
+            font-size: 10.5px;
+            color: var(--gray-600);
+            line-height: 1.4;
+        }
+
+        /* Model cards */
+        .s5-models {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .s5-model {
+            background: #fff;
+            border-radius: 8px;
+            border: 1px solid #D1FAE5;
+            padding: 12px 10px;
+            text-align: center;
+        }
+        .s5-model-name {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--green);
+            margin-bottom: 3px;
+        }
+        .s5-model-desc {
+            font-size: 9.5px;
+            color: var(--gray-500);
+            line-height: 1.4;
+        }
+
+        /* Bottom callout */
+        .s5-callout {
+            text-align: center;
+            margin: 36px auto 0;
+            max-width: 800px;
+            padding: 20px 32px;
+            background: linear-gradient(135deg, var(--primary), #1E3A5F);
+            border-radius: 12px;
+        }
+        .s5-callout p {
+            font-size: 15px !important;
+            color: rgba(255,255,255,0.9) !important;
+            line-height: 1.6 !important;
+            margin: 0 !important;
+        }
+        .s5-callout strong {
+            color: #60A5FA !important;
+        }
+
+        /* ══════════════════════════════════════════
+           SLIDE 06 — PROJECT TIMELINE
+           Roadmap · Light theme
+           ══════════════════════════════════════════ */
+
+        .s6-wrap {
+            padding: 80px 60px 64px;
+            background: linear-gradient(180deg, #fff 0%, #F8FAFC 100%);
+            page-break-before: always;
+        }
+        .s6-head { text-align: center; margin-bottom: 52px; }
+        .s6-head h2 {
+            font-size: 36px !important;
+            color: var(--gray-800) !important;
+            margin-bottom: 10px !important;
+        }
+        .s6-head p {
+            font-size: 17px !important;
+            color: var(--gray-500) !important;
+        }
+
+        /* Timeline track */
+        .s6-track {
+            position: relative;
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 6px;
+        }
+        .s6-track::before {
+            content: '';
+            position: absolute;
+            top: 19px;
+            left: 8%;
+            right: 8%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--green) 0%, var(--green) 25%, var(--accent) 32%, var(--gray-300) 45%, var(--gray-200) 100%);
+            border-radius: 2px;
+        }
+
+        /* Phase node */
+        .s6-phase {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            padding: 0 6px;
+            animation: s6Rise .5s cubic-bezier(.2,.8,.3,1) both;
+        }
+        @keyframes s6Rise {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dot */
+        .s6-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 800;
+            border: 3px solid #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 12px;
+            flex-shrink: 0;
+        }
+        .s6-dot.done { background: var(--green); color: #fff; }
+        .s6-dot.current { background: var(--accent); color: #fff; box-shadow: 0 0 0 4px rgba(37,99,235,0.15), 0 2px 8px rgba(0,0,0,0.08); }
+        .s6-dot.planned { background: var(--gray-100); color: var(--gray-400); border-color: var(--gray-200); }
+
+        /* Date label */
+        .s6-date {
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 6px;
+        }
+
+        /* Status badge */
+        .s6-status {
+            display: inline-block;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+        .s6-status.done { background: #ECFDF5; color: #047857; }
+        .s6-status.current { background: #EFF6FF; color: #1D4ED8; }
+        .s6-status.next { background: #FFF7ED; color: #C2410C; }
+        .s6-status.planned { background: var(--gray-100); color: var(--gray-500); }
+
+        /* Phase card */
+        .s6-card {
+            background: #fff;
+            border: 1px solid var(--gray-200);
+            border-radius: 10px;
+            padding: 14px 12px;
+            text-align: left;
+            width: 100%;
+        }
+        .s6-card.active { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(37,99,235,0.08); }
+        .s6-card.future { border-style: dashed; }
+
+        .s6-card h4 {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 6px;
+        }
+        .s6-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .s6-card ul li {
+            font-size: 10.5px;
+            color: var(--gray-600);
+            padding: 2px 0;
+            line-height: 1.4;
+            display: flex;
+            align-items: flex-start;
+            gap: 4px;
+        }
+        .s6-card ul li::before {
+            content: '\2022';
+            color: var(--gray-300);
+            flex-shrink: 0;
+            line-height: 1.4;
+        }
+
+        /* ══════════════════════════════════════════
+           SLIDE 08 — USER JOURNEY
+           End-to-end flow · 5 screens
+           ══════════════════════════════════════════ */
+
+        .s8-wrap {
+            padding: 80px 60px 64px;
+            background: linear-gradient(180deg, #fff 0%, #F8FAFC 100%);
+            page-break-before: always;
+        }
+        .s8-head { text-align: center; margin-bottom: 48px; }
+        .s8-head h2 {
+            font-size: 36px !important;
+            color: var(--gray-800) !important;
+            margin-bottom: 10px !important;
+        }
+        .s8-head p {
+            font-size: 17px !important;
+            color: var(--gray-500) !important;
+        }
+
+        /* Journey flow grid */
+        .s8-flow {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+            max-width: 1160px;
+            margin: 0 auto;
+            position: relative;
+            align-items: stretch;
+        }
+        .s8-flow::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 10%; right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent) 70%, var(--green) 100%);
+            border-radius: 2px;
+        }
+
+        .s8-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: s8Rise .5s cubic-bezier(.2,.8,.3,1) both;
+        }
+        @keyframes s8Rise {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Step dot */
+        .s8-dot {
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; font-weight: 800;
+            border: 3px solid #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            margin-bottom: 6px;
+            position: relative; z-index: 1;
+            flex-shrink: 0;
+        }
+        .s8-dot.green { background: var(--green); }
+
+        /* Step label */
+        .s8-lbl {
+            font-size: 9px; font-weight: 700;
+            color: var(--gray-600);
+            text-align: center;
+            margin-bottom: 10px;
+            letter-spacing: .2px;
+        }
+
+        /* Screen panel */
+        .s8-screen {
+            width: 100%; flex: 1;
+            border-radius: 16px;
+            border: 1px solid var(--gray-200);
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            display: flex; flex-direction: column;
+        }
+        .s8-shdr {
+            background: linear-gradient(145deg, #0B2139, #0F2B46);
+            padding: 7px 10px;
+            display: flex; align-items: center; gap: 5px;
+        }
+        .s8-shdr::before {
+            content: ''; width: 4px; height: 4px;
+            border-radius: 50%; background: #22C55E;
+            box-shadow: 0 0 3px rgba(34,197,94,0.5);
+        }
+        .s8-shdr span { font-size: 8px; font-weight: 700; color: #fff; }
+        .s8-shdr span em { font-style: normal; color: #60A5FA; }
+
+        /* Chat area */
+        .s8-chat {
+            padding: 7px 5px;
+            display: flex; flex-direction: column;
+            gap: 5px;
+            background: #F6F8FA;
+            flex: 1;
+        }
+
+        /* User bubble */
+        .s8-u {
+            align-self: flex-end;
+            background: #007AFF; color: #fff;
+            padding: 4px 8px;
+            border-radius: 12px 12px 3px 12px;
+            font-size: 8px; max-width: 90%;
+            line-height: 1.45; font-weight: 500;
+        }
+        /* Bot text */
+        .s8-bt {
+            align-self: flex-start;
+            background: #E8EAED; color: #1F2937;
+            padding: 4px 8px;
+            border-radius: 3px 12px 12px 12px;
+            font-size: 8px; max-width: 94%;
+            line-height: 1.45;
+        }
+
+        /* Rich card */
+        .s8-rc {
+            align-self: flex-start; width: 96%;
+            border-radius: 9px;
+            border: 1px solid #E2E5E9;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+        .s8-rc-hdr {
+            display: flex; align-items: center; gap: 3px;
+            padding: 4px 7px;
+            background: #F8F9FA;
+            border-bottom: 1px solid #EEF0F2;
+            font-size: 6.5px; font-weight: 800;
+            color: var(--accent);
+            text-transform: uppercase; letter-spacing: .5px;
+        }
+        .s8-rc-hdr::before {
+            content: ''; width: 4px; height: 4px;
+            border-radius: 50%; background: #22C55E;
+            flex-shrink: 0;
+        }
+        .s8-rc-body {
+            padding: 7px;
+            font-size: 7.5px; line-height: 1.5;
+            color: #374151;
+        }
+
+        /* Scores */
+        .s8-scores { display: flex; gap: 3px; margin: 3px 0; flex-wrap: wrap; }
+        .s8-score {
+            padding: 1px 5px; border-radius: 4px;
+            font-size: 7px; font-weight: 800;
+        }
+        .s8-score.blue { background: #EFF6FF; color: #1E40AF; border: 1px solid #DBEAFE; }
+        .s8-score.green { background: #F0FDF4; color: #065F46; border: 1px solid #D1FAE5; }
+        .s8-score.amber { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+
+        /* Lab rows */
+        .s8-lab {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 2px 0; font-size: 7.5px;
+            border-bottom: 1px solid #F3F4F6;
+        }
+        .s8-lab:last-of-type { border: none; }
+        .s8-lab-v { font-weight: 700; }
+        .s8-lab-v.red { color: #DC2626; }
+        .s8-lab-v.amber { color: #D97706; }
+        .s8-lab-v.ok { color: var(--green); }
+
+        /* Alert badge */
+        .s8-alert {
+            display: inline-flex; align-items: center; gap: 2px;
+            padding: 2px 6px; border-radius: 4px;
+            font-size: 7px; font-weight: 700;
+            margin-bottom: 3px;
+        }
+        .s8-alert.warn { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+        .s8-alert.success { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+
+        /* Action button */
+        .s8-btn {
+            display: inline-flex; align-items: center; gap: 3px;
+            margin-top: 5px; padding: 4px 9px;
+            background: var(--accent); color: #fff;
+            border-radius: 100px;
+            font-size: 7px; font-weight: 700;
+        }
+        .s8-btn.green { background: var(--green); }
+
+        /* Option buttons (AskUserQuestion) */
+        .s8-opts {
+            display: flex; flex-wrap: wrap; gap: 3px;
+            align-self: flex-start; max-width: 96%;
+        }
+        .s8-opt {
+            padding: 3px 7px;
+            border: 1.5px solid #D1D5DB;
+            border-radius: 100px;
+            font-size: 6.5px; font-weight: 600;
+            color: #374151;
+            background: #fff;
+            white-space: nowrap;
+            transition: all .15s;
+        }
+        .s8-opt.sel {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .s8-opt.sel-green {
+            background: var(--green);
+            color: #fff;
+            border-color: var(--green);
+        }
+
+        /* Typing indicator */
+        .s8-typing {
+            align-self: flex-start;
+            display: flex; gap: 3px;
+            padding: 5px 10px;
+            background: #E8EAED;
+            border-radius: 3px 12px 12px 12px;
+        }
+        .s8-typing span {
+            width: 4px; height: 4px;
+            border-radius: 50%;
+            background: #9CA3AF;
+            animation: s8bounce .8s ease-in-out infinite;
+        }
+        .s8-typing span:nth-child(2) { animation-delay: .15s; }
+        .s8-typing span:nth-child(3) { animation-delay: .3s; }
+        @keyframes s8bounce {
+            0%,100% { opacity:.3; transform: translateY(0); }
+            50% { opacity:1; transform: translateY(-2px); }
+        }
+
+        /* Video call card */
+        .s8-video {
+            align-self: flex-start; width: 96%;
+            border-radius: 9px;
+            background: #1C1C1E;
+            overflow: hidden;
+            padding: 12px 8px;
+            text-align: center;
+        }
+        .s8-vid-avatar {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px;
+            margin: 0 auto 5px;
+        }
+        .s8-vid-name { font-size: 8px; font-weight: 600; color: #fff; margin-bottom: 1px; }
+        .s8-vid-spec { font-size: 6.5px; color: rgba(255,255,255,0.5); margin-bottom: 5px; }
+        .s8-vid-live {
+            display: inline-flex; align-items: center; gap: 3px;
+            font-size: 7px; color: #22C55E; font-weight: 600;
+        }
+        .s8-vid-live::before {
+            content: ''; width: 5px; height: 5px;
+            border-radius: 50%; background: #22C55E;
+            animation: s8pulse 1.5s ease-in-out infinite;
+        }
+        @keyframes s8pulse {
+            0%,100% { opacity:1; } 50% { opacity:.3; }
+        }
+
+        /* Medication rows */
+        .s8-med {
+            display: flex; justify-content: space-between;
+            padding: 2px 0; font-size: 7.5px;
+            border-bottom: 1px solid #F3F4F6;
+        }
+        .s8-med:last-of-type { border: none; }
+        .s8-med-n { font-weight: 600; color: #1F2937; }
+        .s8-med-d { color: var(--gray-500); }
+
+        /* Order total */
+        .s8-total {
+            display: flex; justify-content: space-between;
+            padding: 4px 0 0; margin-top: 4px;
+            border-top: 1px solid #E5E7EB;
+            font-size: 7.5px; font-weight: 700; color: #1F2937;
+        }
+
+        /* Tip/info box */
+        .s8-info {
+            padding: 4px 6px; margin-top: 4px;
+            background: #F0FDF4; border-radius: 6px;
+            font-size: 7px; color: #065F46;
+            border: 1px solid #BBF7D0; line-height: 1.5;
+        }
+
+        /* Footer */
+        .s8-footer {
+            text-align: center;
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+        .s8-footer p {
+            font-size: 16px !important;
+            color: var(--gray-500) !important;
+            line-height: 1.6 !important;
+        }
+        .s8-footer strong {
+            color: var(--gray-800) !important;
+        }
+
+        /* ══════════════════════════════════════════
+           SLIDE 09 — PROGRESSIVE PROFILING
+           Split chat + profile · 5 screens
+           ══════════════════════════════════════════ */
+
+        .s9-wrap {
+            padding: 80px 60px 64px;
+            background: linear-gradient(180deg, #fff 0%, #F8FAFC 100%);
+            page-break-before: always;
+        }
+        .s9-head { text-align: center; margin-bottom: 48px; }
+        .s9-head h2 {
+            font-size: 36px !important;
+            color: var(--gray-800) !important;
+            margin-bottom: 10px !important;
+        }
+        .s9-head p {
+            font-size: 17px !important;
+            color: var(--gray-500) !important;
+        }
+
+        .s9-flow {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+            max-width: 1160px;
+            margin: 0 auto;
+            position: relative;
+            align-items: stretch;
+        }
+        .s9-flow::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 10%; right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent) 0%, #7C3AED 50%, var(--green) 100%);
+            border-radius: 2px;
+        }
+
+        .s9-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: s9Rise .5s cubic-bezier(.2,.8,.3,1) both;
+        }
+        @keyframes s9Rise {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .s9-dot {
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            background: #7C3AED;
+            color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; font-weight: 800;
+            border: 3px solid #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            margin-bottom: 6px;
+            position: relative; z-index: 1;
+            flex-shrink: 0;
+        }
+        .s9-dot.green { background: var(--green); }
+
+        .s9-lbl {
+            font-size: 9px; font-weight: 700;
+            color: var(--gray-600);
+            text-align: center;
+            margin-bottom: 10px;
+            letter-spacing: .2px;
+        }
+
+        .s9-screen {
+            width: 100%; flex: 1;
+            border-radius: 16px;
+            border: 1px solid var(--gray-200);
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            display: flex; flex-direction: column;
+        }
+        .s9-shdr {
+            background: linear-gradient(145deg, #0B2139, #0F2B46);
+            padding: 7px 10px;
+            display: flex; align-items: center; gap: 5px;
+        }
+        .s9-shdr::before {
+            content: ''; width: 4px; height: 4px;
+            border-radius: 50%; background: #22C55E;
+            box-shadow: 0 0 3px rgba(34,197,94,0.5);
+        }
+        .s9-shdr span { font-size: 8px; font-weight: 700; color: #fff; }
+        .s9-shdr span em { font-style: normal; color: #60A5FA; }
+
+        .s9-chat {
+            padding: 7px 5px;
+            display: flex; flex-direction: column;
+            gap: 5px;
+            background: #F6F8FA;
+            flex: 1;
+        }
+        .s9-u {
+            align-self: flex-end;
+            background: #007AFF; color: #fff;
+            padding: 4px 8px;
+            border-radius: 12px 12px 3px 12px;
+            font-size: 8px; max-width: 90%;
+            line-height: 1.45; font-weight: 500;
+        }
+        .s9-bt {
+            align-self: flex-start;
+            background: #E8EAED; color: #1F2937;
+            padding: 4px 8px;
+            border-radius: 3px 12px 12px 12px;
+            font-size: 8px; max-width: 94%;
+            line-height: 1.45;
+        }
+
+        .s9-opts {
+            display: flex; flex-wrap: wrap; gap: 3px;
+            align-self: flex-start; max-width: 96%;
+        }
+        .s9-opt {
+            padding: 3px 7px;
+            border: 1.5px solid #D1D5DB;
+            border-radius: 100px;
+            font-size: 6.5px; font-weight: 600;
+            color: #374151;
+            background: #fff;
+            white-space: nowrap;
+        }
+        .s9-opt.sel {
+            background: #7C3AED;
+            color: #fff;
+            border-color: #7C3AED;
+        }
+
+        .s9-rc {
+            align-self: flex-start; width: 96%;
+            border-radius: 9px;
+            border: 1px solid #E2E5E9;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+        .s9-rc-hdr {
+            display: flex; align-items: center; gap: 3px;
+            padding: 4px 7px;
+            background: #F8F9FA;
+            border-bottom: 1px solid #EEF0F2;
+            font-size: 6.5px; font-weight: 800;
+            color: var(--accent);
+            text-transform: uppercase; letter-spacing: .5px;
+        }
+        .s9-rc-hdr::before {
+            content: ''; width: 4px; height: 4px;
+            border-radius: 50%; background: #22C55E;
+            flex-shrink: 0;
+        }
+        .s9-rc-hdr.purple {
+            background: #F5F3FF;
+            border-bottom-color: #DDD6FE;
+            color: #7C3AED;
+        }
+        .s9-rc-hdr.purple::before { background: #7C3AED; }
+        .s9-rc-body {
+            padding: 7px;
+            font-size: 7.5px; line-height: 1.5;
+            color: #374151;
+        }
+        .s9-alert {
+            display: inline-flex; align-items: center; gap: 2px;
+            padding: 2px 6px; border-radius: 4px;
+            font-size: 7px; font-weight: 700;
+            margin-bottom: 3px;
+        }
+        .s9-alert.warn { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+
+        /* Profile card (bottom of each screen) */
+        .s9-pf {
+            padding: 6px 7px;
+            background: linear-gradient(180deg, #F5F3FF 0%, #EDE9FE 100%);
+            border-top: 1.5px solid #C4B5FD;
+        }
+        .s9-pf.complete {
+            background: linear-gradient(180deg, #ECFDF5 0%, #D1FAE5 100%);
+            border-top-color: #6EE7B7;
+        }
+        .s9-pf-bar-wrap {
+            display: flex; align-items: center; gap: 4px;
+            margin-bottom: 4px;
+        }
+        .s9-pf-bar-label {
+            font-size: 6px; font-weight: 800;
+            color: #7C3AED;
+            text-transform: uppercase; letter-spacing: .5px;
+            white-space: nowrap;
+        }
+        .s9-pf.complete .s9-pf-bar-label { color: #059669; }
+        .s9-pf-bar {
+            flex: 1; height: 4px;
+            background: #E2E0F0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .s9-pf.complete .s9-pf-bar { background: #A7F3D0; }
+        .s9-pf-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #7C3AED, #A78BFA);
+            border-radius: 2px;
+        }
+        .s9-pf.complete .s9-pf-bar-fill {
+            background: linear-gradient(90deg, #059669, #34D399);
+        }
+        .s9-pf-count {
+            font-size: 6px; font-weight: 700;
+            color: #7C3AED;
+            white-space: nowrap;
+        }
+        .s9-pf.complete .s9-pf-count { color: #059669; }
+        .s9-pf-items {
+            display: flex; flex-direction: column; gap: 2px;
+        }
+        .s9-pf-item {
+            display: flex; align-items: center; gap: 3px;
+            font-size: 6.5px; line-height: 1.3;
+            padding: 1px 3px;
+            background: rgba(124, 58, 237, 0.06);
+            border-radius: 2px;
+            border-left: 2px solid #A78BFA;
+            color: #374151;
+        }
+        .s9-pf-item::before {
+            content: '\2713'; color: #7C3AED; font-weight: 700; font-size: 6px;
+        }
+
+        /* Full profile card in screen 5 */
+        .s9-pf-tags {
+            display: flex; flex-wrap: wrap; gap: 2px;
+            margin-bottom: 4px;
+        }
+        .s9-pf-tag {
+            display: inline-flex;
+            padding: 1px 5px;
+            background: #EDE9FE;
+            border-radius: 3px;
+            font-size: 6px; font-weight: 700;
+            color: #5B21B6;
+        }
+        .s9-pf-details {
+            font-size: 6.5px; line-height: 1.5;
+            color: #374151;
+        }
+        .s9-pf-details div {
+            padding: 1px 0;
+        }
+
+        /* Time skip divider */
+        .s9-timeskip {
+            text-align: center;
+            font-size: 5.5px; font-weight: 700;
+            color: #9CA3AF;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 0;
+            display: flex; align-items: center; gap: 4px;
+        }
+        .s9-timeskip::before, .s9-timeskip::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #D1D5DB;
+        }
+
+        .s9-footer {
+            text-align: center;
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+        .s9-footer p {
+            font-size: 16px !important;
+            color: var(--gray-500) !important;
+            line-height: 1.6 !important;
+        }
+        .s9-footer strong {
+            color: var(--gray-800) !important;
+        }
+
+        /* ── PRODUCT DEFINITION SLIDE ── */
+        .product-def {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 60px;
+            background: linear-gradient(180deg, #fff 0%, var(--gray-50) 100%);
+            page-break-before: always;
+        }
+        .product-def .slide-number {
+            margin-bottom: 24px;
+        }
+        .product-def h2 {
+            font-size: 42px;
+            max-width: 800px;
+            margin-bottom: 40px;
+            line-height: 1.25;
+        }
+        .product-def .def-statement {
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--gray-700);
+            max-width: 780px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .product-def .def-statement strong {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        .product-def .def-tagline {
+            font-size: 18px;
+            color: var(--gray-400);
+            max-width: 600px;
+            line-height: 1.6;
+            margin-top: 16px;
+            font-style: italic;
+        }
+
+        /* ── APPROACH COMPARISON ── */
+        .approach-comparison {
+            display: grid;
+            grid-template-columns: 1fr 60px 1fr;
+            gap: 0;
+            margin: 36px 0;
+            max-width: 1100px;
+            align-items: stretch;
+        }
+        .approach-box {
+            border-radius: 12px;
+            padding: 32px;
+        }
+        .approach-box.old-way {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+        }
+        .approach-box.new-way {
+            background: linear-gradient(135deg, #EFF6FF, #F0FDF4);
+            border: 1px solid #BFDBFE;
+        }
+        .approach-box h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+        }
+        .approach-box.old-way h4 { color: var(--gray-400); }
+        .approach-box.new-way h4 { color: var(--accent); }
+        .approach-vs {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--gray-300);
+        }
+        .approach-box ul {
+            list-style: none;
+            padding: 0;
+        }
+        .approach-box ul li {
+            padding: 8px 0;
+            font-size: 14px;
+            color: var(--gray-600);
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+        .approach-box ul li:last-child { border: none; }
+        .li-icon { flex-shrink: 0; margin-top: 1px; }
+        .approach-box.old-way .li-icon { color: var(--red); }
+        .approach-box.new-way .li-icon { color: var(--green); }
+
+        /* LOTUS SECTION */
+        .lotus-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+        .lotus-badge {
+            background: #FEF3C7;
+            color: #92400E;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 6px;
+        }
+        .lotus-stats {
+            display: flex;
+            gap: 24px;
+            margin: 24px 0;
+        }
+        .lotus-stat {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 18px 24px;
+            text-align: center;
+        }
+        .lotus-stat .ls-num {
+            font-size: 24px;
+            font-weight: 800;
+            color: #FCD34D;
+        }
+        .lotus-stat .ls-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .bottom-line-box {
+            background: linear-gradient(135deg, var(--primary), #1E3A5F);
+            color: white;
+            border-radius: 16px;
+            padding: 48px;
+            margin: 48px 0;
+            max-width: 1100px;
+            text-align: center;
+        }
+        .bottom-line-box h3 {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 16px;
+            margin-top: 0;
+        }
+        .bottom-line-box p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.7);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ══════════════════════════════════════════
+           DARK PRESENTATION THEME (Slides 0–5)
+           ══════════════════════════════════════════ */
+
+        .dk {
+            background: linear-gradient(180deg, #0B1929 0%, #101E30 50%, #0B1929 100%);
+            color: #fff;
+            padding: 80px 60px 60px;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            page-break-before: always;
+        }
+        .dk-bar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: absolute;
+            top: 24px;
+            left: 60px;
+        }
+        .dk-bar-badge {
+            background: rgba(5,150,105,0.12);
+            border: 1px solid rgba(5,150,105,0.25);
+            padding: 6px 16px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #34D399;
+        }
+        .dk-bar-conf {
+            font-size: 11px;
+            color: rgba(255,255,255,0.3);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .dk-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            margin-bottom: 16px;
+        }
+        .dk h2 { color: #fff; }
+
+        /* ── Hero ── */
+        .dk-hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0B1929 0%, #0F2035 40%, #0B1929 100%);
+        }
+        .dk-hero::before {
+            content: '';
+            position: absolute;
+            width: 800px; height: 800px;
+            top: 50%; left: 50%;
+            transform: translate(-50%,-50%);
+            background: radial-gradient(circle, rgba(37,99,235,0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .dk-hero h1 {
+            font-size: 96px;
+            font-weight: 800;
+            font-style: italic;
+            line-height: 1;
+            margin-bottom: 24px;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+        }
+        .dk-hero h1 span { color: #3B82F6; }
+        .dk-hero-pre {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            margin-bottom: 24px;
+            position: relative; z-index: 1;
+        }
+        .dk-hero-desc {
+            font-size: 18px;
+            color: rgba(255,255,255,0.7);
+            max-width: 520px;
+            line-height: 1.6;
+            margin-bottom: 56px;
+            position: relative; z-index: 1;
+        }
+        .dk-hero-desc strong { color: #fff; font-weight: 700; }
+        .dk-hero-stats {
+            display: flex;
+            gap: 20px;
+            position: relative; z-index: 1;
+        }
+        .dk-hero-stat {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 12px;
+            padding: 18px 32px;
+            text-align: left;
+            min-width: 180px;
+        }
+        .dk-hero-stat-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            margin-bottom: 4px;
+        }
+        .dk-hero-stat-value {
+            font-size: 22px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        /* ── Slide 1: Behavioural Shift (light) ── */
+        .lt-shift {
+            background: #EEF2F7;
+            color: var(--gray-800);
+            padding: 72px 64px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            page-break-before: always;
+        }
+        .lt-shift-h2 {
+            font-size: 44px;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 16px;
+        }
+        .lt-shift-sub {
+            font-size: 18px;
+            color: var(--gray-600);
+            line-height: 1.7;
+            max-width: 800px;
+            margin-bottom: 48px;
+        }
+        .lt-stat-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1100px;
+            margin-bottom: 48px;
+        }
+        .lt-stat-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 40px 32px;
+            text-align: center;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        }
+        .lt-stat-num {
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        .lt-stat-num.blue  { color: #2563EB; }
+        .lt-stat-num.green { color: #16713A; }
+        .lt-stat-num.orange { color: #C2740C; }
+        .lt-stat-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gray-600);
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+        .lt-stat-src {
+            font-size: 13px;
+            color: var(--gray-400);
+        }
+        .lt-callout {
+            background: linear-gradient(135deg, #F0F7EE 0%, #FDFDE8 100%);
+            border-left: 4px solid #3B82F6;
+            border-radius: 12px;
+            padding: 36px 40px;
+            max-width: 1100px;
+            line-height: 1.8;
+            font-size: 17px;
+            color: var(--gray-800);
+        }
+        .lt-callout strong.blue {
+            color: #2563EB;
+            font-weight: 700;
+        }
+        .lt-callout strong.gold {
+            color: #B8860B;
+            font-weight: 700;
+        }
+        .dk-callout strong { color: #3B82F6; }
+
+        /* ── Slide 4: Why BFHL (light) ── */
+        .lt-why {
+            background: #EEF2F7;
+            color: var(--gray-800);
+            padding: 72px 64px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            page-break-before: always;
+        }
+        .lt-why-h2 {
+            font-size: 44px;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 12px;
+        }
+        .lt-why-sub {
+            font-size: 18px;
+            color: var(--gray-500);
+            margin-bottom: 48px;
+        }
+        .lt-why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1100px;
+            margin-bottom: 48px;
+        }
+        .lt-why-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 36px 32px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            border-top: 4px solid transparent;
+        }
+        .lt-why-card.border-blue   { border-top-color: #2563EB; }
+        .lt-why-card.border-purple { border-top-color: #7C3AED; }
+        .lt-why-card.border-orange { border-top-color: #D97706; }
+        .lt-why-card h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+        .lt-why-card > .lt-why-card-sub {
+            font-size: 14px;
+            color: var(--gray-400);
+            margin-bottom: 24px;
+        }
+        .lt-why-item {
+            background: var(--gray-50);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+        }
+        .lt-why-item:last-child { margin-bottom: 0; }
+        .lt-why-item h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 2px;
+        }
+        .lt-why-item p {
+            font-size: 13px;
+            color: var(--gray-400);
+            margin: 0;
+        }
+        .lt-why-center-box {
+            background: var(--gray-50);
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .lt-why-center-box:last-child { margin-bottom: 0; }
+        .lt-why-center-num {
+            font-size: 28px;
+            font-weight: 900;
+            color: #7C3AED;
+            margin-bottom: 4px;
+        }
+        .lt-why-center-label {
+            font-size: 13px;
+            color: var(--gray-400);
+        }
+        .lt-why-footer {
+            background: linear-gradient(135deg, #F0F7EE 0%, #FDFDE8 100%);
+            border-left: 4px solid #3B82F6;
+            border-radius: 12px;
+            padding: 28px 36px;
+            max-width: 1100px;
+            text-align: center;
+        }
+        .lt-why-footer p {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2563EB;
+            margin: 0;
+        }
+
+        /* ── Slide 2: Competitors ── */
+        .dk-comp-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1100px;
+            margin-top: 40px;
+        }
+        .dk-comp {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 16px;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+        .dk-comp::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+        }
+        .dk-comp.c-green::before { background: linear-gradient(90deg, #10A37F, #34D399); }
+        .dk-comp.c-amber::before { background: linear-gradient(90deg, #D97706, #FBBF24); }
+        .dk-comp.c-pink::before { background: linear-gradient(90deg, #EC4899, #F472B6); }
+        .dk-comp h4 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+        .dk-comp-date {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.3);
+            margin-bottom: 16px;
+        }
+        .dk-comp > p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .dk-usp {
+            padding: 14px 16px;
+            border-radius: 10px;
+        }
+        .dk-usp-label {
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .dk-usp-text {
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        .dk-comp.c-green .dk-usp { background: rgba(16,163,127,0.1); }
+        .dk-comp.c-green .dk-usp-label { color: #10A37F; }
+        .dk-comp.c-green .dk-usp-text { color: #34D399; }
+        .dk-comp.c-amber .dk-usp { background: rgba(217,119,6,0.1); }
+        .dk-comp.c-amber .dk-usp-label { color: #D97706; }
+        .dk-comp.c-amber .dk-usp-text { color: #FCD34D; }
+        .dk-comp.c-pink .dk-usp { background: rgba(236,72,153,0.1); }
+        .dk-comp.c-pink .dk-usp-label { color: #EC4899; }
+        .dk-comp.c-pink .dk-usp-text { color: #F9A8D4; }
+
+        /* ── Slide 3: Neural Hub ── */
+        .dk-hub { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .dk-orb-wrap {
+            position: relative;
+            width: 240px; height: 240px;
+            margin: 0 auto 40px;
+        }
+        .dk-orb {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 40%, rgba(96,165,250,0.25) 0%, rgba(124,58,237,0.15) 40%, rgba(15,43,70,0.4) 70%, transparent 100%);
+            display: flex; align-items: center; justify-content: center;
+            position: relative; z-index: 2;
+            box-shadow: 0 0 100px rgba(96,165,250,0.12), 0 0 50px rgba(124,58,237,0.08);
+        }
+        .dk-orb::before {
+            content: '';
+            position: absolute; inset: -30px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(96,165,250,0.06) 0%, transparent 70%);
+            animation: dk-pulse 4s ease-in-out infinite;
+        }
+        @keyframes dk-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.08); opacity: 1; }
+        }
+        .dk-orb-title {
+            font-size: 28px; font-weight: 800;
+            color: #fff; text-align: center;
+            z-index: 3; position: relative;
+        }
+        .dk-orb-title span { color: #60A5FA; }
+        .dk-hub-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1100px;
+            margin: 48px auto 0;
+            position: relative; z-index: 2;
+        }
+        .dk-hub-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 28px 20px;
+        }
+        .dk-hub-card-icon {
+            width: 44px; height: 44px;
+            border-radius: 10px;
+            background: rgba(96,165,250,0.1);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+            margin-bottom: 14px;
+        }
+        .dk-hub-card h4 {
+            font-size: 16px; font-weight: 700;
+            color: #fff; margin-bottom: 8px;
+        }
+        .dk-hub-card p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.45);
+            line-height: 1.5;
+        }
+
+        /* ── Slide 4: Why BFHL ── */
+        .dk-why-3col {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr 1fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 40px 0;
+        }
+        .dk-why-col h3 {
+            font-size: 11px; font-weight: 800;
+            letter-spacing: 2px; text-transform: uppercase;
+            margin-bottom: 28px; margin-top: 0;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(255,255,255,0.08);
+        }
+        .dk-why-col h3.c-blue { color: #3B82F6; }
+        .dk-why-col h3.c-purple { color: #A78BFA; }
+        .dk-why-col h3.c-orange { color: #F59E0B; }
+        .dk-why-item { margin-bottom: 22px; }
+        .dk-why-item h4 {
+            font-size: 18px; font-weight: 700;
+            color: #fff; margin-bottom: 2px;
+        }
+        .dk-why-item p {
+            font-size: 11px;
+            color: rgba(255,255,255,0.35);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .dk-why-center-box {
+            text-align: center;
+            padding: 24px 20px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 14px;
+            margin-bottom: 16px;
+        }
+        .dk-why-center-box .wc-num {
+            font-size: 48px; font-weight: 900;
+            color: #fff; line-height: 1.1;
+        }
+        .dk-why-center-box .wc-label {
+            font-size: 10px; font-weight: 700;
+            letter-spacing: 1.5px; text-transform: uppercase;
+            color: #A78BFA; margin-top: 4px;
+        }
+        .dk-why-center-box .wc-desc {
+            font-size: 12px;
+            color: rgba(255,255,255,0.45);
+            margin-top: 8px; line-height: 1.4;
+        }
+        .dk-why-bottom-row {
+            display: flex; gap: 12px; margin-top: 16px;
+        }
+        .dk-why-bottom-item {
+            flex: 1; text-align: center;
+            padding: 12px 8px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 10px;
+        }
+        .dk-why-bottom-item .wbi-num {
+            font-size: 16px; font-weight: 800; color: #fff;
+        }
+        .dk-why-bottom-item .wbi-label {
+            font-size: 9px; color: rgba(255,255,255,0.35);
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .dk-records-badge {
+            display: inline-flex;
+            align-items: center; gap: 8px;
+            padding: 10px 20px;
+            background: rgba(59,130,246,0.1);
+            border: 1px solid rgba(59,130,246,0.2);
+            border-radius: 100px;
+            font-size: 13px; font-weight: 700;
+            color: #60A5FA;
+            margin-top: 32px;
+        }
+
+        /* ── Slide 5: See It In Action ── */
+        .dk-demo-title {
+            font-size: 56px; font-weight: 900;
+            font-style: italic; line-height: 1.1;
+            margin-bottom: 8px; color: #fff;
+            text-transform: uppercase;
+        }
+        .dk-demo-sub {
+            font-size: 17px;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.6; margin-bottom: 40px;
+        }
+        .dk-demo-sub em {
+            color: #60A5FA; font-style: normal;
+            text-decoration: underline;
+            text-decoration-color: rgba(96,165,250,0.3);
+        }
+        .dk-demo-tags {
+            display: flex; gap: 8px; margin-bottom: 24px;
+        }
+        .dk-demo-tag {
+            padding: 5px 14px; border-radius: 100px;
+            font-size: 9px; font-weight: 700;
+            letter-spacing: 0.8px; text-transform: uppercase;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.4);
+        }
+        .dk-demo-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px; max-width: 1200px;
+        }
+        .dk-phone {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex; flex-direction: column;
+        }
+        .dk-phone-hdr {
+            background: linear-gradient(145deg, #0B2139, #0F2B46);
+            padding: 10px 10px 6px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .dk-phone-hdr-time { font-size: 7px; color: rgba(255,255,255,0.3); font-weight: 600; }
+        .dk-phone-hdr-title { font-size: 11px; font-weight: 700; color: #fff; }
+        .dk-phone-hdr-title em { font-style: normal; color: #60A5FA; }
+        .dk-phone-screen {
+            background: rgba(0,0,0,0.15);
+            padding: 10px 8px;
+            flex: 1; display: flex; flex-direction: column; gap: 5px;
+            min-height: 200px;
+        }
+        .dk-phone-label {
+            text-align: center; font-size: 14px; font-weight: 700;
+            color: #fff; padding: 12px 0 6px;
+        }
+        .dk-phone-label small {
+            display: block; font-size: 10px; font-weight: 500;
+            color: rgba(255,255,255,0.4); margin-top: 2px;
+        }
+        .dk-phone-u {
+            align-self: flex-end; background: #007AFF; color: #fff;
+            padding: 5px 9px; border-radius: 12px 12px 3px 12px;
+            font-size: 8.5px; max-width: 88%; line-height: 1.4; font-weight: 500;
+        }
+        .dk-phone-b {
+            align-self: flex-start;
+            background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.75);
+            padding: 5px 9px; border-radius: 3px 12px 12px 12px;
+            font-size: 8.5px; max-width: 90%; line-height: 1.4;
+        }
+        .dk-phone-bottom {
+            padding: 7px 8px;
+            display: flex; gap: 5px; align-items: center;
+        }
+        .dk-phone-input {
+            flex: 1; background: rgba(255,255,255,0.05);
+            border-radius: 100px; padding: 5px 10px;
+            font-size: 8px; color: rgba(255,255,255,0.25);
+        }
+        .dk-phone-send {
+            width: 18px; height: 18px;
+            background: #007AFF; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 8px;
+        }
+        .dk-voice-wave {
+            display: flex; align-items: center; justify-content: center;
+            gap: 3px; height: 40px; margin: 8px 0;
+        }
+        .dk-voice-wave span {
+            width: 3px; background: #3B82F6; border-radius: 2px;
+            animation: dk-wave 1.2s ease-in-out infinite;
+        }
+        .dk-voice-wave span:nth-child(1) { height: 10px; animation-delay: 0s; }
+        .dk-voice-wave span:nth-child(2) { height: 20px; animation-delay: .1s; }
+        .dk-voice-wave span:nth-child(3) { height: 32px; animation-delay: .2s; }
+        .dk-voice-wave span:nth-child(4) { height: 20px; animation-delay: .3s; }
+        .dk-voice-wave span:nth-child(5) { height: 10px; animation-delay: .4s; }
+        @keyframes dk-wave {
+            0%, 100% { transform: scaleY(0.5); opacity: 0.4; }
+            50% { transform: scaleY(1); opacity: 1; }
+        }
+        .dk-demo-callout {
+            text-align: center; max-width: 900px; margin: 40px auto 0;
+        }
+        .dk-demo-callout p {
+            font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.7;
+        }
+        .dk-demo-callout strong { color: #60A5FA; }
+        .dk-demo-callout em { color: #34D399; font-style: normal; }
+
+        /* ── Slide 6: Architecture ── */
+        .dk-arch-top {
+            display: flex; align-items: flex-start; gap: 40px;
+            margin-bottom: 40px;
+        }
+        .dk-arch-top h2 {
+            font-size: 42px; font-weight: 800; line-height: 1.15;
+            color: #fff; flex: 1;
+        }
+        .dk-arch-top h2 em { font-style: normal; color: #3B82F6; }
+        .dk-arch-top-desc {
+            flex: 1; font-size: 16px;
+            color: rgba(255,255,255,0.5); line-height: 1.6;
+            padding-top: 8px;
+        }
+        .dk-arch-top-desc em { color: #3B82F6; font-style: normal; font-weight: 600; }
+        .dk-arch-3col {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            gap: 20px; max-width: 1200px;
+            align-items: stretch;
+        }
+        .dk-arch-col {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 16px;
+            padding: 28px 24px;
+        }
+        .dk-arch-col-tag {
+            display: inline-block;
+            padding: 4px 14px; border-radius: 100px;
+            font-size: 9px; font-weight: 800;
+            letter-spacing: 1px; text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .dk-arch-col-tag.green { background: rgba(34,197,94,0.12); color: #34D399; border: 1px solid rgba(34,197,94,0.2); }
+        .dk-arch-col-tag.orange { background: rgba(245,158,11,0.12); color: #FBBF24; border: 1px solid rgba(245,158,11,0.2); }
+        .dk-arch-col h3 {
+            font-size: 22px; font-weight: 800;
+            color: #fff; margin-bottom: 24px; margin-top: 0;
+        }
+        .dk-arch-item {
+            margin-bottom: 14px;
+        }
+        .dk-arch-item-label {
+            font-size: 9px; font-weight: 700;
+            letter-spacing: 1px; text-transform: uppercase;
+            color: rgba(255,255,255,0.35); margin-bottom: 2px;
+        }
+        .dk-arch-item-val {
+            font-size: 14px; color: rgba(255,255,255,0.7);
+            line-height: 1.4;
+        }
+        /* Engine sections inside center column */
+        .dk-engine-section {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-bottom: 10px;
+        }
+        .dk-engine-section:last-child { margin-bottom: 0; }
+        .dk-engine-section h4 {
+            font-size: 13px; font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .dk-engine-section h4.red { color: #F87171; }
+        .dk-engine-section h4.purple { color: #A78BFA; }
+        .dk-engine-section h4.green { color: #34D399; }
+        .dk-engine-section h4.blue { color: #60A5FA; }
+        .dk-engine-row {
+            display: flex; flex-wrap: wrap; gap: 4px 16px;
+        }
+        .dk-engine-pair {
+            display: flex; gap: 6px; align-items: baseline;
+            font-size: 11px; line-height: 1.5;
+        }
+        .dk-engine-pair strong {
+            color: rgba(255,255,255,0.6); font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.5px;
+            font-size: 10px;
+        }
+        .dk-engine-pair span {
+            color: rgba(255,255,255,0.4);
+        }
+
+    </style>
+</head>
+<body>
+
+
+<!-- ████ HERO ████ -->
+<div class="dk dk-hero">
+    <h1>B<span>Healthy</span></h1>
+    <p class="dk-hero-desc">One AI that understands your lab reports, tracks your health history, and connects you to doctors, labs, and care &mdash; all in a single conversation.</p>
+</div>
+
+<hr class="divider">
+
+<!-- ████ SLIDE 1: BEHAVIOURAL SHIFT ████ -->
+<div class="lt-shift">
+    <h2 class="lt-shift-h2">Behavioural shift</h2>
+    <p class="lt-shift-sub">Millions of Indians are already using AI for health answers. Every major tech company launched a dedicated health product in the last 12 months.</p>
+
+    <div class="lt-stat-row">
+        <div class="lt-stat-card">
+            <div class="lt-stat-num blue">100M</div>
+            <div class="lt-stat-label">Weekly ChatGPT Users<br>in India Alone</div>
+            <div class="lt-stat-src">Sam Altman, Feb 2026</div>
+        </div>
+        <div class="lt-stat-card">
+            <div class="lt-stat-num green">~25M</div>
+            <div class="lt-stat-label">Indians Asking ChatGPT<br>Health Questions Weekly</div>
+            <div class="lt-stat-src">Derived: 25% health rate</div>
+        </div>
+        <div class="lt-stat-card">
+            <div class="lt-stat-num orange">49%</div>
+            <div class="lt-stat-label">Indian Internet Users Search<br>Health Info Online First</div>
+            <div class="lt-stat-src">Via Media India Survey</div>
+        </div>
+    </div>
+
+    <div class="lt-callout">
+        <strong class="blue">The world&rsquo;s biggest companies all reached the same conclusion:</strong> AI for health is the next platform-scale opportunity. But none of them are building for India. None have Indian lab partners. None compute clinical-grade health scores. None can book a test, connect to a doctor, or sell a health plan in the same conversation. <strong class="gold">The question is who builds the Indian version &mdash; with real infrastructure behind it.</strong>
+    </div>
+</div>
+
+<hr class="divider">
+
+<!-- ████ SLIDE 2: GLOBAL TECH ENTRY ████ -->
+<div class="dk" style="page-break-before:always;display:flex;flex-direction:column;justify-content:center;align-items:center;">
+    <h2 style="font-size:42px;font-weight:800;color:#fff;margin-bottom:32px;text-align:center;">Every Major Tech Company Has Entered the Space</h2>
+
+    <div class="dk-comp-grid" style="margin-top:0;">
+        <!-- ChatGPT Health -->
+        <div class="dk-comp c-green">
+            <h4>ChatGPT Health</h4>
+            <div class="dk-comp-date">OpenAI &bull; January 2026</div>
+            <p>Dedicated health section connecting wearables and medical records to a persistent health memory &mdash; free to all users.</p>
+            <div class="dk-usp">
+                <div class="dk-usp-text">USP: Mass-market health AI with personal data integrations</div>
+            </div>
+        </div>
+        <!-- Claude for Healthcare -->
+        <div class="dk-comp c-amber">
+            <h4>Claude for Healthcare</h4>
+            <div class="dk-comp-date">Anthropic &bull; January 2026</div>
+            <p>Enterprise-grade health AI for hospitals and providers &mdash; connects to lab results, medical records, and clinical coding systems.</p>
+            <div class="dk-usp">
+                <div class="dk-usp-text">USP: Provider-grade clinical tools for healthcare enterprises</div>
+            </div>
+        </div>
+        <!-- Lotus Health AI -->
+        <div class="dk-comp c-pink">
+            <h4>Lotus Health AI</h4>
+            <div class="dk-comp-date">Startup &bull; $41M raised, Feb 2026</div>
+            <p>Free AI doctor that diagnoses, prescribes, and refers &mdash; with real physicians reviewing every output. US only.</p>
+            <div class="dk-usp">
+                <div class="dk-usp-text">USP: AI-powered virtual clinic replacing the doctor visit</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr class="divider">
+
+<!-- ████ SLIDE 3: PRODUCT OVERVIEW ████ -->
+<div class="dk" style="page-break-before:always;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+
+    <h2 style="font-size:48px;font-weight:800;color:#fff;margin-bottom:24px;">What is B<span style="color:#3B82F6;">Healthy</span>?</h2>
+
+    <p style="font-size:22px;color:rgba(255,255,255,0.7);line-height:1.8;max-width:900px;margin-bottom:48px;">
+        A single AI-powered conversation that acts as your first port of call for all things health &mdash; from understanding symptoms, reading lab reports to tracking health over time, and connecting you to doctors, labs, and health plans.
+    </p>
+
+    <div style="display:flex;gap:24px;flex-wrap:wrap;justify-content:center;">
+        <span style="background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.3);color:#60A5FA;padding:14px 36px;border-radius:40px;font-size:17px;font-weight:700;letter-spacing:1px;">Understand</span>
+        <span style="background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.3);color:#34D399;padding:14px 36px;border-radius:40px;font-size:17px;font-weight:700;letter-spacing:1px;">Suggest</span>
+        <span style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.3);color:#F59E0B;padding:14px 36px;border-radius:40px;font-size:17px;font-weight:700;letter-spacing:1px;">Predict</span>
+        <span style="background:rgba(167,139,250,0.12);border:1px solid rgba(167,139,250,0.3);color:#A78BFA;padding:14px 36px;border-radius:40px;font-size:17px;font-weight:700;letter-spacing:1px;">Connect</span>
+    </div>
+
+</div>
+
+<hr class="divider">
+
+<!-- ████ SLIDE 4: WHY BFHL ████ -->
+<div class="lt-why">
+    <h2 class="lt-why-h2">Why BFHL Is Better Placed to Build This</h2>
+    <p class="lt-why-sub">Anyone can wrap an LLM. Only BFHL has the infrastructure to make it useful.</p>
+
+    <div class="lt-why-grid">
+        <!-- Health Network -->
+        <div class="lt-why-card border-blue">
+            <h3>Health Network</h3>
+            <div class="lt-why-card-sub">Insight to action in one conversation</div>
+            <div class="lt-why-item">
+                <h4>Doctors</h4>
+                <p>Pan-India specialist network</p>
+            </div>
+            <div class="lt-why-item">
+                <h4>Labs</h4>
+                <p>Thyrocare, Redcliffe &amp; partners</p>
+            </div>
+            <div class="lt-why-item">
+                <h4>Pharmacy</h4>
+                <p>Prescriptions &amp; medicine delivery</p>
+            </div>
+            <div class="lt-why-item">
+                <h4>Diet &amp; Nutrition</h4>
+                <p>Indian dietary frameworks</p>
+            </div>
+            <div class="lt-why-item">
+                <h4>Fitness</h4>
+                <p>Activity &amp; wellness programs</p>
+            </div>
+        </div>
+
+        <!-- Clinical Computation -->
+        <div class="lt-why-card border-purple">
+            <h3>Clinical Computation</h3>
+            <div class="lt-why-card-sub">Exact math, not LLM guessing</div>
+            <div class="lt-why-center-box">
+                <div class="lt-why-center-num">200&ndash;950</div>
+                <div class="lt-why-center-label">Health Score &mdash; CIBIL for your body</div>
+            </div>
+            <div class="lt-why-center-box">
+                <div class="lt-why-center-num" style="font-size:24px;">PhenoAge</div>
+                <div class="lt-why-center-label">Biological Age &mdash; &ldquo;35 but body is 29&rdquo;</div>
+            </div>
+            <div class="lt-why-center-box">
+                <div class="lt-why-center-num" style="font-size:22px;">9 Organ Scores</div>
+                <div class="lt-why-center-label">Cardio, Metabolic, Renal, Endocrine&hellip;</div>
+            </div>
+            <div class="lt-why-center-box">
+                <div class="lt-why-center-num" style="font-size:18px;">ASCVD &bull; FLI &bull; FIB-4</div>
+                <div class="lt-why-center-label">Clinical-grade risk indices</div>
+            </div>
+        </div>
+
+        <!-- Real IPD & OPD Data -->
+        <div class="lt-why-card border-orange">
+            <h3>Real IPD &amp; OPD Data</h3>
+            <div class="lt-why-card-sub">Indian patient data no global AI has</div>
+            <div class="lt-why-item">
+                <h4>IPD Patterns</h4>
+                <p>Admissions, treatments, costs</p>
+            </div>
+            <div class="lt-why-item">
+                <h4>OPD Insights</h4>
+                <p>What gets prescribed, what works</p>
+            </div>
+            <div class="lt-why-item">
+                <h4>Claims &amp; Reimbursement</h4>
+                <p>Real cost guidance, not estimates</p>
+            </div>
+            <div class="lt-why-item">
+                <h4>South Asian Baselines</h4>
+                <p>Indian thresholds, not Western</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="lt-why-footer">
+        <p>The AI is the interface. BFHL&rsquo;s infrastructure is what makes it irreplaceable.</p>
+    </div>
+</div>
+
+<hr class="divider">
+
+<!-- ████ SLIDE 5: SEE IT IN ACTION ████ -->
+<div class="dk" style="page-break-before:always;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:32px;">
+        <div>
+            <h2 class="dk-demo-title">See It in Action</h2>
+        </div>
+        <div style="text-align:right;max-width:360px;">
+            <p style="font-size:17px;color:rgba(255,255,255,0.6);line-height:1.6;margin:0;">Real conversations. Real capabilities.<br><em style="color:#60A5FA;font-style:normal;text-decoration:underline;text-decoration-color:rgba(96,165,250,0.3);">One chat interface.</em></p>
+        </div>
+    </div>
+
+    <div class="dk-demo-tags">
+        <span class="dk-demo-tag">Voice AI Mode</span>
+        <span class="dk-demo-tag">Lab Report Analysis</span>
+        <span class="dk-demo-tag">Symptom Assessment</span>
+        <span class="dk-demo-tag">Dietary Coaching</span>
+        <span class="dk-demo-tag">Preventive + Mental Health</span>
+    </div>
+
+    <div class="dk-demo-grid">
+        <!-- Phone 1: Voice AI -->
+        <div class="dk-phone">
+            <div class="dk-phone-hdr">
+                <span class="dk-phone-hdr-time">9:41</span>
+                <span class="dk-phone-hdr-title">B<em>Healthy</em></span>
+                <span class="dk-phone-hdr-time">&bull;&bull;&bull;</span>
+            </div>
+            <div class="dk-phone-screen" style="align-items:center;justify-content:center;">
+                <div style="text-align:center;margin-bottom:8px;">
+                    <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,rgba(59,130,246,0.3),rgba(124,58,237,0.3));margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:20px;">&#127908;</div>
+                </div>
+                <div class="dk-voice-wave">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="dk-phone-label" style="font-size:12px;padding:4px 0;">Voice AI Mode</div>
+            </div>
+            <div class="dk-phone-bottom">
+                <div class="dk-phone-input">Tap to speak&hellip;</div>
+                <div class="dk-phone-send">&#8593;</div>
+            </div>
+        </div>
+
+        <!-- Phone 2: Lab Analysis -->
+        <div class="dk-phone">
+            <div class="dk-phone-hdr">
+                <span class="dk-phone-hdr-time">9:41</span>
+                <span class="dk-phone-hdr-title">B<em>Healthy</em></span>
+                <span class="dk-phone-hdr-time">&bull;&bull;&bull;</span>
+            </div>
+            <div class="dk-phone-screen">
+                <div class="dk-phone-label">Lab Analysis</div>
+                <div style="margin:4px auto;width:60%;height:3px;border-radius:2px;background:linear-gradient(90deg,#3B82F6,#60A5FA);"></div>
+                <div class="dk-phone-b" style="font-size:8px;margin-top:8px;">
+                    <div style="display:flex;gap:4px;margin-bottom:3px;">
+                        <span style="background:#EFF6FF;color:#1E40AF;padding:1px 5px;border-radius:4px;font-size:7px;font-weight:800;">724</span>
+                        <span style="background:#F0FDF4;color:#065F46;padding:1px 5px;border-radius:4px;font-size:7px;font-weight:800;">Age 31</span>
+                    </div>
+                    Metabolic: 68 &mdash; HbA1c 5.9
+                </div>
+            </div>
+            <div class="dk-phone-bottom">
+                <div class="dk-phone-input">Ask about results&hellip;</div>
+                <div class="dk-phone-send">&#8593;</div>
+            </div>
+        </div>
+
+        <!-- Phone 3: Symptom Triage -->
+        <div class="dk-phone">
+            <div class="dk-phone-hdr">
+                <span class="dk-phone-hdr-time">9:41</span>
+                <span class="dk-phone-hdr-title">B<em>Healthy</em></span>
+                <span class="dk-phone-hdr-time">&bull;&bull;&bull;</span>
+            </div>
+            <div class="dk-phone-screen">
+                <div class="dk-phone-label">Symptom Triage</div>
+                <div class="dk-phone-u">Headache 3 days, dizzy standing</div>
+                <div class="dk-phone-b">One side or both? Nausea? Vision changes?</div>
+                <div class="dk-phone-u">Both sides, mild nausea</div>
+                <div class="dk-phone-b" style="font-size:7.5px;">
+                    <span style="color:#FBBF24;font-weight:700;">&#9888; Needs Attention</span><br>
+                    See a GP within 2&ndash;3 days.
+                </div>
+            </div>
+            <div class="dk-phone-bottom">
+                <div class="dk-phone-input">Describe symptoms&hellip;</div>
+                <div class="dk-phone-send">&#8593;</div>
+            </div>
+        </div>
+
+        <!-- Phone 4: Dietary Coaching -->
+        <div class="dk-phone">
+            <div class="dk-phone-hdr">
+                <span class="dk-phone-hdr-time">9:41</span>
+                <span class="dk-phone-hdr-title">B<em>Healthy</em></span>
+                <span class="dk-phone-hdr-time">&bull;&bull;&bull;</span>
+            </div>
+            <div class="dk-phone-screen">
+                <div class="dk-phone-label">Dietary Coaching</div>
+                <div class="dk-phone-u">What should I eat for HbA1c?</div>
+                <div class="dk-phone-b" style="font-size:7.5px;">
+                    For you &mdash; 35M, vegetarian, Pune:<br>
+                    &#127789; AM: Methi paratha + curd<br>
+                    &#127858; Lunch: 2 roti + palak dal<br>
+                    &#127769; Dinner: Lauki sabzi + dal
+                </div>
+            </div>
+            <div class="dk-phone-bottom">
+                <div class="dk-phone-input">Ask about diet&hellip;</div>
+                <div class="dk-phone-send">&#8593;</div>
+            </div>
+        </div>
+
+        <!-- Phone 5: Preventive + Mental -->
+        <div class="dk-phone">
+            <div class="dk-phone-hdr">
+                <span class="dk-phone-hdr-time">9:41</span>
+                <span class="dk-phone-hdr-title">B<em>Healthy</em></span>
+                <span class="dk-phone-hdr-time">&bull;&bull;&bull;</span>
+            </div>
+            <div class="dk-phone-screen">
+                <div class="dk-phone-label">Preventive &amp; Mental</div>
+                <div class="dk-phone-u" style="font-size:7.5px;">Mom is 62, knee pain &mdash; tests?</div>
+                <div class="dk-phone-b" style="font-size:7px;">
+                    Annual: CBC, HbA1c, Lipid, TSH<br>
+                    Knee: ESR, Uric Acid, B12
+                </div>
+                <div class="dk-phone-u" style="font-size:7.5px;">I&rsquo;ve been anxious</div>
+                <div class="dk-phone-b" style="font-size:7px;">
+                    <span style="color:#60A5FA;font-weight:700;">GAD-7: 12/21</span><br>
+                    Try 4-7-8 breathing.
+                </div>
+            </div>
+            <div class="dk-phone-bottom">
+                <div class="dk-phone-input">Ask anything&hellip;</div>
+                <div class="dk-phone-send">&#8593;</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dk-demo-callout">
+        <p>One interface. Every health need. Lab analysis, symptom triage, Indian dietary coaching, preventive screening, mental health &mdash; <strong>all in one conversation, <em>personalized</em>, backed by real clinical computation.</strong></p>
+    </div>
+</div>
+
+<hr class="divider">
+
+<!-- ████ SLIDE 6: ARCHITECTURE ████ -->
+<div class="dk" style="page-break-before:always;">
+
+    <div class="dk-arch-top">
+        <h2>From Question to<br><em>Actionable Insight</em></h2>
+        <p class="dk-arch-top-desc">BHealthy is a <em>clinical computation engine</em> that transforms raw patient data into verified medical actions.</p>
+    </div>
+
+    <div class="dk-arch-3col">
+        <!-- Left: User Input -->
+        <div class="dk-arch-col">
+            <span class="dk-arch-col-tag green">User Input</span>
+            <h3>Data Ingestion</h3>
+            <div class="dk-arch-item">
+                <div class="dk-arch-item-label">Conversational</div>
+                <div class="dk-arch-item-val">Natural language chat &amp; queries</div>
+            </div>
+            <div class="dk-arch-item">
+                <div class="dk-arch-item-label">Multimodal</div>
+                <div class="dk-arch-item-val">Lab report OCR (PDF/JPG)</div>
+            </div>
+            <div class="dk-arch-item">
+                <div class="dk-arch-item-label">Structured</div>
+                <div class="dk-arch-item-val">Symptom assessment triage</div>
+            </div>
+            <div class="dk-arch-item">
+                <div class="dk-arch-item-label">Biometric</div>
+                <div class="dk-arch-item-val">Real-time wearable data sync</div>
+            </div>
+        </div>
+
+        <!-- Center: Core Engine -->
+        <div class="dk-arch-col" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1);">
+            <span class="dk-arch-col-tag orange">Core Engine</span>
+
+            <div class="dk-engine-section">
+                <h4 class="red">Safety &amp; Triage</h4>
+                <div class="dk-engine-row">
+                    <div class="dk-engine-pair"><strong>Red Flags</strong> <span>Emergency detection</span></div>
+                    <div class="dk-engine-pair"><strong>Routing</strong> <span>Clinical skill assignment</span></div>
+                    <div class="dk-engine-pair"><strong>Intent</strong> <span>Query classification</span></div>
+                </div>
+            </div>
+
+            <div class="dk-engine-section">
+                <h4 class="purple">Reasoning Layer</h4>
+                <div class="dk-engine-row">
+                    <div class="dk-engine-pair"><strong>Orchestration</strong> <span>Multi-LLM logic</span></div>
+                    <div class="dk-engine-pair"><strong>Correlation</strong> <span>Cross-marker analysis</span></div>
+                    <div class="dk-engine-pair"><strong>Context</strong> <span>History-aware logic</span></div>
+                </div>
+            </div>
+
+            <div class="dk-engine-section">
+                <h4 class="green">Clinical Models</h4>
+                <div class="dk-engine-row">
+                    <div class="dk-engine-pair"><strong>Scoring</strong> <span>Health Score (200&ndash;950)</span></div>
+                    <div class="dk-engine-pair"><strong>Bio Age</strong> <span>PhenoAge calculation</span></div>
+                    <div class="dk-engine-pair"><strong>Risk</strong> <span>ASCVD &amp; FIB-4 Indices</span></div>
+                </div>
+            </div>
+
+            <div class="dk-engine-section">
+                <h4 class="blue">User Profiling</h4>
+                <div class="dk-engine-row">
+                    <div class="dk-engine-pair"><strong>History</strong> <span>Longitudinal tracking</span></div>
+                    <div class="dk-engine-pair"><strong>Trends</strong> <span>Biomarker progression</span></div>
+                    <div class="dk-engine-pair"><strong>Profile</strong> <span>Persistent data store</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Respond & Act -->
+        <div class="dk-arch-col">
+            <span class="dk-arch-col-tag green">Respond &amp; Act</span>
+            <h3>Clinical Action</h3>
+            <div class="dk-arch-item">
+                <div class="dk-arch-item-label">Interactive</div>
+                <div class="dk-arch-item-val">Rich UI chat components</div>
+            </div>
+            <div class="dk-arch-item">
+                <div class="dk-arch-item-label">Booking</div>
+                <div class="dk-arch-item-val">Instant lab &amp; doctor slots</div>
+            </div>
+            <div class="dk-arch-item">
+                <div class="dk-arch-item-label">Ecosystem</div>
+                <div class="dk-arch-item-val">Direct BFHL integration</div>
+            </div>
+            <div class="dk-arch-item">
+                <div class="dk-arch-item-label">Pathways</div>
+                <div class="dk-arch-item-val">Evidence-based care plans</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr class="divider">
+
+
+<!-- ████ SLIDE 6: PROJECT TIMELINE ████ -->
+<div class="s6-wrap">
+    <div class="s6-head">
+        <span class="slide-number">Slide 07 &mdash; Project Timeline</span>
+        <h2>Building BHealthy</h2>
+        <p>From idea to intelligent health companion &mdash; our journey and what&rsquo;s ahead.</p>
+    </div>
+
+    <div class="s6-track">
+
+        <!-- Phase 1: Ideation & Benchmarking -->
+        <div class="s6-phase" style="animation-delay:0s">
+            <div class="s6-dot done">1</div>
+            <span class="s6-date">Feb W1&ndash;2</span>
+            <span class="s6-status done">Done</span>
+            <div class="s6-card">
+                <h4>Ideation &amp; Benchmarking</h4>
+                <ul>
+                    <li>Problem space mapping</li>
+                    <li>Health AI landscape study</li>
+                    <li>ChatGPT Health, Lotus, Claude analysis</li>
+                    <li>Differentiation strategy</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Phase 2: Vision, Scope, Architecture -->
+        <div class="s6-phase" style="animation-delay:.05s">
+            <div class="s6-dot done">2</div>
+            <span class="s6-date">Feb W2&ndash;3</span>
+            <span class="s6-status done">Done</span>
+            <div class="s6-card">
+                <h4>Vision, Scope &amp; Architecture</h4>
+                <ul>
+                    <li>Product vision &amp; PRD</li>
+                    <li>Multi-LLM routing design</li>
+                    <li>Skill system &amp; profiling framework</li>
+                    <li>In-house health models spec</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Phase 3: Prototyping -->
+        <div class="s6-phase" style="animation-delay:.10s">
+            <div class="s6-dot current">3</div>
+            <span class="s6-date">Feb W3&ndash;4</span>
+            <span class="s6-status current">Current</span>
+            <div class="s6-card active">
+                <h4>Prototyping</h4>
+                <ul>
+                    <li>Working AI health bot</li>
+                    <li>Health Clarity engine</li>
+                    <li>10 clinical skills built</li>
+                    <li>Python health score engine</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Phase 4: Backend & BFHL Integration -->
+        <div class="s6-phase" style="animation-delay:.15s">
+            <div class="s6-dot planned">4</div>
+            <span class="s6-date">Mar</span>
+            <span class="s6-status next">Next</span>
+            <div class="s6-card future">
+                <h4>Backend &amp; BFHL Integration</h4>
+                <ul>
+                    <li>Lab, Doctor, Diet, Pharmacy</li>
+                    <li>Fitness &amp; Mental Wellness</li>
+                    <li>Plan purchase &mdash; DRx, B2C, Labs, Pharmacy, Wellness</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Phase 5: Training on IPD OPD Data -->
+        <div class="s6-phase" style="animation-delay:.20s">
+            <div class="s6-dot planned">5</div>
+            <span class="s6-date">Mar &mdash; Apr</span>
+            <span class="s6-status planned">Planned</span>
+            <div class="s6-card future">
+                <h4>Training on IPD/OPD Data</h4>
+                <ul>
+                    <li>IPD &amp; OPD data ingestion</li>
+                    <li>Model fine-tuning</li>
+                    <li>Clinical accuracy validation</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Phase 6: Frontend & UI/UX -->
+        <div class="s6-phase" style="animation-delay:.25s">
+            <div class="s6-dot planned">6</div>
+            <span class="s6-date">Apr &mdash; May</span>
+            <span class="s6-status planned">Planned</span>
+            <div class="s6-card future">
+                <h4>Frontend &amp; UI/UX</h4>
+                <ul>
+                    <li>Next.js + React Native build</li>
+                    <li>Rich chat components</li>
+                    <li>Design system &amp; interactions</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Phase 7: Testing & Enhancements -->
+        <div class="s6-phase" style="animation-delay:.30s">
+            <div class="s6-dot planned">7</div>
+            <span class="s6-date">May</span>
+            <span class="s6-status planned">Planned</span>
+            <div class="s6-card future">
+                <h4>Testing &amp; Enhancements</h4>
+                <ul>
+                    <li>End-to-end QA</li>
+                    <li>Performance optimization</li>
+                    <li>Security &amp; compliance audit</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Phase 8: Go Live -->
+        <div class="s6-phase" style="animation-delay:.35s">
+            <div class="s6-dot planned">8</div>
+            <span class="s6-date">Jun</span>
+            <span class="s6-status planned">Planned</span>
+            <div class="s6-card future">
+                <h4>Go Live</h4>
+                <ul>
+                    <li>Production deployment</li>
+                    <li>Phased user rollout</li>
+                    <li>Monitoring &amp; feedback loop</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<hr class="divider">
+
+<!-- ████ SLIDE 7: CAPABILITIES ████ -->
+<div class="slide" style="display:flex;flex-direction:column;align-items:center;">
+    <h2 style="text-align:center;">What Can It Do?</h2>
+    <p class="slide-subtitle" style="text-align:center;max-width:820px;margin:0 auto 24px;">Three layers of capability — each powered by existing BFHL processes, now accessible through natural conversation.</p>
+
+    <div class="layer-section">
+        <div class="layer-header">
+            <span class="layer-badge understand">Layer 1</span>
+            <h3 style="margin:0">Understand — Make Sense of Health Data</h3>
+        </div>
+        <div class="capability-grid">
+            <div class="capability-card">
+                <h4>Lab Report Analysis</h4>
+                <p>Upload a blood test to get a health score (200-950), biological age, 9 organ system scores, cardiovascular / liver / kidney risk indices, and cross-biomarker pattern detection.</p>
+            </div>
+            <div class="capability-card">
+                <h4>Symptom Assessment</h4>
+                <p>Structured severity triage (green / yellow / red), red flag detection, specialist routing. Adapts questions based on responses.</p>
+            </div>
+            <div class="capability-card">
+                <h4>Vitals Scanning</h4>
+                <p>Phone camera captures heart rate and SpO2 readings, integrated into the health profile alongside lab data.</p>
+            </div>
+            <div class="capability-card">
+                <h4>Wearable Data</h4>
+                <p>Apple Health / Google Fit / Health Connect — activity, sleep, and heart rate patterns analyzed alongside clinical data.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="layer-section">
+        <div class="layer-header">
+            <span class="layer-badge guide">Layer 2</span>
+            <h3 style="margin:0">Guide — Personalized, Actionable Advice</h3>
+        </div>
+        <div class="capability-grid">
+            <div class="capability-card">
+                <h4>Dietary Coaching</h4>
+                <p>Indian-context nutrition by condition (diabetes, PCOS, hypertension), by medication (metformin + what to eat), by preference (vegetarian, Jain, regional).</p>
+            </div>
+            <div class="capability-card">
+                <h4>Mental Health Screening</h4>
+                <p>Conversational PHQ-9 and GAD-7 assessments. Feels like a check-in, not a clinical form. Guided breathing exercises.</p>
+            </div>
+            <div class="capability-card">
+                <h4>Preventive Care</h4>
+                <p>Age and gender-appropriate screening schedules. Example: "You're 38M with family history of diabetes — here are the screenings you need this year."</p>
+            </div>
+            <div class="capability-card">
+                <h4>Medication Context</h4>
+                <p>Cross-references medications with symptoms. Example: "You mentioned muscle pain — Atorvastatin is a known cause. Worth flagging with your doctor."</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="layer-section">
+        <div class="layer-header">
+            <span class="layer-badge act">Layer 3</span>
+            <h3 style="margin:0">Act — Close the Loop</h3>
+        </div>
+        <div class="capability-grid">
+            <div class="capability-card">
+                <h4>Book a Lab Test</h4>
+                <p>Proactive recheck reminders. Books directly through BFHL lab partners — Thyrocare, Redcliffe, and more.</p>
+            </div>
+            <div class="capability-card">
+                <h4>Connect to a Doctor</h4>
+                <p>Routes to a specialist in the user's city through the BFHL doctor network when symptoms need evaluation.</p>
+            </div>
+            <div class="capability-card">
+                <h4>Start an Assessment</h4>
+                <p>Launches structured health assessments — stress, alcohol, lifestyle — within the conversation itself.</p>
+            </div>
+            <div class="capability-card">
+                <h4>Explore Health Plans</h4>
+                <p>Surfaces relevant BFHL insurance products at the right moment based on the user's risk profile.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="layer-section">
+        <div class="layer-header">
+            <span class="layer-badge memory">Always On</span>
+            <h3 style="margin:0">Persistent Health Memory</h3>
+        </div>
+        <div class="callout" style="text-align:center;">
+            <p>Remembers everything — across sessions, across months. Every lab value, condition, medication, allergy, and conversation. Tracks longitudinal trends and greets returning users with context: <em>"Your LDL dropped from 168 to 144 since September — the dietary changes are working."</em></p>
+        </div>
+    </div>
+</div>
+
+<hr class="divider">
+
+<!-- ████ SLIDE 8: USER JOURNEY ████ -->
+<div class="s8-wrap">
+    <div class="s8-head">
+        <span class="slide-number">Slide 09 &mdash; The Journey</span>
+        <h2>One Conversation. End to End.</h2>
+        <p>From lab report to doctor consult to medicine at your door &mdash; without leaving the chat.</p>
+    </div>
+
+    <div class="s8-flow">
+
+        <!-- Screen 1: Upload & Analyze -->
+        <div class="s8-col" style="animation-delay:0s">
+            <div class="s8-dot">1</div>
+            <span class="s8-lbl">Upload &amp; Analyze</span>
+            <div class="s8-screen">
+                <div class="s8-shdr"><span>B<em>Healthy</em></span></div>
+                <div class="s8-chat">
+                    <div class="s8-u">Got my blood work. Fatigue &amp; joint pain for 2 weeks &#128206;</div>
+                    <div class="s8-rc">
+                        <div class="s8-rc-hdr">Health Clarity</div>
+                        <div class="s8-rc-body">
+                            Rahul, I found flags related to your fatigue &amp; joint pain:
+                            <div class="s8-scores">
+                                <span class="s8-score blue">681 / 950</span>
+                                <span class="s8-score amber">Bio Age: 38</span>
+                            </div>
+                            <div class="s8-lab"><span>&#128308; Vitamin D</span> <span class="s8-lab-v red">12 ng/mL</span></div>
+                            <div class="s8-lab"><span>&#128992; B12</span> <span class="s8-lab-v amber">180 pg/mL</span></div>
+                            <div class="s8-lab"><span>&#128992; Uric Acid</span> <span class="s8-lab-v amber">8.2 mg/dL</span></div>
+                            <div class="s8-lab"><span>&#128994; HbA1c</span> <span class="s8-lab-v ok">5.2%</span></div>
+                        </div>
+                    </div>
+                    <div class="s8-bt">Vit D is critically low &mdash; that alone explains the fatigue.</div>
+                    <div class="s8-opts">
+                        <span class="s8-opt">Tell me more</span>
+                        <span class="s8-opt sel">What about joint pain?</span>
+                        <span class="s8-opt">What should I do?</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 2: Triage -->
+        <div class="s8-col" style="animation-delay:.08s">
+            <div class="s8-dot">2</div>
+            <span class="s8-lbl">Triage</span>
+            <div class="s8-screen">
+                <div class="s8-shdr"><span>B<em>Healthy</em></span></div>
+                <div class="s8-chat">
+                    <div class="s8-bt">Uric acid at 8.2 is high &mdash; likely behind the joint pain.</div>
+                    <div class="s8-bt">Is the pain in your big toe? Any swelling?</div>
+                    <div class="s8-u">Yes, big toe. Swollen since last week.</div>
+                    <div class="s8-rc">
+                        <div class="s8-rc-hdr">BHealthy</div>
+                        <div class="s8-rc-body">
+                            <div class="s8-alert warn">&#128992; Possible Gout</div>
+                            <div>Uric acid 8.2 + big toe swelling &mdash; classic gout pattern. Worth seeing a Rheumatologist this week.</div>
+                        </div>
+                    </div>
+                    <div class="s8-opts">
+                        <span class="s8-opt sel">&#129657; Connect to doctor</span>
+                        <span class="s8-opt">Home remedies first</span>
+                        <span class="s8-opt">More about gout</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 3: Doctor Consult -->
+        <div class="s8-col" style="animation-delay:.16s">
+            <div class="s8-dot">3</div>
+            <span class="s8-lbl">Doctor Consult</span>
+            <div class="s8-screen">
+                <div class="s8-shdr"><span>B<em>Healthy</em></span></div>
+                <div class="s8-chat">
+                    <div class="s8-bt">Connecting you with Dr. Priya Sharma &mdash; Rheumatologist, 12 yrs exp.</div>
+                    <div class="s8-video">
+                        <div class="s8-vid-avatar">&#128105;&#8205;&#9877;&#65039;</div>
+                        <div class="s8-vid-name">Dr. Priya Sharma</div>
+                        <div class="s8-vid-spec">Rheumatologist &bull; 12 yrs</div>
+                        <div class="s8-vid-live">Call in Progress</div>
+                    </div>
+                    <div class="s8-rc">
+                        <div class="s8-rc-hdr">Prescription</div>
+                        <div class="s8-rc-body">
+                            <div style="font-size:7px;color:#6B7280;margin-bottom:3px">Dr. Sharma prescribed:</div>
+                            <div class="s8-med"><span class="s8-med-n">Febuxostat</span> <span class="s8-med-d">40mg &bull; daily</span></div>
+                            <div class="s8-med"><span class="s8-med-n">Colchicine</span> <span class="s8-med-d">0.5mg &bull; as needed</span></div>
+                            <div class="s8-med"><span class="s8-med-n">Vit D3</span> <span class="s8-med-d">60K IU &bull; weekly</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 4: Med Info -->
+        <div class="s8-col" style="animation-delay:.24s">
+            <div class="s8-dot">4</div>
+            <span class="s8-lbl">Medication Info</span>
+            <div class="s8-screen">
+                <div class="s8-shdr"><span>B<em>Healthy</em></span></div>
+                <div class="s8-chat">
+                    <div class="s8-u">What&rsquo;s Febuxostat? Side effects?</div>
+                    <div class="s8-rc">
+                        <div class="s8-rc-hdr">Drug Info</div>
+                        <div class="s8-rc-body">
+                            <div style="font-weight:700;margin-bottom:2px">Febuxostat (Uloric)</div>
+                            <div style="margin-bottom:4px">Lowers uric acid production &mdash; the root cause of your gout.</div>
+                            <div class="s8-info">&#128161; Avoid alcohol while on this. Possible nausea in first 2 weeks. Report any rash to your doctor.</div>
+                        </div>
+                    </div>
+                    <div class="s8-bt">Want me to order all 3 prescribed meds?</div>
+                    <div class="s8-opts">
+                        <span class="s8-opt sel-green">Yes, order all</span>
+                        <span class="s8-opt">Show prices first</span>
+                        <span class="s8-opt">I&rsquo;ll buy myself</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 5: Order -->
+        <div class="s8-col" style="animation-delay:.32s">
+            <div class="s8-dot green">5</div>
+            <span class="s8-lbl">Order &amp; Deliver</span>
+            <div class="s8-screen">
+                <div class="s8-shdr"><span>B<em>Healthy</em></span></div>
+                <div class="s8-chat">
+                    <div class="s8-rc">
+                        <div class="s8-rc-hdr">Order Summary</div>
+                        <div class="s8-rc-body">
+                            <div class="s8-med"><span class="s8-med-n">Febuxostat 40mg</span> <span class="s8-med-d">&#8377;285</span></div>
+                            <div class="s8-med"><span class="s8-med-n">Colchicine 0.5mg</span> <span class="s8-med-d">&#8377;124</span></div>
+                            <div class="s8-med"><span class="s8-med-n">Vit D3 60K IU</span> <span class="s8-med-d">&#8377;438</span></div>
+                            <div class="s8-total"><span>Total</span><span>&#8377;847</span></div>
+                        </div>
+                    </div>
+                    <div class="s8-rc">
+                        <div class="s8-rc-body" style="text-align:center">
+                            <div class="s8-alert success">&#10003; Order Confirmed</div>
+                            <div>Delivering to Pune by tomorrow, 2 PM</div>
+                        </div>
+                    </div>
+                    <div class="s8-bt">I&rsquo;ll remind you about your Vit D dose on Sunday. Take care, Rahul &#128994;</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="s8-footer">
+        <p><strong>Lab report to medicines at your door.</strong> No app switching, no searching, no friction &mdash; everything happens inside the conversation.</p>
+    </div>
+</div>
+
+<hr class="divider">
+
+<!-- ████ SLIDE 9: PROGRESSIVE PROFILING ████ -->
+<div class="s9-wrap">
+    <div class="s9-head">
+        <span class="slide-number">Slide 10 &mdash; Compounding Intelligence</span>
+        <h2>The More You Talk, The Smarter It Gets</h2>
+        <p>BHealthy builds a persistent health profile from natural conversation &mdash; no forms, no onboarding.</p>
+    </div>
+
+    <div class="s9-flow">
+
+        <!-- Screen 1: First Contact -->
+        <div class="s9-col" style="animation-delay:0s">
+            <div class="s9-dot">1</div>
+            <span class="s9-lbl">First Contact</span>
+            <div class="s9-screen">
+                <div class="s9-shdr"><span>B<em>Healthy</em></span></div>
+                <div class="s9-chat">
+                    <div class="s9-u">Bad acidity the last 2 weeks. I&rsquo;m 32 &mdash; never had this before.</div>
+                    <div class="s9-bt">First time at 32 &mdash; that&rsquo;s worth looking into. Does the burning get worse after meals, or is it random?</div>
+                    <div class="s9-u">After dinner mostly. Way worse when I lie down at night.</div>
+                </div>
+                <div class="s9-pf">
+                    <div class="s9-pf-bar-wrap">
+                        <span class="s9-pf-bar-label">Profile</span>
+                        <div class="s9-pf-bar"><div class="s9-pf-bar-fill" style="width:35%"></div></div>
+                        <span class="s9-pf-count">4 / 11</span>
+                    </div>
+                    <div class="s9-pf-items">
+                        <div class="s9-pf-item">Age: 32 &middot; first episode</div>
+                        <div class="s9-pf-item">Acidity &middot; post-meal &middot; worse lying down</div>
+                        <div class="s9-pf-item">Duration: ~2 weeks</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 2: Understanding Triggers -->
+        <div class="s9-col" style="animation-delay:.08s">
+            <div class="s9-dot">2</div>
+            <span class="s9-lbl">Finding Triggers</span>
+            <div class="s9-screen">
+                <div class="s9-shdr"><span>B<em>Healthy</em></span></div>
+                <div class="s9-chat">
+                    <div class="s9-bt">Worse lying down after dinner &mdash; classic pattern. What does dinner usually look like, and what time?</div>
+                    <div class="s9-u">Late, like 10-11. Heavy stuff &mdash; rajma, biryani. Probably 4-5 chai a day too.</div>
+                    <div class="s9-bt">That&rsquo;s a lot of acid triggers in one go &mdash; heavy + spicy + late + caffeine.</div>
+                </div>
+                <div class="s9-pf">
+                    <div class="s9-pf-bar-wrap">
+                        <span class="s9-pf-bar-label">Profile</span>
+                        <div class="s9-pf-bar"><div class="s9-pf-bar-fill" style="width:65%"></div></div>
+                        <span class="s9-pf-count">7 / 11</span>
+                    </div>
+                    <div class="s9-pf-items">
+                        <div class="s9-pf-item">Diet: heavy, spicy</div>
+                        <div class="s9-pf-item">Dinner: 10-11 PM</div>
+                        <div class="s9-pf-item">Caffeine: 4-5 chai/day</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 3: Connecting Dots -->
+        <div class="s9-col" style="animation-delay:.16s">
+            <div class="s9-dot">3</div>
+            <span class="s9-lbl">Connecting Dots</span>
+            <div class="s9-screen">
+                <div class="s9-shdr"><span>B<em>Healthy</em></span></div>
+                <div class="s9-chat">
+                    <div class="s9-bt">Do you get a walk in after dinner, or straight to bed?</div>
+                    <div class="s9-u">Straight to bed. IT job, 10-hr days. Too exhausted.</div>
+                    <div class="s9-bt">Makes sense &mdash; lying down traps the acid. Stress at work too?</div>
+                    <div class="s9-u">Yeah, deadlines. Taking Eno when the burn gets bad.</div>
+                </div>
+                <div class="s9-pf">
+                    <div class="s9-pf-bar-wrap">
+                        <span class="s9-pf-bar-label">Profile</span>
+                        <div class="s9-pf-bar"><div class="s9-pf-bar-fill" style="width:90%"></div></div>
+                        <span class="s9-pf-count">10 / 11</span>
+                    </div>
+                    <div class="s9-pf-items">
+                        <div class="s9-pf-item">IT &middot; sedentary &middot; 10+ hrs</div>
+                        <div class="s9-pf-item">Stress: high &middot; deadlines</div>
+                        <div class="s9-pf-item">Self-medicating: Eno</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 4: Assessment -->
+        <div class="s9-col" style="animation-delay:.24s">
+            <div class="s9-dot">4</div>
+            <span class="s9-lbl">Assessment</span>
+            <div class="s9-screen">
+                <div class="s9-shdr"><span>B<em>Healthy</em></span></div>
+                <div class="s9-chat">
+                    <div class="s9-bt">This is adding up. Does anyone in your family deal with acid reflux?</div>
+                    <div class="s9-u">Dad has GERD, actually.</div>
+                    <div class="s9-rc">
+                        <div class="s9-rc-hdr">BHealthy</div>
+                        <div class="s9-rc-body">
+                            <div class="s9-alert warn">&#128992; Likely GERD Pattern</div>
+                            <div>Late heavy meals + caffeine + stress + family history. Worth confirming with a gastroenterologist.</div>
+                        </div>
+                    </div>
+                    <div class="s9-opts">
+                        <span class="s9-opt sel">&#129657; Connect to GI doc</span>
+                        <span class="s9-opt">Diet changes first</span>
+                    </div>
+                </div>
+                <div class="s9-pf">
+                    <div class="s9-pf-bar-wrap">
+                        <span class="s9-pf-bar-label">Profile</span>
+                        <div class="s9-pf-bar"><div class="s9-pf-bar-fill" style="width:100%"></div></div>
+                        <span class="s9-pf-count">11 / 11</span>
+                    </div>
+                    <div class="s9-pf-items">
+                        <div class="s9-pf-item">Family: Father &mdash; GERD</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 5: The Payoff -->
+        <div class="s9-col" style="animation-delay:.32s">
+            <div class="s9-dot green">5</div>
+            <span class="s9-lbl">Next Time</span>
+            <div class="s9-screen">
+                <div class="s9-shdr"><span>B<em>Healthy</em></span></div>
+                <div class="s9-chat">
+                    <div class="s9-bt">Got it, Rahul. I&rsquo;ll remember all of this.</div>
+                    <div class="s9-rc">
+                        <div class="s9-rc-hdr purple">Rahul&rsquo;s Health Profile</div>
+                        <div class="s9-rc-body">
+                            <div class="s9-pf-tags">
+                                <span class="s9-pf-tag">32M</span>
+                                <span class="s9-pf-tag">Pune</span>
+                                <span class="s9-pf-tag">IT</span>
+                                <span class="s9-pf-tag">Stress: High</span>
+                            </div>
+                            <div class="s9-pf-details">
+                                <div>&#128992; Acidity &middot; GERD pattern &middot; 2 wks</div>
+                                <div>Diet: Heavy, spicy, late dinners</div>
+                                <div>Chai: 4-5/day &middot; Meds: Eno</div>
+                                <div>Family: Father &mdash; GERD</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="s9-timeskip">3 months later</div>
+                    <div class="s9-bt">Hey Rahul &mdash; how&rsquo;s the acidity? Has the 8 PM dinner helped? &#128994;</div>
+                </div>
+                <div class="s9-pf complete">
+                    <div class="s9-pf-bar-wrap">
+                        <span class="s9-pf-bar-label">Profile</span>
+                        <div class="s9-pf-bar"><div class="s9-pf-bar-fill" style="width:100%"></div></div>
+                        <span class="s9-pf-count">11 / 11 &#10003;</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="s9-footer">
+        <p><strong>Zero forms. Zero onboarding.</strong> The profile builds itself &mdash; silently, naturally &mdash; as a byproduct of helping with the actual health issue.</p>
+    </div>
+</div>
+
+<hr class="divider">
+
+<!-- ████ SLIDE 10: DIFFERENTIATOR + LOTUS ████ -->
+<div class="slide-dark">
+    <div class="content-wrapper">
+        <span class="slide-number">Slide 11 &mdash; The BFHL Differentiator</span>
+        <h2>Why Only BFHL Can Build This</h2>
+        <p class="slide-subtitle">The moat is not the AI. The moat is what's behind it.</p>
+
+        <h3>What a Generic GPT Wrapper Cannot Do</h3>
+        <ul class="moat-list" style="color: rgba(255,255,255,0.8);">
+            <li><span class="moat-check">&#10003;</span> Compute clinical-grade health scores from actual lab data <span style="color:rgba(255,255,255,0.35);margin-left:auto;font-size:13px;">BFHL has the computation engine</span></li>
+            <li><span class="moat-check">&#10003;</span> Pull patient health records to personalize every response <span style="color:rgba(255,255,255,0.35);margin-left:auto;font-size:13px;">BFHL has the PHR system</span></li>
+            <li><span class="moat-check">&#10003;</span> Process OCR'd lab reports from partner labs automatically <span style="color:rgba(255,255,255,0.35);margin-left:auto;font-size:13px;">Thyrocare, Redcliffe integrations</span></li>
+            <li><span class="moat-check">&#10003;</span> Run validated health assessments conversationally <span style="color:rgba(255,255,255,0.35);margin-left:auto;font-size:13px;">Health Clarity, Stress, Alcohol</span></li>
+            <li><span class="moat-check">&#10003;</span> Book a follow-up test in the same conversation <span style="color:rgba(255,255,255,0.35);margin-left:auto;font-size:13px;">Lab partner APIs</span></li>
+            <li><span class="moat-check">&#10003;</span> Route to a doctor in the user's city <span style="color:rgba(255,255,255,0.35);margin-left:auto;font-size:13px;">BFHL doctor network</span></li>
+            <li><span class="moat-check">&#10003;</span> Surface a relevant insurance product at the right moment <span style="color:rgba(255,255,255,0.35);margin-left:auto;font-size:13px;">BFHL is the insurer</span></li>
+            <li><span class="moat-check">&#10003;</span> Ingest wearable data alongside clinical data <span style="color:rgba(255,255,255,0.35);margin-left:auto;font-size:13px;">Activity tracking pipeline</span></li>
+        </ul>
+
+        <h3>The Info &rarr; Action Bridge</h3>
+        <p style="color:rgba(255,255,255,0.6);margin-bottom:24px;">Generic chatbots stop at information. BHealthy closes the loop — every insight leads to a BFHL service.</p>
+
+        <table class="dark-table">
+            <thead>
+                <tr>
+                    <th>Free Value (User Gets)</th>
+                    <th>Commercial Action (BFHL Gets)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Lab report analysis</td><td class="hgpt-col">Follow-up test booking &rarr; lab revenue</td></tr>
+                <tr><td>Symptom triage</td><td class="hgpt-col">Doctor consult booking &rarr; network revenue</td></tr>
+                <tr><td>Risk pattern identified</td><td class="hgpt-col">Insurance product surfaced &rarr; premium revenue</td></tr>
+                <tr><td>Health score computed</td><td class="hgpt-col">Repeat testing habit &rarr; recurring revenue</td></tr>
+                <tr><td>Preventive screening gap found</td><td class="hgpt-col">Screening package sold &rarr; lab revenue</td></tr>
+                <tr><td>Chronic condition tracked</td><td class="hgpt-col">Long-term health plan attached &rarr; insurance revenue</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Competitive Benchmark: Lotus Health AI</h3>
+        <div class="lotus-stats">
+            <div class="lotus-stat">
+                <div class="ls-num">$41M</div>
+                <div class="ls-label">Total Funding</div>
+            </div>
+            <div class="lotus-stat">
+                <div class="ls-num">a16z</div>
+                <div class="ls-label">Sequoia, Kleiner Perkins, CRV</div>
+            </div>
+            <div class="lotus-stat">
+                <div class="ls-num">US Only</div>
+                <div class="ls-label">No India presence</div>
+            </div>
+            <div class="lotus-stat">
+                <div class="ls-num">Ads</div>
+                <div class="ls-label">Revenue via "sponsorships"</div>
+            </div>
+        </div>
+        <p style="color:rgba(255,255,255,0.6);margin-bottom:24px;">Lotus Health AI raised $41M (Feb 2026) to offer free AI-powered primary care in the US. It validates the market — but BFHL has structural advantages Lotus cannot replicate.</p>
+
+        <table class="dark-table">
+            <thead>
+                <tr>
+                    <th>Dimension</th>
+                    <th>Lotus Health AI</th>
+                    <th>BHealthy (BFHL)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Market</td>
+                    <td class="lotus-col">US only, 50 states</td>
+                    <td class="hgpt-col">India-first, 140 crore addressable</td>
+                </tr>
+                <tr>
+                    <td>Revenue</td>
+                    <td class="lotus-col">In-app sponsorships (unproven, controversial in healthcare)</td>
+                    <td class="hgpt-col">Real health commerce — lab bookings, consults, insurance, health plans</td>
+                </tr>
+                <tr>
+                    <td>Infrastructure</td>
+                    <td class="lotus-col">Building from scratch — no labs, no insurance, no doctor network</td>
+                    <td class="hgpt-col">Existing BFHL ecosystem — PHR, labs, doctors, insurance, assessments</td>
+                </tr>
+                <tr>
+                    <td>Clinical Model</td>
+                    <td class="lotus-col">Diagnoses &amp; prescribes — needs medical licenses, malpractice insurance, physician payroll</td>
+                    <td class="hgpt-col">Does not diagnose/prescribe — no licensing risk, no physician payroll</td>
+                </tr>
+                <tr>
+                    <td>Unit Economics</td>
+                    <td class="lotus-col">Pays doctors to review every AI output — scales poorly</td>
+                    <td class="hgpt-col">Computation is algorithmic, action routes to existing BFHL network</td>
+                </tr>
+                <tr>
+                    <td>Sustainability</td>
+                    <td class="lotus-col">Burning VC money, no proven path to profit</td>
+                    <td class="hgpt-col">New channel for existing profitable businesses</td>
+                </tr>
+                <tr>
+                    <td>Cross-Sell</td>
+                    <td class="lotus-col">Nothing beyond the consult itself</td>
+                    <td class="hgpt-col">Labs, consults, insurance, plans — full ecosystem</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="callout-dark">
+            <p><strong style="color:#86EFAC;">Lotus proves the market exists.</strong> A startup with zero health infrastructure raised $41M on this thesis. BFHL has the infrastructure already — it just needs the front door.</p>
+        </div>
+    </div>
+</div>
+
+<hr class="divider">
+
+<!-- ████ SLIDE 11: FUNNEL + FLYWHEEL ████ -->
+<div class="slide-accent">
+    <div class="content-wrapper">
+        <span class="slide-number">Slide 12 &mdash; The Funnel</span>
+        <h2>From Free User to BFHL Customer</h2>
+        <p class="slide-subtitle">Every stage delivers value. Every stage deepens the relationship. Revenue is a natural outcome, not a hard sell.</p>
+
+        <div class="funnel-container">
+            <div class="funnel-step">
+                <div class="funnel-number s1">1</div>
+                <div class="funnel-content">
+                    <span class="funnel-tag free">No Barrier to Entry</span>
+                    <h4>Discover</h4>
+                    <p>Anyone downloads the app. Free. No plan needed, no corporate ID. Asks a health question. Gets a genuinely useful answer. First impression: "This actually knows what it's talking about."</p>
+                </div>
+            </div>
+            <div class="funnel-step">
+                <div class="funnel-number s2">2</div>
+                <div class="funnel-content">
+                    <span class="funnel-tag value">Value Builds Trust</span>
+                    <h4>Engage</h4>
+                    <p>Uploads a lab report &rarr; health score, biological age, risk indices. "Your biological age is 32 — 4 years younger than your actual age." Comes back to track changes, asks diet questions, checks symptoms. Shareable, motivating, sticky.</p>
+                </div>
+            </div>
+            <div class="funnel-step">
+                <div class="funnel-number s3">3</div>
+                <div class="funnel-content">
+                    <span class="funnel-tag data">Data Compounds</span>
+                    <h4>Profile</h4>
+                    <p>After 2–3 sessions, the app knows: age, gender, conditions, medications, allergies, lab history, lifestyle, family history. The experience gets deeply personalized. Switching cost builds — no other app knows this much about them.</p>
+                </div>
+            </div>
+            <div class="funnel-step">
+                <div class="funnel-number s4">4</div>
+                <div class="funnel-content">
+                    <span class="funnel-tag rev">Revenue Begins</span>
+                    <h4>Act</h4>
+                    <p>"Your Vitamin D was low — want to book a recheck?" &rarr; Lab booking. "These symptoms need a doctor" &rarr; Consult booking. "Your stress score is high" &rarr; Assessment. Natural next steps, not ads.</p>
+                </div>
+            </div>
+            <div class="funnel-step">
+                <div class="funnel-number s5">5</div>
+                <div class="funnel-content">
+                    <span class="funnel-tag convert">Customer Acquired</span>
+                    <h4>Convert</h4>
+                    <p>"Your health score is 680. A health plan gives you annual screenings, priority consults, and preventive coverage. Want to see what's available?" &rarr; User buys a plan. BFHL acquires a customer — without a sales call, without a corporate deal.</p>
+                </div>
+            </div>
+        </div>
+
+        <h3>B2B Model vs. B2C Channel — Side by Side</h3>
+        <table class="vs-table">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th class="old">Current B2B Model</th>
+                    <th class="new">New B2C Channel (BHealthy)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Customer</td>
+                    <td class="old-val">HR department</td>
+                    <td class="new-val">Individual consumer</td>
+                </tr>
+                <tr>
+                    <td>Acquisition</td>
+                    <td class="old-val">Sales team + contract</td>
+                    <td class="new-val">Organic download + word of mouth</td>
+                </tr>
+                <tr>
+                    <td>Access</td>
+                    <td class="old-val">Plan holders only</td>
+                    <td class="new-val">Anyone in India</td>
+                </tr>
+                <tr>
+                    <td>Cross-sell</td>
+                    <td class="old-val">Existing plan users only</td>
+                    <td class="new-val">Every engaged user</td>
+                </tr>
+                <tr>
+                    <td>Data</td>
+                    <td class="old-val">Corporate plan population</td>
+                    <td class="new-val">General Indian population</td>
+                </tr>
+                <tr>
+                    <td>Retention</td>
+                    <td class="old-val">Contract duration</td>
+                    <td class="new-val">Health memory + switching cost</td>
+                </tr>
+                <tr>
+                    <td>Growth</td>
+                    <td class="old-val">Linear — deal by deal</td>
+                    <td class="new-val">Compounding — user by user, referral by referral</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 style="text-align:center;margin-top:48px;">The Flywheel</h3>
+        <div class="flywheel-wrapper">
+            <div class="flywheel">
+                <div class="flywheel-ring"></div>
+                <div class="flywheel-arrow-ring"></div>
+                <div class="flywheel-center">Compounding<br>Value</div>
+                <div class="flywheel-node" style="top:0;left:50%;transform:translateX(-50%);">
+                    <div class="fw-icon" style="background:#DBEAFE;">&#128241;</div>
+                    More users<br><span style="font-weight:400;color:var(--gray-400);font-size:12px;">free, open access</span>
+                </div>
+                <div class="flywheel-node" style="top:18%;right:0;">
+                    <div class="fw-icon" style="background:#D1FAE5;">&#128203;</div>
+                    More health data<br><span style="font-weight:400;color:var(--gray-400);font-size:12px;">reports, symptoms, vitals</span>
+                </div>
+                <div class="flywheel-node" style="bottom:18%;right:0;">
+                    <div class="fw-icon" style="background:#FEF3C7;">&#127919;</div>
+                    Better<br>personalization<br><span style="font-weight:400;color:var(--gray-400);font-size:12px;">smarter recommendations</span>
+                </div>
+                <div class="flywheel-node" style="bottom:0;left:50%;transform:translateX(-50%);">
+                    <div class="fw-icon" style="background:#FCE7F3;">&#128150;</div>
+                    Higher engagement<br><span style="font-weight:400;color:var(--gray-400);font-size:12px;">users keep coming back</span>
+                </div>
+                <div class="flywheel-node" style="bottom:18%;left:0;">
+                    <div class="fw-icon" style="background:#F3E8FF;">&#128176;</div>
+                    More conversions<br><span style="font-weight:400;color:var(--gray-400);font-size:12px;">tests, consults, plans</span>
+                </div>
+                <div class="flywheel-node" style="top:18%;left:0;">
+                    <div class="fw-icon" style="background:#CCFBF1;">&#9889;</div>
+                    Better product<br><span style="font-weight:400;color:var(--gray-400);font-size:12px;">revenue funds capabilities</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-line-box">
+            <h3>The Bottom Line</h3>
+            <p>BFHL's current model reaches Indians through their employers.<br><strong style="color:#86EFAC;">BHealthy reaches Indians directly</strong> — through the one thing everyone cares about: their health.<br><br>Free to use. Genuinely useful from day one. Backed by infrastructure no competitor can replicate. And every conversation is a step closer to a BFHL customer.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ████ FOOTER ████ -->
+<div class="footer">
+    <p>BHealthy &bull; Bajaj Finserv Health &bull; Internal Document &bull; February 2026 &bull; Not for external distribution</p>
+</div>
+
+</body>
+</html>

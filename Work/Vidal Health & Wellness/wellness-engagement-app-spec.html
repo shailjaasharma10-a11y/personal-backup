@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wellness Engagement App — Product Spec</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root{
+    --blue:#005DAC;
+    --deep-blue:#19364F;
+    --grey:#EFF2F4;
+    --ink:#1C2B36;
+    --ink-soft:#5B6B76;
+    --line:#DCE3E8;
+    --amber:#C67C2D;
+    --green:#2E7D5B;
+    --violet:#6B5CA5;
+    --white:#FFFFFF;
+    --card:#FBFCFD;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--white); color:var(--ink);
+    font-family:'Inter',sans-serif; font-size:15px; line-height:1.6;
+  }
+  h1,h2,h3,h4{ font-family:'Fraunces',serif; color:var(--deep-blue); margin:0 0 .4em; }
+  a{color:var(--blue);}
+  .wrap{display:flex; max-width:1440px; margin:0 auto;}
+
+  /* ---- Sidebar TOC ---- */
+  nav.toc{
+    width:250px; min-width:250px; position:sticky; top:0; align-self:flex-start;
+    height:100vh; overflow-y:auto; padding:32px 16px 40px 26px; border-right:1px solid var(--line);
+    background:var(--grey);
+  }
+  nav.toc .brand{ font-family:'Fraunces',serif; font-weight:600; font-size:18px; color:var(--deep-blue); margin-bottom:2px;}
+  nav.toc .brand small{ display:block; font-family:'Inter'; font-weight:500; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); margin-top:4px;}
+  nav.toc ol{ list-style:none; padding:0; margin:22px 0 0; counter-reset:sec; }
+  nav.toc ol li{ counter-increment:sec; margin-bottom:2px; }
+  nav.toc ol li a{
+    display:flex; gap:8px; text-decoration:none; color:var(--ink); font-size:12.8px; font-weight:500;
+    padding:6px 8px; border-radius:6px;
+  }
+  nav.toc ol li a::before{ content: counter(sec, decimal-leading-zero); color:var(--blue); font-family:'JetBrains Mono'; font-size:11px; padding-top:1px;}
+  nav.toc ol li a:hover{ background:#E3EAF0; }
+
+  /* ---- Main ---- */
+  main{ flex:1; min-width:0; padding:48px 64px 120px; }
+  .cover{ margin-bottom:40px; padding-bottom:36px; border-bottom:2px solid var(--deep-blue); }
+  .cover .eyebrow{ font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--blue); font-weight:700; margin-bottom:14px;}
+  .cover h1{ font-size:40px; font-weight:600; max-width:780px; }
+  .cover p.sub{ font-size:16.5px; color:var(--ink-soft); max-width:680px; margin-top:14px;}
+  .meta-row{ display:flex; gap:36px; margin-top:28px; flex-wrap:wrap;}
+  .meta-row div{ font-size:12.5px; }
+  .meta-row div span{ display:block; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em; font-size:10.5px; margin-bottom:3px;}
+
+  /* ---- Taglines ---- */
+  .tagline-section{ margin-bottom:48px; }
+  .tagline-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px;}
+  .tagline-card{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .tagline-card .num{ font-family:'JetBrains Mono'; font-size:10.5px; color:var(--blue); font-weight:600;}
+  .tagline-card .line{ font-family:'Fraunces',serif; font-size:18px; color:var(--deep-blue); margin:4px 0 4px; font-weight:500;}
+  .tagline-card .why{ font-size:12.3px; color:var(--ink-soft);}
+
+  /* ---- Overview + pill nav ---- */
+  .overview-section{ margin-bottom:56px; }
+  .pillnav{ display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 30px; padding:14px; background:var(--grey); border-radius:12px; }
+  .pillnav a{
+    text-decoration:none; font-size:12.6px; font-weight:600; color:var(--deep-blue);
+    background:var(--white); border:1px solid var(--line); padding:7px 13px; border-radius:20px;
+  }
+  .pillnav a:hover{ background:var(--blue); color:var(--white); border-color:var(--blue); }
+  .overview-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .ov-card{ border:1px solid var(--line); border-radius:10px; padding:14px 16px; background:var(--card);}
+  .ov-card h4{ font-family:'Inter'; font-size:14px; font-weight:700; color:var(--deep-blue); margin:0 0 5px;}
+  .ov-card p{ font-size:12.8px; color:var(--ink-soft); margin:0;}
+
+  section.feature{ margin-bottom:76px; scroll-margin-top:24px; }
+  section.feature > .fhead{ display:flex; align-items:baseline; gap:14px; border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:16px;}
+  section.feature > .fhead .num{ font-family:'JetBrains Mono'; color:var(--blue); font-size:14px; font-weight:600;}
+  section.feature > .fhead h2{ font-size:27px; margin:0;}
+  section.feature > .fdesc{ color:var(--ink); font-size:14.5px; max-width:860px; margin-bottom:26px; background:var(--card); border:1px solid var(--line); border-left:3px solid var(--blue); padding:12px 16px; border-radius:0 8px 8px 0;}
+
+  .subfeature{ margin:30px 0 38px; padding-left:18px; border-left:3px solid var(--grey);}
+  .subfeature h3{ font-size:18px; color:var(--ink); margin-bottom:6px;}
+  .subfeature .tag{ display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:2px 8px; border-radius:20px; margin-left:8px; vertical-align:middle;}
+  .tag.core{ background:#E3EFFA; color:var(--blue);}
+  .tag.corp{ background:#FCEDE0; color:var(--amber);}
+  .tag.new{ background:#E5F2EB; color:var(--green);}
+  .tag.optional{ background:#EFEAF7; color:var(--violet);}
+
+  h4.block-label{ font-family:'Inter'; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); font-weight:700; margin:18px 0 8px;}
+
+  table{ width:100%; border-collapse:collapse; margin-bottom:8px; font-size:13.3px;}
+  table th{ text-align:left; background:var(--grey); color:var(--deep-blue); font-weight:600; padding:8px 10px; border:1px solid var(--line);}
+  table td{ padding:8px 10px; border:1px solid var(--line); vertical-align:top; color:var(--ink);}
+  table td.mono{ font-family:'JetBrains Mono'; font-size:11.8px; color:var(--blue);}
+
+  ol.journey{ margin:0 0 8px; padding-left:20px;}
+  ol.journey li{ margin-bottom:7px; }
+  ol.journey li b{ color:var(--deep-blue); }
+
+  .scenario-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:8px;}
+  .scenario{ background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px;}
+  .scenario .k{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--green); margin-bottom:4px;}
+
+  .edge-list{ background:#FCF8F1; border:1px solid #EFDFC2; border-radius:8px; padding:14px 16px; }
+  .edge-list ul{ margin:0; padding-left:18px;}
+  .edge-list li{ margin-bottom:6px; }
+  .edge-list li b{ color:var(--amber); }
+
+  .callout{ background:#EAF2FB; border-left:3px solid var(--blue); padding:10px 14px; border-radius:0 6px 6px 0; font-size:13.5px; margin:14px 0;}
+  .divider-sm{ height:1px; background:var(--line); margin:24px 0;}
+  code{ font-family:'JetBrains Mono'; font-size:12px; background:var(--grey); padding:1px 5px; border-radius:4px;}
+
+  @media (max-width:1000px){
+    nav.toc{ display:none; }
+    main{ padding:32px 22px; }
+    .scenario-grid, .overview-grid, .tagline-grid{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc">
+  <div class="brand">Wellness Engagement App<small>Product Specification · v2.0</small></div>
+  <ol>
+    <li><a href="#s1">Onboarding</a></li>
+    <li><a href="#s2">Homepage Feed</a></li>
+    <li><a href="#s3">Communities</a></li>
+    <li><a href="#s4">Events</a></li>
+    <li><a href="#s5">Challenges</a></li>
+    <li><a href="#s6">Profile</a></li>
+    <li><a href="#s7">Leaderboards & Gamification</a></li>
+    <li><a href="#s8">Rewards Store</a></li>
+    <li><a href="#s9">Notifications</a></li>
+    <li><a href="#s10">Search & Discovery</a></li>
+    <li><a href="#s11">Social Layer</a></li>
+    <li><a href="#s12">HR / Admin Console</a></li>
+    <li><a href="#s13">Settings & Privacy</a></li>
+    <li><a href="#s14">Appendix A: Taxonomy</a></li>
+    <li><a href="#s15">Appendix B: Taglines</a></li>
+  </ol>
+</nav>
+
+<main>
+
+  <div class="cover">
+    <div class="eyebrow">Product Requirements Document</div>
+    <h1>Corporate Wellness Engagement App</h1>
+    <p class="sub">A B2B2C mobile-first platform that turns individual wellness activity into a social, gamified, company-branded experience — connecting employees through interests, communities, events and challenges, while giving employers a visible pulse on org-wide engagement.</p>
+    <div class="meta-row">
+      <div><span>Audience</span>Corporate employees only (domain-verified)</div>
+      <div><span>Platform</span>Mobile-first, iOS/Android</div>
+      <div><span>Doc structure</span>Feature → Sub-feature → Screens → Happy Flow → Scenarios → Edge Cases</div>
+      <div><span>Status</span>Draft v2.0 for review</div>
+    </div>
+  </div>
+
+  <!-- ============ OVERVIEW + PILL NAV ============ -->
+  <div class="overview-section" id="overview">
+    <h2 style="font-size:22px;">Product Overview</h2>
+    <p style="color:var(--ink-soft); font-size:13.5px; max-width:820px;">Fourteen feature areas make up the product, spanning the employee-facing app and the HR-facing admin console. Tap any pill to jump straight to that section.</p>
+    <div class="pillnav">
+      <a href="#s1">Onboarding</a>
+      <a href="#s2">Homepage Feed</a>
+      <a href="#s3">Communities</a>
+      <a href="#s4">Events</a>
+      <a href="#s5">Challenges</a>
+      <a href="#s6">Profile</a>
+      <a href="#s7">Leaderboards & Gamification</a>
+      <a href="#s8">Rewards Store</a>
+      <a href="#s9">Notifications</a>
+      <a href="#s10">Search & Discovery</a>
+      <a href="#s11">Social Layer</a>
+      <a href="#s12">HR / Admin Console</a>
+      <a href="#s13">Settings & Privacy</a>
+      <a href="#s14">Appendix A: Taxonomy</a>
+      <a href="#s15">Appendix B: Taglines</a>
+    </div>
+    <div class="overview-grid">
+      <div class="ov-card"><h4>01 · Onboarding</h4><p>Brand intro with the signature ball animation, company-domain-verified login, interest + subcategory selection, social proof, guided walkthrough, and a one-time location enablement prompt.</p></div>
+      <div class="ov-card"><h4>02 · Homepage Feed</h4><p>The ranked, personalized home screen — with a Global/Company toggle, suggested communities, upcoming challenges, and a priority order tuned separately for returning vs. first-time users.</p></div>
+      <div class="ov-card"><h4>03 · Communities</h4><p>Backend/admin-created interest groups with events, leaderboard (where applicable), a feed, and Wall of Fame. Users join and participate but never create communities themselves.</p></div>
+      <div class="ov-card"><h4>04 · Events</h4><p>Public or private one-off/recurring activities — user-created, community-hosted, or corporate-hosted — with approval flows, sharing, and companion-seeking event types.</p></div>
+      <div class="ov-card"><h4>05 · Challenges</h4><p>Always-private, template-based, metric-tracked competitions — user-created (time-bound) or app-created evergreen challenges with rolling enrollment.</p></div>
+      <div class="ov-card"><h4>06 · Profile</h4><p>Identity, stats, badges/levels, editable interests, location, company/email, and profile photo — the personal hub of the app.</p></div>
+      <div class="ov-card"><h4>07 · Leaderboards & Gamification</h4><p>Social-points-driven ranking at the personal, community, and company level, plus badges, levels, and one-time health data linking that syncs everywhere.</p></div>
+      <div class="ov-card"><h4>08 · Rewards Store</h4><p>Redeem social points for vouchers, perks, and company-sponsored rewards.</p></div>
+      <div class="ov-card"><h4>09 · Notifications</h4><p>Real-time and digest notifications across social, events, challenges, communities, and corporate categories.</p></div>
+      <div class="ov-card"><h4>10 · Search & Discovery</h4><p>Optional unified search across people, communities, events and challenges — recommended for a later phase once content volume grows.</p></div>
+      <div class="ov-card"><h4>11 · Social Layer</h4><p>Shared primitives — like/react, follow, share, report — reused across Feed, Community, Wall of Fame and Events.</p></div>
+      <div class="ov-card"><h4>12 · HR / Admin Console</h4><p>Web console for the corporate point-of-contact — engagement analytics, community creation, sponsored challenges, and access management.</p></div>
+      <div class="ov-card"><h4>13 · Settings & Privacy</h4><p>Visibility controls, location and notification preferences, and account/data management.</p></div>
+      <div class="ov-card"><h4>14 · Appendix A: Taxonomy</h4><p>The full interest category and subcategory list used across onboarding and profile.</p></div>
+      <div class="ov-card"><h4>15 · Appendix B: Taglines</h4><p>Tagline options for the app, framed around connecting corporate employees beyond the workplace through shared interests.</p></div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 1. ONBOARDING -->
+  <!-- ============================================================ -->
+  <section class="feature" id="s1">
+    <div class="fhead"><span class="num">01</span><h2>Onboarding</h2></div>
+    <p class="fdesc">Converts a corporate employee into a fully profiled app user in six steps: brand intro → domain-verified login → interest selection → subcategory refinement → social proof → guided homepage walkthrough → one-time location enablement. Every step is designed to raise selection quality (interests, location) so downstream personalization actually works from day one.</p>
+
+    <div class="subfeature">
+      <h3>1.1 Splash / The Ball Intro <span class="tag core">Core</span></h3>
+      <p>First-open experience before any auth. A single ball — the app's signature motif — launches onto the screen and unfurls into the app name/logo lockup. On the user's first swipe, the ball detaches and does a travelling arc motion that physically carries the screen into the next card, rather than a generic slide/fade transition. This same ball becomes the app's persistent interaction anchor after onboarding: it reappears as a floating orb (bottom-center) used as the universal Create trigger (Events/Challenges) and as the signature transition motif for major screen-to-screen swipes and pull-to-refresh moments across the app — giving the whole product one consistent, recognizable piece of motion identity.</p>
+      <h4 class="block-label">Screens</h4>
+      <table>
+        <tr><th>Screen</th><th>Purpose</th><th>Key elements</th></tr>
+        <tr><td>Splash — Ball Launch</td><td>Brand entry, introduces the motif</td><td>Ball launches from bottom/center of screen, arcs upward, unfurls into the app name wordmark; settles into a resting bounce; "Get Started" CTA fades in beneath it</td></tr>
+        <tr><td>Value Card 1/3</td><td>"Join challenges with your team"</td><td>Ball sits docked at the base of the card as an anchor point; swiping drags the ball along, which arcs off-screen and re-enters to "deliver" the next card</td></tr>
+        <tr><td>Value Card 2/3</td><td>"Find people who share your interests"</td><td>Same ball-transition motion; skip option available</td></tr>
+        <tr><td>Value Card 3/3</td><td>"Compete, earn badges, get recognized"</td><td>Ball transition lands on primary CTA: Continue with Work Email</td></tr>
+      </table>
+      <h4 class="block-label">User journey — happy flow</h4>
+      <ol class="journey">
+        <li>App opens → ball launches and unfurls into the app name → settles.</li>
+        <li>User swipes → ball detaches, arcs across the screen, and "delivers" Value Card 1 in its wake.</li>
+        <li>User continues swiping through cards 2 and 3, each transition riding the same ball motion.</li>
+        <li>Taps <b>Continue with Work Email</b> → routes to domain login.</li>
+      </ol>
+      <div class="edge-list"><ul>
+        <li><b>Low-end device:</b> ball animation degrades to a simplified straight-line motion (no arc physics/particle trail) if frame rate drops below threshold; logic never blocks on animation completion.</li>
+        <li><b>Repeat installs:</b> if a valid session token exists on device, splash is skipped entirely and user lands on Homepage — the persistent ball/FAB is still present immediately.</li>
+        <li><b>Ball as persistent FAB — collision with content:</b> the docked ball/FAB auto-shrinks or docks to the edge when the user is scrolling through dense content (e.g. a leaderboard) so it never blocks a tap target.</li>
+      </ul></div>
+    </div>
+
+    <div class="subfeature">
+      <h3>1.2 Company-Domain Login & Verification <span class="tag core">Core</span><span class="tag corp">Corporate</span></h3>
+      <p>Access is restricted to verified corporate email domains. This is the gatekeeping layer that makes the whole product B2B2C — a user cannot get past this screen without a domain that has been onboarded (or auto-qualifies) as a client company.</p>
+      <h4 class="block-label">Screens</h4>
+      <table>
+        <tr><th>Screen</th><th>Purpose</th><th>Key elements</th></tr>
+        <tr><td>Work Email Entry</td><td>Capture email, kick off domain check</td><td>Email input, inline validation, "We only support company emails" microcopy</td></tr>
+        <tr><td>Domain Verification (loading)</td><td>Background check against client company domain list</td><td>Spinner/checklist animation (~1–2s), no user action needed</td></tr>
+        <tr><td>Company Confirmation</td><td>Confirms detected employer before OTP</td><td>Auto-filled company logo + name from domain match, "Not your company? Go back" link</td></tr>
+        <tr><td>OTP Entry</td><td>Verifies email ownership</td><td>6-digit OTP input, resend timer (30s), "Change email" link</td></tr>
+        <tr><td>Domain Not Supported</td><td>Blocks unregistered domains</td><td>Explains org isn't onboarded yet, "Request your company" form (captures email + company name for BD follow-up)</td></tr>
+      </table>
+      <h4 class="block-label">User journey — happy flow</h4>
+      <ol class="journey">
+        <li>User enters work email → taps Continue.</li>
+        <li>System extracts domain, runs background check against the client-company domain registry.</li>
+        <li>Match found → Company Confirmation screen shows employer logo/name → user taps Confirm.</li>
+        <li>OTP auto-sent to email → user enters OTP (auto-read via SMS/email intent where supported).</li>
+        <li>OTP verified → proceeds to Interest Selection.</li>
+      </ol>
+      <h4 class="block-label">Scenarios</h4>
+      <div class="scenario-grid">
+        <div class="scenario"><div class="k">Personal email domain used</div>Gmail/Yahoo/etc. rejected immediately at entry with "Please use your work email" — no domain check triggered.</div>
+        <div class="scenario"><div class="k">Domain matches, but company inactive</div>Company was a client but contract lapsed → same messaging as unsupported domain, routes to "Request your company."</div>
+        <div class="scenario"><div class="k">Subsidiary / regional domain</div>e.g. <code>company.co.in</code> vs <code>company.com</code> — domain registry supports wildcard/alias mapping to one parent company record for unified leaderboards.</div>
+        <div class="scenario"><div class="k">Freelancer / contractor email</div>Domain flagged as "restricted access" — allowed to view company page as read-only guest, blocked from challenges/leaderboards (configurable per client).</div>
+      </div>
+      <div class="edge-list"><ul>
+        <li><b>OTP not received:</b> resend after 30s cooldown, max 5 resends/hour, fallback support link after 3 failed attempts.</li>
+        <li><b>OTP expired:</b> 10-minute validity; expired code shows inline error, generates fresh OTP on request.</li>
+        <li><b>Email typo on resend:</b> "Change email" resets the whole flow back to domain check, doesn't just resend to the typo'd address.</li>
+        <li><b>Same email, second device:</b> triggers device-switch confirmation; old session invalidated after new OTP success.</li>
+        <li><b>Company acquired/renamed mid-lifecycle:</b> domain registry needs an alias-merge tool so historical user data reattaches to new company record without creating duplicate leaderboard entries.</li>
+      </ul></div>
+    </div>
+
+    <div class="subfeature">
+      <h3>1.3 Interest Selection <span class="tag core">Core</span></h3>
+      <p>Minimum 3 interests required to proceed. This is the primary personalization signal for feed ranking, community suggestions, and event surfacing.</p>
+      <h4 class="block-label">Screens</h4>
+      <table>
+        <tr><th>Screen</th><th>Purpose</th><th>Key elements</th></tr>
+        <tr><td>Interest Grid</td><td>Top-level category multi-select</td><td>Icon + label tiles in a grid, tap to select (checkmark state), live counter "2 of 3 minimum selected", Continue CTA disabled until 3+</td></tr>
+      </table>
+      <p style="font-size:13px;color:var(--ink-soft)">See <a href="#s14">Appendix A: Taxonomy</a> for the full category list and which categories carry subcategories.</p>
+      <h4 class="block-label">User journey — happy flow</h4>
+      <ol class="journey">
+        <li>User taps interest tiles (e.g. Sports, Fitness, Reading) — selected state highlights immediately.</li>
+        <li>Counter updates live; once 3+ selected, Continue CTA activates.</li>
+        <li>Taps Continue → routes to Subcategory Selection <i>only for the selected categories that have subcategories</i>.</li>
+      </ol>
+      <div class="edge-list"><ul>
+        <li><b>User selects fewer than 3:</b> Continue stays disabled; tapping it anyway shakes the button and shows "Pick at least 3 to help us personalize your feed."</li>
+        <li><b>User selects all categories:</b> allowed, no upper cap, but subcategory screen paginates by category to avoid overwhelming the user.</li>
+        <li><b>User backgrounds the app mid-selection:</b> selections persist locally and resume on return within the same onboarding session.</li>
+      </ul></div>
+    </div>
+
+    <div class="subfeature">
+      <h3>1.4 Subcategory Selection <span class="tag core">Core</span></h3>
+      <p>Shown only for categories that have defined subcategories (Sports, Fitness, Activity — see Appendix). Categories without subcategories (Reading, Music, Photography, etc.) skip straight through.</p>
+      <h4 class="block-label">Screens</h4>
+      <table>
+        <tr><th>Screen</th><th>Purpose</th><th>Key elements</th></tr>
+        <tr><td>Subcategory Picker — per category</td><td>Refine interest within a parent category</td><td>Section header per category ("Sports"), chip-style multi-select subcategories, "Select at least 1" hint, progress dots if multiple categories queued</td></tr>
+      </table>
+      <h4 class="block-label">User journey — happy flow</h4>
+      <ol class="journey">
+        <li>System shows subcategory chips only for categories the user picked that qualify (e.g. Sports → Badminton, Cricket, Football...).</li>
+        <li>User selects at least 1 subcategory per qualifying category, taps Next.</li>
+        <li>If multiple qualifying categories were chosen, screens queue sequentially (Sports → Fitness → Activity).</li>
+        <li>Once all subcategory screens are cleared → routes to Social Proof / "People Like You" screen.</li>
+      </ol>
+      <div class="scenario-grid">
+        <div class="scenario"><div class="k">Category with no subcategory chosen</div>User picked only Reading + Music + Photography (all non-subcategory) → this whole step is skipped entirely, straight to Social Proof.</div>
+        <div class="scenario"><div class="k">Mixed selection</div>User picked Sports + Reading + Fitness → subcategory screens shown only for Sports and Fitness, in the order originally selected.</div>
+      </div>
+      <div class="edge-list"><ul>
+        <li><b>User selects a parent category but 0 subcategories:</b> Next stays disabled with "Pick at least one" — parent-level interest alone isn't specific enough for matching.</li>
+        <li><b>New subcategory added later (taxonomy evolves):</b> existing users are not forced back into onboarding; subcategory appears as an optional suggestion inside Profile → Edit Interests.</li>
+      </ul></div>
+    </div>
+
+    <div class="subfeature">
+      <h3>1.5 Social Proof Screen <span class="tag core">Core</span><span class="tag corp">Corporate</span></h3>
+      <p>Post-selection splash that shows the user they're joining a live, populated network — not an empty app. Pulls three data cuts: colleagues (same company), same-city users, and interest-overlap users.</p>
+      <h4 class="block-label">Screens</h4>
+      <table>
+        <tr><th>Screen</th><th>Purpose</th><th>Key elements</th></tr>
+        <tr><td>People Like You</td><td>Social proof / reduce cold-start feeling</td><td>3 horizontally scrollable rails: "From {Company}", "Near you in {City}", "Shares your interests"; avatar stacks with counts ("48 people from Acme Corp"); optional "Follow" quick actions</td></tr>
+      </table>
+      <h4 class="block-label">User journey — happy flow</h4>
+      <ol class="journey">
+        <li>Screen loads with pre-fetched counts for the three rails.</li>
+        <li>User optionally follows a few suggested people (not required).</li>
+        <li>Taps Continue → routes into Homepage with the guided walkthrough auto-triggered.</li>
+      </ol>
+      <div class="edge-list"><ul>
+        <li><b>New company with very few registered users:</b> "From {Company}" rail shows a "Be one of the first from {Company} 🎉" state instead of an empty rail.</li>
+        <li><b>City data unavailable/not granted:</b> since location isn't requested until Section 1.7, "Near you" rail runs on IP-level city estimate only, or is omitted gracefully if unavailable — never blocks this screen.</li>
+        <li><b>Zero interest overlap found (very niche combo):</b> falls back to showing people with at least 1 overlapping interest instead of exact 3-way match.</li>
+      </ul></div>
+    </div>
+
+    <div class="subfeature">
+      <h3>1.6 Guided Homepage Walkthrough <span class="tag core">Core</span></h3>
+      <p>First-time coach-mark tour overlaying the real homepage so users understand the layout instead of landing on an unexplained feed.</p>
+      <h4 class="block-label">Screens</h4>
+      <table>
+        <tr><th>Screen</th><th>Purpose</th><th>Key elements</th></tr>
+        <tr><td>Coach-mark overlay (sequential)</td><td>Explain each homepage zone in order</td><td>Spotlight/dim overlay, tooltip pointing at section (Global/Company toggle → Challenges → Events → Communities → Wall of Fame → the ball/FAB → Profile), "Next / Skip tour" controls, progress dots</td></tr>
+      </table>
+      <h4 class="block-label">User journey — happy flow</h4>
+      <ol class="journey">
+        <li>Homepage renders behind a dimmed overlay; first spotlight lands on the Global/Company toggle.</li>
+        <li>User taps Next through each spotlighted section in the same priority order the feed itself uses.</li>
+        <li>Final tooltip highlights the ball/FAB + profile icon → "Got it" dismisses tour, which then hands off directly into the Location Enablement screen.</li>
+      </ol>
+      <div class="edge-list"><ul>
+        <li><b>User skips tour:</b> tour is marked complete in profile flags; never auto-triggers again, but is reachable via Profile → Help → Replay Tour. Skipping still routes into Location Enablement next.</li>
+        <li><b>Homepage layout has no active challenges yet (new user, none joined):</b> tour dynamically points at whatever the actual first rendered rail is (per the first-time-user priority order in Section 2), not a hardcoded target.</li>
+      </ul></div>
+    </div>
+
+    <div class="subfeature">
+      <h3>1.7 Location Enablement <span class="tag core">Core</span><span class="tag new">New</span></h3>
+      <p>A single, one-time prompt shown immediately after the walkthrough completes (or is skipped) — not during interest selection, and not repeated on every launch. Powers city-level leaderboard filters and "Near you" discovery.</p>
+      <h4 class="block-label">Screens</h4>
+      <table>
+        <tr><th>Screen</th><th>Purpose</th><th>Key elements</th></tr>
+        <tr><td>Enable Location</td><td>Explain benefit, request permission once</td><td>Illustration, "See leaderboards and events near you in {detected city}" copy, Enable Location CTA, "Not now" skip link</td></tr>
+        <tr><td>System permission dialog</td><td>OS-level location permission</td><td>Standard iOS/Android prompt, triggered only after the in-app explainer, never cold</td></tr>
+      </table>
+      <h4 class="block-label">User journey — happy flow</h4>
+      <ol class="journey">
+        <li>Walkthrough ends → Location Enablement screen appears once.</li>
+        <li>User taps Enable Location → OS permission dialog → Allow.</li>
+        <li>City is detected and stored to profile automatically; user lands on Homepage.</li>
+      </ol>
+      <div class="edge-list"><ul>
+        <li><b>User taps "Not now":</b> screen is dismissed permanently (never re-shown as a full-screen prompt); city filters remain unset until the user manually adds a location in Profile (see <a href="#s6">Profile</a>) or enables location later from Settings.</li>
+        <li><b>User denies OS permission:</b> same fallback as "Not now" — no repeated nagging; a single, dismissible banner may appear later on the Community Leaderboard screen where city filtering would otherwise be unusable.</li>
+        <li><b>User manually edits city later in Profile:</b> manual entry always takes precedence over device GPS for leaderboard/discovery purposes, useful for travel or remote-work scenarios.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 2. HOMEPAGE FEED -->
+  <!-- ============================================================ -->
+  <section class="feature" id="s2">
+    <div class="fhead"><span class="num">02</span><h2>Homepage Feed</h2></div>
+    <p class="fdesc">A single, ranked, personalized feed accessible via a Global/Company toggle at the very top — not two separate pages. Users land on <b>Global</b> by default; switching to <b>Company</b> re-scopes every rail (challenges, events, communities, wall of fame) to just their employer, without navigating away. Ranking logic differs for users with an activity history ("happy flow") vs. brand-new users with no joins yet ("first-time flow").</p>
+
+    <div class="subfeature">
+      <h3>2.1 Global / Company Toggle <span class="tag core">Core</span><span class="tag corp">Corporate</span><span class="tag new">New</span></h3>
+      <h4 class="block-label">Screens</h4>
+      <table>
+        <tr><th>Screen</th><th>Purpose</th><th>Key elements</th></tr>
+        <tr><td>Homepage — Global (default)</td><td>Cross-company view, all content the user is eligible to see</td><td>Sticky segmented toggle at top: "Global | {Company Name}"; Global selected on first load, every session</td></tr>
+        <tr><td>Homepage — Company</td><td>Company-only view</td><td>Same toggle, Company segment active; company banner/logo strip appears beneath the toggle; identical rail order and card types, filtered to company only</td></tr>
+      </table>
+      <h4 class="block-label">User journey — happy flow</h4>
+      <ol class="journey">
+        <li>User opens the app and always lands on Global first, regardless of last session's toggle state.</li>
+        <li>Scrolls the Global feed (see 2.2/2.3 ranking).</li>
+        <li>Taps the "{Company Name}" segment → feed re-renders in place with the same section order, now scoped to company-only challenges, events, communities and Wall of Fame.</li>
+        <li>Can jump to the <a href="#s7">Company Leaderboard</a> from a pinned banner at the top of the Company view.</li>
+      </ol>
+      <div class="edge-list"><ul>
+        <li><b>Small company (few employees):</b> sparse Company-view sections show a "Grow your company's presence — invite colleagues" prompt instead of empty states.</li>
+        <li><b>Toggle state persistence:</b> the app deliberately resets to Global on every fresh app open (not sticky across sessions) so users don't miss cross-company content by forgetting they're scoped to Company view — persists only within a single session's navigation.</li>
+      </ul></div>
+    </div>
+
+    <div class="subfeature">
+      <h3>2.2 Ranking Logic — Returning User (Happy Flow) <span class="tag core">Core</span></h3>
+      <h4 class="block-label">Priority order</h4>
+      <table>
+        <tr><th>#</th><th>Section</th><th>Rule</th></tr>
+        <tr><td>1</td><td>Active Challenges</td><td>Joined challenges shown first, then ongoing-but-not-joined challenges</td></tr>
+        <tr><td>2</td><td>Joined Events</td><td>Chronological, nearest upcoming first</td></tr>
+        <tr><td>3</td><td>Joined Communities</td><td>Recent activity first (new post/event in community bumps it up)</td></tr>
+        <tr><td>4</td><td>Suggested Communities</td><td>Backend-curated, interest-matched communities the user hasn't joined yet</td></tr>
+        <tr><td>5</td><td>Upcoming Events</td><td>Interest-matched events first, then generic/company-wide events</td></tr>
+        <tr><td>6</td><td>Upcoming Challenges</td><td>Challenges with a future start date the user hasn't joined, interest-matched first</td></tr>
+        <tr><td>7</td><td>Wall of Fame</td><td>Company achievers — top performers, badge unlocks, milestone completions</td></tr>
+      </table>
+      <h4 class="block-label">User journey — happy flow</h4>
+      <ol class="journey">
+        <li>User opens app on Global view → feed loads top-to-bottom in the priority order above.</li>
+        <li>Scrolls through Active Challenges, taps into one they've joined to log progress.</li>
+        <li>Continues to Joined Events, taps an event card to see details/directions.</li>
+        <li>Sees Suggested Communities (e.g. a Cycling Club, matching their Activity interest) and joins one with a single tap.</li>
+        <li>Scrolls to Upcoming Events → sees interest-matched suggestions first → joins one.</li>
+        <li>Sees Upcoming Challenges → a Step Challenge starting Monday → joins in advance.</li>
+        <li>Reaches Wall of Fame → sees a colleague hit a milestone → taps to congratulate (reaction).</li>
+      </ol>
+    </div>
+
+    <div class="subfeature">
+      <h3>2.3 Ranking Logic — First-Time User <span class="tag core">Core</span><span class="tag new">New</span></h3>
+      <p>A user with zero challenge/event history but who joined communities during onboarding gets a different entry order, since Active Challenges and Joined Events would otherwise render empty.</p>
+      <h4 class="block-label">Priority order</h4>
+      <table>
+        <tr><th>#</th><th>Section</th><th>Rule</th></tr>
+        <tr><td>1</td><td>Joined Communities</td><td>Communities followed/auto-suggested from interest selection</td></tr>
+        <tr><td>1a</td><td>&nbsp;&nbsp;↳ within each community</td><td>Active events shown first; if none, leaderboard/feed shown — <i>except</i> communities without a leaderboard concept (e.g. Photography Club), where feed always takes priority over leaderboard when no event is active</td></tr>
+        <tr><td>2</td><td>Suggested Communities</td><td>Backend-curated, interest-matched, not yet joined — surfaces here prominently since Joined Communities may be thin</td></tr>
+        <tr><td>3</td><td>Upcoming Events</td><td>Interest-matched first, then generic</td></tr>
+        <tr><td>4</td><td>Upcoming Challenges (incl. evergreen app challenges)</td><td>Since the user hasn't joined anything yet, this doubles as a nudge to join the always-running app challenges</td></tr>
+        <tr><td>5</td><td>Wall of Fame</td><td>Same as happy flow</td></tr>
+      </table>
+      <div class="callout">Rule of thumb: the feed always leads with whatever the user has already opted into (communities → events → challenges), and only falls back to discovery content (suggested communities, generic upcoming events, Wall of Fame) once personalized content runs out.</div>
+      <h4 class="block-label">Scenarios</h4>
+      <div class="scenario-grid">
+        <div class="scenario"><div class="k">User joined 1 community, it has an active event</div>Homepage shows that community card with the event surfaced inline; tapping it deep-links to the event detail, not the community home.</div>
+        <div class="scenario"><div class="k">User joined Photography Club only, no active event</div>Community card shows the feed preview (recent posts/photos) instead of a leaderboard, since Photography Club has leaderboard disabled.</div>
+        <div class="scenario"><div class="k">User joined a Running Club, no active event</div>Community card shows leaderboard preview (e.g. weekly distance) since Running Club has leaderboard enabled by default.</div>
+        <div class="scenario"><div class="k">User joined zero communities during onboarding</div>Feed skips straight to Suggested Communities as section 1.</div>
+      </div>
+      <div class="edge-list"><ul>
+        <li><b>User has joined communities but none have recent activity:</b> community rail still shows (not hidden) with a "Nothing new — explore events" prompt rather than disappearing.</li>
+        <li><b>User's city/company has no upcoming events at all:</b> Upcoming Events section shows a "No events yet — be the first to create one" empty state with a Create Event CTA instead of collapsing.</li>
+        <li><b>Feed re-ranking mid-session:</b> if a user joins a challenge while scrolling, the Active Challenges rail should NOT jump/reorder mid-scroll on the same session — re-ranking applies on next app open, to avoid disorienting the user.</li>
+      </ul></div>
+    </div>
+
+    <div class="subfeature">
+      <h3>2.4 Feed Card Types <span class="tag core">Core</span></h3>
+      <table>
+        <tr><th>Card</th><th>Content</th></tr>
+        <tr><td>Challenge card</td><td>Title, type icon (weight loss/steps/etc), prize teaser, progress bar, days remaining, participant avatars</td></tr>
+        <tr><td>Upcoming Challenge card</td><td>Title, start date, template type, prize teaser, "starts in X days" tag, one-tap Join</td></tr>
+        <tr><td>Event card</td><td>Cover image, date/time, location or virtual tag, host (incl. corporate host badge), going/interested count</td></tr>
+        <tr><td>Community card</td><td>Cover, member count, "what's inside" preview (event / leaderboard snippet / feed snippet)</td></tr>
+        <tr><td>Suggested Community card</td><td>Cover, why-suggested tag ("Matches your interest: Running"), member count, one-tap Join</td></tr>
+        <tr><td>Wall of Fame card</td><td>Achiever photo, achievement text, company tag, reaction bar</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 3. COMMUNITIES -->
+  <!-- ============================================================ -->
+  <section class="feature" id="s3">
+    <div class="fhead"><span class="num">03</span><h2>Communities</h2></div>
+    <p class="fdesc">Interest-based groups (e.g. Running Club, Photography Club, Board Game Nights) that bundle events, a feed, and — for applicable community types — a leaderboard and Wall of Fame. All communities are created and configured from the backend/HR-Admin Console (see <a href="#s12">HR / Admin Console</a>); users can join, leave, participate, and — if appointed — lightly moderate, but cannot create a community themselves.</p>
+
+    <div class="subfeature">
+      <h3>3.1 Community Home <span class="tag core">Core</span></h3>
+      <h4 class="block-label">Screens</h4>
+      <table>
+        <tr><th>Screen</th><th>Purpose</th><th>Key elements</th></tr>
+        <tr><td>Community Directory</td><td>Browse/join backend-created communities</td><td>Grid of community cards by category, "Joined" vs "Suggested for you" sections, search</td></tr>
+        <tr><td>Community Home</td><td>Landing page after tapping a community</td><td>Tabs: Events · Leaderboard (if applicable) · Feed · Wall of Fame; member count, join/leave CTA</td></tr>
+        <tr><td>Community Leaderboard</td><td>Ranked member activity within community</td><td>Rank list, filter chips: <b>City</b> / <b>Organization</b>; for activity-based communities (Running, Cycling, Swimming), a one-time <b>"Link Health Data"</b> banner; current user's rank pinned at bottom if off-screen</td></tr>
+        <tr><td>Community Feed</td><td>Posts, photos, updates from members</td><td>Chronological/algorithmic post list, like/react, post-creation composer</td></tr>
+        <tr><td>Community Wall of Fame</td><td>Top achievers within this specific community</td><td>Monthly top 3 highlighted, badge callouts</td></tr>
+      </table>
+      <h4 class="block-label">Health Data Linking <span class="tag new">New</span></h4>
+      <p style="font-size:13.8px;">For activity-type communities where the leaderboard metric maps to a wearable/health-app stat (distance, steps, active minutes), the Community Leaderboard shows a one-time <b>"Link Health Data"</b> prompt (Google Fit / Apple Health / Fitbit). This is a single, platform-wide linking action — once connected here, the same data syncs automatically into: Challenge progress logging (see <a href="#s5">Challenges</a>), Profile stats, and every other community leaderboard that shares the same metric. The user is never asked to re-link per feature.</p>
+      <h4 class="block-label">User journey — happy flow</h4>
+      <ol class="journey">
+        <li>User taps a community from Homepage or Directory.</li>
+        <li>Lands on the tab that has the most relevant live content: an active event first, then leaderboard (or feed, if leaderboard is disabled for that community type), matching the same priority rule used on Homepage.</li>
+        <li>Browses Events tab to see internal community events; joins one.</li>
+        <li>Checks Leaderboard for the Running Club, sees the "Link Health Data" banner, connects Google Fit once.</li>
+        <li>From this point on, weekly distance auto-populates the leaderboard, any Running-related challenge, and their Profile stats — no manual entry needed.</li>
+        <li>Posts an update to the Feed after completing an activity.</li>
+      </ol>
+      <h4 class="block-label">Scenarios</h4>
+      <div class="scenario-grid">
+        <div class="scenario"><div class="k">Running Club (leaderboard-enabled type)</div>Tabs default to Leaderboard when no active event; ranks by weekly distance logged, auto-synced once health data is linked.</div>
+        <div class="scenario"><div class="k">Photography Club (leaderboard-disabled type)</div>Leaderboard tab is hidden entirely from nav (not just deprioritized); Feed is the default landing tab when no active event; no health-data prompt shown (not an activity-metric community).</div>
+        <div class="scenario"><div class="k">City filter with too few members</div>If fewer than 5 members exist in the user's city within a community, filter shows "Not enough members in {City} yet — showing organization-wide" fallback.</div>
+        <div class="scenario"><div class="k">Org filter across multiple companies</div>Cross-company communities (e.g. a citywide "Cricket Club" open to all client companies) show Org filter as a dropdown of all participating companies, not just the user's own.</div>
+      </div>
+      <div class="edge-list"><ul>
+        <li><b>Community type doesn't fit clean "leaderboard vs no-leaderboard" binary</b> (e.g. Book Club — some metrics like books-read could be leaderboard-worthy): each community has a config flag <code>leaderboard_enabled: true/false</code> set at creation by the Admin Console, not inferred from category.</li>
+        <li><b>Duplicate/near-duplicate communities</b> (e.g. two "Badminton Club" groups accidentally created): prevented at the source since only Admin Console can create communities, with a name-collision warning shown to the admin at creation time.</li>
+        <li><b>User wants a community that doesn't exist yet:</b> in-app "Suggest a Community" feedback form routes the request to the HR/Admin Console for review — this is a suggestion, not a creation flow; the community is still built and configured on the backend if approved.</li>
+        <li><b>Health data permission revoked after linking:</b> leaderboard falls back to last-synced value, flagged as "stale" after 7 days of no sync, with a re-link prompt — never silently shows outdated data as current.</li>
+        <li><b>Device doesn't support health data sync:</b> manual entry remains available as a fallback on the leaderboard/challenge log screen; manual entries can be visually flagged for leaderboard integrity per admin config.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 4. EVENTS -->
+  <!-- ============================================================ -->
+  <section class="feature" id="s4">
+    <div class="fhead"><span class="num">04</span><h2>Events</h2></div>
+    <p class="fdesc">One-off or recurring activities, public or private, that can be created by any user, a community, or a company/corporate partner. Covers everything from a board-game night to a partner-hosted concert meetup.</p>
+
+    <div class="subfeature">
+      <h3>4.1 Event Discovery <span class="tag core">Core</span></h3>
+      <h4 class="block-label">Screens</h4>
+      <table>
+        <tr><th>Screen</th><th>Purpose</th><th>Key elements</th></tr>
+        <tr><td>Events Hub</td><td>Browse all events</td><td>Two rails: "For You" (interest-matched), then "All Events" (generic/company-wide); filter chips: date, category, virtual/in-person, public/private-visible</td></tr>
+        <tr><td>Event Detail</td><td>Full event info + join flow</td><td>Cover, date/time/location, host card (with corporate host badge if applicable, e.g. "Hosted by Rhea, Google"), description, attendee avatars, Join/Request-to-Join CTA, Share button</td></tr>
+      </table>
+      <h4 class="block-label">Event Card — upfront vs. on-view information</h4>
+      <table>
+        <tr><th>Where</th><th>What's shown</th></tr>
+        <tr><td><b>Event Card</b><br>(Homepage, Events Hub, Community tab)</td><td>Cover image · Title · Category/interest tag · Date & short time (e.g. "Sat, 12 Jul · 7:00 PM") · Location type tag (In-person + city, or Virtual) · Host name/logo with corporate host badge if applicable · Going/interested count (avatar stack) · Public/Private lock icon</td></tr>
+        <tr><td><b>Event Detail</b><br>(on tap)</td><td>Full description · Exact address with map / virtual join link · Full attendee list · Capacity & waitlist status · Approval requirement + Join/Request-to-Join CTA · Recurrence pattern (if series) · Share button · Related community link · Report option · For companion-seeking events: direct-message entry point once matched</td></tr>
+      </table>
+      <div class="callout">Rule of thumb: the card answers "should I care?" (what, when, roughly where, who's hosting, how many are going) — the detail screen answers "how do I actually go?" (exact location, full attendee context, and the join mechanics).</div>
+      <h4 class="block-label">User journey — happy flow</h4>
+      <ol class="journey">
+        <li>User opens Events Hub → sees interest-matched events first (e.g. Badminton meetup, since user selected Badminton).</li>
+        <li>Taps an event → views detail → taps Join (public event) or Request to Join (private/approval-required event).</li>
+        <li>Host receives a join request notification, approves it.</li>
+        <li>User receives confirmation, event appears in their Joined Events (Homepage priority #2).</li>
+        <li>User taps Share to invite a colleague via in-app share sheet or external link.</li>
+      </ol>
+      <h4 class="block-label">Scenarios</h4>
+      <div class="scenario-grid">
+        <div class="scenario"><div class="k">Corporate-hosted event</div>"Board Game Night — Hosted by Google" shows a verified corporate host badge; visible across all companies if flagged as cross-company, or restricted to invited companies only.</div>
+        <div class="scenario"><div class="k">Companion-seeking event (music community use case)</div>Event type "Looking for company" — e.g. "Going to Arijit Singh concert, need +1" — has a lightweight RSVP (no approval needed) and a direct-message thread that opens once 2+ people match.</div>
+        <div class="scenario"><div class="k">Private event, capacity-limited</div>Board game night capped at 8 → once full, Join CTA changes to "Join Waitlist"; auto-promotes next waitlisted user if someone drops out.</div>
+        <div class="scenario"><div class="k">Recurring event</div>"Weekly 5-a-side football" — user joins the series once, individual week instances auto-populate in Joined Events with per-week attendance toggle.</div>
+      </div>
+      <div class="edge-list"><ul>
+        <li><b>Event creator cancels after people joined:</b> all joined/waitlisted users get a push + in-app notification, event moves to a "Cancelled" state instead of being deleted (preserves history for cancelled-event analytics).</li>
+        <li><b>Event date passes with pending join requests:</b> unactioned requests auto-expire and requester is notified rather than left hanging indefinitely.</li>
+        <li><b>User tries to join two overlapping-time events:</b> soft warning shown ("This overlaps with {Event}") but not blocked — user's call.</li>
+        <li><b>Public event turns out to violate content policy</b> (e.g. inappropriate meetup): report flow available on every event detail page → routes to moderation queue, event auto-hidden above a report threshold pending review.</li>
+        <li><b>Cross-company private event visibility:</b> a company-internal event must never be discoverable by users outside that company, even via direct link, unless explicitly marked cross-company.</li>
+      </ul></div>
+    </div>
+
+    <div class="subfeature">
+      <h3>4.2 Create Event <span class="tag core">Core</span></h3>
+      <h4 class="block-label">Screens</h4>
+      <table>
+        <tr><th>Screen</th><th>Purpose</th><th>Key elements</th></tr>
+        <tr><td>Create Event — Basics</td><td>Core event info</td><td>Title, category, cover image, description, date/time (or recurring), location (map picker) or virtual link</td></tr>
+        <tr><td>Create Event — Visibility</td><td>Public vs private, capacity</td><td>Public/Private toggle, approval-required toggle (private only), max capacity, waitlist toggle, associate with a community (optional)</td></tr>
+        <tr><td>Create Event — Corporate options</td><td>Corporate host framing</td><td>"Host as {Company}" toggle (adds verified badge), restrict visibility to own company / open cross-company</td></tr>
+        <tr><td>Manage Requests</td><td>Approve/decline joiners</td><td>Request list with requester profile snippet, bulk-approve, decline with optional reason</td></tr>
+      </table>
+      <h4 class="block-label">User journey — happy flow</h4>
+      <ol class="journey">
+        <li>User taps the ball/FAB → Create → Event.</li>
+        <li>Fills basics, sets visibility (public event → no approval needed by default).</li>
+        <li>Publishes → event appears in Events Hub, is surfaced to interest-matched users first.</li>
+        <li>As join requests/RSVPs come in (for private events), creator reviews and approves from Manage Requests.</li>
+      </ol>
+      <div class="edge-list"><ul>
+        <li><b>Public event marked with approval-required by mistake:</b> UI disables "approval required" toggle whenever Public is selected — public events cannot require approval, to avoid a confusing contradiction; approval gating is a private-event-only concept.</li>
+        <li><b>Creator wants to edit event after people joined:</b> critical fields (date/time/location) trigger a re-notification to all joined attendees on save; non-critical fields (description typo fix) don't spam attendees.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 5. CHALLENGES -->
+  <!-- ============================================================ -->
+  <section class="feature" id="s5">
+    <div class="fhead"><span class="num">05</span><h2>Challenges</h2></div>
+    <p class="fdesc">Goal-based, tracked activities. Unlike events, challenges are always private (visible only to invited participants / the user's company or community) and always run against a defined template with a measurable metric. Two sources: user-created challenges (time-bound, invite-only) and app-created evergreen challenges (always running, open to opt-in).</p>
+
+    <div class="subfeature">
+      <h3>5.1 Challenge Templates <span class="tag core">Core</span></h3>
+      <table>
+        <tr><th>Template</th><th>Metric tracked</th><th>Typical duration</th><th>Typical prize</th></tr>
+        <tr><td>Weight Loss Challenge</td><td>Weight logged (self-reported, % change)</td><td>4–12 weeks</td><td>Cash voucher / fitness gear, tiered by rank</td></tr>
+        <tr><td>Walking / Step Challenge</td><td>Daily steps (health-app sync)</td><td>1–4 weeks</td><td>Wellness store credit, top 10</td></tr>
+        <tr><td>Running Distance Challenge</td><td>Cumulative km logged (health-app sync)</td><td>1–4 weeks</td><td>Running gear / event merchandise, top 3</td></tr>
+        <tr><td>Hydration Challenge</td><td>Glasses of water logged/day</td><td>1–2 weeks</td><td>Digital badge only (recognition-based)</td></tr>
+        <tr><td>Meditation Streak</td><td>Consecutive days of logged mindfulness session</td><td>7–21 days</td><td>Digital badge + Wall of Fame feature</td></tr>
+        <tr><td>Custom Challenge</td><td>Creator-defined metric + manual check-in</td><td>Creator-defined</td><td>Creator-defined (cash, gift, or recognition-only)</td></tr>
+      </table>
+      <div class="callout">App-created challenges (from this same template set) are <b>evergreen</b> — always live, rolling enrollment, reset on a fixed cadence (e.g. monthly step challenge resets 1st of every month) — vs. user-created challenges which have a fixed start/end date set by the creator.</div>
+    </div>
+
+    <div class="subfeature">
+      <h3>5.2 Challenge Prizes <span class="tag core">Core</span><span class="tag new">New</span></h3>
+      <p>Every challenge — app-created or user-created — displays a prize upfront, even if that prize is purely recognition (a badge, not a physical/monetary reward). This is what makes a challenge feel worth joining at a glance, before the user ever taps in.</p>
+      <h4 class="block-label">Screens</h4>
+      <table>
+        <tr><th>Screen</th><th>Purpose</th><th>Key elements</th></tr>
+        <tr><td>Create Challenge — Prize</td><td>Define the reward structure</td><td>Prize type (cash / voucher / merchandise / points / recognition-only), rank-based breakdown (1st / 2nd / 3rd / participation), for HR-sponsored challenges: budget pool + auto-fulfilment toggle</td></tr>
+        <tr><td>Prize Breakdown (within Challenge Detail)</td><td>Full transparency on who wins what</td><td>Rank-by-rank prize list, eligibility/redemption terms, sponsor attribution if HR-funded</td></tr>
+      </table>
+      <div class="edge-list"><ul>
+        <li><b>Sponsor withdraws or reduces prize mid-challenge:</b> not permitted after publish — a sponsored challenge's prize pool is locked at launch; if it must change, the challenge is cancelled with full transparency to participants rather than the prize being quietly downgraded.</li>
+        <li><b>Prize inventory exhausted</b> (e.g. limited-edition merchandise): auto-substitutes an equivalent-value alternative from the Rewards Store, disclosed to winners at the point of redemption, never a silent downgrade.</li>
+        <li><b>User-created challenge with no prize budget:</b> defaults to "Recognition-only" — still shown as a prize type (badge icon), never left blank, since a badge is itself a valid, motivating outcome.</li>
+      </ul></div>
+    </div>
+
+    <div class="subfeature">
+      <h3>5.3 Challenge Discovery & Participation <span class="tag core">Core</span></h3>
+      <h4 class="block-label">Screens</h4>
+      <table>
+        <tr><th>Screen</th><th>Purpose</th><th>Key elements</th></tr>
+        <tr><td>Challenges Hub</td><td>Joined + ongoing browse</td><td>"Joined" rail first, "Ongoing — not joined" rail second (matches Homepage rule 1:1), evergreen app challenges pinned at top of ongoing rail</td></tr>
+        <tr><td>Challenge Detail</td><td>Rules, progress, leaderboard, prizes</td><td>Template icon, metric + target, days remaining, personal progress ring, participant leaderboard, full prize breakdown, Join/Log Progress CTA</td></tr>
+        <tr><td>Log Progress</td><td>Daily/periodic check-in</td><td>Metric input — auto-populated for steps/distance if health data was linked via a Community Leaderboard (see <a href="#s3">Communities</a>), otherwise manual entry; streak indicator, photo-proof upload (optional, template-dependent)</td></tr>
+      </table>
+      <h4 class="block-label">Challenge Card — upfront vs. on-view information</h4>
+      <table>
+        <tr><th>Where</th><th>What's shown</th></tr>
+        <tr><td><b>Challenge Card</b><br>(Homepage, Challenges Hub)</td><td>Title · Template icon + type label · <b>Prize teaser</b> (icon + top prize headline, e.g. "🏆 Win: ₹5,000 Voucher" or "🎖️ Badge Challenge") · Progress bar/ring (if joined) or "Starts in X days" (if upcoming) · Days remaining · Participant avatars/count · Joined / Not Joined tag · Visibility scope icon (Company-wide / Community / Invite-only)</td></tr>
+        <tr><td><b>Challenge Detail</b><br>(on tap)</td><td>Full description & rules · Full rank-by-rank prize breakdown · Target metric & tracking method (auto-synced vs. manual) · Start/end date & eligibility · Full participant leaderboard · Redemption process & terms for the prize · Sponsor/creator attribution (incl. "HR-Sponsored" badge where relevant) · Join / Log Progress CTA</td></tr>
+      </table>
+      <div class="callout">Rule of thumb: the card sells the challenge in one glance — what it is, what you could win, and where you stand — the detail screen is where the fine print (rules, exact prize tiers, redemption terms) lives.</div>
+      <h4 class="block-label">User journey — happy flow</h4>
+      <ol class="journey">
+        <li>User opens Challenges Hub, sees joined challenges with live progress rings first.</li>
+        <li>Scrolls to ongoing-not-joined, sees the monthly evergreen Step Challenge with a "🏆 Win: Wellness Store Credit" prize teaser on the card, taps into it.</li>
+        <li>Views the full prize breakdown by rank on the Detail screen, joins instantly (no approval needed for app challenges).</li>
+        <li>Steps auto-populate daily since health data was already linked once in the Running Club's leaderboard — no separate connection needed here.</li>
+        <li>At challenge end, sees final leaderboard placement, wins the corresponding prize tier if podium, plus a badge.</li>
+      </ol>
+      <h4 class="block-label">Scenarios</h4>
+      <div class="scenario-grid">
+        <div class="scenario"><div class="k">User-created weight loss challenge, private to 5 invited friends</div>Invitees get a direct invite (not publicly joinable); creator can see everyone's logged weight trend, individual entries stay private to the participant + creator per data-sensitivity rules; prize (if any) is whatever the creator personally defined, shown clearly as "creator-funded," not HR-sponsored.</div>
+        <div class="scenario"><div class="k">Evergreen app challenge resets</div>Step Challenge resets monthly; prior month's final standings and prize outcome archive into user's Profile stats, new month starts everyone at 0 automatically with that cycle's prize refreshed on the card.</div>
+      </div>
+      <div class="edge-list"><ul>
+        <li><b>Sensitive metric (weight) privacy:</b> weight values are never shown on a public leaderboard — leaderboard ranks by % change only, raw numbers stay private to the individual.</li>
+        <li><b>User misses several days of logging:</b> streak-based challenges reset the streak but don't remove the user from the challenge; cumulative challenges simply show a flatlined period, not a penalty.</li>
+        <li><b>User has never linked health data:</b> manual entry fallback always available; synced vs. manual entries are visually flagged for leaderboard integrity (or manual entries are excluded from competitive ranking per admin config).</li>
+        <li><b>User tries to create a public challenge:</b> not possible by design — Create Challenge flow has no public/private toggle at all, only visibility scope (invite-only / community / whole company).</li>
+      </ul></div>
+    </div>
+
+    <div class="subfeature">
+      <h3>5.4 Create Challenge <span class="tag core">Core</span></h3>
+      <h4 class="block-label">Screens</h4>
+      <table>
+        <tr><th>Screen</th><th>Purpose</th><th>Key elements</th></tr>
+        <tr><td>Create Challenge — Template</td><td>Pick a template or custom</td><td>Template grid, preview of what's tracked</td></tr>
+        <tr><td>Create Challenge — Setup</td><td>Configure rules</td><td>Title, start/end date, target metric/goal, visibility scope (invite-only / community / company-wide-private)</td></tr>
+        <tr><td>Create Challenge — Prize</td><td>Define what's on offer</td><td>See 5.2 — prize type, rank breakdown, or recognition-only</td></tr>
+        <tr><td>Create Challenge — Invite</td><td>Add participants</td><td>Invite from contacts/colleagues, share invite link (still private — link only works for users within allowed scope)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 6. PROFILE -->
+  <!-- ============================================================ -->
+  <section class="feature" id="s6">
+    <div class="fhead"><span class="num">06</span><h2>Profile</h2></div>
+    <p class="fdesc">Personal identity, stats, achievements and account settings hub.</p>
+
+    <div class="subfeature">
+      <h3>6.1 Profile Overview <span class="tag core">Core</span></h3>
+      <h4 class="block-label">Screens</h4>
+      <table>
+        <tr><th>Screen</th><th>Purpose</th><th>Key elements</th></tr>
+        <tr><td>Profile Home</td><td>Snapshot of identity + stats</td><td>Photo, name, company + role tag, city, current level/badge tier, edit-profile pencil icon</td></tr>
+        <tr><td>Stats Summary</td><td>Quantified activity</td><td>Events participated, Challenges completed, Challenges won, Popularity score (from likes/reactions received)</td></tr>
+        <tr><td>Badges & Levels</td><td>Gamified progress</td><td>Earned badges grid, current level, progress bar to next level with explicit "X actions to go" counter, locked/greyed badges with unlock criteria shown</td></tr>
+        <tr><td>Edit Interests</td><td>Update personalization inputs</td><td>Same UI as onboarding interest+subcategory picker, pre-filled with current selections</td></tr>
+        <tr><td>Edit Profile</td><td>Update account details</td><td>Profile photo upload/crop, display name, <b>location (city)</b> — auto-filled if enabled in onboarding, manually editable/overridable, company (re-triggers domain verification if changed), email (re-triggers OTP if changed)</td></tr>
+        <tr><td>My Leaderboard Rank</td><td>Personal social-points standing</td><td>See <a href="#s7">Leaderboards & Gamification</a></td></tr>
+      </table>
+      <h4 class="block-label">User journey — happy flow</h4>
+      <ol class="journey">
+        <li>User taps Profile from bottom nav.</li>
+        <li>Views stats summary, taps Badges to see progress toward next tier ("3 more challenges to unlock Gold").</li>
+        <li>Taps Edit Interests to add "Cycling" after picking up a new hobby.</li>
+        <li>Taps Edit Profile → confirms/updates their city, updates profile photo.</li>
+      </ol>
+      <h4 class="block-label">Scenarios</h4>
+      <div class="scenario-grid">
+        <div class="scenario"><div class="k">User changes company</div>New employer's domain must independently pass the same domain-verification + OTP flow as onboarding; old company's leaderboard/community memberships are archived, not deleted, and don't transfer.</div>
+        <div class="scenario"><div class="k">User changes email within same company</div>e.g. alias change — requires OTP re-verification but does not disturb company/domain association or history.</div>
+        <div class="scenario"><div class="k">User adds location manually</div>Someone who tapped "Not now" during onboarding's Location Enablement (1.7) can add a city here at any time; this manual value drives city-filtered leaderboards exactly the same as a GPS-detected one.</div>
+        <div class="scenario"><div class="k">Popularity score calculation</div>Sum of likes/reactions received across feed posts, event photos, and Wall of Fame shout-outs, decayed slightly over time so it reflects recent activity, not just historic volume.</div>
+      </div>
+      <div class="edge-list"><ul>
+        <li><b>Company change mid-active-challenge:</b> user is auto-removed from company-scoped private challenges/communities at the old company; a confirmation modal warns of this before the change is finalized.</li>
+        <li><b>Profile photo moderation:</b> uploaded photos pass through automated content moderation before going live company-wide; flagged photos default to the initials-avatar until reviewed.</li>
+        <li><b>Removing an interest that has active joined content:</b> e.g. user removes "Running" but is mid-way through a Running Club challenge — existing memberships/challenges are unaffected, only future recommendations stop using that interest.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 7. LEADERBOARDS & GAMIFICATION -->
+  <!-- ============================================================ -->
+  <section class="feature" id="s7">
+    <div class="fhead"><span class="num">07</span><h2>Leaderboards & Gamification</h2></div>
+    <p class="fdesc">Cross-cutting system spanning individual, community, and company levels, all driven by a unified <b>social points</b> engine. Where a leaderboard's metric is health-data-driven, it draws on the single health data link established once, in a Community Leaderboard (see <a href="#s3">Communities</a>) — never asked for twice.</p>
+
+    <div class="subfeature">
+      <h3>7.1 Social Points Engine <span class="tag core">Core</span></h3>
+      <table>
+        <tr><th>Action</th><th>Points logic</th></tr>
+        <tr><td>Event created</td><td>Fixed points on publish; bonus if event reaches min. attendance</td></tr>
+        <tr><td>Event joined / attended</td><td>Points on join, bonus on verified attendance (check-in)</td></tr>
+        <tr><td>Challenge joined</td><td>Points on join</td></tr>
+        <tr><td>Challenge completed / won</td><td>Higher fixed points on completion, top-3 podium bonus</td></tr>
+        <tr><td>Community feed engagement</td><td>Small points for posting; likes received contribute to Popularity Score separately (not social points, to keep the two metrics distinct)</td></tr>
+        <tr><td>Referral (colleague joins app)</td><td>One-time bonus once referred user completes onboarding</td></tr>
+      </table>
+    </div>
+
+    <div class="subfeature">
+      <h3>7.2 Leaderboard Types <span class="tag core">Core</span></h3>
+      <h4 class="block-label">Screens</h4>
+      <table>
+        <tr><th>Leaderboard</th><th>Scope</th><th>Filters</th></tr>
+        <tr><td>Personal Leaderboard</td><td>All users, ranked by social points</td><td>City, Company, Interest/community</td></tr>
+        <tr><td>Community Leaderboard</td><td>Members of one community</td><td>City, Organization</td></tr>
+        <tr><td>Company Leaderboard <span class="tag corp">Corporate</span></td><td>Company vs. company — aggregate social score</td><td>Time period (weekly/monthly/all-time), industry/company-size cohort (optional, for fair comparison)</td></tr>
+      </table>
+      <h4 class="block-label">User journey — happy flow</h4>
+      <ol class="journey">
+        <li>User opens Leaderboard from Profile or a Community tab.</li>
+        <li>Defaults to their most relevant scope (own city + own company), using the location saved in Profile.</li>
+        <li>Applies filter chips to compare against a wider or narrower pool.</li>
+        <li>Taps into Company Leaderboard to see how their employer ranks against other client companies on aggregate engagement/social score — reinforces a friendly inter-company rivalry.</li>
+      </ol>
+      <div class="edge-list"><ul>
+        <li><b>Company leaderboard fairness across company sizes:</b> raw point totals unfairly favor bigger companies; leaderboard defaults to an <i>average social score per employee</i> view, with a toggle for raw totals.</li>
+        <li><b>Tie-breaking:</b> ties broken by most-recent point-earning activity, not alphabetically, to keep it feeling dynamic.</li>
+        <li><b>Gaming the system</b> (e.g. spam-joining and immediately leaving events for points): points are only credited on verified attendance/completion where possible, and abuse patterns are auto-flagged for admin review.</li>
+        <li><b>City filter used without location set:</b> if the user never enabled/entered a location, the City filter chip shows a prompt to add one (deep-links to Profile → Edit Profile) instead of silently defaulting to a wrong city.</li>
+      </ul></div>
+    </div>
+
+    <div class="subfeature">
+      <h3>7.3 Badges & Levels <span class="tag core">Core</span></h3>
+      <p>Two parallel gamified systems: <b>Badges</b> (discrete achievements, e.g. "First Challenge Won", "10 Events Attended") and <b>Levels</b> (cumulative tier, e.g. Bronze → Silver → Gold → Platinum, based on lifetime social points).</p>
+      <div class="edge-list"><ul>
+        <li><b>Badge criteria not yet met:</b> locked badges are still visible (greyed) with exact remaining requirement shown, e.g. "2 more events to unlock" — never hidden, to keep them motivating.</li>
+        <li><b>Level downgrade:</b> levels are lifetime cumulative and never decrease, even during inactive periods, to avoid punishing users for a lull — this differentiates Levels from the weekly/monthly-resetting Leaderboard rank.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 8. REWARDS STORE -->
+  <!-- ============================================================ -->
+  <section class="feature" id="s8">
+    <div class="fhead"><span class="num">08</span><h2>Rewards Store <span class="tag new">New</span></h2></div>
+    <p class="fdesc">Not explicitly requested, but standard in corporate wellness products — gives social points a tangible outlet beyond bragging rights, and gives HR a lever to sponsor specific behaviors (e.g. a company-funded reward catalog).</p>
+    <div class="subfeature">
+      <h3>8.1 Redemption <span class="tag corp">Corporate</span></h3>
+      <h4 class="block-label">Screens</h4>
+      <table>
+        <tr><th>Screen</th><th>Purpose</th><th>Key elements</th></tr>
+        <tr><td>Rewards Catalog</td><td>Browse redeemable perks</td><td>Points balance header, reward tiles (gift vouchers, extra leave hour, company-swag, ONDC wellness marketplace credit), points cost per item</td></tr>
+        <tr><td>Redeem Confirmation</td><td>Confirm spend</td><td>Points deduction preview, delivery/fulfillment info</td></tr>
+        <tr><td>Redemption History</td><td>Past redemptions</td><td>List with status (processing/shipped/delivered)</td></tr>
+      </table>
+      <div class="edge-list"><ul>
+        <li><b>Insufficient points:</b> item shown but Redeem CTA disabled, shows "Earn {X} more points" instead of hiding the item — keeps it aspirational.</li>
+        <li><b>Company-specific catalog:</b> some rewards are only available to employees of companies that opted to fund them (HR-sponsored perks) — non-eligible users see a "Not available for your company" state, not an error.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 9. NOTIFICATIONS -->
+  <!-- ============================================================ -->
+  <section class="feature" id="s9">
+    <div class="fhead"><span class="num">09</span><h2>Notifications <span class="tag new">New</span></h2></div>
+    <p class="fdesc">Cross-feature system driving re-engagement and time-sensitive actions (approvals, reminders, milestones) across every other section of the app.</p>
+    <div class="subfeature">
+      <h3>9.1 Notification Center <span class="tag core">Core</span></h3>
+      <table>
+        <tr><th>Category</th><th>Examples</th></tr>
+        <tr><td>Social</td><td>Someone liked/reacted to your post, congratulated your milestone, followed you</td></tr>
+        <tr><td>Events</td><td>Join request received/approved, event reminder (T-1 day, T-1 hour), event updated/cancelled</td></tr>
+        <tr><td>Challenges</td><td>Challenge starting soon, streak-at-risk reminder, you moved up the leaderboard, challenge ending in 24h</td></tr>
+        <tr><td>Communities</td><td>New event in a joined community, community leaderboard weekly recap</td></tr>
+        <tr><td>Corporate</td><td>Company-wide announcement, company leaderboard weekly standing, HR-sponsored challenge launch</td></tr>
+        <tr><td>Gamification</td><td>Badge unlocked, level up, close to next badge</td></tr>
+      </table>
+      <div class="edge-list"><ul>
+        <li><b>Notification fatigue:</b> per-category mute controls in Settings; digest mode (daily summary push instead of real-time) available.</li>
+        <li><b>Time-sensitive vs. digest-safe:</b> approvals/OTP-type notifications always bypass digest mode; social/gamification ones respect it.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 10. SEARCH & DISCOVERY -->
+  <!-- ============================================================ -->
+  <section class="feature" id="s10">
+    <div class="fhead"><span class="num">10</span><h2>Search & Discovery <span class="tag optional">Optional</span></h2></div>
+    <p class="fdesc">A unified search layer across people, communities, events and challenges. Marked optional / Phase 2 — the Homepage, Community Directory and Events Hub already surface most discovery needs at launch, so this can be sequenced in once content volume grows enough that browsing alone isn't sufficient.</p>
+    <div class="subfeature">
+      <h3>10.1 Global Search <span class="tag optional">Optional</span></h3>
+      <table>
+        <tr><th>Screen</th><th>Purpose</th><th>Key elements</th></tr>
+        <tr><td>Search</td><td>Find people, communities, events, challenges</td><td>Unified search bar, tabbed results (People / Communities / Events / Challenges), recent searches, trending in your company</td></tr>
+      </table>
+      <div class="edge-list"><ul>
+        <li><b>Cross-company privacy in People search:</b> users from other companies are discoverable only if they share a cross-company community; otherwise search returns "no result" rather than partially exposing them.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 11. SOCIAL LAYER -->
+  <!-- ============================================================ -->
+  <section class="feature" id="s11">
+    <div class="fhead"><span class="num">11</span><h2>Social Layer <span class="tag new">New</span></h2></div>
+    <p class="fdesc">Underlying primitives (likes, follow, share, report) that power Feed, Community Feed, Wall of Fame and Event pages — documented once here since they're reused everywhere. Commenting is intentionally excluded from scope; reactions and direct 1:1 messaging (e.g. the companion-seeking event flow) cover the social need without an open-ended comment surface to moderate.</p>
+    <div class="subfeature">
+      <h3>11.1 Reactions, Follow, Share <span class="tag core">Core</span></h3>
+      <table>
+        <tr><th>Primitive</th><th>Where used</th><th>Feeds into</th></tr>
+        <tr><td>Like/react</td><td>Feed posts, Wall of Fame, event photos</td><td>Popularity Score (Profile)</td></tr>
+        <tr><td>Follow/Connect</td><td>Profile, Social Proof screen, Search</td><td>Personalizes "people like you" and feed suggestions</td></tr>
+        <tr><td>Share</td><td>Events, Challenges, badges</td><td>Deep link with pre-filled join context</td></tr>
+        <tr><td>Report</td><td>Any user-generated content</td><td>Moderation queue</td></tr>
+      </table>
+      <div class="edge-list"><ul>
+        <li><b>Blocked user:</b> block is mutual and immediate — blocked user's content disappears from the blocker's feed/leaderboard visibility both ways, without notifying the blocked party.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 12. HR / ADMIN CONSOLE -->
+  <!-- ============================================================ -->
+  <section class="feature" id="s12">
+    <div class="fhead"><span class="num">12</span><h2>HR / Admin Console <span class="tag corp">Corporate</span><span class="tag new">New</span></h2></div>
+    <p class="fdesc">Web-based (separate from the mobile employee app) console for the corporate HR/wellness point-of-contact — this is the commercial anchor of the whole B2B2C model, and the exclusive place from which communities are created and configured.</p>
+    <div class="subfeature">
+      <h3>12.1 Engagement Dashboard <span class="tag corp">Corporate</span></h3>
+      <table>
+        <tr><th>Screen</th><th>Purpose</th><th>Key elements</th></tr>
+        <tr><td>Company Analytics</td><td>Engagement health at a glance</td><td>MAU/WAU, challenge/event participation rate, company leaderboard rank vs. other clients, most popular interest categories among employees</td></tr>
+        <tr><td>Create & Configure Community</td><td>Backend community setup — the only path to community creation</td><td>Name, category/subcategory tag, cover image, description, visibility (single-company / cross-company), leaderboard_enabled toggle, appoint a Community Lead (user-facing light moderation role)</td></tr>
+        <tr><td>Sponsor a Challenge/Event</td><td>HR-funded initiatives</td><td>Create a company-wide sponsored challenge, fund a Rewards Store perk, set budget/points pool</td></tr>
+        <tr><td>Domain & Access Management</td><td>Manage who can log in</td><td>Approved domain list/aliases, employee roster sync (optional HRIS integration), deactivate departed employees</td></tr>
+        <tr><td>Moderation Queue</td><td>Review flagged content and community-suggestion requests</td><td>Reported posts/events/users, "Suggest a Community" submissions, action log</td></tr>
+      </table>
+      <div class="edge-list"><ul>
+        <li><b>HR admin off-boarding a departed employee:</b> deactivation removes app access immediately but preserves their historical contribution to company leaderboard/analytics (doesn't retroactively deflate past company performance).</li>
+        <li><b>Multiple HR admins, conflicting actions:</b> admin action log with attribution prevents silent overwrite conflicts (e.g. two admins editing the same sponsored challenge or community).</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 13. SETTINGS & PRIVACY -->
+  <!-- ============================================================ -->
+  <section class="feature" id="s13">
+    <div class="fhead"><span class="num">13</span><h2>Settings & Privacy <span class="tag new">New</span></h2></div>
+    <div class="subfeature">
+      <h3>13.1 Account & Privacy Controls <span class="tag core">Core</span></h3>
+      <table>
+        <tr><th>Setting</th><th>Options</th></tr>
+        <tr><td>Profile visibility</td><td>Visible to: My Company / My Company + Connections / Only Connections</td></tr>
+        <tr><td>Location sharing</td><td>City-level only (never precise geolocation) — used purely for city-filtered leaderboards/discovery; can be enabled/disabled here at any time after the one-time onboarding prompt</td></tr>
+        <tr><td>Health data</td><td>View linked provider, unlink, re-sync manually</td></tr>
+        <tr><td>Data & Account</td><td>Download my data, deactivate account, delete account</td></tr>
+      </table>
+      <div class="edge-list"><ul>
+        <li><b>Account deletion mid-active-challenge:</b> user is withdrawn from all active challenges/events; anything they created gets flagged for ownership transfer or auto-cancellation if no co-admin exists.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 14. APPENDIX A: TAXONOMY -->
+  <!-- ============================================================ -->
+  <section class="feature" id="s14">
+    <div class="fhead"><span class="num">14</span><h2>Appendix A: Interest Taxonomy</h2></div>
+    <p class="fdesc">Full category list used in Onboarding (1.3–1.4) and Profile → Edit Interests. Categories are either <b>flat</b> (no subcategory, selecting the category itself is the interest) or <b>parent</b> (subcategory selection required, min. 1).</p>
+
+    <h4 class="block-label">Parent categories — subcategory selection required</h4>
+    <table>
+      <tr><th>Category</th><th>Subcategories</th></tr>
+      <tr><td><b>Sports</b></td><td>Badminton, Cricket, Football, Basketball, Table Tennis, Tennis, Volleyball, Chess</td></tr>
+      <tr><td><b>Fitness</b></td><td>Strength Training, Gym / Weight Training, Yoga, Pilates, CrossFit / Functional Training, Zumba / Dance Fitness</td></tr>
+      <tr><td><b>Activity</b></td><td>Swimming, Running, Cycling, Trekking / Hiking, Skating</td></tr>
+      <tr><td><b>Mindfulness</b></td><td>Meditation, Breathwork, Journaling</td></tr>
+      <tr><td><b>Gaming</b></td><td>Board Games, Video Games, Chess Puzzles/Strategy</td></tr>
+    </table>
+
+    <h4 class="block-label" style="margin-top:22px;">Flat categories — no subcategory</h4>
+    <table>
+      <tr><th>Category</th><th>Notes</th></tr>
+      <tr><td>Reading</td><td>No subcategory — genre nuance handled via community tags instead, not onboarding</td></tr>
+      <tr><td>Music</td><td>No subcategory</td></tr>
+      <tr><td>Photography</td><td>No subcategory; maps to leaderboard-disabled community type by default</td></tr>
+      <tr><td>Cooking / Baking</td><td>No subcategory</td></tr>
+      <tr><td>Travel</td><td>No subcategory</td></tr>
+      <tr><td>Art & Craft</td><td>No subcategory</td></tr>
+      <tr><td>Volunteering</td><td>No subcategory; often paired with corporate CSR events</td></tr>
+      <tr><td>Movies & Entertainment</td><td>No subcategory</td></tr>
+    </table>
+
+    <div class="callout">Design rule: a category is marked <code>has_subcategories: true</code> at the taxonomy config level (not inferred at runtime), so Product/Content teams can add new subcategories without touching onboarding logic, and can flip a flat category into a parent category (or vice versa) as the taxonomy matures — existing users are never forced to redo onboarding when this happens (see 1.4 edge case).</div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 15. APPENDIX B: TAGLINES -->
+  <!-- ============================================================ -->
+  <section class="feature" id="s15">
+    <div class="fhead"><span class="num">15</span><h2>Appendix B: Tagline Options</h2></div>
+    <p class="fdesc">At its core, this product isn't a fitness app — it's a way for corporate employees to connect with each other beyond their job titles and reporting lines, through interests they'd have in common anywhere else in life. The options below lead with that: connection first, wellness/activity as the vehicle.</p>
+    <div class="tagline-grid">
+      <div class="tagline-card"><div class="num">01</div><div class="line">Connect Beyond the Cubicle.</div><div class="why">Names the core insight directly — the product's job is to get people talking outside their reporting line.</div></div>
+      <div class="tagline-card"><div class="num">02</div><div class="line">Where Colleagues Become Community.</div><div class="why">Traces the arc the product is designed to create — from coworker to genuine connection.</div></div>
+      <div class="tagline-card"><div class="num">03</div><div class="line">More Than Coworkers.</div><div class="why">Short, confident, works equally well on a splash screen or an HR sales deck.</div></div>
+      <div class="tagline-card"><div class="num">04</div><div class="line">Same Company. Shared Passions.</div><div class="why">Plays on the domain-verified login being the entry point, interests being the real hook.</div></div>
+      <div class="tagline-card"><div class="num">05</div><div class="line">Beyond the Org Chart.</div><div class="why">Corporate-literate phrasing — signals this isn't another HR wellness mandate, it's peer-to-peer.</div></div>
+      <div class="tagline-card"><div class="num">06</div><div class="line">Work Brought You Here. Interests Keep You.</div><div class="why">Two-part line that mirrors the actual onboarding journey — domain login, then interest-led discovery.</div></div>
+      <div class="tagline-card"><div class="num">07</div><div class="line">Colleagues by Chance, Community by Choice.</div><div class="why">Contrasts assigned proximity (who you work with) against chosen connection (who you engage with).</div></div>
+      <div class="tagline-card"><div class="num">08</div><div class="line">Find Your People at Work.</div><div class="why">The most literal, easiest-to-understand option — good default for App Store copy or a first splash line.</div></div>
+    </div>
+  </section>
+
+  <div class="divider-sm"></div>
+  <p style="color:var(--ink-soft); font-size:12.5px;">End of document · Wellness Engagement App Product Spec v2.0</p>
+
+</main>
+</div>
+</body>
+</html>

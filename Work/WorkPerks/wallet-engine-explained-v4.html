@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkPerks — how the wallet works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A0A0A; --ink-2:#3D3D3D; --muted:#8B8B8B; --faint:#B4B4B4;
+  --rule:#E6E6E4; --page:#FFFFFF; --neutral:#F4F4F2;
+  --w:#F0F0EE; --wd:#55554F; --ws:#C3C3BB;
+  --y:#E7EFE7; --yd:#2E4A33; --ys:#7FA98A;
+  --r:#F4EEE1; --rd:#5B4413; --rs:#C9AE79;
+  --s:#ECEAF6; --sd:#39316E; --ss:#9A93C9;
+  --b:#E5EDF6; --bd:#1B3F63; --bs:#7FA3C4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--page);color:var(--ink);
+     -webkit-font-smoothing:antialiased;scroll-snap-type:y mandatory;overflow-y:scroll;height:100vh}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.slide{height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;
+       padding:5vh 4.5vw 3.5vh;overflow:hidden}
+.head{flex:0 0 auto;display:flex;justify-content:space-between;align-items:baseline;gap:18px;
+      border-bottom:1px solid var(--rule);padding-bottom:.6rem;margin-bottom:1rem}
+.src{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;
+     text-transform:uppercase;color:var(--ink-2)}
+.src em{font-style:normal;color:var(--faint)}
+.beat{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;
+      text-transform:uppercase;color:var(--faint);white-space:nowrap}
+h1{flex:0 0 auto;font-size:clamp(24px,3.1vw,42px);font-weight:700;letter-spacing:-.035em;
+   line-height:1.05;max-width:24ch}
+.body{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:1.5rem;
+      padding:1.4vh 0;min-height:0}
+.line{font-size:clamp(14px,1.05vw,17px);color:var(--muted);max-width:80ch;line-height:1.5}
+.line strong{color:var(--ink);font-weight:600}
+.foot{flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.07em;
+      color:var(--faint);border-top:1px solid var(--rule);padding-top:.7rem}
+
+svg.fig{width:100%;height:auto;max-height:32vh;display:block;flex:0 1 auto;min-height:0}
+svg.fig.sm{max-height:19vh} svg.fig.md{max-height:26vh}
+.lbl{font-family:'Instrument Sans',sans-serif;font-size:16px;font-weight:600;fill:var(--ink)}
+.sub{font-family:'Instrument Sans',sans-serif;font-size:13.5px;fill:var(--muted)}
+.num{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:500}
+.tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;fill:var(--muted)}
+.big{font-family:'JetBrains Mono',monospace;font-size:23px;font-weight:500}
+
+.term{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;
+      color:var(--muted);background:var(--neutral);border:1px solid var(--rule);padding:2px 6px;border-radius:3px}
+
+.grid{display:grid;gap:12px;flex:0 0 auto}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid var(--rule);border-radius:6px;padding:15px 14px;background:var(--page);
+      display:flex;flex-direction:column;gap:6px}
+.card .kicker{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;
+              text-transform:uppercase;color:var(--muted)}
+.card h3{font-size:16.5px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.card p{font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+.st-w{background:var(--w);border-color:var(--ws)} .st-w h3,.st-w p{color:var(--wd)} .st-w .kicker{color:var(--wd);opacity:.75}
+.st-y{background:var(--y);border-color:var(--ys)} .st-y h3,.st-y p{color:var(--yd)} .st-y .kicker{color:var(--yd);opacity:.75}
+.st-r{background:var(--r);border-color:var(--rs)} .st-r h3,.st-r p{color:var(--rd)} .st-r .kicker{color:var(--rd);opacity:.75}
+.st-s{background:var(--s);border-color:var(--ss)} .st-s h3,.st-s p{color:var(--sd)} .st-s .kicker{color:var(--sd);opacity:.75}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px;flex:0 0 auto}
+th{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+   color:var(--muted);text-align:left;padding:0 12px 8px;border-bottom:1px solid var(--ink);font-weight:400}
+td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.4;color:var(--ink-2)}
+td:first-child{color:var(--ink);font-weight:600}
+.pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11.5px;font-weight:500;
+      border:1px solid;white-space:nowrap}
+.p-y{background:var(--y);border-color:var(--ys);color:var(--yd)}
+.p-s{background:var(--s);border-color:var(--ss);color:var(--sd)}
+
+.nogo{border:1px solid var(--rule);border-radius:6px;padding:14px 13px;
+      background:repeating-linear-gradient(135deg,#FCFCFB 0 9px,#F4F4F2 9px 18px)}
+.nogo h3{font-size:15.5px;font-weight:600;color:var(--muted);text-decoration:line-through;
+         text-decoration-thickness:1.5px;margin-bottom:5px}
+.nogo p{font-size:12.5px;line-height:1.45;color:var(--ink-2)}
+
+.list{flex:0 0 auto}
+.list .row{display:grid;grid-template-columns:1fr 1.6fr;gap:22px;padding:10px 0;
+           border-bottom:1px solid var(--rule);align-items:baseline}
+.list .row:first-child{border-top:1px solid var(--ink)}
+.list .row strong{font-size:15px;font-weight:600;letter-spacing:-.02em}
+.list .row p{font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+
+.cover{justify-content:center}
+.cover h1{font-size:clamp(36px,6vw,86px);max-width:15ch}
+.rulebar{display:flex;height:14px;width:min(720px,80vw);margin:2rem 0 1.4rem;border:1px solid var(--rule)}
+.rulebar span{flex:1}
+.key{display:flex;flex-wrap:wrap;gap:22px}
+.key i{display:flex;align-items:center;gap:8px;font-style:normal;font-size:13px;color:var(--ink-2)}
+.key i b{width:14px;height:14px;border-radius:3px;border:1px solid}
+.files{display:flex;flex-wrap:wrap;gap:7px;margin-top:2rem}
+.files span{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted);
+            border:1px solid var(--rule);background:var(--neutral);border-radius:3px;padding:4px 8px}
+
+#rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:50}
+#rail a{width:7px;height:7px;border-radius:50%;background:var(--rule);display:block;transition:background .2s}
+#rail a:hover,#rail a.on{background:var(--ink)}
+#count{position:fixed;left:4.5vw;bottom:1.4vh;font-family:'JetBrains Mono',monospace;font-size:10.5px;
+       letter-spacing:.14em;color:var(--faint);z-index:50}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+@media (max-width:1000px){
+  .slide{height:auto;min-height:100vh;overflow:visible}
+  #rail{display:none}
+  svg.fig,svg.fig.sm,svg.fig.md{max-height:none}
+  .g3,.g4{grid-template-columns:1fr 1fr} .g2{grid-template-columns:1fr}
+  .list .row{grid-template-columns:1fr;gap:5px}
+  .head{flex-direction:column;align-items:flex-start;gap:5px}
+}
+</style>
+</head>
+<body>
+<nav id="rail" aria-label="Slides"></nav>
+<div id="count">01 / 16</div>
+
+<!-- 01 -->
+<section class="slide cover">
+  <div class="src" style="margin-bottom:1rem">WorkPerks &nbsp;·&nbsp; the wallet, explained</div>
+  <h1>How the money actually moves.</h1>
+  <div class="rulebar">
+    <span style="background:var(--w)"></span><span style="background:var(--y)"></span>
+    <span style="background:var(--r)"></span><span style="background:var(--s)"></span>
+    <span style="background:var(--b)"></span>
+  </div>
+  <div class="key">
+    <i><b style="background:var(--w);border-color:var(--ws)"></b>Still with the company</i>
+    <i><b style="background:var(--y);border-color:var(--ys)"></b>Yours to spend</i>
+    <i><b style="background:var(--r);border-color:var(--rs)"></b>Held for a booking</i>
+    <i><b style="background:var(--s);border-color:var(--ss)"></b>Spent</i>
+    <i><b style="background:var(--b);border-color:var(--bs)"></b>Given back</i>
+  </div>
+  <p class="line" style="margin-top:1.4rem">Every colour means the same thing all the way through. Each slide names the spec section it comes from.</p>
+  <div class="files">
+    <span>00-scope-contract</span><span>02-ledger-spec</span><span>03-entitlement-spec</span>
+    <span>04-redemption-lifecycle</span><span>05-settlement-reconciliation</span><span>06-api-contracts</span>
+    <span>07-edge-cases-tests</span><span>DECISIONS</span><span>OPEN-QUESTIONS</span>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="slide">
+  <div class="head"><div class="src">00 — Scope Contract</div><div class="beat">The whole thing in one line</div></div>
+  <h1>The company sets money aside. You book. It goes down.</h1>
+  <div class="body">
+    <svg class="fig sm" viewBox="0 0 1020 190" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Company funds a wallet, employee books, balance drops">
+      <rect x="20" y="40" width="200" height="106" rx="6" fill="var(--w)" stroke="var(--ws)" stroke-width="1.5"/>
+      <g fill="var(--ws)">
+        <rect x="46" y="64" width="24" height="20" rx="2"/><rect x="84" y="64" width="24" height="20" rx="2"/>
+        <rect x="122" y="64" width="24" height="20" rx="2"/>
+        <rect x="46" y="94" width="24" height="20" rx="2"/><rect x="84" y="94" width="24" height="20" rx="2"/>
+        <rect x="122" y="94" width="24" height="20" rx="2"/>
+      </g>
+      <text x="120" y="176" class="lbl" text-anchor="middle" fill="var(--wd)">The company</text>
+      <path d="M220 93 H326" stroke="var(--ink)" stroke-width="1.8" fill="none"/>
+      <path d="M336 93 l-12 -6 l3 12 z" fill="var(--ink)"/>
+      <text x="278" y="76" class="sub" text-anchor="middle" style="font-size:12.5px">funds it</text>
+      <rect x="346" y="40" width="200" height="106" rx="6" fill="var(--y)" stroke="var(--ys)" stroke-width="1.5"/>
+      <text x="446" y="102" class="big" fill="var(--yd)" text-anchor="middle">₹24,000</text>
+      <text x="446" y="176" class="lbl" text-anchor="middle" fill="var(--yd)">Your wallet</text>
+      <path d="M546 93 H652" stroke="var(--ink)" stroke-width="1.8" fill="none"/>
+      <path d="M662 93 l-12 -6 l3 12 z" fill="var(--ink)"/>
+      <text x="604" y="76" class="sub" text-anchor="middle" style="font-size:12.5px">you book a class</text>
+      <rect x="672" y="40" width="200" height="106" rx="6" fill="var(--s)" stroke="var(--ss)" stroke-width="1.5"/>
+      <text x="772" y="102" class="big" fill="var(--sd)" text-anchor="middle">₹23,200</text>
+      <text x="772" y="176" class="lbl" text-anchor="middle" fill="var(--sd)">Balance drops</text>
+    </svg>
+    <div class="grid g3">
+      <div class="card"><div class="kicker">You never do this</div><h3>Upload a bill</h3><p>No receipts, no forms, no waiting to get paid back. Booking it is enough.</p></div>
+      <div class="card"><div class="kicker">You never do this</div><h3>Chase anyone</h3><p>You don't wait for approval to get your own money back. Your side settles first, always.</p></div>
+      <div class="card"><div class="kicker">We never do this</div><h3>Keep what's left</h3><p>Money nobody spends goes back to the company. We never count it as ours.</p></div>
+    </div>
+  </div>
+  <div class="foot">02 &nbsp;·&nbsp; 00-scope-contract.md — what this module is, and what it is not</div>
+</section>
+
+<!-- 03 -->
+<section class="slide">
+  <div class="head"><div class="src">02 — Ledger Specification <em>· chart of accounts</em></div><div class="beat">The colour key</div></div>
+  <h1>Money is always in one of five places.</h1>
+  <div class="body">
+    <svg class="fig" viewBox="0 0 1020 160" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Money moves through five states in order">
+      <g stroke-width="1.5">
+        <rect x="10" y="34" width="176" height="72" rx="7" fill="var(--w)" stroke="var(--ws)"/>
+        <rect x="220" y="34" width="176" height="72" rx="7" fill="var(--y)" stroke="var(--ys)"/>
+        <rect x="430" y="34" width="176" height="72" rx="7" fill="var(--r)" stroke="var(--rs)"/>
+        <rect x="640" y="34" width="176" height="72" rx="7" fill="var(--s)" stroke="var(--ss)"/>
+        <rect x="850" y="34" width="160" height="72" rx="7" fill="var(--b)" stroke="var(--bs)"/>
+      </g>
+      <g class="lbl" text-anchor="middle" style="font-size:15px">
+        <text x="98" y="66" fill="var(--wd)">With the company</text>
+        <text x="308" y="66" fill="var(--yd)">In your wallet</text>
+        <text x="518" y="66" fill="var(--rd)">Held for a booking</text>
+        <text x="728" y="66" fill="var(--sd)">Spent</text>
+        <text x="930" y="66" fill="var(--bd)">Given back</text>
+      </g>
+      <g class="sub" text-anchor="middle" style="font-size:12px">
+        <text x="98" y="88" fill="var(--wd)">budgeted, not yours yet</text>
+        <text x="308" y="88" fill="var(--yd)">spendable today</text>
+        <text x="518" y="88" fill="var(--rd)">still yours, just promised</text>
+        <text x="728" y="88" fill="var(--sd)">now owed to the gym</text>
+        <text x="930" y="88" fill="var(--bd)">to the company, or to you</text>
+      </g>
+      <g stroke="var(--faint)" stroke-width="1.6" fill="none">
+        <path d="M186 70 H208"/><path d="M396 70 H418"/><path d="M606 70 H628"/><path d="M816 70 H838"/>
+      </g>
+      <g fill="var(--faint)">
+        <path d="M214 70 l-9 -5 l2 10 z"/><path d="M424 70 l-9 -5 l2 10 z"/>
+        <path d="M634 70 l-9 -5 l2 10 z"/><path d="M844 70 l-9 -5 l2 10 z"/>
+      </g>
+      <path d="M518 120 C 518 146, 930 146, 930 120" fill="none" stroke="var(--bs)" stroke-width="1.6" stroke-dasharray="6 5"/>
+      <text x="724" y="140" class="sub" text-anchor="middle" style="font-size:12px">a cancelled booking comes straight back to you</text>
+    </svg>
+    <p class="line">Every rupee sits in exactly one of these five. There is no sixth box, and no way out of the set at all &mdash; which is slide 13. In the spec these are the five account types, and every movement is a pair: one place loses, another gains.</p>
+  </div>
+  <div class="foot">03 &nbsp;·&nbsp; 02-ledger-spec.md — chart of accounts, posting rules</div>
+</section>
+
+<!-- 04 -->
+<section class="slide">
+  <div class="head"><div class="src">03 — Entitlement Engine <em>· file pipeline, freshness</em></div><div class="beat">How money gets in</div></div>
+  <h1>Two files a month. Not a live connection.</h1>
+  <div class="body">
+    <svg class="fig md" viewBox="0 0 1020 230" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Two files are checked and then loaded into wallets">
+      <rect x="10" y="24" width="176" height="66" rx="6" fill="var(--y)" stroke="var(--ys)" stroke-width="1.5"/>
+      <text x="34" y="52" class="lbl" fill="var(--yd)" style="font-size:15px">Payroll file</text>
+      <text x="34" y="74" class="sub" fill="var(--yd)" style="font-size:12.5px">must have · the money</text>
+      <rect x="10" y="110" width="176" height="66" rx="6" fill="var(--w)" stroke="var(--ws)" stroke-width="1.5"/>
+      <text x="34" y="138" class="lbl" fill="var(--wd)" style="font-size:15px">HR file</text>
+      <text x="34" y="160" class="sub" fill="var(--wd)" style="font-size:12.5px">nice to have · who you are</text>
+      <g stroke="var(--faint)" stroke-width="2" fill="none">
+        <path d="M186 57 C 226 57, 232 88, 268 96"/><path d="M186 143 C 226 143, 232 112, 268 104"/>
+      </g>
+      <rect x="272" y="64" width="150" height="72" rx="6" fill="var(--neutral)" stroke="var(--ink)" stroke-width="1.6"/>
+      <text x="347" y="96" class="lbl" text-anchor="middle" style="font-size:15px">We check it</text>
+      <text x="347" y="117" class="sub" text-anchor="middle" style="font-size:12.5px">whole file, then row by row</text>
+      <path d="M347 136 V172" stroke="var(--faint)" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+      <rect x="250" y="178" width="194" height="46" rx="6" fill="var(--page)" stroke="var(--rule)" stroke-width="1.5"/>
+      <text x="347" y="207" class="sub" text-anchor="middle" style="font-size:12.5px">bad rows held back, company told which</text>
+      <path d="M422 100 H492" stroke="var(--ink)" stroke-width="1.8" fill="none"/>
+      <path d="M502 100 l-12 -6 l3 12 z" fill="var(--ink)"/>
+      <g fill="var(--y)" stroke="var(--ys)" stroke-width="1.5">
+        <rect x="516" y="52" width="72" height="96" rx="5"/><rect x="602" y="70" width="72" height="78" rx="5"/>
+        <rect x="688" y="92" width="72" height="56" rx="5"/><rect x="774" y="108" width="72" height="40" rx="5"/>
+      </g>
+      <text x="681" y="176" class="sub" text-anchor="middle" style="font-size:12.5px">good rows land in the wallets, and we check the totals match</text>
+    </svg>
+    <div class="grid g3">
+      <div class="card st-y"><div class="kicker">File on time</div><h3>Everything normal</h3><p>You see your balance. The company sees "live".</p></div>
+      <div class="card st-y"><div class="kicker">One month late</div><h3>You see no change</h3><p>Your balance is exactly the same. The company just sees "as of 12 June" instead of "live".</p></div>
+      <div class="card st-y"><div class="kicker">Very late</div><h3>You still see no change</h3><p>The company gets a warning and someone on our side gets a ticket. You are never blocked from booking.</p></div>
+    </div>
+  </div>
+  <div class="foot">04 &nbsp;·&nbsp; 03-entitlement-spec.md — how late is "late" is our own guess, no real payroll calendar yet</div>
+</section>
+
+<!-- 05 -->
+<section class="slide">
+  <div class="head"><div class="src">02 — Ledger Specification <em>· per-head accounts</em></div><div class="beat">The shape of a wallet</div></div>
+  <h1>It is not one pile. It is separate jars.</h1>
+  <div class="body">
+    <svg class="fig" viewBox="0 0 1020 250" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Four separate jars that cannot lend to each other">
+      <g stroke="var(--rule)" stroke-width="1.5" fill="none">
+        <rect x="60" y="20" width="150" height="180" rx="6"/><rect x="270" y="20" width="150" height="180" rx="6"/>
+        <rect x="480" y="20" width="150" height="180" rx="6"/><rect x="690" y="20" width="150" height="180" rx="6"/>
+      </g>
+      <g fill="var(--y)" stroke="var(--ys)" stroke-width="1.5">
+        <rect x="60" y="32" width="150" height="168" rx="6"/><rect x="270" y="74" width="150" height="126" rx="6"/>
+        <rect x="480" y="130" width="150" height="70" rx="6"/><rect x="690" y="158" width="150" height="42" rx="6"/>
+      </g>
+      <g class="num" fill="var(--yd)" text-anchor="middle">
+        <text x="135" y="62">₹24,000</text><text x="345" y="104">₹18,000</text>
+        <text x="555" y="158">₹10,000</text><text x="765" y="184">₹6,000</text>
+      </g>
+      <g class="lbl" text-anchor="middle"><text x="135" y="228">Gym</text><text x="345" y="228">Travel</text>
+        <text x="555" y="228">Health checks</text><text x="765" y="228">Therapy</text></g>
+      <path d="M270 60 C 250 24, 230 24, 212 56" fill="none" stroke="var(--faint)" stroke-width="2" stroke-dasharray="6 5"/>
+      <circle cx="241" cy="18" r="17" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/>
+      <path d="M234 11 l14 14 M248 11 l-14 14" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>
+      <text x="880" y="106" class="lbl" style="font-size:15px">Travel money can</text>
+      <text x="880" y="128" class="lbl" style="font-size:15px">never pay for gym.</text>
+    </svg>
+    <div class="grid g2">
+      <div class="card st-s"><h3>A gym booking only takes from the gym jar.</h3><p>Even if travel is full and gym is empty. The jars never lend to each other.</p></div>
+      <div class="card"><h3>Why go to the trouble?</h3><p>Each jar is taxed differently. Mixing them into one balance would quietly break the tax rules for all of them, so we never build a single number in the first place.</p><span class="term">one account per jar</span></div>
+    </div>
+  </div>
+  <div class="foot">05 &nbsp;·&nbsp; 02-ledger-spec.md · D1.2 — jar names here are stand-ins until the real list is signed off</div>
+</section>
+
+<!-- 06 -->
+<section class="slide">
+  <div class="head"><div class="src">03 — Entitlement Engine <em>· what funds a wallet</em></div><div class="beat">Two things go in. One stays out.</div></div>
+  <h1>Only two kinds of money reach your wallet.</h1>
+  <div class="body">
+    <svg class="fig" viewBox="0 0 1020 290" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Flexi and rewards enter the wallet, engagement budget bypasses it">
+      <rect x="10" y="18" width="212" height="68" rx="6" fill="var(--y)" stroke="var(--ys)" stroke-width="1.5"/>
+      <text x="32" y="46" class="lbl" fill="var(--yd)" style="font-size:15px">Your flexi declaration</text>
+      <text x="32" y="68" class="sub" fill="var(--yd)" style="font-size:12px">part of your own salary</text>
+
+      <rect x="10" y="106" width="212" height="68" rx="6" fill="var(--y)" stroke="var(--ys)" stroke-width="1.5"/>
+      <text x="32" y="134" class="lbl" fill="var(--yd)" style="font-size:15px">A reward you're given</text>
+      <text x="32" y="156" class="sub" fill="var(--yd)" style="font-size:12px">only if you actually earn one</text>
+
+      <rect x="10" y="200" width="212" height="68" rx="6" fill="var(--w)" stroke="var(--ws)" stroke-width="1.5"/>
+      <text x="32" y="228" class="lbl" fill="var(--wd)" style="font-size:15px">Engagement budget</text>
+      <text x="32" y="250" class="sub" fill="var(--wd)" style="font-size:12px">the company's, by grade band</text>
+
+      <path d="M222 52 C 300 52, 316 70, 372 74" fill="none" stroke="var(--ys)" stroke-width="11" stroke-linecap="round" opacity=".55"/>
+      <path d="M222 140 C 300 140, 316 156, 372 160" fill="none" stroke="var(--ys)" stroke-width="11" stroke-linecap="round" opacity=".55"/>
+      <path d="M222 234 C 400 234, 520 250, 700 250" fill="none" stroke="var(--ws)" stroke-width="11" stroke-linecap="round" opacity=".85"/>
+      <text x="452" y="232" class="sub" style="font-size:12.5px" fill="var(--wd)">never enters a wallet</text>
+
+      <rect x="376" y="18" width="286" height="182" rx="8" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+      <text x="396" y="44" class="tag" fill="var(--ink)">Your wallet</text>
+      <g fill="var(--y)" stroke="var(--ys)" stroke-width="1.5">
+        <rect x="396" y="56" width="52" height="88" rx="4"/><rect x="458" y="76" width="52" height="68" rx="4"/>
+        <rect x="520" y="98" width="52" height="46" rx="4"/><rect x="582" y="112" width="52" height="32" rx="4"/>
+      </g>
+      <text x="396" y="164" class="sub" style="font-size:11.5px" fill="var(--yd)">flexi jars — always there</text>
+      <rect x="396" y="172" width="238" height="20" rx="4" fill="var(--y)" stroke="var(--ys)" stroke-width="1.5"/>
+      <text x="404" y="186" class="sub" style="font-size:11px" fill="var(--yd)">reward ₹2,000 — only when granted</text>
+
+      <rect x="704" y="216" width="300" height="66" rx="6" fill="var(--w)" stroke="var(--ws)" stroke-width="1.5"/>
+      <text x="724" y="244" class="lbl" fill="var(--wd)" style="font-size:15px">Programmes anyone can join</text>
+      <text x="724" y="266" class="sub" fill="var(--wd)" style="font-size:12px">health camps, step challenges, events</text>
+
+      <line x1="700" y1="36" x2="700" y2="182" stroke="var(--rule)" stroke-width="1.5"/>
+      <text x="724" y="54" class="tag">If you don't spend it</text>
+      <text x="724" y="82" class="lbl" fill="var(--yd)" style="font-size:15px">Flexi goes back, and is paid</text>
+      <text x="724" y="103" class="lbl" fill="var(--yd)" style="font-size:15px">to you as taxable salary</text>
+      <text x="724" y="138" class="tag">If you don't spend it</text>
+      <text x="724" y="166" class="lbl" fill="var(--rd)" style="font-size:15px">A reward expires — the rule</text>
+      <text x="724" y="187" class="lbl" fill="var(--rd)" style="font-size:15px">for that is not decided yet</text>
+    </svg>
+    <p class="line">Flexi is money that was always yours, just routed into jars for better tax treatment. A reward is extra, and only appears if someone gives you one. <strong>The company's engagement budget never lands in anyone's wallet</strong> — it pays for things open to everybody, and this system doesn't track it.</p>
+  </div>
+  <div class="foot">06 &nbsp;·&nbsp; 03-entitlement-spec.md — flexi comes on the payroll file, rewards come as grant events</div>
+</section>
+
+<!-- 07 -->
+<section class="slide">
+  <div class="head"><div class="src">04 — Redemption Lifecycle <em>· booking events</em></div><div class="beat">One booking, start to finish</div></div>
+  <h1>A ₹800 yoga class, from tap to done.</h1>
+  <div class="body">
+    <svg class="fig" viewBox="0 0 1020 230" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Four steps of a booking and what the balance does at each">
+      <g stroke-width="1.5">
+        <rect x="10" y="20" width="234" height="128" rx="7" fill="var(--page)" stroke="var(--rule)"/>
+        <rect x="264" y="20" width="234" height="128" rx="7" fill="var(--r)" stroke="var(--rs)"/>
+        <rect x="518" y="20" width="234" height="128" rx="7" fill="var(--page)" stroke="var(--rule)"/>
+        <rect x="772" y="20" width="234" height="128" rx="7" fill="var(--s)" stroke="var(--ss)"/>
+      </g>
+      <g class="tag"><text x="34" y="50">Before</text><text x="288" y="50" fill="var(--rd)">You tap book</text>
+        <text x="542" y="50">Studio says yes</text><text x="796" y="50" fill="var(--sd)">You attend</text></g>
+      <g class="lbl" style="font-size:17px">
+        <text x="34" y="82">You have ₹24,000</text><text x="288" y="82" fill="var(--rd)">₹800 is held</text>
+        <text x="542" y="82">Nothing happens</text><text x="796" y="82" fill="var(--sd)">Now it is spent</text>
+      </g>
+      <g class="sub" style="font-size:13px">
+        <text x="34" y="106">all of it spendable</text>
+        <text x="288" y="106" fill="var(--rd)">not taken, just fenced off</text>
+        <text x="542" y="106">the ₹800 stays held</text>
+        <text x="796" y="106" fill="var(--sd)">₹800 leaves, studio is owed it</text>
+      </g>
+      <g class="num" style="font-size:14px">
+        <text x="34" y="134">spendable ₹24,000</text><text x="288" y="134" fill="var(--rd)">spendable ₹23,200</text>
+        <text x="542" y="134">spendable ₹23,200</text><text x="796" y="134" fill="var(--sd)">balance ₹23,200</text>
+      </g>
+      <g stroke="var(--faint)" stroke-width="1.6" fill="none">
+        <path d="M244 84 H256"/><path d="M498 84 H510"/><path d="M752 84 H764"/>
+      </g>
+      <path d="M889 148 C 889 184, 920 184, 920 200" fill="none" stroke="var(--ss)" stroke-width="1.6" stroke-dasharray="6 5"/>
+      <text x="700" y="188" class="sub" style="font-size:13px" text-anchor="end">Later, on their own schedule, the studio gets paid.</text>
+      <text x="700" y="208" class="sub" style="font-size:13px" text-anchor="end">Your side was already done.</text>
+    </svg>
+    <p class="line">Look at where the money actually moves: <strong>when you turn up</strong>, not when you book, and not when the studio gets paid. Confirmation is not a money event at all.</p>
+  </div>
+  <div class="foot">07 &nbsp;·&nbsp; 04-redemption-lifecycle.md — booking events mapped to ledger actions</div>
+</section>
+
+<!-- 08 -->
+<section class="slide">
+  <div class="head"><div class="src">02 — Ledger Specification <em>· hold semantics</em></div><div class="beat">The most important idea here</div></div>
+  <h1>Held is not the same as spent.</h1>
+  <div class="body">
+    <svg class="fig md" viewBox="0 0 1020 200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="One jar split into spent, held, and spendable">
+      <g stroke-width="1.5">
+        <rect x="10" y="16" width="360" height="94" rx="7" fill="var(--s)" stroke="var(--ss)"/>
+        <rect x="378" y="16" width="86" height="94" rx="7" fill="var(--r)" stroke="var(--rs)"/>
+        <rect x="472" y="16" width="534" height="94" rx="7" fill="var(--y)" stroke="var(--ys)"/>
+      </g>
+      <text x="190" y="58" class="big" fill="var(--sd)" text-anchor="middle">₹9,000</text>
+      <text x="190" y="84" class="sub" fill="var(--sd)" text-anchor="middle">already spent</text>
+      <text x="421" y="58" class="num" fill="var(--rd)" text-anchor="middle" style="font-size:15px">₹2,000</text>
+      <text x="421" y="84" class="sub" fill="var(--rd)" text-anchor="middle" style="font-size:11.5px">held</text>
+      <text x="739" y="58" class="big" fill="var(--yd)" text-anchor="middle">₹13,000</text>
+      <text x="739" y="84" class="sub" fill="var(--yd)" text-anchor="middle">you can spend this today</text>
+      <text x="10" y="134" class="tag">Gym jar · ₹24,000 for the year</text>
+      <path d="M472 158 H1006" stroke="var(--ys)" stroke-width="2" fill="none"/>
+      <path d="M378 158 H464" stroke="var(--rs)" stroke-width="2" fill="none"/>
+      <g fill="none" stroke="var(--faint)" stroke-width="1.4">
+        <path d="M378 150 V166"/><path d="M1006 150 V166"/><path d="M468 150 V166"/>
+      </g>
+      <text x="739" y="186" class="sub" text-anchor="middle" style="font-size:13px">what the app shows: ₹13,000 spendable</text>
+      <text x="421" y="186" class="sub" text-anchor="middle" style="font-size:13px" fill="var(--rd)">promised</text>
+    </svg>
+    <div class="grid g2">
+      <div class="card st-s"><h3>Held money ends one way…</h3><p><span class="pill p-s">You attend</span> and it becomes spent. That is the only way money ever leaves your jar.</p></div>
+      <div class="card st-y"><h3>…or the other way</h3><p><span class="pill p-y">Anything else</span> and it comes straight back. Cancelled, venue closed, you didn't show, studio never replied, our system broke. Same answer every time.</p></div>
+    </div>
+    <p class="line">The jar's real balance is ₹15,000. What you can spend today is ₹13,000, because ₹2,000 is promised to bookings you haven't been to yet.</p>
+  </div>
+  <div class="foot">08 &nbsp;·&nbsp; 02-ledger-spec.md · D2.2 — almost every tricky case later is solved by this one choice</div>
+</section>
+
+<!-- 09 -->
+<section class="slide">
+  <div class="head"><div class="src">04 — Redemption Lifecycle <em>· split payment</em></div><div class="beat">When one jar isn't enough</div></div>
+  <h1>A ₹5,000 booking, a ₹3,000 jar.</h1>
+  <div class="body">
+    <svg class="fig md" viewBox="0 0 1020 240" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A price covered in three parts">
+      <g stroke-width="1.5">
+        <rect x="10" y="14" width="290" height="58" rx="6" fill="var(--y)" stroke="var(--ys)"/>
+        <rect x="322" y="14" width="290" height="58" rx="6" fill="var(--w)" stroke="var(--ws)"/>
+        <rect x="634" y="14" width="290" height="58" rx="6" fill="var(--neutral)" stroke="var(--rule)"/>
+      </g>
+      <g class="tag"><text x="32" y="38" fill="var(--yd)">Pays first</text><text x="344" y="38" fill="var(--wd)">Pays second, if any</text>
+        <text x="656" y="38">Whatever's left</text></g>
+      <g class="lbl" style="font-size:15px"><text x="32" y="60" fill="var(--yd)">Your salary money</text>
+        <text x="344" y="60" fill="var(--wd)">Reward money</text><text x="656" y="60" fill="var(--ink-2)">Your own card</text></g>
+      <g stroke="var(--faint)" stroke-width="2" fill="none">
+        <path d="M155 72 V102"/><path d="M467 72 V102"/><path d="M779 72 V102"/>
+      </g>
+      <g fill="var(--faint)"><path d="M155 112 l-6 -12 h12 z"/><path d="M467 112 l-6 -12 h12 z"/><path d="M779 112 l-6 -12 h12 z"/></g>
+      <g stroke-width="1.5">
+        <rect x="10" y="122" width="546" height="84" fill="var(--y)" stroke="var(--ys)" rx="6"/>
+        <rect x="562" y="122" width="273" height="84" fill="var(--w)" stroke="var(--ws)" rx="6"/>
+        <rect x="841" y="122" width="91" height="84" fill="var(--neutral)" stroke="var(--rule)" rx="6"/>
+      </g>
+      <text x="283" y="172" class="big" fill="var(--yd)" text-anchor="middle">₹3,000</text>
+      <text x="698" y="172" class="big" fill="var(--wd)" text-anchor="middle">₹1,500</text>
+      <text x="886" y="172" class="num" fill="var(--ink-2)" text-anchor="middle" style="font-size:14px">₹500</text>
+      <text x="10" y="232" class="tag">Total price ₹5,000</text>
+      <text x="932" y="232" class="tag" text-anchor="end">Wallet covers ₹4,500</text>
+    </svg>
+    <div class="grid g3">
+      <div class="card"><div class="kicker">Order</div><h3>Flexi money first</h3><p>It expires and gets taxed if unused, so spending it first is always better for you. Reward money only joins in if you happen to have some.</p></div>
+      <div class="card"><div class="kicker">Same rule as before</div><h3>Only the right jar</h3><p>A gym booking pulls from the gym jar. Travel stays untouched however full it is.</p></div>
+      <div class="card"><div class="kicker">The line</div><h3>The last ₹500 isn't wallet money</h3><p>It's your card, your checkout. The wallet doesn't record it at all, which is how pool money never shows you a price to confirm.</p></div>
+    </div>
+  </div>
+  <div class="foot">09 &nbsp;·&nbsp; 04-redemption-lifecycle.md · D4.1, D4.2 — most people, most of the time, will only have the first and last leg</div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="head"><div class="src">04 — Redemption Lifecycle <em>· reversal matrix</em></div><div class="beat">When things go wrong</div></div>
+  <h1>Almost every answer is "you get it back".</h1>
+  <div class="body">
+    <svg class="fig sm" viewBox="0 0 1020 160" preserveAspectRatio="xMidYMid meet" role="img" aria-label="One road spends the money, five roads return it">
+      <rect x="10" y="52" width="150" height="60" rx="7" fill="var(--r)" stroke="var(--rs)" stroke-width="1.5"/>
+      <text x="85" y="80" class="num" fill="var(--rd)" text-anchor="middle">₹800</text>
+      <text x="85" y="100" class="sub" fill="var(--rd)" text-anchor="middle" style="font-size:12px">held</text>
+      <path d="M160 70 C 250 70, 260 30, 350 30" fill="none" stroke="var(--ss)" stroke-width="3"/>
+      <path d="M358 30 l-11 -6 l3 12 z" fill="var(--ss)"/>
+      <rect x="362" y="6" width="212" height="48" rx="7" fill="var(--s)" stroke="var(--ss)" stroke-width="1.5"/>
+      <text x="468" y="36" class="lbl" fill="var(--sd)" text-anchor="middle" style="font-size:15px">You attended → spent</text>
+      <path d="M160 94 C 250 94, 260 128, 350 128" fill="none" stroke="var(--ys)" stroke-width="3"/>
+      <path d="M358 128 l-11 -6 l3 12 z" fill="var(--ys)"/>
+      <rect x="362" y="104" width="212" height="48" rx="7" fill="var(--y)" stroke="var(--ys)" stroke-width="1.5"/>
+      <text x="468" y="134" class="lbl" fill="var(--yd)" text-anchor="middle" style="font-size:15px">Everything else → back</text>
+      <text x="608" y="26" class="tag">One road out</text>
+      <text x="608" y="120" class="tag">Five roads back</text>
+      <g class="sub" style="font-size:13px" fill="var(--ink-2)">
+        <text x="608" y="50">attending is the only way money leaves</text>
+        <text x="608" y="146">you cancel · venue cancels · no-show · studio never replies · our system fails</text>
+      </g>
+    </svg>
+    <table>
+      <thead><tr><th style="width:24%">What happened</th><th style="width:18%">Your balance</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>You cancelled, early or late</td><td><span class="pill p-y">Fully back</span></td><td>We haven't made up a cancellation fee. If a gym contract ever sets one, it comes out of that same jar and you're told first, never a separate bill.</td></tr>
+        <tr><td>The venue cancelled</td><td><span class="pill p-y">Fully back</span></td><td>Never your cost. Whatever it costs us is our conversation with them.</td></tr>
+        <tr><td>You didn't turn up</td><td><span class="pill p-y">Fully back</span></td><td>Treated as us failing to deliver, not you owing us. This one can't be changed.</td></tr>
+        <tr><td>6-session pack, you did 2</td><td><span class="pill p-s">2 of 6 spent</span></td><td>Each session takes its own share as you attend. The other 4 stay held until you use them or the pack runs out, then come back.</td></tr>
+        <tr><td>Bad session, they redo it free</td><td><span class="pill p-y">Nothing extra</span></td><td>The first is credited back, the replacement charged normally. You pay once.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot">10 &nbsp;·&nbsp; 04-redemption-lifecycle.md · D4.3, D4.4, D4.7 — "late" and pack length are our own numbers</div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="head"><div class="src">04 — Redemption Lifecycle <em>· expiry journeys</em></div><div class="beat">Money nobody used</div></div>
+  <h1>It goes back. It never quietly becomes ours.</h1>
+  <div class="body">
+    <svg class="fig" viewBox="0 0 1020 250" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Leftover money returns to the company at year end">
+      <line x1="10" y1="26" x2="470" y2="26" stroke="var(--rule)" stroke-width="1.5"/>
+      <g fill="var(--faint)"><circle cx="10" cy="26" r="5"/><circle cx="163" cy="26" r="5"/><circle cx="316" cy="26" r="5"/></g>
+      <circle cx="470" cy="26" r="6" fill="var(--ink)"/>
+      <g class="tag"><text x="10" y="50">60 days</text><text x="163" y="50">30 days</text><text x="316" y="50">7 days</text>
+        <text x="470" y="50" fill="var(--ink)">year end</text></g>
+      <text x="10" y="72" class="sub" style="font-size:12.5px">reminders — no cut-off before the deadline, you can book on the last day</text>
+      <rect x="10" y="98" width="150" height="120" rx="7" fill="none" stroke="var(--rule)" stroke-width="1.5"/>
+      <rect x="10" y="158" width="150" height="60" rx="7" fill="var(--b)" stroke="var(--bs)" stroke-width="1.5"/>
+      <text x="85" y="194" class="num" fill="var(--bd)" text-anchor="middle">₹4,200</text>
+      <text x="85" y="240" class="lbl" text-anchor="middle" fill="var(--yd)" style="font-size:15px">Unused flexi</text>
+      <rect x="210" y="98" width="150" height="120" rx="7" fill="none" stroke="var(--rule)" stroke-width="1.5"/>
+      <rect x="210" y="176" width="150" height="42" rx="7" fill="var(--b)" stroke="var(--bs)" stroke-width="1.5"/>
+      <text x="285" y="204" class="num" fill="var(--bd)" text-anchor="middle">₹1,800</text>
+      <text x="285" y="240" class="lbl" text-anchor="middle" fill="var(--rd)" style="font-size:15px">Unused reward</text>
+      <path d="M160 132 C 300 88, 460 88, 596 122" fill="none" stroke="var(--bs)" stroke-width="2.5"/>
+      <path d="M604 125 l-12 -6 l1 12 z" fill="var(--bs)"/>
+      <path d="M360 196 C 450 196, 520 186, 596 166" fill="none" stroke="var(--bs)" stroke-width="2.5"/>
+      <path d="M604 163 l-12 -6 l2 12 z" fill="var(--bs)"/>
+      <text x="380" y="100" class="sub" style="font-size:13px" fill="var(--bd)">paid out to you as taxable salary</text>
+      <text x="420" y="224" class="sub" style="font-size:13px" fill="var(--bd)">returned, reported as our miss</text>
+      <rect x="606" y="98" width="160" height="120" rx="6" fill="var(--w)" stroke="var(--ws)" stroke-width="1.5"/>
+      <g fill="var(--ws)">
+        <rect x="628" y="118" width="24" height="20" rx="3"/><rect x="666" y="118" width="24" height="20" rx="3"/>
+        <rect x="704" y="118" width="24" height="20" rx="3"/>
+        <rect x="628" y="150" width="24" height="20" rx="3"/><rect x="666" y="150" width="24" height="20" rx="3"/>
+        <rect x="704" y="150" width="24" height="20" rx="3"/>
+      </g>
+      <text x="686" y="240" class="lbl" text-anchor="middle" fill="var(--wd)" style="font-size:15px">The company</text>
+      <text x="800" y="140" class="sub" style="font-size:13px">Anything already held for a</text>
+      <text x="800" y="160" class="sub" style="font-size:13px">booking survives the deadline.</text>
+      <text x="800" y="180" class="sub" style="font-size:13px">Only spendable money leaves.</text>
+    </svg>
+    <p class="line">Unused flexi goes back to the company and is paid out to you as normal taxable salary. You do not lose it, you just lose the tax benefit. Unused reward money is returned and reported as our miss. <strong>Neither is ever booked as our revenue.</strong> The engagement budget has nothing to return, because it never left the company.</p>
+  </div>
+  <div class="foot">11 &nbsp;·&nbsp; 04-redemption-lifecycle.md · D4.6 — reminders and reward expiry length are both still undecided</div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="head"><div class="src">07 — Edge Cases <em>· rows 16 and 18</em></div><div class="beat">The case everyone asks about</div></div>
+  <h1>Booked in March. Attended in April.</h1>
+  <div class="body">
+    <svg class="fig md" viewBox="0 0 1020 240" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A held booking survives the year end">
+      <line x1="10" y1="180" x2="1010" y2="180" stroke="var(--ink)" stroke-width="1.5"/>
+      <line x1="510" y1="14" x2="510" y2="206" stroke="var(--ink)" stroke-width="2" stroke-dasharray="9 7"/>
+      <text x="510" y="228" class="tag" text-anchor="middle" fill="var(--ink)">31 March</text>
+      <text x="240" y="228" class="tag" text-anchor="middle">old year</text>
+      <text x="780" y="228" class="tag" text-anchor="middle">new year</text>
+      <g fill="var(--b)" stroke="var(--bs)" stroke-width="1.5">
+        <circle cx="70" cy="156" r="22"/><circle cx="122" cy="156" r="22"/><circle cx="174" cy="156" r="22"/>
+      </g>
+      <text x="122" y="108" class="sub" text-anchor="middle" fill="var(--bd)" style="font-size:13px">unused money — swept away</text>
+      <path d="M206 142 C 260 106, 290 96, 328 86" fill="none" stroke="var(--bs)" stroke-width="2.5"/>
+      <path d="M336 84 l-11 -8 l1 12 z" fill="var(--bs)"/>
+      <rect x="340" y="56" width="82" height="52" rx="6" fill="var(--b)" stroke="var(--bs)" stroke-width="1.5"/>
+      <text x="381" y="80" class="sub" text-anchor="middle" fill="var(--bd)" style="font-size:11.5px">back to</text>
+      <text x="381" y="96" class="sub" text-anchor="middle" fill="var(--bd)" style="font-size:11.5px">company</text>
+      <rect x="444" y="120" width="132" height="60" rx="7" fill="var(--r)" stroke="var(--rd)" stroke-width="2.5" stroke-dasharray="9 6"/>
+      <text x="510" y="156" class="num" fill="var(--rd)" text-anchor="middle">₹800</text>
+      <text x="510" y="44" class="lbl" text-anchor="middle" fill="var(--rd)" style="font-size:16px">Booked 28 March, held.</text>
+      <text x="510" y="68" class="lbl" text-anchor="middle" fill="var(--rd)" style="font-size:16px">The sweep walks straight past it.</text>
+      <path d="M586 150 H746" fill="none" stroke="var(--ss)" stroke-width="2.5"/>
+      <path d="M754 150 l-12 -6 l3 12 z" fill="var(--ss)"/>
+      <rect x="764" y="120" width="180" height="60" rx="7" fill="var(--s)" stroke="var(--ss)" stroke-width="1.5"/>
+      <text x="854" y="146" class="lbl" fill="var(--sd)" text-anchor="middle" style="font-size:15px">4 April</text>
+      <text x="854" y="168" class="sub" fill="var(--sd)" text-anchor="middle" style="font-size:12.5px">you attend, ₹800 spent</text>
+    </svg>
+    <div class="grid g2">
+      <div class="card"><h3>We didn't build anything special for this</h3><p>Year end only takes spendable money, and held money isn't spendable. The booking survives on its own.</p></div>
+      <div class="card st-r"><h3>The one we could not solve cleanly</h3><p>You attend, the year closes, the leftover is swept and reported to payroll as taxable, and <em>then</em> the gym says it never happened. Now the fix touches last year's tax. We wrote a rule so nothing breaks, and flagged that a real decision is still needed.</p></div>
+    </div>
+  </div>
+  <div class="foot">12 &nbsp;·&nbsp; 07-edge-cases-tests.md · D2.3, D7.3 — row 16 is the biggest open question in the pack</div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <div class="head"><div class="src">02 — Ledger Spec <em>· invariant 6</em> &nbsp;·&nbsp; 06 — API Contracts</div><div class="beat">Where money can never go</div></div>
+  <h1>Four things this system simply cannot do.</h1>
+  <div class="body">
+    <svg class="fig md" viewBox="0 0 1020 230" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Five places money can be, with four blocked exits">
+      <rect x="300" y="20" width="420" height="190" rx="10" fill="var(--neutral)" stroke="var(--ink)" stroke-width="2"/>
+      <text x="510" y="50" class="tag" text-anchor="middle" fill="var(--ink)">the only places money can be</text>
+      <g stroke-width="1.5">
+        <rect x="326" y="66" width="176" height="38" rx="5" fill="var(--w)" stroke="var(--ws)"/>
+        <rect x="518" y="66" width="176" height="38" rx="5" fill="var(--y)" stroke="var(--ys)"/>
+        <rect x="326" y="112" width="176" height="38" rx="5" fill="var(--r)" stroke="var(--rs)"/>
+        <rect x="518" y="112" width="176" height="38" rx="5" fill="var(--s)" stroke="var(--ss)"/>
+        <rect x="422" y="158" width="176" height="38" rx="5" fill="var(--b)" stroke="var(--bs)"/>
+      </g>
+      <g class="sub" text-anchor="middle" style="font-size:12.5px">
+        <text x="414" y="90" fill="var(--wd)">with the company</text><text x="606" y="90" fill="var(--yd)">in your wallet</text>
+        <text x="414" y="136" fill="var(--rd)">held</text><text x="606" y="136" fill="var(--sd)">owed to a gym</text>
+        <text x="510" y="182" fill="var(--bd)">given back</text>
+      </g>
+      <g stroke="var(--faint)" stroke-width="2" stroke-dasharray="7 6" fill="none">
+        <path d="M300 70 H206"/><path d="M300 160 H206"/><path d="M720 70 H814"/><path d="M720 160 H814"/>
+      </g>
+      <g fill="var(--page)" stroke="var(--ink)" stroke-width="2">
+        <circle cx="184" cy="70" r="19"/><circle cx="184" cy="160" r="19"/>
+        <circle cx="836" cy="70" r="19"/><circle cx="836" cy="160" r="19"/>
+      </g>
+      <g stroke="var(--ink)" stroke-width="2.3" stroke-linecap="round">
+        <path d="M177 63 l15 15 M192 63 l-15 15"/><path d="M177 153 l15 15 M192 153 l-15 15"/>
+        <path d="M829 63 l15 15 M844 63 l-15 15"/><path d="M829 153 l15 15 M844 153 l-15 15"/>
+      </g>
+      <g class="lbl" style="font-size:14px" fill="var(--muted)" text-anchor="middle">
+        <text x="150" y="42">Cash out</text><text x="150" y="200">Send to someone</text>
+        <text x="870" y="42">Add your own money</text><text x="870" y="200">Edit a balance</text>
+      </g>
+    </svg>
+    <div class="grid g4">
+      <div class="nogo"><h3>Cash it out</h3><p>No bank transfer, no UPI. This is the exact line that would make us a regulated payment product.</p></div>
+      <div class="nogo"><h3>Send it to someone</h3><p>Not a colleague, not family. Balances never move sideways.</p></div>
+      <div class="nogo"><h3>Top it up yourself</h3><p>Only payroll and the company put money in. You can't add your own.</p></div>
+      <div class="nogo"><h3>Edit a balance</h3><p>Nobody, including our own support team, can set a balance to a number.</p></div>
+    </div>
+    <p class="line"><strong>The word that matters is "cannot", not "switched off".</strong> There's no setting to turn these on, and building one would mean rebuilding the whole thing.</p>
+  </div>
+  <div class="foot">13 &nbsp;·&nbsp; 02-ledger-spec.md invariant 6 · 06-api-contracts.md · D6.5 — the forbidden endpoints list</div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <div class="head"><div class="src">02 — Ledger Specification <em>· immutability, idempotency</em></div><div class="beat">Fixing mistakes</div></div>
+  <h1>Nothing is ever edited. Mistakes get a new line.</h1>
+  <div class="body">
+    <svg class="fig md" viewBox="0 0 1020 200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A correction is added below the wrong line, not on top of it">
+      <g stroke="var(--rule)" stroke-width="1.5">
+        <rect x="10" y="10" width="580" height="34" rx="5" fill="var(--page)"/>
+        <rect x="10" y="52" width="580" height="34" rx="5" fill="var(--page)"/>
+        <rect x="10" y="94" width="580" height="34" rx="5" fill="var(--s)" stroke="var(--ss)"/>
+        <rect x="10" y="136" width="580" height="34" rx="5" fill="var(--y)" stroke="var(--ys)"/>
+      </g>
+      <g class="sub" style="font-size:13px">
+        <text x="30" y="32">money added · payroll file · ₹24,000</text>
+        <text x="30" y="74">held · booking 4471 · ₹800</text>
+        <text x="30" y="116" fill="var(--sd)">spent · booking 4471 · ₹800 &nbsp;— wrong, the class never ran</text>
+        <text x="30" y="158" fill="var(--yd)">given back · undoes line 3 · ₹800</text>
+      </g>
+      <path d="M602 111 C 634 111, 634 153, 602 153" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+      <text x="654" y="126" class="lbl" style="font-size:15px">Linked, both kept</text>
+      <text x="654" y="148" class="sub" style="font-size:13px">the history stays readable forever</text>
+      <rect x="654" y="20" width="230" height="60" rx="6" fill="var(--neutral)" stroke="var(--rule)" stroke-width="1.5"/>
+      <text x="769" y="48" class="lbl" style="font-size:15px" fill="var(--muted)" text-anchor="middle" text-decoration="line-through">Edit line 3</text>
+      <text x="769" y="68" class="sub" style="font-size:12px" text-anchor="middle">not possible, for anyone</text>
+      <text x="10" y="192" class="sub" style="font-size:13px">Every line says who or what caused it. There is no such thing as a line that just appeared.</text>
+    </svg>
+    <div class="list">
+      <div class="row"><strong>The same file twice does nothing</strong><p>If payroll sends the same file again by accident, nothing doubles. If they send a corrected one, we adjust the difference rather than loading it twice.</p></div>
+      <div class="row"><strong>Two bookings can't spend the same rupee</strong><p>If two requests hit the same jar at once, one wins and the other gets a clear "that money isn't there anymore".</p></div>
+      <div class="row"><strong>Everything is logged from day one</strong><p>Even though nothing reads it yet. Gym, doctor and therapy visits are sensitive, so how long we keep those records is a call handed to the platform team, not guessed at here.</p></div>
+    </div>
+  </div>
+  <div class="foot">14 &nbsp;·&nbsp; 02-ledger-spec.md · 05-settlement-reconciliation.md — audit trail and DPDP flag</div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <div class="head"><div class="src">DECISIONS.md <em>· confidence labels</em></div><div class="beat">Being honest about this</div></div>
+  <h1>The rules are solid. The numbers are guesses.</h1>
+  <div class="body">
+    <div class="grid g2">
+      <div class="card st-y" style="padding:22px 20px">
+        <div class="kicker">Settled — these came from the brief</div>
+        <h3 style="font-size:21px">Not up for debate</h3>
+        <p>Held is not spent. Jars never mix. Unused money goes back. A no-show never costs you. Money can't leave the loop. Nothing gets edited.</p>
+        <p>Change any of these and the whole thing has to be rebuilt.</p>
+      </div>
+      <div class="card st-r" style="padding:22px 20px">
+        <div class="kicker">We made these up — someone needs to decide</div>
+        <h3 style="font-size:21px">Every specific number here</h3>
+        <p>How long a booking stays held. When a balance counts as out of date. How long a leaving employee's booking is honoured. How far ahead the expiry reminders go. What counts as a late cancellation. How long a session pack lasts. How long a reward stays valid.</p>
+        <p>None of them are wrong. None are checked either, because there are no gym contracts and no real payroll files yet to check against.</p>
+      </div>
+    </div>
+    <p class="line">Expect the right side to move once real contracts land. <strong>Nothing on the left side should move at all.</strong> Roughly fifty decisions are logged this way, each labelled at the point it was made.</p>
+  </div>
+  <div class="foot">15 &nbsp;·&nbsp; DECISIONS.md · 08-review.md — the sign-off checklist</div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <div class="head"><div class="src">OPEN-QUESTIONS.md <em>· grouped by owner</em></div><div class="beat">What we need from the room</div></div>
+  <h1>Five people, five answers.</h1>
+  <div class="body">
+    <table>
+      <thead><tr><th style="width:20%">Who</th><th style="width:36%">What we need</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Tax counsel</td><td>If a booking is refunded <em>after</em> we've told payroll that money was taxable, does last year's number get corrected?</td><td>The biggest unanswered question here. A tax call, not a build call. If it happens before someone decides, it becomes a real filing problem.</td></tr>
+        <tr><td>Tax counsel</td><td>Who is legally the seller on a booking, and can we claim back the GST the gym charges us?</td><td>Worth roughly 5 points of margin. The system works either way, but the answer changes invoicing.</td></tr>
+        <tr><td>Tax counsel</td><td>How is a reward taxed once it lands in someone's wallet, and can it be spent across the whole catalogue or only part of it?</td><td>A reward is not flexi. It is very likely taxed differently, which decides whether it needs its own jar or can share one.</td></tr>
+        <tr><td>Product</td><td>Sign off every number on the right side of the last slide, and how long a reward stays valid.</td><td>Until then this design holds together, but nothing in it has been checked against real life.</td></tr>
+        <tr><td>Commercial ops</td><td>How often gyms actually get paid, and whether a cancellation fee exists at all.</td><td>We built the mechanism and left the fee at zero rather than invent one. It stays zero until a contract says otherwise.</td></tr>
+        <tr><td>Platform team</td><td>How long we keep records of gym, doctor and therapy visits, and how consent and deletion work.</td><td>Sensitive personal data. Deliberately not guessed at anywhere in this design.</td></tr>
+      </tbody>
+    </table>
+    <p class="line">Also open: whether any payroll system offers a live feed instead of a monthly file, and whether spend on open-to-everyone programmes ever needs to show up in this ledger at all. Right now it sits entirely outside.</p>
+  </div>
+  <div class="foot">16 &nbsp;·&nbsp; OPEN-QUESTIONS.md · 08-review.md — end</div>
+</section>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var rail=document.getElementById('rail'),count=document.getElementById('count');
+  slides.forEach(function(s,i){
+    s.id='s'+(i+1);
+    var a=document.createElement('a');a.href='#s'+(i+1);
+    a.setAttribute('aria-label','Slide '+(i+1));rail.appendChild(a);
+  });
+  var dots=[].slice.call(rail.children);
+  function pad(n){return (n<10?'0':'')+n;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var i=slides.indexOf(e.target);
+      dots.forEach(function(d,j){d.classList.toggle('on',j===i);});
+      count.textContent=pad(i+1)+' / '+pad(slides.length);
+    });
+  },{threshold:.5});
+  slides.forEach(function(s){io.observe(s);});
+  document.addEventListener('keydown',function(e){
+    if(['ArrowDown','ArrowUp','PageDown','PageUp'].indexOf(e.key)<0)return;
+    e.preventDefault();
+    var cur=0,best=Infinity;
+    slides.forEach(function(s,i){var d=Math.abs(s.getBoundingClientRect().top);if(d<best){best=d;cur=i;}});
+    var n=(e.key==='ArrowDown'||e.key==='PageDown')?cur+1:cur-1;
+    if(n<0||n>=slides.length)return;
+    slides[n].scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

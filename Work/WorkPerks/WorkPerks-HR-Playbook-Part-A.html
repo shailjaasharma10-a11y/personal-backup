@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkPerks · HR Playbook · Part A — Operate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine:#0B5D45; --sage:#8FA99B; --slate:#4A5D78; --ochre:#B08430; --clay:#B0563F;
+  --bg:#FAFAF8; --ink:#101013; --line:#E8E7E3;
+  --ink-60:#5A5A5F; --ink-40:#8A8A8E;
+  --rail:248px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif; font-size:14px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums;
+}
+h1,h2,h3,h4{font-family:'Inter Tight',sans-serif; letter-spacing:-0.02em; font-weight:600; line-height:1.15}
+.mono{font-family:'JetBrains Mono',monospace; font-variant-numeric:tabular-nums}
+
+/* ---------- rail ---------- */
+.rail{
+  position:fixed; top:0; left:0; width:var(--rail); height:100vh;
+  border-right:1px solid var(--line); padding:36px 24px; overflow-y:auto; background:var(--bg); z-index:20;
+}
+.rail .mark{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:15px;letter-spacing:-0.02em}
+.rail .part{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--pine);margin-top:4px}
+.rail nav{margin-top:32px;display:flex;flex-direction:column;gap:1px}
+.rail a{
+  display:flex; gap:10px; text-decoration:none; color:var(--ink-60);
+  font-size:12.5px; padding:5px 0; transition:color .15s;
+}
+.rail a .n{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink-40);min-width:18px}
+.rail a:hover, .rail a.on{color:var(--ink)}
+.rail a.on .n{color:var(--pine)}
+.rail .foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--ink-40);line-height:1.5}
+
+/* ---------- shell ---------- */
+main{margin-left:var(--rail); padding:0 0 140px}
+.wrap{max-width:940px; padding:0 56px}
+section{padding:76px 0; border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-40)}
+.snum{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;color:var(--pine)}
+h2{font-size:30px;margin:10px 0 8px}
+.lede{font-size:15.5px;color:var(--ink-60);max-width:660px}
+h3{font-size:15px;margin:44px 0 14px}
+h4{font-size:12px;font-family:'JetBrains Mono',monospace;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-40);margin:0 0 10px}
+p{max-width:660px;margin-bottom:12px}
+strong{font-weight:600}
+.note{font-size:12.5px;color:var(--ink-40);max-width:660px;margin-top:10px}
+
+/* ---------- hero ---------- */
+.hero{padding:104px 0 76px}
+.hero h1{font-size:52px;letter-spacing:-0.035em;margin:14px 0 18px;max-width:15ch}
+.hero .lede{font-size:17px;max-width:600px}
+.samp{
+  display:inline-flex;gap:14px;align-items:baseline;margin-top:34px;padding:9px 14px;
+  border:1px solid var(--line);border-radius:3px;font-size:12px;color:var(--ink-60)
+}
+.samp b{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ochre);font-weight:500}
+
+/* ---------- signature: the year band ---------- */
+.year{margin-top:62px;border-top:1px solid var(--ink);padding-top:22px}
+.year-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px;flex-wrap:wrap;gap:20px}
+.year-head .big{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:46px;letter-spacing:-0.04em;line-height:1;font-variant-numeric:tabular-nums}
+.year-head .big span{font-size:16px;color:var(--ink-40);margin-left:8px;letter-spacing:0}
+.band{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;align-items:end;height:132px}
+.mo{display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.bar{width:100%;background:var(--sage);border-radius:2px 2px 0 0}
+.bar.peak{background:var(--pine)}
+.bar.mid{background:var(--slate)}
+.hrs{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-60);margin-bottom:5px}
+.mlab{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.mlab span{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--ink-40);letter-spacing:.04em}
+.mevt{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:9px}
+.mevt span{font-size:9.5px;line-height:1.3;color:var(--ink-60)}
+.mevt span.hi{color:var(--pine);font-weight:500}
+.legend{display:flex;gap:20px;margin-top:26px;font-size:11px;color:var(--ink-40);flex-wrap:wrap}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:middle;font-style:normal}
+
+/* ---------- ownership split ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:26px;border-top:1px solid var(--ink)}
+.split>div{padding:22px 26px 26px}
+.split>div:first-child{border-right:1px solid var(--line)}
+.split .cap{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+.split .cap.you{color:var(--slate)}
+.split .cap.us{color:var(--pine)}
+.split ul{list-style:none}
+.split li{padding:7px 0;font-size:13px;border-bottom:1px solid var(--line)}
+.split li:last-child{border-bottom:none}
+.never{margin-top:28px;border:1px solid var(--line);border-left:2px solid var(--clay);padding:20px 24px;border-radius:0 3px 3px 0}
+.never .cap{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);margin-bottom:12px}
+.never ul{list-style:none;columns:2;column-gap:34px}
+.never li{font-size:13px;padding:5px 0;break-inside:avoid;color:var(--ink-60)}
+.never li::before{content:"—";color:var(--clay);margin-right:9px}
+
+/* ---------- journey spine ---------- */
+.spine{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;margin-top:26px}
+.st{border-top:2px solid var(--sage);padding-top:12px}
+.st.now{border-top-color:var(--pine)}
+.st .k{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--ink-40);letter-spacing:.1em}
+.st .t{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:13px;margin:5px 0 6px;letter-spacing:-0.01em}
+.st .d{font-size:11px;color:var(--ink-60);line-height:1.45}
+.st .w{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--pine);margin-top:8px}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:12.5px}
+thead th{
+  background:var(--ink); color:var(--bg); text-align:left; padding:10px 12px;
+  font-family:'JetBrains Mono',monospace; font-weight:400; font-size:9.5px; letter-spacing:.1em; text-transform:uppercase;
+}
+tbody td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+tbody tr:hover{background:#F4F3F0}
+td.rec{color:var(--pine);font-weight:500}
+td.mono, th.mono{font-family:'JetBrains Mono',monospace}
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.06em;padding:2px 6px;border-radius:2px;text-transform:uppercase}
+.tag.yes{background:#E7EFEB;color:var(--pine)}
+.tag.no{background:#F4EBE8;color:var(--clay)}
+.tag.opt{background:#F5EFE3;color:var(--ochre)}
+.tag.none{background:#EDEFF3;color:var(--slate)}
+
+/* ---------- flow strip ---------- */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:22px}
+.fl{background:#F2F4F3;padding:18px;border-radius:3px}
+.fl .k{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--pine);letter-spacing:.1em}
+.fl .t{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:13.5px;margin:6px 0 5px}
+.fl .d{font-size:11.5px;color:var(--ink-60);line-height:1.45}
+
+/* ---------- metric row ---------- */
+.mrow{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:24px;border-top:1px solid var(--ink)}
+.mc{background:var(--bg);padding:22px 20px}
+.mc .v{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:36px;letter-spacing:-0.03em;line-height:1;font-variant-numeric:tabular-nums}
+.mc .l{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-40);margin-top:10px}
+.mc .d{font-size:12px;color:var(--ink-60);margin-top:8px;line-height:1.45}
+.mc.gate .v{color:var(--ochre)}
+
+/* ---------- bars ---------- */
+.util{margin-top:22px}
+.ub{display:grid;grid-template-columns:180px 1fr 54px;align-items:center;gap:14px;padding:7px 0}
+.ub .n{font-size:12.5px}
+.ub .t{height:8px;background:#EDEDEA;border-radius:2px;overflow:hidden}
+.ub .f{height:100%;background:var(--pine);border-radius:2px}
+.ub .f.low{background:var(--ochre)}
+.ub .p{font-family:'JetBrains Mono',monospace;font-size:11.5px;text-align:right;color:var(--ink-60)}
+
+/* ---------- do / dont ---------- */
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:22px;border-top:1px solid var(--ink)}
+.dd>div{padding:20px 24px 22px}
+.dd>div:first-child{border-right:1px solid var(--line)}
+.dd .cap{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.dd ul{list-style:none}
+.dd li{font-size:12.5px;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.5}
+.dd li:last-child{border-bottom:none}
+
+/* ---------- questions ---------- */
+.q{display:flex;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.q .n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--pine);min-width:26px}
+.q .t{font-size:14px;max-width:600px}
+.q .w{font-size:11.5px;color:var(--ink-40);margin-top:4px}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+a:focus-visible,button:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+
+@media (max-width:1080px){
+  :root{--rail:0px}
+  .rail{position:static;width:auto;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:22px 24px}
+  .rail nav{flex-direction:row;flex-wrap:wrap;gap:8px 18px;margin-top:18px}
+  .rail .foot{display:none}
+  .wrap{padding:0 24px}
+  .spine{grid-template-columns:repeat(4,1fr)}
+  .split,.dd{grid-template-columns:1fr}
+  .split>div:first-child,.dd>div:first-child{border-right:none;border-bottom:1px solid var(--line)}
+  .flow,.mrow{grid-template-columns:1fr 1fr}
+  .never ul{columns:1}
+  .hero h1{font-size:36px}
+  .mevt{display:none}
+  table{font-size:11.5px}
+}
+@media (max-width:620px){
+  .band{height:96px}
+  .spine{grid-template-columns:repeat(2,1fr)}
+  .flow,.mrow{grid-template-columns:1fr}
+  .ub{grid-template-columns:112px 1fr 44px}
+  .tbl-scroll{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+
+<aside class="rail">
+  <div class="mark">WorkPerks</div>
+  <div class="part">HR Playbook · Part A</div>
+  <nav>
+    <a href="#s1"><span class="n">01</span>Ownership</a>
+    <a href="#s2"><span class="n">02</span>HR journey</a>
+    <a href="#s3"><span class="n">03</span>Decisions before launch</a>
+    <a href="#s4"><span class="n">04</span>Benefits configuration</a>
+    <a href="#s5"><span class="n">05</span>Eligibility rules</a>
+    <a href="#s6"><span class="n">06</span>Wallet management</a>
+    <a href="#s7"><span class="n">07</span>Governance &amp; privacy</a>
+    <a href="#s8"><span class="n">08</span>Operating calendar</a>
+    <a href="#s9"><span class="n">09</span>Support &amp; exceptions</a>
+    <a href="#s10"><span class="n">10</span>Measuring success</a>
+    <a href="#s11"><span class="n">11</span>Best practices</a>
+    <a href="#s12"><span class="n">12</span>Questions for you</a>
+  </nav>
+  <div class="foot">Part A covers how HR runs the programme.<br><br>Part B covers implementation and integration.<br><br>Part C covers commercial mechanics.</div>
+</aside>
+
+<main>
+<div class="wrap">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="eyebrow">HR Playbook · Part A · Operate</div>
+  <h1>What this costs you, in hours</h1>
+  <p class="lede">Every benefits platform promises utilisation. Very few tell you what running it does to your week. This is the answer first, and the manual second.</p>
+
+  <div class="samp"><b>Sample configuration</b> Northline Technologies · 2,400 employees · Pune, Bengaluru, Gurugram · FY Apr–Mar</div>
+
+  <div class="year rv">
+    <div class="year-head">
+      <div>
+        <div class="big">46<span>hours of HR time, year one</span></div>
+        <div class="note" style="margin-top:10px">Implementation included. From year two it is 31 hours — roughly two and a half hours a month, concentrated in three weeks of the year.</div>
+      </div>
+    </div>
+
+    <div class="band">
+      <div class="mo"><div class="hrs">8</div><div class="bar peak" style="height:62%"></div></div>
+      <div class="mo"><div class="hrs">6</div><div class="bar peak" style="height:47%"></div></div>
+      <div class="mo"><div class="hrs">4</div><div class="bar mid" style="height:31%"></div></div>
+      <div class="mo"><div class="hrs">2</div><div class="bar" style="height:16%"></div></div>
+      <div class="mo"><div class="hrs">2</div><div class="bar" style="height:16%"></div></div>
+      <div class="mo"><div class="hrs">3</div><div class="bar mid" style="height:23%"></div></div>
+      <div class="mo"><div class="hrs">2</div><div class="bar" style="height:16%"></div></div>
+      <div class="mo"><div class="hrs">2</div><div class="bar" style="height:16%"></div></div>
+      <div class="mo"><div class="hrs">3</div><div class="bar mid" style="height:23%"></div></div>
+      <div class="mo"><div class="hrs">2</div><div class="bar" style="height:16%"></div></div>
+      <div class="mo"><div class="hrs">3</div><div class="bar mid" style="height:23%"></div></div>
+      <div class="mo"><div class="hrs">9</div><div class="bar peak" style="height:70%"></div></div>
+    </div>
+    <div class="mlab">
+      <span>APR</span><span>MAY</span><span>JUN</span><span>JUL</span><span>AUG</span><span>SEP</span>
+      <span>OCT</span><span>NOV</span><span>DEC</span><span>JAN</span><span>FEB</span><span>MAR</span>
+    </div>
+    <div class="mevt">
+      <span class="hi">Launch · fund pool 2</span>
+      <span class="hi">Pilot review</span>
+      <span>New joiner batch</span>
+      <span>—</span>
+      <span>—</span>
+      <span>Q2 utilisation review</span>
+      <span>—</span>
+      <span>—</span>
+      <span>Q3 review · budget re-forecast</span>
+      <span>—</span>
+      <span>Declaration window opens</span>
+      <span class="hi">Year-end sweep · renewal</span>
+    </div>
+
+    <div class="legend">
+      <span><i style="background:var(--pine)"></i>Programme moments — launch, review, year-end</span>
+      <span><i style="background:var(--slate)"></i>Quarterly reporting</span>
+      <span><i style="background:var(--sage)"></i>Steady state</span>
+    </div>
+  </div>
+</section>
+
+<!-- 01 OWNERSHIP -->
+<section id="s1">
+  <div class="snum">01</div>
+  <h2>Who owns what</h2>
+  <p class="lede">The shortest answer to "how much of this lands on my team". Read this page and skip the rest if you want to.</p>
+
+  <div class="split rv">
+    <div>
+      <div class="cap you">You own — 9 things</div>
+      <ul>
+        <li>Deciding who is eligible, and at what grade band</li>
+        <li>Setting the annual employer budget per band</li>
+        <li>Choosing which benefit categories are switched on</li>
+        <li>Approving the launch communication to employees</li>
+        <li>Funding the wallet at the agreed cadence</li>
+        <li>Signing off the quarterly utilisation report</li>
+        <li>Telling us when policy changes — bands, budgets, categories</li>
+        <li>Nominating the pilot cohort</li>
+        <li>Escalating anything that has gone wrong twice</li>
+      </ul>
+    </div>
+    <div>
+      <div class="cap us">We own — everything else</div>
+      <ul>
+        <li>Payroll and HRMS integration, and keeping the feed alive</li>
+        <li>Employee onboarding, activation and re-engagement</li>
+        <li>Supplier contracting, quality, capacity and settlement</li>
+        <li>Every booking, cancellation, no-show and refund</li>
+        <li>Employee support, first response through resolution</li>
+        <li>Wallet accounting and the closed-loop boundary</li>
+        <li>All reporting, including the numbers you take upstairs</li>
+        <li>Privacy enforcement and DPDP compliance</li>
+        <li>Campaigns, nudges and year-end sweep outreach</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="never rv">
+    <div class="cap">Not your job — and never becomes your job</div>
+    <ul>
+      <li>Processing a reimbursement claim</li>
+      <li>Matching an invoice to a declaration</li>
+      <li>Collecting or storing a bill</li>
+      <li>Chasing a supplier for delivery</li>
+      <li>Handling a refund to an employee</li>
+      <li>Answering "why was my booking cancelled"</li>
+      <li>Reconciling utilisation at year-end</li>
+      <li>Explaining tax treatment of a specific booking</li>
+      <li>Running a helpdesk queue for the programme</li>
+      <li>Building a report to prove the money was used</li>
+    </ul>
+  </div>
+  <p class="note">Ten rows above, and each one is a thing your team does today for a flexi programme. That is the delta, stated as plainly as we can put it.</p>
+</section>
+
+<!-- 02 JOURNEY -->
+<section id="s2">
+  <div class="snum">02</div>
+  <h2>Your journey, end to end</h2>
+  <p class="lede">Eight stages. The first four happen once. The last four repeat every year.</p>
+
+  <div class="spine rv">
+    <div class="st"><div class="k">01</div><div class="t">Evaluate</div><div class="d">Scope, security review, reference calls.</div><div class="w">2–4 weeks</div></div>
+    <div class="st"><div class="k">02</div><div class="t">Configure</div><div class="d">Bands, budgets, categories, eligibility.</div><div class="w">1 week</div></div>
+    <div class="st"><div class="k">03</div><div class="t">Integrate</div><div class="d">Payroll and HRMS feeds. IT-led, see Part B.</div><div class="w">3–5 weeks</div></div>
+    <div class="st"><div class="k">04</div><div class="t">Pilot</div><div class="d">One location, 150–300 people, four weeks live.</div><div class="w">4 weeks</div></div>
+    <div class="st now"><div class="k">05</div><div class="t">Launch</div><div class="d">Full population. Comms go out, wallets appear.</div><div class="w">1 week</div></div>
+    <div class="st now"><div class="k">06</div><div class="t">Run</div><div class="d">Joiners, movers, leavers. Mostly automatic.</div><div class="w">ongoing</div></div>
+    <div class="st now"><div class="k">07</div><div class="t">Review</div><div class="d">Quarterly utilisation, budget re-forecast.</div><div class="w">quarterly</div></div>
+    <div class="st now"><div class="k">08</div><div class="t">Renew</div><div class="d">Year-end sweep, unused value returns, re-set.</div><div class="w">annual</div></div>
+  </div>
+  <p class="note" style="margin-top:24px">Stages 1–4 are covered in detail in Part B. This document picks up at stage 2 and lives mostly in stages 5–8.</p>
+</section>
+
+<!-- 03 DECISIONS -->
+<section id="s3">
+  <div class="snum">03</div>
+  <h2>Decisions you make before launch</h2>
+  <p class="lede">Ten choices. Each one has a default we recommend, so the conversation is a yes or a change — not a blank form.</p>
+
+  <div class="tbl-scroll rv">
+  <table>
+    <thead><tr><th style="width:20%">Decision</th><th style="width:26%">Options</th><th style="width:28%">We recommend</th><th style="width:14%">Signs off</th><th class="mono" style="width:12%">When</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Pools live</strong></td><td>Pool 1 only · Pool 2 only · both</td><td class="rec">Both from day one. Pool 1 alone gives no employer story; Pool 2 alone gives thin volume.</td><td>CHRO</td><td class="mono">Kickoff</td></tr>
+      <tr><td><strong>Grade band mapping</strong></td><td>Mirror HRMS bands · new benefit-only bands</td><td class="rec">Mirror your existing bands. New bands create a second source of truth you then have to maintain.</td><td>HR Ops</td><td class="mono">Week 1</td></tr>
+      <tr><td><strong>Pool 2 budget shape</strong></td><td>Flat per head · graded by band</td><td class="rec">Graded, four tiers. Flat looks fair and under-serves the bands with the highest attrition risk.</td><td>CHRO + Finance</td><td class="mono">Week 1</td></tr>
+      <tr><td><strong>Categories at launch</strong></td><td>All ten · phased</td><td class="rec">Four at launch — fitness, clinical, mental health, family. Add the rest at day 90.</td><td>HR + Wellness</td><td class="mono">Week 2</td></tr>
+      <tr><td><strong>Eligibility floor</strong></td><td>Day 1 · post-probation · 90 days</td><td class="rec">Day 1 for Pool 2. Pool 1 follows whatever payroll already declares.</td><td>HR Ops</td><td class="mono">Week 2</td></tr>
+      <tr><td><strong>Contractors &amp; consultants</strong></td><td>In · out · Pool 2 only</td><td class="rec">Out of Pool 1 (no flexi declaration exists). Pool 2 optional — a live choice, not a technical limit.</td><td>HR + Legal</td><td class="mono">Week 2</td></tr>
+      <tr><td><strong>Declaration window</strong></td><td>Match payroll · separate window</td><td class="rec">Match your existing flexi window exactly. A second window is a second thing to explain.</td><td>Payroll</td><td class="mono">Week 1</td></tr>
+      <tr><td><strong>Notice-period employees</strong></td><td>Full access · freeze · freeze new only</td><td class="rec">Freeze new bookings at resignation, honour everything already booked.</td><td>HR Ops</td><td class="mono">Week 3</td></tr>
+      <tr><td><strong>Branding</strong></td><td>Co-branded · white-label · ours</td><td class="rec">Co-branded. Your logo and name in the app, the console and every employee email.</td><td>HR + Brand</td><td class="mono">Week 3</td></tr>
+      <tr><td><strong>Pilot cohort</strong></td><td>One location · one function · cross-section</td><td class="rec">One location, 150–300 people, with your highest-density office. Density is what makes supply feel real.</td><td>HR + us</td><td class="mono">Week 3</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Nothing here is locked at signature. Bands, budgets and categories are configuration — changeable in the console, effective from the next cycle.</p>
+</section>
+
+<!-- 04 CONFIGURATION -->
+<section id="s4">
+  <div class="snum">04</div>
+  <h2>Configuring benefits</h2>
+  <p class="lede">Entitlements are authored once against grade bands, then inherited. You never configure an individual.</p>
+
+  <h3>The sample configuration</h3>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>Band</th><th>Roles</th><th class="mono">Headcount</th><th class="mono">Pool 2 · annual</th><th>Pool 1 · typical declared</th><th>Categories</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">L1–L2</td><td>Associate, Analyst</td><td class="mono">1,040</td><td class="mono">₹6,000</td><td class="mono">₹12,000–18,000</td><td>Core four</td></tr>
+      <tr><td class="mono">L3–L4</td><td>Senior Analyst, Lead</td><td class="mono">820</td><td class="mono">₹9,000</td><td class="mono">₹18,000–24,000</td><td>Core four + learning</td></tr>
+      <tr><td class="mono">L5–L6</td><td>Manager, Senior Manager</td><td class="mono">410</td><td class="mono">₹14,000</td><td class="mono">₹24,000–36,000</td><td>All except relocation</td></tr>
+      <tr><td class="mono">L7+</td><td>Director and above</td><td class="mono">130</td><td class="mono">₹20,000</td><td class="mono">₹36,000+</td><td>All ten</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Total Pool 2 commitment at this configuration: ₹2.14 crore a year across 2,400 employees. Pool 1 carries no employer cost — it is salary already committed.</p>
+
+  <h3>What changes, and when it takes effect</h3>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>Change</th><th>Where it happens</th><th>Effective</th><th>Affects existing bookings</th></tr></thead>
+    <tbody>
+      <tr><td>Budget increase for a band</td><td>Console · Programmes</td><td>Immediately</td><td><span class="tag none">No</span> balance goes up</td></tr>
+      <tr><td>Budget decrease for a band</td><td>Console · Programmes</td><td>Next cycle</td><td><span class="tag none">No</span> committed value is honoured</td></tr>
+      <tr><td>Switching a category on</td><td>Console · Catalogue</td><td>Immediately</td><td><span class="tag none">No</span></td></tr>
+      <tr><td>Switching a category off</td><td>Console · Catalogue</td><td>Immediately for new bookings</td><td><span class="tag yes">Honoured</span> anything already booked completes</td></tr>
+      <tr><td>Employee moves band</td><td>HRMS feed, automatic</td><td>Next sync</td><td><span class="tag none">No</span> balance prorates</td></tr>
+      <tr><td>New joiner</td><td>HRMS feed, automatic</td><td>Next sync</td><td>—</td></tr>
+      <tr><td>Adding a location</td><td>Console · Settings</td><td>Once supply is live</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">One rule underneath all of it: a change never removes value an employee has already committed to a booking.</p>
+</section>
+
+<!-- 05 ELIGIBILITY -->
+<section id="s5">
+  <div class="snum">05</div>
+  <h2>Eligibility rules</h2>
+  <p class="lede">Employment states, and what each one gets. This is the table your HR Ops team will actually keep open.</p>
+
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th style="width:22%">Employment state</th><th style="width:14%">Pool 1</th><th style="width:14%">Pool 2</th><th>How it behaves</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Confirmed, active</strong></td><td><span class="tag yes">Yes</span></td><td><span class="tag yes">Yes</span></td><td>Full entitlement. The default state.</td></tr>
+      <tr><td><strong>Probation</strong></td><td><span class="tag yes">Yes</span></td><td><span class="tag yes">Yes</span></td><td>Pool 1 follows payroll declaration. Pool 2 prorated from join date.</td></tr>
+      <tr><td><strong>Notice period</strong></td><td><span class="tag opt">Frozen</span></td><td><span class="tag opt">Frozen</span></td><td>New bookings stop at resignation date. Booked services are delivered.</td></tr>
+      <tr><td><strong>Maternity / parental leave</strong></td><td><span class="tag yes">Yes</span></td><td><span class="tag yes">Yes</span></td><td>Full access retained. Family services usage peaks here.</td></tr>
+      <tr><td><strong>Long leave / sabbatical</strong></td><td><span class="tag yes">Yes</span></td><td><span class="tag opt">Configurable</span></td><td>Default is retained. Some employers pause Pool 2 beyond 90 days.</td></tr>
+      <tr><td><strong>Loss of pay</strong></td><td><span class="tag opt">Follows payroll</span></td><td><span class="tag yes">Yes</span></td><td>Pool 1 reflects whatever payroll declares that month.</td></tr>
+      <tr><td><strong>Contractor / consultant</strong></td><td><span class="tag no">No</span></td><td><span class="tag opt">Configurable</span></td><td>No flexi declaration exists, so Pool 1 cannot apply. Pool 2 is your call.</td></tr>
+      <tr><td><strong>Intern / trainee</strong></td><td><span class="tag no">No</span></td><td><span class="tag opt">Configurable</span></td><td>Usually a reduced Pool 2 tier if included at all.</td></tr>
+      <tr><td><strong>Exited</strong></td><td><span class="tag no">No</span></td><td><span class="tag no">No</span></td><td>Access ends on last working day. Unused value returns to you.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Proration, plainly</h3>
+  <p>A mid-year joiner receives Pool 2 pro-rated by whole months remaining in the financial year. Someone joining 12 August at L3 receives eight twelfths of ₹9,000 — ₹6,000, available the day the HRMS feed picks them up. Pool 1 needs no proration because payroll already declares a monthly figure.</p>
+  <p>A band change mid-year re-computes the remaining months at the new rate. Value already spent is never clawed back.</p>
+</section>
+
+<!-- 06 WALLET -->
+<section id="s6">
+  <div class="snum">06</div>
+  <h2>Wallet management</h2>
+  <p class="lede">One funded balance per employee, spendable inside the catalogue. No claims, no bills, nothing to reconcile.</p>
+
+  <div class="flow rv">
+    <div class="fl"><div class="k">01</div><div class="t">You fund</div><div class="d">Employer budget lands as Pool 2. Pool 1 arrives from the payroll declaration.</div></div>
+    <div class="fl"><div class="k">02</div><div class="t">They book</div><div class="d">One tap. The slot is held at a real venue in their name.</div></div>
+    <div class="fl"><div class="k">03</div><div class="t">Balance depletes</div><div class="d">By the value of the service. The employee pays nothing and files nothing.</div></div>
+    <div class="fl"><div class="k">04</div><div class="t">We pay the supplier</div><div class="d">Settlement is ours. You never see a supplier invoice.</div></div>
+  </div>
+
+  <h3>Two rules that do not bend</h3>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th style="width:26%">Rule</th><th>What it means for you</th></tr></thead>
+    <tbody>
+      <tr><td><strong>It stays closed-loop</strong></td><td>Value is spendable only inside our catalogue. No cash-out, no transfer to a third party, no conversion. This keeps the instrument outside RBI prepaid authorisation — and it is why your finance team is not looking at a regulated wallet on their books.</td></tr>
+      <tr><td><strong>Unused value is yours</strong></td><td>Pool 2 balance left at year end returns to you. We do not book it as revenue and we do not call it breakage. It is reported as our miss, with the reason. Ask any incumbent to write the same sentence into a contract.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>The year-end sweep</h3>
+  <p>Unused balance is the strongest demand signal in the product, and the only deadline that works in your favour. From <span class="mono">1 February</span> we run a structured sweep — ranked recommendations weighted by expiry, three reminder waves, and a final week of high-intent nudges. Your job in the sweep is one approval on the comms.</p>
+  <p>What you receive on <span class="mono">31 March</span>: closing utilisation against the eligible base, unused value by band and category, the amount returning to you, and a written reason for every category that under-delivered.</p>
+</section>
+
+<!-- 07 GOVERNANCE -->
+<section id="s7">
+  <div class="snum">07</div>
+  <h2>Governance &amp; privacy</h2>
+  <p class="lede">This programme touches health-adjacent data — gym visits, doctor appointments, therapy. The boundary is architectural, not a policy statement.</p>
+
+  <h3>What HR can and cannot see</h3>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th style="width:34%">Data</th><th style="width:16%">HR sees</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Category-level utilisation</td><td><span class="tag yes">Yes</span></td><td>Aggregate, by band, location and category.</td></tr>
+      <tr><td>Total value consumed</td><td><span class="tag yes">Yes</span></td><td>Against the eligible base, not against active users.</td></tr>
+      <tr><td>Active / never-active counts</td><td><span class="tag yes">Yes</span></td><td>Headcount only. Never a name list of non-users.</td></tr>
+      <tr><td>An individual's bookings</td><td><span class="tag no">No</span></td><td>Not visible to any HR role, at any permission level.</td></tr>
+      <tr><td>Which supplier a person used</td><td><span class="tag no">No</span></td><td>Not exposed in any report or export.</td></tr>
+      <tr><td>Anything clinical or therapeutic</td><td><span class="tag no">No</span></td><td>Never leaves the employee's own record.</td></tr>
+      <tr><td>An individual's remaining balance</td><td><span class="tag no">No</span></td><td>Aggregate remaining value only.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Cohort suppression</h3>
+  <p>Any cut of the data returning fewer than <strong>ten employees</strong> is suppressed rather than displayed. This is enforced in the query layer, not in the interface — so it holds in exports, scheduled reports and API access too. It is the reason a four-person team in Gurugram cannot be reverse-engineered from a location filter.</p>
+
+  <h3>Console roles</h3>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>Role</th><th>Can do</th><th>Cannot do</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Programme owner</strong></td><td>Configure bands, budgets, categories. Approve comms. Full reporting.</td><td>See individual activity.</td></tr>
+      <tr><td><strong>HR Ops</strong></td><td>Manage eligibility exceptions, view reporting.</td><td>Change budgets. See individual activity.</td></tr>
+      <tr><td><strong>Finance</strong></td><td>Funding, settlement statements, budget vs consumed.</td><td>Configure anything. See employee-level data.</td></tr>
+      <tr><td><strong>Viewer</strong></td><td>Read-only dashboards.</td><td>Export, configure, or drill below cohort threshold.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Compliance position</h3>
+  <p>DPDP 2023 compliant, with consent captured in-app at first use and a genuine decline path. Data residency is India — all personal data on servers inside the country. Every configuration change is written to an audit trail with actor, timestamp and previous value, exportable on request. The detailed security posture, certifications and a pre-answered vendor questionnaire sit in Part B.</p>
+</section>
+
+<!-- 08 CALENDAR -->
+<section id="s8">
+  <div class="snum">08</div>
+  <h2>Your operating calendar</h2>
+  <p class="lede">The rhythm, with the time cost against each item. This is where the 46 hours on the first page comes from.</p>
+
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th style="width:14%">Cadence</th><th style="width:28%">What you do</th><th style="width:36%">What happens without you</th><th class="mono" style="width:12%">Your time</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">Weekly</td><td>Nothing</td><td>Joiners, movers and leavers sync. Bookings, deliveries and settlements run.</td><td class="mono">0 hrs</td></tr>
+      <tr><td class="mono">Monthly</td><td>Read the utilisation summary. Approve exceptions if any were raised.</td><td>Report is generated and delivered. Exceptions are pre-resolved where policy allows.</td><td class="mono">2 hrs</td></tr>
+      <tr><td class="mono">Quarterly</td><td>Review with your CSM. Re-forecast budget if consumption is off pace.</td><td>Pace analysis, category-level diagnosis and a recommendation are prepared for you.</td><td class="mono">3 hrs</td></tr>
+      <tr><td class="mono">Declaration window</td><td>Confirm dates with payroll. Approve the employee comms.</td><td>Employees are prompted, guided and nudged through declaration.</td><td class="mono">3 hrs</td></tr>
+      <tr><td class="mono">Year end</td><td>Approve the sweep comms. Receive the closing report. Set next year's budgets.</td><td>Sweep runs across February and March. Unused value is returned and reported.</td><td class="mono">9 hrs</td></tr>
+      <tr><td class="mono">Ad hoc</td><td>Policy changes — a new band, a new location, a category on or off.</td><td>Change propagates from the console. No ticket, no release cycle.</td><td class="mono">~15 min each</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>The five workflows you will actually use</h3>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th style="width:26%">Workflow</th><th style="width:14%">Where</th><th class="mono" style="width:12%">Steps</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Add an employee off-cycle</td><td>Console · Employees</td><td class="mono">3</td><td>Only needed when someone is missing from the HRMS feed. Rare.</td></tr>
+      <tr><td>Change a band's budget</td><td>Console · Programmes</td><td class="mono">4</td><td>Increases apply immediately, decreases from next cycle.</td></tr>
+      <tr><td>Switch a category on or off</td><td>Console · Catalogue</td><td class="mono">2</td><td>Committed bookings always complete.</td></tr>
+      <tr><td>Run a campaign</td><td>Console · Programmes</td><td class="mono">5</td><td>Pick a cohort, a category and a window. We write the copy.</td></tr>
+      <tr><td>Pull a board report</td><td>Console · Overview</td><td class="mono">1</td><td>Pre-built. Utilisation against eligible base, by band and category.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 09 SUPPORT -->
+<section id="s9">
+  <div class="snum">09</div>
+  <h2>Support &amp; exceptions</h2>
+  <p class="lede">The employee contacts us, not you. The column on the right is the point of this page.</p>
+
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th style="width:26%">Situation</th><th style="width:26%">Who resolves it</th><th class="mono" style="width:14%">SLA</th><th style="width:20%">Outcome</th><th style="width:14%">Your role</th></tr></thead>
+    <tbody>
+      <tr><td>Booking failed</td><td>Our support, automatically retried</td><td class="mono">Immediate</td><td>Alternative slot offered</td><td><span class="tag none">None</span></td></tr>
+      <tr><td>Employee cancels</td><td>In-app, self-serve</td><td class="mono">Instant</td><td>Value returns to balance</td><td><span class="tag none">None</span></td></tr>
+      <tr><td>Employee no-show</td><td>Policy-driven</td><td class="mono">24 hrs</td><td>Per the no-show rule you set at configuration</td><td><span class="tag none">None</span></td></tr>
+      <tr><td>Supplier cancelled or failed</td><td>Our supply team</td><td class="mono">4 hrs</td><td>Rebooked or value returned in full</td><td><span class="tag none">None</span></td></tr>
+      <tr><td>Service quality complaint</td><td>Our supply team</td><td class="mono">1 working day</td><td>Resolution, plus supplier scored</td><td><span class="tag none">None</span></td></tr>
+      <tr><td>Balance looks wrong</td><td>Our support + payroll feed check</td><td class="mono">1 working day</td><td>Corrected, or the feed issue named</td><td><span class="tag none">None</span></td></tr>
+      <tr><td>Eligibility dispute</td><td>Us, then you if policy is unclear</td><td class="mono">2 working days</td><td>Policy clarified and configured</td><td><span class="tag opt">Decide</span></td></tr>
+      <tr><td>Employee wants a category you switched off</td><td>Us — routed to you as demand data</td><td class="mono">Monthly digest</td><td>You decide whether to enable it</td><td><span class="tag opt">Decide</span></td></tr>
+      <tr><td>Anything unresolved after two attempts</td><td>Escalated to your CSM and to us</td><td class="mono">Same day</td><td>Named owner, written resolution</td><td><span class="tag opt">Informed</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Escalation ladder</h3>
+  <p><span class="mono">L1</span> in-app support, first response under two hours during working days · <span class="mono">L2</span> supply or payments specialist, same day · <span class="mono">L3</span> your named Customer Success Manager, who owns anything crossing two days or two attempts · <span class="mono">L4</span> account review with our leadership, triggered automatically at three L3 escalations in a quarter rather than waiting for you to ask.</p>
+</section>
+
+<!-- 10 MEASURING -->
+<section id="s10">
+  <div class="snum">10</div>
+  <h2>Measuring success</h2>
+  <p class="lede">One measurement rule: everything is reported against everyone eligible, never against people who happened to log in.</p>
+
+  <div class="mrow rv">
+    <div class="mc"><div class="v">45%</div><div class="l">Day 30 · activation</div><div class="d">Share of eligible employees who have opened the app and seen their balance.</div></div>
+    <div class="mc gate"><div class="v">15%</div><div class="l">Day 90 · monthly active</div><div class="d">The gate. Below this, we fix the programme before you expand it.</div></div>
+    <div class="mc"><div class="v">25%</div><div class="l">Day 180 · monthly active</div><div class="d">A healthy steady state against the eligible base.</div></div>
+  </div>
+  <p class="note">Rates quoted against the eligible base. A vendor quoting 70% engagement is quoting active users — a number that improves when fewer people participate.</p>
+
+  <h3>Expected utilisation by category, first year</h3>
+  <div class="util">
+    <div class="ub"><div class="n">Fitness</div><div class="t"><div class="f" style="width:72%"></div></div><div class="p">72%</div></div>
+    <div class="ub"><div class="n">Clinical &amp; diagnostics</div><div class="t"><div class="f" style="width:58%"></div></div><div class="p">58%</div></div>
+    <div class="ub"><div class="n">Everyday services</div><div class="t"><div class="f" style="width:41%"></div></div><div class="p">41%</div></div>
+    <div class="ub"><div class="n">Mental health</div><div class="t"><div class="f" style="width:34%"></div></div><div class="p">34%</div></div>
+    <div class="ub"><div class="n">Family services</div><div class="t"><div class="f" style="width:29%"></div></div><div class="p">29%</div></div>
+    <div class="ub"><div class="n">Learning</div><div class="t"><div class="f low" style="width:18%"></div></div><div class="p">18%</div></div>
+    <div class="ub"><div class="n">Experiences &amp; retreats</div><div class="t"><div class="f low" style="width:12%"></div></div><div class="p">12%</div></div>
+  </div>
+  <p class="note">Ochre marks categories that typically need a campaign rather than passive availability. We will tell you which ones those are before you notice.</p>
+
+  <h3>What you take upstairs</h3>
+  <p>A one-page report, generated not assembled: value committed against value consumed, utilisation against the eligible base, category mix, band-level participation, unused value returning to you, and a written explanation for anything under target. It is designed to be forwarded to a CFO without editing.</p>
+</section>
+
+<!-- 11 BEST PRACTICES -->
+<section id="s11">
+  <div class="snum">11</div>
+  <h2>What works, and what goes wrong</h2>
+  <p class="lede">Patterns from programmes that landed, and the four ways this fails.</p>
+
+  <div class="dd rv">
+    <div>
+      <div class="cap" style="color:var(--pine)">Do</div>
+      <ul>
+        <li>Launch with four categories, not ten. Density beats breadth — an employee who finds three good gyms nearby believes the product.</li>
+        <li>Pilot in your highest-density office. Supply feels thin in a city with 40 employees.</li>
+        <li>Let the manager layer hear it first. Programmes announced by HR alone under-activate.</li>
+        <li>Time launch to the start of the declaration window, not the middle of the year.</li>
+        <li>Publish the utilisation number internally each quarter. Visibility drives its own usage.</li>
+        <li>Treat the February sweep as a planned campaign, not a reminder.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="cap" style="color:var(--clay)">Don't</div>
+      <ul>
+        <li>Announce it as a benefits portal. Employees have ignored four of those already.</li>
+        <li>Switch on categories with no local supply to prove range — an empty category costs more trust than a missing one.</li>
+        <li>Set Pool 2 flat across bands to look fair. It reads as tokenism at senior levels and is too thin at junior ones.</li>
+        <li>Ask for individual-level usage. We cannot provide it, and the request itself travels badly among employees.</li>
+        <li>Expand to more locations before the day-90 gate clears.</li>
+        <li>Run comms only over email. App and manager channels carry the activation.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>The four failure modes</h3>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th style="width:24%">Failure</th><th style="width:30%">What it looks like</th><th>How it is caught</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Thin supply</strong></td><td>High browse, low booking, in one city</td><td>Booking-to-browse ratio by city, monitored weekly from launch</td></tr>
+      <tr><td><strong>Silent population</strong></td><td>Activation stalls under 30% at day 30</td><td>Triggers a manager-led comms wave, not another email</td></tr>
+      <tr><td><strong>Stale payroll feed</strong></td><td>Balances wrong, support volume spikes</td><td>Feed health is monitored and alerted before employees notice</td></tr>
+      <tr><td><strong>Configuration drift</strong></td><td>Bands in the console no longer match the HRMS</td><td>Reconciliation report each month, flagged in the console</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 12 QUESTIONS -->
+<section id="s12">
+  <div class="snum">12</div>
+  <h2>What we need from you</h2>
+  <p class="lede">Eight questions. Your answers change the configuration above — they are not a formality.</p>
+
+  <div class="q"><div class="n">01</div><div><div class="t">When does your flexi declaration window open and close?</div><div class="w">Sets the launch date and the sweep calendar.</div></div></div>
+  <div class="q"><div class="n">02</div><div><div class="t">Are contractors and consultants in scope for the employer pool?</div><div class="w">Changes eligible headcount, and therefore every utilisation number.</div></div></div>
+  <div class="q"><div class="n">03</div><div><div class="t">Who signs off the annual budget — CHRO, CFO, or both?</div><div class="w">Determines whether Finance needs a console role from day one.</div></div></div>
+  <div class="q"><div class="n">04</div><div><div class="t">What does your wellness utilisation reporting look like today?</div><div class="w">Tells us what number you are currently defending, and to whom.</div></div></div>
+  <div class="q"><div class="n">05</div><div><div class="t">Which three categories would your employees ask for first?</div><div class="w">Sets the launch four. We will tell you where our supply is strongest against that.</div></div></div>
+  <div class="q"><div class="n">06</div><div><div class="t">What has failed for you before in this category, and how?</div><div class="w">The most useful answer of the eight.</div></div></div>
+  <div class="q"><div class="n">07</div><div><div class="t">What is your no-show policy today for employer-funded services?</div><div class="w">One of the few policies we cannot default for you.</div></div></div>
+  <div class="q"><div class="n">08</div><div><div class="t">Who owns this internally once it is live — you, HR Ops, or a wellness lead?</div><div class="w">Decides the console role model and who your CSM works with.</div></div></div>
+
+  <p class="note" style="margin-top:36px">Part B covers implementation, integration and the technical readiness pack — the document to forward when you loop in IT. Part C covers commercial mechanics: funding, settlement and what finance sees.</p>
+</section>
+
+</div>
+</main>
+
+<script>
+(function(){
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.rail a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var so = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        var i = secs.indexOf(e.target);
+        links.forEach(function(l,j){ l.classList.toggle('on', j===i); });
+      }
+    });
+  },{rootMargin:'-12% 0px -70% 0px'});
+  secs.forEach(function(s){ if(s) so.observe(s); });
+})();
+</script>
+</body>
+</html>

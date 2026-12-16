@@ -1,0 +1,9 @@
+{
+  "name": "ask-proxy",
+  "private": true,
+  "type": "module",
+  "description": "Holds the API key for the HR portal's Ask assistant. No database access, by design.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.128.0"
+  }
+}

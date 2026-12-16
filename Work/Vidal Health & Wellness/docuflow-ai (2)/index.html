@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DocuFlow AI - Intelligent Document Workflow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg-color: #FAF9F6;
+        --primary-color: #153D3D;
+        --card-bg: #FFFFFF;
+        --card-border: rgba(21, 61, 61, 0.08);
+      }
+      
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-color);
+        color: var(--primary-color);
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background-image: 
+          radial-gradient(#153D3D 0.5px, transparent 0.5px), 
+          radial-gradient(#153D3D 0.5px, var(--bg-color) 0.5px);
+        background-size: 24px 24px;
+        background-position: 0 0, 12px 12px;
+        background-attachment: fixed;
+      }
+
+      /* Ambient Light Blobs */
+      .ambient-light {
+        position: fixed;
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(circle, rgba(21,61,61,0.03) 0%, rgba(255,255,255,0) 70%);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: -1;
+      }
+      .ambient-1 { top: -20%; left: -10%; }
+      .ambient-2 { bottom: -20%; right: -10%; }
+      
+      /* Cinematic Scroll */
+      html { scroll-behavior: smooth; }
+
+      /* Premium Card Shadow */
+      .premium-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow: 
+          0 4px 6px -1px rgba(0, 0, 0, 0.01), 
+          0 10px 15px -3px rgba(21, 61, 61, 0.03),
+          0 0 0 1px rgba(21, 61, 61, 0.04);
+        border-radius: 24px;
+      }
+
+      .premium-card-active {
+        background: #FFFFFF;
+        box-shadow: 
+          0 20px 25px -5px rgba(0, 0, 0, 0.02), 
+          0 10px 10px -5px rgba(0, 0, 0, 0.01),
+          0 0 0 1px rgba(21, 61, 61, 0.06);
+        transform: scale(1.005);
+      }
+
+      /* Scrollbar Hiding/Styling */
+      .custom-scrollbar::-webkit-scrollbar { width: 0px; background: transparent; }
+      
+      /* Utilities */
+      .text-balance { text-wrap: balance; }
+      
+      /* Glass Utility */
+      .glass-dock {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: 0 8px 32px rgba(21, 61, 61, 0.04);
+      }
+
+      @keyframes scan {
+        0% { transform: translateY(-100%); }
+        100% { transform: translateY(100%); }
+      }
+      .animate-scan {
+        animation: scan 2s linear infinite;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.556.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.32.0",
+    "framer-motion": "https://aistudiocdn.com/framer-motion@^11.0.8"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div class="ambient-light ambient-1"></div>
+    <div class="ambient-light ambient-2"></div>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

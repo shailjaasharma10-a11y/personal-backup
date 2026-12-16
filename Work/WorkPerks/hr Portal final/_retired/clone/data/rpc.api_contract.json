@@ -1,0 +1,57 @@
+{
+  "auth": {
+    "status": "MOCKED: auth.users is empty, so current_employee_id() is null for every caller and the my_* views return zero rows. Not a bug in the views.",
+    "me_context": "returns both roles[] and permissions[] - gate UI on permissions"
+  },
+  "dates": {
+    "date_only": "YYYY-MM-DD",
+    "period_key": "sortable bucket, e.g. 2026-Q3 / 2026-08 / FY2026",
+    "timestamps": "ISO 8601 UTC"
+  },
+  "money": {
+    "note": "Every amount returned by every RPC and view is RUPEES as numeric, e.g. 250.00 means Rs 250.00. A client that assumes integer paise must multiply by 100 at the adapter boundary and nowhere else.",
+    "storage_type": "numeric(14,2)",
+    "storage_unit": "rupees",
+    "affected_fields": [
+      "storefront_order.unit_price",
+      "storefront_order.total_price",
+      "variant.price",
+      "variant.mrp",
+      "variant.vendor_cost",
+      "hrms.wallet_ledger.amount",
+      "hrms.wallet_credit_lot.amount",
+      "hrms.wallet_credit_lot.remaining",
+      "hrms.flexi_band_allocation.amount",
+      "hrms.flexi_enrolment.elected_amount",
+      "hrms.reward_budget.amount",
+      "hrms.budget_ledger.amount",
+      "hrms.award_type.value_amount",
+      "hrms.reward_grant.amount",
+      "commerce.order_funding.amount",
+      "commerce.claim.amount",
+      "catalog.offer.face_value",
+      "catalog.offer.bajaj_cost",
+      "catalog.gyftr_brand.min_value",
+      "catalog.gyftr_brand.max_value",
+      "my_wallet().by_kind.*.available",
+      "check_affordability().required"
+    ]
+  },
+  "errors": {
+    "note": "PostgREST returns {code,message,details,hint} where code is a SQLSTATE or PGRST string. That is a TRANSPORT error. Domain errors come back inside a 200 payload as {ok:false,error:...} so the client can branch on a stable code.",
+    "catalogue": "select * from public.error_catalogue",
+    "rpc_shape": "{ok:false, error:<domain_code>, ...details} - the domain code is in `error`, not PostgREST's SQLSTATE"
+  },
+  "currency": "INR",
+  "identifiers": {
+    "band": "text, prefixed BND-",
+    "claim": "uuid",
+    "order": "uuid",
+    "client": "text, prefixed CLI-",
+    "account": "text, reuses PRV-/SEED-/PRO-/SUP- ids",
+    "employee": "text, prefixed EMP-. give_reward takes p_recipient_employee_id as TEXT.",
+    "award_type": "uuid for give_reward(); use give_reward_by_code() to address it by the readable code instead.",
+    "department": "text, prefixed DEP-",
+    "hrms_employee_id": "text, the client HRMS key (ACME-44192). Unique per client, and the join key for an HRMS sync - NOT the internal id."
+  }
+}

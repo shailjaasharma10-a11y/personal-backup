@@ -1,0 +1,982 @@
+[
+  {
+    "facet": "kind",
+    "value": "retail",
+    "n": 71
+  },
+  {
+    "facet": "kind",
+    "value": "virtual",
+    "n": 42
+  },
+  {
+    "facet": "kind",
+    "value": "hotel",
+    "n": 77
+  },
+  {
+    "facet": "kind",
+    "value": "gym",
+    "n": 234
+  },
+  {
+    "facet": "kind",
+    "value": "clinic",
+    "n": 243
+  },
+  {
+    "facet": "kind",
+    "value": "lab",
+    "n": 95
+  },
+  {
+    "facet": "kind",
+    "value": "mover",
+    "n": 224
+  },
+  {
+    "facet": "kind",
+    "value": "eldercare",
+    "n": 152
+  },
+  {
+    "facet": "kind",
+    "value": "retreat",
+    "n": 146
+  },
+  {
+    "facet": "kind",
+    "value": "work_cafe",
+    "n": 235
+  },
+  {
+    "facet": "kind",
+    "value": "coworking",
+    "n": 214
+  },
+  {
+    "facet": "kind",
+    "value": "studio",
+    "n": 292
+  },
+  {
+    "facet": "kind",
+    "value": "daycare",
+    "n": 241
+  },
+  {
+    "facet": "status",
+    "value": "converted",
+    "n": 64
+  },
+  {
+    "facet": "status",
+    "value": "new",
+    "n": 1710
+  },
+  {
+    "facet": "status",
+    "value": "out_of_scope",
+    "n": 492
+  },
+  {
+    "facet": "city",
+    "value": "Qanqadi",
+    "n": 1
+  },
+  {
+    "facet": "city",
+    "value": "Spin",
+    "n": 1
+  },
+  {
+    "facet": "city",
+    "value": "Wagholi",
+    "n": 1
+  },
+  {
+    "facet": "city",
+    "value": "Hinjawadi",
+    "n": 142
+  },
+  {
+    "facet": "city",
+    "value": "पुणे",
+    "n": 21
+  },
+  {
+    "facet": "city",
+    "value": "Donaje",
+    "n": 2
+  },
+  {
+    "facet": "city",
+    "value": "Kochi",
+    "n": 1
+  },
+  {
+    "facet": "city",
+    "value": "पिंपरी चिंचवड",
+    "n": 2
+  },
+  {
+    "facet": "city",
+    "value": "Bhauji",
+    "n": 1
+  },
+  {
+    "facet": "city",
+    "value": "Khadakwadi",
+    "n": 1
+  },
+  {
+    "facet": "city",
+    "value": "Pine",
+    "n": 1
+  },
+  {
+    "facet": "city",
+    "value": "Annex",
+    "n": 1
+  },
+  {
+    "facet": "city",
+    "value": "Bakori",
+    "n": 1
+  },
+  {
+    "facet": "city",
+    "value": "Pune",
+    "n": 1779
+  },
+  {
+    "facet": "city",
+    "value": "kharadi",
+    "n": 1
+  },
+  {
+    "facet": "city",
+    "value": "Kharadi, Pune",
+    "n": 1
+  },
+  {
+    "facet": "city",
+    "value": "Mulshi",
+    "n": 4
+  },
+  {
+    "facet": "city",
+    "value": "Loni Kalbhor",
+    "n": 1
+  },
+  {
+    "facet": "city",
+    "value": "Shirkoli",
+    "n": 1
+  },
+  {
+    "facet": "city",
+    "value": "Pimpri-Chinchwad",
+    "n": 282
+  },
+  {
+    "facet": "city",
+    "value": "Man",
+    "n": 3
+  },
+  {
+    "facet": "city",
+    "value": "Takawe Bk",
+    "n": 1
+  },
+  {
+    "facet": "city",
+    "value": "Kolambi",
+    "n": 1
+  },
+  {
+    "facet": "city",
+    "value": "Kudje",
+    "n": 1
+  },
+  {
+    "facet": "city",
+    "value": "Marunji",
+    "n": 4
+  },
+  {
+    "facet": "city",
+    "value": "Kesnand",
+    "n": 5
+  },
+  {
+    "facet": "city",
+    "value": "Bhukum",
+    "n": 1
+  },
+  {
+    "facet": "city",
+    "value": "Awhalwadi",
+    "n": 1
+  },
+  {
+    "facet": "city",
+    "value": "Hinjewadi Phase II",
+    "n": 1
+  },
+  {
+    "facet": "city",
+    "value": "Padali",
+    "n": 1
+  },
+  {
+    "facet": "city",
+    "value": "Kamgarnagar",
+    "n": 1
+  },
+  {
+    "facet": "city",
+    "value": "हिंजवडी",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Kondhwa Budruk",
+    "n": 12
+  },
+  {
+    "facet": "locality",
+    "value": "Yerawada",
+    "n": 34
+  },
+  {
+    "facet": "locality",
+    "value": "Kondhwa",
+    "n": 88
+  },
+  {
+    "facet": "locality",
+    "value": "पिंपळे सौदागर",
+    "n": 2
+  },
+  {
+    "facet": "locality",
+    "value": "Lohegaon",
+    "n": 4
+  },
+  {
+    "facet": "locality",
+    "value": "Shivajinagar",
+    "n": 2
+  },
+  {
+    "facet": "locality",
+    "value": "New Modikhana",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Pisoli",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Narayan Nagar",
+    "n": 2
+  },
+  {
+    "facet": "locality",
+    "value": "Camp",
+    "n": 62
+  },
+  {
+    "facet": "locality",
+    "value": "Nigdi",
+    "n": 6
+  },
+  {
+    "facet": "locality",
+    "value": "Charholi Budruk",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Katraj",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Finolex Chowk",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Hinjewadi",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Pune Cantonment",
+    "n": 5
+  },
+  {
+    "facet": "locality",
+    "value": "Shivane",
+    "n": 5
+  },
+  {
+    "facet": "locality",
+    "value": "Hinjawadi Phase II",
+    "n": 13
+  },
+  {
+    "facet": "locality",
+    "value": "Pimple Nilakh",
+    "n": 12
+  },
+  {
+    "facet": "locality",
+    "value": "Akurdi",
+    "n": 4
+  },
+  {
+    "facet": "locality",
+    "value": "Junction",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Kharadi",
+    "n": 139
+  },
+  {
+    "facet": "locality",
+    "value": "CAMP",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Wadgaon Sheri",
+    "n": 22
+  },
+  {
+    "facet": "locality",
+    "value": "Kalewadi",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Pimple Gurav",
+    "n": 5
+  },
+  {
+    "facet": "locality",
+    "value": "Vadgaon Budruk",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Wanowrie",
+    "n": 13
+  },
+  {
+    "facet": "locality",
+    "value": "Bopodi",
+    "n": 3
+  },
+  {
+    "facet": "locality",
+    "value": "वारजे",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Phase 1",
+    "n": 76
+  },
+  {
+    "facet": "locality",
+    "value": "औंध",
+    "n": 3
+  },
+  {
+    "facet": "locality",
+    "value": "पुणे छावणी",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Vishal Nagar",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Pashan",
+    "n": 4
+  },
+  {
+    "facet": "locality",
+    "value": "Deccan Gymkhana",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Wagholi",
+    "n": 119
+  },
+  {
+    "facet": "locality",
+    "value": "खराडी",
+    "n": 4
+  },
+  {
+    "facet": "locality",
+    "value": "Pimpri",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Agarkar Nagar",
+    "n": 8
+  },
+  {
+    "facet": "locality",
+    "value": "येरवडा",
+    "n": 2
+  },
+  {
+    "facet": "locality",
+    "value": "Kakkanad",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Viman Nagar",
+    "n": 129
+  },
+  {
+    "facet": "locality",
+    "value": "Club",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Uttam Nagar",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Society",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Annex",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Maval",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "II",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Sadar Bazaar",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Bavdhan",
+    "n": 3
+  },
+  {
+    "facet": "locality",
+    "value": "Gultekadi",
+    "n": 3
+  },
+  {
+    "facet": "locality",
+    "value": "Cybercity",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Ravet",
+    "n": 2
+  },
+  {
+    "facet": "locality",
+    "value": "Metro",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "विमान नगर",
+    "n": 3
+  },
+  {
+    "facet": "locality",
+    "value": "Erandwane",
+    "n": 3
+  },
+  {
+    "facet": "locality",
+    "value": "b colony",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Rasta Peth",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Chowk",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Sangamvadi",
+    "n": 2
+  },
+  {
+    "facet": "locality",
+    "value": "Moshi",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "laxmi chowk",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Nanded",
+    "n": 3
+  },
+  {
+    "facet": "locality",
+    "value": "फेस 1",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "वाघोलि",
+    "n": 2
+  },
+  {
+    "facet": "locality",
+    "value": "Rahatani",
+    "n": 20
+  },
+  {
+    "facet": "locality",
+    "value": "Chikhali",
+    "n": 2
+  },
+  {
+    "facet": "locality",
+    "value": "Wakadkar Wasti",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Khadakwasla",
+    "n": 2
+  },
+  {
+    "facet": "locality",
+    "value": "Wakad",
+    "n": 77
+  },
+  {
+    "facet": "locality",
+    "value": "Karvenagar",
+    "n": 11
+  },
+  {
+    "facet": "locality",
+    "value": "Wanwadi",
+    "n": 4
+  },
+  {
+    "facet": "locality",
+    "value": "Manjari Budruk",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Hinjawadi",
+    "n": 69
+  },
+  {
+    "facet": "locality",
+    "value": "Kalyani Nagar",
+    "n": 155
+  },
+  {
+    "facet": "locality",
+    "value": "Thergaon",
+    "n": 7
+  },
+  {
+    "facet": "locality",
+    "value": "Marunji Village",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Kothrud",
+    "n": 47
+  },
+  {
+    "facet": "locality",
+    "value": "Hadpsar",
+    "n": 2
+  },
+  {
+    "facet": "locality",
+    "value": "Koregaon Park",
+    "n": 24
+  },
+  {
+    "facet": "locality",
+    "value": "Kasba Peth",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Tingre Nagar",
+    "n": 2
+  },
+  {
+    "facet": "locality",
+    "value": "Somwar Peth",
+    "n": 4
+  },
+  {
+    "facet": "locality",
+    "value": "Mukund Nagar",
+    "n": 2
+  },
+  {
+    "facet": "locality",
+    "value": "Bhosari",
+    "n": 5
+  },
+  {
+    "facet": "locality",
+    "value": "Phase 3",
+    "n": 8
+  },
+  {
+    "facet": "locality",
+    "value": "Gaothan",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Amrutvilla",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "undri",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "NIRMAN RUTUGANDH",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Maan",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Aundh",
+    "n": 122
+  },
+  {
+    "facet": "locality",
+    "value": "Kondhava Budruk",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Ghorpadi",
+    "n": 5
+  },
+  {
+    "facet": "locality",
+    "value": "Guru Nanak Nagar",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Pimpri Colony",
+    "n": 44
+  },
+  {
+    "facet": "locality",
+    "value": "Thermax Chowk",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Dhamale Wadi",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Old Sangvi",
+    "n": 3
+  },
+  {
+    "facet": "locality",
+    "value": "Mohammed Wadi",
+    "n": 20
+  },
+  {
+    "facet": "locality",
+    "value": "Warje",
+    "n": 81
+  },
+  {
+    "facet": "locality",
+    "value": "Haveli",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Mahalunge",
+    "n": 2
+  },
+  {
+    "facet": "locality",
+    "value": "Sangvi",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Anantanagar",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Baner",
+    "n": 208
+  },
+  {
+    "facet": "locality",
+    "value": "कोंढवा",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Bhawani Peth",
+    "n": 3
+  },
+  {
+    "facet": "locality",
+    "value": "Swargate",
+    "n": 3
+  },
+  {
+    "facet": "locality",
+    "value": "Undri",
+    "n": 9
+  },
+  {
+    "facet": "locality",
+    "value": "Bhatewara Nagar",
+    "n": 4
+  },
+  {
+    "facet": "locality",
+    "value": "Mundhwa",
+    "n": 2
+  },
+  {
+    "facet": "locality",
+    "value": "Dapodi",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Ganga Dham",
+    "n": 2
+  },
+  {
+    "facet": "locality",
+    "value": "Lullanagar",
+    "n": 4
+  },
+  {
+    "facet": "locality",
+    "value": "हडपसर",
+    "n": 2
+  },
+  {
+    "facet": "locality",
+    "value": "gone",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Balewadi",
+    "n": 59
+  },
+  {
+    "facet": "locality",
+    "value": "Chinchwad",
+    "n": 67
+  },
+  {
+    "facet": "locality",
+    "value": "कोरेगाव पार्क",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Narayan Peth",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Hadapsar",
+    "n": 194
+  },
+  {
+    "facet": "locality",
+    "value": "Modi Colony",
+    "n": 3
+  },
+  {
+    "facet": "locality",
+    "value": "Building",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Anand Nagar",
+    "n": 2
+  },
+  {
+    "facet": "locality",
+    "value": "Dhankawadi",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Tathawade",
+    "n": 2
+  },
+  {
+    "facet": "locality",
+    "value": "Kasarwadi",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Phase 2",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "chowk",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Siddhartha Nagar",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Pimple Saudagar",
+    "n": 103
+  },
+  {
+    "facet": "locality",
+    "value": "Khatpewadi",
+    "n": 1
+  },
+  {
+    "facet": "locality",
+    "value": "Sus",
+    "n": 2
+  },
+  {
+    "facet": "locality",
+    "value": "New Sangavi",
+    "n": 1
+  },
+  {
+    "facet": "pincode",
+    "value": "411021",
+    "n": 143
+  },
+  {
+    "facet": "pincode",
+    "value": "411027",
+    "n": 144
+  },
+  {
+    "facet": "pincode",
+    "value": "411001",
+    "n": 120
+  },
+  {
+    "facet": "pincode",
+    "value": "411058",
+    "n": 162
+  },
+  {
+    "facet": "pincode",
+    "value": "411048",
+    "n": 148
+  },
+  {
+    "facet": "pincode",
+    "value": "411014",
+    "n": 285
+  },
+  {
+    "facet": "pincode",
+    "value": "412207",
+    "n": 140
+  },
+  {
+    "facet": "pincode",
+    "value": "411028",
+    "n": 215
+  },
+  {
+    "facet": "pincode",
+    "value": "411006",
+    "n": 230
+  },
+  {
+    "facet": "pincode",
+    "value": "411033",
+    "n": 137
+  },
+  {
+    "facet": "pincode",
+    "value": "411057",
+    "n": 270
+  },
+  {
+    "facet": "pincode",
+    "value": "411045",
+    "n": 272
+  }
+]

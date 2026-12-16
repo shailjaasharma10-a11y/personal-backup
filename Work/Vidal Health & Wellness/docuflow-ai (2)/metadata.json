@@ -1,0 +1,7 @@
+{
+  "name": "DocuFlow AI",
+  "description": "A smart document upload and analysis workflow powered by Gemini 2.5 Flash. Upload documents to automatically extract summaries, keywords, and actionable insights.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "20d9ecca-a4e6-4ef2-9533-10660977e891",
+    "mobile": "9876500011",
+    "name": "Test Buyer",
+    "company": "Bajaj Finserv Health",
+    "email": null,
+    "employee_id": null,
+    "created_at": "2026-08-12T11:25:26.519689+00:00",
+    "updated_at": "2026-08-12T11:45:25.751553+00:00"
+  }
+]

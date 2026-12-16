@@ -1,0 +1,320 @@
+[
+  {
+    "id": "418f55e0-b597-4896-874d-a37117de4496",
+    "supplier_id": "00000000-0000-4000-8000-000000000002",
+    "name": "Power Lifting Basic",
+    "activity_type": null,
+    "description": null,
+    "days": [
+      "Mon",
+      "Wed",
+      "Fri"
+    ],
+    "start_time": "6:00 AM",
+    "duration": "60 min",
+    "repeats": null,
+    "seats": 30,
+    "proposed_rate": 700,
+    "approved_rate": null,
+    "photo_url": null,
+    "status": "Paused",
+    "created_at": "2026-07-29T11:13:30.569+00:00",
+    "updated_at": "2026-07-29T11:13:30.569+00:00"
+  },
+  {
+    "id": "86296508-2284-460b-8843-035c1599326a",
+    "supplier_id": "00000000-0000-4000-8000-000000000001",
+    "name": "Morning Vinyasa Yoga",
+    "activity_type": null,
+    "description": null,
+    "days": [
+      "Sat",
+      "Sun"
+    ],
+    "start_time": "7:00 AM",
+    "duration": "60 min",
+    "repeats": null,
+    "seats": 24,
+    "proposed_rate": 650,
+    "approved_rate": null,
+    "photo_url": null,
+    "status": "Paused",
+    "created_at": "2026-07-29T11:13:30.569+00:00",
+    "updated_at": "2026-07-29T11:13:30.569+00:00"
+  },
+  {
+    "id": "a60e8641-8c01-4b1a-b71c-5e39023ebf1b",
+    "supplier_id": "00000000-0000-4000-8000-000000000003",
+    "name": "Sunrise Ashtanga",
+    "activity_type": null,
+    "description": null,
+    "days": [
+      "Mon",
+      "Tue",
+      "Thu"
+    ],
+    "start_time": "6:30 AM",
+    "duration": "75 min",
+    "repeats": null,
+    "seats": 18,
+    "proposed_rate": 800,
+    "approved_rate": null,
+    "photo_url": null,
+    "status": "Paused",
+    "created_at": "2026-07-29T11:13:30.569+00:00",
+    "updated_at": "2026-07-29T11:13:30.569+00:00"
+  },
+  {
+    "id": "086c4c00-0a4e-449e-964c-5d1520f02649",
+    "supplier_id": "00000000-0000-4000-8000-000000000005",
+    "name": "HIIT & Conditioning",
+    "activity_type": null,
+    "description": null,
+    "days": [
+      "Mon to Sat"
+    ],
+    "start_time": "7:30 AM",
+    "duration": "45 min",
+    "repeats": null,
+    "seats": 25,
+    "proposed_rate": 750,
+    "approved_rate": null,
+    "photo_url": null,
+    "status": "Paused",
+    "created_at": "2026-07-29T11:13:31.651+00:00",
+    "updated_at": "2026-07-29T11:13:31.651+00:00"
+  },
+  {
+    "id": "283a035c-7013-43dc-93bd-03e7ee006a09",
+    "supplier_id": "00000000-0000-4000-8000-000000000006",
+    "name": "Reformer Sculpt & Tone",
+    "activity_type": null,
+    "description": null,
+    "days": [
+      "Mon",
+      "Wed",
+      "Fri"
+    ],
+    "start_time": "8:00 AM",
+    "duration": "50 min",
+    "repeats": null,
+    "seats": 12,
+    "proposed_rate": 950,
+    "approved_rate": null,
+    "photo_url": null,
+    "status": "Paused",
+    "created_at": "2026-07-29T11:13:31.651+00:00",
+    "updated_at": "2026-07-29T11:13:31.651+00:00"
+  },
+  {
+    "id": "7bdcdb0f-b3f9-4de8-940e-e53f7d74ed60",
+    "supplier_id": "00000000-0000-4000-8000-000000000004",
+    "name": "CrossFit WOD Elite",
+    "activity_type": null,
+    "description": null,
+    "days": [
+      "Daily"
+    ],
+    "start_time": "6:00 AM",
+    "duration": "60 min",
+    "repeats": null,
+    "seats": 30,
+    "proposed_rate": 600,
+    "approved_rate": null,
+    "photo_url": null,
+    "status": "Paused",
+    "created_at": "2026-07-29T11:13:31.651+00:00",
+    "updated_at": "2026-07-29T11:13:31.651+00:00"
+  },
+  {
+    "id": "b8731cfc-614d-42e7-ae9b-539ad9e98699",
+    "supplier_id": "00000000-0000-4000-8000-000000000007",
+    "name": "Functional Circuit",
+    "activity_type": null,
+    "description": null,
+    "days": [
+      "Tue",
+      "Thu",
+      "Sat"
+    ],
+    "start_time": "7:00 AM",
+    "duration": "45 min",
+    "repeats": null,
+    "seats": 20,
+    "proposed_rate": 600,
+    "approved_rate": null,
+    "photo_url": null,
+    "status": "Paused",
+    "created_at": "2026-07-29T11:13:31.651+00:00",
+    "updated_at": "2026-07-29T11:13:31.651+00:00"
+  },
+  {
+    "id": "0dfb87af-68a7-4f69-9376-7ec28b5e9f34",
+    "supplier_id": "00000000-0000-4000-8000-00000000000a",
+    "name": "Spin & Burn",
+    "activity_type": null,
+    "description": null,
+    "days": [
+      "Mon",
+      "Wed",
+      "Fri"
+    ],
+    "start_time": "8:00 AM",
+    "duration": null,
+    "repeats": null,
+    "seats": 25,
+    "proposed_rate": 650,
+    "approved_rate": 650,
+    "photo_url": null,
+    "status": "Active",
+    "created_at": "2026-07-29T11:13:32.464+00:00",
+    "updated_at": "2026-07-29T11:13:32.464+00:00"
+  },
+  {
+    "id": "affd88e1-4d13-43f4-b09a-3a9399057c03",
+    "supplier_id": "00000000-0000-4000-8000-000000000008",
+    "name": "Barre Burn & Sculpt",
+    "activity_type": null,
+    "description": null,
+    "days": [
+      "Mon",
+      "Wed",
+      "Fri"
+    ],
+    "start_time": "9:00 AM",
+    "duration": "50 min",
+    "repeats": null,
+    "seats": 16,
+    "proposed_rate": 700,
+    "approved_rate": null,
+    "photo_url": null,
+    "status": "Paused",
+    "created_at": "2026-07-29T11:13:32.464+00:00",
+    "updated_at": "2026-07-29T11:13:32.464+00:00"
+  },
+  {
+    "id": "bdc30e21-7a1b-4a73-aba6-b364298f6f22",
+    "supplier_id": "00000000-0000-4000-8000-00000000000c",
+    "name": "Aqua Aerobics",
+    "activity_type": null,
+    "description": null,
+    "days": [
+      "Tue",
+      "Thu"
+    ],
+    "start_time": "8:00 AM",
+    "duration": null,
+    "repeats": null,
+    "seats": 20,
+    "proposed_rate": 700,
+    "approved_rate": 700,
+    "photo_url": null,
+    "status": "Active",
+    "created_at": "2026-07-29T11:13:32.464+00:00",
+    "updated_at": "2026-07-29T11:13:32.464+00:00"
+  },
+  {
+    "id": "edd656ba-6a1e-475c-8668-ac5cb089b5fe",
+    "supplier_id": "00000000-0000-4000-8000-000000000009",
+    "name": "Dance Fitness",
+    "activity_type": null,
+    "description": null,
+    "days": [
+      "Daily"
+    ],
+    "start_time": "7:00 AM",
+    "duration": "50 min",
+    "repeats": null,
+    "seats": 40,
+    "proposed_rate": 500,
+    "approved_rate": 500,
+    "photo_url": null,
+    "status": "Active",
+    "created_at": "2026-07-29T11:13:32.464+00:00",
+    "updated_at": "2026-07-29T11:13:32.464+00:00"
+  },
+  {
+    "id": "f1345be9-53ed-4da8-a778-70a4ad83aa94",
+    "supplier_id": "00000000-0000-4000-8000-00000000000b",
+    "name": "Strength Conditioning",
+    "activity_type": null,
+    "description": null,
+    "days": [
+      "Daily"
+    ],
+    "start_time": "6:00 AM",
+    "duration": null,
+    "repeats": null,
+    "seats": 30,
+    "proposed_rate": 580,
+    "approved_rate": 580,
+    "photo_url": null,
+    "status": "Active",
+    "created_at": "2026-07-29T11:13:32.464+00:00",
+    "updated_at": "2026-07-29T11:13:32.464+00:00"
+  },
+  {
+    "id": "6d522ae2-83f6-471e-bd1d-b31140adb251",
+    "supplier_id": "00000000-0000-4000-8000-00000000000e",
+    "name": "Core Crusher",
+    "activity_type": null,
+    "description": null,
+    "days": [
+      "Daily"
+    ],
+    "start_time": "6:30 PM",
+    "duration": null,
+    "repeats": null,
+    "seats": 25,
+    "proposed_rate": 600,
+    "approved_rate": 600,
+    "photo_url": null,
+    "status": "Active",
+    "created_at": "2026-07-29T11:13:33.408+00:00",
+    "updated_at": "2026-07-29T11:13:33.408+00:00"
+  },
+  {
+    "id": "79486631-181e-4fa9-8212-4935f1c9390d",
+    "supplier_id": "00000000-0000-4000-8000-00000000000d",
+    "name": "Hatha Flow Yoga",
+    "activity_type": null,
+    "description": null,
+    "days": [
+      "Mon",
+      "Wed",
+      "Fri"
+    ],
+    "start_time": "7:00 AM",
+    "duration": null,
+    "repeats": null,
+    "seats": 20,
+    "proposed_rate": 550,
+    "approved_rate": 550,
+    "photo_url": null,
+    "status": "Active",
+    "created_at": "2026-07-29T11:13:33.408+00:00",
+    "updated_at": "2026-07-29T11:13:33.408+00:00"
+  },
+  {
+    "id": "d58d1865-4fac-4f75-992e-462a7148e752",
+    "supplier_id": "00000000-0000-4000-8000-000000000009",
+    "name": "Power Yoga",
+    "activity_type": "Yoga",
+    "description": "",
+    "days": [
+      "Mon",
+      "Wed",
+      "Fri"
+    ],
+    "start_time": "6:00 PM",
+    "duration": "60 minutes",
+    "repeats": "Every week",
+    "seats": 20,
+    "proposed_rate": 650,
+    "approved_rate": null,
+    "photo_url": null,
+    "status": "Active",
+    "created_at": "2026-07-30T04:23:47.63789+00:00",
+    "updated_at": "2026-07-30T04:23:47.63789+00:00"
+  }
+]

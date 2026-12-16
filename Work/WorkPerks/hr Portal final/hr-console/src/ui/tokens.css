@@ -1,0 +1,121 @@
+/* Material 3, light scheme, blue seed #0b57d0.
+   Token values taken verbatim from the prototype's :root block. */
+
+:root {
+  --primary: #0b57d0;
+  --on-primary: #ffffff;
+  --primary-container: #d3e3fd;
+  --on-primary-container: #041e49;
+  --secondary-container: #e3e9f4;
+  --on-secondary-container: #1a1c1e;
+  --surface: #ffffff;
+  --surface-dim: #f0f4f9;
+  --sc-low: #f8fafd;
+  --sc: #f2f5f9;
+  --sc-high: #eceff4;
+  --sc-highest: #e6eaf0;
+  --on-surface: #1f1f1f;
+  --on-surface-var: #5f6368;
+  --outline: #747775;
+  --outline-var: #e1e3e6;
+  --error: #b3261e;
+  --error-container: #fce8e6;
+  --on-error-container: #601410;
+  --ok: #146c2e;
+  --ok-container: #e6f4ea;
+  --warn: #a8560c;
+  --warn-container: #fef7e0;
+  --tert: #5b3ea8;
+  --tert-container: #efe7fb;
+  --rail: 244px;
+  --bar: 64px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--surface-dim);
+  color: var(--on-surface);
+  font: 400 14px/20px Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Figures. Every column of numbers is tabular, so money and percentages align down the
+   page — the alternative is a rupee column that visibly wobbles row to row. */
+.mono,
+td.num,
+th.num,
+.figure {
+  font-family: 'Roboto Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Any number in ordinary text still aligns, without changing typeface. */
+.tnum { font-variant-numeric: tabular-nums; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+/* Focus is always visible. Removing it is not a style decision available here. */
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- shared primitives ---- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--outline-var);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.stack { display: flex; flex-direction: column; gap: 16px; }
+.row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.dim { color: var(--on-surface-var); }
+.spread { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+
+.btn {
+  height: 40px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn:hover:not(:disabled) { filter: brightness(1.08); }
+.btn:disabled { background: rgba(31, 31, 31, 0.12); color: rgba(31, 31, 31, 0.38); cursor: not-allowed; }
+.btn.ter { background: transparent; color: var(--primary); border: 1px solid var(--outline); }
+.btn.gh { background: transparent; color: var(--primary); border: 0; padding: 0 12px; }
+
+.f { display: block; margin-bottom: 20px; }
+.f .lb { display: block; font-weight: 500; margin-bottom: 6px; }
+.f .hp { display: block; color: var(--on-surface-var); font-size: 12.5px; margin-bottom: 8px; }
+.f select, .f input, .f textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.f textarea { min-height: 96px; resize: vertical; }
+
+@media (max-width: 720px) {
+  .two { grid-template-columns: 1fr !important; }
+}

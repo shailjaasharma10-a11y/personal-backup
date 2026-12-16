@@ -1,0 +1,116 @@
+award_date,award,recipient_email,given_by_email,amount,status,citation
+2026-07-01,Spot Award,vishal.chandra@bfhl.in,sonal.desai@bfhl.in,2500,issued,Mentored the new analysts
+2026-07-02,Kudos Voucher,abhishek.nair@bfhl.in,ananya.sethi@bfhl.in,500,issued,Helped me unblock the release
+2026-07-02,Spot Award,rashmi.joshi@bfhl.in,sonal.iyer@bfhl.in,2500,issued,Led the vendor migration
+2026-07-02,Spot Award,ananya.sethi@bfhl.in,suhani.khanna@bfhl.in,2500,issued,Turned round a difficult escalation
+2026-07-03,Kudos Voucher,sonal.desai@bfhl.in,prakash.sharma@bfhl.in,500,issued,Made the offsite happen
+2026-07-03,Kudos Voucher,nikhil.malhotra@bfhl.in,suhani.khanna@bfhl.in,500,issued,Helped me unblock the release
+2026-07-03,Spot Award,sahil.jain@bfhl.in,prakash.thakur@bfhl.in,2500,issued,Covered two roles during the audit
+2026-07-04,Kudos Voucher,rishi.nair@bfhl.in,anjali.menon@bfhl.in,500,issued,Patient walk-through of the dashboard
+2026-07-04,Spot Award,ramya.bhatia@bfhl.in,kavya.sharma@bfhl.in,2500,issued,Turned round a difficult escalation
+2026-07-05,Kudos Voucher,akshay.malhotra@bfhl.in,kiran.joshi@bfhl.in,500,issued,Patient walk-through of the dashboard
+2026-07-05,Spot Award,nisha.bhatia@bfhl.in,naina.desai@bfhl.in,2500,issued,Automated the weekly MIS report
+2026-07-05,Spot Award,zoya.subramanian@bfhl.in,riddhi.kapoor@bfhl.in,2500,issued,Turned round a difficult escalation
+2026-07-06,Kudos Voucher,rahul.chauhan@bfhl.in,rishi.dhawan@bfhl.in,500,issued,Made the offsite happen
+2026-07-06,Kudos Voucher,ankit.kulkarni@bfhl.in,suhani.khanna@bfhl.in,500,issued,Thanks for the quick review
+2026-07-07,Kudos Voucher,ravi.nayak@bfhl.in,tarun.malhotra@bfhl.in,500,issued,Helped me unblock the release
+2026-07-07,Kudos Voucher,naveen.dhawan@bfhl.in,sagar.chauhan@bfhl.in,500,issued,Clear write-up of the incident
+2026-07-08,Spot Award,vikram.bhatia@bfhl.in,ravi.jain@bfhl.in,2500,issued,Covered two roles during the audit
+2026-07-09,Kudos Voucher,nikhil.malhotra@bfhl.in,suhani.khanna@bfhl.in,500,issued,Always first to help
+2026-07-09,Kudos Voucher,nikhil.nair@bfhl.in,rishi.dhawan@bfhl.in,500,issued,Helped me unblock the release
+2026-07-10,Kudos Voucher,ravi.malhotra@bfhl.in,anushka.shetty@bfhl.in,500,issued,Great demo today
+2026-07-10,Kudos Voucher,rishi.dhawan@bfhl.in,rishi.nair@bfhl.in,500,issued,Great demo today
+2026-07-10,Kudos Voucher,prakash.thakur@bfhl.in,ravi.sharma@bfhl.in,500,issued,Made the offsite happen
+2026-07-10,Spot Award,rahul.chauhan@bfhl.in,rishi.dhawan@bfhl.in,2500,issued,Rebuilt the onboarding deck
+2026-07-11,Kudos Voucher,shalini.khanna@bfhl.in,uday.nayak@bfhl.in,500,issued,Thanks for the quick review
+2026-07-12,Kudos Voucher,prakash.rao@bfhl.in,ananya.sethi@bfhl.in,500,issued,Thanks for the quick review
+2026-07-12,Kudos Voucher,mohit.bhat@bfhl.in,zoya.subramanian@bfhl.in,500,issued,Helped me unblock the release
+2026-07-12,Spot Award,ishita.deshmukh@bfhl.in,vishal.menon@bfhl.in,2500,issued,Rebuilt the onboarding deck
+2026-07-13,Kudos Voucher,vikram.verma@bfhl.in,shreya.shetty@bfhl.in,500,issued,Clear write-up of the incident
+2026-07-13,Kudos Voucher,rishi.agarwal@bfhl.in,mohit.bhat@bfhl.in,500,issued,Clear write-up of the incident
+2026-07-13,Kudos Voucher,rashmi.joshi@bfhl.in,sonal.iyer@bfhl.in,500,issued,Great demo today
+2026-07-13,Spot Award,divya.kapoor@bfhl.in,sahil.jain@bfhl.in,2500,issued,Stayed late to fix the claims outage
+2026-07-14,Spot Award,ravi.jain@bfhl.in,siddharth.verma@bfhl.in,2500,issued,Rebuilt the onboarding deck
+2026-07-15,Kudos Voucher,sagar.chauhan@bfhl.in,sarika.iyer@bfhl.in,500,issued,Made the offsite happen
+2026-07-15,Kudos Voucher,sarita.prakash@bfhl.in,naveen.khanna@bfhl.in,500,issued,Helped me unblock the release
+2026-07-15,Kudos Voucher,avani.rao@bfhl.in,ishita.nayak@bfhl.in,500,issued,Clear write-up of the incident
+2026-07-15,Kudos Voucher,suhani.khanna@bfhl.in,sagar.patel@bfhl.in,500,issued,Patient walk-through of the dashboard
+2026-07-16,Kudos Voucher,vishal.menon@bfhl.in,suhani.patel@bfhl.in,500,issued,Patient walk-through of the dashboard
+2026-07-16,Kudos Voucher,sonal.iyer@bfhl.in,ravi.jain@bfhl.in,500,issued,Patient walk-through of the dashboard
+2026-07-16,Kudos Voucher,naveen.deshmukh@bfhl.in,sagar.chauhan@bfhl.in,500,issued,Patient walk-through of the dashboard
+2026-07-17,Spot Award,ashwin.singh@bfhl.in,maitri.agarwal@bfhl.in,2500,issued,Covered two roles during the audit
+2026-07-17,Spot Award,tarun.malhotra@bfhl.in,vidya.nair@bfhl.in,2500,issued,Caught a pricing error before it shipped
+2026-07-19,Kudos Voucher,rohan.mishra@bfhl.in,naveen.deshmukh@bfhl.in,500,issued,Always first to help
+2026-07-20,Kudos Voucher,mohit.bhat@bfhl.in,zoya.subramanian@bfhl.in,500,issued,Clear write-up of the incident
+2026-07-21,Spot Award,deepak.desai@bfhl.in,ananya.sethi@bfhl.in,2500,issued,Covered two roles during the audit
+2026-07-22,Kudos Voucher,ashwin.deshmukh@bfhl.in,maitri.agarwal@bfhl.in,500,issued,Made the offsite happen
+2026-07-24,Kudos Voucher,sahil.jain@bfhl.in,prakash.thakur@bfhl.in,500,issued,Helped me unblock the release
+2026-07-24,Spot Award,maitri.agarwal@bfhl.in,siddharth.verma@bfhl.in,2500,issued,Covered two roles during the audit
+2026-07-25,Kudos Voucher,sudhir.verma@bfhl.in,ashwin.deshmukh@bfhl.in,500,issued,Clear write-up of the incident
+2026-07-25,Kudos Voucher,tarun.malhotra@bfhl.in,vidya.nair@bfhl.in,500,issued,Great demo today
+2026-07-25,Kudos Voucher,ashwin.deshmukh@bfhl.in,maitri.agarwal@bfhl.in,500,issued,Thanks for the quick review
+2026-07-25,Spot Award,sarita.prakash@bfhl.in,naveen.khanna@bfhl.in,2500,issued,Closed the quarter's biggest renewal
+2026-07-25,Spot Award,shantanu.mehta@bfhl.in,sahil.kapoor@bfhl.in,2500,issued,Closed the quarter's biggest renewal
+2026-07-25,Spot Award,ramya.subramanian@bfhl.in,naina.khanna@bfhl.in,2500,issued,Stayed late to fix the claims outage
+2026-07-26,Kudos Voucher,ankit.kulkarni@bfhl.in,suhani.khanna@bfhl.in,500,issued,Great demo today
+2026-07-26,Kudos Voucher,naina.desai@bfhl.in,tarun.nayak@bfhl.in,500,issued,Great demo today
+2026-07-27,Kudos Voucher,akshay.desai@bfhl.in,anushka.shetty@bfhl.in,500,issued,Made the offsite happen
+2026-07-27,Spot Award,ramya.khanna@bfhl.in,ishaan.shah@bfhl.in,2500,issued,Turned round a difficult escalation
+2026-07-28,Kudos Voucher,naina.khanna@bfhl.in,ramya.bhatia@bfhl.in,500,issued,Made the offsite happen
+2026-07-29,Kudos Voucher,priya.verma@bfhl.in,shreya.verma@bfhl.in,500,issued,Thanks for the quick review
+2026-07-29,Kudos Voucher,uday.nayak@bfhl.in,naveen.khanna@bfhl.in,500,issued,Helped me unblock the release
+2026-07-29,Spot Award,rishi.nair@bfhl.in,anjali.menon@bfhl.in,2500,issued,Closed the quarter's biggest renewal
+2026-07-30,Kudos Voucher,ashwin.singh@bfhl.in,maitri.agarwal@bfhl.in,500,issued,Helped me unblock the release
+2026-07-30,Kudos Voucher,shreya.reddy@bfhl.in,ankit.kulkarni@bfhl.in,500,issued,Patient walk-through of the dashboard
+2026-07-30,Kudos Voucher,zoya.subramanian@bfhl.in,riddhi.kapoor@bfhl.in,500,issued,Great demo today
+2026-07-30,Spot Award,ramya.subramanian@bfhl.in,naina.khanna@bfhl.in,2500,issued,Covered two roles during the audit
+2026-07-31,Kudos Voucher,ishita.deshmukh@bfhl.in,vishal.menon@bfhl.in,500,issued,Great demo today
+2026-08-02,Kudos Voucher,vinay.subramanian@bfhl.in,gauri.chauhan@bfhl.in,500,issued,Great demo today
+2026-08-02,Kudos Voucher,anushka.shetty@bfhl.in,kavya.subramanian@bfhl.in,500,issued,Clear write-up of the incident
+2026-08-02,Kudos Voucher,uday.dhawan@bfhl.in,ashwin.subramanian@bfhl.in,500,issued,Always first to help
+2026-08-02,Kudos Voucher,nikhil.nair@bfhl.in,rishi.dhawan@bfhl.in,500,issued,Thanks for the quick review
+2026-08-02,Spot Award,meera.khanna@bfhl.in,naveen.khanna@bfhl.in,2500,issued,Mentored the new analysts
+2026-08-03,Kudos Voucher,siddharth.verma@bfhl.in,shalini.khanna@bfhl.in,500,issued,Helped me unblock the release
+2026-08-03,Kudos Voucher,siddharth.verma@bfhl.in,shalini.khanna@bfhl.in,500,issued,Clear write-up of the incident
+2026-08-04,Kudos Voucher,naveen.khanna@bfhl.in,vishal.chandra@bfhl.in,500,issued,Patient walk-through of the dashboard
+2026-08-04,Spot Award,prakash.rao@bfhl.in,ananya.sethi@bfhl.in,2500,issued,Caught a pricing error before it shipped
+2026-08-05,Kudos Voucher,ashwin.deshmukh@bfhl.in,maitri.agarwal@bfhl.in,500,issued,Patient walk-through of the dashboard
+2026-08-05,Kudos Voucher,sonal.iyer@bfhl.in,ravi.jain@bfhl.in,500,issued,Always first to help
+2026-08-05,Kudos Voucher,prakash.thakur@bfhl.in,ravi.sharma@bfhl.in,500,issued,Always first to help
+2026-08-06,Kudos Voucher,ananya.sethi@bfhl.in,suhani.khanna@bfhl.in,500,issued,Thanks for the quick review
+2026-08-06,Kudos Voucher,prakash.rao@bfhl.in,ananya.sethi@bfhl.in,500,issued,Always first to help
+2026-08-06,Spot Award,shalini.khanna@bfhl.in,uday.nayak@bfhl.in,2500,issued,Caught a pricing error before it shipped
+2026-08-07,Spot Award,naina.khanna@bfhl.in,ramya.bhatia@bfhl.in,2500,issued,Automated the weekly MIS report
+2026-08-07,Spot Award,kiran.joshi@bfhl.in,mohit.bhat@bfhl.in,2500,issued,Closed the quarter's biggest renewal
+2026-08-08,Kudos Voucher,vishal.chandra@bfhl.in,sonal.desai@bfhl.in,500,issued,Thanks for the quick review
+2026-08-08,Spot Award,sudhir.verma@bfhl.in,ashwin.deshmukh@bfhl.in,2500,issued,Stayed late to fix the claims outage
+2026-08-09,Kudos Voucher,naveen.khanna@bfhl.in,sahil.kapoor@bfhl.in,500,issued,Great demo today
+2026-08-09,Kudos Voucher,sarita.prakash@bfhl.in,naveen.khanna@bfhl.in,500,issued,Clear write-up of the incident
+2026-08-10,Kudos Voucher,mohit.bhat@bfhl.in,zoya.subramanian@bfhl.in,500,issued,Helped me unblock the release
+2026-08-10,Kudos Voucher,naina.desai@bfhl.in,tarun.nayak@bfhl.in,500,issued,Thanks for the quick review
+2026-08-10,Spot Award,shantanu.mehta@bfhl.in,sahil.kapoor@bfhl.in,2500,issued,Turned round a difficult escalation
+2026-08-10,Spot Award,akshay.malhotra@bfhl.in,kiran.joshi@bfhl.in,2500,issued,Caught a pricing error before it shipped
+2026-08-11,Kudos Voucher,nikhil.nair@bfhl.in,rishi.dhawan@bfhl.in,500,issued,Thanks for the quick review
+2026-08-11,Spot Award,shreya.shetty@bfhl.in,radhika.agarwal@bfhl.in,2500,issued,Stayed late to fix the claims outage
+2026-08-12,Spot Award,naveen.khanna@bfhl.in,ananya.sethi@bfhl.in,2500,issued,Stayed late to fix the claims outage
+2026-08-13,Spot Award,ananya.sethi@bfhl.in,suhani.khanna@bfhl.in,2500,issued,Stayed late to fix the claims outage
+2026-08-14,Kudos Voucher,suhani.khanna@bfhl.in,sagar.patel@bfhl.in,500,issued,Clear write-up of the incident
+2026-08-14,Kudos Voucher,gauri.jain@bfhl.in,tarun.nayak@bfhl.in,500,issued,Clear write-up of the incident
+2026-08-15,Kudos Voucher,suhani.patel@bfhl.in,naveen.khanna@bfhl.in,500,issued,Great demo today
+2026-08-15,Kudos Voucher,naina.desai@bfhl.in,tarun.nayak@bfhl.in,500,issued,Made the offsite happen
+2026-08-16,Kudos Voucher,ravi.malhotra@bfhl.in,anushka.shetty@bfhl.in,500,issued,Helped me unblock the release
+2026-08-16,Spot Award,vikram.bhatia@bfhl.in,ravi.jain@bfhl.in,2500,issued,Covered two roles during the audit
+2026-08-16,Spot Award,ravi.sharma@bfhl.in,shalini.khanna@bfhl.in,2500,issued,Led the vendor migration
+2026-08-17,Kudos Voucher,ashwin.singh@bfhl.in,maitri.agarwal@bfhl.in,500,issued,Made the offsite happen
+2026-08-17,Spot Award,deepak.desai@bfhl.in,ananya.sethi@bfhl.in,2500,issued,Closed the quarter's biggest renewal
+2026-08-17,Star Performer Award,anushka.shetty@bfhl.in,trupti.kapoor@bfhl.in,10000,pending_approval,"Star performer of the quarter, Platform"
+2026-08-19,Kudos Voucher,sanjana.chandra@bfhl.in,shreya.verma@bfhl.in,500,issued,Helped me unblock the release
+2026-08-19,Spot Award,ankit.kulkarni@bfhl.in,suhani.khanna@bfhl.in,2500,issued,Led the vendor migration
+2026-08-20,Kudos Voucher,rohini.deshmukh@bfhl.in,sahil.kapoor@bfhl.in,500,issued,Always first to help
+2026-08-20,Kudos Voucher,shreya.shetty@bfhl.in,radhika.agarwal@bfhl.in,500,issued,Thanks for the quick review
+2026-08-20,Kudos Voucher,nikhil.malhotra@bfhl.in,suhani.khanna@bfhl.in,500,issued,Great demo today
+2026-08-20,Spot Award,ashwin.deshmukh@bfhl.in,maitri.agarwal@bfhl.in,2500,issued,Mentored the new analysts
+2026-08-20,Star Performer Award,radhika.kaur@bfhl.in,uday.nayak@bfhl.in,10000,pending_approval,"Star performer of the quarter, Sales"
+2026-08-13,Kudos Voucher,ishita.shetty@bfhl.in,ankit.kulkarni@bfhl.in,500,issued,Thanks for the handover notes
+2026-07-29,Spot Award,sahil.kapoor@bfhl.in,sahil.kapoor@bfhl.in,2500,issued,Closed the backlog
+2026-07-15,Spot Award,prakash.sharma@bfhl.in,naveen.khanna@bfhl.in,3000,issued,Went the extra mile

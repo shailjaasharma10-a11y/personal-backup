@@ -1,0 +1,62 @@
+[
+  {
+    "id": "BDG-CLI-Q3",
+    "scope": "client",
+    "scope_id": null,
+    "amount": 1200000,
+    "award_count": null,
+    "period": "quarterly",
+    "period_key": "2026-Q3",
+    "owner_employee_id": "EMP-1002",
+    "spent": 180000,
+    "awards_used": 31
+  },
+  {
+    "id": "BDG-ENG-Q3",
+    "scope": "department",
+    "scope_id": "DEP-ENG",
+    "amount": 600000,
+    "award_count": null,
+    "period": "quarterly",
+    "period_key": "2026-Q3",
+    "owner_employee_id": "EMP-4410",
+    "spent": 564000,
+    "awards_used": 44
+  },
+  {
+    "id": "BDG-SLS-Q3",
+    "scope": "department",
+    "scope_id": "DEP-SLS",
+    "amount": 400000,
+    "award_count": null,
+    "period": "quarterly",
+    "period_key": "2026-Q3",
+    "owner_employee_id": "EMP-7001",
+    "spent": 96000,
+    "awards_used": 12
+  },
+  {
+    "id": "BDG-MGR-4410-Q3",
+    "scope": "manager",
+    "scope_id": "EMP-4410",
+    "amount": null,
+    "award_count": 12,
+    "period": "quarterly",
+    "period_key": "2026-Q3",
+    "owner_employee_id": "EMP-4410",
+    "spent": 0,
+    "awards_used": 11
+  },
+  {
+    "id": "BDG-OPS-Q3",
+    "scope": "department",
+    "scope_id": "DEP-OPS",
+    "amount": 200000,
+    "award_count": null,
+    "period": "quarterly",
+    "period_key": "2026-Q3",
+    "owner_employee_id": "EMP-6001",
+    "spent": 41000,
+    "awards_used": 6
+  }
+]

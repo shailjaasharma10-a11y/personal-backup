@@ -1,0 +1,212 @@
+/* ===================================================================================================
+   v72 · the policy schedule. The case study set as the document it fixed: hanging section numerals,
+   numbered clauses with their numbers in the margin, exhibits captioned under every screenshot,
+   endorsement stamps on what shipped, results as a schedule with exclusions. Palette and type unchanged.
+   =================================================================================================== */
+:root { --v-e: cubic-bezier(.22, 1, .36, 1); --v-x: cubic-bezier(.16, 1, .3, 1); --v-field: #E6F0DF; --v-field-2: #DDEBD6; --v-rule: rgba(21, 61, 61, .2); }
+html, body { overflow-x: clip; }
+
+/* ---------- browser surfaces carry the palette ---------- */
+::selection { background: var(--mint); color: var(--teal); }
+.x-band ::selection, .x-hero ::selection { background: var(--mint); color: var(--teal); }
+html { caret-color: var(--green); accent-color: var(--green); scrollbar-color: rgba(21, 61, 61, .38) var(--bg); scrollbar-width: thin; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.x-band :focus-visible, .x-hero :focus-visible { outline-color: var(--mint); }
+a { text-underline-offset: .22em; text-decoration-thickness: 1px; }
+.x-hs, .x-meta, .x-req, .x-num-g, .x-pf-n, .x-fl-sub { font-variant-numeric: tabular-nums; }
+
+/* ---------- 1 · the cover sheet: title, lead, and a ruled schedule of particulars beneath it ---------- */
+@media (min-width: 901px) {
+  .x-hero { padding-top: clamp(104px, 9vw, 128px); }
+  .x-hero-in { grid-template-rows: auto auto; }
+  .x-hero-t { grid-column: 1; grid-row: 1; }
+  .x-hero-v { grid-column: 2; grid-row: 1 / 3; }
+  .x-meta { grid-column: 1; grid-row: 2; display: block; max-width: 520px; margin: 26px 0 0; border-top: 0; }
+}
+.x-meta > div, .x-meta > div + div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 8px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .16); }
+.x-meta > div:last-child { border-bottom: 1px solid rgba(255, 255, 255, .16); }
+.x-meta dt { letter-spacing: .08em; }
+.x-meta dd { margin: 0; font-size: 14.5px; line-height: 1.4; }
+@media (max-width: 900px) { .x-meta { display: block; } .x-meta > div:nth-child(3) { padding-left: 0; } }
+
+/* ---------- schedule of figures: ruled rows with row headers; the two clients are separate columns ---------- */
+@media (min-width: 901px) {
+  .x-hs-g { display: block; }
+  .x-hs-reach, .x-hs-clients { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); padding: 26px 0 30px; border: 0; }
+  .x-hs-reach .x-hs-k, .x-hs-clients > .x-hs-k { grid-column: 1 / 4; grid-row: 1 / 3; margin: 6px 0 0; padding: 0; border: 0; color: var(--green); }
+  .x-hs-72 { grid-column: 4 / 8; grid-row: 1 / 3; }
+  .x-hs-sub { grid-column: 8 / 13; margin-top: 4px; }
+  .x-hs-reach a { grid-column: 8 / 13; align-self: start; }
+  .x-hs-pair { grid-column: 4 / 13; }
+  .x-hs-c:first-child { padding-right: clamp(20px, 2.6vw, 40px); }
+  .v-hs .x-hs-reach::before, .v-hs .x-hs-clients::before, .v-hs .x-hs-clients::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--v-rule); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.1s var(--v-e); }
+  .v-hs .x-hs-reach::before, .v-hs .x-hs-clients::before { top: 0; }
+  .v-hs .x-hs-clients::after { bottom: 0; transition-delay: .35s; }
+  .v-hs .x-hs-clients::before { transition-delay: .18s; }
+  .v-hs .x-hs-c + .x-hs-c { position: relative; border-left-color: transparent; }
+  .v-hs .x-hs-c + .x-hs-c::before { content: ""; position: absolute; left: -1px; top: 20px; bottom: 0; width: 1px; background: var(--v-rule); transform: scaleY(0); transform-origin: 50% 0; transition: transform 1s var(--v-e) .45s; }
+  .v-hs.v-on .x-hs-reach::before, .v-hs.v-on .x-hs-clients::before, .v-hs.v-on .x-hs-clients::after { transform: none; }
+  .v-hs.v-on .x-hs-c + .x-hs-c::before { transform: none; }
+}
+
+/* ---------- the document grid: a margin for numbers, a body column, exhibits across the full measure ---------- */
+.v-sec .x-railgrid { display: block; }
+.v-sec .x-head { max-width: none; margin: 0 0 clamp(56px, 7vw, 104px); text-align: left; }
+.v-sn { display: block; overflow: clip; margin: 0 0 10px; font: 300 clamp(48px, 6vw, 104px)/.84 var(--sans); letter-spacing: -0.05em; color: var(--green); font-variant-numeric: tabular-nums; }
+.v-sn > span { display: inline-block; }
+.x-band .v-sn { color: var(--mint); }
+.v-sec .x-h2 { font-size: clamp(36px, 5vw, 76px); line-height: 1.02; letter-spacing: -0.04em; text-wrap: balance; max-width: 17ch; }
+.v-sec .x-sub { margin: 22px 0 0; max-width: 52ch; font-size: clamp(16px, 1.3vw, 18.5px); line-height: 1.55; }
+@media (min-width: 1024px) {
+  .v-sec .x-main { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); }
+  .v-sec .x-main > * { grid-column: 3 / 13; min-width: 0; }
+  .v-sec .x-main > :is(.x-head, .x-panel, .x-pf, .x-rf, .x-num-g, .x-ls, .x-prob-p, .x-flow, .x-reflect, .ed-foot) { grid-column: 1 / 13; }
+  .v-sec .x-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); align-items: start; }
+  .v-sec .v-sn { grid-column: 1 / 3; grid-row: 1 / 3; margin: .02em 0 0; }
+  .v-sec .x-h2 { grid-column: 3 / 13; }
+  .v-sec .x-sub { grid-column: 3 / 10; }
+  /* 4 design: mirrored, the numeral answers from the right */
+  #design .v-sn { grid-column: 11 / 13; text-align: right; }
+  #design .x-h2 { grid-column: 1 / 11; grid-row: 1; } #design .x-sub { grid-column: 1 / 8; grid-row: 2; }
+  /* 5 experience: one word at full scale */
+  #experience .v-sn { grid-row: 1; margin-bottom: 4px; font-size: clamp(36px, 3.4vw, 52px); }
+  #experience .x-h2 { grid-column: 1 / 13; grid-row: 2; max-width: none; font-size: clamp(88px, 15vw, 232px); line-height: .84; letter-spacing: -0.06em; }
+  #experience .x-sub { grid-column: 8 / 13; grid-row: 3; margin-top: 28px; }
+  /* the approach answers the question from the right-hand side of the measure */
+  #why .x-appr { grid-column: 7 / 13; }
+}
+@media (max-width: 1023px) { #experience .x-h2 { font-size: clamp(64px, 17vw, 150px); line-height: .86; letter-spacing: -0.06em; } }
+
+/* ---------- clauses: the number hangs in the margin, the rule draws in from it ---------- */
+.v-sec .x-bl { position: relative; border-top-color: transparent; font-size: 12.5px; }
+.v-sec .x-bl::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--hair-2); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1s var(--v-e); }
+.v-sec .x-bl.v-in::before { transform: none; }
+.x-band .x-bl::before { background: rgba(255, 255, 255, .28); }
+.x-bl .cl { font: 500 13px/1 var(--sans); letter-spacing: 0; color: var(--green); font-variant-numeric: tabular-nums; }
+.x-band .x-bl .cl { color: var(--mint); }
+@media (min-width: 1024px) {
+  .v-sec .x-bl .cl { position: absolute; top: 14px; left: calc(-2 * (100% - 9 * var(--g)) / 10 - 2 * var(--g)); font-size: 15px; }
+}
+
+/* ---------- endorsements: shipped, observed, measured, PRD, as outlined stamps ---------- */
+.ed-st, .ed-st-shipped, .ed-st-interactive, .ed-st-observed, .ed-st-designfile, .ed-st-prd, .ed-st-measured, .x-band .x-bl .ed-st, .ed-num .ed-st { display: inline-block; padding: 5px 8px 4px; border-radius: 3px; background: transparent; color: var(--green); box-shadow: inset 0 0 0 1.5px currentColor; font: 700 10.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; rotate: -2deg; }
+.x-band .ed-st, .x-band .x-bl .ed-st { color: var(--mint); }
+html.anim .v-stamp { opacity: 0; }
+html.anim .v-stamp.v-land { animation: v-stamp .55s var(--v-x) both; }
+@keyframes v-stamp { 0% { opacity: 0; scale: 1.6; rotate: -10deg; } 45% { opacity: 1; } 100% { opacity: 1; scale: 1; rotate: -2deg; } }
+
+/* ---------- headings own their line; their references sit under them ---------- */
+.ed-dec2 { display: flex; flex-direction: column; }
+.ed-dec2 > h3 { order: -1; margin-bottom: 12px; }
+.ed-dec2-k { margin: 0 0 22px; }
+.x-pf-txt { display: flex; flex-direction: column; }
+.x-pf-txt > h3 { order: -1; }
+.x-pf-k { margin: 10px 0 14px; }
+
+/* ---------- exhibits: every screenshot is labelled as the evidence it is ---------- */
+.v-ex { display: inline-block; margin-right: 10px; font: 600 11.5px/1 var(--sans); letter-spacing: .04em; color: var(--green); font-variant-numeric: tabular-nums; }
+.x-band .v-ex { color: var(--mint); }
+.x-band .x-white .v-ex { color: var(--green); }
+.ed-shot > figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+/* ---------- 2.1 the original portal: the four issues as a ruled clause list, not cards ---------- */
+#why .x-panel.x-why, #design .x-panel:has(> #decs), #experience .x-step-film + .x-panel { background: transparent; box-shadow: none; padding-inline: 0; }
+#why .x-panel.x-why { padding-top: 0; }
+#why .x-issues { gap: 0 var(--g); background: var(--bg); }
+#why .x-issues li { background: transparent; box-shadow: none; border-radius: 0; border-top: 1px solid var(--hair-2); padding: 14px 4px 14px 0; }
+#why .x-issues li.hot, #why .x-issues li:hover { background: transparent; border-top-color: var(--teal); }
+
+/* ---------- 2.2 the problem: a full-width colour field, the statement at display size ---------- */
+.v-sec .x-prob-p { margin-inline: calc(50% - 50vw); border-radius: 0; padding: clamp(64px, 9vw, 136px) max(var(--gutter), calc(50vw - 600px)); background: linear-gradient(170deg, var(--v-field), var(--v-field-2)); }
+.v-sec .x-prob-p::before { display: none; }
+.v-sec .x-pbig { max-width: 22ch; font-size: clamp(34px, 4.6vw, 70px); line-height: 1.04; letter-spacing: -0.04em; }
+.v-sec .x-prob-p .x-p3 li a { background: transparent; box-shadow: none; border-top: 1px solid rgba(21, 61, 61, .22); border-radius: 0; padding: 18px 0 0; }
+.v-sec .x-prob-p .x-p3 li a:hover { background: transparent; border-top-color: var(--teal); }
+@media (min-width: 1024px) {
+  .v-sec .x-prob-p > .x-pbig { margin-left: calc((100% + var(--g)) / 12 * 2); }
+  .v-sec .x-prob-p .x-p3 { margin: clamp(56px, 6vw, 88px) 0 0 calc((100% + var(--g)) / 12 * 2); gap: var(--g); }
+}
+
+/* ---------- how might we: one question at display size, with the evidence it points at ---------- */
+.v-sec .x-hmw2, .v-sec .x-appr { display: block; border: 0; padding: 0; }
+.v-sec .x-hmw2 { margin-top: clamp(72px, 9vw, 128px); }
+.v-sec .x-hmw2 p { max-width: 24ch; margin: 0; font-size: clamp(28px, 3.3vw, 48px); line-height: 1.12; letter-spacing: -0.03em; color: var(--teal); }
+.v-run { font-weight: inherit; color: var(--green); }
+.v-sec .x-appr { margin-top: clamp(40px, 5vw, 64px); }
+.v-sec .x-appr p { max-width: 44ch; margin: 0; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--body); }
+.x-appr .v-run { font-weight: 600; color: var(--teal); }
+.v-ev { white-space: nowrap; }
+.v-ev-i { position: relative; display: inline-block; width: 1.9em; height: 1.08em; margin-left: .2em; vertical-align: -.1em; border-radius: .28em; background: #fff var(--src) var(--pos) / 1100% auto no-repeat; box-shadow: 0 0 0 1px var(--hair-2), 0 8px 16px -10px rgba(21, 61, 61, .5); transform-origin: 30% 100%; transition: scale .45s var(--v-e), box-shadow .45s var(--v-e); }
+@media (hover: hover) { .v-ev:hover .v-ev-i { scale: 2.6; z-index: 3; box-shadow: 0 0 0 1px var(--hair-2), 0 18px 34px -16px rgba(21, 61, 61, .55); } }
+html.anim .v-split .v-ev-i { opacity: 0; scale: .5; transition: opacity .5s var(--v-e) .55s, scale .6s var(--v-e) .55s, box-shadow .45s; }
+html.anim .v-split.v-go .v-ev-i { opacity: 1; scale: 1; }
+@media (hover: hover) { html.anim .v-split.v-go .v-ev:hover .v-ev-i { scale: 2.6; transition-delay: 0s; } }
+
+/* ---------- 6 · results: exclusions read as the schedule's terms ---------- */
+#numbers .x-read { background: transparent; box-shadow: none; border-radius: 0; padding: 0; color: rgba(255, 255, 255, .86); }
+#numbers .x-read ul { margin: 0; padding: 0; list-style: none; }
+#numbers .x-read li { padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, .18); font-size: clamp(17px, 1.4vw, 20px); line-height: 1.4; color: #fff; }
+#numbers .x-read .x-foot { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .18); font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, .72); }
+#numbers .x-read .x-foot b { color: var(--mint); }
+
+/* ---------- 7 · notes: a bento of colour fields, then the closing statement ---------- */
+#learned .x-ls { gap: clamp(12px, 1.4vw, 20px); }
+#learned .x-ls > li, #learned .x-ls > li:hover { background: var(--bgc); }
+#learned .x-ls > li { --bgc: #fff; display: flex; flex-direction: column; gap: 14px; min-height: clamp(200px, 20vw, 280px); padding: clamp(26px, 3vw, 44px); border: 0; border-radius: 26px; box-shadow: none; transform: none; transition: translate .5s var(--v-e); }
+#learned .x-ls > li:hover { translate: 0 -4px; box-shadow: none; }
+#learned .x-ls > li > span { font: 300 clamp(40px, 4vw, 60px)/.9 var(--sans); letter-spacing: -0.04em; color: var(--green); margin-bottom: auto; }
+#learned .x-ls h3 { font-size: clamp(22px, 2.2vw, 32px); line-height: 1.1; letter-spacing: -0.03em; max-width: 18ch; }
+#learned .x-ls p { max-width: 40ch; font-size: 15px; }
+#learned .x-ls > li:nth-child(1) { --bgc: var(--teal); } #learned .x-ls > li:nth-child(1) h3 { color: #fff; } #learned .x-ls > li:nth-child(1) p { color: rgba(255, 255, 255, .8); } #learned .x-ls > li:nth-child(1) > span { color: var(--mint); }
+#learned .x-ls > li:nth-child(2) { --bgc: var(--mint-2); }
+#learned .x-ls > li:nth-child(3) { --bgc: #F1ECE3; }
+#learned .x-ls > li:nth-child(4) { --bgc: var(--v-field); }
+@media (min-width: 901px) {
+  #learned .x-ls { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  #learned .x-ls > li:nth-child(1) { grid-column: 1 / 8; } #learned .x-ls > li:nth-child(2) { grid-column: 8 / 13; }
+  #learned .x-ls > li:nth-child(3) { grid-column: 1 / 6; } #learned .x-ls > li:nth-child(4) { grid-column: 6 / 13; }
+}
+.v-sec .x-reflect { max-width: 21ch; margin: clamp(96px, 12vw, 176px) auto 0; text-align: center; font-size: clamp(30px, 4.2vw, 62px); line-height: 1.08; font-weight: 500; letter-spacing: -0.04em; }
+
+/* ---------- motion: headlines rise line by line out of a mask; section numerals roll up ---------- */
+html.anim .v-split .v-w { display: inline-block; overflow: clip; vertical-align: baseline; padding-bottom: .12em; margin-bottom: -.12em; }
+html.anim .v-split .v-w > span { display: inline-block; translate: 0 112%; transition: translate .85s var(--v-e); transition-delay: calc(var(--l, 0) * 85ms); }
+html.anim .v-split.v-go .v-w > span { translate: none; }
+html.anim .v-sn > span { translate: 0 105%; transition: translate .9s var(--v-e); }
+html.anim .v-sn.v-go > span { translate: none; }
+
+/* ---------- motion: exhibits open from a clipped frame ---------- */
+html.anim .v-clip { clip-path: inset(7% 5% 7% 5% round 24px); transition: clip-path 1.15s var(--v-e); }
+html.anim .v-clip.v-in { clip-path: inset(0 0 0 0 round 0); }
+html.anim .v-clip.v-done { clip-path: none; transition: none; }
+
+/* ---------- reading ruler (desktop): ticks per clause, a marker that travels, names on hover ---------- */
+.v-ruler { display: none; }
+@media (min-width: 1100px) and (min-height: 620px) {
+  .v-ruler { --p: 0; display: block; position: fixed; z-index: 40; left: 22px; top: 50%; width: 30px; height: min(54vh, 460px); translate: 0 -50%; opacity: 0; pointer-events: none; transition: opacity .45s var(--v-e); color: var(--teal); }
+  .v-ruler.v-show { opacity: 1; pointer-events: auto; }
+  .v-ruler ol { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+  .v-ruler li { position: absolute; left: 0; top: calc(var(--y, 0) * 100%); }
+  .v-ruler a { position: relative; display: block; width: 26px; height: 12px; margin-top: -6px; color: inherit; text-decoration: none; border-radius: 3px; }
+  .v-ruler a::before { content: ""; position: absolute; left: 0; top: 5.5px; width: 18px; height: 1px; background: currentColor; opacity: .3; transform: scaleX(.39); transform-origin: 0 50%; transition: transform .3s var(--v-e), opacity .3s; }
+  .v-ruler .v-maj a::before { transform: scaleX(.72); opacity: .55; }
+  .v-ruler li.on a::before { opacity: .9; }
+  .v-ruler a:hover::before, .v-ruler a:focus-visible::before { transform: none; opacity: 1; }
+  .v-ruler a span { position: absolute; left: 28px; top: 50%; translate: -4px -50%; padding: 5px 9px; border-radius: 999px; background: var(--teal); color: #fff; font: 500 12px/1 var(--sans); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s, translate .25s var(--v-e); }
+  .v-ruler a:hover span, .v-ruler a:focus-visible span { opacity: 1; translate: 0 -50%; }
+  .v-mk { position: absolute; left: -3px; top: calc(var(--p) * 100%); width: 22px; height: 2px; margin-top: -1px; border-radius: 2px; background: var(--green); }
+  .v-lab { position: absolute; left: 30px; top: calc(var(--p) * 100%); translate: 0 -50%; font: 600 11px/1 var(--sans); letter-spacing: .06em; color: var(--green); font-variant-numeric: tabular-nums; transition: opacity .2s; }
+  .v-ruler:hover .v-lab, .v-ruler:focus-within .v-lab { opacity: 0; }
+  .v-ruler.v-dk { color: #fff; } .v-ruler.v-dk .v-mk { background: var(--mint); } .v-ruler.v-dk .v-lab { color: var(--mint); }
+  .v-ruler.v-dk a span { background: #fff; color: var(--teal); }
+}
+
+/* ---------- reduced motion: everything in place, nothing moves ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .v-split .v-w > span, .v-sn > span { translate: none !important; transition: none !important; }
+  .v-ev-i { opacity: 1 !important; scale: 1 !important; transition: none !important; }
+  .v-stamp { opacity: 1 !important; animation: none !important; }
+  .v-sec .x-bl::before, .v-hs .x-hs-reach::before, .v-hs .x-hs-clients::before, .v-hs .x-hs-clients::after, .v-hs .x-hs-c + .x-hs-c::before { transform: none !important; transition: none !important; }
+  .v-clip { clip-path: none !important; }
+  .v-ruler, .v-ruler * { transition: none !important; }
+}

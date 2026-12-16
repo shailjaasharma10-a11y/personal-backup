@@ -1,0 +1,62 @@
+[
+  {
+    "id": "AWD-SPOT",
+    "code": "SPOT",
+    "label": "Spot award",
+    "value_kind": "money",
+    "value_amount": 2500,
+    "points": null,
+    "certificate_template_id": "TPL-SPOT",
+    "requires_nomination": false,
+    "icon": "zap",
+    "grants": 41
+  },
+  {
+    "id": "AWD-EOM",
+    "code": "EOM",
+    "label": "Employee of the month",
+    "value_kind": "money",
+    "value_amount": 10000,
+    "points": null,
+    "certificate_template_id": "TPL-EOM",
+    "requires_nomination": true,
+    "icon": "trophy",
+    "grants": 8
+  },
+  {
+    "id": "AWD-KUDOS",
+    "code": "KUDOS",
+    "label": "Kudos",
+    "value_kind": "symbolic",
+    "value_amount": null,
+    "points": null,
+    "certificate_template_id": "TPL-CLASSIC",
+    "requires_nomination": false,
+    "icon": "heart",
+    "grants": 412
+  },
+  {
+    "id": "AWD-STAR",
+    "code": "STAR",
+    "label": "Star points",
+    "value_kind": "points",
+    "value_amount": null,
+    "points": 500,
+    "certificate_template_id": null,
+    "requires_nomination": false,
+    "icon": "star",
+    "grants": 96
+  },
+  {
+    "id": "AWD-DRAFT",
+    "code": "LONGSVC",
+    "label": "Long service",
+    "value_kind": "money",
+    "value_amount": null,
+    "points": null,
+    "certificate_template_id": null,
+    "requires_nomination": false,
+    "icon": "medal",
+    "grants": 0
+  }
+]

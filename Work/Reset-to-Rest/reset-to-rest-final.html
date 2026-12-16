@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reset·to·Rest — Hexaware</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: #f0ebe1;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── Canvas ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 8%  12%,  rgba(196,113,74,.18) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 55% at 92%  88%, rgba(122,158,126,.15) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 55%  45%, rgba(184,146,74,.08)  0%, transparent 55%),
+    linear-gradient(158deg, #f7f2e8 0%, #efe9d8 50%, #eae3d0 100%);
+}
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+}
+
+/* ── Phone stage ── */
+.stage {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+  animation: stageIn 1s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes stageIn {
+  from { opacity: 0; transform: translateY(32px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Brand label above phone */
+.stage-label {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+.sl-line { width: 32px; height: 1px; background: rgba(196,113,74,.4); }
+.sl-text {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px; letter-spacing: .22em; text-transform: uppercase;
+  color: rgba(0,0,0,.28);
+}
+
+/* shadow pool */
+.phone-shadow {
+  position: absolute;
+  bottom: -20px; left: 50%; transform: translateX(-50%);
+  width: 240px; height: 24px;
+  background: radial-gradient(ellipse, rgba(0,0,0,.2), transparent 70%);
+  filter: blur(12px);
+  z-index: 0;
+}
+
+/* ── Phone ── */
+.phone {
+  position: relative; z-index: 1;
+  width: 318px;
+  background: linear-gradient(168deg, #1e1b16 0%, #131109 55%, #0f0e08 100%);
+  border-radius: 50px;
+  padding: 13px 11px 16px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.13),
+    0 0 0 9px #0e0c07,
+    0 0 0 10.5px rgba(255,255,255,.07),
+    0 28px 60px rgba(0,0,0,.32),
+    0 60px 120px rgba(0,0,0,.18),
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -1px 0 rgba(0,0,0,.5);
+}
+
+/* Glass sheen */
+.phone::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 52%;
+  border-radius: 50px 50px 0 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.07) 0%, transparent 100%);
+  pointer-events: none; z-index: 10;
+}
+/* Warm edge rim */
+.phone::after {
+  content: ''; position: absolute;
+  top: 15%; right: -1px; width: 1px; height: 65%;
+  background: linear-gradient(180deg, transparent, rgba(196,113,74,.2), rgba(184,146,74,.12), transparent);
+}
+
+.p-vol { position:absolute; top:72px; left:-4px; width:3px; height:26px; background:#1a1812; border-radius:2px 0 0 2px; box-shadow: 0 36px 0 #1a1812; }
+.p-pwr { position:absolute; top:102px; right:-4px; width:3px; height:50px; background:#1a1812; border-radius:0 2px 2px 0; }
+
+/* Dynamic Island */
+.island {
+  position: absolute; top: 13px; left: 50%; transform: translateX(-50%);
+  width: 100px; height: 30px; z-index: 20;
+  background: #060502;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 3px 8px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.04);
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  overflow: hidden;
+}
+.island::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(196,113,74,.04), transparent);
+  animation: islandGlow 4s ease-in-out infinite;
+}
+@keyframes islandGlow { 0%,100%{opacity:0} 50%{opacity:1} }
+.i-cam { width: 10px; height: 10px; border-radius: 50%; background: #030201; border: 1px solid rgba(255,255,255,.05); }
+.i-pill { width: 36px; height: 11px; border-radius: 6px; background: #050401; border: 1px solid rgba(255,255,255,.04); }
+
+/* Screen */
+.screen {
+  width: 100%; height: 660px;
+  border-radius: 38px; overflow: hidden;
+  position: relative; background: #faf8f3;
+}
+.screen::after {
+  content: ''; position: absolute; inset: 0; z-index: 200;
+  pointer-events: none; border-radius: 38px;
+  background: linear-gradient(135deg, rgba(255,255,255,.06) 0%, transparent 40%, transparent 60%, rgba(0,0,0,.025) 100%);
+}
+
+.app { width: 100%; height: 100%; border: none; display: block; border-radius: 38px; }
+.home-bar { width: 100px; height: 3px; background: rgba(255,255,255,.15); border-radius: 99px; margin: 9px auto 0; }
+
+@media (max-height: 760px) {
+  .phone { width: 290px; }
+  .screen { height: 590px; }
+}
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="stage-label">
+    <div class="sl-line"></div>
+    <span class="sl-text">Hexaware Wellness · Reset to Rest</span>
+    <div class="sl-line"></div>
+  </div>
+
+  <div class="phone-shadow"></div>
+  <div class="phone">
+    <div class="p-vol"></div>
+    <div class="p-pwr"></div>
+    <div class="island"><div class="i-cam"></div><div class="i-pill"></div></div>
+    <div class="screen">
+      <iframe class="app" id="app" sandbox="allow-scripts allow-same-origin" srcdoc="
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no'>
+<link href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&amp;family=DM+Sans:wght@300;400;500;600&amp;family=Courier+Prime&amp;display=swap' rel='stylesheet'>
+<style>
+/* ════ TOKENS ════ */
+:root {
+  --cream:  #faf8f3;
+  --sand:   #f3ede0;
+  --linen:  #e8e0d0;
+  --stone:  #cfc8b8;
+  --ink:    #1c1a15;
+  --ink2:   #48443c;
+  --ink3:   #928c82;
+  --terra:  #c4714a;
+  --terral: rgba(196,113,74,.1);
+  --terrab: rgba(196,113,74,.18);
+  --sage:   #7a9e7e;
+  --sagel:  rgba(122,158,126,.1);
+  --sageb:  rgba(122,158,126,.18);
+  --gold:   #b8924a;
+  --goldl:  rgba(184,146,74,.1);
+  --goldb:  rgba(184,146,74,.18);
+  --white:  #fff;
+  --bdr:    rgba(0,0,0,.07);
+  --bdr2:   rgba(0,0,0,.045);
+  --sh:     0 2px 12px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.04);
+  --shm:    0 4px 20px rgba(0,0,0,.09), 0 1px 4px rgba(0,0,0,.05);
+}
+
+/* ════ BASE ════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+::-webkit-scrollbar { width: 0; height: 0; }
+
+/* ════ LAYOUT SHELL ════ */
+.shell {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+}
+
+/* ════ TOP BAR ════ */
+.topbar {
+  flex-shrink: 0;
+  padding: 14px 18px 12px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(250,248,243,.9);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--bdr2);
+  position: relative; z-index: 50;
+}
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px; font-weight: 600; color: var(--ink);
+  display: flex; align-items: center; gap: 7px; letter-spacing: -.02em;
+}
+.logo-pip {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--terra);
+  animation: pipPulse 3s ease-in-out infinite;
+}
+@keyframes pipPulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.7)} }
+.topbar-r { display: flex; align-items: center; gap: 8px; }
+.hx-tag {
+  font-family: 'Courier Prime', monospace; font-size: 7px;
+  letter-spacing: .15em; text-transform: uppercase;
+  color: var(--terra); background: var(--terral);
+  border: 1px solid rgba(196,113,74,.2); border-radius: 20px; padding: 3px 9px;
+}
+.bell {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--white); border: 1px solid var(--bdr);
+  box-shadow: var(--sh); display: flex; align-items: center; justify-content: center;
+  font-size: 13px; cursor: pointer; position: relative;
+}
+.bell-dot {
+  position: absolute; top: 5px; right: 5px; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--terra); border: 1.5px solid var(--cream);
+}
+
+/* ════ SCREEN AREA ════ */
+.screens {
+  flex: 1; position: relative; overflow: hidden;
+}
+.screen-panel {
+  position: absolute; inset: 0;
+  overflow-y: auto; overflow-x: hidden;
+  padding-bottom: 72px;
+  opacity: 0; transform: translateY(14px);
+  transition: opacity .32s ease, transform .32s ease;
+  pointer-events: none;
+}
+.screen-panel.active {
+  opacity: 1; transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ════ BOTTOM NAV ════ */
+.bottomnav {
+  flex-shrink: 0; position: relative; z-index: 50;
+  display: flex; align-items: flex-end; justify-content: space-around;
+  padding: 8px 6px 12px;
+  background: rgba(250,248,243,.95);
+  backdrop-filter: blur(24px);
+  border-top: 1px solid var(--bdr2);
+  box-shadow: 0 -4px 24px rgba(0,0,0,.06);
+}
+.nav-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 7px 4px 5px; border-radius: 14px; border: none;
+  background: transparent; cursor: pointer; transition: all .22s; position: relative;
+}
+.nav-item.active { background: rgba(196,113,74,.08); }
+.nav-item:active { transform: scale(.92); }
+.nav-ico { font-size: 20px; line-height: 1; transition: transform .22s; }
+.nav-item.active .nav-ico { transform: scale(1.12); }
+.nav-lbl {
+  font-family: 'Courier Prime', monospace;
+  font-size: 8px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--stone); transition: color .22s;
+}
+.nav-item.active .nav-lbl { color: var(--terra); }
+.nav-pip {
+  position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%);
+  width: 4px; height: 4px; border-radius: 50%; background: var(--terra);
+  opacity: 0; transition: opacity .22s;
+}
+.nav-item.active .nav-pip { opacity: 1; }
+
+/* ══════════════════════════════
+   SCREEN 1 — INFO
+══════════════════════════════ */
+
+/* Hero */
+.s1-hero {
+  padding: 28px 20px 22px;
+  background: linear-gradient(160deg, rgba(196,113,74,.06) 0%, transparent 60%);
+  position: relative; overflow: hidden;
+}
+.s1-hero::after {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 180px; height: 180px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,113,74,.08), transparent 70%);
+  animation: orb 9s ease-in-out infinite;
+}
+@keyframes orb { 0%,100%{transform:scale(1) translate(0,0)} 50%{transform:scale(1.1) translate(-8px,8px)} }
+
+.s1-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--terral); border: 1px solid rgba(196,113,74,.2);
+  border-radius: 20px; padding: 4px 12px; margin-bottom: 14px;
+  font-family: 'Courier Prime', monospace; font-size: 7px;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--terra);
+}
+.chip-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--sage); animation: p 2.2s infinite; }
+@keyframes p { 0%,100%{opacity:1} 50%{opacity:.15} }
+
+.s1-h {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px; line-height: .88; font-weight: 300;
+  letter-spacing: -.03em; color: var(--ink); margin-bottom: 4px;
+}
+.s1-h em { font-style: italic; color: var(--terra); display: block; }
+.s1-sub-lbl {
+  font-family: 'Courier Prime', monospace; font-size: 7px;
+  color: var(--ink3); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 12px;
+}
+.s1-desc {
+  font-size: 12.5px; line-height: 1.72; color: var(--ink3); font-weight: 300;
+  padding-left: 12px; border-left: 2px solid var(--linen); margin-bottom: 20px;
+}
+.s1-cta {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 15px; border: none; border-radius: 14px;
+  background: var(--terra); color: #fff;
+  font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600;
+  cursor: pointer; letter-spacing: .01em;
+  box-shadow: 0 6px 24px rgba(196,113,74,.35), 0 2px 6px rgba(0,0,0,.1);
+  transition: all .2s; overflow: hidden; position: relative;
+}
+.s1-cta::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.13), transparent);
+  transform: translateX(-100%); transition: transform .5s;
+}
+.s1-cta:hover::after { transform: translateX(100%); }
+.s1-cta:active { transform: scale(.97); }
+
+/* Stat strip */
+.stat-strip { display: flex; gap: 8px; overflow-x: auto; padding: 0 20px 20px; scrollbar-width: none; }
+.stat-c {
+  flex-shrink: 0; min-width: 70px; text-align: center;
+  background: var(--white); border: 1px solid var(--bdr);
+  border-radius: 12px; padding: 12px 10px;
+  box-shadow: var(--sh);
+}
+.stat-v { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--ink); display: block; line-height: 1; }
+.stat-l { font-family: 'Courier Prime', monospace; font-size: 7px; text-transform: uppercase; letter-spacing: .07em; color: var(--ink3); margin-top: 3px; display: block; }
+
+/* Journey */
+.journey { padding: 0 20px; }
+.j-head { margin-bottom: 14px; }
+.j-eyebrow { font-family: 'Courier Prime', monospace; font-size: 8px; letter-spacing: .16em; text-transform: uppercase; color: var(--terra); margin-bottom: 5px; }
+.j-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; color: var(--ink); letter-spacing: -.01em; }
+.j-title em { font-style: italic; color: var(--terra); }
+
+.j-step { display: flex; gap: 0; margin-bottom: 2px; }
+.j-left { display: flex; flex-direction: column; align-items: center; width: 28px; flex-shrink: 0; }
+.j-num {
+  width: 22px; height: 22px; border-radius: 7px;
+  border: 1px solid rgba(196,113,74,.25); background: var(--white);
+  font-family: 'Courier Prime', monospace; font-size: 8px; color: var(--terra);
+  display: flex; align-items: center; justify-content: center; font-weight: 700;
+}
+.j-line { width: 1px; flex: 1; min-height: 10px; background: var(--linen); }
+.j-step:last-child .j-line { display: none; }
+.j-card {
+  flex: 1; margin-left: 10px; margin-bottom: 3px;
+  background: var(--white); border: 1px solid var(--bdr);
+  border-radius: 12px; padding: 12px 14px;
+  transition: border-color .2s;
+}
+.j-card:active { border-color: rgba(196,113,74,.3); }
+.j-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 3px; }
+.j-name { font-size: 13px; font-weight: 500; color: var(--ink); }
+.j-icon { font-size: 15px; }
+.j-desc { font-size: 10px; color: var(--ink3); line-height: 1.5; }
+
+/* ══════════════════════════════
+   SCREEN 2 — HUB
+══════════════════════════════ */
+
+/* Hero banner */
+.hub-hero {
+  padding: 20px 20px 18px;
+  background: linear-gradient(150deg, rgba(196,113,74,.12) 0%, rgba(122,158,126,.07) 100%);
+  border-bottom: 1px solid rgba(196,113,74,.08);
+  position: relative; overflow: hidden;
+}
+.hub-hero::before {
+  content: ''; position: absolute; top: -40px; right: -40px;
+  width: 140px; height: 140px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,113,74,.08), transparent 70%);
+  animation: orb 10s ease-in-out infinite;
+}
+.hh-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; position: relative; z-index: 1; }
+.hh-left { }
+.hh-title { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 600; color: var(--ink); letter-spacing: -.02em; margin-bottom: 2px; }
+.hh-sub { font-family: 'Courier Prime', monospace; font-size: 7px; color: var(--ink3); letter-spacing: .1em; text-transform: uppercase; }
+.streak-badge {
+  display: flex; flex-direction: column; align-items: center;
+  background: var(--white); border: 1px solid var(--bdr);
+  border-radius: 40px; padding: 8px 14px;
+  box-shadow: var(--sh);
+}
+.sb-n { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--terra); line-height: 1; }
+.sb-l { font-family: 'Courier Prime', monospace; font-size: 6px; color: var(--ink3); text-transform: uppercase; letter-spacing: .08em; }
+
+.prog-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; position: relative; z-index: 1; }
+.prog-row span { font-family: 'Courier Prime', monospace; font-size: 8px; color: var(--ink3); }
+.prog-row strong { font-size: 9px; color: var(--terra); font-weight: 500; }
+.prog-bar { height: 3px; background: rgba(0,0,0,.08); border-radius: 99px; overflow: hidden; margin-bottom: 9px; position: relative; z-index: 1; }
+.prog-fill {
+  height: 100%; width: 0; border-radius: 99px;
+  background: linear-gradient(90deg, var(--terra), var(--sage));
+  transition: width 1.8s cubic-bezier(.16,1,.3,1);
+  position: relative; overflow: hidden;
+}
+.prog-fill::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+  animation: sweep 2.5s ease-in-out infinite;
+}
+@keyframes sweep { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
+.hh-focus { font-size: 10px; color: var(--ink3); position: relative; z-index: 1; }
+.hh-focus strong { color: var(--ink2); }
+
+/* Cards */
+.hub-cards { padding: 12px 20px 0; display: flex; flex-direction: column; gap: 10px; }
+
+.next-card {
+  background: var(--white); border: 1px solid var(--bdr);
+  border-left: 3px solid var(--terra);
+  border-radius: 14px; padding: 14px 16px;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: var(--sh);
+}
+.nc-lbl { font-family: 'Courier Prime', monospace; font-size: 7px; color: var(--terra); text-transform: uppercase; letter-spacing: .12em; margin-bottom: 4px; display: flex; align-items: center; gap: 4px; }
+.nc-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--sage); animation: p 1.8s infinite; }
+.nc-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+.nc-sub { font-size: 9px; color: var(--ink3); }
+.nc-btn {
+  margin-left: auto; flex-shrink: 0;
+  background: var(--terra); color: #fff;
+  border: none; border-radius: 22px;
+  padding: 10px 16px; font-family: 'DM Sans', sans-serif;
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  box-shadow: 0 3px 12px rgba(196,113,74,.3);
+  transition: transform .18s;
+}
+.nc-btn:active { transform: scale(.92); }
+
+/* Feature mini cards 2-col */
+.feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.feat-card {
+  background: var(--white); border: 1px solid var(--bdr);
+  border-radius: 14px; padding: 14px;
+  box-shadow: var(--sh); cursor: pointer; transition: all .2s;
+  position: relative; overflow: hidden;
+}
+.feat-card::after {
+  content: ''; position: absolute; inset: 0; border-radius: 14px;
+  background: transparent; transition: background .2s;
+}
+.feat-card:active { transform: scale(.96); }
+.feat-card:active::after { background: rgba(0,0,0,.03); }
+.fc-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.fc-ico { font-size: 22px; }
+.fc-badge {
+  font-family: 'Courier Prime', monospace; font-size: 6px;
+  text-transform: uppercase; letter-spacing: .08em; padding: 2px 6px; border-radius: 8px;
+}
+.badge-t { background: var(--terral); color: var(--terra); }
+.badge-g { background: var(--goldl);  color: var(--gold); }
+.badge-s { background: var(--sagel);  color: var(--sage); }
+.fc-name { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 2px; line-height: 1.2; }
+.fc-sub  { font-size: 9px; color: var(--ink3); line-height: 1.4; }
+
+/* Mood row */
+.mood-card {
+  background: var(--white); border: 1px solid var(--bdr);
+  border-radius: 14px; padding: 14px; box-shadow: var(--sh);
+}
+.mood-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.mood-lbl { font-size: 12px; font-weight: 500; color: var(--ink); }
+.mood-sub { font-family: 'Courier Prime', monospace; font-size: 7px; color: var(--ink3); text-transform: uppercase; letter-spacing: .1em; }
+.mood-row { display: flex; gap: 5px; }
+.mb {
+  flex: 1; background: var(--sand); border: 1px solid var(--bdr);
+  border-radius: 10px; padding: 10px 2px; font-size: 20px; cursor: pointer;
+  text-align: center; line-height: 1; transition: all .2s;
+}
+.mb.sel {
+  background: var(--terral); border-color: rgba(196,113,74,.35);
+  transform: scale(1.1); box-shadow: 0 3px 10px rgba(196,113,74,.15);
+}
+
+/* ══════════════════════════════
+   SCREEN 3 — RESULTS
+══════════════════════════════ */
+
+/* Winner banner */
+.win-hero {
+  padding: 22px 20px 20px;
+  background: linear-gradient(148deg, rgba(184,146,74,.1) 0%, rgba(196,113,74,.06) 100%);
+  border-bottom: 1px solid rgba(184,146,74,.1);
+  position: relative; overflow: hidden;
+}
+.win-hero::after {
+  content: ''; position: absolute; top: -40px; right: -40px;
+  width: 150px; height: 150px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(184,146,74,.08), transparent 70%);
+  animation: orb 11s ease-in-out infinite;
+}
+.wh-row { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.trophy { font-size: 28px; }
+.wh-h { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--ink); letter-spacing: -.02em; line-height: 1.1; }
+.wh-h em { font-style: italic; color: var(--gold); }
+.cohort { display: inline-flex; align-items: center; gap: 5px; background: var(--sagel); border: 1px solid var(--sageb); border-radius: 20px; padding: 5px 12px; font-size: 10px; color: var(--sage); margin: 8px 0 16px; }
+
+/* Podium */
+.podium-row { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; }
+.pod {
+  flex-shrink: 0; min-width: 120px; border-radius: 13px; padding: 14px 12px; text-align: center;
+  background: var(--white); border: 1px solid var(--bdr); box-shadow: var(--sh);
+  transition: transform .2s;
+}
+.pod:active { transform: scale(.97); }
+.pod-g { border-color: rgba(184,146,74,.22); }
+.pod-s { border-color: rgba(180,180,190,.2); }
+.pod-b { border-color: rgba(180,130,80,.18); }
+.pod-med { font-size: 22px; margin-bottom: 7px; }
+.pod-rnk { font-family: 'Courier Prime', monospace; font-size: 7px; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 4px; }
+.pod-g .pod-rnk { color: var(--gold); } .pod-s .pod-rnk { color: #94a3b8; } .pod-b .pod-rnk { color: #b87a4a; }
+.pod-nm { font-size: 11px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+.pod-sc { font-size: 8px; color: var(--ink3); }
+
+/* My results */
+.res-section { padding: 0 20px; }
+.res-eyebrow { font-family: 'Courier Prime', monospace; font-size: 8px; letter-spacing: .16em; text-transform: uppercase; color: var(--terra); margin-bottom: 10px; }
+
+.res-card {
+  background: var(--white); border: 1px solid var(--bdr);
+  border-radius: 16px; padding: 18px 16px;
+  box-shadow: var(--shm); position: relative; overflow: hidden; margin-bottom: 10px;
+}
+.res-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--terra), var(--gold), var(--sage));
+}
+.done-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--sagel); border: 1px solid var(--sageb);
+  border-radius: 20px; padding: 3px 10px;
+  font-family: 'Courier Prime', monospace; font-size: 7px; color: var(--sage);
+  letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px;
+}
+.res-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+.ach-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--ink); line-height: 1.15; letter-spacing: -.01em; }
+.ach-name em { font-style: italic; color: var(--terra); }
+.ach-sub { font-size: 9px; color: var(--ink3); margin-top: 5px; }
+.ach-hl { color: var(--sage); }
+.rank-box { background: var(--terral); border: 1px solid rgba(196,113,74,.18); border-radius: 11px; padding: 10px 13px; text-align: center; flex-shrink: 0; }
+.rk-n { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; color: var(--terra); line-height: 1; }
+.rk-of { font-family: 'Courier Prime', monospace; font-size: 7px; color: var(--ink3); margin-top: 2px; }
+
+.bar-lbl { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.bar-lbl span { font-family: 'Courier Prime', monospace; font-size: 8px; color: var(--ink3); }
+.bar-lbl strong { color: var(--terra); }
+.bar-track { height: 2px; background: var(--linen); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--terra), var(--sage)); border-radius: 99px; }
+
+.sg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+.sg-c { background: var(--sand); border: 1px solid var(--bdr2); border-radius: 10px; padding: 10px 11px; }
+.sg-v { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+.sg-v.up { color: var(--sage); } .sg-v.dn { color: var(--terra); }
+.sg-l { font-family: 'Courier Prime', monospace; font-size: 7px; color: var(--ink3); text-transform: uppercase; letter-spacing: .07em; }
+
+.cert-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--sagel); border: 1px solid var(--sageb);
+  border-radius: 12px; padding: 13px;
+}
+.cert-t { font-size: 12px; font-weight: 500; color: var(--sage); }
+.cert-s { font-size: 9px; color: var(--ink3); margin-top: 2px; }
+.cert-btn {
+  flex-shrink: 0; background: var(--sage); color: #fff;
+  border: none; border-radius: 22px; padding: 9px 16px;
+  font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600;
+  cursor: pointer; box-shadow: 0 3px 10px rgba(122,158,126,.3);
+  transition: transform .18s;
+}
+.cert-btn:active { transform: scale(.94); }
+</style>
+</head>
+<body>
+<div class='shell'>
+
+  <!-- TOP BAR -->
+  <header class='topbar'>
+    <div class='logo'><div class='logo-pip'></div>Reset · Rest</div>
+    <div class='topbar-r'>
+      <span class='hx-tag'>Hexaware</span>
+      <div class='bell'>🔔<div class='bell-dot'></div></div>
+    </div>
+  </header>
+
+  <!-- SCREENS -->
+  <div class='screens'>
+
+    <!-- ── SCREEN 1: INFO ── -->
+    <div class='screen-panel active' id='sc1'>
+
+      <div class='s1-hero'>
+        <div class='s1-chip'><span class='chip-dot'></span>6-Week Wellness Challenge</div>
+        <h1 class='s1-h'>Reset<em>to Rest</em></h1>
+        <p class='s1-sub-lbl'>Hexaware · Sleep Recovery</p>
+        <p class='s1-desc'>Break the stress-sleep loop through Offload + Downshift techniques over 42 transformative days.</p>
+        <button class='s1-cta'>Join the Challenge &nbsp;→</button>
+      </div>
+
+      <div class='stat-strip'>
+        <div class='stat-c'><span class='stat-v'>42</span><span class='stat-l'>Days</span></div>
+        <div class='stat-c'><span class='stat-v'>12m</span><span class='stat-l'>Daily</span></div>
+        <div class='stat-c'><span class='stat-v'>2</span><span class='stat-l'>Habits</span></div>
+        <div class='stat-c'><span class='stat-v'>↑18%</span><span class='stat-l'>Sleep</span></div>
+      </div>
+
+      <div style='height:20px'></div>
+
+      <div class='journey'>
+        <div class='j-head'>
+          <p class='j-eyebrow'>Your Path</p>
+          <h2 class='j-title'>The <em>Journey</em></h2>
+        </div>
+        <div class='j-step'>
+          <div class='j-left'><div class='j-num'>01</div><div class='j-line'></div></div>
+          <div class='j-card'>
+            <div class='j-row'><span class='j-name'>HRA + AI Face Scan</span><span class='j-icon'>🩺</span></div>
+            <p class='j-desc'>Establish your baseline before day one.</p>
+          </div>
+        </div>
+        <div class='j-step'>
+          <div class='j-left'><div class='j-num'>02</div><div class='j-line'></div></div>
+          <div class='j-card'>
+            <div class='j-row'><span class='j-name'>Log Sleep &amp; Mood</span><span class='j-icon'>🌙</span></div>
+            <p class='j-desc'>Bedtime To-Do List offloads rumination.</p>
+          </div>
+        </div>
+        <div class='j-step'>
+          <div class='j-left'><div class='j-num'>03</div><div class='j-line'></div></div>
+          <div class='j-card'>
+            <div class='j-row'><span class='j-name'>Stretch &amp; Webinars</span><span class='j-icon'>🧘</span></div>
+            <p class='j-desc'>Guided yoga + live psychiatrist sessions.</p>
+          </div>
+        </div>
+        <div class='j-step'>
+          <div class='j-left'><div class='j-num'>04</div><div class='j-line'></div></div>
+          <div class='j-card'>
+            <div class='j-row'><span class='j-name'>Track Recovery</span><span class='j-icon'>📈</span></div>
+            <p class='j-desc'>Monitor HRV, stress and cohort gains.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── SCREEN 2: HUB ── -->
+    <div class='screen-panel' id='sc2'>
+
+      <div class='hub-hero'>
+        <div class='hh-top'>
+          <div class='hh-left'>
+            <p class='hh-title'>Reset-to-Rest</p>
+            <p class='hh-sub'>Jan 06 – Feb 16 · Week 3 of 6</p>
+          </div>
+          <div class='streak-badge'>
+            <span class='sb-n'>🔥 14</span>
+            <span class='sb-l'>Day Streak</span>
+          </div>
+        </div>
+        <div class='prog-row'><span>Progress</span><strong>52% Complete</strong></div>
+        <div class='prog-bar'><div class='prog-fill' id='pf'></div></div>
+        <p class='hh-focus'>🎯 Focus: <strong>Stress Recovery</strong></p>
+      </div>
+
+      <div class='hub-cards'>
+        <div class='next-card'>
+          <div>
+            <p class='nc-lbl'><span class='nc-dot'></span>Up Next · Tonight</p>
+            <p class='nc-title'>🧘 Yoga for Sleep</p>
+            <p class='nc-sub'>9 PM Wind-Down · 12 min</p>
+          </div>
+          <button class='nc-btn'>Start →</button>
+        </div>
+
+        <div class='feat-grid'>
+          <div class='feat-card'>
+            <div class='fc-top'><span class='fc-ico'>🧠</span><span class='fc-badge badge-t'>Core</span></div>
+            <p class='fc-name'>Mental Wellness</p>
+            <p class='fc-sub'>Sleep · Mood · Journal</p>
+          </div>
+          <div class='feat-card'>
+            <div class='fc-top'><span class='fc-ico'>🔬</span><span class='fc-badge badge-s'>Scan</span></div>
+            <p class='fc-name'>AI Health Scan</p>
+            <p class='fc-sub'>HRV · Stress · Pulse</p>
+          </div>
+          <div class='feat-card'>
+            <div class='fc-top'><span class='fc-ico'>🎙️</span><span class='fc-badge badge-g'>Live</span></div>
+            <p class='fc-name'>Webinar</p>
+            <p class='fc-sub'>Dr. Priya Sharma</p>
+          </div>
+          <div class='feat-card'>
+            <div class='fc-top'><span class='fc-ico'>🎬</span><span class='fc-badge badge-s'>Videos</span></div>
+            <p class='fc-name'>Recovery Library</p>
+            <p class='fc-sub'>Yoga · Stretch</p>
+          </div>
+        </div>
+
+        <div class='mood-card'>
+          <div class='mood-top'>
+            <span class='mood-lbl'>Today's Mood</span>
+            <span class='mood-sub'>Tap to log</span>
+          </div>
+          <div class='mood-row'>
+            <button class='mb' onclick='mood(this)'>😴</button>
+            <button class='mb' onclick='mood(this)'>😟</button>
+            <button class='mb' onclick='mood(this)'>😐</button>
+            <button class='mb' onclick='mood(this)'>😊</button>
+            <button class='mb' onclick='mood(this)'>🤩</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── SCREEN 3: RESULTS ── -->
+    <div class='screen-panel' id='sc3'>
+
+      <div class='win-hero'>
+        <div class='wh-row'><span class='trophy'>🏆</span><h2 class='wh-h'>Challenge <em>Champions</em></h2></div>
+        <div class='cohort'>📈 Cohort improved Deep Sleep by <strong>&nbsp;18%</strong></div>
+        <div class='podium-row'>
+          <div class='pod pod-g'><div class='pod-med'>🥇</div><p class='pod-rnk'>1st Place</p><p class='pod-nm'>Ananya K.</p><p class='pod-sc'>42/42 · +24% HRV</p></div>
+          <div class='pod pod-s'><div class='pod-med'>🥈</div><p class='pod-rnk'>2nd Place</p><p class='pod-nm'>Rahul M.</p><p class='pod-sc'>40/42 · +21%</p></div>
+          <div class='pod pod-b'><div class='pod-med'>🥉</div><p class='pod-rnk'>3rd Place</p><p class='pod-nm'>Divya S.</p><p class='pod-sc'>39/42 · +19%</p></div>
+        </div>
+      </div>
+
+      <div style='height:16px'></div>
+
+      <div class='res-section'>
+        <p class='res-eyebrow'>Your Results</p>
+
+        <div class='res-card'>
+          <div class='done-badge'>✅ Completed · Day 42</div>
+          <div class='res-top'>
+            <div>
+              <p class='ach-name'>Master of<br><em>Consistency</em></p>
+              <p class='ach-sub'>Stress Recovery · <span class='ach-hl'>Target Reached</span></p>
+            </div>
+            <div class='rank-box'>
+              <p style='font-family:Courier Prime,monospace;font-size:7px;color:var(--ink3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:2px'>Rank</p>
+              <p class='rk-n'>#14</p>
+              <p class='rk-of'>of 450</p>
+            </div>
+          </div>
+          <div class='bar-lbl'><span>Completion</span><strong>100%</strong></div>
+          <div class='bar-track'><div class='bar-fill' style='width:100%'></div></div>
+          <div class='sg'>
+            <div class='sg-c'><p class='sg-v'>🔥 38</p><p class='sg-l'>Final Streak</p></div>
+            <div class='sg-c'><p class='sg-v up'>↑ 22%</p><p class='sg-l'>Sleep Quality</p></div>
+            <div class='sg-c'><p class='sg-v dn'>↓ 31%</p><p class='sg-l'>Stress Score</p></div>
+            <div class='sg-c'><p class='sg-v'>840</p><p class='sg-l'>Points Earned</p></div>
+          </div>
+        </div>
+
+        <div class='cert-row'>
+          <div><p class='cert-t'>🎓 Certificate Unlocked</p><p class='cert-s'>85% daily compliance met</p></div>
+          <button class='cert-btn'>⬇ Download</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div><!-- /screens -->
+
+  <!-- BOTTOM NAV -->
+  <nav class='bottomnav'>
+    <button class='nav-item active' id='nb1' onclick='nav(1)'>
+      <span class='nav-ico'>🌿</span>
+      <span class='nav-lbl'>Info</span>
+      <span class='nav-pip'></span>
+    </button>
+    <button class='nav-item' id='nb2' onclick='nav(2)'>
+      <span class='nav-ico'>⚡</span>
+      <span class='nav-lbl'>Hub</span>
+      <span class='nav-pip'></span>
+    </button>
+    <button class='nav-item' id='nb3' onclick='nav(3)'>
+      <span class='nav-ico'>🏆</span>
+      <span class='nav-lbl'>Results</span>
+      <span class='nav-pip'></span>
+    </button>
+  </nav>
+
+</div><!-- /shell -->
+
+<script>
+function nav(n) {
+  [1,2,3].forEach(i => {
+    document.getElementById('sc'+i).classList.toggle('active', i===n);
+    document.getElementById('nb'+i).classList.toggle('active', i===n);
+  });
+  if (n===2) {
+    setTimeout(() => {
+      const p = document.getElementById('pf');
+      if (p) p.style.width = '52%';
+    }, 200);
+  }
+}
+function mood(b) {
+  document.querySelectorAll('.mb').forEach(x => x.classList.remove('sel'));
+  b.classList.add('sel');
+}
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const p = document.getElementById('pf');
+    if (p) p.style.width = '52%';
+  }, 400);
+});
+</script>
+</body>
+</html>
+      "></iframe>
+    </div>
+    <div class="home-bar"></div>
+  </div>
+</div>
+
+</body>
+</html>

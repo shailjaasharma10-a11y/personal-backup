@@ -1,0 +1,108 @@
+/* Loading, empty and error. Three shared components, not per-screen variants. */
+
+/* ---- Loading: skeletons shaped like the final layout, so nothing jumps when data lands.
+   No full-page spinners. ---- */
+
+.sk {
+  background: linear-gradient(90deg, var(--sc) 25%, var(--sc-high) 37%, var(--sc) 63%);
+  background-size: 400% 100%;
+  border-radius: 6px;
+  animation: sk-slide 1.4s ease infinite;
+}
+
+@keyframes sk-slide {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk { animation: none; background: var(--sc-high); }
+}
+
+.sk-line { height: 14px; margin-bottom: 10px; }
+.sk-line:last-child { margin-bottom: 0; }
+.sk-title { height: 22px; width: 42%; margin-bottom: 16px; }
+.sk-figure { height: 28px; width: 96px; }
+.sk-block { height: 100%; width: 100%; }
+
+.sk-table { width: 100%; border-collapse: collapse; }
+.sk-table td { padding: 14px 12px; border-bottom: 1px solid var(--outline-var); }
+
+/* ---- Empty: an invitation to act. What would appear here, and the action that creates
+   the first one. Never a shrug. ---- */
+
+.empty {
+  padding: 48px 32px;
+  text-align: center;
+  max-width: 460px;
+  margin: 0 auto;
+}
+.empty h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.empty p {
+  margin: 0 0 20px;
+  color: var(--on-surface-var);
+  line-height: 20px;
+}
+.empty .empty-note {
+  margin-top: 16px;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--on-surface-var);
+}
+
+/* ---- Error: what went wrong and what to do next. Errors do not apologise and are never
+   vague. Semantic colour carries the severity — it is not decoration. ---- */
+
+.msg {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  align-items: flex-start;
+}
+.msg .ic {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+.msg .t { font-weight: 500; margin-bottom: 2px; }
+.msg .s { line-height: 20px; }
+.msg .detail { margin-top: 8px; line-height: 20px; }
+.msg .actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+.m-bad { background: var(--error-container); color: var(--on-error-container); }
+.m-bad .ic { background: var(--error); color: #fff; }
+
+.m-warn { background: var(--warn-container); color: var(--warn); }
+.m-warn .ic { background: var(--warn); color: #fff; }
+
+.m-info { background: var(--primary-container); color: var(--on-primary-container); }
+.m-info .ic { background: var(--primary); color: #fff; }
+
+.ref {
+  font-family: 'Roboto Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  background: rgba(0, 0, 0, 0.06);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* A blocked screen: wired, correct, and honest that it cannot be exercised yet. */
+.blocked {
+  border: 1px dashed var(--outline);
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: var(--on-surface-var);
+  line-height: 20px;
+  background: var(--sc-low);
+}

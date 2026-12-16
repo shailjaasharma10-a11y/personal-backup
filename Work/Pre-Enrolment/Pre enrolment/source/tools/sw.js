@@ -1,0 +1,10 @@
+const [port,url]=process.argv.slice(2);
+fetch(`http://127.0.0.1:${port}/json`).then(r=>r.json()).then(l=>{const t=l.find(x=>x.type==='page');const ws=new WebSocket(t.webSocketDebuggerUrl);let id=0;
+const send=(m,p)=>new Promise(res=>{const i=++id;const h=e=>{const d=JSON.parse(e.data);if(d.id===i){ws.removeEventListener('message',h);res(d.result)}};ws.addEventListener('message',h);ws.send(JSON.stringify({id:i,method:m,params:p}))});
+ws.addEventListener('message',e=>{const d=JSON.parse(e.data);if(d.method==='Runtime.exceptionThrown')console.log('EXC',d.params.exceptionDetails.exception?.description?.slice(0,200))});
+const ev=async e=>(await send('Runtime.evaluate',{expression:e,returnByValue:true,awaitPromise:true})).result.value;
+const sl=ms=>new Promise(r=>setTimeout(r,ms));
+ws.onopen=async()=>{await send('Runtime.enable');await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});await send('Page.navigate',{url});await sl(4000);
+ console.log('click Numbers:',await ev(`(async()=>{document.querySelector('#links a[href="#numbers"]').click();await new Promise(r=>setTimeout(r,200));const a=document.querySelector('.x-curtain').className;await new Promise(r=>setTimeout(r,450));const b=document.querySelector('#numbers').className;await new Promise(r=>setTimeout(r,900));return 'curtain@200:'+a+' | section@650:'+b+' | top:'+Math.round(document.querySelector('#numbers').getBoundingClientRect().top)+' curtain@1550:'+document.querySelector('.x-curtain').className})()`));
+ console.log('tabs auto-run:',await ev(`(async()=>{const b=document.getElementById('decs');b.scrollIntoView({block:'center'});await new Promise(r=>setTimeout(r,1500));const t=b.querySelector('[role=tab][aria-selected=true]');return b.className+' | tab:'+t.className+' | fill:'+getComputedStyle(t,'::after').transform})()`));
+ process.exit()}});

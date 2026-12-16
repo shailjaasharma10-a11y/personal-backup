@@ -1,0 +1,51 @@
+[
+  {
+    "id": "DEP-ENG",
+    "name": "Engineering",
+    "code": "ENG",
+    "parent_id": null,
+    "employee_count": 38
+  },
+  {
+    "id": "DEP-PLT",
+    "name": "Platform",
+    "code": "PLT",
+    "parent_id": "DEP-ENG",
+    "employee_count": 14
+  },
+  {
+    "id": "DEP-DAT",
+    "name": "Data",
+    "code": "DAT",
+    "parent_id": "DEP-ENG",
+    "employee_count": 9
+  },
+  {
+    "id": "DEP-SLS",
+    "name": "Sales",
+    "code": "SLS",
+    "parent_id": null,
+    "employee_count": 22
+  },
+  {
+    "id": "DEP-OPS",
+    "name": "Operations",
+    "code": "OPS",
+    "parent_id": null,
+    "employee_count": 17
+  },
+  {
+    "id": "DEP-HR",
+    "name": "People Ops",
+    "code": "HR",
+    "parent_id": null,
+    "employee_count": 6
+  },
+  {
+    "id": "DEP-DS",
+    "name": "Data Science",
+    "code": "DS",
+    "parent_id": "DEP-ENG",
+    "employee_count": 0
+  }
+]

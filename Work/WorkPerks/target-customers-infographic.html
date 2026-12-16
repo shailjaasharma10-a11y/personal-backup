@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who Should We Sell To First — and Why Would They Buy?</title>
+<style>
+  :root{
+    --paper:#F6F4EF; --ink:#1C2B33; --navy:#16324F; --navy-soft:#284A6E;
+    --amber:#C8862B; --amber-soft:#F0DCB8; --line:#D9D2C2;
+    --good:#3E7A52; --good-bg:#E4EFE6; --warn:#A34B3F; --warn-bg:#F3E2DE;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper); color:var(--ink); font-family:"Helvetica Neue",Arial,sans-serif; padding:0 0 4rem;}
+  .wrap{max-width:840px;margin:0 auto;padding:0 1.5rem;}
+  header.hero{background:var(--navy); color:var(--paper); padding:3rem 1.5rem 2.2rem;}
+  .eyebrow{text-transform:uppercase; letter-spacing:.14em; font-size:.7rem; color:var(--amber-soft); margin:0 0 .6rem;}
+  h1{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-weight:600; font-size:1.9rem; line-height:1.18; margin:0; max-width:24ch;}
+  .hero-sub{font-size:1rem; color:#CBD8E2; margin:.8rem 0 0; max-width:50ch;}
+  main{max-width:840px;margin:0 auto;padding:0 1.5rem;}
+
+  h2{font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--navy-soft); margin:2.6rem 0 1rem; border-bottom:1px solid var(--line); padding-bottom:.5rem;}
+
+  .funnel{display:flex; align-items:center; gap:.5rem; margin:1.5rem 0 1.5rem; flex-wrap:wrap;}
+  .fstep{background:#fff; border:1px solid var(--line); border-radius:10px; padding:.9rem 1rem; text-align:center; flex:1; min-width:120px;}
+  .fstep .num{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.6rem; font-weight:600; color:var(--navy);}
+  .fstep.kept .num{color:var(--good);}
+  .fstep .label{font-size:.72rem; color:#7d786a; margin-top:.2rem;}
+  .arrow{color:#b6b0a0; font-size:1.2rem;}
+
+  .filter-list{list-style:none; padding:0; margin:0 0 1.5rem; display:flex; flex-direction:column; gap:.5rem;}
+  .filter-list li{background:#fff; border:1px solid var(--line); border-radius:8px; padding:.65rem .9rem; font-size:.85rem; display:flex; gap:.6rem; align-items:center;}
+  .filter-list .n{flex-shrink:0; width:1.4rem; height:1.4rem; border-radius:50%; background:var(--navy); color:var(--amber-soft); font-size:.72rem; font-weight:700; display:flex; align-items:center; justify-content:center;}
+
+  .legend{display:flex; gap:1.2rem; font-size:.76rem; color:#5b5748; margin-bottom:.7rem; flex-wrap:wrap;}
+  .legend span{display:inline-flex; align-items:center; gap:.4rem;}
+  .swatch{width:10px; height:10px; border-radius:2px; display:inline-block;}
+  canvas{max-width:100%;}
+
+  .eliminated{display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 2rem;}
+  .elim-pill{background:var(--warn-bg); color:#8a4437; font-size:.76rem; padding:.3rem .7rem; border-radius:20px; display:inline-flex; align-items:center; gap:.35rem;}
+  .elim-pill .x{font-weight:700;}
+
+  .why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:.8rem; margin-bottom:.5rem;}
+  .why-card{background:#fff; border:1px solid var(--line); border-radius:10px; padding:1rem .9rem;}
+  .why-card .icon{font-size:1.3rem; display:block; margin-bottom:.5rem;}
+  .why-card .title{font-weight:700; font-size:.88rem; color:var(--navy); margin:0 0 .3rem;}
+  .why-card .body{font-size:.8rem; color:#5b5748; margin:0;}
+
+  .company-cards{display:flex; flex-direction:column; gap:.7rem;}
+  .ccard{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:.9rem 1.1rem;}
+  .ccard.new{border:2px solid var(--amber);}
+  .ccard .top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:.35rem; flex-wrap:wrap; gap:.4rem;}
+  .ccard .name{font-weight:700; color:var(--navy); font-size:.98rem;}
+  .ccard .name .badge{font-size:.62rem; background:var(--amber); color:#fff; border-radius:10px; padding:.1rem .5rem; margin-left:.4rem; vertical-align:middle;}
+  .ccard .meta{font-size:.72rem; color:#8a8577; text-transform:uppercase; letter-spacing:.04em;}
+  .ccard .why{font-size:.86rem; color:#3a362c; margin:0;}
+
+  .callout{border-radius:8px; padding:1rem 1.1rem; margin:1.2rem 0; display:flex; gap:.7rem; align-items:flex-start;}
+  .callout.good{background:var(--good-bg);}
+  .callout.warn{background:var(--warn-bg);}
+  .callout.pitch{background:var(--navy); border:2px solid var(--amber);}
+  .callout .mark{font-size:1.1rem; line-height:1;}
+  .callout.good .mark{color:var(--good);}
+  .callout.warn .mark{color:var(--warn);}
+  .callout.pitch .mark{color:var(--amber-soft);}
+  .callout p{margin:0; font-size:.86rem;}
+  .callout.good p{color:#204a30;}
+  .callout.warn p{color:#5b3128;}
+  .pitch-line{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-style:italic; font-size:1.05rem; color:var(--paper); margin:0 0 .5rem; line-height:1.4;}
+  .pitch-sub{font-size:.82rem; color:#CBD8E2; margin:0; line-height:1.5;}
+
+  footer{text-align:center; font-size:.75rem; color:#9b9584; margin-top:3rem; padding-top:1.3rem; border-top:1px solid var(--line);}
+
+  @media (max-width:640px){
+    .funnel{flex-direction:column;}
+    .arrow{transform:rotate(90deg);}
+    .why-grid{grid-template-columns:1fr;}
+    h1{font-size:1.5rem;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Employee Life Platform &middot; Target Customers</p>
+    <h1>Who should we sell to first &mdash; and why would they buy?</h1>
+    <p class="hero-sub">Eight named companies, how they were picked, and the actual reasons each one would say yes.</p>
+  </div>
+</header>
+
+<main>
+
+  <h2>How this list was built</h2>
+  <div class="funnel">
+    <div class="fstep"><div class="num">~15</div><div class="label">mid-tier IT/BFSI companies checked by name</div></div>
+    <span class="arrow">&#8594;</span>
+    <div class="fstep"><div class="num">7</div><div class="label">eliminated &mdash; wrong size</div></div>
+    <span class="arrow">&#8594;</span>
+    <div class="fstep kept"><div class="num">8</div><div class="label">kept &mdash; right size, right city</div></div>
+  </div>
+
+  <div class="legend" style="margin-bottom:.4rem;">Every name had to clear all four filters:</div>
+  <ul class="filter-list">
+    <li><span class="n">1</span>1,000&ndash;10,000 employees, publicly reported</li>
+    <li><span class="n">2</span>Headquartered in Bengaluru, Mumbai, Delhi-NCR or Hyderabad</li>
+    <li><span class="n">3</span>IT services or BFSI sector</li>
+    <li><span class="n">4</span>Multiple independent sources agreeing on the headcount</li>
+  </ul>
+
+  <div class="legend">Checked and eliminated &mdash; wrong size, not on the list:</div>
+  <div class="eliminated">
+    <span class="elim-pill"><span class="x">&times;</span>Persistent Systems &mdash; ~24,000</span>
+    <span class="elim-pill"><span class="x">&times;</span>Coforge &mdash; ~32,500</span>
+    <span class="elim-pill"><span class="x">&times;</span>Zensar &mdash; ~15,000</span>
+    <span class="elim-pill"><span class="x">&times;</span>Birlasoft &mdash; ~12,600</span>
+    <span class="elim-pill"><span class="x">&times;</span>eClerx &mdash; ~10,000&ndash;20,000</span>
+    <span class="elim-pill"><span class="x">&times;</span>Route Mobile &mdash; ~700</span>
+    <span class="elim-pill"><span class="x">&times;</span>Subex &mdash; too small to confirm</span>
+  </div>
+
+  <h2>The eight, by size and city</h2>
+  <div class="legend">
+    <span><span class="swatch" style="background:#2a78d6;"></span>Bengaluru</span>
+    <span><span class="swatch" style="background:#eb6834;"></span>Mumbai</span>
+    <span><span class="swatch" style="background:#1baf7a;"></span>Delhi-NCR</span>
+  </div>
+  <div style="position:relative; width:100%; height:320px; margin-bottom:2rem;">
+    <canvas id="companyChart" role="img" aria-label="Bar chart of eight target companies by employee count and city. InterGlobe Technologies about 10200 in Delhi NCR sits at the top edge of the target band. CRISIL about 6950 in Mumbai. Sonata Software about 6900 in Bengaluru. Happiest Minds about 5900 in Bengaluru. Mastek about 5300 in Mumbai. Newgen Software about 4700 in Delhi NCR. Angel One about 3800 in Mumbai. Nucleus Software about 2250 in Delhi NCR.">InterGlobe Technologies 10,200; CRISIL 6,950; Sonata Software 6,900; Happiest Minds 5,900; Mastek 5,300; Newgen Software 4,700; Angel One 3,800; Nucleus Software 2,250.</canvas>
+  </div>
+
+  <h2>Why anyone on this list would buy from us at all</h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="icon">&#128176;</span>
+      <p class="title">No new budget needed</p>
+      <p class="body">The first purchase is funded from money they're already spending on events and gifting &mdash; no CFO approval required.</p>
+    </div>
+    <div class="why-card">
+      <span class="icon">&#128737;</span>
+      <p class="title">Bajaj is the safe choice</p>
+      <p class="body">"We picked a NIFTY 50 group" defends itself in a boardroom. "We picked a small startup" doesn't &mdash; especially with employee money involved.</p>
+    </div>
+    <div class="why-card">
+      <span class="icon">&#128200;</span>
+      <p class="title">Their current spend is failing</p>
+      <p class="body">70%+ of Indian companies raised wellbeing budgets recently. Only 14% got real engagement back. This is a switch, not a first purchase.</p>
+    </div>
+  </div>
+
+  <div class="callout good">
+    <span class="mark">&#10003;</span>
+    <p><b>The strongest hook, if it applies:</b> a regulation now forces India's larger listed companies to prove &mdash; with invoices &mdash; how much they spend on employee wellbeing. Most can't. Our model is built on exactly that kind of provable, invoice-backed spend &mdash; a real edge, though not yet confirmed to apply to any of these eight specific companies.</p>
+  </div>
+
+  <div class="callout pitch">
+    <span class="mark">&#128161;</span>
+    <div>
+      <p class="pitch-line">"Invest a little in your people's wellbeing today &mdash; or pay far more later, in the people and productivity you quietly lose."</p>
+      <p class="pitch-sub">Right now, 70%+ of Indian companies are already increasing their wellbeing budgets &mdash; but only 14% see it actually land. That money isn't saved by skipping the problem, it's spent anyway, just without a return. A small, provable investment now is cheaper than the repeated, unmeasured spend companies default to when nothing changes.</p>
+    </div>
+  </div>
+
+  <h2>Company by company: the specific reason to call each one</h2>
+  <div class="company-cards">
+    <div class="ccard">
+      <div class="top"><span class="name">Sonata Software</span><span class="meta">Bengaluru &middot; ~6,900</span></div>
+      <p class="why">Their own customers are BFSI companies already running wellbeing programmes &mdash; this category needs no explaining to them.</p>
+    </div>
+    <div class="ccard">
+      <div class="top"><span class="name">Happiest Minds</span><span class="meta">Bengaluru &middot; ~5,900</span></div>
+      <p class="why">A younger, smaller employer brand fighting for the same engineers as giant GCCs in the same city &mdash; care is a real recruiting edge here.</p>
+    </div>
+    <div class="ccard">
+      <div class="top"><span class="name">Mastek</span><span class="meta">Mumbai &middot; ~5,300</span></div>
+      <p class="why">Single-city HQ makes for a clean first pilot &mdash; no multi-city delivery problem to solve on day one.</p>
+    </div>
+    <div class="ccard">
+      <div class="top"><span class="name">Newgen Software</span><span class="meta">Delhi-NCR &middot; ~4,700</span></div>
+      <p class="why">Sells software directly to banks and insurers &mdash; a company that already speaks "compliance" is primed for a proof-backed, invoiced pitch.</p>
+    </div>
+    <div class="ccard">
+      <div class="top"><span class="name">Nucleus Software</span><span class="meta">Noida, Delhi-NCR &middot; ~2,250</span></div>
+      <p class="why">Small enough that one HR leader can likely decide alone &mdash; the fastest possible yes on this list.</p>
+    </div>
+    <div class="ccard new">
+      <div class="top"><span class="name">CRISIL<span class="badge">New</span></span><span class="meta">Mumbai &middot; ~6,950</span></div>
+      <p class="why">Ratings and risk analytics, majority-owned by S&amp;P Global &mdash; genuinely BFSI, not just adjacent to it.</p>
+    </div>
+    <div class="ccard new">
+      <div class="top"><span class="name">Angel One<span class="badge">New</span></span><span class="meta">Mumbai &middot; ~3,800</span></div>
+      <p class="why">A consumer-facing brokerage brand, not a B2B services company &mdash; has its own extra reason to care about employer image.</p>
+    </div>
+    <div class="ccard new">
+      <div class="top"><span class="name">InterGlobe Technologies<span class="badge">New</span></span><span class="meta">Gurugram, Delhi-NCR &middot; ~9,600&ndash;10,700</span></div>
+      <p class="why">Travel-tech BPO. Sits right at the top edge of the target band &mdash; worth re-confirming the current headcount before treating it as safely in-band.</p>
+    </div>
+  </div>
+
+  <footer>Employee Life Platform &middot; Target Customer Research &middot; Visual summary, v4</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+new Chart(document.getElementById('companyChart'), {
+  type: 'bar',
+  data: {
+    labels: ['InterGlobe Technologies', 'CRISIL', 'Sonata Software', 'Happiest Minds', 'Mastek', 'Newgen Software', 'Angel One', 'Nucleus Software'],
+    datasets: [{
+      data: [10200, 6950, 6900, 5900, 5300, 4700, 3800, 2250],
+      backgroundColor: ['#1baf7a', '#eb6834', '#2a78d6', '#2a78d6', '#eb6834', '#1baf7a', '#eb6834', '#1baf7a'],
+      borderRadius: 4,
+      barThickness: 20
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => c.parsed.x.toLocaleString() + ' employees (approx.)' } } },
+    scales: {
+      x: { ticks: { callback: (v) => (v/1000) + 'k', color: '#898781' }, grid: { color: '#e1e0d9' } },
+      y: { ticks: { color: '#16324F', font: { size: 11.5, weight: '500' } }, grid: { display: false } }
+    }
+  }
+});
+</script>
+
+</body>
+</html>

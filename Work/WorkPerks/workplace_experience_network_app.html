@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workplace Experience Network · Product Walkthrough</title>
+<style>
+:root{
+  --bg:#f6faf7; --ink:#15302a; --muted:#5f7269; --line:#e1ebe3;
+  --green:#2f7a53; --green-d:#1f5c3d; --mint:#eef8f0; --card:#fff;
+  --shadow:0 14px 50px rgba(20,49,42,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+nav{position:sticky;top:0;z-index:60;background:rgba(246,250,247,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;align-items:center;padding:12px 6%;font-size:13px;font-weight:600;max-width:1320px;margin:0 auto}
+nav .brand{color:var(--green);font-weight:800;margin-right:auto;white-space:nowrap}
+nav a{color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:999px;transition:.2s}
+nav a:hover{background:var(--mint);color:var(--green)}
+
+.section{padding:74px 6%;max-width:1320px;margin:0 auto}
+.eyebrow{display:inline-block;padding:8px 16px;background:var(--mint);border-radius:999px;color:var(--green);font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(38px,6.4vw,72px);line-height:.98;letter-spacing:-.02em;max-width:14ch}
+h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.015em;margin-bottom:12px}
+.lead{font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:64ch;margin-top:18px}
+
+/* hero */
+.hero{min-height:78vh;display:flex;flex-direction:column;justify-content:center;padding:70px 6%;
+  background:radial-gradient(1100px 480px at 88% -8%,#e7f6ec 0,rgba(231,246,236,0) 60%),#fff}
+.hero .tag{font-size:20px;color:var(--green-d);font-weight:700;margin-top:24px}
+.hero .frame{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.hero .frame span{padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:600;font-size:14px}
+
+/* ===== EXPLORER ===== */
+.explorer{display:grid;grid-template-columns:1fr 360px;gap:44px;align-items:start;margin-top:30px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tab{padding:11px 18px;border:1px solid var(--line);background:#fff;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;color:var(--muted);transition:.18s;display:flex;align-items:center;gap:8px}
+.tab .ln{font-size:11px;font-weight:800;background:var(--mint);color:var(--green);padding:2px 7px;border-radius:6px}
+.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+.tab.active .ln{background:rgba(255,255,255,.2);color:#fff}
+
+.layer-intro{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:22px;box-shadow:var(--shadow)}
+.layer-intro h3{font-size:22px;margin-bottom:4px}
+.layer-intro p{color:var(--muted);font-size:15px}
+.layer-intro .fut{display:inline-block;font-size:11px;font-weight:800;color:#9a6b00;background:#fdf0cf;border:1px solid #f3dca0;padding:3px 9px;border-radius:999px;margin-left:8px;vertical-align:middle}
+
+.group{margin-bottom:22px}
+.group .glabel{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:12px}
+.group .gdot{width:11px;height:11px;border-radius:50%}
+.pills{display:flex;flex-wrap:wrap;gap:9px}
+.pill{padding:11px 16px;border:1px solid var(--line);background:#fff;border-radius:12px;font-weight:600;font-size:14px;cursor:pointer;transition:.16s;display:flex;flex-direction:column;gap:2px;text-align:left}
+.pill .pw{font-size:11.5px;font-weight:500;color:var(--muted)}
+.pill:hover{border-color:var(--ac);transform:translateY(-1px);box-shadow:0 6px 18px rgba(20,49,42,.07)}
+.pill.active{background:var(--ac);border-color:var(--ac);color:#fff}
+.pill.active .pw{color:rgba(255,255,255,.85)}
+
+/* phone column */
+.phonewrap{position:sticky;top:84px}
+.hint{font-size:12.5px;color:var(--muted);text-align:center;margin-bottom:12px;font-weight:600}
+.phone{width:330px;margin:0 auto;background:#0e1b16;border-radius:46px;padding:12px;box-shadow:0 30px 70px rgba(20,49,42,.28);max-width:100%}
+.screen{background:#fff;border-radius:36px;overflow:hidden;height:600px;display:flex;flex-direction:column;position:relative}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:14px 22px 6px;font-size:12px;font-weight:700;color:var(--ink)}
+.statusbar .dots{letter-spacing:1px}
+.scrollarea{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.scrollarea::-webkit-scrollbar{width:0}
+.appbar{display:flex;align-items:center;gap:10px;padding:6px 18px 14px}
+.appbar .back{color:var(--muted);font-size:18px}
+.appbar .ttl{font-weight:800;font-size:16px}
+.appbar .ddot{width:9px;height:9px;border-radius:50%;background:var(--ac);margin-left:auto}
+
+.banner{margin:0 16px;border-radius:20px;padding:20px;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2))}
+.banner .bl{font-size:12px;font-weight:700;opacity:.9;text-transform:uppercase;letter-spacing:.05em}
+.banner .bv{font-size:40px;font-weight:800;line-height:1;margin:8px 0 2px}
+.banner .bs{font-size:13px;opacity:.92}
+.banner .bbtns{display:flex;gap:8px;margin-top:8px}
+
+.sec{padding:16px}
+.sectitle{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:6px 2px 10px}
+.bar{height:9px;background:#eef2ef;border-radius:999px;overflow:hidden;margin:7px 0}
+.bar > i{display:block;height:100%;border-radius:999px;background:var(--ac)}
+
+.lb{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;margin-bottom:7px;background:#f6faf7}
+.lb.me{background:var(--mint);border:1px solid var(--ac)}
+.lb .rk{font-weight:800;width:20px;color:var(--muted);font-size:14px}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;flex:0 0 auto}
+.lb .nm{font-weight:600;font-size:14px;flex:1}
+.lb .sc{font-weight:800;font-size:14px;color:var(--ac)}
+
+.btn{display:block;width:100%;text-align:center;padding:14px;border:none;border-radius:14px;background:var(--ac);color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:4px}
+.btn.ghost{background:#fff;color:var(--ac);border:1.5px solid var(--ac)}
+.btn.sm{padding:9px 14px;width:auto;font-size:13px;border-radius:10px}
+
+.chip{display:inline-block;background:#eef2ef;color:#3a5249;font-weight:700;font-size:11.5px;padding:5px 10px;border-radius:8px;margin:0 5px 5px 0}
+
+.bingo{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.bingo .c{aspect-ratio:1;border-radius:8px;background:#f6faf7;border:1px solid var(--line);font-size:8.5px;line-height:1.1;padding:4px;display:flex;align-items:center;text-align:center;color:#3a5249;font-weight:600}
+.bingo .c.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+
+.match{margin:0 16px;border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.match .mav{width:62px;height:62px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;color:#fff;font-size:22px;font-weight:800}
+.match .mn{font-weight:800;font-size:18px}
+.match .mr{color:var(--muted);font-size:13px;margin-bottom:8px}
+.match .mb{font-size:13px;color:#3a5249;margin:10px 0}
+
+.crow{display:flex;align-items:center;gap:11px;padding:11px;border-radius:12px;background:#f6faf7;margin-bottom:7px}
+.crow .ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:0 0 auto;display:grid;place-items:center;font-size:13px;color:#fff}
+.crow.done .ck{background:var(--ac);border-color:var(--ac)}
+.crow .ctxt{font-size:13.5px;font-weight:600}
+.crow.done .ctxt{color:var(--muted);text-decoration:line-through}
+
+.feedc{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.feedc .ph{height:120px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:rgba(255,255,255,.85);font-size:30px}
+.feedc .fb{padding:12px}
+.feedc .fw{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.feedc .fw .nm{font-weight:700;font-size:13px}
+.feedc .ft{font-size:13px;color:#3a5249}
+.feedc .fl{font-size:12px;color:var(--muted);margin-top:7px}
+
+.mrow{padding:12px;border:1px solid var(--line);border-radius:14px;margin-bottom:9px}
+.mrow .mt{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700}
+.mrow .mp{font-size:12px;color:var(--ac);font-weight:800}
+
+.listrow{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;margin-bottom:9px}
+.listrow .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:var(--mint);flex:0 0 auto}
+.listrow .lt{font-weight:700;font-size:14px}
+.listrow .ls{font-size:12px;color:var(--muted)}
+.listrow .lg{margin-left:auto;font-size:12px;font-weight:800;color:var(--ac)}
+
+.eventhero{height:140px;margin:0 16px;border-radius:18px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:flex;align-items:flex-end;padding:14px;color:#fff}
+.eventhero .et{font-size:20px;font-weight:800}
+.kvrow{display:flex;gap:9px;align-items:center;padding:9px 2px;font-size:13.5px;border-bottom:1px solid var(--line)}
+.kvrow .ki{width:26px;color:var(--ac)}
+.kvrow .kk{color:var(--muted);width:64px}
+.kvrow .kv{font-weight:700}
+
+.profhead{text-align:center;padding:6px 16px 14px}
+.profhead .pa{width:78px;height:78px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;color:#fff;font-size:28px;font-weight:800}
+.profhead .pn{font-size:20px;font-weight:800}
+.profhead .pr{color:var(--muted);font-size:13px}
+.statrow{display:flex;justify-content:space-around;text-align:center;padding:12px 16px;margin:0 16px;background:#f6faf7;border-radius:16px}
+.statrow .sv{font-size:20px;font-weight:800;color:var(--ac)}
+.statrow .sl{font-size:11px;color:var(--muted)}
+
+.toggle{display:flex;align-items:center;justify-content:space-between;padding:13px 2px;border-bottom:1px solid var(--line)}
+.toggle .tl{font-size:14px;font-weight:600}
+.sw{width:42px;height:24px;border-radius:999px;background:var(--ac);position:relative;flex:0 0 auto}
+.sw.off{background:#cdd9d0}
+.sw::after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.sw.off::after{right:auto;left:3px}
+
+.notif{display:flex;gap:11px;padding:12px;border-radius:14px;background:#f6faf7;margin-bottom:8px}
+.notif .ni{font-size:18px}
+.notif .nt{font-size:13px}
+.notif .ntm{font-size:11px;color:var(--muted);margin-top:3px}
+
+.bars{display:flex;align-items:flex-end;gap:8px;height:90px;padding:0 4px}
+.bars > i{flex:1;background:var(--ac);border-radius:6px 6px 0 0;opacity:.85}
+
+.futurelock{position:absolute;inset:0;background:rgba(14,27,22,.55);backdrop-filter:blur(2px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:30px;z-index:5}
+.futurelock .lk{font-size:34px;margin-bottom:10px}
+.futurelock b{font-size:18px}
+.futurelock p{font-size:13px;opacity:.85;margin-top:6px;max-width:24ch}
+
+.bottomnav{display:flex;justify-content:space-around;padding:11px 0 16px;border-top:1px solid var(--line);background:#fff}
+.bottomnav .nv{font-size:20px;opacity:.4}
+.bottomnav .nv.on{opacity:1}
+
+/* caption under phone */
+.caption{margin-top:18px}
+.caption .cname{font-size:20px;font-weight:800}
+.caption .cbadges{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.caption .cb{font-size:11px;font-weight:700;padding:5px 10px;border-radius:8px;background:var(--mint);color:var(--green-d)}
+.caption .cdesc{font-size:14px;color:#3a5249;line-height:1.55}
+.caption .how{margin-top:12px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.caption .how .ht{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:8px}
+.caption .how ol{margin-left:16px;font-size:13px;color:#3a5249}
+.caption .how li{margin-bottom:4px}
+
+/* roadmap */
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.rphase{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.rphase .pnum{font-size:12px;font-weight:800;color:#fff;background:var(--green);width:fit-content;padding:4px 11px;border-radius:999px}
+.rphase h3{margin:13px 0 4px;font-size:19px}
+.rphase .sub{color:var(--muted);font-size:13px;font-weight:600;margin-bottom:12px}
+.rphase ul{list-style:none}
+.rphase li{font-size:14px;padding:4px 0 4px 18px;position:relative;color:#33493f}
+.rphase li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--green);opacity:.55}
+
+footer{padding:46px 6%;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+
+@media(max-width:920px){
+  .explorer{grid-template-columns:1fr}
+  .phonewrap{position:sticky;top:60px;order:-1;margin-bottom:10px}
+  .phone{width:280px}
+  .screen{height:520px}
+  .caption{max-width:520px;margin:18px auto 0}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">◇ WXN</span>
+    <a href="#app">The App</a>
+    <a href="#roadmap">Roadmap</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <span class="eyebrow">Product Walkthrough · For Leadership Review</span>
+  <h1>This is what we're building.</h1>
+  <div class="lead">Not a slideware concept — an actual product. Four layers, dozens of experiences, one app. Tap through any feature below and see the screen an employee would really use.</div>
+  <div class="tag">"LinkedIn meets Strava — built for the inside of a company."</div>
+  <div class="frame">
+    <span>👇 Tap any pill to preview it</span>
+    <span>📱 See the real screen</span>
+    <span>🧘 Especially the Wellness Engine</span>
+  </div>
+</header>
+
+<!-- ===== INTERACTIVE APP EXPLORER ===== -->
+<section class="section" id="app">
+  <span class="eyebrow">The App</span>
+  <h2>Explore every layer, feature by feature.</h2>
+  <div class="lead">Switch layers with the tabs. Tap a pill on the left — the phone shows what that experience looks like, what it is, and how it works.</div>
+
+  <div class="explorer">
+    <div class="left">
+      <div class="tabs" id="tabs"></div>
+      <div id="layerIntro"></div>
+      <div id="groups"></div>
+    </div>
+
+    <div class="phonewrap">
+      <div class="hint">↑ Live preview — tap any pill</div>
+      <div class="phone">
+        <div class="screen" id="screen"></div>
+      </div>
+      <div class="caption" id="caption"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ROADMAP ===== -->
+<section class="section" id="roadmap">
+  <span class="eyebrow">The Roadmap</span>
+  <h2>How it rolls out — land &amp; expand.</h2>
+  <div class="lead" style="margin-bottom:34px">Start tiny and contained at the next offsite, prove it, then grow into an always-on platform, a wellness engine, a marketplace, and finally a network that crosses company lines.</div>
+  <div class="timeline">
+    <div class="rphase"><span class="pnum">PHASE 0</span><h3>SMT Offsite</h3><div class="sub">The contained pilot</div><ul><li>Profiles</li><li>Schedule</li><li>Leaderboards</li><li>QR Check-ins</li><li>Networking Bingo</li><li>Plankathon</li></ul></div>
+    <div class="rphase"><span class="pnum">PHASE 1</span><h3>Corporate Rollout</h3><div class="sub">From 3 days to always-on</div><ul><li>Communities</li><li>Rewards</li><li>Event Creation</li><li>Persistent Profiles</li></ul></div>
+    <div class="rphase"><span class="pnum">PHASE 2</span><h3>Experience Expansion</h3><div class="sub">Content velocity &amp; habit</div><ul><li>Monthly Challenges</li><li>Wellness Leagues</li><li>Learning Journeys</li><li>Community Competitions</li></ul></div>
+    <div class="rphase"><span class="pnum">PHASE 3</span><h3>Network Layer</h3><div class="sub">The venture-scale bet</div><ul><li>Cross-company Communities</li><li>Inter-company Events</li><li>Discovery Engine</li><li>Activity Graph</li></ul></div>
+  </div>
+</section>
+
+<footer>Workplace Experience Network · Interactive Product Walkthrough · Concept stage — every screen is an illustrative mock of what we'd build.</footer>
+
+<script>
+/* ---------- avatar helpers ---------- */
+var AVPAL=['#ef6b43','#6f6fd0','#2fa392','#e0a23a','#52b061','#d06fa6','#4189bb','#8163cc'];
+function initials(n){return n.split(' ').map(function(w){return w[0]}).join('').slice(0,2).toUpperCase()}
+function avColor(n){var s=0;for(var i=0;i<n.length;i++)s+=n.charCodeAt(i);return AVPAL[s%AVPAL.length]}
+function av(n,cls){return '<span class="'+(cls||'av')+'" style="background:'+avColor(n)+'">'+initials(n)+'</span>'}
+function lb(rank,name,score,me){return '<div class="lb'+(me?' me':'')+'"><span class="rk">'+rank+'</span>'+av(name)+'<span class="nm">'+name+'</span><span class="sc">'+score+'</span></div>'}
+
+/* ---------- screen renderers (by type) ---------- */
+function rChallenge(d){
+  var board=d.board.map(function(r,i){return lb(i+1,r.name,r.score,r.me)}).join('');
+  return banner(d)+
+    '<div class="sec"><div class="sectitle">'+(d.progressLabel||'Your progress')+'</div>'+
+    '<div class="bar"><i style="width:'+d.progressPct+'%"></i></div>'+
+    '<button class="btn">'+d.cta+'</button></div>'+
+    '<div class="sec"><div class="sectitle">'+(d.boardLabel||'Today\'s board')+'</div>'+board+'</div>';
+}
+function rLeaderboard(d){
+  var rows=d.rows.map(function(r,i){return lb(i+1,r.name,r.score,r.me)}).join('');
+  return banner(d)+'<div class="sec"><div class="sectitle">'+(d.boardLabel||'Standings')+'</div>'+rows+
+    '<button class="btn" style="margin-top:8px">'+(d.cta||'Play today')+'</button></div>';
+}
+function rMissions(d){
+  var rows=d.items.map(function(m){return '<div class="mrow"><div class="mt"><span>'+m.label+'</span><span class="mp">+'+m.pts+'</span></div><div class="bar"><i style="width:'+m.pct+'%"></i></div></div>'}).join('');
+  return banner(d)+'<div class="sec"><div class="sectitle">'+(d.label||'This week\'s missions')+'</div>'+rows+'</div>';
+}
+function rSession(d){
+  var rows=(d.list||[]).map(function(s){return '<div class="listrow"><div class="ic">'+s.ic+'</div><div><div class="lt">'+s.t+'</div><div class="ls">'+s.s+'</div></div><span class="lg">'+s.len+'</span></div>'}).join('');
+  return banner(d)+'<div class="sec"><button class="btn">'+d.cta+'</button></div>'+'<div class="sec"><div class="sectitle">'+(d.label||'Sessions')+'</div>'+rows+'</div>';
+}
+function rFeed(d){
+  var posts=d.posts.map(function(p){return '<div class="feedc">'+(p.img?'<div class="ph">'+p.img+'</div>':'')+'<div class="fb"><div class="fw">'+av(p.who)+'<span class="nm">'+p.who+'</span></div><div class="ft">'+p.text+'</div><div class="fl">♡ '+p.likes+'  ·  💬 '+(p.comments||0)+'</div></div></div>'}).join('');
+  return (d.prompt?'<div class="banner"><div class="bl">'+d.bl+'</div><div class="bs" style="font-size:16px;font-weight:700;margin-top:6px">'+d.prompt+'</div></div>':'')+
+    '<div class="sec"><button class="btn ghost">'+d.cta+'</button></div>'+'<div class="sec">'+posts+'</div>';
+}
+function rBingo(d){
+  var cells=d.cells.map(function(c,i){return '<div class="c'+(d.marked.indexOf(i)>-1?' on':'')+'">'+(d.marked.indexOf(i)>-1?'✓ ':'')+c+'</div>'}).join('');
+  return '<div class="banner"><div class="bl">'+d.bl+'</div><div class="bv" style="font-size:30px">'+d.marked.length+'/25</div><div class="bs">'+d.bs+'</div></div>'+
+    '<div class="sec"><div class="bingo">'+cells+'</div><div class="ls" style="text-align:center;margin-top:12px;color:#5f7269;font-size:12px">'+d.note+'</div></div>';
+}
+function rMatch(d){
+  return '<div class="banner"><div class="bl">'+d.bl+'</div><div class="bs" style="font-size:15px;font-weight:700;margin-top:6px">'+d.kicker+'</div></div>'+
+    '<div class="match" style="margin-top:16px"><div class="mav" style="background:'+avColor(d.name)+'">'+initials(d.name)+'</div>'+
+    '<div class="mn">'+d.name+'</div><div class="mr">'+d.role+'</div>'+
+    '<div>'+(d.tags||[]).map(function(t){return '<span class="chip">'+t+'</span>'}).join('')+'</div>'+
+    '<div class="mb">'+d.blurb+'</div>'+
+    '<button class="btn">'+d.cta+'</button>'+(d.secondary?'<button class="btn ghost" style="margin-top:8px">'+d.secondary+'</button>':'')+'</div>';
+}
+function rChecklist(d){
+  var rows=d.items.map(function(c){return '<div class="crow'+(c.done?' done':'')+'"><span class="ck">'+(c.done?'✓':'')+'</span><span class="ctxt">'+c.label+'</span></div>'}).join('');
+  return '<div class="banner"><div class="bl">'+d.bl+'</div><div class="bv">'+d.counter+'</div><div class="bs">'+d.bs+'</div></div>'+
+    '<div class="sec">'+rows+'<button class="btn" style="margin-top:8px">'+d.cta+'</button></div>';
+}
+function rProfile(d){
+  return '<div class="profhead"><div class="pa" style="background:'+avColor(d.name)+'">'+initials(d.name)+'</div><div class="pn">'+d.name+'</div><div class="pr">'+d.role+'</div></div>'+
+    '<div class="statrow">'+d.stats.map(function(s){return '<div><div class="sv">'+s.v+'</div><div class="sl">'+s.l+'</div></div>'}).join('')+'</div>'+
+    '<div class="sec"><div class="sectitle">Earned through participation</div>'+d.badges.map(function(b){return '<span class="chip">'+b+'</span>'}).join('')+'</div>'+
+    '<div class="sec"><div class="sectitle">Interests</div>'+d.interests.map(function(b){return '<span class="chip">'+b+'</span>'}).join('')+'</div>';
+}
+function rEvent(d){
+  var kv=d.rows.map(function(r){return '<div class="kvrow"><span class="ki">'+r.i+'</span><span class="kk">'+r.k+'</span><span class="kv">'+r.v+'</span></div>'}).join('');
+  return '<div class="eventhero"><div class="et">'+d.title+'</div></div>'+
+    '<div class="sec"><div style="margin-bottom:8px">'+(d.tags||[]).map(function(t){return '<span class="chip">'+t+'</span>'}).join('')+'</div>'+kv+
+    '<button class="btn" style="margin-top:14px">'+d.cta+'</button></div>';
+}
+function rDiscovery(d){
+  var rows=d.items.map(function(e){return '<div class="listrow"><div class="ic">'+e.ic+'</div><div><div class="lt">'+e.t+'</div><div class="ls">'+e.s+'</div></div><span class="lg">'+e.tag+'</span></div>'}).join('');
+  return '<div class="banner"><div class="bl">'+d.bl+'</div><div class="bs" style="font-size:15px;font-weight:700;margin-top:6px">'+d.sub+'</div></div>'+
+    '<div class="sec">'+rows+'</div>';
+}
+function rCommunity(d){
+  var rows=d.list.map(function(c){return '<div class="listrow"><div class="ic">'+c.ic+'</div><div><div class="lt">'+c.t+'</div><div class="ls">'+c.s+'</div></div><button class="btn sm" style="margin-left:auto">'+c.btn+'</button></div>'}).join('');
+  return '<div class="banner"><div class="bl">'+d.bl+'</div><div class="bs" style="font-size:15px;font-weight:700;margin-top:6px">'+d.sub+'</div></div>'+'<div class="sec">'+rows+'</div>';
+}
+function rWallet(d){
+  return '<div class="banner"><div class="bl">Your balance</div><div class="bv">'+d.points+'</div><div class="bs">points · '+d.rank+'</div></div>'+
+    '<div class="sec"><div class="sectitle">Badges</div>'+d.badges.map(function(b){return '<span class="chip">'+b+'</span>'}).join('')+'</div>'+
+    '<div class="sec"><div class="sectitle">Redeem</div>'+d.redeem.map(function(r){return '<div class="listrow"><div class="ic">'+r.ic+'</div><div><div class="lt">'+r.t+'</div></div><span class="lg">'+r.cost+'</span></div>'}).join('')+'</div>';
+}
+function rStats(d){
+  var bars=d.bars.map(function(v){return '<i style="height:'+v+'%"></i>'}).join('');
+  return '<div class="banner"><div class="bl">'+d.bl+'</div><div class="bv">'+d.big+'</div><div class="bs">'+d.bs+'</div></div>'+
+    '<div class="sec"><div class="sectitle">8-week trend</div><div class="bars">'+bars+'</div></div>'+
+    '<div class="sec"><div class="sectitle">Most active communities</div>'+d.rows.map(function(r,i){return lb(i+1,r.name,r.score)}).join('')+'</div>';
+}
+function rSettings(d){
+  return '<div class="sec" style="padding-top:0"><div class="sectitle">'+d.label+'</div>'+
+    d.toggles.map(function(t){return '<div class="toggle"><span class="tl">'+t.label+'</span><span class="sw'+(t.on?'':' off')+'"></span></div>'}).join('')+
+    '<div class="ls" style="margin-top:14px;color:#5f7269;font-size:12.5px">'+d.note+'</div></div>';
+}
+function rNotify(d){
+  return '<div class="sec" style="padding-top:0"><div class="sectitle">'+d.label+'</div>'+
+    d.items.map(function(n){return '<div class="notif"><span class="ni">'+n.ic+'</span><div><div class="nt">'+n.t+'</div><div class="ntm">'+n.tm+'</div></div></div>'}).join('')+'</div>';
+}
+function rFuture(d){
+  return '<div class="banner"><div class="bl">'+d.bl+'</div><div class="bs" style="font-size:15px;font-weight:700;margin-top:6px">'+d.sub+'</div></div>'+
+    '<div class="sec">'+(d.items||[]).map(function(e){return '<div class="listrow"><div class="ic">'+e.ic+'</div><div><div class="lt">'+e.t+'</div><div class="ls">'+e.s+'</div></div></div>'}).join('')+'</div>'+
+    '<div class="futurelock"><div class="lk">🔭</div><b>Future Layer</b><p>'+d.lock+'</p></div>';
+}
+function banner(d){
+  return '<div class="banner"><div class="bl">'+d.bl+'</div><div class="bv">'+d.bv+'</div><div class="bs">'+d.bs+'</div></div>';
+}
+var RENDER={challenge:rChallenge,leaderboard:rLeaderboard,missions:rMissions,session:rSession,feed:rFeed,bingo:rBingo,match:rMatch,checklist:rChecklist,profile:rProfile,event:rEvent,discovery:rDiscovery,community:rCommunity,wallet:rWallet,stats:rStats,settings:rSettings,notify:rNotify,future:rFuture};
+
+/* ---------- DATA ---------- */
+var C={phys:['#ef6b43','#d6451f'],mind:['#6f6fd0','#4a4ab0'],soc:['#2fa392','#1c7d6f'],learn:['#e0a23a','#c07d12'],purp:['#52b061','#2f8a45'],life:['#d06fa6','#a8447e'],core:['#2f7a53','#1f5c3d'],ev:['#4189bb','#2c6691'],net:['#8163cc','#5e40a6']};
+
+var LAYERS=[
+{ln:'L1',id:'core',name:'Core Platform',tagline:'The operating system. Boring to demo, impossible to live without — every other layer writes to it.',groups:[
+  {name:'Foundations',ac:C.core,items:[
+    {n:'Identity',w:'Profiles',title:'Profile',type:'profile',fmt:['Profile','Personal','Always-on'],desc:'A progressive profile — interests, skills and achievements that get richer as you participate. You don\'t fill it in; you earn it.',how:['Sign in with company SSO','Pick a few interests to start','Profile auto-enriches as you join events & communities'],data:{name:'Aisha Khan',role:'Product Designer · Bangalore',stats:[{v:'14',l:'Events'},{v:'5',l:'Communities'},{v:'320',l:'Points'}],badges:['🏅 Plank 2:00+','🤝 Super Connector','🌱 Trek x3'],interests:['Photography','Trekking','UX','Coffee','Dogs']}},
+    {n:'Scheduling',w:'Events & RSVPs',title:'My Schedule',type:'community',fmt:['Calendar','Personal','Always-on'],desc:'Events, RSVPs and reminders — two-way synced with Google/Outlook and pinged through Slack/Teams so it lives where you already work.',how:['RSVP in one tap','Auto-added to your work calendar','Smart reminder 1 hour before'],data:{bl:'This week',sub:'3 things you said yes to',list:[{ic:'🏸',t:'Badminton — Court 2',s:'Today · 6:00 PM',btn:'Going'},{ic:'🧘',t:'Sunrise Yoga',s:'Wed · 7:30 AM',btn:'Going'},{ic:'📚',t:'Book Club: Atomic Habits',s:'Fri · 5:00 PM',btn:'Going'}]}},
+    {n:'Communities',w:'Groups & clubs',title:'Communities',type:'community',fmt:['Groups','Interest','Always-on'],desc:'Interest groups and clubs — the retention engine. Events are transactional; communities are why you come back. Members become organizers.',how:['Join any community in one tap','Get its events & chat in your feed','Start your own once you find your people'],data:{bl:'Discover',sub:'Communities you might like',list:[{ic:'📷',t:'Shutterbugs',s:'128 members · 4 events',btn:'Join'},{ic:'🏃',t:'Run Club',s:'96 members · weekly',btn:'Join'},{ic:'🤖',t:'AI Tinkerers',s:'210 members · active',btn:'Join'}]}},
+    {n:'Social Graph',w:'Connections',title:'People',type:'community',fmt:['Network','Discovery','Always-on'],desc:'Every RSVP and check-in becomes an edge in the graph — over time, the truest map of who actually knows whom. The quiet, compounding moat.',how:['Connect with people you meet at events','See "people you may know" via shared activities','Your graph powers every recommendation'],data:{bl:'People you may know',sub:'From events & communities you share',list:[{ic:'👤',t:'Rohan Mehta',s:'Also in Run Club · 2 mutual',btn:'Connect'},{ic:'👤',t:'Sara Iyer',s:'Met at Plankathon',btn:'Connect'},{ic:'👤',t:'Dev Patel',s:'Also in AI Tinkerers',btn:'Connect'}]}}]},
+  {name:'Engagement',ac:C.core,items:[
+    {n:'Leaderboards',w:'Rankings',title:'Leaderboards',type:'leaderboard',fmt:['Ranking','Team & Solo','Seasonal'],desc:'Opt-in and multi-dimensional. Not everyone wants to be #1 at planks — but everyone wants to belong to a winning team. Team-first beats individual.',data:{bl:'Wellness League · Week 6',bv:'#2',bs:'Your team: Design Dragons',boardLabel:'Team standings',rows:[{name:'Sales Sharks',score:'4,820'},{name:'Design Dragons',score:'4,510',me:true},{name:'Eng Eagles',score:'4,190'},{name:'Ops Owls',score:'3,760'}],cta:'View my contribution'}},
+    {n:'Rewards',w:'Points & badges',title:'Rewards Wallet',type:'wallet',fmt:['Points','Personal','Always-on'],desc:'Points buy experiences and status, not just merch — early access to events, a charity donation in your name, founding-member badges.',data:{points:'320',rank:'Top 15% this month',badges:['🏅 Plankathon','🤝 Super Connector','🌱 Trek x3','📚 Bookworm'],redeem:[{ic:'☕',t:'Coffee with a leader',cost:'150'},{ic:'🎟️',t:'Early event access',cost:'200'},{ic:'❤️',t:'Donate to charity',cost:'100'}]}},
+    {n:'Analytics',w:'Participation insights',title:'Culture Pulse (Admin)',type:'stats',fmt:['Dashboard','For HR','Always-on'],desc:'The renewal slide, live. Participation, connection density, cross-team mixing and wellbeing trends — aggregated and anonymous, never individual scoring.',how:['Aggregated & anonymised by design','Filter by team, office, dimension','Export the board-deck view'],data:{bl:'Weekly Connected Active Users',big:'68%',bs:'of employees · +6 pts vs last month',bars:[40,46,44,52,55,58,62,68],rows:[{name:'Run Club',score:'96%'},{name:'Shutterbugs',score:'88%'},{name:'AI Tinkerers',score:'81%'}]}},
+    {n:'Nudges',w:'Smart notifications',title:'Notifications',type:'notify',fmt:['Engine','Personal','Always-on'],desc:'The single biggest driver of daily use — smart, throttled and personalised. Never spammy; always a reason rooted in your graph.',data:{label:'Today',items:[{ic:'🏸',t:'3 people from your team joined Friday badminton',tm:'12 min ago'},{ic:'🔥',t:'Your Focus streak hits 7 days if you log today',tm:'1 hr ago'},{ic:'☕',t:'Your Coffee Roulette match is ready — say hi to Rohan',tm:'2 hr ago'}]}},
+    {n:'Privacy',w:'You own your data',title:'Privacy & Permissions',type:'settings',fmt:['Core','Employee-owned','Always-on'],desc:'Designed in, never bolted on. Participation is opt-in, data is employee-owned and never punitive. This is existential — get it wrong and the product is dead.',data:{label:'Your data, your call',toggles:[{label:'Show me on leaderboards',on:true},{label:'Share wellness activity with team',on:false},{label:'Appear in "people you may know"',on:true},{label:'Allow Coffee Roulette matches',on:true}],note:'Your employer only ever sees aggregated, anonymised trends — never your individual activity.'}}]}
+]},
+
+{ln:'L2',id:'wellness',name:'Wellness Experience Engine',tagline:'The differentiator. Wellbeing across five dimensions — every experience is a template we configure, not a feature we rebuild.',groups:[
+  {name:'Physical',ac:C.phys,items:[
+    {n:'Plankathon',w:'Hold the plank',title:'Plankathon',type:'challenge',fmt:['Challenge','Team','One-off / Season'],desc:'Hold a plank, log your time, climb the board. Low-barrier, viral and instantly team-able — the perfect launch-moment experience.',how:['Tap start and hold your plank','Phone times you; log your best','Your time rolls up to your team\'s total'],data:{bl:'Your best plank',bv:'2:14',bs:'+18s vs last week 🔥',progressLabel:'To beat #1 (Sara · 2:31)',progressPct:88,boardLabel:'Today\'s board',board:[{name:'Sara Iyer',score:'2:31'},{name:'Aisha Khan',score:'2:14',me:true},{name:'Rohan Mehta',score:'2:02'},{name:'Dev Patel',score:'1:55'}],cta:'Start my plank'}},
+    {n:'Wall Sit',w:'Hold the wall sit',title:'Wall Sit',type:'challenge',fmt:['Challenge','Team','One-off / Season'],desc:'Same simple format as Plankathon, different muscle. Drop-in, log a time, see where you land — proof the engine reuses one template across experiences.',how:['Find a wall, drop into position','Log your hold time','Compete solo or pool into a team relay'],data:{bl:'Your best wall sit',bv:'1:42',bs:'Personal record!',progressLabel:'Team goal: 100 min combined',progressPct:64,boardLabel:'Team relay',board:[{name:'Eng Eagles',score:'82 min'},{name:'Design Dragons',score:'64 min',me:true},{name:'Ops Owls',score:'51 min'}],cta:'Start wall sit'}},
+    {n:'Fitness Missions',w:'Weekly missions',title:'Fitness Missions',type:'missions',fmt:['Streak','Solo','Weekly'],desc:'A rotating set of weekly movement missions. Flexible enough for the gym-goer and the desk-bound alike — points for progress, not perfection.',how:['Pick the missions that fit your week','Sync steps/workouts or log manually','Complete 3 to earn the weekly badge'],data:{bl:'This week',bv:'2 / 4',bs:'missions complete · 180 pts',label:'Your missions',items:[{label:'Walk 25,000 steps',pct:80,pts:60},{label:'2 workout sessions',pct:100,pts:80},{label:'Take the stairs x10',pct:40,pts:40},{label:'Stretch 3 days',pct:0,pts:40}]}}]},
+  {name:'Mind',ac:C.mind,items:[
+    {n:'Focus League',w:'Deep-work streaks',title:'Focus League',type:'challenge',fmt:['League','Team','Season'],desc:'Log distraction-free deep-work sprints and build a streak. What separates this platform from a glorified step-counter — wellbeing for the mind, gamified gently.',how:['Start a 25-min focus sprint','Phone goes quiet, timer runs','Streak + minutes feed the team league'],data:{bl:'Focus streak',bv:'6 days',bs:'320 focus minutes this week',progressLabel:'Weekly goal: 400 min',progressPct:80,boardLabel:'League · your division',board:[{name:'Sara Iyer',score:'520m'},{name:'Aisha Khan',score:'320m',me:true},{name:'Dev Patel',score:'290m'}],cta:'Start a 25-min sprint'}},
+    {n:'Calm Quest',w:'Guided calm',title:'Calm Quest',type:'session',fmt:['Quest','Solo','Weekly'],desc:'Short guided breathing and reset sessions, framed as a gentle quest. Builds a daily mindfulness habit without feeling clinical.',how:['Pick a 2–10 min session','Follow the guided breathing','Build your calm streak'],data:{bl:'Calm this week',bv:'24 min',bs:'4-day streak 🧘',cta:'Start 3-min reset',label:'Sessions',list:[{ic:'🌬️',t:'Box breathing',s:'Reset in a meeting gap',len:'2m'},{ic:'🌙',t:'Wind-down',s:'Before you log off',len:'6m'},{ic:'☀️',t:'Morning intention',s:'Start the day',len:'4m'}]}},
+    {n:'Reflection Wall',w:'Gratitude feed',title:'Reflection Wall',type:'feed',fmt:['Feed','Company','Always-on'],desc:'A shared wall of reflections, gratitude and small wins — optionally anonymous. Quietly builds psychological safety and a culture of appreciation.',how:['Drop a reflection or shout-out','Post named or anonymous','React and reply to lift others'],data:{bl:'Reflection Wall',prompt:'What went well this week?',cta:'Add your reflection',posts:[{who:'Anonymous',text:'Grateful my manager covered for me when my kid was sick. Felt seen.',likes:34,comments:5},{who:'Rohan Mehta',text:'Shipped my first feature solo this week 🎉 thanks to the AI Tinkerers crew.',likes:51,comments:9}]}}]},
+  {name:'Social',ac:C.soc,items:[
+    {n:'Networking Bingo',w:'Meet new people',title:'Networking Bingo',type:'bingo',fmt:['Quest','Pair','One-off'],desc:'A 5×5 grid of "find someone who…". The icebreaker that makes an offsite buzz — turns strangers into conversations and conversations into edges in the graph.',how:['Find people matching each square','Tap to mark when you meet them','Complete a line to win points'],data:{bl:'Networking Bingo',bs:'Get a line of 5 to win',marked:[0,3,6,7,12,18,24],cells:['Plays an instrument','From another office','Ran a marathon','Speaks 3+ languages','New joiner','Has a dog','Loves sci-fi','Been here 10+ yrs','Plays chess','Codes for fun','Bakes','Trekker','FREE','Photographer','Gamer','Vegan','Surfs','Public speaker','Volunteers','Coffee snob','Parent','Cyclist','Painter','Foodie','Early bird'],note:'7 squares down — 2 more for a line!'}},
+    {n:'Hidden Experts',w:'Surprising skills',title:'Hidden Experts',type:'match',fmt:['Discovery','Pair','Always-on'],desc:'Surfaces the surprising skills hiding in your org — the colleague who\'s a certified diver or a published poet. Connection through curiosity, not org charts.',how:['Browse experts by surprising skill','See who\'s open to a chat','Ask them something — break the ice'],data:{bl:'Hidden Experts',kicker:'Someone you didn\'t know you needed',name:'Meera Nair',role:'Finance · Mumbai',tags:['Pottery teacher','Ex-chef','Marathoner'],blurb:'"Happy to teach the basics of the wheel — or just talk running splits."',cta:'Ask Meera',secondary:'See more experts'}},
+    {n:'Coffee Roulette',w:'Random match',title:'Coffee Roulette',type:'match',fmt:['Roulette','Pair','Weekly'],desc:'Each week, a random match for a 15-minute coffee — in person or virtual. The single most-loved feature in tools like this; it alone justifies adoption for many teams.',how:['Opt in once','Get matched every Monday','Grab a coffee, in person or on a call'],data:{bl:'Coffee Roulette · This week',kicker:'You\'re matched with',name:'Rohan Mehta',role:'Engineering · Bangalore',tags:['Run Club','AI Tinkerers','New-ish'],blurb:'"Free Thursday afternoon? I\'m always up for a walk-and-talk."',cta:'Say hi & pick a time',secondary:'Skip this week'}}]},
+  {name:'Learning',ac:C.learn,items:[
+    {n:'Knowledge League',w:'Daily quiz',title:'Knowledge League',type:'leaderboard',fmt:['League','Team','Season'],desc:'A daily quiz — company trivia, industry, fun facts — with team points. Bridges wellbeing and L&D, so it can draw on two budgets, not one.',how:['Answer the 5-question daily quiz','Earn points for speed & accuracy','Your score rolls into the team league'],data:{bl:'Today\'s quiz · 5 questions',bv:'+40',bs:'You scored 4/5 — nice!',boardLabel:'Team league',rows:[{name:'Eng Eagles',score:'1,240'},{name:'Design Dragons',score:'1,180',me:true},{name:'Sales Sharks',score:'1,090'}],cta:'Play tomorrow\'s quiz'}},
+    {n:'Learn & Earn',w:'Micro-courses',title:'Learn & Earn',type:'missions',fmt:['Quest','Solo','Ongoing'],desc:'Bite-sized micro-courses that pay out points and badges on completion. Turns idle L&D content into something people actually finish.',how:['Pick a 5–10 min micro-lesson','Finish to earn points + a badge','Stack lessons into a learning journey'],data:{bl:'AI Fundamentals journey',bv:'3 / 6',bs:'lessons done · badge at 6',label:'Up next',items:[{label:'What is an LLM?',pct:100,pts:30},{label:'Prompting basics',pct:100,pts:30},{label:'Using AI safely',pct:60,pts:30},{label:'Hands-on: build a bot',pct:0,pts:50}]}}]},
+  {name:'Purpose',ac:C.purp,items:[
+    {n:'Kindness Quest',w:'Acts of kindness',title:'Kindness Quest',type:'checklist',fmt:['Quest','Solo','Weekly'],desc:'A weekly checklist of small acts of kindness, with a company-wide "ripple" counter. Connects to values and gives purpose-driven employees a way in.',how:['Pick acts of kindness for the week','Check them off as you go','Watch the company ripple counter grow'],data:{bl:'Company ripple',counter:'1,284',bs:'acts of kindness this month',items:[{label:'Thank someone publicly',done:true},{label:'Help a new joiner find their feet',done:true},{label:'Share a useful resource',done:false},{label:'Cover for a stressed teammate',done:false}],cta:'Log a kind act'}},
+    {n:'Sustainability League',w:'Green actions',title:'Sustainability League',type:'leaderboard',fmt:['League','Team','Season'],desc:'Log green actions — bike to work, skip single-use plastic, go paperless — for team points. Plugs straight into the ESG/CSR narrative and budget.',how:['Log a green action in a tap','Earn points; team climbs the league','Hit office-wide goals for a donation drop'],data:{bl:'Green actions · Week 6',bv:'+25',bs:'You biked to work twice 🚲',boardLabel:'Office league',rows:[{name:'Bangalore',score:'8,420'},{name:'Mumbai',score:'7,910',me:true},{name:'Delhi',score:'6,540'}],cta:'Log a green action'}}]},
+  {name:'Lifestyle',ac:C.life,items:[
+    {n:'Photography Club',w:'Photo challenges',title:'Photography Club',type:'feed',fmt:['Feed','Company','Weekly'],desc:'A weekly photo theme and shared gallery. The long tail that builds identity and community far beyond "events" — people bring their whole selves.',how:['Shoot to this week\'s theme','Post to the club gallery','Vote for the community pick'],data:{bl:'Photography Club',prompt:'This week\'s theme: "Reflections"',cta:'Post your shot',posts:[{who:'Aisha Khan',text:'Monsoon puddle on the way to work 🌧️',img:'📷',likes:42,comments:7},{who:'Dev Patel',text:'Glass tower at golden hour.',img:'🌇',likes:38,comments:4}]}},
+    {n:'Reading Club',w:'Book of the month',title:'Reading Club',type:'feed',fmt:['Club','Community','Monthly'],desc:'A shared book each month with progress tracking and discussion threads. Low-pressure belonging for the introverts who skip the planks.',how:['Join the monthly read','Track your progress','Discuss chapter-by-chapter'],data:{bl:'Reading Club · June',prompt:'Reading: "Atomic Habits" — 62% done',cta:'Join the discussion',posts:[{who:'Sara Iyer',text:'The "2-minute rule" genuinely changed my mornings. Anyone else?',likes:27,comments:12},{who:'Rohan Mehta',text:'Halfway through — habit stacking is underrated.',likes:14,comments:3}]}},
+    {n:'Travel Diaries',w:'Share your trips',title:'Travel Diaries',type:'feed',fmt:['Feed','Company','Always-on'],desc:'Share trips, tips and photos on a shared map. Sparks cross-team conversation ("you went there too?!") that no org chart would ever create.',how:['Pin a trip to the map','Share a tip or photo','Find colleagues who\'ve been there'],data:{bl:'Travel Diaries',prompt:'Where have you been lately?',cta:'Add a trip',posts:[{who:'Meera Nair',text:'Spiti Valley was unreal. Happy to share my route 🏔️',img:'🗺️',likes:56,comments:14},{who:'Dev Patel',text:'Weekend in Pondicherry — café list in comments.',img:'🏖️',likes:31,comments:9}]}},
+    {n:'Pet Corner',w:'Pets of the week',title:'Pet Corner',type:'feed',fmt:['Feed','Company','Weekly'],desc:'The undefeated morale booster — a gallery for the office pets. Tiny feature, outsized warmth; the kind of thing that makes the app feel human.',how:['Post your pet','React to the pet of the week','Find fellow pet parents'],data:{bl:'Pet Corner',prompt:'Pet of the week: vote now! 🐾',cta:'Post your pet',posts:[{who:'Aisha Khan',text:'Biscuit supervising my standup 🐶',img:'🐶',likes:88,comments:21},{who:'Sara Iyer',text:'Mochi refuses to leave the keyboard 🐱',img:'🐱',likes:73,comments:16}]}}]}
+]},
+
+{ln:'L3',id:'events',name:'Events Marketplace',tagline:'The liquidity layer. A two-sided marketplace others fill — where discovery, not the listing, is the product.',groups:[
+  {name:'Discover',ac:C.ev,items:[
+    {n:'For You',w:'Personalised feed',title:'For You',type:'discovery',fmt:['Discovery','Personal','Always-on'],desc:'"What\'s happening near me, that fits my interests, with people I know." Ranked and personalised — a flat list is a calendar; this is a marketplace.',how:['Ranked by your interests & graph','Shows who from your circle is going','One tap to RSVP'],data:{bl:'For you · this week',sub:'Picked from your interests & connections',items:[{ic:'🏸',t:'Badminton — Court 2',s:'Today 6 PM · 3 friends going',tag:'2 spots'},{ic:'🧘',t:'Sunrise Yoga',s:'Wed 7:30 AM · Run Club',tag:'Open'},{ic:'🤖',t:'AI Workshop',s:'Thu 4 PM · AI Tinkerers',tag:'Filling'},{ic:'🥾',t:'Weekend Trek',s:'Sat 6 AM · Shutterbugs',tag:'Waitlist'}]}}]},
+  {name:'Categories',ac:C.ev,items:[
+    {n:'Sports',w:'Badminton, cricket…',title:'Badminton — Court 2',type:'event',fmt:['Event','Team','One-off'],desc:'Pick-up sports with RSVPs, capacity and waitlists. Champions create them; the marketplace makes them discoverable to exactly the right people.',data:{title:'Friday Badminton',tags:['Sports','All levels','3 friends going'],rows:[{i:'📅',k:'When',v:'Today · 6:00 PM'},{i:'📍',k:'Where',v:'Court 2, Block A'},{i:'👥',k:'Going',v:'10 / 12'},{i:'⭐',k:'Rating',v:'4.8 (past events)'}],cta:'RSVP — 2 spots left'}},
+    {n:'Fitness',w:'Yoga, HIIT, dance…',title:'Sunrise Yoga',type:'event',fmt:['Class','Solo','Recurring'],desc:'Recurring fitness classes with instructors, capacity and post-event ratings that keep quality high and the marketplace self-cleaning.',data:{title:'Sunrise Yoga',tags:['Fitness','Beginner-friendly','Recurring'],rows:[{i:'📅',k:'When',v:'Wed · 7:30 AM'},{i:'📍',k:'Where',v:'Rooftop Deck'},{i:'🧘',k:'Coach',v:'Priya (certified)'},{i:'👥',k:'Going',v:'18 / 25'}],cta:'Reserve my mat'}},
+    {n:'Learning',w:'Workshops',title:'AI for Everyone',type:'event',fmt:['Workshop','Solo','One-off'],desc:'Hands-on workshops on AI, product and leadership — where wellbeing meets growth, and where L&D budget can flow into the platform.',data:{title:'AI for Everyone',tags:['Learning','Hands-on','Cert on completion'],rows:[{i:'📅',k:'When',v:'Thu · 4:00 PM'},{i:'📍',k:'Where',v:'Training Room 3 + virtual'},{i:'🎓',k:'Host',v:'Data Science guild'},{i:'👥',k:'Going',v:'40 / 60'}],cta:'Save my seat'}},
+    {n:'Community',w:'Treks, walks…',title:'Weekend Trek',type:'event',fmt:['Event','Community','One-off'],desc:'Treks, photography walks and book meets — community-led experiences that turn colleagues into friends outside the office walls.',data:{title:'Nandi Hills Trek',tags:['Community','Moderate','Carpool available'],rows:[{i:'📅',k:'When',v:'Sat · 6:00 AM'},{i:'📍',k:'Where',v:'Meet at Gate 1'},{i:'🥾',k:'Level',v:'Moderate · 6 km'},{i:'👥',k:'Going',v:'14 / 15'}],cta:'Join the waitlist'}},
+    {n:'Purpose',w:'CSR & volunteering',title:'Beach Cleanup',type:'event',fmt:['Event','Company','One-off'],desc:'Volunteering, CSR and donation drives — purpose-led events that double as ESG impact you can actually measure and report.',data:{title:'Coastal Cleanup Drive',tags:['Purpose','CSR','Counts to ESG'],rows:[{i:'📅',k:'When',v:'Sun · 7:00 AM'},{i:'📍',k:'Where',v:'Marina Beach'},{i:'🌊',k:'Impact',v:'Last drive: 240 kg'},{i:'👥',k:'Going',v:'32 signed up'}],cta:'Volunteer'}}]}
+]},
+
+{ln:'L4',id:'network',name:'Professional Network',future:true,tagline:'The venture-scale bet. The graph you build inside one company becomes portable — reputation built on what you do, not what you claim.',groups:[
+  {name:'The future layer',ac:C.net,items:[
+    {n:'Cross-company Communities',w:'Beyond your walls',title:'Cross-company Communities',type:'future',fmt:['Network','Cross-org','Future'],desc:'Interest communities that span companies — the Run Clubs and AI Tinkerers of a whole city, not just one employer. Network effects that cross the company boundary.',data:{bl:'Cross-company',sub:'Communities beyond your org',lock:'Unlocks once the platform spans multiple companies — Phase 3.',items:[{ic:'🏃',t:'City Run Collective',s:'1,200 members · 8 companies'},{ic:'🤖',t:'AI Builders Network',s:'3,400 members · 22 companies'}]}},
+    {n:'Inter-company Leagues',w:'Company vs company',title:'Inter-company Leagues',type:'future',fmt:['League','Cross-org','Future'],desc:'Company-vs-company wellness and knowledge leagues. Friendly rivalry that drives engagement and gives your employer brand a public, fun face.',data:{bl:'Inter-company',sub:'Your company vs the field',lock:'A multi-tenant, neutral-brand feature for Phase 3.',items:[{ic:'🏆',t:'City Wellness Cup',s:'Your co. ranked #3 of 18'},{ic:'🧠',t:'Inter-co Quiz League',s:'Next match: Fri'}]}},
+    {n:'Learning Cohorts',w:'Cross-org cohorts',title:'Learning Cohorts',type:'future',fmt:['Cohort','Cross-org','Future'],desc:'Learn alongside peers at other companies in shared cohorts — leadership, AI, product. Growth plus a professional network, in one motion.',data:{bl:'Learning Cohorts',sub:'Grow with peers across companies',lock:'Cross-company cohorts arrive with the network layer.',items:[{ic:'🎓',t:'New Manager Cohort',s:'24 peers · 6 companies'},{ic:'📈',t:'PM Craft Cohort',s:'Starts next month'}]}},
+    {n:'Activity Graph',w:'Portable reputation',title:'Professional Activity Graph',type:'future',fmt:['Identity','Portable','Future'],desc:'Your portable professional identity — "organised 12 treks, top 5% Focus League, mentored 8 people." LinkedIn, but based on what you actually do.',data:{bl:'Your activity identity',sub:'Reputation that travels with you',lock:'The endgame: an employee-owned identity portable across employers.',items:[{ic:'🌱',t:'Community Builder',s:'Organised 12 treks · 5 clubs'},{ic:'🧠',t:'Top 5% · Focus League',s:'Verified across 2 employers'},{ic:'🤝',t:'Mentor',s:'Guided 8 new joiners'}]}}]}
+]}
+];
+
+/* ---------- app state + rendering ---------- */
+var state={layer:1,exp:null};
+var screenEl=document.getElementById('screen');
+var groupsEl=document.getElementById('groups');
+var tabsEl=document.getElementById('tabs');
+var introEl=document.getElementById('layerIntro');
+var capEl=document.getElementById('caption');
+
+function buildTabs(){
+  tabsEl.innerHTML=LAYERS.map(function(L,i){
+    return '<button class="tab'+(i===state.layer?' active':'')+'" data-l="'+i+'"><span class="ln">'+L.ln+'</span>'+L.name+'</button>';
+  }).join('');
+  tabsEl.querySelectorAll('.tab').forEach(function(b){
+    b.onclick=function(){state.layer=+b.dataset.l;renderLayer();};
+  });
+}
+function renderLayer(){
+  buildTabs();
+  var L=LAYERS[state.layer];
+  introEl.innerHTML='<div class="layer-intro"><h3>'+L.name+(L.future?'<span class="fut">FUTURE BET</span>':'')+'</h3><p>'+L.tagline+'</p></div>';
+  groupsEl.innerHTML=L.groups.map(function(g){
+    var ac=g.ac[0];
+    var pills=g.items.map(function(it){
+      return '<button class="pill" data-g="'+g.name+'" data-n="'+it.n+'" style="--ac:'+ac+'"><span>'+it.n+'</span><span class="pw">'+it.w+'</span></button>';
+    }).join('');
+    return '<div class="group"><div class="glabel"><span class="gdot" style="background:'+ac+'"></span>'+g.name+'</div><div class="pills">'+pills+'</div></div>';
+  }).join('');
+  // wire pills
+  var btns=groupsEl.querySelectorAll('.pill');
+  btns.forEach(function(b){
+    b.onclick=function(){
+      btns.forEach(function(x){x.classList.remove('active')});
+      b.classList.add('active');
+      var g=findGroup(L,b.dataset.g);
+      var it=g.items.filter(function(x){return x.n===b.dataset.n})[0];
+      showExp(it,g.ac);
+    };
+  });
+  // auto-select first pill of layer
+  if(btns[0]) btns[0].click();
+}
+function findGroup(L,name){return L.groups.filter(function(g){return g.name===name})[0];}
+
+function showExp(it,ac){
+  var fn=RENDER[it.type]||function(){return '<div class="sec">—</div>'};
+  var navIcons=['🏠','▶️','📅','👤'];
+  var active={core:3,wellness:1,events:2,network:1}[LAYERS[state.layer].id]||0;
+  var nav='<div class="bottomnav">'+navIcons.map(function(ic,i){return '<span class="nv'+(i===active?' on':'')+'">'+ic+'</span>'}).join('')+'</div>';
+  screenEl.style.setProperty('--ac',ac[0]);
+  screenEl.style.setProperty('--ac2',ac[1]);
+  screenEl.innerHTML=
+    '<div class="statusbar"><span>9:41</span><span class="dots">●●● 􀙇 100%</span></div>'+
+    '<div class="scrollarea"><div class="appbar"><span class="back">‹</span><span class="ttl">'+it.title+'</span><span class="ddot"></span></div>'+
+    fn(it.data)+'</div>'+nav;
+  // caption
+  var badges=(it.fmt||[]).map(function(f){return '<span class="cb">'+f+'</span>'}).join('');
+  var how=it.how?'<div class="how"><div class="ht">How it works</div><ol>'+it.how.map(function(h){return '<li>'+h+'</li>'}).join('')+'</ol></div>':'';
+  capEl.innerHTML='<div class="cname">'+it.n+'</div><div class="cbadges">'+badges+'</div><div class="cdesc">'+it.desc+'</div>'+how;
+}
+
+renderLayer();
+// jump to wellness layer by default-ish? keep Core first so flow reads top→down.
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+[
+  {
+    "theme": "cleanliness",
+    "label": "Cleanliness",
+    "patterns": [
+      "clean",
+      "hygien",
+      "tidy",
+      "dirty",
+      "filthy",
+      "smell",
+      "unhygien",
+      "washroom",
+      "restroom",
+      "toilet"
+    ],
+    "applies_to": [],
+    "sort_order": 10
+  },
+  {
+    "theme": "staff",
+    "label": "Staff & trainers",
+    "patterns": [
+      "staff",
+      "trainer",
+      "coach",
+      "instructor",
+      "teacher",
+      "rude",
+      "polite",
+      "helpful",
+      "friendly",
+      "attentive",
+      "behaviour",
+      "behavior"
+    ],
+    "applies_to": [],
+    "sort_order": 20
+  },
+  {
+    "theme": "equipment",
+    "label": "Equipment & facilities",
+    "patterns": [
+      "equipment",
+      "machine",
+      "weights",
+      "dumbbell",
+      "treadmill",
+      "facilit",
+      "broken",
+      "maintain",
+      "ac",
+      "air condition"
+    ],
+    "applies_to": [],
+    "sort_order": 30
+  },
+  {
+    "theme": "value",
+    "label": "Price & value",
+    "patterns": [
+      "price",
+      "fee",
+      "cost",
+      "expensive",
+      "affordable",
+      "worth",
+      "refund",
+      "charge",
+      "money",
+      "overprice"
+    ],
+    "applies_to": [],
+    "sort_order": 40
+  },
+  {
+    "theme": "crowding",
+    "label": "Crowding & space",
+    "patterns": [
+      "crowd",
+      "packed",
+      "space",
+      "spacious",
+      "cramped",
+      "waiting",
+      "queue",
+      "busy",
+      "peak"
+    ],
+    "applies_to": [],
+    "sort_order": 50
+  },
+  {
+    "theme": "atmosphere",
+    "label": "Atmosphere",
+    "patterns": [
+      "atmosphere",
+      "ambience",
+      "ambiance",
+      "vibe",
+      "environment",
+      "music",
+      "motivat",
+      "peaceful",
+      "noisy"
+    ],
+    "applies_to": [],
+    "sort_order": 60
+  },
+  {
+    "theme": "service",
+    "label": "Service & responsiveness",
+    "patterns": [
+      "service",
+      "response",
+      "punctual",
+      "delay",
+      "late",
+      "ontime",
+      "professional",
+      "communicat",
+      "support"
+    ],
+    "applies_to": [],
+    "sort_order": 70
+  },
+  {
+    "theme": "safety",
+    "label": "Safety & care",
+    "patterns": [
+      "safe",
+      "safety",
+      "cctv",
+      "secure",
+      "care",
+      "attention",
+      "supervis",
+      "first aid"
+    ],
+    "applies_to": [
+      "daycare",
+      "eldercare"
+    ],
+    "sort_order": 80
+  },
+  {
+    "theme": "food",
+    "label": "Food & meals",
+    "patterns": [
+      "food",
+      "meal",
+      "coffee",
+      "snack",
+      "menu",
+      "tasty",
+      "breakfast",
+      "lunch"
+    ],
+    "applies_to": [
+      "work_cafe",
+      "daycare",
+      "retreat"
+    ],
+    "sort_order": 90
+  },
+  {
+    "theme": "booking",
+    "label": "Booking & admin",
+    "patterns": [
+      "booking",
+      "book",
+      "cancel",
+      "slot",
+      "appointment",
+      "admin",
+      "paperwork",
+      "membership"
+    ],
+    "applies_to": [],
+    "sort_order": 100
+  }
+]

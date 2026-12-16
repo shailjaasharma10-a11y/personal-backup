@@ -1,0 +1,46 @@
+/* v120 · The numbers, composed (boosted, see boost.py) */
+/* context: 72 companies, two measured */
+.v20-reach { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; margin: 0 0 clamp(1.4rem, 3vw, 2rem); padding: clamp(1.2rem, 2.4vw, 1.6rem) clamp(1.3rem, 2.4vw, 1.8rem); border-radius: 18px; box-shadow: inset 0 0 0 1px var(--nx-line); }
+.v20-k { margin: 0 0 .7rem; font: 500 .68rem/1 var(--d-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--nx-lime); }
+.v20-72 { margin: 0; font-size: 1.05rem; color: var(--nx-mute); }
+.v20-72 b { display: block; font: 500 clamp(3rem, 5vw, 4.2rem)/.95 var(--d-sans); letter-spacing: -.055em; color: var(--nx-ink); margin-bottom: .35rem; }
+.v20-s { margin: .5rem 0 0; font-size: .9rem; color: var(--nx-mute); }
+.v20-reach-d { display: grid; grid-template-columns: repeat(18, 1fr); gap: 6px; }
+.v20-reach-d i { display: block; aspect-ratio: 1; border-radius: 50%; background: rgba(241, 244, 236, .16); transform: scale(.4); opacity: 0; transition: transform .5s var(--d-ease), opacity .4s; }
+.v20-reach-d i:nth-child(n) { transition-delay: calc(var(--k, 0) * 1ms); }
+.v20-reach.v20-go .v20-reach-d i { transform: none; opacity: 1; }
+.v20-reach-d i.on { background: var(--nx-lime); box-shadow: 0 0 0 4px rgba(169, 212, 110, .2); }
+
+/* the two cards share one rhythm */
+#numbers .x-num-g { align-items: stretch; }
+#numbers .x-card.x-co3 { grid-template-rows: auto auto 1fr; gap: 1.2rem; }
+#numbers .x-co3-m { grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); align-items: end; }
+#numbers .x-waf { max-width: none; gap: 4px; }
+#numbers .x-big, #numbers .x-big * { font-size: clamp(2.8rem, 4.4vw, 3.9rem); }
+#numbers .x-split { margin-top: .9rem; display: flex; justify-content: space-between; gap: .6rem; font-size: .86rem; }
+.v20-split { display: flex; gap: 3px; height: 8px; margin-top: .5rem; border-radius: 8px; overflow: hidden; }
+.v20-split i { display: block; height: 100%; }
+.v20-split i:first-child { flex: var(--a) 0 0; background: var(--nx-lime); border-radius: 8px 0 0 8px; }
+.v20-split i:last-child { flex: calc(1 - var(--a)) 0 0; background: rgba(241, 244, 236, .22); border-radius: 0 8px 8px 0; }
+.v20-split { clip-path: inset(0 100% 0 0 round 8px); transition: clip-path 1.2s var(--d-ease) .2s; }
+.x-co3.v20-go .v20-split { clip-path: inset(0 0 0 0 round 8px); }
+#numbers .x-fact { align-content: start; }
+#numbers .x-mbar span:nth-child(n) { width: var(--f); }
+#numbers .x-mbar span:nth-child(2) { background: rgba(169, 212, 110, .22); color: var(--nx-ink); }
+#numbers .x-dots { max-width: none; grid-template-columns: repeat(17, 1fr); gap: 5px; }
+
+/* the caveats: three numbered notes */
+#numbers .x-read ul { border-top: 0; gap: clamp(.8rem, 2vw, 1.2rem); }
+#numbers .x-read li { position: relative; padding: 2.4rem 1.1rem 1.1rem; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--nx-line); line-height: 1.5; }
+#numbers .x-read li::before { display: block; content: attr(data-i); position: absolute; left: 1.1rem; top: 1rem; font: 500 .7rem/1 var(--d-mono); letter-spacing: .08em; color: var(--nx-lime); }
+#numbers .x-read .x-foot { margin-top: 1.1rem; }
+
+@media (max-width: 860px) {
+  .v20-reach { grid-template-columns: minmax(0, 1fr); }
+  .v20-reach-d { grid-template-columns: repeat(12, 1fr); }
+  #numbers .x-read li { border-bottom: 0; }
+}
+@media (max-width: 480px) { #numbers .x-co3-m { grid-template-columns: minmax(0, 1fr); } #numbers .x-waf { max-width: 220px; } }
+html[data-static] .v20-split { clip-path: none; transition: none; }
+html[data-static] .v20-reach-d i { transform: none; opacity: 1; transition: none; }
+#numbers .x-split { flex-wrap: wrap; column-gap: .9rem; row-gap: .2rem; justify-content: flex-start; }

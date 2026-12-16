@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkPerks — how it all fits together</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A0A0A; --ink-2:#3D3D3D; --muted:#8B8B8B; --faint:#B4B4B4;
+  --rule:#E6E6E4; --page:#FFFFFF; --row:rgba(255,255,255,.72); --neutral:#F7F7F5;
+
+  --m:#E7EFE7; --md:#2E4A33; --ms:#7FA98A;   /* money      */
+  --s:#ECEAF6; --sd:#39316E; --ss:#9A93C9;   /* the shop   */
+  --i:#E5EDF6; --id:#1B3F63; --is:#7FA3C4;   /* insurance  */
+  --u:#F4EEE1; --ud:#5B4413; --us:#C9AE79;   /* usage      */
+  --h:#F5EAEC; --hd:#5F2733; --hs:#C79AA4;   /* help       */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--page);color:var(--ink);
+     -webkit-font-smoothing:antialiased;scroll-snap-type:y mandatory;overflow-y:scroll;height:100vh}
+.slide{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;padding:6vh 5vw 0}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.2em;
+         text-transform:uppercase;color:var(--faint);margin-bottom:1.4rem}
+h1{font-size:clamp(36px,5vw,70px);font-weight:700;letter-spacing:-.04em;line-height:1;margin-bottom:1rem}
+.dek{font-size:clamp(16px,1.25vw,20px);color:var(--muted);max-width:54ch;line-height:1.5;margin-bottom:2.4rem}
+.body{flex:1;display:flex;flex-direction:column}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center}
+.foot{margin-top:auto;border-top:1px solid var(--rule);padding:1.2rem 0 3vh;
+      font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--faint)}
+
+/* ——— big simple statement ——— */
+.say{font-size:clamp(24px,2.6vw,40px);font-weight:600;letter-spacing:-.032em;line-height:1.28;max-width:20ch}
+.say b{font-weight:700;border-radius:9px;padding:2px 10px}
+.say .bm{background:var(--m);color:var(--md)} .say .bs{background:var(--s);color:var(--sd)}
+.say .bi{background:var(--i);color:var(--id)} .say .bu{background:var(--u);color:var(--ud)}
+.say .bh{background:var(--h);color:var(--hd)}
+
+/* ——— five things ——— */
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.thing{border-radius:24px;padding:30px 24px;min-height:330px;display:flex;flex-direction:column}
+.thing .em{font-size:30px;line-height:1;margin-bottom:16px}
+.thing .tt{font-size:26px;font-weight:700;letter-spacing:-.032em;line-height:1.03;margin-bottom:10px}
+.thing .tw{font-size:14.5px;line-height:1.45;opacity:.72;margin-bottom:20px}
+.thing ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:auto}
+.thing li{background:var(--row);border-radius:10px;padding:10px 13px;font-size:13.5px;font-weight:500;line-height:1.25}
+.tm{background:var(--m)} .tm .tt{color:var(--md)}
+.ts{background:var(--s)} .ts .tt{color:var(--sd)}
+.ti{background:var(--i)} .ti .tt{color:var(--id)}
+.tu{background:var(--u)} .tu .tt{color:var(--ud)}
+.th{background:var(--h)} .th .tt{color:var(--hd)}
+
+/* ——— people ——— */
+.ppl{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.per{border-radius:24px;background:var(--neutral);padding:30px 24px;min-height:250px;display:flex;flex-direction:column}
+.per .em{font-size:34px;margin-bottom:16px;line-height:1}
+.per .pt{font-size:23px;font-weight:700;letter-spacing:-.03em;line-height:1.08;margin-bottom:8px}
+.per .pw{font-size:14.5px;color:var(--ink-2);opacity:.7;line-height:1.45}
+.per .pj{margin-top:auto;padding-top:18px;font-family:'JetBrains Mono',monospace;font-size:10.5px;
+         letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+
+/* ——— journey rail ——— */
+.rail{position:relative;padding-top:6px}
+.steps{display:grid;gap:14px;position:relative}
+.s7{grid-template-columns:repeat(7,1fr)} .s6{grid-template-columns:repeat(6,1fr)} .s5{grid-template-columns:repeat(5,1fr)}
+.steps::before{content:'';position:absolute;left:22px;right:22px;top:69px;height:2px;background:var(--rule);z-index:0}
+.st{position:relative;z-index:1;display:flex;flex-direction:column}
+.st .who{height:52px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;
+         text-transform:uppercase;color:var(--faint);line-height:1.4}
+.st .mk{width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--rule);
+        display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;
+        font-size:14px;font-weight:500;color:var(--ink-2);margin-bottom:18px}
+.st.on .mk{border-color:transparent}
+.mk.m{background:var(--ms);color:#fff} .mk.s{background:var(--ss);color:#fff}
+.mk.i{background:var(--is);color:#fff} .mk.u{background:var(--us);color:#fff}
+.mk.h{background:var(--hs);color:#fff}
+.st .act{font-size:16.5px;font-weight:600;letter-spacing:-.018em;line-height:1.3;margin-bottom:9px}
+.st .sub{font-size:13.5px;color:var(--muted);line-height:1.4;margin-bottom:14px}
+.st .pill{margin-top:auto;display:inline-block;align-self:flex-start;font-size:12px;font-weight:500;
+          border-radius:8px;padding:7px 11px;line-height:1.2}
+.pill.m{background:var(--m);color:var(--md)} .pill.s{background:var(--s);color:var(--sd)}
+.pill.i{background:var(--i);color:var(--id)} .pill.u{background:var(--u);color:var(--ud)}
+.pill.h{background:var(--h);color:var(--hd)}
+.pill.n{background:var(--neutral);color:var(--ink-2)}
+
+/* ——— screens ——— */
+.scr{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sc{border-radius:24px;background:var(--neutral);padding:30px 26px;min-height:215px;display:flex;flex-direction:column}
+.sc .em{font-size:26px;line-height:1;margin-bottom:14px}
+.sc .st2{font-size:23px;font-weight:700;letter-spacing:-.03em;margin-bottom:8px}
+.sc .sw{font-size:14.5px;color:var(--ink-2);opacity:.7;line-height:1.45}
+.sc .tag{margin-top:auto;padding-top:18px;font-family:'JetBrains Mono',monospace;font-size:10px;
+         letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+
+/* ——— engines ——— */
+.eng{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.en{border-radius:20px;padding:26px 22px;min-height:165px;display:flex;flex-direction:column}
+.en .et{font-size:21px;font-weight:700;letter-spacing:-.028em;line-height:1.08;margin-bottom:9px}
+.en .ew{font-size:13.5px;line-height:1.42;opacity:.68}
+.en .ek{margin-top:auto;padding-top:14px;font-family:'JetBrains Mono',monospace;font-size:10px;
+        letter-spacing:.14em;text-transform:uppercase;opacity:.5}
+.en{background:var(--neutral);position:relative}
+.en::before{content:'';position:absolute;top:26px;right:22px;width:11px;height:11px;border-radius:50%}
+.em1::before{background:var(--ms)} .es1::before{background:var(--ss)}
+.ei1::before{background:var(--is)} .eu1::before{background:var(--us)} .eh1::before{background:var(--hs)}
+.en .et{padding-right:26px}
+
+/* ——— link grid ——— */
+.lk{width:100%;border-collapse:separate;border-spacing:0 9px}
+.lk th{font-size:12.5px;font-weight:500;color:var(--ink-2);padding:0 6px 12px;text-align:center;line-height:1.3;vertical-align:bottom}
+.lk th.wh{text-align:left;width:200px}
+.lk td{background:var(--neutral);padding:17px 8px;text-align:center}
+.lk td.wh{text-align:left;font-size:17px;font-weight:600;letter-spacing:-.02em;
+          border-radius:14px 0 0 14px;padding-left:22px}
+.lk td:last-child{border-radius:0 14px 14px 0}
+.node{width:24px;height:24px;border-radius:7px;display:inline-block;background:transparent;border:1.5px solid #E1E1DF}
+.node.m{background:var(--ms);border-color:transparent} .node.s{background:var(--ss);border-color:transparent}
+.node.i{background:var(--is);border-color:transparent} .node.u{background:var(--us);border-color:transparent}
+.node.h{background:var(--hs);border-color:transparent}
+
+/* ——— chips / groups ——— */
+.chips{display:flex;flex-wrap:wrap;gap:11px}
+.chip{background:var(--neutral);border-radius:14px;padding:18px 22px;font-size:17px;font-weight:500;letter-spacing:-.014em}
+.chip em{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:4px;font-weight:400}
+.groups{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.grp{border-radius:22px;padding:28px 22px;background:var(--neutral);min-height:280px;display:flex;flex-direction:column}
+.grp .gt{font-size:21px;font-weight:700;letter-spacing:-.028em;margin-bottom:6px}
+.grp .gk{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.4}
+.grp ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:auto}
+.grp li{background:#fff;border-radius:10px;padding:11px 13px;font-size:13.5px;font-weight:500}
+
+/* ——— one page ——— */
+.stack{display:flex;flex-direction:column;gap:12px}
+.band{display:grid;grid-template-columns:210px 1fr;gap:22px;align-items:center}
+.band .bl{font-size:17px;font-weight:700;letter-spacing:-.02em}
+.band .bl em{display:block;font-style:normal;font-size:13px;color:var(--muted);font-weight:400;margin-top:3px}
+.band .br{display:flex;flex-wrap:wrap;gap:7px}
+.b{border-radius:10px;padding:12px 15px;font-size:13.5px;font-weight:500;background:var(--neutral);color:var(--ink-2)}
+.b.cm,.b.cs,.b.ci,.b.cu,.b.ch{background:var(--neutral);color:var(--ink-2);
+  border-left:4px solid transparent;padding-left:13px}
+.b.cm{border-left-color:var(--ms)} .b.cs{border-left-color:var(--ss)}
+.b.ci{border-left-color:var(--is)} .b.cu{border-left-color:var(--us)} .b.ch{border-left-color:var(--hs)}
+.arrowline{display:flex;align-items:center;gap:10px;padding-left:232px;color:var(--faint);
+           font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.arrowline i{flex:1;height:1px;background:var(--rule);display:block}
+
+
+/* ——— platform detail ——— */
+.tape{height:9px;border-radius:5px;width:120px;margin-bottom:1.5rem}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pane{border-radius:26px;padding:34px 30px;display:flex;flex-direction:column}
+.pane .ph{font-size:27px;font-weight:700;letter-spacing:-.034em;margin-bottom:3px}
+.pane .pk{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;
+          text-transform:uppercase;opacity:.5;margin-bottom:24px}
+.pane ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.pane li{background:var(--row);border-radius:13px;padding:15px 18px;font-size:16.5px;
+         font-weight:600;letter-spacing:-.016em;line-height:1.25}
+.pane li em{display:block;font-style:normal;font-size:13.5px;font-weight:400;color:var(--ink-2);
+            opacity:.6;margin-top:4px;line-height:1.35}
+.pane{background:var(--neutral)}
+.pane .ph{display:flex;align-items:center;gap:11px}
+.pane .ph i{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.pane li{background:#fff}
+.subhead{font-size:clamp(19px,1.9vw,29px);font-weight:500;color:var(--muted);
+         letter-spacing:-.024em;line-height:1.25;max-width:26ch;margin:-.2rem 0 2.4rem}
+.eg{margin-top:20px;border-radius:14px;padding:16px 20px;background:var(--neutral);
+    font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.eg b{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;
+      text-transform:uppercase;color:var(--faint);display:block;margin-bottom:6px;font-weight:400}
+.ours{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.14em;
+      text-transform:uppercase;background:var(--m);color:var(--md);border-radius:6px;padding:5px 9px;margin-top:10px}
+@media (max-width:1080px){ .duo{grid-template-columns:1fr} }
+
+/* ——— questions ——— */
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.q{border-radius:24px;padding:32px 28px;background:var(--neutral);display:flex;flex-direction:column}
+.q .qn{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--faint);margin-bottom:16px}
+.q h3{font-size:25px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:12px}
+.q p{font-size:14.5px;color:var(--muted);line-height:1.5}
+
+.title-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:6vh}
+.bar{display:flex;gap:6px;margin-top:2.8rem;max-width:700px}
+.bar i{height:14px;border-radius:7px;flex:1;display:block}
+.meta{display:flex;gap:44px;margin-top:2.6rem;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--muted)}
+.meta div span{display:block;color:var(--faint);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
+.key{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:1.9rem}
+.key div{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--ink-2)}
+.key i{width:13px;height:13px;border-radius:4px;display:block}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.r1{transition-delay:.05s} .r2{transition-delay:.11s} .r3{transition-delay:.17s}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media (max-width:1080px){
+  body{scroll-snap-type:none}
+  .slide{min-height:auto;padding:7vh 6vw 2vh}
+  .five,.ppl,.scr,.eng,.groups,.qs,.band{grid-template-columns:1fr}
+  .s7,.s6,.s5{grid-template-columns:1fr}
+  .steps::before{display:none}
+  .st .who{height:auto;margin-bottom:8px}
+  .st .mk{margin-bottom:12px}
+  .thing,.per,.sc,.en,.grp{min-height:0}
+  .arrowline{padding-left:0}
+  .lk,.lk tbody,.lk tr,.lk td{display:block;width:100%}
+  .lk thead{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="slide">
+  <div class="eyebrow reveal">WorkPerks</div>
+  <div class="title-wrap">
+    <h1 class="reveal r1">How it all<br>fits together.</h1>
+    <p class="dek reveal r2">A company gives money to its people for health, wellbeing and everyday life. This is everything that has to exist for that to actually work.</p>
+    <div class="bar reveal r2">
+      <i style="background:var(--ms)"></i><i style="background:var(--ss)"></i>
+      <i style="background:var(--is)"></i><i style="background:var(--us)"></i><i style="background:var(--hs)"></i>
+    </div>
+    <div class="meta reveal r3">
+      <div><span>Start here</span>Three journeys</div>
+      <div><span>Then</span>Six screens, seven platforms</div>
+      <div><span>Colour</span>Which of the five things it belongs to</div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Scroll to move through the deck</div>
+</section>
+
+<!-- ONE SENTENCE -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">01 · The whole thing</div>
+    <div class="mid">
+      <p class="say reveal r1">Money goes into a <b class="bm">wallet</b>. People spend it on <b class="bs">benefits</b>. They also get <b class="bi">insurance</b>. We keep nudging them with <b class="bu">rewards</b>. And there is always <b class="bh">someone to help</b>.</p>
+    </div>
+  </div>
+  <div class="foot reveal r3">Everything in this deck is one of those five things, or the plumbing under them</div>
+</section>
+
+<!-- FIVE THINGS -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">02 · The five things</div>
+    <h1 class="reveal r1">What people get.</h1>
+    <p class="dek reveal r1">Each one has a colour. It stays the same for the rest of the deck.</p>
+    <div class="five reveal r2">
+      <div class="thing tm"><div class="em">💰</div><div class="tt">Flexi &amp;<br>wallet</div>
+        <div class="tw">Where the money comes from, where it sits, when it runs out.</div>
+        <ul><li>Employee picks a benefit</li><li>Company gives a budget</li><li>Wallet, vouchers, points</li><li>Expiry dates</li></ul></div>
+      <div class="thing ts"><div class="em">🛒</div><div class="tt">Benefits</div>
+        <div class="tw">What they can actually spend it on.</div>
+        <ul><li>11 salary benefits</li><li>19 company-paid ones</li><li>6 discount-only</li><li>5 live at launch</li></ul></div>
+      <div class="thing ti"><div class="em">🛡️</div><div class="tt">Insurance</div>
+        <div class="tw">The cover they already have and the one moment it matters.</div>
+        <ul><li>Policy and e-card</li><li>Family members</li><li>Making a claim</li><li>Finding a hospital</li></ul></div>
+      <div class="thing tu"><div class="em">👏</div><div class="tt">Rewards</div>
+        <div class="tw">Getting people to actually open the app.</div>
+        <ul><li>Praise and awards</li><li>Team challenges</li><li>Reminders</li><li>Birthday gifts</li></ul></div>
+      <div class="thing th"><div class="em">🤝</div><div class="tt">Help</div>
+        <div class="tw">Someone to sort it out when it goes wrong.</div>
+        <ul><li>Booking help</li><li>Support queue</li><li>What I used so far</li><li>Bills and refunds</li></ul></div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Only benefits is a list of things · the other four are systems</div>
+</section>
+
+<!-- PEOPLE -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">03 · Who is involved</div>
+    <h1 class="reveal r1">Five kinds of people.</h1>
+    <p class="dek reveal r1">Everything that gets built is for one of them.</p>
+    <div class="ppl reveal r2">
+      <div class="per"><div class="em">🧑‍💼</div><div class="pt">The employee</div>
+        <div class="pw">Gets the money, spends it, claims insurance, asks for help.</div>
+        <div class="pj">Uses it</div></div>
+      <div class="per"><div class="em">🏢</div><div class="pt">HR</div>
+        <div class="pw">Decides the budget, who gets what, and what is switched on.</div>
+        <div class="pj">Sets it up</div></div>
+      <div class="per"><div class="em">🏋️</div><div class="pt">The supplier</div>
+        <div class="pw">The gym, clinic, therapist or brand that actually delivers.</div>
+        <div class="pj">Delivers it</div></div>
+      <div class="per"><div class="em">🧾</div><div class="pt">Finance</div>
+        <div class="pw">Pays the suppliers, bills the company, checks the numbers add up.</div>
+        <div class="pj">Settles it</div></div>
+      <div class="per"><div class="em">🎧</div><div class="pt">Ops &amp; support</div>
+        <div class="pw">Fixes what goes wrong. Chases claims, sorts bookings, answers the ticket.</div>
+        <div class="pj">Keeps it running</div></div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Five people · six apps and portals · seven platforms behind them</div>
+</section>
+
+<!-- JOURNEY 1 -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">04 · Journey one</div>
+    <h1 class="reveal r1">Priya joins a gym.</h1>
+    <p class="dek reveal r1">Her company pays. She does not spend a rupee. Follow it end to end.</p>
+    <div class="mid">
+      <div class="rail reveal r2">
+        <div class="steps s7">
+          <div class="st on"><div class="who">HR</div><div class="mk m">1</div>
+            <div class="act">Sets a wellness budget</div><div class="sub">₹6,000 a year for everyone in Bengaluru</div>
+            <span class="pill m">Wallet</span></div>
+          <div class="st on"><div class="who">System</div><div class="mk m">2</div>
+            <div class="act">Money lands in her app</div><div class="sub">She did not ask for it. It just appears.</div>
+            <span class="pill m">Wallet</span></div>
+          <div class="st on"><div class="who">Priya</div><div class="mk s">3</div>
+            <div class="act">Finds a gym near her</div><div class="sub">Only ones we have a rate with, in her city</div>
+            <span class="pill s">Benefits</span></div>
+          <div class="st on"><div class="who">Priya</div><div class="mk s">4</div>
+            <div class="act">Scans a QR at the door</div><div class="sub">No card, no payment, no reimbursement form</div>
+            <span class="pill s">Benefits</span></div>
+          <div class="st on"><div class="who">Gym</div><div class="mk s">5</div>
+            <div class="act">Confirms she showed up</div><div class="sub">On the supplier portal, same second</div>
+            <span class="pill s">Supplier</span></div>
+          <div class="st on"><div class="who">Finance</div><div class="mk m">6</div>
+            <div class="act">Pays the gym, bills the company</div><div class="sub">At our negotiated rate, monthly</div>
+            <span class="pill m">Wallet</span></div>
+          <div class="st on"><div class="who">HR</div><div class="mk u">7</div>
+            <div class="act">Sees 62% used it</div><div class="sub">The number they renew the contract on</div>
+            <span class="pill n">Reports</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Seven steps · four different people · two screens Priya never sees</div>
+</section>
+
+<!-- JOURNEY 2 -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">05 · Journey two</div>
+    <h1 class="reveal r1">Priya picks her<br>salary benefits.</h1>
+    <p class="dek reveal r1">Once a year. Her own salary, arranged to save tax. Hard deadline.</p>
+    <div class="mid">
+      <div class="rail reveal r2">
+        <div class="steps s6">
+          <div class="st on"><div class="who">HR</div><div class="mk m">1</div>
+            <div class="act">Opens the window</div><div class="sub">Two weeks in April, closes on payroll date</div>
+            <span class="pill m">Flexi</span></div>
+          <div class="st on"><div class="who">Priya</div><div class="mk m">2</div>
+            <div class="act">Picks what she wants</div><div class="sub">Gym, health checkup, books, laptop — up to a limit each</div>
+            <span class="pill m">Flexi</span></div>
+          <div class="st on"><div class="who">Priya</div><div class="mk s">3</div>
+            <div class="act">Spends it through the year</div><div class="sub">Same benefits list, but from her own declared amount</div>
+            <span class="pill s">Benefits</span></div>
+          <div class="st on"><div class="who">Priya</div><div class="mk m">4</div>
+            <div class="act">Uploads her bills</div><div class="sub">Proof that she actually spent it</div>
+            <span class="pill m">Flexi</span></div>
+          <div class="st on"><div class="who">Finance</div><div class="mk m">5</div>
+            <div class="act">Checks the bills</div><div class="sub">Approve, query, or reject before cutoff</div>
+            <span class="pill m">Flexi</span></div>
+          <div class="st on"><div class="who">Payroll</div><div class="mk m">6</div>
+            <div class="act">Applies the tax saving</div><div class="sub">Whatever she did not spend comes back as taxed salary</div>
+            <span class="pill m">Flexi</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Almost every step is one engine · flexi is self-contained, and it has the hardest deadline</div>
+</section>
+
+<!-- JOURNEY 3 -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">06 · Journey three</div>
+    <h1 class="reveal r1">Priya's mother<br>goes to hospital.</h1>
+    <p class="dek reveal r1">The worst day. This is the journey that decides whether they trust the app.</p>
+    <div class="mid">
+      <div class="rail reveal r2">
+        <div class="steps s6">
+          <div class="st on"><div class="who">HR</div><div class="mk i">1</div>
+            <div class="act">Loads the policy</div><div class="sub">Cover amount, who is included, when you can add people</div>
+            <span class="pill i">Insurance</span></div>
+          <div class="st on"><div class="who">Priya</div><div class="mk i">2</div>
+            <div class="act">Adds her mother</div><div class="sub">Done in January, long before it mattered</div>
+            <span class="pill i">Insurance</span></div>
+          <div class="st on"><div class="who">Priya</div><div class="mk i">3</div>
+            <div class="act">Finds a cashless hospital</div><div class="sub">Nearest one her policy actually covers</div>
+            <span class="pill i">Insurance</span></div>
+          <div class="st on"><div class="who">Priya</div><div class="mk i">4</div>
+            <div class="act">Starts the claim</div><div class="sub">From the app, at 2am, from the waiting room</div>
+            <span class="pill i">Insurance</span></div>
+          <div class="st on"><div class="who">Ops</div><div class="mk h">5</div>
+            <div class="act">Chases it for her</div><div class="sub">One person to call, not an insurer helpline</div>
+            <span class="pill h">Help</span></div>
+          <div class="st on"><div class="who">Priya</div><div class="mk i">6</div>
+            <div class="act">Watches the status move</div><div class="sub">Submitted → approved → settled, without phoning anyone</div>
+            <span class="pill i">Insurance</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Without this journey the app is a discounts app, and HR keeps a second vendor for the serious part</div>
+</section>
+
+<!-- SCREENS -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">07 · The screens</div>
+    <h1 class="reveal r1">Six places<br>people log in.</h1>
+    <p class="dek reveal r1">Every step in those three journeys happened on one of these six.</p>
+    <div class="scr reveal r2" style="row-gap:20px">
+      <div class="sc"><div class="em">📱</div><div class="st2">Employee app</div>
+        <div class="sw">Priya's whole world. Balance, benefits, claims, rewards, history.</div><div class="tag">Employee</div></div>
+      <div class="sc"><div class="em">💻</div><div class="st2">Employee website</div>
+        <div class="sw">Same thing on a laptop. Mostly used in declaration season.</div><div class="tag">Employee</div></div>
+      <div class="sc"><div class="em">🏢</div><div class="st2">HR portal</div>
+        <div class="sw">Budgets, who gets what, what is switched on, and the usage report.</div><div class="tag">HR</div></div>
+      <div class="sc"><div class="em">🏋️</div><div class="st2">Supplier portal</div>
+        <div class="sw">Where the gym signs up, confirms visits and asks to get paid.</div><div class="tag">Supplier</div></div>
+      <div class="sc"><div class="em">🧾</div><div class="st2">Finance portal</div>
+        <div class="sw">Paying suppliers, billing companies, checking the numbers add up.</div><div class="tag">Finance</div></div>
+      <div class="sc"><div class="em">🎧</div><div class="st2">Support portal</div>
+        <div class="sw">One queue for every problem, whatever it is about.</div><div class="tag">Ops &amp; support</div></div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Two for employees · one for HR · one for suppliers · one for finance · one for ops</div>
+</section>
+
+<!-- ENGINES -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">08 · The seven platforms</div>
+    <h1 class="reveal r1">Seven platforms.</h1>
+    <p class="dek reveal r1">Screens are what you see. These are what do the work. One slide each, next.</p>
+    <div class="eng reveal r2" style="row-gap:16px">
+      <div class="en em1"><div class="et">Flexi</div>
+        <div class="ew">The yearly declaration window, the limits per head, the bill checking.</div><div class="ek">Flexi &amp; wallet</div></div>
+      <div class="en em1"><div class="et">Wallet</div>
+        <div class="ew">Holds the balance, the vouchers and the points. Knows when they expire.</div><div class="ek">Flexi &amp; wallet</div></div>
+      <div class="en es1"><div class="et">Benefits</div>
+        <div class="ew">What is on offer, who can see it, booking and check-in.</div><div class="ek">Benefits</div></div>
+      <div class="en es1"><div class="et">Supplier</div>
+        <div class="ew">Signing up gyms and clinics, agreeing rates, confirming visits, paying them.</div><div class="ek">Benefits</div></div>
+      <div class="en ei1"><div class="et">Insurance &amp; claims</div>
+        <div class="ew">Policies, family members, claims and cashless hospitals.</div><div class="ek">Insurance</div></div>
+      <div class="en eu1"><div class="et">Rewards &amp; recognition</div>
+        <div class="ew">Awards, challenges, reminders and birthday gifts.</div><div class="ek">Rewards</div></div>
+      <div class="en eh1"><div class="et">Help desk</div>
+        <div class="ew">The support queue, the history, the refunds.</div><div class="ek">Help</div></div>
+      <div class="en" style="background:#F9F9F7;border:1px dashed #E0E0DE">
+        <div class="et" style="color:var(--muted)">Next seven slides</div>
+        <div class="ew">One each — what HR sets up, what the employee does.</div></div>
+    </div>
+  </div>
+  <div class="foot reveal r3">One platform can serve several screens · that is the point of building them separately</div>
+</section>
+
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">Platform 01 of 7</div>
+    <div class="tape reveal" style="background:var(--ms)"></div>
+    <h1 class="reveal r1">Flexi</h1>
+    <p class="subhead reveal r1">Choosing benefits from your own salary.</p>
+    <div class="mid">
+      <div class="duo reveal r2">
+        <div class="pane"><div class="ph">HR sets up</div><div class="pk">Employer side</div>
+          <ul><li>Which of the 11 heads are on<em>Gym, health checkup, books, laptop, LTA, and so on</em></li><li>A limit for each head<em>Some set by law, some by company policy</em></li><li>When the window opens and shuts<em>Usually two weeks, locked on payroll date</em></li><li>Who is eligible<em>Often only people on the old tax regime</em></li></ul></div>
+        <div class="pane"><div class="ph"><i style="background:var(--ms)"></i>Employee declares</div><div class="pk">App side</div>
+          <ul><li>Picks old or new tax regime<em>Decides whether any of this is worth doing</em></li><li>Says how much against each head<em>₹24,000 to gym, ₹5,000 to health checkup</em></li><li>Uploads bills through the year<em>Proof that the money was actually spent</em></li><li>Sees what was approved<em>And what got rejected, with a reason</em></li></ul></div>
+      </div>
+      <div class="eg reveal r3"><b>For example</b>Priya declares ₹24,000 under the gym head in April. She pays her gym monthly, uploads the receipts, and by March her taxable salary is ₹24,000 lower. Anything she did not spend comes back as normal taxed salary.</div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Hardest deadline in the product · payroll cutoff does not move</div>
+</section>
+
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">Platform 02 of 7</div>
+    <div class="tape reveal" style="background:var(--ms)"></div>
+    <h1 class="reveal r1">Wallet</h1>
+    <p class="subhead reveal r1">Where the money sits and expires.</p>
+    <div class="mid">
+      <div class="duo reveal r2">
+        <div class="pane"><div class="ph">HR sets up</div><div class="pk">Employer side</div>
+          <ul><li>Budget per employee group<em>₹6,000 for junior, ₹15,000 for senior, say</em></li><li>Separate pockets per category<em>Wellness money cannot be spent on gadgets</em></li><li>Expiry and rollover rules<em>Use it by March, or lose it, or carry half over</em></li><li>When top-ups happen<em>On joining, on a work anniversary, on a festival</em></li></ul></div>
+        <div class="pane"><div class="ph"><i style="background:var(--ms)"></i>Employee sees</div><div class="pk">App side</div>
+          <ul><li>Balance, pocket by pocket<em>₹6,000 wellness · ₹3,000 learning · 450 points</em></li><li>What expires when<em>With a reminder before it does</em></li><li>Points kept separate<em>Earned, not given — different rules, different tax</em></li><li>Every transaction<em>Where it went and what is left</em></li></ul></div>
+      </div>
+      <div class="eg reveal r3"><b>For example</b>HR loads ₹6,000 of wellness money for everyone in Bengaluru on 1 April. Priya never applies for it — it is simply there when she opens the app. It expires on 31 March, and she gets a nudge in January if she has not touched it.</div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Five of the six screens read from wallet · the most shared thing we build</div>
+</section>
+
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">Platform 03 of 7</div>
+    <div class="tape reveal" style="background:var(--ss)"></div>
+    <h1 class="reveal r1">Benefits</h1>
+    <p class="subhead reveal r1">What people can actually spend it on.</p>
+    <div class="mid">
+      <div class="duo reveal r2">
+        <div class="pane"><div class="ph">HR sets up</div><div class="pk">Employer side</div>
+          <ul><li>Which categories are switched on<em>From 19 company-paid and 6 discount-only</em></li><li>Budget and cap per category<em>₹4,000 a year on physiotherapy, for instance</em></li><li>Who each one covers<em>Self only, or spouse, children, parents too</em></li><li>Which cities are live<em>Only where we actually have suppliers</em></li></ul></div>
+        <div class="pane"><div class="ph"><i style="background:var(--ss)"></i>Employee uses</div><div class="pk">App side</div>
+          <ul><li>Browses what is available to them<em>They never see something they cannot use</em></li><li>Says who it is for<em>Themselves, their spouse, their mother</em></li><li>Books a slot or scans a QR<em>No payment, no form, no reimbursement</em></li><li>Rates it afterwards<em>Which feeds the supplier scorecard</em></li></ul></div>
+      </div>
+      <div class="eg reveal r3"><b>For example</b>HR switches on teleconsultation, gym, mental health and annual checkup for Bengaluru. Priya books a therapy session for herself and a health checkup for her father — two categories, two different rules about who is covered.</div>
+    </div>
+  </div>
+  <div class="foot reveal r3">The only part of the product that is a list · everything else is a system</div>
+</section>
+
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">Platform 04 of 7</div>
+    <div class="tape reveal" style="background:var(--ss)"></div>
+    <h1 class="reveal r1">Supplier</h1>
+    <p class="subhead reveal r1">The gyms and clinics on the other side.</p>
+    <div class="mid">
+      <div class="duo reveal r2">
+        <div class="pane"><div class="ph">HR sets up</div><div class="pk">Employer side</div>
+          <ul><li>Rate card and margin band<em>Better rate as volume goes up</em></li><li>How they connect<em>Big chain, mid-size, or a single studio</em></li><li>Cities and capacity<em>How many slots, where, per week</em></li><li>Quality scorecard<em>Ratings, no-shows, complaint rate</em></li></ul></div>
+        <div class="pane"><div class="ph"><i style="background:var(--ss)"></i>Supplier does</div><div class="pk">Supplier portal</div>
+          <ul><li>Signs up and uploads papers<em>Licence, GST, bank details</em></li><li>Publishes slots or inventory<em>What is bookable, and when</em></li><li>Confirms the person turned up<em>A tap in their portal, or the QR does it</em></li><li>Raises an invoice<em>Against confirmed visits only</em></li></ul></div>
+      </div>
+      <div class="eg reveal r3"><b>For example</b>A single-studio yoga place in Indiranagar signs up in the lowest tier — no system to connect, just a QR code on their desk. Priya scans it, they see the visit appear, and they invoice us at the end of the month.</div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Three tiers · a chain gets a direct connection, a single studio gets a QR code</div>
+</section>
+
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">Platform 05 of 7</div>
+    <div class="tape reveal" style="background:var(--is)"></div>
+    <h1 class="reveal r1">Insurance &amp; claims</h1>
+    <p class="subhead reveal r1">The part that decides whether they trust us.</p>
+    <div class="mid">
+      <div class="duo reveal r2">
+        <div class="pane"><div class="ph">HR sets up</div><div class="pk">Employer side</div>
+          <ul><li>Loads the policy<em>Cover amount, what is included, what is not</em></li><li>Who can be added<em>Spouse, children, parents — and how many</em></li><li>When people can be added<em>On joining, marriage, a birth, or a yearly window</em></li><li>Approves additions<em>Then it goes to the insurer to confirm</em></li></ul></div>
+        <div class="pane"><div class="ph"><i style="background:var(--is)"></i>Employee does</div><div class="pk">App side</div>
+          <ul><li>Adds family and a nominee<em>The record every other part of the app reads</em></li><li>Buys extra cover if they want<em>Their own money, on top of the company policy</em></li><li>Finds a cashless hospital<em>Nearest one their policy actually covers</em></li><li>Raises a claim and watches it<em>Submitted → approved → settled, without phoning</em></li></ul></div>
+      </div>
+      <div class="eg reveal r3"><b>For example</b>Priya adds her mother in January. In August her mother is admitted. Priya finds a cashless hospital from the app at 2am, starts the claim from the waiting room, and watches the status change over the next four days.</div>
+    </div>
+  </div>
+  <div class="foot reveal r3">We already run the insurance and claims side · the one part we do not have to buy</div>
+</section>
+
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">Platform 06 of 7</div>
+    <div class="tape reveal" style="background:var(--us)"></div>
+    <h1 class="reveal r1">Rewards &amp; recognition</h1>
+    <p class="subhead reveal r1">Getting people to actually use it.</p>
+    <div class="mid">
+      <div class="duo reveal r2">
+        <div class="pane"><div class="ph">HR sets up</div><div class="pk">Employer side</div>
+          <ul><li>Recognition budget and rules<em>Who can nominate, how much, who approves</em></li><li>Team challenges<em>Step counts and streaks — teams, never individuals</em></li><li>Gifting calendar<em>Birthdays and work anniversaries, automatically</em></li><li>Reminder rules<em>How often, which channel, which hours</em></li></ul></div>
+        <div class="pane"><div class="ph"><i style="background:var(--us)"></i>Employee does</div><div class="pk">App side</div>
+          <ul><li>Nominates a colleague<em>Peer to peer, or manager to team</em></li><li>Joins a challenge<em>Opt-in — health data is never ranked without consent</em></li><li>Spends the points earned<em>Separate pocket, separate expiry</em></li><li>Gets a nudge before expiry<em>The single highest-opened message we send</em></li></ul></div>
+      </div>
+      <div class="eg reveal r3"><b>For example</b>Priya's manager recognises her for a launch. She gets 500 points, redeemable in the same benefits list. On her work anniversary a gift voucher arrives automatically, pulled from the company's HR system.</div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Points must never come out of the benefit wallet · different funder, different tax</div>
+</section>
+
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">Platform 07 of 7</div>
+    <div class="tape reveal" style="background:var(--hs)"></div>
+    <h1 class="reveal r1">Help desk</h1>
+    <p class="subhead reveal r1">One queue, every problem.</p>
+    <div class="mid">
+      <div class="duo reveal r2">
+        <div class="pane"><div class="ph">HR sets up</div><div class="pk">Employer side</div>
+          <ul><li>Escalation path and response times<em>Who picks it up, and by when</em></li><li>Who gets a concierge<em>Everyone, or only senior staff</em></li><li>Who approves refunds<em>And up to what amount</em></li><li>Who can see reports<em>Aggregate only — counselling is never individual</em></li></ul></div>
+        <div class="pane"><div class="ph"><i style="background:var(--hs)"></i>Employee does</div><div class="pk">App side</div>
+          <ul><li>Raises one ticket for anything<em>Benefits, claims, bookings — same place</em></li><li>Asks someone to sort a booking<em>Finding a slot, rescheduling, chasing a clinic</em></li><li>Claims a refund<em>For anything the cashless route could not cover</em></li><li>Sees everything they have used<em>One timeline, all categories, balance left</em></li></ul></div>
+      </div>
+      <div class="eg reveal r3"><b>For example</b>Priya's physiotherapy slot gets cancelled by the clinic. She raises one ticket. The same person who handles her mother's claim status handles this too — she never has to work out which team to ask.</div>
+    </div>
+  </div>
+  <div class="foot reveal r3">It is a service, not a benefit · nobody spends wallet money on getting help</div>
+</section>
+
+<!-- LINK GRID -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">09 · The links</div>
+    <h1 class="reveal r1">Which app or portal<br>uses which platform.</h1>
+    <div class="key reveal r1" style="margin-top:1.4rem">
+      <div><i style="background:var(--ms)"></i>Flexi &amp; wallet</div>
+      <div><i style="background:var(--ss)"></i>Benefits</div>
+      <div><i style="background:var(--is)"></i>Insurance</div>
+      <div><i style="background:var(--us)"></i>Rewards</div>
+      <div><i style="background:var(--hs)"></i>Help</div>
+    </div>
+    <div class="mid">
+      <table class="lk reveal r2">
+        <thead><tr><th class="wh"></th><th>Flexi</th><th>Wallet</th><th>Benefits</th><th>Supplier</th><th>Insurance<br>&amp; claims</th><th>Rewards &amp;<br>recognition</th><th>Help<br>desk</th></tr></thead>
+        <tbody>
+          <tr><td class="wh">Employee app</td>
+            <td><i class="node m"></i></td><td><i class="node m"></i></td><td><i class="node s"></i></td><td><i class="node"></i></td>
+            <td><i class="node i"></i></td><td><i class="node u"></i></td><td><i class="node h"></i></td></tr>
+          <tr><td class="wh">Employee website</td>
+            <td><i class="node m"></i></td><td><i class="node m"></i></td><td><i class="node s"></i></td><td><i class="node"></i></td>
+            <td><i class="node i"></i></td><td><i class="node u"></i></td><td><i class="node h"></i></td></tr>
+          <tr><td class="wh">HR portal</td>
+            <td><i class="node m"></i></td><td><i class="node m"></i></td><td><i class="node s"></i></td><td><i class="node"></i></td>
+            <td><i class="node i"></i></td><td><i class="node u"></i></td><td><i class="node h"></i></td></tr>
+          <tr><td class="wh">Supplier portal</td>
+            <td><i class="node"></i></td><td><i class="node"></i></td><td><i class="node s"></i></td><td><i class="node s"></i></td>
+            <td><i class="node"></i></td><td><i class="node"></i></td><td><i class="node"></i></td></tr>
+          <tr><td class="wh">Finance portal</td>
+            <td><i class="node"></i></td><td><i class="node m"></i></td><td><i class="node"></i></td><td><i class="node s"></i></td>
+            <td><i class="node"></i></td><td><i class="node u"></i></td><td><i class="node"></i></td></tr>
+          <tr><td class="wh">Support portal</td>
+            <td><i class="node m"></i></td><td><i class="node m"></i></td><td><i class="node s"></i></td><td><i class="node"></i></td>
+            <td><i class="node i"></i></td><td><i class="node"></i></td><td><i class="node h"></i></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="foot reveal r3">Wallet is used by five of six screens · build it once, properly</div>
+</section>
+
+<!-- OUTSIDE -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">10 · Outside systems</div>
+    <h1 class="reveal r1">What we have<br>to talk to.</h1>
+    <p class="dek reveal r1">Most of these belong to someone else, and every new client means wiring them up again. One of them we already own.</p>
+    <div class="groups reveal r2">
+      <div class="grp"><div class="gt">Their HR system</div>
+        <div class="gk">Who works here, who left, whose birthday it is</div>
+        <ul><li>Darwinbox</li><li>SAP SuccessFactors</li><li>Workday</li><li>Keka · Zoho People</li><li>greytHR</li></ul></div>
+      <div class="grp"><div class="gt">Their payroll</div>
+        <div class="gk">Tax savings have to reach the salary slip</div>
+        <ul><li>Often the same vendor</li><li>ADP · Ramco</li><li>Or their own in-house one</li></ul></div>
+      <div class="grp" style="background:var(--m)"><div class="gt" style="color:var(--md)">Insurance</div>
+        <div class="gk" style="color:var(--md);opacity:.65">Policies, claims and the hospital network</div>
+        <ul><li>Vidal Healthcare</li><li>Our cashless hospital list</li></ul>
+        <span class="ours">Already ours</span></div>
+      <div class="grp"><div class="gt">The suppliers</div>
+        <div class="gk">Three sizes, three ways of connecting</div>
+        <ul><li>Chains — Cult.fit, Anytime Fitness</li><li>Mid-size — supplier portal</li><li>Single studios — a QR code</li></ul></div>
+      <div class="grp"><div class="gt">Money &amp; messages</div>
+        <div class="gk">Paying out and reaching people</div>
+        <ul><li>Bank payouts</li><li>Tax and e-invoicing</li><li>WhatsApp · SMS · email</li></ul></div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Their HR system decides how long a deal takes to close · insurance is the one we do not have to buy</div>
+</section>
+
+<!-- ONE PAGE -->
+<section class="slide">
+  <div class="body">
+    <div class="eyebrow reveal">11 · All of it</div>
+    <h1 class="reveal r1">One page.</h1>
+    <div class="mid">
+      <div class="stack reveal r2">
+        <div class="band"><div class="bl">People<em>Who it is for</em></div>
+          <div class="br"><span class="b">Employee</span><span class="b">HR</span><span class="b">Supplier</span><span class="b">Finance</span><span class="b">Ops &amp; support</span></div></div>
+        <div class="arrowline"><i></i><span>log in to</span><i></i></div>
+        <div class="band"><div class="bl">Apps &amp; portals<em>What they see</em></div>
+          <div class="br"><span class="b">Employee app</span><span class="b">Employee website</span><span class="b">HR portal</span>
+            <span class="b">Supplier portal</span><span class="b">Finance portal</span><span class="b">Support portal</span></div></div>
+        <div class="arrowline"><i></i><span>which run on</span><i></i></div>
+        <div class="band"><div class="bl">Platforms<em>What does the work</em></div>
+          <div class="br"><span class="b cm">Flexi</span><span class="b cm">Wallet</span><span class="b cs">Benefits</span>
+            <span class="b cs">Supplier</span><span class="b ci">Insurance &amp; claims</span><span class="b cu">Rewards &amp; recognition</span>
+            <span class="b ch">Help desk</span></div></div>
+        <div class="arrowline"><i></i><span>and talking to</span><i></i></div>
+        <div class="band"><div class="bl">Outside<em>Not ours</em></div>
+          <div class="br"><span class="b">Their HR system</span><span class="b">Their payroll</span><span class="b">The insurer</span>
+            <span class="b">Hospitals</span><span class="b">Suppliers</span><span class="b">Banks</span><span class="b">Tax</span><span class="b">WhatsApp &amp; SMS</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot reveal r3">Read it top to bottom · that is the order things happen in</div>
+</section>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

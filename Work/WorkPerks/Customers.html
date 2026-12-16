@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who Buys First</title>
+<style>
+  :root{
+    --bg:#E9E4D6;
+    --card:#F7F4EB;
+    --card-line:#DDD6C2;
+    --ink:#1C2420;
+    --ink-soft:#5C5A4E;
+    --teal:#3E7A63;
+    --teal-soft:#6E9884;
+    --amber:#B98B3E;
+    --coral:#B35B3E;
+    --navy:#3A5E82;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--bg); color:var(--ink); font-family:"Helvetica Neue",Arial,sans-serif;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 2rem;}
+  .mono{font-family:"Courier New",monospace;}
+
+  /* ===== HERO ===== */
+  header.hero{padding:3.4rem 0 0;}
+  .eyebrow{display:flex; align-items:center; gap:.8rem; margin:0 0 1.6rem;}
+  .eyebrow .dash{width:34px; height:1.5px; background:var(--ink-soft);}
+  .eyebrow span{font-family:"Courier New",monospace; text-transform:uppercase; letter-spacing:.2em; font-size:.72rem; color:var(--ink-soft);}
+
+  h1.display{font-family:"Helvetica Neue",Arial,sans-serif; font-weight:800; font-size:3.3rem; line-height:1.05; margin:0 0 1.6rem; letter-spacing:-.01em;}
+  h1.display .accent{color:var(--teal);}
+
+  .hero-sub{font-size:1.05rem; color:var(--ink-soft); max-width:66ch; line-height:1.65; margin:0 0 2rem;}
+
+  .stat-strip{background:var(--card); border:1px solid var(--card-line); border-radius:16px; padding:1.5rem 1.8rem; display:flex; flex-wrap:wrap; gap:2.6rem; margin-bottom:0;}
+  .stat{min-width:100px;}
+  .stat .num{font-weight:800; font-size:2rem; line-height:1;}
+  .stat .num .sub{font-family:"Courier New",monospace; font-weight:400; font-size:1.1rem; color:var(--ink-soft);}
+  .stat .lbl{font-family:"Courier New",monospace; text-transform:uppercase; letter-spacing:.1em; font-size:.68rem; color:var(--ink-soft); margin-top:.35rem;}
+
+  /* AXIS row */
+  .axis-row{display:grid; grid-template-columns:repeat(4,1fr); margin-top:2.4rem; border-top:1px solid var(--card-line);}
+  .axis{background:var(--card); border-right:1px solid var(--card-line); padding:1.6rem 1.5rem;}
+  .axis:last-child{border-right:none;}
+  .axis .axis-label{font-family:"Courier New",monospace; text-transform:uppercase; letter-spacing:.14em; font-size:.68rem; color:var(--teal-soft); margin:0 0 .6rem;}
+  .axis h3{font-weight:800; font-size:1.05rem; margin:0 0 .5rem;}
+  .axis p{font-size:.82rem; color:var(--ink-soft); line-height:1.55; margin:0;}
+
+  /* ===== SECTIONS ===== */
+  section{padding:3.2rem 0 0;}
+  section:last-of-type{padding-bottom:3.4rem;}
+  .num-label{display:flex; align-items:center; gap:.7rem; margin:0 0 1rem;}
+  .num-label .dash{width:26px; height:1.5px; background:var(--ink-soft);}
+  .num-label span{font-family:"Courier New",monospace; text-transform:uppercase; letter-spacing:.18em; font-size:.7rem; color:var(--ink-soft);}
+  h2.section-title{font-weight:800; font-size:1.7rem; margin:0 0 .7rem; letter-spacing:-.01em;}
+  h2.section-title .accent{color:var(--teal);}
+  .section-lede{font-size:.95rem; color:var(--ink-soft); max-width:64ch; line-height:1.6; margin:0 0 1.5rem;}
+
+  /* family strip */
+  .family-strip{background:var(--ink); border-radius:16px; padding:1.7rem 1.9rem; display:flex; flex-wrap:wrap; gap:1.4rem; align-items:center; justify-content:space-between;}
+  .family-strip p{margin:0; color:#DCE0D8; font-size:.94rem; line-height:1.55; max-width:52ch;}
+  .family-strip p b{color:#fff;}
+  .family-chips{display:flex; gap:.6rem; flex-wrap:wrap;}
+  .fchip{background:rgba(110,152,132,0.22); border:1px solid rgba(110,152,132,0.4); color:var(--teal-soft); font-size:.76rem; padding:.4rem .85rem; border-radius:20px; white-space:nowrap;}
+
+  /* funnel */
+  .funnel{display:flex; align-items:stretch; gap:.7rem; margin-bottom:1.1rem; flex-wrap:wrap;}
+  .fstep{background:var(--card); border:1px solid var(--card-line); border-radius:12px; padding:1.1rem 1rem; text-align:center; flex:1; min-width:110px;}
+  .fstep .num{font-weight:800; font-size:1.8rem;}
+  .fstep.kept{background:var(--teal);}
+  .fstep.kept .num{color:#fff;}
+  .fstep.kept .label{color:#DCE9E2;}
+  .fstep .label{font-size:.7rem; color:var(--ink-soft); margin-top:.3rem; line-height:1.3; font-family:"Courier New",monospace; text-transform:uppercase; letter-spacing:.05em;}
+  .farrow{align-self:center; color:#B7AF97; font-size:1.3rem;}
+
+  .eliminated{display:flex; flex-wrap:wrap; gap:.5rem; margin:.4rem 0 0;}
+  .elim-pill{background:#EFE6DA; color:#8C6B4A; font-size:.74rem; padding:.32rem .7rem; border-radius:20px; font-family:"Courier New",monospace;}
+
+  /* company grid */
+  .cgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:.8rem;}
+  .ccard{background:var(--card); border:1px solid var(--card-line); border-radius:14px; padding:1.1rem 1rem; position:relative;}
+  .ccard.new::after{content:"NEW"; position:absolute; top:.7rem; right:.7rem; font-family:"Courier New",monospace; font-size:.6rem; letter-spacing:.08em; color:var(--teal); background:rgba(62,122,99,0.14); padding:.15rem .45rem; border-radius:8px;}
+  .city-tag{display:inline-block; font-family:"Courier New",monospace; font-size:.62rem; text-transform:uppercase; letter-spacing:.06em; padding:.2rem .5rem; border-radius:6px; margin-bottom:.6rem; color:#fff;}
+  .city-tag.bengaluru{background:var(--navy);}
+  .city-tag.mumbai{background:var(--coral);}
+  .city-tag.delhi{background:var(--teal);}
+  .ccard .cname{font-weight:800; font-size:.92rem; margin:0 0 .7rem; line-height:1.25;}
+  .metric-row{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:.35rem;}
+  .metric-row .mlabel{font-family:"Courier New",monospace; font-size:.64rem; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em;}
+  .metric-row .mval{font-weight:800; font-size:.98rem;}
+  .metric-row .mval.budget{color:var(--amber);}
+  .ccard .whyline{font-size:.74rem; color:var(--ink-soft); border-top:1px solid var(--card-line); padding-top:.55rem; margin-top:.6rem; line-height:1.4;}
+
+  canvas{max-width:100%;}
+
+  /* why grid */
+  .why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:.9rem;}
+  .why-card{background:var(--card); border:1px solid var(--card-line); border-radius:14px; padding:1.2rem 1.1rem;}
+  .why-card .icon{font-size:1.5rem; display:block; margin-bottom:.6rem;}
+  .why-card .title{font-weight:800; font-size:.92rem; margin:0 0 .35rem;}
+  .why-card .body{font-size:.8rem; color:var(--ink-soft); margin:0; line-height:1.5;}
+
+  .hook-box{background:#E4EEE7; border-left:3px solid var(--teal); border-radius:0 12px 12px 0; padding:1.1rem 1.3rem; margin-top:1.2rem;}
+  .hook-box p{margin:0; font-size:.86rem; color:#264537; line-height:1.55;}
+  .hook-box b{color:#173327;}
+
+  .pitch-box{background:var(--ink); border-radius:16px; padding:2rem 2.2rem;}
+  .pitch-box .quote{font-family:"Helvetica Neue",Arial,sans-serif; font-weight:700; font-size:1.35rem; color:#fff; margin:0 0 1rem; line-height:1.4;}
+  .pitch-box .sub{font-size:.86rem; color:#B9C4BC; margin:0; line-height:1.6; max-width:60ch;}
+
+  footer{text-align:center; font-size:.76rem; color:#8C876F; padding:2.2rem 0 3rem; border-top:1px solid var(--card-line); margin-top:3rem; font-family:"Courier New",monospace;}
+
+  @media (max-width:760px){
+    h1.display{font-size:2.2rem;}
+    .axis-row{grid-template-columns:repeat(2,1fr);}
+    .axis{border-bottom:1px solid var(--card-line);}
+    .cgrid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:1fr;}
+    .funnel{flex-direction:column;}
+    .farrow{transform:rotate(90deg);}
+  }
+  @media (max-width:480px){
+    .cgrid{grid-template-columns:1fr;}
+    .axis-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow"><span class="dash"></span><span>Target customers &middot; who buys first</span></div>
+    <h1 class="display">Eight companies, sized, city-matched<br>and <span class="accent">worth calling</span>.</h1>
+    <p class="hero-sub">The list is built the same way for every name — headcount, city fit, and the specific reason to call. Estimates are flagged where they're a planning bet, not a fact.</p>
+
+    <div class="stat-strip">
+      <div class="stat"><div class="num">8</div><div class="lbl">Companies</div></div>
+      <div class="stat"><div class="num">3</div><div class="lbl">Cities matched</div></div>
+      <div class="stat"><div class="num">~15</div><div class="lbl">Names checked</div></div>
+      <div class="stat"><div class="num">7<span class="sub"> cut</span></div><div class="lbl">Wrong size</div></div>
+    </div>
+
+    <div class="axis-row">
+      <div class="axis">
+        <p class="axis-label">Axis 01</p>
+        <h3>Size</h3>
+        <p>1,000&ndash;10,000 employees, publicly reported and cross-checked.</p>
+      </div>
+      <div class="axis">
+        <p class="axis-label">Axis 02</p>
+        <h3>City</h3>
+        <p>HQ in Bengaluru, Mumbai or Delhi-NCR &mdash; our launch cities.</p>
+      </div>
+      <div class="axis">
+        <p class="axis-label">Axis 03</p>
+        <h3>Sector</h3>
+        <p>IT services or BFSI &mdash; where the pitch needs the least explaining.</p>
+      </div>
+      <div class="axis">
+        <p class="axis-label">Axis 04</p>
+        <h3>Confidence</h3>
+        <p>Every figure tagged sourced, derived, or an assumption.</p>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="num-label"><span class="dash"></span><span>Customer zero</span></div>
+    <div class="family-strip">
+      <p>We <b>are</b> Bajaj Finserv Health &mdash; so the Bajaj Group is our first customer, not our last resort. A pilot inside the family builds proof before anyone outside it sees a pitch.</p>
+      <div class="family-chips">
+        <span class="fchip">Bajaj Allianz General Insurance</span>
+        <span class="fchip">Bajaj Life Insurance</span>
+        <span class="fchip">Bajaj Finserv</span>
+        <span class="fchip">Bajaj Finance*</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="num-label"><span class="dash"></span><span>How we found eight</span></div>
+    <h2 class="section-title">Checked by hand, <span class="accent">not filtered</span> by database</h2>
+    <p class="section-lede">No paid company database yet &mdash; every name below was searched and verified individually.</p>
+
+    <div class="funnel">
+      <div class="fstep"><div class="num">~15</div><div class="label">checked</div></div>
+      <span class="farrow">&#8594;</span>
+      <div class="fstep"><div class="num">7</div><div class="label">cut, wrong size</div></div>
+      <span class="farrow">&#8594;</span>
+      <div class="fstep kept"><div class="num">8</div><div class="label">kept</div></div>
+    </div>
+
+    <div class="eliminated">
+      <span class="elim-pill">Persistent ~24k</span>
+      <span class="elim-pill">Coforge ~32.5k</span>
+      <span class="elim-pill">Zensar ~15k</span>
+      <span class="elim-pill">Birlasoft ~12.6k</span>
+      <span class="elim-pill">eClerx ~10&ndash;20k</span>
+      <span class="elim-pill">Route Mobile ~700</span>
+      <span class="elim-pill">Subex too small</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="num-label"><span class="dash"></span><span>The eight</span></div>
+    <h2 class="section-title">Size, city, and the <span class="accent">wellness budget</span> in play</h2>
+    <p class="section-lede">Not total company spend &mdash; specifically <b>employee wellness/engagement budget</b>. No company publishes this, so it's estimated: an India-wide industry benchmark of ₹3,000&ndash;8,000 per employee per year, multiplied by each company's headcount. Two layers of estimation stacked &mdash; a planning bet, not a sourced fact.</p>
+
+    <div style="position:relative; width:100%; height:280px; margin-bottom:1.6rem;">
+      <canvas id="companyChart" role="img" aria-label="Bar chart of eight target companies by employee count, color coded by city.">InterGlobe Technologies 10,200; CRISIL 6,950; Sonata Software 6,900; Happiest Minds 5,900; Mastek 5,300; Newgen Software 4,700; Angel One 3,800; Nucleus Software 2,250.</canvas>
+    </div>
+
+    <div class="cgrid">
+      <div class="ccard">
+        <span class="city-tag bengaluru">Bengaluru</span>
+        <p class="cname">Sonata Software</p>
+        <div class="metric-row"><span class="mlabel">Employees</span><span class="mval">6.9k</span></div>
+        <div class="metric-row"><span class="mlabel">Est. wellness budget/yr</span><span class="mval budget">₹2.1&ndash;5.5cr</span></div>
+        <p class="whyline">Own clients are BFSI &mdash; category needs no explaining.</p>
+      </div>
+      <div class="ccard">
+        <span class="city-tag bengaluru">Bengaluru</span>
+        <p class="cname">Happiest Minds</p>
+        <div class="metric-row"><span class="mlabel">Employees</span><span class="mval">5.9k</span></div>
+        <div class="metric-row"><span class="mlabel">Est. wellness budget/yr</span><span class="mval budget">₹1.8&ndash;4.7cr</span></div>
+        <p class="whyline">Smaller employer brand &mdash; care is a real recruiting edge.</p>
+      </div>
+      <div class="ccard">
+        <span class="city-tag mumbai">Mumbai</span>
+        <p class="cname">Mastek</p>
+        <div class="metric-row"><span class="mlabel">Employees</span><span class="mval">5.3k</span></div>
+        <div class="metric-row"><span class="mlabel">Est. wellness budget/yr</span><span class="mval budget">₹1.6&ndash;4.2cr</span></div>
+        <p class="whyline">Single-city HQ &mdash; a clean first pilot.</p>
+      </div>
+      <div class="ccard">
+        <span class="city-tag delhi">Delhi-NCR</span>
+        <p class="cname">Newgen Software</p>
+        <div class="metric-row"><span class="mlabel">Employees</span><span class="mval">4.7k</span></div>
+        <div class="metric-row"><span class="mlabel">Est. wellness budget/yr</span><span class="mval budget">₹1.4&ndash;3.8cr</span></div>
+        <p class="whyline">Sells to banks &mdash; already speaks "compliance."</p>
+      </div>
+      <div class="ccard">
+        <span class="city-tag delhi">Delhi-NCR</span>
+        <p class="cname">Nucleus Software</p>
+        <div class="metric-row"><span class="mlabel">Employees</span><span class="mval">2.3k</span></div>
+        <div class="metric-row"><span class="mlabel">Est. wellness budget/yr</span><span class="mval budget">₹0.7&ndash;1.8cr</span></div>
+        <p class="whyline">Small enough for one fast, single-owner yes.</p>
+      </div>
+      <div class="ccard new">
+        <span class="city-tag mumbai">Mumbai</span>
+        <p class="cname">CRISIL</p>
+        <div class="metric-row"><span class="mlabel">Employees</span><span class="mval">7.0k</span></div>
+        <div class="metric-row"><span class="mlabel">Est. wellness budget/yr</span><span class="mval budget">₹2.1&ndash;5.6cr</span></div>
+        <p class="whyline">Ratings &amp; risk analytics &mdash; genuinely BFSI.</p>
+      </div>
+      <div class="ccard new">
+        <span class="city-tag mumbai">Mumbai</span>
+        <p class="cname">Angel One</p>
+        <div class="metric-row"><span class="mlabel">Employees</span><span class="mval">3.8k</span></div>
+        <div class="metric-row"><span class="mlabel">Est. wellness budget/yr</span><span class="mval budget">₹1.1&ndash;3.0cr</span></div>
+        <p class="whyline">Consumer brokerage brand &mdash; cares about image.</p>
+      </div>
+      <div class="ccard new">
+        <span class="city-tag delhi">Delhi-NCR</span>
+        <p class="cname">InterGlobe Technologies</p>
+        <div class="metric-row"><span class="mlabel">Employees</span><span class="mval">10.2k</span></div>
+        <div class="metric-row"><span class="mlabel">Est. wellness budget/yr</span><span class="mval budget">₹3.1&ndash;8.2cr</span></div>
+        <p class="whyline">Right at the band's edge &mdash; recheck headcount.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="num-label"><span class="dash"></span><span>The case</span></div>
+    <h2 class="section-title">Why any of them <span class="accent">buy at all</span></h2>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="icon">&#128176;</span>
+        <p class="title">No new budget</p>
+        <p class="body">Funded from money already spent on events and gifting.</p>
+      </div>
+      <div class="why-card">
+        <span class="icon">&#128737;</span>
+        <p class="title">Bajaj is the safe pick</p>
+        <p class="body">Defensible to a board in a way an unproven startup isn't.</p>
+      </div>
+      <div class="why-card">
+        <span class="icon">&#128200;</span>
+        <p class="title">Current spend is failing</p>
+        <p class="body">70%+ raised budgets. Only 14% saw real engagement.</p>
+      </div>
+    </div>
+
+    <div class="hook-box">
+      <p><b>The strongest hook, if it applies:</b> a regulation now forces India's larger listed companies to prove wellbeing spend with invoices. Most can't. Our model is built to produce exactly that proof &mdash; not yet confirmed for these eight specifically.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="num-label"><span class="dash"></span><span>The pitch</span></div>
+    <div class="pitch-box">
+      <p class="quote">"Invest a little in your people's wellbeing today &mdash; or pay far more later, in the people and productivity you quietly lose."</p>
+      <p class="sub">They're going to spend this money either way. 70%+ of Indian companies already are. The only real choice is whether it lands, or gets wasted again.</p>
+    </div>
+  </section>
+
+  <footer>Employee Life Platform &middot; Target Customer Research &middot; v6, visual summary</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+new Chart(document.getElementById('companyChart'), {
+  type: 'bar',
+  data: {
+    labels: ['InterGlobe Technologies', 'CRISIL', 'Sonata Software', 'Happiest Minds', 'Mastek', 'Newgen Software', 'Angel One', 'Nucleus Software'],
+    datasets: [{
+      data: [10200, 6950, 6900, 5900, 5300, 4700, 3800, 2250],
+      backgroundColor: ['#3E7A63', '#B35B3E', '#3A5E82', '#3A5E82', '#B35B3E', '#3E7A63', '#B35B3E', '#3E7A63'],
+      borderRadius: 4,
+      barThickness: 20
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => c.parsed.x.toLocaleString() + ' employees (approx.)' } } },
+    scales: {
+      x: { ticks: { callback: (v) => (v/1000) + 'k', color: '#8C876F' }, grid: { color: '#DDD6C2' } },
+      y: { ticks: { color: '#1C2420', font: { size: 11.5, weight: '500' } }, grid: { display: false } }
+    }
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+const [port,url]=process.argv.slice(2);
+fetch(`http://127.0.0.1:${port}/json`).then(r=>r.json()).then(l=>{const t=l.find(x=>x.type==='page');const ws=new WebSocket(t.webSocketDebuggerUrl);let id=0;
+const send=(m,p)=>new Promise(res=>{const i=++id;const h=e=>{const d=JSON.parse(e.data);if(d.id===i){ws.removeEventListener('message',h);res(d.result)}};ws.addEventListener('message',h);ws.send(JSON.stringify({id:i,method:m,params:p}))});
+ws.addEventListener('message',e=>{const d=JSON.parse(e.data);if(d.method==='Runtime.exceptionThrown')console.log('EXC',d.params.exceptionDetails.exception?.description?.slice(0,200))});
+const ev=async e=>{const r=await send('Runtime.evaluate',{expression:'{'+e+'}',returnByValue:true,awaitPromise:true});return r.exceptionDetails?'THROW '+r.exceptionDetails.exception?.description?.slice(0,150):r.result.value};
+const sl=ms=>new Promise(r=>setTimeout(r,ms));
+ws.onopen=async()=>{await send('Runtime.enable');await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});await send('Page.navigate',{url});await sl(5000);
+const st=id=>`(()=>{const b=document.getElementById('${id}');const ba=b.querySelector('[role=tabpanel]:not([hidden]) .ed-ba');return b.dataset.i+(ba?'/'+ba.dataset.i:'')})()`;
+await ev(`const b=document.getElementById('decs');window.scrollTo(0,b.getBoundingClientRect().top+scrollY-80)`); await sl(500);
+const seq=[];for(let i=0;i<8;i++){seq.push(await ev(st('decs')));await sl(3300);} console.log('decisions auto (tab/ba):',seq.join(' → '));
+console.log('user click D3 stops auto:',await ev(`document.querySelectorAll('#decs [role=tab]')[2].click(); new Promise(r=>setTimeout(()=>r(${st('decs')}),7000))`));
+console.log('arrow key:',await ev(`const t=document.querySelectorAll('#decs [role=tab]')[2]; t.focus(); t.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true})); ${st('decs')}+' focus:'+document.activeElement.id`));
+console.log('rail link F3:',await ev(`document.querySelector('#how a[data-p="finds-p2"]').click(); new Promise(r=>setTimeout(()=>r(${st('finds')}+' rail-on:'+document.querySelector('#how a.on')?.textContent),900))`));
+console.log('problem link #f2:',await ev(`document.querySelector('.ed-problem a[href="#f2"]').click(); new Promise(r=>setTimeout(()=>r(${st('finds')}),900))`));
+console.log('pin scroll:',await ev(`document.querySelector('.x-why').scrollIntoView({block:'center'}); const p=document.querySelector('.ed-port'); document.querySelectorAll('.ed-pins li')[3].click(); new Promise(r=>setTimeout(()=>r(p.scrollTop+' of '+(p.scrollHeight-p.clientHeight)),1200))`));
+console.log('film tab:',await ev(`document.querySelectorAll('#xp [role=tab]')[1].click(); new Promise(r=>setTimeout(()=>r(document.querySelector('#xp-p1').hidden+'/'+!!document.querySelector('#xp-p1 iframe')),500))`));
+process.exit()}});

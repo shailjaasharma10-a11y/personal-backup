@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benefits Coverage Strategy · WorkPerks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html { scroll-behavior: smooth; background: #ffffff; scroll-snap-type: y proximity; }
+body { margin: 0; overflow-x: hidden; background: #ffffff; color: #101014; font-family: "Instrument Sans", "Helvetica Neue", Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+::selection { background: #dce6f4; }
+table { border-collapse: collapse; width: 100%; }
+@keyframes wpPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+:root {
+  --ink:#0D1117;
+  --ink2:#3D4558;
+  --ink3:#6B7489;
+  --line:#E2E5EE;
+  --surf:#F2F4F9;
+  --accent:#1a4480;
+  --flag:#b85c2a;
+  --green:#0f7a5a;
+  --px:clamp(22px,6vw,110px);
+  --secy:clamp(60px,8vh,100px);
+  --gap:clamp(22px,3.6vh,44px);
+  --d1:clamp(42px,7.6vw,120px);
+  --d2:clamp(28px,4vw,58px);
+  --d3:clamp(19px,2vw,29px);
+  --stat:clamp(34px,4.6vw,68px);
+  --statsm:clamp(26px,3vw,44px);
+  --body:clamp(15px,1.1vw,18px);
+  --small:clamp(13px,0.92vw,15px);
+  --mono:clamp(10px,0.75vw,12px);
+  --card:clamp(18px,1.7vw,28px);
+  --pastel:linear-gradient(150deg,#dce6f4 0%,#eef1f9 40%,#f5f0e8 100%);
+}
+section { min-height:100vh; scroll-snap-align:start; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:var(--gap); padding:var(--secy) var(--px); }
+section.tight { gap:clamp(15px,2.2vh,24px); }
+section.pastel { background:var(--pastel); }
+.eyebrow { font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--ink3); }
+h2 { margin:0; font-size:var(--d2); line-height:1.0; letter-spacing:-0.035em; font-weight:600; max-width:24ch; text-wrap:balance; }
+.lede { margin:0; max-width:64ch; font-size:var(--body); line-height:1.55; color:var(--ink2); }
+.note { margin:0; max-width:78ch; font-size:calc(var(--small)*0.9); color:var(--ink3); line-height:1.5; }
+.tblwrap { max-width:1200px; overflow-x:auto; border-radius:16px; border:1px solid var(--line); }
+th { text-align:left; padding:10px 16px; font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.88); text-transform:uppercase; letter-spacing:0.08em; color:rgba(255,255,255,0.5); font-weight:400; }
+th + th { border-left:1px solid rgba(255,255,255,0.1); }
+tbody td + td { border-left:1px solid var(--line); }
+thead tr { background:var(--ink); }
+tbody { font-size:calc(var(--small)*0.9); color:var(--ink2); vertical-align:top; }
+tbody tr { border-top:1px solid var(--line); }
+td { padding:9px 16px; }
+td.name { color:var(--ink); font-weight:600; }
+.pill { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.92); font-weight:500; letter-spacing:0.06em; padding:3px 9px; border-radius:999px; white-space:nowrap; }
+.p0 { background:var(--accent); color:#fff; }
+.p1 { background:rgba(26,68,128,0.12); color:var(--accent); }
+.p2 { background:var(--surf); color:var(--ink3); border:1px solid var(--line); }
+.pflag { background:rgba(184,92,42,0.12); color:var(--flag); }
+.card { background:var(--surf); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:6px; }
+.cardlbl { font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.13em; text-transform:uppercase; color:var(--ink3); }
+.chip { display:inline-block; background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 13px; font-size:calc(var(--small)*0.92); color:var(--ink2); }
+.chipset { display:flex; flex-wrap:wrap; gap:6px; }
+.col { display:flex; flex-direction:column; gap:10px; background:#fff; border:1px solid var(--line); border-radius:20px; padding:var(--card); }
+.colhead { display:flex; align-items:baseline; gap:9px; }
+.colnum { font-family:'JetBrains Mono',monospace; font-size:calc(var(--small)*0.95); color:var(--ink3); }
+.rowlist { display:flex; flex-direction:column; gap:6px; font-size:calc(var(--small)*0.95); color:var(--ink2); line-height:1.35; }
+.rowlist .r { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+.rowlist .r.on { background:rgba(15,122,90,0.08); border-radius:8px; padding:6px 9px; margin:0 -9px; color:var(--ink); font-weight:600; }
+.bfhl { font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.9); letter-spacing:0.08em; color:var(--green); font-weight:500; white-space:nowrap; }
+.card { min-width:0; overflow-wrap:anywhere; }
+.card .bfhl { white-space:normal; line-height:1.5; letter-spacing:0.06em; }
+.card .cardlbl { white-space:normal; line-height:1.4; }
+.col { min-width:0; }
+.rowlist .r > span:first-child { min-width:0; overflow-wrap:anywhere; }
+@media (max-width:720px){ section { min-height:auto; } }
+</style>
+</head>
+<body>
+
+<div style="position:fixed; top:0; left:0; right:0; height:2px; background:rgba(16,16,20,0.07); z-index:60;">
+<div id="bar" style="height:100%; background:var(--accent); transform:scaleX(0); transform-origin:0 50%; will-change:transform;"></div>
+</div>
+
+<!-- ══════════════ 01 · COVER ══════════════ -->
+<section class="pastel" style="position:relative; overflow:hidden;">
+<div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none; background-image:radial-gradient(rgba(16,16,20,0.18) 1px, transparent 1px); background-size:18px 18px; mask-image:linear-gradient(120deg, transparent 40%, #000 100%); -webkit-mask-image:linear-gradient(120deg, transparent 40%, #000 100%); opacity:0.4;"></div>
+<div data-reveal class="eyebrow" style="display:flex; align-items:center; gap:11px;">
+  <span style="width:7px; height:7px; border-radius:50%; background:var(--accent); animation:wpPulse 2.6s ease-in-out infinite;"></span>
+  <span>WorkPerks · Benefits Coverage Strategy</span>
+</div>
+<h1 data-reveal data-d="90" style="margin:0; font-size:var(--d1); line-height:0.9; letter-spacing:-0.045em; font-weight:600; max-width:14ch; text-wrap:balance;">The benefits<br>we unlock.</h1>
+<p data-reveal data-d="190" style="margin:0; font-size:var(--d3); line-height:1.38; letter-spacing:-0.015em; color:var(--ink2); max-width:42ch; text-wrap:pretty;">A closed-loop benefits wallet replacing reimbursements with booking — across employee-owned and employer-funded pools.</p>
+<div data-reveal data-d="300" class="eyebrow" style="display:flex; gap:12px; align-items:center; margin-top:clamp(6px,3vh,36px);">
+  <span>Scroll to explore</span><span style="width:52px; height:1px; background:var(--line);"></span>
+</div>
+</section>
+
+<!-- ══════════════ 02 · THREE QUESTIONS ══════════════ -->
+<section>
+<div data-reveal class="eyebrow">Framing · 02</div>
+<h2 data-reveal data-d="70">This deck answers three questions.</h2>
+<div data-reveal data-d="120" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:clamp(8px,0.8vw,12px); max-width:1200px;">
+  <div class="card">
+    <span style="font-family:'JetBrains Mono',monospace; font-size:var(--statsm); font-weight:500; color:var(--accent); line-height:0.95;">01</span>
+    <span style="font-size:var(--d3); font-weight:600; letter-spacing:-0.02em; line-height:1.2;">What benefits are we solving?</span>
+    <span style="font-size:var(--small); color:var(--ink2); line-height:1.5;">Two funding pools, plus insurer-funded cover.</span>
+  </div>
+  <div class="card">
+    <span style="font-family:'JetBrains Mono',monospace; font-size:var(--statsm); font-weight:500; color:var(--accent); line-height:0.95;">02</span>
+    <span style="font-size:var(--d3); font-weight:600; letter-spacing:-0.02em; line-height:1.2;">How are we solving them?</span>
+    <span style="font-size:var(--small); color:var(--ink2); line-height:1.5;">We become the merchant. Booking and wallet replace claims.</span>
+  </div>
+  <div class="card">
+    <span style="font-family:'JetBrains Mono',monospace; font-size:var(--statsm); font-weight:500; color:var(--accent); line-height:0.95;">03</span>
+    <span style="font-size:var(--d3); font-weight:600; letter-spacing:-0.02em; line-height:1.2;">What is our launch priority?</span>
+    <span style="font-size:var(--small); color:var(--ink2); line-height:1.5;">Phase 0, 1 and 2 — sequenced by where supply is already ours.</span>
+  </div>
+</div>
+<div data-reveal data-d="200" style="max-width:1200px; border-top:1px solid var(--line); padding-top:clamp(16px,2.4vh,26px); display:flex; flex-direction:column; gap:8px;">
+  <span class="eyebrow">Positioning</span>
+  <p style="margin:0; max-width:76ch; font-size:var(--d3); line-height:1.4; letter-spacing:-0.015em; color:var(--ink);">A closed-loop benefits wallet and orchestration layer integrating payroll, HRMS, vendors, payments and finance into one employee experience — where every entitlement is allocated, discovered, booked, redeemed, settled and measured, without reimbursements or manual claims.</p>
+</div>
+</section>
+
+
+<!-- ══════════════ 03 · TWO POOLS ══════════════ -->
+<section>
+<div data-reveal class="eyebrow">Funding model · 03</div>
+<h2 data-reveal data-d="70">Two pools of money. One experience.</h2>
+<p data-reveal data-d="110" class="lede">Every benefit we address is funded from one of two places. Both land in the same wallet, the same catalogue and the same booking flow.</p>
+<div data-reveal data-d="150" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:clamp(8px,0.8vw,12px); max-width:1200px;">
+  <div style="background:var(--surf); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:10px;">
+    <span class="cardlbl">Pool 1</span>
+    <span style="font-size:var(--d3); font-weight:600; letter-spacing:-0.02em;">Employee flexi benefits</span>
+    <span style="font-size:var(--small); color:var(--ink2); line-height:1.55;">Funded from the employee's own CTC allocation and declared at payroll. Today it runs on reimbursement and claim uploads.</span>
+    <span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.95); color:var(--accent); letter-spacing:0.1em; text-transform:uppercase; padding-top:4px;">21 components mapped</span>
+  </div>
+  <div style="background:var(--surf); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:10px;">
+    <span class="cardlbl">Pool 2</span>
+    <span style="font-size:var(--d3); font-weight:600; letter-spacing:-0.02em;">Employer sponsored benefits &amp; HR budget</span>
+    <span style="font-size:var(--small); color:var(--ink2); line-height:1.55;">Funded by the company from the HR budget — wellness spend, programmes, recognition, events and engagement. All employer-funded programmes can be fulfilled through WorkPerks.</span>
+    <span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.95); color:var(--accent); letter-spacing:0.1em; text-transform:uppercase; padding-top:4px;">9 categories · fully addressable</span>
+  </div>
+  <div style="background:var(--accent); border-radius:20px; padding:var(--card); display:flex; flex-direction:column; gap:10px;">
+    <span style="font-family:'JetBrains Mono',monospace; font-size:var(--mono); letter-spacing:0.13em; text-transform:uppercase; color:rgba(255,255,255,0.6);">Third source</span>
+    <span style="font-size:var(--d3); font-weight:600; letter-spacing:-0.02em; color:#fff;">Employee insurance</span>
+    <span style="font-size:var(--small); color:rgba(255,255,255,0.82); line-height:1.55;">IPD and OPD paid by the policy. Vidal is the group's own TPA — it already runs claims and cashless for Wipro, Accenture, Google, ITC and BFHL. We don't sell the cover; we administer it and drive utilisation.</span>
+    <span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.95); color:rgba(255,255,255,0.7); letter-spacing:0.1em; text-transform:uppercase; padding-top:4px;">Vidal — group-owned TPA</span>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════ 04 · FLEXI TIERS ══════════════ -->
+<section class="tight">
+<div data-reveal class="eyebrow">Pool 1 · 04</div>
+<h2 data-reveal data-d="70">Flexi benefits: what we can cover, what we can't.</h2>
+<p data-reveal data-d="110" class="lede">One question decides each component — can WorkPerks stand between the employee and the supplier, take the payment and kill the claim?</p>
+<div data-reveal data-d="130" style="display:flex; align-items:center; gap:9px;"><span style="width:10px; height:10px; border-radius:3px; background:rgba(15,122,90,0.28); border:1px solid var(--green);"></span><span style="font-size:calc(var(--small)*0.92); color:var(--ink2);">Highlighted rows are components that already sit on the BFHL flexi sheet today.</span></div>
+<div data-reveal data-d="150" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:clamp(8px,0.8vw,12px); max-width:1200px; align-items:start;">
+  <div class="col" style="border-color:var(--accent);">
+    <div class="colhead" style="justify-content:space-between;"><span style="font-size:var(--body); font-weight:600; color:var(--accent);">Flexi benefits we can cover</span><span class="pill p0">13</span></div>
+    <span style="font-size:calc(var(--small)*0.9); color:var(--ink3); line-height:1.45;">Bookable or purchasable inside WorkPerks. We become the merchant — no reimbursement.</span>
+    <div class="rowlist">
+      <span class="r on"><span>Health / gym membership — booking</span><span class="bfhl">BFHL</span></span>
+      <span class="r on"><span>Books &amp; periodicals — marketplace order</span><span class="bfhl">BFHL</span></span>
+      <span class="r on"><span>Mobile handset — marketplace purchase</span><span class="bfhl">BFHL</span></span>
+      <span class="r"><span>Wellness allowance — wellness booking</span></span>
+      <span class="r"><span>Professional development — courses &amp; certifications</span></span>
+      <span class="r"><span>Newspaper — digital subscriptions</span></span>
+      <span class="r"><span>Professional membership — renewals</span></span>
+      <span class="r"><span>Leave travel allowance — travel booking</span></span>
+      <span class="r"><span>Gadget allowance — marketplace purchase</span></span>
+      <span class="r"><span>Work from home — furniture &amp; equipment</span></span>
+      <span class="r"><span>Uniform allowance — approved apparel</span></span>
+      <span class="r"><span>Child care — daycare booking</span></span>
+      <span class="r"><span>Relocation — moving services</span></span>
+    </div>
+  </div>
+  <div class="col">
+    <div class="colhead" style="justify-content:space-between;"><span style="font-size:var(--body); font-weight:600;">Flexi benefits we can't touch</span><span class="pill pflag">08</span></div>
+    <span style="font-size:calc(var(--small)*0.9); color:var(--ink3); line-height:1.45;">Needs an open-loop card, a recurring utility payment, or a rail we don't control.</span>
+    <div class="rowlist">
+      <span class="r on"><span>Fuel expenses — employee car &lt;1600cc</span><span class="bfhl">BFHL</span></span>
+      <span class="r on"><span>Fuel expenses — employee car &gt;1600cc</span><span class="bfhl">BFHL</span></span>
+      <span class="r on"><span>Driver expenses — employee car</span><span class="bfhl">BFHL</span></span>
+      <span class="r on"><span>Broadband reimbursement</span><span class="bfhl">BFHL</span></span>
+      <span class="r on"><span>Telephone reimbursement</span><span class="bfhl">BFHL</span></span>
+      <span class="r"><span>Meal benefits / meal card</span></span>
+      <span class="r"><span>Child education — school tuition payments</span></span>
+      <span class="r"><span>Car lease — lease management</span></span>
+    </div>
+  </div>
+</div>
+<p data-reveal data-d="240" class="note">Clinical components — OPD, diagnostics and preventive health checks — sit across both pools and are fulfilled by Bajaj Health regardless of who funds them.</p>
+</section>
+
+<!-- ══════════════ 05 · FLEXI TODAY ══════════════ -->
+<section class="tight">
+<div data-reveal class="eyebrow">Today · 05</div>
+<h2 data-reveal data-d="70">How flexi works right now.</h2>
+<p data-reveal data-d="110" class="lede">Six steps, two systems and a document upload stand between an employee and a benefit funded out of their own salary.</p>
+
+<div data-reveal data-d="150" style="display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; max-width:1200px;">
+  <div style="background:var(--surf); border-radius:14px; padding:15px 14px; display:flex; flex-direction:column; gap:7px; flex:1 1 150px; min-width:0;"><span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.9); color:var(--ink3);">01</span><span style="font-size:calc(var(--small)*0.95); font-weight:600; line-height:1.3;">Opt in</span><span style="font-size:calc(var(--small)*0.86); color:var(--ink2); line-height:1.45;">Employee declares flexi components in the payroll portal at the start of the year.</span></div>
+  <div style="align-self:center; color:var(--ink3);">→</div>
+  <div style="background:var(--surf); border-radius:14px; padding:15px 14px; display:flex; flex-direction:column; gap:7px; flex:1 1 150px; min-width:0;"><span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.9); color:var(--ink3);">02</span><span style="font-size:calc(var(--small)*0.95); font-weight:600; line-height:1.3;">Salary deducted</span><span style="font-size:calc(var(--small)*0.86); color:var(--ink2); line-height:1.45;">The declared amount is carved out of monthly salary and held back.</span></div>
+  <div style="align-self:center; color:var(--ink3);">→</div>
+  <div style="background:var(--surf); border-radius:14px; padding:15px 14px; display:flex; flex-direction:column; gap:7px; flex:1 1 150px; min-width:0;"><span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.9); color:var(--ink3);">03</span><span style="font-size:calc(var(--small)*0.95); font-weight:600; line-height:1.3;">Upload proof</span><span style="font-size:calc(var(--small)*0.86); color:var(--ink2); line-height:1.45;">Bill or invoice is uploaded to the portal before the cut-off date.</span></div>
+</div>
+
+<div data-reveal data-d="200" style="display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; max-width:1200px;">
+  <div style="background:var(--surf); border-radius:14px; padding:15px 14px; display:flex; flex-direction:column; gap:7px; flex:1 1 150px; min-width:0;"><span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.9); color:var(--ink3);">04</span><span style="font-size:calc(var(--small)*0.95); font-weight:600; line-height:1.3;">Verification</span><span style="font-size:calc(var(--small)*0.86); color:var(--ink2); line-height:1.45;">Payroll or finance checks the document against policy rules.</span></div>
+  <div style="align-self:center; color:var(--ink3);">→</div>
+  <div style="background:var(--accent); border-radius:14px; padding:15px 14px; display:flex; flex-direction:column; gap:7px; flex:1 1 150px; min-width:0;"><span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.9); color:rgba(255,255,255,0.55);">05</span><span style="font-size:calc(var(--small)*0.95); font-weight:600; line-height:1.3; color:#fff;">Reimbursed</span><span style="font-size:calc(var(--small)*0.86); color:rgba(255,255,255,0.82); line-height:1.45;">The amount is paid back to the employee with the next salary cycle.</span></div>
+  <div style="align-self:center; color:var(--ink3);">→</div>
+  <div style="background:var(--accent); border-radius:14px; padding:15px 14px; display:flex; flex-direction:column; gap:7px; flex:1 1 150px; min-width:0;"><span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.9); color:rgba(255,255,255,0.55);">06</span><span style="font-size:calc(var(--small)*0.95); font-weight:600; line-height:1.3; color:#fff;">Tax exemption applied</span><span style="font-size:calc(var(--small)*0.86); color:rgba(255,255,255,0.82); line-height:1.45;">That portion of salary becomes non-taxable for the employee.</span></div>
+</div>
+
+<div data-reveal data-d="250" style="display:grid; grid-template-columns:28px 1fr; gap:14px; align-items:start; max-width:1000px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:clamp(12px,1.6vh,16px) 0;">
+  <span style="width:28px; height:28px; border-radius:50%; background:var(--flag); display:flex; align-items:center; justify-content:center; font-size:14px; color:#fff; flex-shrink:0;">!</span>
+  <div style="display:flex; flex-direction:column; gap:3px;">
+    <span style="font-size:var(--small); font-weight:600; color:var(--flag);">If no proof is uploaded</span>
+    <span style="font-size:calc(var(--small)*0.95); color:var(--ink2); line-height:1.5;">The full amount is added back as taxable income at year end. The employee loses the exemption on money they had already set aside — which is why declared flexi routinely goes unclaimed.</span>
+  </div>
+</div>
+
+<p data-reveal data-d="300" style="margin:0; max-width:66ch; font-size:var(--d3); line-height:1.35; letter-spacing:-0.02em; color:var(--ink);">WorkPerks removes the upload, the verification and the reimbursement entirely — the employee books, the wallet pays, and the transaction is the proof.</p>
+</section>
+
+<!-- ══════════════ 06 · BOUNDARY ══════════════ -->
+<section class="pastel">
+<div data-reveal class="eyebrow">Product boundary · 06</div>
+<h2 data-reveal data-d="70">Why those eight sit outside the wallet.</h2>
+<p data-reveal data-d="110" class="lede">Each of these needs an open-loop card, a monthly utility payment, or a payment rail we don't control. None of them is a booking — and excluding them is exactly what keeps the wallet closed-loop.</p>
+<div data-reveal data-d="150" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(255px,1fr)); gap:clamp(8px,0.8vw,12px); max-width:1200px;">
+  <div style="background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; display:flex; flex-direction:column; gap:3px;"><span style="font-size:var(--small); font-weight:600;">Fuel expenses — car &lt;1600cc</span><span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.95); color:var(--ink3);">Card ecosystem</span></div>
+  <div style="background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; display:flex; flex-direction:column; gap:3px;"><span style="font-size:var(--small); font-weight:600;">Fuel expenses — car &gt;1600cc</span><span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.95); color:var(--ink3);">Card ecosystem</span></div>
+  <div style="background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; display:flex; flex-direction:column; gap:3px;"><span style="font-size:var(--small); font-weight:600;">Driver expenses</span><span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.95); color:var(--ink3);">Individual payment</span></div>
+  <div style="background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; display:flex; flex-direction:column; gap:3px;"><span style="font-size:var(--small); font-weight:600;">Meal card</span><span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.95); color:var(--ink3);">Daily merchant payments</span></div>
+  <div style="background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; display:flex; flex-direction:column; gap:3px;"><span style="font-size:var(--small); font-weight:600;">Broadband reimbursement</span><span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.95); color:var(--ink3);">Monthly utility bill</span></div>
+  <div style="background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; display:flex; flex-direction:column; gap:3px;"><span style="font-size:var(--small); font-weight:600;">Telephone &amp; internet reimbursement</span><span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.95); color:var(--ink3);">Monthly utility bill</span></div>
+  <div style="background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; display:flex; flex-direction:column; gap:3px;"><span style="font-size:var(--small); font-weight:600;">Child education</span><span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.95); color:var(--ink3);">School payment rail</span></div>
+  <div style="background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; display:flex; flex-direction:column; gap:3px;"><span style="font-size:var(--small); font-weight:600;">Car lease</span><span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.95); color:var(--ink3);">Lender-owned contract</span></div>
+</div>
+<p data-reveal data-d="220" style="margin:0; max-width:64ch; font-size:var(--d3); line-height:1.35; letter-spacing:-0.02em; color:var(--flag); font-weight:600;">This is an intentional product boundary — not a limitation.</p>
+</section>
+
+<!-- ══════════════ 07 · POOL 2 ══════════════ -->
+<section class="tight">
+<div data-reveal class="eyebrow">Pool 2 · 07</div>
+<h2 data-reveal data-d="70">Employer sponsored benefits.</h2>
+<p data-reveal data-d="110" class="lede">Every employer-funded programme can be fulfilled through WorkPerks — with the fulfilment model already defined for each.</p>
+<div data-reveal data-d="130" style="display:flex; align-items:center; gap:9px;"><span style="width:10px; height:10px; border-radius:3px; background:rgba(15,122,90,0.28); border:1px solid var(--green);"></span><span style="font-size:calc(var(--small)*0.92); color:var(--ink2);">Highlighted categories are ones the group already delivers today.</span></div>
+<div data-reveal data-d="150" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:clamp(8px,0.8vw,12px); max-width:1200px;">
+  <div class="card" style="background:rgba(15,122,90,0.09); border:1px solid rgba(15,122,90,0.35);"><span style="font-size:var(--body); font-weight:600; letter-spacing:-0.01em;">Wellness budget</span><span class="cardlbl">Wallet-funded</span><span class="bfhl">LIVE TODAY</span></div>
+  <div class="card" style="background:rgba(15,122,90,0.09); border:1px solid rgba(15,122,90,0.35);"><span style="font-size:var(--body); font-weight:600; letter-spacing:-0.01em;">Fitness programs</span><span class="cardlbl">Supplier booking</span><span class="bfhl">LIVE TODAY</span></div>
+  <div class="card" style="background:rgba(15,122,90,0.09); border:1px solid rgba(15,122,90,0.35);"><span style="font-size:var(--body); font-weight:600; letter-spacing:-0.01em;">Health camps</span><span class="cardlbl">Managed programs</span><span class="bfhl">LIVE TODAY · Bajaj Health checkups · Vidal HRA</span></div>
+  <div class="card" style="background:rgba(15,122,90,0.09); border:1px solid rgba(15,122,90,0.35);"><span style="font-size:var(--body); font-weight:600; letter-spacing:-0.01em;">Mental wellness / EAP</span><span class="cardlbl">Partner network</span><span class="bfhl">LIVE TODAY</span></div>
+  <div class="card" style="background:rgba(15,122,90,0.09); border:1px solid rgba(15,122,90,0.35);"><span style="font-size:var(--body); font-weight:600; letter-spacing:-0.01em;">Rewards &amp; recognition</span><span class="cardlbl">Marketplace</span><span class="bfhl">LIVE TODAY</span></div>
+  <div class="card"><span style="font-size:var(--body); font-weight:600; letter-spacing:-0.01em;">Learning budget</span><span class="cardlbl">Marketplace</span></div>
+  <div class="card"><span style="font-size:var(--body); font-weight:600; letter-spacing:-0.01em;">Events &amp; offsites</span><span class="cardlbl">Program management</span></div>
+  <div class="card" style="background:rgba(15,122,90,0.09); border:1px solid rgba(15,122,90,0.35);"><span style="font-size:var(--body); font-weight:600; letter-spacing:-0.01em;">Family benefits</span><span class="cardlbl">Curated services</span><span class="bfhl">LIVE TODAY · Vidal Femme Connect</span></div>
+  <div class="card" style="background:rgba(15,122,90,0.09); border:1px solid rgba(15,122,90,0.35);"><span style="font-size:var(--body); font-weight:600; letter-spacing:-0.01em;">Concierge services</span><span class="cardlbl">On-demand partners</span><span class="bfhl">LIVE TODAY · Vidal Health Concierge</span></div>
+</div>
+</section>
+
+<!-- ══════════════ 08 · LIVE TODAY ══════════════ -->
+<section class="pastel tight">
+<div data-reveal class="eyebrow">Live today · 08</div>
+<h2 data-reveal data-d="70">Eight of these benefits already run in the group.</h2>
+<p data-reveal data-d="110" class="lede">Across three sponsor types, with named enterprise clients on each. WorkPerks is not starting from zero supply or zero trust — it is changing how these are delivered.</p>
+<div data-reveal data-d="150" class="tblwrap" style="background:#fff;">
+<table style="min-width:1020px;">
+<thead><tr>
+  <th style="width:110px;">Sponsor</th>
+  <th style="width:150px;">Service</th>
+  <th>Description</th>
+  <th style="width:170px;">Example corporates</th>
+  <th style="width:230px;">Who they are</th>
+</tr></thead>
+<tbody>
+<tr>
+  <td class="name">Insurer</td>
+  <td class="name" style="font-weight:500;">IPD &amp; OPD</td>
+  <td>Claims and cashless services</td>
+  <td style="color:var(--accent); font-weight:600;">Wipro, Accenture, Google</td>
+  <td>Global IT services, consulting and technology majors — large India headcount</td>
+</tr>
+<tr>
+  <td class="name">Corporate</td>
+  <td class="name" style="font-weight:500;">IPD &amp; OPD</td>
+  <td>Claims and cashless services, corporate sponsored</td>
+  <td style="color:var(--accent); font-weight:600;">ITC, BFHL</td>
+  <td>ITC — Indian FMCG, hotels and paper conglomerate. BFHL — Bajaj Finserv Health, our own company</td>
+</tr>
+<tr>
+  <td></td>
+  <td class="name" style="font-weight:500;">Non-insured benefits</td>
+  <td>Reimbursement for non-medical claims such as fuel, parking and air purifiers</td>
+  <td style="color:var(--accent); font-weight:600;">Amex, Emirates</td>
+  <td>American Express — global payments and card issuer. Emirates — Dubai-based international airline</td>
+</tr>
+<tr>
+  <td class="name">Vidal</td>
+  <td class="name" style="font-weight:500;">Femme Connect</td>
+  <td>Maternity care, doctor consultation and baby bump tracker</td>
+  <td style="color:var(--accent); font-weight:600;">FIS, KKR</td>
+  <td>FIS — US financial technology and payment processing firm. KKR — US private equity and investment firm</td>
+</tr>
+<tr>
+  <td></td>
+  <td class="name" style="font-weight:500;">Quick Consult</td>
+  <td>Quick doctor consultation</td>
+  <td style="color:var(--accent); font-weight:600;">KKR</td>
+  <td>US private equity and investment firm</td>
+</tr>
+<tr>
+  <td></td>
+  <td class="name" style="font-weight:500;">Step Tracker</td>
+  <td>Existing BFHL service</td>
+  <td style="color:var(--accent); font-weight:600;">HPE</td>
+  <td>Hewlett Packard Enterprise — US enterprise IT hardware, cloud and services company</td>
+</tr>
+<tr>
+  <td></td>
+  <td class="name" style="font-weight:500;">HRA</td>
+  <td>Health risk assessment, existing BFHL service</td>
+  <td style="color:var(--accent); font-weight:600;">HPE</td>
+  <td>Hewlett Packard Enterprise — US enterprise IT hardware, cloud and services company</td>
+</tr>
+<tr style="border-bottom:1px solid var(--line);">
+  <td></td>
+  <td class="name" style="font-weight:500;">Health Concierge</td>
+  <td>Concierge services available at selected hospitals for employee support</td>
+  <td style="color:var(--accent); font-weight:600;">Accenture, Wipro</td>
+  <td>Global consulting and IT services majors — large India headcount</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p data-reveal data-d="240" class="note">Non-insured benefits is the one exception to our own boundary — a reimbursement service we run today as a TPA, not a category WorkPerks replaces.</p>
+</section>
+
+
+
+<!-- ══════════════ 09 · SUPPLIER MODEL ══════════════ -->
+<section class="tight">
+<div data-reveal class="eyebrow">Supply model · 09</div>
+<h2 data-reveal data-d="70">Where every category is sourced from.</h2>
+<p data-reveal data-d="110" class="lede">Owned where the group already holds the supply, direct where quality and price matter, marketplace where breadth matters more than either.</p>
+<div data-reveal data-d="150" class="tblwrap">
+<table style="min-width:1060px;">
+<thead><tr>
+  <th style="width:210px;">Category</th>
+  <th style="width:180px;">Model</th>
+  <th style="width:230px;">Sourced from</th>
+  <th>Why this model</th>
+</tr></thead>
+<tbody>
+<tr><td class="name">OPD &amp; teleconsultation</td><td style="color:var(--accent); font-weight:600;">Owned</td><td>Bajaj Health</td><td>In-house doctor and clinic network — no contract needed</td></tr>
+<tr><td class="name">Diagnostics</td><td style="color:var(--accent); font-weight:600;">Owned</td><td>Bajaj Health + partner labs</td><td>Existing lab tie-ups and negotiated rates</td></tr>
+<tr><td class="name">Preventive health checks</td><td style="color:var(--accent); font-weight:600;">Owned</td><td>Bajaj Health</td><td>Already sold to corporates as a standalone product</td></tr>
+<tr><td class="name">Maternity &amp; women's health</td><td style="color:var(--accent); font-weight:600;">Owned</td><td>Vidal — Femme Connect</td><td>Live today with FIS and KKR</td></tr>
+<tr><td class="name">Health risk assessment</td><td style="color:var(--accent); font-weight:600;">Owned</td><td>Vidal</td><td>Live today with HPE — feeds personalisation</td></tr>
+<tr><td class="name">Health concierge</td><td style="color:var(--accent); font-weight:600;">Owned</td><td>Vidal</td><td>Live today with Accenture and Wipro</td></tr>
+<tr><td class="name">Claims &amp; cashless</td><td style="color:var(--accent); font-weight:600;">Owned — TPA</td><td>Vidal</td><td>Group holds the TPA licence and the claims system</td></tr>
+<tr><td class="name">Fitness</td><td>Aggregator → direct</td><td>Gyms, studios, trainers</td><td>Coverage first through an aggregator, price later on direct contracts</td></tr>
+<tr><td class="name">Mental health &amp; EAP</td><td>Direct contracts</td><td>Therapy platforms, psychologists</td><td>Quality and confidentiality cannot be bought off a marketplace</td></tr>
+<tr><td class="name">Childcare &amp; family services</td><td>Direct vendors</td><td>Daycare and care providers</td><td>Trust and safety require vetted, named partners</td></tr>
+<tr><td class="name">Learning</td><td>Marketplace</td><td>Edtech platforms and course providers</td><td>Breadth matters more than price; low operational load</td></tr>
+<tr><td class="name">Travel</td><td>Integration partners</td><td>Travel companies and OTAs</td><td>Inventory at scale we could never hold ourselves</td></tr>
+<tr><td class="name">Events &amp; offsites</td><td>Direct vendors</td><td>Event and venue partners</td><td>Managed delivery with accountability on the day</td></tr>
+<tr style="border-bottom:1px solid var(--line);"><td class="name">Lifestyle, rewards &amp; devices</td><td>Marketplace</td><td>Experience providers, merchants, retail</td><td>Long tail of choice — employees pick, we don't curate</td></tr>
+</tbody>
+</table>
+</div>
+<p data-reveal data-d="240" class="note">The first seven rows need no external contract. Everything below the line is a partnership pipeline, sequenced by lead time.</p>
+</section>
+
+
+<!-- ══════════════ 10 · INTEGRATIONS ══════════════ -->
+<section class="tight">
+<div data-reveal class="eyebrow">What it takes · 10</div>
+<h2 data-reveal data-d="70">17 integrations, four responsibilities.</h2>
+<p data-reveal data-d="110" class="lede">The catalogue is the visible part. This is the part that makes it a platform rather than a booking site — and where the build risk actually sits.</p>
+<div data-reveal data-d="150" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(245px,1fr)); gap:clamp(8px,0.8vw,12px); max-width:1200px; align-items:start;">
+  <div class="col">
+    <div class="colhead" style="justify-content:space-between;"><span style="font-size:var(--body); font-weight:600;">Systems of record</span><span class="pill p2">04</span></div>
+    <div class="rowlist"><span>Payroll — eligibility, balances, allocations</span><span>HRMS — joiners, leavers, hierarchy, cost centres</span><span>Identity &amp; SSO — Entra ID, Google, Okta, SAML</span><span>Compliance &amp; audit — full trail</span></div>
+  </div>
+  <div class="col" style="border-color:var(--accent);">
+    <div class="colhead" style="justify-content:space-between;"><span style="font-size:var(--body); font-weight:600; color:var(--accent);">Money movement</span><span class="pill p0">05</span></div>
+    <div class="rowlist"><span>Payment gateway — employer &amp; co-payments</span><span>Settlement engine — vendor payouts post-fulfilment</span><span>Billing &amp; invoicing — GST, cost-centre allocation</span><span>Accounting / ERP — journals and reconciliation</span><span>Tax rules engine — flexi component tax treatment</span></div>
+  </div>
+  <div class="col">
+    <div class="colhead" style="justify-content:space-between;"><span style="font-size:var(--body); font-weight:600;">Experience</span><span class="pill p2">05</span></div>
+    <div class="rowlist"><span>Wallet engine — balances, expiry, carry-forward</span><span>Booking engine — search, schedule, cancel, redeem</span><span>Employee app — discover, book, track</span><span>Notifications — confirmations, low balance, expiry</span><span>Calendar — Outlook and Google</span></div>
+  </div>
+  <div class="col">
+    <div class="colhead" style="justify-content:space-between;"><span style="font-size:var(--body); font-weight:600;">Operate &amp; control</span><span class="pill p2">03</span></div>
+    <div class="rowlist"><span>Vendor management — onboarding, pricing, SLAs, capacity</span><span>Admin portal — policies, budgets, eligibility, approvals</span><span>Analytics &amp; BI — utilization, spend, engagement, ROI</span></div>
+  </div>
+</div>
+<p data-reveal data-d="240" class="note">Payroll integration is the launch dependency. Everything downstream — wallet, booking, settlement, invoicing — assumes eligibility can be read reliably.</p>
+</section>
+
+<!-- ══════════════ 11 · ACTION PLAN ══════════════ -->
+<section class="pastel tight">
+<div data-reveal class="eyebrow">Next steps · 11</div>
+<h2 data-reveal data-d="70">What happens after this room.</h2>
+<p data-reveal data-d="110" class="lede">Eight decisions and workstreams that unblock the build. Owners are indicative — to be confirmed in the follow-up.</p>
+<div data-reveal data-d="150" class="tblwrap" style="background:#fff;">
+<table style="min-width:960px;">
+<thead><tr>
+  <th style="width:46px;">#</th>
+  <th style="width:290px;">Action</th>
+  <th style="width:180px;">Owner</th>
+  <th>Why it comes first</th>
+</tr></thead>
+<tbody>
+<tr><td>01</td><td class="name">Close the benefit category list</td><td>Catalogue team</td><td>Every downstream artefact — supply, wallet rules, app IA — waits on the final taxonomy</td></tr>
+<tr><td>02</td><td class="name">Confirm the payroll &amp; HRMS integration path</td><td>Product + Engineering</td><td>The wallet cannot be provisioned without reading eligibility; this is the launch blocker</td></tr>
+<tr><td>03</td><td class="name">Validate the flexi coverage split with HR and payroll</td><td>HR + Finance</td><td>Confirms the 13 we cover and the 8 we don't against real corporate flexi sheets</td></tr>
+<tr><td>04</td><td class="name">Define Pool 3 — discount only</td><td>Product</td><td>The third pool is named in the layer model but has no funding logic behind it yet</td></tr>
+<tr><td>05</td><td class="name">Map live Bajaj Health and Vidal services into the catalogue</td><td>Supply + Product</td><td>Turns seven owned categories into day-one bookable inventory</td></tr>
+<tr><td>06</td><td class="name">Open fitness aggregator conversations</td><td>Partnerships</td><td>Longest lead time of any external category and the most visible on launch</td></tr>
+<tr><td>07</td><td class="name">Run BFHL as the pilot customer</td><td>Internal HR</td><td>We are already on the corporate list — fastest route to a real utilisation signal</td></tr>
+<tr style="border-bottom:1px solid var(--line);"><td>08</td><td class="name">Agree phasing and a go-live date</td><td>Product + Leadership</td><td>Sequencing was deliberately left out of this deck and needs a decision to set it</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ══════════════ 12 · TAKEAWAY ══════════════ -->
+<section>
+<div data-reveal class="eyebrow">Takeaway · 12</div>
+<h2 data-reveal data-d="70">Benefits strategy as a business decision.</h2>
+<div data-reveal data-d="120" style="display:flex; flex-direction:column; max-width:1040px;">
+  <div style="display:grid; grid-template-columns:32px 1fr; gap:16px; align-items:start; border-top:1px solid var(--line); padding:clamp(11px,1.5vh,15px) 0;">
+    <span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.95); color:var(--ink3); padding-top:4px;">01</span>
+    <span style="font-size:var(--body); color:var(--ink2); line-height:1.5;"><strong style="color:var(--ink);">What we will support</strong> — 13 of 21 flexi components plus 9 employer-funded categories.</span>
+  </div>
+  <div style="display:grid; grid-template-columns:32px 1fr; gap:16px; align-items:start; border-top:1px solid var(--line); padding:clamp(11px,1.5vh,15px) 0;">
+    <span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.95); color:var(--ink3); padding-top:4px;">02</span>
+    <span style="font-size:var(--body); color:var(--ink2); line-height:1.5;"><strong style="color:var(--ink);">What we won't support, and why</strong> — 8 components need an open-loop card, a utility payment or a rail we don't control. Out by choice, not by gap.</span>
+  </div>
+  <div style="display:grid; grid-template-columns:32px 1fr; gap:16px; align-items:start; border-top:1px solid var(--line); padding:clamp(11px,1.5vh,15px) 0;">
+    <span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.95); color:var(--ink3); padding-top:4px;">03</span>
+    <span style="font-size:var(--body); color:var(--ink2); line-height:1.5;"><strong style="color:var(--ink);">Where Bajaj has the advantage</strong> — clinical supply owned across Bajaj Health and Vidal, already live with enterprise clients.</span>
+  </div>
+  <div style="display:grid; grid-template-columns:32px 1fr; gap:16px; align-items:start; border-top:1px solid var(--line); padding:clamp(11px,1.5vh,15px) 0;">
+    <span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.95); color:var(--ink3); padding-top:4px;">04</span>
+    <span style="font-size:var(--body); color:var(--ink2); line-height:1.5;"><strong style="color:var(--ink);">How the product delivers value</strong> — one 12-step closed loop from payroll to settlement, applied to every category.</span>
+  </div>
+  <div style="display:grid; grid-template-columns:32px 1fr; gap:16px; align-items:start; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:clamp(11px,1.5vh,15px) 0;">
+    <span style="font-family:'JetBrains Mono',monospace; font-size:calc(var(--mono)*0.95); color:var(--flag); padding-top:4px;">05</span>
+    <span style="font-size:var(--body); color:var(--ink2); line-height:1.5;"><strong style="color:var(--ink);">What we build on first</strong> — owned clinical supply; payroll integration is the one dependency that gates launch.</span>
+  </div>
+</div>
+</section>
+
+<script>
+(function(){
+  var bar = document.getElementById('bar');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ')';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      var d = parseInt(el.getAttribute('data-d') || '0', 10);
+      setTimeout(function(){ el.style.opacity = '1'; el.style.transform = 'none'; }, d);
+      io.unobserve(el);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+  document.querySelectorAll('[data-reveal]').forEach(function(el){
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1)';
+    io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Roboto+Mono:wght@400&display=swap">
+  <style>
+    /* ===== Material 3 · light scheme, blue seed =====
+       Tokens, type scale and component specs are taken verbatim from the
+       Recognition frontend (Recognition-Demo1) so the HR portal and the
+       employee-facing product are visibly one system. That file is the
+       source of truth and is not modified. */
+    :root{
+      --primary:#0b57d0; --on-primary:#ffffff;
+      --primary-container:#d3e3fd; --on-primary-container:#041e49;
+      --secondary-container:#e3e9f4; --on-secondary-container:#1a1c1e;
+      --surface:#ffffff;
+      --surface-dim:#f0f4f9;
+      --sc-low:#f8fafd; --sc:#f2f5f9; --sc-high:#eceff4; --sc-highest:#e6eaf0;
+      --on-surface:#1f1f1f; --on-surface-var:#5f6368;
+      --outline:#747775; --outline-var:#e1e3e6;
+      --error:#b3261e; --error-container:#fce8e6; --on-error-container:#601410;
+      --ok:#146c2e; --ok-container:#e6f4ea;
+      --warn:#a8560c; --warn-container:#fef7e0;
+      --tert:#5b3ea8; --tert-container:#efe7fb;
+      --rail:244px; --bar:64px;
+
+      /* Aliases so the artboard bodies, written against the earlier Carbon
+         names, resolve to M3 tokens without touching a single page. */
+      --int: var(--primary);
+      --layer: var(--surface);
+      --layer-2: var(--sc-low);
+      --layer-accent: var(--sc-high);
+      --bs: var(--outline-var);
+      --bs1: var(--outline-var);
+      --bstrong: var(--outline);
+      --tx: var(--on-surface);
+      --tx2: var(--on-surface-var);
+      --txh: var(--on-surface-var);
+      --err: var(--error);
+      --bg: var(--sc-low);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--sc-low);color:var(--on-surface);
+      font-family:Roboto,'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:20px;
+      letter-spacing:.1px;-webkit-font-smoothing:antialiased}
+    a{color:var(--primary);text-decoration:none}
+    a:hover{text-decoration:underline}
+    h1,h2,h3,p{margin:0}
+    table{width:100%;border-collapse:collapse}
+    .mono{font-family:'Roboto Mono',monospace;font-variant-numeric:tabular-nums;letter-spacing:0}
+    .num{font-variant-numeric:tabular-nums}
+
+    /* ===== M3 type scale ===== */
+    .t-h06{font-size:36px;line-height:44px;font-weight:400;letter-spacing:0}   /* display-small */
+    .t-h05{font-size:28px;line-height:36px;font-weight:400;letter-spacing:0}   /* headline-medium */
+    .t-h04{font-size:24px;line-height:32px;font-weight:400;letter-spacing:0}   /* headline-small */
+    .t-h03{font-size:16px;line-height:24px;font-weight:500;letter-spacing:.15px} /* title-medium */
+    .t-h02{font-size:16px;line-height:24px;font-weight:500;letter-spacing:.15px}
+    .t-h01{font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px}  /* title-small */
+    .t-body{font-size:14px;line-height:20px;letter-spacing:.25px}               /* body-medium */
+    .t-label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.5px} /* label-medium */
+    .t-helper{font-size:12px;line-height:16px;letter-spacing:.4px;color:var(--on-surface-var)}
+
+    /* ===== app bar — M3 is light, not a dark product bar ===== */
+    .hdr{height:var(--bar);background:var(--sc-low);display:flex;align-items:center;
+         gap:8px;padding:0 16px;flex:none}
+    .hdr-name{display:flex;align-items:center;gap:12px}
+    .hdr-name .m{width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;
+                 display:grid;place-items:center;font-size:15px;font-weight:500;flex:none}
+    .hdr-name b{font-size:20px;font-weight:400;letter-spacing:0;color:var(--on-surface)}
+    .hdr-name span{font-size:13px;color:var(--on-surface-var)}
+    .hdr-right{margin-left:auto;display:flex;align-items:center;gap:4px}
+    .hdr-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+             color:var(--on-surface-var);position:relative}
+    .hdr-btn:hover{background:var(--sc-high)}
+    .badge{position:absolute;top:6px;right:6px;min-width:16px;height:16px;border-radius:8px;
+           background:var(--error);color:#fff;font-size:10px;font-weight:500;
+           display:grid;place-items:center;padding:0 4px}
+    .avatar{width:32px;height:32px;border-radius:50%;background:var(--primary-container);
+            color:var(--on-primary-container);display:grid;place-items:center;
+            font-size:13px;font-weight:500;margin-left:8px}
+
+    /* ===== navigation drawer ===== */
+    .shell{display:flex;align-items:stretch;min-height:calc(100vh - var(--bar))}
+    .nav{width:var(--rail);flex:0 0 var(--rail);background:var(--sc-low);padding:8px 12px 40px}
+    .nav-i{display:flex;align-items:center;gap:12px;height:48px;padding:0 16px 0 20px;
+           border-radius:24px;font-size:14px;font-weight:500;color:var(--on-surface-var);
+           margin-bottom:2px}
+    .nav-i:hover{background:var(--sc-high)}
+    .nav-i.on{background:var(--primary-container);color:var(--on-primary-container)}
+    .nav-i span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .nav-i .ct{flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:10px;
+               background:var(--sc-highest);color:var(--on-surface-var);font-size:11px;
+               font-weight:500;display:grid;place-items:center}
+    .nav-i.on .ct{background:var(--primary);color:#fff}
+    .nav-h{padding:16px 16px 8px;font-size:11px;line-height:16px;font-weight:500;
+           letter-spacing:.6px;text-transform:uppercase;color:var(--on-surface-var)}
+
+    /* ===== main — content sits on a white rounded page over the tinted app ===== */
+    .main{flex:1;min-width:0;padding:8px 28px 40px;background:var(--sc-low)}
+    .page{background:var(--surface);border-radius:24px;padding:36px 40px 56px;
+          max-width:1180px;margin:0 auto;width:100%}
+
+    /* ===== buttons ===== */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;
+         padding:0 24px;border-radius:20px;font-size:14px;font-weight:500;letter-spacing:.1px;
+         border:1px solid transparent}
+    .btn-sm{height:32px;padding:0 16px;font-size:13px}
+    .btn-p{background:var(--primary);color:#fff}
+    .btn-t{background:var(--surface);border-color:var(--outline);color:var(--primary)}
+    .btn-g{color:var(--primary);padding:0 12px}
+    .btn-d{background:var(--error);color:#fff}
+    .btn-dis{background:rgba(31,31,31,.12);color:rgba(31,31,31,.38)}
+
+    /* ===== chips ===== */
+    .tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:8px;
+         font-size:11px;line-height:16px;font-weight:500;letter-spacing:.4px;white-space:nowrap;
+         background:var(--sc-high);color:var(--on-surface-var)}
+    .tag-blue{background:var(--primary-container);color:var(--on-primary-container)}
+    .tag-green{background:var(--ok-container);color:var(--ok)}
+    .tag-red{background:var(--error-container);color:var(--on-error-container)}
+    .tag-mag{background:var(--tert-container);color:var(--tert)}
+
+    /* ===== banners ===== */
+    .note{display:flex;gap:16px;padding:16px 20px;border-radius:16px;align-items:flex-start}
+    .note-warn{background:var(--warn-container);color:#4d3000}
+    .note-info{background:var(--primary-container);color:var(--on-primary-container)}
+    .note-err{background:var(--error-container);color:var(--on-error-container)}
+    .note-ok{background:var(--ok-container);color:#0b3d1b}
+
+    /* ===== data table ===== */
+    .dt{background:var(--surface);border:1px solid var(--outline-var);border-radius:16px;
+        overflow:hidden}
+    .dt th{text-align:left;font-size:12px;line-height:16px;font-weight:500;letter-spacing:.5px;
+           color:var(--on-surface-var);padding:16px;border-bottom:1px solid var(--outline-var);
+           background:var(--surface)}
+    .dt td{padding:14px 16px;border-bottom:1px solid var(--outline-var);font-size:14px;
+           line-height:20px;vertical-align:middle;background:var(--surface)}
+    .dt tbody tr:last-child td{border-bottom:0}
+    .dt tr.sel td{background:var(--primary-container)}
+    /* A primary-container chip on a primary-container row is invisible.
+       Inside a selected row, chips step up to the plain surface. */
+    .dt tr.sel .tag-blue{background:var(--surface);color:var(--on-primary-container)}
+    .dt tr.sel .tag{background:var(--surface);color:var(--on-surface-var)}
+    .dt tr.dis td{background:var(--sc-low);color:var(--on-surface-var)}
+    .dt .act{text-align:right;white-space:nowrap}
+    .tb{display:flex;align-items:center;gap:8px;height:56px;padding:0 16px;
+        background:var(--surface);border-bottom:1px solid var(--outline-var);flex-wrap:nowrap}
+    .tb .sp{margin-left:auto}
+    .tb .search{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;
+                border-radius:20px;background:var(--sc-high);color:var(--on-surface-var);
+                width:220px;flex-shrink:0}
+
+    /* ===== checkbox ===== */
+    .cb{width:18px;height:18px;border:2px solid var(--outline);border-radius:2px;
+        display:inline-grid;place-items:center;flex-shrink:0}
+    .cb.on{background:var(--primary);border-color:var(--primary)}
+    .cb.off{border-color:var(--outline-var);background:var(--sc-high)}
+
+    /* ===== text field (M3 filled) ===== */
+    .fld{margin-bottom:24px;max-width:320px}
+    .fld label{display:block;font-size:12px;line-height:16px;font-weight:500;letter-spacing:.5px;
+               color:var(--on-surface-var);margin-bottom:8px}
+    .fld .in{height:56px;background:var(--sc-high);border:none;border-radius:8px 8px 0 0;
+             border-bottom:1px solid var(--outline);padding:0 16px;display:flex;
+             align-items:center;justify-content:space-between;font-size:16px;letter-spacing:.15px}
+    .fld .hint{font-size:12px;line-height:16px;letter-spacing:.4px;
+               color:var(--on-surface-var);margin-top:6px}
+
+    /* ===== surfaces ===== */
+    .card{background:var(--surface);border:1px solid var(--outline-var);border-radius:16px;
+          overflow:hidden}
+    .tile{background:var(--sc-low);border-radius:16px;padding:20px}
+    .lock{display:flex;gap:12px;padding:16px 20px;background:var(--sc-low);border-radius:16px;
+          margin-bottom:8px;align-items:flex-start}
+    .sec{margin-bottom:40px}
+    .sec-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+    .metric{min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+    .bar{height:8px;border-radius:4px;background:var(--sc-highest);overflow:hidden}
+    .bar > i{display:block;height:8px;border-radius:4px;background:var(--primary)}
+
+  </style>
+</helmet>
+<div style="--primary: {{accent}}; padding: 28px">
+<div class="page">
+
+      <div style="max-width: 720px; margin-bottom: 48px">
+        <span class="tag">Reference</span>
+        <h1 class="t-h05" style="margin: 8px 0">Foundations</h1>
+        <p class="t-body" style="color: var(--tx2)">Every value on these artboards is taken verbatim from the Recognition frontend, which is Material 3 on a blue seed. The HR portal and the employee product are one system, not two that resemble each other. M3 owns the structure &mdash; type, shape, colour roles, state. The seed colour is the only thing a client changes.</p>
+      </div>
+
+      <section class="sec">
+        <div class="sec-h"><h2 class="t-h03">Type</h2><span class="t-helper">M3 type scale &middot; Roboto</span></div>
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; align-items: baseline; gap: 32px"><span class="mono" style="width: 200px; color: var(--txh)">display-small &middot; 36/44</span><span class="t-h06">Fluid figures</span></div>
+          <div style="display: flex; align-items: baseline; gap: 32px"><span class="mono" style="width: 200px; color: var(--txh)">headline-medium &middot; 28/36</span><span class="t-h05">Page titles</span></div>
+          <div style="display: flex; align-items: baseline; gap: 32px"><span class="mono" style="width: 200px; color: var(--txh)">title-medium &middot; 16/24 &middot; 500</span><span class="t-h03">Section headings</span></div>
+          <div style="display: flex; align-items: baseline; gap: 32px"><span class="mono" style="width: 200px; color: var(--txh)">title-small &middot; 14/20 &middot; 500</span><span class="t-h01">Row titles and labels</span></div>
+          <div style="display: flex; align-items: baseline; gap: 32px"><span class="mono" style="width: 200px; color: var(--txh)">body-medium &middot; 14/20</span><span class="t-body">Everything a person actually reads</span></div>
+          <div style="display: flex; align-items: baseline; gap: 32px"><span class="mono" style="width: 200px; color: var(--txh)">body-small &middot; 12/16</span><span class="t-helper">Supporting detail, and the reason a thing is the way it is</span></div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-h"><h2 class="t-h03">Colour</h2><span class="t-helper">M3 colour roles &mdash; the seed is the only one a client overrides</span></div>
+        <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px">
+          <div><div style="height: 64px; background: var(--int); border: 1px solid var(--bs)"></div><div class="t-h01" style="margin-top: 8px">primary</div><div class="t-helper">The seed &middot; client-owned</div></div>
+          <div><div style="height: 64px; background: var(--on-surface)"></div><div class="t-h01" style="margin-top: 8px">on-surface</div><div class="t-helper">var(--on-surface)</div></div>
+          <div><div style="height: 64px; background: var(--on-surface-var)"></div><div class="t-h01" style="margin-top: 8px">on-surface-variant</div><div class="t-helper">var(--on-surface-var)</div></div>
+          <div><div style="height: 64px; background: var(--sc-high); border: 1px solid var(--bs)"></div><div class="t-h01" style="margin-top: 8px">surface-container-high</div><div class="t-helper">var(--sc-high)</div></div>
+          <div><div style="height: 64px; background: var(--outline-var)"></div><div class="t-h01" style="margin-top: 8px">outline-variant</div><div class="t-helper">var(--outline-var)</div></div>
+          <div><div style="height: 64px; background: var(--error)"></div><div class="t-h01" style="margin-top: 8px">error</div><div class="t-helper">var(--error)</div></div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-h"><h2 class="t-h03">Components in use</h2><span class="t-helper">M3 anatomy, exact heights</span></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+          <div>
+            <div class="t-helper" style="margin-bottom: 12px">Button &middot; 40px, radius 20px, padding-inline 24</div>
+            <div style="display: flex; gap: 8px">
+              <span class="btn btn-p">Filled</span>
+              <span class="btn btn-t">Outlined</span>
+              <span class="btn btn-g">Text</span>
+              <span class="btn btn-d">Danger</span>
+            </div>
+          </div>
+          <div>
+            <div class="t-helper" style="margin-bottom: 12px">Chip &middot; 24px, radius 8px</div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; max-width: 320px">
+              <span class="tag">Symbolic</span>
+              <span class="tag tag-green">Money</span>
+              <span class="tag tag-blue">Points</span>
+              <span class="tag tag-red">Failed</span>
+              <span class="tag tag-mag">Nomination only</span>
+            </div>
+          </div>
+          <div>
+            <div class="t-helper" style="margin-bottom: 12px">Text field &middot; filled, 56px</div>
+            <div class="fld" style="margin: 0; width: 240px">
+              <label>Period</label>
+              <div class="in">Jul&ndash;Sep 2026
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 6l4 4 4-4"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-h"><h2 class="t-h03">Where the requirements and the API disagree</h2><span class="t-helper">Read before building</span></div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+          <div class="note note-err" style="display: block">
+            <div class="t-h01">Coverage cannot be calculated</div>
+            <div class="t-body" style="margin-top: 8px">The requirements make coverage the number the programme is judged on. Nothing returns it. It also cannot be rebuilt later without a frozen monthly headcount, so it is a launch dependency, not a phase two.</div>
+          </div>
+          <div class="note note-err" style="display: block">
+            <div class="t-h01">Payroll and perquisite have no source</div>
+            <div class="t-body" style="margin-top: 8px">The requirements describe a monthly tax file and a hard block at the &#8377;15,000 exemption line. Neither appears anywhere in the API. A whole destination in the earlier structure has no backend behind it.</div>
+          </div>
+          <div class="note note-warn" style="display: block">
+            <div class="t-h01">Flexi is not in the requirements</div>
+            <div class="t-body" style="margin-top: 8px">Plans, pockets, the band &times; pocket grid and enrolments are a full module in the API and absent from the requirements document. It is roughly a third of the HR portal.</div>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 24px">
+          <div class="note note-info" style="display: block">
+            <div class="t-h01">Gate on permissions, never roles</div>
+            <div class="t-body" style="margin-top: 8px">The boot call returns a flat permission list and three module switches. Roles are data and will change; permissions are the contract. The earlier four-role navigation model was wrong.</div>
+          </div>
+          <div class="note note-info" style="display: block">
+            <div class="t-h01">One money format, one place</div>
+            <div class="t-body" style="margin-top: 8px">Amounts are held exactly and never as decimals, so rounding cannot drift. Turning them into &#8377;76.3L or &#8377;1,02,500 is a display decision, and it is made once for the whole portal &mdash; not per screen.</div>
+          </div>
+          <div class="note note-info" style="display: block">
+            <div class="t-h01">Absent, not disabled</div>
+            <div class="t-body" style="margin-top: 8px">A module that is off has no navigation and no editor. There is no greyed-out state to design, and the server refuses the request regardless.</div>
+          </div>
+        </div>
+      </section>
+
+</div>
+</div>
+</x-dc>
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#0b57d0","options":["#0b57d0","#146c2e","#5b3ea8","#a8560c"],"section":"Brand"}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#0b57d0' };
+  }
+}
+</script>
+</body>
+</html>

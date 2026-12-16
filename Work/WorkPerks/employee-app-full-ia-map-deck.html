@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee app — full IA map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A0A0A; --ink-2:#3D3D3D; --muted:#8B8B8B; --faint:#B4B4B4;
+  --rule:#E3E3E0; --rule-2:#CFCFCA; --page:#FFFFFF;
+  --t-green:#E7EFE7; --t-lav:#ECEAF6; --t-blue:#E5EDF6; --t-sand:#F4EEE1; --t-rose:#F5EAEC; --t-grey:#F1F1EF;
+  --d-green:#2E4A33; --d-lav:#39316E; --d-blue:#1B3F63; --d-sand:#5B4413; --d-rose:#5F2733; --d-grey:#3D3D3D;
+  --leaf:#F8F8F6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Instrument Sans',system-ui,sans-serif;background:var(--page);color:var(--ink);
+  -webkit-font-smoothing:antialiased;scroll-snap-type:y mandatory;overflow-y:scroll;height:100vh;
+}
+.slide{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;padding:4.6vh 3.6vw 0;position:relative}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:1.1rem}
+h1{font-size:clamp(30px,4.1vw,60px);font-weight:700;letter-spacing:-.038em;line-height:1;margin-bottom:1.5rem}
+h1.tight{margin-bottom:.8rem}
+.dek{font-size:clamp(14px,1.05vw,17px);color:var(--muted);max-width:70ch;line-height:1.5;margin-bottom:1.5rem}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.foot{margin-top:auto;border-top:1px solid var(--rule);padding:1.05rem 0 2.6vh;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--faint);letter-spacing:.02em}
+
+/* ============ SITEMAP ============ */
+.root{display:flex;justify-content:center;margin-bottom:0}
+.rootpill{background:var(--ink);color:#fff;border-radius:13px;padding:12px 20px;text-align:center}
+.rootpill b{display:block;font-size:15px;font-weight:600;letter-spacing:-.02em}
+.rootpill span{display:block;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;opacity:.55;margin-top:5px}
+.spine{position:relative;height:30px}
+.spine:before{content:"";position:absolute;left:50%;top:0;width:1px;height:14px;background:var(--rule-2)}
+.spine:after{content:"";position:absolute;left:6.25%;right:6.25%;top:14px;height:1px;background:var(--rule-2)}
+
+.map{display:grid;grid-template-columns:repeat(8,1fr);gap:13px;align-items:start}
+.map.six{grid-template-columns:repeat(6,1fr)}
+.map.four{grid-template-columns:repeat(4,1fr)}
+.map.three{grid-template-columns:repeat(3,1fr)}
+.col{position:relative;padding-top:16px}
+.col:before{content:"";position:absolute;left:50%;top:0;width:1px;height:16px;background:var(--rule-2)}
+.head{border-radius:10px;padding:9px 11px;text-align:left}
+.head b{display:block;font-size:13.5px;font-weight:600;letter-spacing:-.012em;line-height:1.15}
+.head span{display:block;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.13em;text-transform:uppercase;opacity:.6;margin-top:3px}
+.h-green{background:var(--t-green);color:var(--d-green)}
+.h-lav{background:var(--t-lav);color:var(--d-lav)}
+.h-blue{background:var(--t-blue);color:var(--d-blue)}
+.h-sand{background:var(--t-sand);color:var(--d-sand)}
+.h-rose{background:var(--t-rose);color:var(--d-rose)}
+.h-grey{background:var(--t-grey);color:var(--d-grey)}
+.col.cond .head{border:1px dashed rgba(0,0,0,.2)}
+
+.tw{position:relative;padding-left:14px;margin-top:7px}
+.tw:before{content:"";position:absolute;left:5px;top:-7px;bottom:9px;width:1px;background:var(--rule)}
+.grp{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:9px 0 4px;position:relative}
+.grp:first-child{margin-top:2px}
+.leaf{
+  position:relative;background:var(--leaf);border-radius:6px;padding:5px 7px;margin-bottom:3px;
+  font-size:11px;line-height:1.25;color:var(--ink-2);display:flex;justify-content:space-between;gap:5px;align-items:baseline;
+}
+.leaf:before{content:"";position:absolute;left:-14px;top:12px;width:11px;height:1px;background:var(--rule)}
+.leaf i{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--faint);flex:0 0 auto}
+.leaf.key{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:600;color:var(--ink)}
+.leaf.mut{opacity:.55}
+
+/* ============ FLOW STRIP ============ */
+.flow{display:flex;align-items:stretch;gap:0;margin-top:4px}
+.fstep{flex:1;min-width:0}
+.fstep .fp{border-radius:10px;padding:11px 12px;height:100%}
+.fstep .fn{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;opacity:.55;margin-bottom:5px}
+.fstep b{display:block;font-size:13.5px;font-weight:600;letter-spacing:-.012em;line-height:1.2}
+.fstep span{display:block;font-size:11.5px;line-height:1.35;margin-top:4px;opacity:.72}
+.farw{flex:0 0 22px;display:flex;align-items:center;justify-content:center;color:var(--rule-2);font-size:14px}
+
+/* ============ LEGEND ============ */
+.legend{display:flex;gap:26px;flex-wrap:wrap;margin-top:14px}
+.lg{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.lg i{width:15px;height:15px;border-radius:5px;display:block;flex:0 0 auto}
+.lg i.dash{background:#fff;border:1px dashed rgba(0,0,0,.35)}
+.lg i.key{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .58s cubic-bezier(.22,.61,.36,1),transform .58s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.05s}.reveal.d2{transition-delay:.1s}
+.reveal.d3{transition-delay:.15s}.reveal.d4{transition-delay:.2s}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media (max-width:1200px){
+  body{scroll-snap-type:none}
+  .slide{min-height:auto;padding:6vh 6vw 2vh}
+  .map,.map.six,.map.four,.map.three{grid-template-columns:repeat(2,1fr)}
+  .spine{display:none}.col:before{display:none}
+  .flow{flex-wrap:wrap}.farw{display:none}.fstep{flex:0 0 46%}
+}
+</style>
+</head>
+<body>
+
+<!-- TITLE -->
+<section class="slide">
+  <div class="body">
+    <p class="eyebrow reveal">Employee app · full information architecture</p>
+    <h1 class="tight reveal d1">The whole map.</h1>
+    <p class="dek reveal d2">Eight branches, sixty-two screens. Five reachable from the tab bar, three reachable only from a banner, a card, or a state change. Every screen carries the ID used in the build prompt.</p>
+    <div class="legend reveal d3">
+      <div class="lg"><i style="background:var(--t-green)"></i> L1 · Value mechanics</div>
+      <div class="lg"><i style="background:var(--t-lav)"></i> L2 · Benefit categories</div>
+      <div class="lg"><i style="background:var(--t-blue)"></i> L3 · Protection</div>
+      <div class="lg"><i style="background:var(--t-sand)"></i> L4 · Engagement</div>
+      <div class="lg"><i style="background:var(--t-rose)"></i> L5 · Service &amp; account</div>
+      <div class="lg"><i class="dash"></i> Conditional route</div>
+      <div class="lg"><i class="key"></i> Must be functional in the prototype</div>
+    </div>
+  </div>
+  <div class="foot">Scroll to move through the deck</div>
+</section>
+
+<!-- FULL MAP -->
+<section class="slide">
+  <p class="eyebrow reveal">01 · Sitemap</p>
+  <h1 class="reveal d1">Sixty-two screens.</h1>
+  <div class="body">
+    <div class="root reveal d1">
+      <div class="rootpill"><b>WorkPerks employee app</b><span>5 tabs · 3 conditional routes</span></div>
+    </div>
+    <div class="spine reveal d1"></div>
+    <div class="map">
+
+      <!-- 00 ENTRY -->
+      <div class="col cond reveal d1">
+        <div class="head h-grey"><b>Entry</b><span>00 · No nav</span></div>
+        <div class="tw">
+          <div class="grp">Authenticate</div>
+          <div class="leaf">Splash<i>00.1</i></div>
+          <div class="leaf">Mobile + OTP<i>00.2</i></div>
+          <div class="leaf">Employer check<i>00.3</i></div>
+          <div class="grp">Onboard</div>
+          <div class="leaf">Profile<i>00.4</i></div>
+          <div class="leaf key">Dependants<i>00.5</i></div>
+          <div class="leaf key">Allocation reveal<i>00.6</i></div>
+          <div class="leaf">Declaration prompt<i>00.7</i></div>
+          <div class="leaf">First run home<i>00.8</i></div>
+        </div>
+      </div>
+
+      <!-- 01 HOME -->
+      <div class="col reveal d1">
+        <div class="head h-green"><b>Home</b><span>01 · Tab 1</span></div>
+        <div class="tw">
+          <div class="grp">Landing</div>
+          <div class="leaf key">Dashboard<i>01.1</i></div>
+          <div class="grp">Wallet detail</div>
+          <div class="leaf key">Flexi wallet<i>01.2</i></div>
+          <div class="leaf">Company wallet<i>01.3</i></div>
+          <div class="leaf">Coins ledger<i>01.4</i></div>
+          <div class="grp">Prompts</div>
+          <div class="leaf">Expiring soon<i>01.5</i></div>
+          <div class="leaf">Notifications<i>01.6</i></div>
+        </div>
+      </div>
+
+      <!-- 02 DECLARATION -->
+      <div class="col cond reveal d2">
+        <div class="head h-green"><b>Flexi declaration</b><span>02 · Conditional</span></div>
+        <div class="tw">
+          <div class="grp">Declare</div>
+          <div class="leaf">Landing<i>02.1</i></div>
+          <div class="leaf key">Head selection<i>02.2</i></div>
+          <div class="leaf key">Amounts<i>02.3</i></div>
+          <div class="leaf key">Regime check<i>02.4</i></div>
+          <div class="leaf key">Review &amp; lock<i>02.5</i></div>
+          <div class="leaf">Confirmation<i>02.6</i></div>
+          <div class="grp">After lock</div>
+          <div class="leaf">Summary<i>02.7</i></div>
+          <div class="leaf mut">Mid-year revision<i>02.8</i></div>
+          <div class="grp">Proof</div>
+          <div class="leaf">Bill submission<i>02.9</i></div>
+          <div class="leaf">Proof status<i>02.10</i></div>
+          <div class="leaf">Reconciliation<i>02.11</i></div>
+        </div>
+      </div>
+
+      <!-- 03 BENEFITS -->
+      <div class="col reveal d2">
+        <div class="head h-lav"><b>Benefits</b><span>03 · Tab 2</span></div>
+        <div class="tw">
+          <div class="grp">Browse</div>
+          <div class="leaf key">Catalogue home<i>03.1</i></div>
+          <div class="leaf">Search<i>03.2</i></div>
+          <div class="leaf">Domain listing<i>03.3</i></div>
+          <div class="leaf">Category detail<i>03.4</i></div>
+          <div class="grp">Book</div>
+          <div class="leaf key">Supplier list<i>03.5</i></div>
+          <div class="leaf">Supplier detail<i>03.6</i></div>
+          <div class="leaf key">Who's it for<i>03.7</i></div>
+          <div class="leaf">Slot picker<i>03.8</i></div>
+          <div class="leaf key">Review &amp; pay<i>03.9</i></div>
+          <div class="leaf key">Confirmation<i>03.10</i></div>
+          <div class="grp">Manage</div>
+          <div class="leaf">Booking detail<i>03.11</i></div>
+          <div class="leaf key">Offer detail<i>03.12</i></div>
+        </div>
+      </div>
+
+      <!-- 04 INSURANCE -->
+      <div class="col reveal d3">
+        <div class="head h-blue"><b>Insurance</b><span>04 · Tab 3</span></div>
+        <div class="tw">
+          <div class="grp">Policies</div>
+          <div class="leaf key">Policy list<i>04.1</i></div>
+          <div class="leaf">Policy detail<i>04.2</i></div>
+          <div class="leaf">E-card<i>04.3</i></div>
+          <div class="grp">Who's covered</div>
+          <div class="leaf key">Dependants covered<i>04.4</i></div>
+          <div class="leaf">Endorsement<i>04.5</i></div>
+          <div class="leaf">Super top-up<i>04.6</i></div>
+          <div class="grp">Claims</div>
+          <div class="leaf">Raise a claim<i>04.7</i></div>
+          <div class="leaf">Documents<i>04.8</i></div>
+          <div class="leaf key">Claim tracker<i>04.9</i></div>
+          <div class="leaf">Hospital locator<i>04.10</i></div>
+          <div class="leaf">Claim history<i>04.11</i></div>
+        </div>
+      </div>
+
+      <!-- 05 ACTIVITY -->
+      <div class="col reveal d3">
+        <div class="head h-rose"><b>Activity</b><span>05 · Tab 4</span></div>
+        <div class="tw">
+          <div class="grp">History</div>
+          <div class="leaf key">Timeline<i>05.1</i></div>
+          <div class="leaf key">Filters<i>05.2</i></div>
+          <div class="leaf">Transaction detail<i>05.3</i></div>
+          <div class="grp">Money view</div>
+          <div class="leaf key">Utilisation<i>05.4</i></div>
+          <div class="grp">Paperwork</div>
+          <div class="leaf">Reimbursement<i>05.5</i></div>
+          <div class="leaf">Reimb. tracker<i>05.6</i></div>
+          <div class="leaf">Proof locker<i>05.7</i></div>
+          <div class="leaf">Annual statement<i>05.8</i></div>
+        </div>
+      </div>
+
+      <!-- 06 ENGAGEMENT -->
+      <div class="col cond reveal d4">
+        <div class="head h-sand"><b>Engagement</b><span>06 · No tab</span></div>
+        <div class="tw">
+          <div class="grp">Recognition</div>
+          <div class="leaf">Feed<i>06.1</i></div>
+          <div class="leaf">Give recognition<i>06.2</i></div>
+          <div class="leaf">Received &amp; sent<i>06.3</i></div>
+          <div class="grp">Coins</div>
+          <div class="leaf">Earn &amp; burn<i>06.4</i></div>
+          <div class="grp">Participation</div>
+          <div class="leaf">Challenges<i>06.5</i></div>
+          <div class="leaf key">Team leaderboard<i>06.6</i></div>
+          <div class="leaf">Milestones<i>06.7</i></div>
+          <div class="leaf">Communities<i>06.8</i></div>
+        </div>
+      </div>
+
+      <!-- 07 ME -->
+      <div class="col reveal d4">
+        <div class="head h-rose"><b>Me</b><span>07 · Tab 5</span></div>
+        <div class="tw">
+          <div class="grp">Identity</div>
+          <div class="leaf">Profile<i>07.1</i></div>
+          <div class="leaf key">Dependant mgmt<i>07.2</i></div>
+          <div class="leaf">Add dependant<i>07.3</i></div>
+          <div class="leaf">Employer &amp; payroll<i>07.4</i></div>
+          <div class="grp">Help</div>
+          <div class="leaf">Concierge<i>07.5</i></div>
+          <div class="leaf">Support<i>07.6</i></div>
+          <div class="leaf">Ticket tracker<i>07.7</i></div>
+          <div class="grp">Admin</div>
+          <div class="leaf">Settings<i>07.8</i></div>
+          <div class="leaf">Documents<i>07.9</i></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="foot">Outlined screens are the seventeen that must actually work in the prototype — everything else can be static</div>
+</section>
+
+<!-- BRANCH: MONEY -->
+<section class="slide">
+  <p class="eyebrow reveal">02 · Branch detail · Green</p>
+  <h1 class="reveal d1">The money branch.</h1>
+  <p class="dek reveal d1">Entry, Home and Declaration are one continuous story: she is told what she has, then asked what to do with it, then held to the answer until March.</p>
+  <div class="body">
+    <div class="flow">
+      <div class="fstep reveal d1"><div class="fp" style="background:var(--t-grey)">
+        <div class="fn">00 · ENTRY</div><b>She is told what she has</b>
+        <span>Dependant setup gates the family catalogue. Allocation reveal is the first moment of value — ₹25,000 she did not know about.</span>
+      </div></div>
+      <div class="farw reveal d1">→</div>
+      <div class="fstep reveal d2"><div class="fp" style="background:var(--t-green)">
+        <div class="fn">01 · HOME</div><b>Three balances, three expiries</b>
+        <span>Flexi, company wallet and coins. Separate cards, separate ledgers, separate colour — never one merged number.</span>
+      </div></div>
+      <div class="farw reveal d2">→</div>
+      <div class="fstep reveal d3"><div class="fp" style="background:var(--t-green)">
+        <div class="fn">02 · DECLARE</div><b>She commits her own salary</b>
+        <span>Eleven heads, a live running total against the cap, a live tax estimate, and an honest regime check before she locks.</span>
+      </div></div>
+      <div class="farw reveal d3">→</div>
+      <div class="fstep reveal d4"><div class="fp" style="background:var(--t-green)">
+        <div class="fn">02.9 · PROVE</div><b>She proves she spent it</b>
+        <span>Bill submission per head, status per bill, and a year-end view of what returns to taxable salary.</span>
+      </div></div>
+    </div>
+
+    <div class="map three" style="margin-top:26px">
+      <div class="col reveal d2" style="padding-top:0"><div class="head h-green"><b>What must calculate</b><span>Non-negotiable</span></div>
+        <div class="tw">
+          <div class="leaf key">Running total vs ₹60,000 cap<i>02.3</i></div>
+          <div class="leaf key">Estimated tax saved, live<i>02.3</i></div>
+          <div class="leaf key">Regime toggle changes advice<i>02.4</i></div>
+        </div>
+      </div>
+      <div class="col reveal d3" style="padding-top:0"><div class="head h-grey"><b>What must be visible</b><span>Every screen</span></div>
+        <div class="tw">
+          <div class="leaf">Pool badge on every balance</div>
+          <div class="leaf">Expiry date on every amount</div>
+          <div class="leaf">Coins never share a card with rupees</div>
+        </div>
+      </div>
+      <div class="col reveal d4" style="padding-top:0"><div class="head h-grey"><b>What must be absent</b><span>Named, not hidden</span></div>
+        <div class="tw">
+          <div class="leaf mut">Meal &amp; food coupons</div>
+          <div class="leaf mut">Fuel · broadband · telephone</div>
+          <div class="leaf mut">Driver salary</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">The five card-rail heads appear greyed on 02.2 — an unexplained absence reads as a missing feature</div>
+</section>
+
+<!-- BRANCH: CATALOGUE -->
+<section class="slide">
+  <p class="eyebrow reveal">03 · Branch detail · Lavender</p>
+  <h1 class="reveal d1">The catalogue branch.</h1>
+  <div class="body">
+    <div class="flow">
+      <div class="fstep reveal d1"><div class="fp" style="background:var(--t-lav)">
+        <div class="fn">03.1</div><b>Filter</b><span>Pool chips and "who's it for". Selecting Parents visibly shrinks the grid.</span>
+      </div></div>
+      <div class="farw reveal d1">→</div>
+      <div class="fstep reveal d1"><div class="fp" style="background:var(--t-lav)">
+        <div class="fn">03.4</div><b>Category</b><span>What's covered, balance available, pool badge, supplier count.</span>
+      </div></div>
+      <div class="farw reveal d2">→</div>
+      <div class="fstep reveal d2"><div class="fp" style="background:var(--t-lav)">
+        <div class="fn">03.5</div><b>Supplier</b><span>Balance strip pinned. She never browses without knowing what she can spend.</span>
+      </div></div>
+      <div class="farw reveal d2">→</div>
+      <div class="fstep reveal d3"><div class="fp" style="background:var(--t-lav)">
+        <div class="fn">03.7</div><b>For whom</b><span>Dependant selector gates eligibility and price.</span>
+      </div></div>
+      <div class="farw reveal d3">→</div>
+      <div class="fstep reveal d3"><div class="fp" style="background:var(--t-lav)">
+        <div class="fn">03.9</div><b>Pay</b><span>Pool selector where both are eligible. The screen that teaches the model.</span>
+      </div></div>
+      <div class="farw reveal d4">→</div>
+      <div class="fstep reveal d4"><div class="fp" style="background:var(--t-lav)">
+        <div class="fn">03.10</div><b>Confirm</b><span>Amount debited, pool used, new balance — and Home updates on return.</span>
+      </div></div>
+    </div>
+
+    <div class="map four" style="margin-top:26px">
+      <div class="col reveal d2" style="padding-top:0"><div class="head h-lav"><b>Health &amp; clinical</b><span>Bajaj supply</span></div>
+        <div class="tw">
+          <div class="leaf">Teleconsultation</div><div class="leaf">Pharmacy</div>
+          <div class="leaf">Preventive checkup</div><div class="leaf">OPD &amp; diagnostics</div>
+          <div class="leaf">Dental &amp; vision</div><div class="leaf">Chronic care &amp; physio</div>
+          <div class="leaf">Nutrition</div><div class="leaf key">Mental health &amp; EAP</div>
+        </div>
+      </div>
+      <div class="col reveal d2" style="padding-top:0"><div class="head h-lav"><b>Family &amp; life stage</b><span>Dependant gated</span></div>
+        <div class="tw">
+          <div class="leaf">Parental coverage</div><div class="leaf">Elder care</div>
+          <div class="leaf">Childcare &amp; creche</div><div class="leaf">Fertility</div>
+          <div class="leaf">Maternity &amp; postnatal</div>
+        </div>
+      </div>
+      <div class="col reveal d3" style="padding-top:0"><div class="head h-lav"><b>Growth, experience, life</b><span>Mixed supply</span></div>
+        <div class="tw">
+          <div class="leaf">Gym membership</div><div class="leaf">L&amp;D budget</div>
+          <div class="leaf">Books &amp; development</div><div class="leaf">Experiences &amp; offsites</div>
+          <div class="leaf">Sabbatical &amp; volunteering</div><div class="leaf">Financial advisory</div>
+          <div class="leaf">Legal &amp; tax advisory</div><div class="leaf">Commute · home office · pet care</div>
+        </div>
+      </div>
+      <div class="col reveal d4" style="padding-top:0"><div class="head h-grey"><b>Offers · Pool 3</b><span>No wallet debit</span></div>
+        <div class="tw">
+          <div class="leaf">Retail &amp; shopping</div><div class="leaf">Dining</div>
+          <div class="leaf">Travel &amp; stays</div><div class="leaf">Wellness brands</div>
+          <div class="leaf">Electronics</div><div class="leaf">Education &amp; courses</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Mental health &amp; EAP is outlined because of what it must NOT do — it never appears in Activity, utilisation, or any leaderboard</div>
+</section>
+
+<!-- BRANCH: PROTECTION + ACCOUNT -->
+<section class="slide">
+  <p class="eyebrow reveal">04 · Branch detail · Blue, rose, sand</p>
+  <h1 class="reveal d1">Protection, proof, people.</h1>
+  <div class="body">
+    <div class="map four">
+      <div class="col reveal d1" style="padding-top:0">
+        <div class="head h-blue"><b>Insurance</b><span>04 · Utilisation, not sale</span></div>
+        <div class="tw">
+          <div class="grp">See it</div>
+          <div class="leaf key">Three policy cards<i>04.1</i></div>
+          <div class="leaf">Inclusions &amp; waiting periods<i>04.2</i></div>
+          <div class="leaf">E-card, copyable number<i>04.3</i></div>
+          <div class="grp">Fix it</div>
+          <div class="leaf key">Parents "not added"<i>04.4</i></div>
+          <div class="leaf">Endorsement window<i>04.5</i></div>
+          <div class="leaf">Super top-up — the only paid journey<i>04.6</i></div>
+          <div class="grp">Use it</div>
+          <div class="leaf key">Four-stage tracker<i>04.9</i></div>
+          <div class="leaf">Cashless hospital locator<i>04.10</i></div>
+        </div>
+      </div>
+
+      <div class="col reveal d2" style="padding-top:0">
+        <div class="head h-rose"><b>Activity</b><span>05 · Transparency</span></div>
+        <div class="tw">
+          <div class="grp">One timeline</div>
+          <div class="leaf key">Bookings, claims, submissions<i>05.1</i></div>
+          <div class="leaf key">Filter by pool &amp; dependant<i>05.2</i></div>
+          <div class="grp">One number</div>
+          <div class="leaf key">Spent vs allocated per pool<i>05.4</i></div>
+          <div class="leaf">Then per category, days left<i>05.4</i></div>
+          <div class="grp">Paperwork</div>
+          <div class="leaf">Reimbursement fallback<i>05.5</i></div>
+          <div class="leaf">Proof pack download<i>05.7</i></div>
+        </div>
+      </div>
+
+      <div class="col reveal d3" style="padding-top:0">
+        <div class="head h-sand"><b>Engagement</b><span>06 · Injected, not tabbed</span></div>
+        <div class="tw">
+          <div class="grp">Into Home</div>
+          <div class="leaf">Recognition card<i>06.1</i></div>
+          <div class="leaf">Nudges &amp; expiry alerts<i>01.6</i></div>
+          <div class="grp">Into Me</div>
+          <div class="leaf">Coins earn &amp; burn<i>06.4</i></div>
+          <div class="leaf key">Team leaderboard only<i>06.6</i></div>
+          <div class="leaf">Milestones from HRMS dates<i>06.7</i></div>
+          <div class="leaf">Communities<i>06.8</i></div>
+        </div>
+      </div>
+
+      <div class="col reveal d4" style="padding-top:0">
+        <div class="head h-rose"><b>Me</b><span>07 · The master record</span></div>
+        <div class="tw">
+          <div class="grp">Identity</div>
+          <div class="leaf key">Dependant management<i>07.2</i></div>
+          <div class="leaf">Every other layer reads this<i>07.2</i></div>
+          <div class="leaf">Payroll cutoff dates<i>07.4</i></div>
+          <div class="grp">Help</div>
+          <div class="leaf">Concierge — a service, not a benefit<i>07.5</i></div>
+          <div class="leaf">One support queue<i>07.6</i></div>
+          <div class="grp">Control</div>
+          <div class="leaf">Notification &amp; privacy settings<i>07.8</i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Engagement has no tab by design — a tab for recognition is a tab nobody opens after week two</div>
+</section>
+
+<!-- RULES -->
+<section class="slide">
+  <p class="eyebrow reveal">05 · What the IA enforces</p>
+  <h1 class="reveal d1">Six rules, everywhere.</h1>
+  <div class="body">
+    <div class="map three">
+      <div class="col reveal d1" style="padding-top:0"><div class="head h-green"><b>01 · Pool badge, always</b><span>Green · lavender · grey</span></div>
+        <div class="tw"><div class="leaf">An employee who cannot tell whose money she is spending will spend the wrong pool and complain in March.</div></div>
+      </div>
+      <div class="col reveal d1" style="padding-top:0"><div class="head h-lav"><b>02 · Dependants are a filter</b><span>Not a footnote</span></div>
+        <div class="tw"><div class="leaf">Half of Pool 2 is family-facing. "Who's it for" is a first-class control, set at onboarding.</div></div>
+      </div>
+      <div class="col reveal d2" style="padding-top:0"><div class="head h-blue"><b>03 · The privacy wall</b><span>Mental health &amp; EAP</span></div>
+        <div class="tw"><div class="leaf">Visible in the catalogue and her own confirmation. Never in Activity, utilisation, leaderboards, or any export.</div></div>
+      </div>
+      <div class="col reveal d2" style="padding-top:0"><div class="head h-grey"><b>04 · Nav hides until onboarded</b><span>States 1 and 2</span></div>
+        <div class="tw"><div class="leaf">Empty sections make a poor first impression — the same call we made on the supplier side.</div></div>
+      </div>
+      <div class="col reveal d3" style="padding-top:0"><div class="head h-sand"><b>05 · Money shows its expiry</b><span>Every amount</span></div>
+        <div class="tw"><div class="leaf">A balance without a date is a balance that gets forfeited, and a support ticket in March.</div></div>
+      </div>
+      <div class="col reveal d4" style="padding-top:0"><div class="head h-rose"><b>06 · Coins ≠ rupees</b><span>Never one component</span></div>
+        <div class="tw"><div class="leaf">Different ledger, different funding, different tax. They look identical if you let them share a card.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">These six are what make sixty-two screens feel like one product rather than five</div>
+</section>
+
+<script>
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

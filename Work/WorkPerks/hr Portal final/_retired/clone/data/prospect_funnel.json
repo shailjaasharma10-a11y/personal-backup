@@ -1,0 +1,818 @@
+[
+  {
+    "city": "Marunji",
+    "center_kind": "work_cafe",
+    "status": "new",
+    "n": 1,
+    "avg_score": 79,
+    "avg_rating": 4.8
+  },
+  {
+    "city": "Pune",
+    "center_kind": "lab",
+    "status": "converted",
+    "n": 8,
+    "avg_score": 100,
+    "avg_rating": 4.84
+  },
+  {
+    "city": "Annex",
+    "center_kind": "gym",
+    "status": "new",
+    "n": 1,
+    "avg_score": 94,
+    "avg_rating": 4.3
+  },
+  {
+    "city": "पुणे",
+    "center_kind": "hotel",
+    "status": "out_of_scope",
+    "n": 2,
+    "avg_score": 89,
+    "avg_rating": 4.2
+  },
+  {
+    "city": "Bakori",
+    "center_kind": "retreat",
+    "status": "new",
+    "n": 1,
+    "avg_score": 57,
+    "avg_rating": 5
+  },
+  {
+    "city": "Hinjawadi",
+    "center_kind": "studio",
+    "status": "new",
+    "n": 12,
+    "avg_score": 85,
+    "avg_rating": 4.77
+  },
+  {
+    "city": "पुणे",
+    "center_kind": "work_cafe",
+    "status": "new",
+    "n": 4,
+    "avg_score": 94,
+    "avg_rating": 4.38
+  },
+  {
+    "city": "Pune",
+    "center_kind": "clinic",
+    "status": "out_of_scope",
+    "n": 180,
+    "avg_score": 87,
+    "avg_rating": 4.74
+  },
+  {
+    "city": "पुणे",
+    "center_kind": "gym",
+    "status": "new",
+    "n": 2,
+    "avg_score": 77,
+    "avg_rating": 4.55
+  },
+  {
+    "city": "Pune",
+    "center_kind": "clinic",
+    "status": "new",
+    "n": 12,
+    "avg_score": 74,
+    "avg_rating": 4.48
+  },
+  {
+    "city": "Pune",
+    "center_kind": "gym",
+    "status": "new",
+    "n": 189,
+    "avg_score": 83,
+    "avg_rating": 4.66
+  },
+  {
+    "city": "पिंपरी चिंचवड",
+    "center_kind": "daycare",
+    "status": "new",
+    "n": 1,
+    "avg_score": 91,
+    "avg_rating": 4.9
+  },
+  {
+    "city": "Pimpri-Chinchwad",
+    "center_kind": "gym",
+    "status": "converted",
+    "n": 1,
+    "avg_score": 93,
+    "avg_rating": 4.9
+  },
+  {
+    "city": "Pimpri-Chinchwad",
+    "center_kind": "retail",
+    "status": "out_of_scope",
+    "n": 1,
+    "avg_score": 66,
+    "avg_rating": 3.8
+  },
+  {
+    "city": "पिंपरी चिंचवड",
+    "center_kind": "gym",
+    "status": "new",
+    "n": 1,
+    "avg_score": 91,
+    "avg_rating": 4.7
+  },
+  {
+    "city": "Pimpri-Chinchwad",
+    "center_kind": "eldercare",
+    "status": "converted",
+    "n": 1,
+    "avg_score": 100,
+    "avg_rating": 5
+  },
+  {
+    "city": "Pune",
+    "center_kind": "daycare",
+    "status": "new",
+    "n": 183,
+    "avg_score": 83,
+    "avg_rating": 4.83
+  },
+  {
+    "city": "Man",
+    "center_kind": "work_cafe",
+    "status": "new",
+    "n": 1,
+    "avg_score": 88,
+    "avg_rating": 4.3
+  },
+  {
+    "city": "Hinjawadi",
+    "center_kind": "work_cafe",
+    "status": "new",
+    "n": 8,
+    "avg_score": 76,
+    "avg_rating": 4.45
+  },
+  {
+    "city": "Kudje",
+    "center_kind": "retreat",
+    "status": "new",
+    "n": 1,
+    "avg_score": 87,
+    "avg_rating": 4.6
+  },
+  {
+    "city": "Marunji",
+    "center_kind": "retreat",
+    "status": "new",
+    "n": 1,
+    "avg_score": 75,
+    "avg_rating": 4.5
+  },
+  {
+    "city": "Padali",
+    "center_kind": "retreat",
+    "status": "new",
+    "n": 1,
+    "avg_score": 100,
+    "avg_rating": 4.9
+  },
+  {
+    "city": "Pimpri-Chinchwad",
+    "center_kind": "work_cafe",
+    "status": "new",
+    "n": 34,
+    "avg_score": 82,
+    "avg_rating": 4.4
+  },
+  {
+    "city": "Mulshi",
+    "center_kind": "retreat",
+    "status": "new",
+    "n": 3,
+    "avg_score": 95,
+    "avg_rating": 4.63
+  },
+  {
+    "city": "Pimpri-Chinchwad",
+    "center_kind": "clinic",
+    "status": "converted",
+    "n": 2,
+    "avg_score": 100,
+    "avg_rating": 4.85
+  },
+  {
+    "city": "Pimpri-Chinchwad",
+    "center_kind": "mover",
+    "status": "new",
+    "n": 37,
+    "avg_score": 86,
+    "avg_rating": 4.89
+  },
+  {
+    "city": "Pune",
+    "center_kind": "lab",
+    "status": "out_of_scope",
+    "n": 68,
+    "avg_score": 84,
+    "avg_rating": 4.62
+  },
+  {
+    "city": "Qanqadi",
+    "center_kind": "mover",
+    "status": "new",
+    "n": 1,
+    "avg_score": 89,
+    "avg_rating": 5
+  },
+  {
+    "city": "Hinjawadi",
+    "center_kind": "gym",
+    "status": "converted",
+    "n": 1,
+    "avg_score": 100,
+    "avg_rating": 4.8
+  },
+  {
+    "city": "Pune",
+    "center_kind": "studio",
+    "status": "converted",
+    "n": 4,
+    "avg_score": 98,
+    "avg_rating": 4.93
+  },
+  {
+    "city": "kharadi",
+    "center_kind": "retail",
+    "status": "out_of_scope",
+    "n": 1,
+    "avg_score": 79,
+    "avg_rating": 5
+  },
+  {
+    "city": "Pimpri-Chinchwad",
+    "center_kind": "hotel",
+    "status": "out_of_scope",
+    "n": 1,
+    "avg_score": 92,
+    "avg_rating": 4.7
+  },
+  {
+    "city": "पुणे",
+    "center_kind": "clinic",
+    "status": "converted",
+    "n": 1,
+    "avg_score": 100,
+    "avg_rating": 4.7
+  },
+  {
+    "city": "Khadakwadi",
+    "center_kind": "retreat",
+    "status": "new",
+    "n": 1,
+    "avg_score": 78,
+    "avg_rating": 4.7
+  },
+  {
+    "city": "Bhauji",
+    "center_kind": "gym",
+    "status": "new",
+    "n": 1,
+    "avg_score": 79,
+    "avg_rating": 4.9
+  },
+  {
+    "city": "Hinjawadi",
+    "center_kind": "lab",
+    "status": "out_of_scope",
+    "n": 15,
+    "avg_score": 84,
+    "avg_rating": 4.71
+  },
+  {
+    "city": "Pimpri-Chinchwad",
+    "center_kind": "studio",
+    "status": "converted",
+    "n": 4,
+    "avg_score": 100,
+    "avg_rating": 4.93
+  },
+  {
+    "city": "Pune",
+    "center_kind": "retail",
+    "status": "converted",
+    "n": 8,
+    "avg_score": 85,
+    "avg_rating": 4.63
+  },
+  {
+    "city": "Man",
+    "center_kind": "lab",
+    "status": "out_of_scope",
+    "n": 1,
+    "avg_score": 80,
+    "avg_rating": 5
+  },
+  {
+    "city": "Wagholi",
+    "center_kind": "daycare",
+    "status": "new",
+    "n": 1,
+    "avg_score": 89,
+    "avg_rating": 4.9
+  },
+  {
+    "city": "Pimpri-Chinchwad",
+    "center_kind": "coworking",
+    "status": "new",
+    "n": 26,
+    "avg_score": 77,
+    "avg_rating": 4.74
+  },
+  {
+    "city": "पुणे",
+    "center_kind": "virtual",
+    "status": "out_of_scope",
+    "n": 1,
+    "avg_score": 81,
+    "avg_rating": 4.3
+  },
+  {
+    "city": "Pune",
+    "center_kind": "work_cafe",
+    "status": "new",
+    "n": 187,
+    "avg_score": 83,
+    "avg_rating": 4.48
+  },
+  {
+    "city": "Pune",
+    "center_kind": "clinic",
+    "status": "converted",
+    "n": 5,
+    "avg_score": 100,
+    "avg_rating": 4.76
+  },
+  {
+    "city": "Takawe Bk",
+    "center_kind": "retreat",
+    "status": "new",
+    "n": 1,
+    "avg_score": 98,
+    "avg_rating": 4.5
+  },
+  {
+    "city": "Pune",
+    "center_kind": "mover",
+    "status": "converted",
+    "n": 5,
+    "avg_score": 98,
+    "avg_rating": 4.78
+  },
+  {
+    "city": "Hinjawadi",
+    "center_kind": "daycare",
+    "status": "converted",
+    "n": 1,
+    "avg_score": 95,
+    "avg_rating": 4.8
+  },
+  {
+    "city": "Kamgarnagar",
+    "center_kind": "daycare",
+    "status": "new",
+    "n": 1,
+    "avg_score": 90,
+    "avg_rating": 5
+  },
+  {
+    "city": "Hinjawadi",
+    "center_kind": "daycare",
+    "status": "new",
+    "n": 6,
+    "avg_score": 87,
+    "avg_rating": 4.9
+  },
+  {
+    "city": "Pimpri-Chinchwad",
+    "center_kind": "mover",
+    "status": "converted",
+    "n": 2,
+    "avg_score": 100,
+    "avg_rating": 4.8
+  },
+  {
+    "city": "Pune",
+    "center_kind": "gym",
+    "status": "converted",
+    "n": 6,
+    "avg_score": 94,
+    "avg_rating": 4.62
+  },
+  {
+    "city": "Hinjawadi",
+    "center_kind": "coworking",
+    "status": "new",
+    "n": 9,
+    "avg_score": 81,
+    "avg_rating": 4.64
+  },
+  {
+    "city": "Hinjawadi",
+    "center_kind": "mover",
+    "status": "converted",
+    "n": 1,
+    "avg_score": 97,
+    "avg_rating": 4.7
+  },
+  {
+    "city": "Pune",
+    "center_kind": "coworking",
+    "status": "new",
+    "n": 174,
+    "avg_score": 79,
+    "avg_rating": 4.66
+  },
+  {
+    "city": "Pimpri-Chinchwad",
+    "center_kind": "lab",
+    "status": "out_of_scope",
+    "n": 3,
+    "avg_score": 97,
+    "avg_rating": 4.77
+  },
+  {
+    "city": "Hinjawadi",
+    "center_kind": "hotel",
+    "status": "out_of_scope",
+    "n": 15,
+    "avg_score": 80,
+    "avg_rating": 4.09
+  },
+  {
+    "city": "Kolambi",
+    "center_kind": "retreat",
+    "status": "new",
+    "n": 1,
+    "avg_score": 64,
+    "avg_rating": 4.7
+  },
+  {
+    "city": "पुणे",
+    "center_kind": "daycare",
+    "status": "new",
+    "n": 1,
+    "avg_score": 79,
+    "avg_rating": 5
+  },
+  {
+    "city": "Kesnand",
+    "center_kind": "gym",
+    "status": "new",
+    "n": 3,
+    "avg_score": 83,
+    "avg_rating": 4.93
+  },
+  {
+    "city": "Donaje",
+    "center_kind": "retreat",
+    "status": "new",
+    "n": 2,
+    "avg_score": 95,
+    "avg_rating": 4.8
+  },
+  {
+    "city": "Pimpri-Chinchwad",
+    "center_kind": "retreat",
+    "status": "new",
+    "n": 17,
+    "avg_score": 84,
+    "avg_rating": 4.74
+  },
+  {
+    "city": "Pimpri-Chinchwad",
+    "center_kind": "eldercare",
+    "status": "new",
+    "n": 28,
+    "avg_score": 70,
+    "avg_rating": 4.78
+  },
+  {
+    "city": "Pimpri-Chinchwad",
+    "center_kind": "gym",
+    "status": "new",
+    "n": 18,
+    "avg_score": 86,
+    "avg_rating": 4.59
+  },
+  {
+    "city": "Pune",
+    "center_kind": "daycare",
+    "status": "converted",
+    "n": 7,
+    "avg_score": 96,
+    "avg_rating": 4.87
+  },
+  {
+    "city": "Pune",
+    "center_kind": "studio",
+    "status": "new",
+    "n": 216,
+    "avg_score": 79,
+    "avg_rating": 4.86
+  },
+  {
+    "city": "Hinjewadi Phase II",
+    "center_kind": "daycare",
+    "status": "new",
+    "n": 1,
+    "avg_score": 90,
+    "avg_rating": 4.8
+  },
+  {
+    "city": "Hinjawadi",
+    "center_kind": "mover",
+    "status": "new",
+    "n": 12,
+    "avg_score": 86,
+    "avg_rating": 4.73
+  },
+  {
+    "city": "Hinjawadi",
+    "center_kind": "gym",
+    "status": "new",
+    "n": 10,
+    "avg_score": 89,
+    "avg_rating": 4.71
+  },
+  {
+    "city": "Pune",
+    "center_kind": "mover",
+    "status": "new",
+    "n": 165,
+    "avg_score": 81,
+    "avg_rating": 4.77
+  },
+  {
+    "city": "Pimpri-Chinchwad",
+    "center_kind": "virtual",
+    "status": "out_of_scope",
+    "n": 6,
+    "avg_score": 79,
+    "avg_rating": 4.94
+  },
+  {
+    "city": "Man",
+    "center_kind": "hotel",
+    "status": "out_of_scope",
+    "n": 1,
+    "avg_score": 90,
+    "avg_rating": 4.5
+  },
+  {
+    "city": "Hinjawadi",
+    "center_kind": "virtual",
+    "status": "out_of_scope",
+    "n": 2,
+    "avg_score": 61,
+    "avg_rating": 3.95
+  },
+  {
+    "city": "हिंजवडी",
+    "center_kind": "daycare",
+    "status": "new",
+    "n": 1,
+    "avg_score": 94,
+    "avg_rating": 5
+  },
+  {
+    "city": "Kesnand",
+    "center_kind": "retreat",
+    "status": "new",
+    "n": 1,
+    "avg_score": 84,
+    "avg_rating": 4.4
+  },
+  {
+    "city": "पुणे",
+    "center_kind": "coworking",
+    "status": "new",
+    "n": 3,
+    "avg_score": 69,
+    "avg_rating": 4.65
+  },
+  {
+    "city": "Awhalwadi",
+    "center_kind": "eldercare",
+    "status": "new",
+    "n": 1,
+    "avg_score": 89,
+    "avg_rating": 5
+  },
+  {
+    "city": "Shirkoli",
+    "center_kind": "retreat",
+    "status": "new",
+    "n": 1,
+    "avg_score": 80,
+    "avg_rating": 4.9
+  },
+  {
+    "city": "Pine",
+    "center_kind": "mover",
+    "status": "new",
+    "n": 1,
+    "avg_score": 65,
+    "avg_rating": null
+  },
+  {
+    "city": "Marunji",
+    "center_kind": "gym",
+    "status": "new",
+    "n": 1,
+    "avg_score": 93,
+    "avg_rating": 5
+  },
+  {
+    "city": "Pune",
+    "center_kind": "hotel",
+    "status": "out_of_scope",
+    "n": 57,
+    "avg_score": 77,
+    "avg_rating": 4.17
+  },
+  {
+    "city": "पुणे",
+    "center_kind": "retreat",
+    "status": "new",
+    "n": 2,
+    "avg_score": 88,
+    "avg_rating": 4.6
+  },
+  {
+    "city": "Pune",
+    "center_kind": "retail",
+    "status": "out_of_scope",
+    "n": 49,
+    "avg_score": 74,
+    "avg_rating": 4.53
+  },
+  {
+    "city": "Hinjawadi",
+    "center_kind": "clinic",
+    "status": "out_of_scope",
+    "n": 30,
+    "avg_score": 84,
+    "avg_rating": 4.69
+  },
+  {
+    "city": "Kochi",
+    "center_kind": "coworking",
+    "status": "new",
+    "n": 1,
+    "avg_score": 65,
+    "avg_rating": null
+  },
+  {
+    "city": "Pimpri-Chinchwad",
+    "center_kind": "clinic",
+    "status": "out_of_scope",
+    "n": 13,
+    "avg_score": 91,
+    "avg_rating": 4.78
+  },
+  {
+    "city": "Kharadi, Pune",
+    "center_kind": "coworking",
+    "status": "new",
+    "n": 1,
+    "avg_score": 97,
+    "avg_rating": 4.9
+  },
+  {
+    "city": "Pune",
+    "center_kind": "virtual",
+    "status": "out_of_scope",
+    "n": 33,
+    "avg_score": 78,
+    "avg_rating": 4.92
+  },
+  {
+    "city": "Spin",
+    "center_kind": "eldercare",
+    "status": "new",
+    "n": 1,
+    "avg_score": 85,
+    "avg_rating": 4.4
+  },
+  {
+    "city": "Pune",
+    "center_kind": "retreat",
+    "status": "new",
+    "n": 106,
+    "avg_score": 83,
+    "avg_rating": 4.74
+  },
+  {
+    "city": "Pune",
+    "center_kind": "eldercare",
+    "status": "converted",
+    "n": 7,
+    "avg_score": 91,
+    "avg_rating": 4.83
+  },
+  {
+    "city": "Kesnand",
+    "center_kind": "daycare",
+    "status": "new",
+    "n": 1,
+    "avg_score": 79,
+    "avg_rating": 5
+  },
+  {
+    "city": "Pune",
+    "center_kind": "eldercare",
+    "status": "new",
+    "n": 110,
+    "avg_score": 74,
+    "avg_rating": 4.69
+  },
+  {
+    "city": "Pimpri-Chinchwad",
+    "center_kind": "daycare",
+    "status": "new",
+    "n": 37,
+    "avg_score": 85,
+    "avg_rating": 4.86
+  },
+  {
+    "city": "Pimpri-Chinchwad",
+    "center_kind": "studio",
+    "status": "new",
+    "n": 51,
+    "avg_score": 82,
+    "avg_rating": 4.87
+  },
+  {
+    "city": "Bhukum",
+    "center_kind": "retreat",
+    "status": "new",
+    "n": 1,
+    "avg_score": 94,
+    "avg_rating": 4.6
+  },
+  {
+    "city": "Marunji",
+    "center_kind": "retail",
+    "status": "out_of_scope",
+    "n": 1,
+    "avg_score": 89,
+    "avg_rating": 5
+  },
+  {
+    "city": "Hinjawadi",
+    "center_kind": "retreat",
+    "status": "new",
+    "n": 6,
+    "avg_score": 83,
+    "avg_rating": 4.53
+  },
+  {
+    "city": "Loni Kalbhor",
+    "center_kind": "eldercare",
+    "status": "new",
+    "n": 1,
+    "avg_score": 87,
+    "avg_rating": 4.7
+  },
+  {
+    "city": "पुणे",
+    "center_kind": "studio",
+    "status": "new",
+    "n": 5,
+    "avg_score": 84,
+    "avg_rating": 4.98
+  },
+  {
+    "city": "Hinjawadi",
+    "center_kind": "retail",
+    "status": "out_of_scope",
+    "n": 11,
+    "avg_score": 76,
+    "avg_rating": 4.34
+  },
+  {
+    "city": "Hinjawadi",
+    "center_kind": "eldercare",
+    "status": "new",
+    "n": 3,
+    "avg_score": 77,
+    "avg_rating": 4.8
+  },
+  {
+    "city": "Mulshi",
+    "center_kind": "hotel",
+    "status": "out_of_scope",
+    "n": 1,
+    "avg_score": 57,
+    "avg_rating": null
+  }
+]

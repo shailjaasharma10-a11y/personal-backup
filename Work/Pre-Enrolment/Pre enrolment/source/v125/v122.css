@@ -1,0 +1,22 @@
+/* v122 · The numbers as before (dots, the 68, the family bars), drawn quietly beside the type (boosted) */
+#numbers .x-co3-m { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(1.2rem, 3vw, 2.4rem); align-items: end; }
+#numbers .x-co3-m > div:not(.x-waf) { min-width: 0; }
+#numbers .x-waf { display: grid; grid-column: 2; grid-row: 1; width: clamp(96px, 10vw, 132px); max-width: none; gap: 3px; opacity: .9; }
+#numbers .x-waf i { background: rgba(241, 244, 236, .1); }
+#numbers .x-waf i.on { background: rgba(169, 212, 110, .75); }
+#numbers .x-co3-m > div:not(.x-waf) { grid-column: 1; grid-row: 1; }
+
+/* the family members: two thin bars under their lines */
+#numbers .x-mbar { gap: .7rem; }
+#numbers .x-mbar span:nth-child(n) { position: relative; display: block; padding-bottom: .55rem; }
+#numbers .x-mbar span:nth-child(n)::after { display: block; content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: var(--f); border-radius: 3px; background: rgba(169, 212, 110, .7); }
+#numbers .x-mbar span:nth-child(2)::after { background: rgba(169, 212, 110, .3); }
+
+/* the 68 who didn't submit: a small row of dots */
+#numbers .x-dots { display: grid; grid-template-columns: repeat(34, 1fr); gap: 3px; max-width: 300px; margin: .2rem 0 .1rem; }
+#numbers .x-dots i { box-shadow: inset 0 0 0 1px rgba(241, 244, 236, .35); }
+#numbers .x-dots i.on { background: rgba(169, 212, 110, .75); box-shadow: none; }
+
+@media (max-width: 480px) { #numbers .x-waf { width: 84px; } #numbers .x-dots { grid-template-columns: repeat(23, 1fr); } }
+#numbers .x-split { display: block; }
+#numbers .x-split span { display: inline; margin: 0 .35em; color: var(--nx-mute); }

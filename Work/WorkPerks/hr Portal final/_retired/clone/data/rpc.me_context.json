@@ -1,0 +1,16 @@
+{
+  "roles": [],
+  "client": null,
+  "modules": {
+    "flexi": false,
+    "gyftr": false,
+    "rewards": false,
+    "approvals": false,
+    "hrms_sync": false,
+    "voucherify": false,
+    "certificates": false
+  },
+  "customer": null,
+  "employee": null,
+  "permissions": []
+}
