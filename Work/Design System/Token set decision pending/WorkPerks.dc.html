@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/elixir-design-system-b4fbc8d8-bd47-4716-bff6-060d844c84a0/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/elixir-design-system-b4fbc8d8-bd47-4716-bff6-060d844c84a0/tokens/colors.css">
+<link rel="stylesheet" href="_ds/elixir-design-system-b4fbc8d8-bd47-4716-bff6-060d844c84a0/tokens/typography.css">
+<link rel="stylesheet" href="_ds/elixir-design-system-b4fbc8d8-bd47-4716-bff6-060d844c84a0/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/elixir-design-system-b4fbc8d8-bd47-4716-bff6-060d844c84a0/tokens/motion.css">
+<link rel="stylesheet" href="_ds/elixir-design-system-b4fbc8d8-bd47-4716-bff6-060d844c84a0/tokens/base.css">
+<link rel="stylesheet" href="_ds/elixir-design-system-b4fbc8d8-bd47-4716-bff6-060d844c84a0/styles.css">
+<script src="_ds/elixir-design-system-b4fbc8d8-bd47-4716-bff6-060d844c84a0/_ds_bundle.js"></script>
+<style>
+html,body{margin:0;padding:0;background:radial-gradient(120% 110% at 50% 0%,#17191C 0%,#0C0D0F 70%);min-height:100%}
+a{color:var(--ink);text-decoration:none}a:hover{color:var(--mint)}
+*::-webkit-scrollbar{width:0;height:0;display:none}
+*{scrollbar-width:none}
+@keyframes wpFloat{0%{transform:translateY(-2px) rotate(-2deg)}100%{transform:translateY(3px) rotate(2deg)}}
+@keyframes wpBreathe{0%,100%{transform:scale(.92);opacity:.45}50%{transform:scale(1.06);opacity:.8}}
+@keyframes wpSpin{to{transform:rotate(360deg)}}
+@keyframes wpPulse{0%{transform:scale(.9);opacity:.55}100%{transform:scale(1.5);opacity:0}}
+</style>
+</helmet>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="wpPuck" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#8E9AA1"/><stop offset="0.55" stop-color="#3E464C"/><stop offset="1" stop-color="#171C20"/></linearGradient>
+<linearGradient id="wpSilver" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.5" stop-color="#DCE4E7"/><stop offset="1" stop-color="#7C878D"/></linearGradient>
+<linearGradient id="wpDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A555B"/><stop offset="1" stop-color="#12181B"/></linearGradient>
+<radialGradient id="wpGloss" cx="0.5" cy="0.1" r="0.7"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+<radialGradient id="wpShadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.55"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
+<g id="wpBase"><ellipse cx="32" cy="57" rx="19" ry="4.5" fill="url(#wpShadow)"/><rect x="9" y="5" width="46" height="46" rx="14" fill="url(#wpPuck)"/><path d="M9 19c0-8 6-14 14-14h18c8 0 14 6 14 14 0 4-10 7-23 7S9 23 9 19z" fill="url(#wpGloss)"/></g>
+<symbol id="i-shield" viewBox="0 0 64 64"><use href="#wpBase"/><path d="M32 14l12 4v10c0 8-5 13-12 16-7-3-12-8-12-16V18z" fill="url(#wpSilver)"/><path d="M32 20v22c-5-2-8-6-8-12v-7z" fill="url(#wpDark)" opacity="0.55"/></symbol>
+<symbol id="i-clock" viewBox="0 0 64 64"><use href="#wpBase"/><circle cx="32" cy="28" r="14" fill="url(#wpSilver)"/><circle cx="32" cy="28" r="9.5" fill="url(#wpDark)"/><path d="M32 21v8h6" stroke="#E6EDEF" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-spark" viewBox="0 0 64 64"><use href="#wpBase"/><path d="M32 12c2 9 5 12 14 14-9 2-12 5-14 14-2-9-5-12-14-14 9-2 12-5 14-14z" fill="url(#wpSilver)"/></symbol>
+<symbol id="i-gym" viewBox="0 0 64 64"><use href="#wpBase"/><rect x="16" y="24" width="6" height="12" rx="2" fill="url(#wpSilver)"/><rect x="42" y="24" width="6" height="12" rx="2" fill="url(#wpSilver)"/><rect x="22" y="28" width="20" height="4" rx="2" fill="url(#wpSilver)"/><rect x="12" y="27" width="4" height="6" rx="1.5" fill="url(#wpDark)"/><rect x="48" y="27" width="4" height="6" rx="1.5" fill="url(#wpDark)"/></symbol>
+<symbol id="i-health" viewBox="0 0 64 64"><use href="#wpBase"/><path d="M32 42s-13-7-13-15a7 7 0 0113-3 7 7 0 0113 3c0 8-13 15-13 15z" fill="url(#wpSilver)"/><path d="M20 30h6l3-5 4 9 3-4h8" stroke="#12181B" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="i-mind" viewBox="0 0 64 64"><use href="#wpBase"/><circle cx="32" cy="28" r="14" fill="url(#wpDark)"/><circle cx="32" cy="28" r="9" fill="none" stroke="url(#wpSilver)" stroke-width="2.4"/><circle cx="32" cy="28" r="4" fill="url(#wpSilver)"/></symbol>
+<symbol id="i-food" viewBox="0 0 64 64"><use href="#wpBase"/><path d="M17 26h30c0 9-7 15-15 15s-15-6-15-15z" fill="url(#wpSilver)"/><rect x="15" y="22" width="34" height="4" rx="2" fill="url(#wpDark)"/></symbol>
+<symbol id="i-family" viewBox="0 0 64 64"><use href="#wpBase"/><circle cx="25" cy="20" r="5" fill="url(#wpSilver)"/><path d="M16 42c0-6 4-10 9-10s9 4 9 10z" fill="url(#wpSilver)"/><circle cx="40" cy="23" r="4" fill="url(#wpDark)"/><path d="M33 42c0-5 3-8 7-8s7 3 7 8z" fill="url(#wpDark)"/></symbol>
+<symbol id="i-learn" viewBox="0 0 64 64"><use href="#wpBase"/><path d="M14 20c7-3 13-2 18 2v20c-5-4-11-5-18-2z" fill="url(#wpSilver)"/><path d="M50 20c-7-3-13-2-18 2v20c5-4 11-5 18-2z" fill="url(#wpDark)"/></symbol>
+<symbol id="i-pass" viewBox="0 0 64 64"><use href="#wpBase"/><rect x="15" y="19" width="34" height="22" rx="4" fill="url(#wpSilver)"/><rect x="15" y="25" width="34" height="4" fill="url(#wpDark)"/><rect x="20" y="33" width="12" height="3" rx="1.5" fill="url(#wpDark)"/></symbol>
+<symbol id="i-travel" viewBox="0 0 64 64"><use href="#wpBase"/><path d="M48 16L16 29l12 4 3 12z" fill="url(#wpSilver)"/><path d="M28 33l20-17-17 29z" fill="url(#wpDark)"/></symbol>
+<symbol id="i-house" viewBox="0 0 64 64"><use href="#wpBase"/><path d="M32 14l16 13v15H16V27z" fill="url(#wpSilver)"/><rect x="28" y="31" width="8" height="11" fill="url(#wpDark)"/></symbol>
+</defs></svg>
+
+<div style="position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;gap:44px;padding:40px 32px;font-family:var(--font-sans);--gut:16px;box-sizing:border-box;background:radial-gradient(90% 70% at 62% 34%,rgba(255,255,255,.055),rgba(255,255,255,0) 60%),linear-gradient(168deg,#1B1D20 0%,#131518 46%,#0A0B0C 100%)">
+
+  <div style="width:250px;flex:none;display:flex;flex-direction:column;gap:18px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="font-family:var(--font-serif);font-size:22px;color:#EDEFF1;letter-spacing:-0.2px">WorkPerks</div>
+      <div style="display:flex;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:3px">
+        <button onClick="{{ setNew }}" style="{{ tabNewStyle }}">New employee</button>
+        <button onClick="{{ setRet }}" style="{{ tabRetStyle }}">Returning</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button onClick="{{ togglePlay }}" style="flex:none;height:30px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#E7E9EB;font:500 11px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer">{{ playLabel }}</button>
+        <span style="font:400 11px/1.4 var(--font-sans);color:#7C8288">← → to step</span>
+      </div>
+    </div>
+    <div data-rail="1" style="display:flex;flex-direction:column;gap:1px;border-top:1px solid rgba(255,255,255,.08);padding-top:10px">
+      <sc-for list="{{ rail }}" as="s" hint-placeholder-count="11">
+        <button onClick="{{ s.go }}" style="{{ s.style }}">
+          <span style="width:20px;flex:none;font:400 10px/1 var(--font-mono);opacity:.55">{{ s.num }}</span>
+          <span>{{ s.label }}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="position:relative;flex:none;width:401px;height:838px;border-radius:57px;background:linear-gradient(160deg,#2A2C2F,#0E0F11 60%,#1B1D20);padding:12px;box-sizing:border-box;box-shadow:0 40px 90px rgba(0,0,0,.6),0 2px 0 rgba(255,255,255,.06) inset">
+    <div style="position:absolute;left:-3px;top:150px;width:3px;height:32px;border-radius:3px 0 0 3px;background:linear-gradient(180deg,#3A3D41,#17191B)"></div>
+    <div style="position:absolute;left:-3px;top:210px;width:3px;height:58px;border-radius:3px 0 0 3px;background:linear-gradient(180deg,#3A3D41,#17191B)"></div>
+    <div style="position:absolute;left:-3px;top:284px;width:3px;height:58px;border-radius:3px 0 0 3px;background:linear-gradient(180deg,#3A3D41,#17191B)"></div>
+    <div style="position:absolute;right:-3px;top:230px;width:3px;height:86px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,#3A3D41,#17191B)"></div>
+
+    <div data-phone="1" style="position:relative;width:377px;height:814px;border-radius:45px;overflow:hidden;background:var(--canvas);isolation:isolate">
+
+      <div data-chrome="status" style="position:absolute;top:0;left:0;right:0;height:54px;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px var(--gut) 0;box-sizing:border-box;pointer-events:none">
+        <span data-chrome-ink="text" style="font:600 13px/1 var(--font-sans);color:var(--ink);letter-spacing:.02em">9:41</span>
+        <span style="display:flex;gap:5px;align-items:center;opacity:.9">
+          <span data-chrome-ink="border" style="width:16px;height:9px;border:1px solid var(--ink);border-radius:2px;display:inline-block;position:relative;opacity:.8"></span>
+          <span data-chrome-ink="fill" style="width:15px;height:9px;background:var(--ink);border-radius:2px;display:inline-block;opacity:.8"></span>
+        </span>
+      </div>
+      <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%);width:104px;height:30px;border-radius:20px;background:#000;z-index:45"></div>
+
+      <div data-screens="1" style="position:absolute;inset:0">
+
+        <div data-scr="splash" style="position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:var(--canvas-pure)">
+          <div style="position:relative;display:flex;align-items:center;justify-content:center;width:280px;height:280px">
+            <div style="position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(34,216,188,.22),rgba(34,216,188,0) 68%);animation:wpBreathe 3.4s ease-in-out infinite"></div>
+            <div data-splash-mark="1" style="position:relative;width:66px;height:66px;border-radius:22px;background:linear-gradient(155deg,var(--mint-bright),var(--mint-deep));display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(34,216,188,.28)">
+              <svg data-splash-glyph="1" viewBox="0 0 24 24" style="width:30px;height:30px;opacity:0"><path d="M12 3l7 2.4v6C19 16.6 16 20 12 21.4 8 20 5 16.6 5 11.4v-6z" fill="none" stroke="#08110F" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <div data-splash-word="1" style="font-family:var(--font-serif);font-size:27px;color:var(--ink);letter-spacing:.32em;padding-left:.32em;margin-top:6px">WorkPerks</div>
+          <div data-splash-sub="1" class="el-label-caps" style="margin-top:14px;font-size:11px;opacity:0">for WorkPerks employees</div>
+          <div style="position:absolute;bottom:64px;width:120px;height:2px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden">
+            <div data-splash-bar="1" style="width:0%;height:100%;background:rgba(255,255,255,.55)"></div>
+          </div>
+        </div>
+
+        <div data-scr="onb1" style="position:absolute;inset:0;display:none;flex-direction:column;background:var(--canvas-pure)">
+          <div style="display:flex;justify-content:flex-end;padding:60px var(--gut) 0"><button onClick="{{ skip }}" class="el-body-sm" style="background:none;border:none;color:var(--text-secondary);cursor:pointer;padding:8px 0">Skip</button></div>
+          <div data-seq="1" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px;padding-bottom:40px">
+            <div data-autoscroll="1" style="display:flex;gap:12px;overflow-x:auto;padding:0 var(--gut);scroll-behavior:smooth">
+              <div data-img="gym" style="width:150px;height:196px;border-radius:16px;flex:none;background:#1F2226;background-size:cover;background-position:center"></div>
+              <div data-img="yoga" style="width:150px;height:196px;border-radius:16px;flex:none;background:#1F2226;background-size:cover;background-position:center"></div>
+              <div data-img="clinic" style="width:150px;height:196px;border-radius:16px;flex:none;background:#1F2226;background-size:cover;background-position:center"></div>
+            </div>
+            <div style="padding:0 var(--gut);display:flex;flex-direction:column;gap:12px">
+              <div class="el-label-caps">What this is</div>
+              <h1 class="el-display-xl" style="margin:0;max-width:300px;text-wrap:pretty">Benefits WorkPerks set up for you</h1>
+              <p class="el-body" style="margin:0;color:var(--text-secondary);max-width:305px;text-wrap:pretty">Not a shopping app. These are services your company has arranged, and in most cases already paid for.</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut) 46px">
+            <div style="display:flex;gap:6px;align-items:center">
+              <span style="width:20px;height:6px;border-radius:3px;background:var(--mint)"></span>
+              <span style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.2)"></span>
+              <span style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.2)"></span>
+            </div>
+            <button onClick="{{ next }}" style="height:52px;padding:0 30px;border-radius:999px;border:none;background:var(--action-bg);color:var(--action-fg);font:600 15px/1 var(--font-sans);cursor:pointer">Continue</button>
+          </div>
+        </div>
+
+        <div data-scr="onb2" style="position:absolute;inset:0;display:none;flex-direction:column;background:var(--canvas-pure)">
+          <div style="display:flex;justify-content:flex-end;padding:60px var(--gut) 0"><button onClick="{{ skip }}" class="el-body-sm" style="background:none;border:none;color:var(--text-secondary);cursor:pointer;padding:8px 0">Skip</button></div>
+          <div data-seq="1" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:0 var(--gut) 40px">
+            <div class="el-label-caps">How it's paid for</div>
+            <h1 class="el-display-xl" style="margin:0;max-width:300px;text-wrap:pretty">Three ways something gets paid for</h1>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;gap:14px;align-items:center;padding:16px;border-radius:16px;border:1px solid var(--hairline);background:linear-gradient(120deg,rgba(34,216,188,.14),rgba(34,216,188,.02)),var(--surface-card)">
+                <svg style="width:52px;height:52px;flex:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))"><use href="#i-shield"></use></svg>
+                <div><div class="el-title">WorkPerks pays</div><div class="el-body-sm" style="color:var(--text-secondary);margin-top:3px">Covered in full by your company.</div></div>
+              </div>
+              <div style="display:flex;gap:14px;align-items:center;padding:16px;border-radius:16px;border:1px solid var(--hairline);background:var(--surface-card)">
+                <svg style="width:52px;height:52px;flex:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))"><use href="#i-clock"></use></svg>
+                <div><div class="el-title">Money you set aside</div><div class="el-body-sm" style="color:var(--text-secondary);margin-top:3px">From an allowance you chose earlier.</div></div>
+              </div>
+              <div style="display:flex;gap:14px;align-items:center;padding:16px;border-radius:16px;border:1px solid var(--hairline);background:var(--surface-card)">
+                <svg style="width:52px;height:52px;flex:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))"><use href="#i-spark"></use></svg>
+                <div><div class="el-title">A cheaper rate</div><div class="el-body-sm" style="color:var(--text-secondary);margin-top:3px">A rate WorkPerks negotiated for staff.</div></div>
+              </div>
+            </div>
+            <p class="el-body" style="margin:0;color:var(--text-secondary);text-wrap:pretty">Every service tells you which of these applies, before you do anything.</p>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut) 46px">
+            <div style="display:flex;gap:6px;align-items:center">
+              <span style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.2)"></span>
+              <span style="width:20px;height:6px;border-radius:3px;background:var(--mint)"></span>
+              <span style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.2)"></span>
+            </div>
+            <button onClick="{{ next }}" style="height:52px;padding:0 30px;border-radius:999px;border:none;background:var(--action-bg);color:var(--action-fg);font:600 15px/1 var(--font-sans);cursor:pointer">Continue</button>
+          </div>
+        </div>
+
+        <div data-scr="onb3" style="position:absolute;inset:0;display:none;flex-direction:column;background:var(--canvas-pure)">
+          <div style="display:flex;justify-content:flex-end;padding:60px var(--gut) 0"><button onClick="{{ skip }}" class="el-body-sm" style="background:none;border:none;color:var(--text-secondary);cursor:pointer;padding:8px 0">Skip</button></div>
+          <div data-seq="1" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:0 var(--gut) 40px">
+            <svg style="width:104px;height:104px;animation:wpFloat 6s ease-in-out infinite alternate;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))"><use href="#i-pass"></use></svg>
+            <h1 class="el-display-xl" style="margin:0;max-width:290px;text-wrap:pretty">No bills. No claims. No waiting.</h1>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div style="display:flex;gap:14px;align-items:baseline"><span class="el-stat" style="font-size:14px;color:var(--text-disabled);width:16px;flex:none">01</span><div><div class="el-title">Pick a service</div><div class="el-body-sm" style="color:var(--text-secondary);margin-top:2px">Browse what WorkPerks has arranged.</div></div></div>
+              <div style="display:flex;gap:14px;align-items:baseline"><span class="el-stat" style="font-size:14px;color:var(--text-disabled);width:16px;flex:none">02</span><div><div class="el-title">Book in the app</div><div class="el-body-sm" style="color:var(--text-secondary);margin-top:2px">Choose a provider near you.</div></div></div>
+              <div style="display:flex;gap:14px;align-items:baseline"><span class="el-stat" style="font-size:14px;color:var(--text-disabled);width:16px;flex:none">03</span><div><div class="el-title">Show your pass</div><div class="el-body-sm" style="color:var(--text-secondary);margin-top:2px">They scan it. That's the whole thing.</div></div></div>
+            </div>
+            <div style="padding:16px;border-radius:16px;border:1px solid var(--hairline);background:var(--surface-card)">
+              <p class="el-body" style="margin:0;color:var(--ink);text-wrap:pretty">You never upload a receipt, and you never wait for a refund.</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut) 46px">
+            <div style="display:flex;gap:6px;align-items:center">
+              <span style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.2)"></span>
+              <span style="width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.2)"></span>
+              <span style="width:20px;height:6px;border-radius:3px;background:var(--mint)"></span>
+            </div>
+            <button onClick="{{ next }}" style="height:52px;padding:0 30px;border-radius:999px;border:none;background:var(--action-bg);color:var(--action-fg);font:600 15px/1 var(--font-sans);cursor:pointer">Get started</button>
+          </div>
+        </div>
+
+        <div data-scr="home" style="position:absolute;inset:0;display:none;flex-direction:column;background:var(--canvas)">
+          <div style="position:absolute;top:0;left:0;right:0;z-index:30;padding:54px var(--gut) 12px;box-sizing:border-box;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:linear-gradient(180deg,rgba(24,24,26,.94) 55%,rgba(24,24,26,0));display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <div style="min-width:0">
+                <div class="el-label-caps" style="font-size:9px;letter-spacing:1.2px">Good morning</div>
+                <div class="el-display-md" style="margin-top:2px">{{ firstName }}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex:none">
+                <span class="el-label-caps-sm" style="color:var(--text-label);background:var(--surface-2);border-radius:999px;padding:6px 10px">WorkPerks</span>
+                <span style="width:32px;height:32px;border-radius:50%;background:linear-gradient(150deg,#3A4046,#22262A);display:flex;align-items:center;justify-content:center;font:500 12px/1 var(--font-sans);color:var(--ink)">{{ initials }}</span>
+              </div>
+            </div>
+            <div style="height:44px;border-radius:999px;background:var(--surface-input);border:1px solid var(--hairline);display:flex;align-items:center;gap:10px;padding:0 14px">
+              <svg viewBox="0 0 24 24" style="width:16px;height:16px;flex:none"><circle cx="11" cy="11" r="7" fill="none" stroke="#8A8A92" stroke-width="1.8"/><path d="M16.5 16.5L21 21" stroke="#8A8A92" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span data-rotator="1" class="el-body" style="color:var(--text-disabled);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Try “gym near Baner”</span>
+            </div>
+          </div>
+
+          <div data-scroll="1" style="flex:1;overflow-y:auto;overflow-x:hidden;padding:176px 0 130px">
+
+            <div data-seq="1" style="display:flex;flex-direction:column;gap:14px;min-width:0;max-width:100%">
+              <div style="padding:0 var(--gut);display:flex;align-items:flex-end;justify-content:space-between;gap:12px">
+                <div style="min-width:0"><div class="el-label-caps" style="font-size:9px;letter-spacing:1.2px">For you</div><h2 class="el-display-lg" style="margin:4px 0 0">Ready when you are</h2></div>
+                <button class="el-body-sm" style="flex:none;background:none;border:none;color:var(--text-secondary);cursor:pointer;padding:0">See all →</button>
+              </div>
+
+              <div data-carousel="1" style="margin:0;height:252px;position:relative;overflow:hidden">
+                <div data-slide="0" style="position:absolute;inset:0;opacity:1;transition:opacity .9s var(--ease-ios,cubic-bezier(.22,1,.36,1))">
+                  <div data-img="wellness" style="position:absolute;inset:0;background:#1F2226;background-size:cover;background-position:center"></div>
+                  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,0) 30%,rgba(11,11,12,.9))"></div>
+                  <div style="position:absolute;left:18px;right:18px;bottom:18px"><div class="el-label-caps" style="font-size:9px">This month</div><div class="el-display-md" style="margin-top:6px">Wellness Month is on</div><div class="el-body-sm" style="color:var(--text-secondary);margin-top:4px">Four things you can book this week.</div></div>
+                </div>
+                <div data-slide="1" style="position:absolute;inset:0;opacity:0;transition:opacity .9s cubic-bezier(.22,1,.36,1)">
+                  <div data-img="clinic2" style="position:absolute;inset:0;background:#22262A;background-size:cover;background-position:center"></div>
+                  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,0) 30%,rgba(11,11,12,.9))"></div>
+                  <div style="position:absolute;left:18px;right:18px;bottom:18px"><div class="el-label-caps" style="font-size:9px">Due</div><div class="el-display-md" style="margin-top:6px">Your annual health check</div><div class="el-body-sm" style="color:var(--text-secondary);margin-top:4px">Last test was 2024. Slots are open in Pune.</div></div>
+                </div>
+                <div data-slide="2" style="position:absolute;inset:0;opacity:0;transition:opacity .9s cubic-bezier(.22,1,.36,1)">
+                  <div data-img="family" style="position:absolute;inset:0;background:#25282C;background-size:cover;background-position:center"></div>
+                  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,0) 30%,rgba(11,11,12,.9))"></div>
+                  <div style="position:absolute;left:18px;right:18px;bottom:18px"><div class="el-label-caps" style="font-size:9px">New</div><div class="el-display-md" style="margin-top:6px">Parents are covered too</div><div class="el-body-sm" style="color:var(--text-secondary);margin-top:4px">Add a dependant to your health plan.</div></div>
+                </div>
+                <div style="position:absolute;right:18px;top:18px;display:flex;gap:5px">
+                  <span data-dot="0" style="width:16px;height:5px;border-radius:3px;background:rgba(255,255,255,.85);transition:all .5s cubic-bezier(.22,1,.36,1)"></span>
+                  <span data-dot="1" style="width:5px;height:5px;border-radius:3px;background:rgba(255,255,255,.35);transition:all .5s cubic-bezier(.22,1,.36,1)"></span>
+                  <span data-dot="2" style="width:5px;height:5px;border-radius:3px;background:rgba(255,255,255,.35);transition:all .5s cubic-bezier(.22,1,.36,1)"></span>
+                </div>
+              </div>
+
+              <div style="padding:6px var(--gut) 0;display:flex;align-items:flex-end;justify-content:space-between;gap:12px">
+                <div style="min-width:0"><div class="el-label-caps" style="font-size:9px;letter-spacing:1.2px">Recommended</div><h2 class="el-display-lg" style="margin:4px 0 0">Picked for you</h2></div>
+                <button class="el-body-sm" style="flex:none;background:none;border:none;color:var(--text-secondary);cursor:pointer;padding:0">See all →</button>
+              </div>
+
+              <div style="display:flex;gap:12px;overflow-x:auto;padding:2px var(--gut)">
+                <div onClick="{{ toService }}" style="width:180px;flex:none;border-radius:16px;background:var(--surface-card);border:1px solid var(--hairline);overflow:hidden;cursor:pointer">
+                  <div data-img="gym2" style="height:104px;background:#1F2226;background-size:cover;background-position:center"></div>
+                  <div style="padding:12px">
+                    <div class="el-title" style="font-size:14px">Cult.fit gym access</div>
+                    <div class="el-label-caps-sm" style="color:var(--text-disabled);margin-top:6px">You searched for gyms twice</div>
+                  </div>
+                </div>
+                <div style="width:180px;flex:none;border-radius:16px;background:var(--surface-card);border:1px solid var(--hairline);overflow:hidden">
+                  <div data-img="doctor" style="height:104px;background:#22262A;background-size:cover;background-position:center"></div>
+                  <div style="padding:12px">
+                    <div class="el-title" style="font-size:14px">Annual health check</div>
+                    <div class="el-label-caps-sm" style="color:var(--text-disabled);margin-top:6px">Due — last test was 2024</div>
+                  </div>
+                </div>
+                <div style="width:180px;flex:none;border-radius:16px;background:var(--surface-card);border:1px solid var(--hairline);overflow:hidden">
+                  <div data-img="meditation" style="height:104px;background:#25282C;background-size:cover;background-position:center"></div>
+                  <div style="padding:12px">
+                    <div class="el-title" style="font-size:14px">Therapy sessions</div>
+                    <div class="el-label-caps-sm" style="color:var(--text-disabled);margin-top:6px">6 sessions unused this year</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div data-seq="1" style="display:flex;flex-direction:column;gap:14px;margin-top:32px;min-width:0;max-width:100%">
+              <div style="padding:0 var(--gut);display:flex;align-items:flex-end;justify-content:space-between;gap:12px">
+                <div style="min-width:0"><div class="el-label-caps" style="font-size:9px;letter-spacing:1.2px">Explore benefits</div><h2 class="el-display-lg" style="margin:4px 0 0">Everything on offer</h2></div>
+                <button onClick="{{ toCategory }}" class="el-body-sm" style="flex:none;background:none;border:none;color:var(--text-secondary);cursor:pointer;padding:0">See all →</button>
+              </div>
+              <div data-chips="1" style="display:flex;gap:8px;overflow-x:auto;padding:0 var(--gut)"></div>
+              <div style="display:flex;gap:12px;overflow-x:auto;padding:2px var(--gut)">
+                <div onClick="{{ toCategory }}" style="width:154px;height:200px;flex:none;border-radius:16px;overflow:hidden;position:relative;cursor:pointer">
+                  <div data-img="fitness" style="position:absolute;inset:0;background:#1F2226;background-size:cover;background-position:center"></div>
+                  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,0) 35%,rgba(11,11,12,.88))"></div>
+                  <div style="position:absolute;left:14px;bottom:14px"><div class="el-display-md">Fitness</div><div class="el-label-caps-sm" style="color:var(--text-secondary);margin-top:4px">12 services</div></div>
+                </div>
+                <div style="width:154px;height:200px;flex:none;border-radius:16px;overflow:hidden;position:relative">
+                  <div data-img="health" style="position:absolute;inset:0;background:#22262A;background-size:cover;background-position:center"></div>
+                  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,0) 35%,rgba(11,11,12,.88))"></div>
+                  <div style="position:absolute;left:14px;bottom:14px"><div class="el-display-md">Health</div><div class="el-label-caps-sm" style="color:var(--text-secondary);margin-top:4px">18 services</div></div>
+                </div>
+                <div style="width:154px;height:200px;flex:none;border-radius:16px;overflow:hidden;position:relative">
+                  <div data-img="mind" style="position:absolute;inset:0;background:#25282C;background-size:cover;background-position:center"></div>
+                  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,0) 35%,rgba(11,11,12,.88))"></div>
+                  <div style="position:absolute;left:14px;bottom:14px"><div class="el-display-md">Mind</div><div class="el-label-caps-sm" style="color:var(--text-secondary);margin-top:4px">7 services</div></div>
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;overflow-x:auto;padding:2px var(--gut)">
+                <div style="width:98px;flex:none;border-radius:16px;background:var(--surface-2);border:1px solid var(--hairline);padding:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start"><svg style="width:40px;height:40px;animation:wpFloat 6s ease-in-out infinite alternate"><use href="#i-family"></use></svg><span class="el-body-sm">Family</span></div>
+                <div style="width:98px;flex:none;border-radius:16px;background:var(--surface-2);border:1px solid var(--hairline);padding:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start"><svg style="width:40px;height:40px;animation:wpFloat 6.6s ease-in-out infinite alternate"><use href="#i-learn"></use></svg><span class="el-body-sm">Learning</span></div>
+                <div style="width:98px;flex:none;border-radius:16px;background:var(--surface-2);border:1px solid var(--hairline);padding:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start"><svg style="width:40px;height:40px;animation:wpFloat 5.6s ease-in-out infinite alternate"><use href="#i-travel"></use></svg><span class="el-body-sm">Travel</span></div>
+                <div style="width:98px;flex:none;border-radius:16px;background:var(--surface-2);border:1px solid var(--hairline);padding:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start"><svg style="width:40px;height:40px;animation:wpFloat 6.2s ease-in-out infinite alternate"><use href="#i-food"></use></svg><span class="el-body-sm">Food</span></div>
+                <div style="width:98px;flex:none;border-radius:16px;background:var(--surface-2);border:1px solid var(--hairline);padding:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start"><svg style="width:40px;height:40px;animation:wpFloat 5.8s ease-in-out infinite alternate"><use href="#i-house"></use></svg><span class="el-body-sm">Home</span></div>
+              </div>
+            </div>
+
+            <div data-seq="1" style="display:flex;flex-direction:column;gap:12px;margin-top:32px;min-width:0;max-width:100%">
+              <div style="padding:0 var(--gut)"><div class="el-label-caps" style="font-size:9px;letter-spacing:1.2px">Popular at work</div><h2 class="el-display-lg" style="margin:4px 0 0">What people here use</h2></div>
+              <div style="padding:0 var(--gut);display:flex;flex-direction:column">
+                <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--hairline)">
+                  <span class="el-stat" style="font-size:13px;color:var(--text-disabled);width:14px">1</span>
+                  <div data-img="gym3" style="width:52px;height:52px;border-radius:12px;flex:none;background:#1F2226;background-size:cover;background-position:center"></div>
+                  <div style="min-width:0;flex:1"><div class="el-title" style="font-size:14px">Cult.fit gym access</div><div class="el-label-caps-sm" style="color:var(--text-disabled);margin-top:4px">412 of 1,240 employees in Pune</div></div>
+                  <span class="el-label-caps-sm" style="flex:none;color:var(--text-label);border:1px solid var(--hairline-strong);border-radius:8px;padding:4px 7px">Most used</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--hairline)">
+                  <span class="el-stat" style="font-size:13px;color:var(--text-disabled);width:14px">2</span>
+                  <div data-img="doctor2" style="width:52px;height:52px;border-radius:12px;flex:none;background:#22262A;background-size:cover;background-position:center"></div>
+                  <div style="min-width:0;flex:1"><div class="el-title" style="font-size:14px">Teleconsultation</div><div class="el-label-caps-sm" style="color:var(--text-disabled);margin-top:4px">Booked 96 times this month</div></div>
+                  <span class="el-label-caps-sm" style="flex:none;color:var(--text-label);border:1px solid var(--hairline-strong);border-radius:8px;padding:4px 7px">Trending</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;padding:10px 0">
+                  <span class="el-stat" style="font-size:13px;color:var(--text-disabled);width:14px">3</span>
+                  <div data-img="meditation2" style="width:52px;height:52px;border-radius:12px;flex:none;background:#25282C;background-size:cover;background-position:center"></div>
+                  <div style="min-width:0;flex:1"><div class="el-title" style="font-size:14px">Therapy sessions</div><div class="el-label-caps-sm" style="color:var(--text-disabled);margin-top:4px">Used by 188 people here</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div data-seq="1" style="display:flex;flex-direction:column;gap:12px;margin-top:32px;min-width:0;max-width:100%">
+              <div style="padding:0 var(--gut)"><div class="el-label-caps" style="font-size:9px;letter-spacing:1.2px">Don't miss</div><h2 class="el-display-lg" style="margin:4px 0 0">Time-bound for you</h2></div>
+              <div style="padding:0 var(--gut);display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--surface-card);border:1px solid var(--hairline)">
+                  <svg style="width:44px;height:44px;flex:none"><use href="#i-health"></use></svg>
+                  <div style="min-width:0;flex:1"><div class="el-title" style="font-size:14px">Add a dependant</div><div class="el-body-sm" style="color:var(--text-secondary);margin-top:2px">Enrolment window shuts 31 Aug</div></div>
+                  <span class="el-label-caps-sm" style="flex:none;background:var(--action-bg);color:var(--action-fg);border-radius:999px;padding:7px 12px">Enrol</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--surface-card);border:1px solid var(--hairline)">
+                  <svg style="width:44px;height:44px;flex:none"><use href="#i-mind"></use></svg>
+                  <div style="min-width:0;flex:1"><div class="el-title" style="font-size:14px">Counselling sessions</div><div class="el-body-sm" style="color:var(--text-secondary);margin-top:2px">6 unused, they reset in December</div></div>
+                  <span class="el-label-caps-sm" style="flex:none;background:var(--action-bg);color:var(--action-fg);border-radius:999px;padding:7px 12px">Activate</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--surface-card);border:1px solid var(--hairline)">
+                  <svg style="width:44px;height:44px;flex:none"><use href="#i-house"></use></svg>
+                  <div style="min-width:0;flex:1"><div class="el-title" style="font-size:14px">Relocation support</div><div class="el-body-sm" style="color:var(--text-secondary);margin-top:2px">Depends on your office and grade</div></div>
+                  <span class="el-label-caps-sm" style="flex:none;color:var(--text-label);border:1px solid var(--hairline-strong);border-radius:999px;padding:7px 12px">See eligibility</span>
+                </div>
+              </div>
+            </div>
+
+            <div data-seq="1" style="display:flex;flex-direction:column;gap:12px;margin-top:32px;min-width:0;max-width:100%">
+              <div style="padding:0 var(--gut)"><div class="el-label-caps" style="font-size:9px;letter-spacing:1.2px">Curated collections</div><h2 class="el-display-lg" style="margin:4px 0 0">Put together for you</h2></div>
+              <div style="display:flex;gap:12px;overflow-x:auto;padding:2px var(--gut)">
+                <div style="width:214px;height:290px;flex:none;border-radius:18px;overflow:hidden;position:relative">
+                  <div data-img="wellness2" style="position:absolute;inset:0;background:#1F2226;background-size:cover;background-position:center"></div>
+                  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.1) 25%,rgba(11,11,12,.92))"></div>
+                  <div style="position:absolute;left:16px;right:16px;bottom:16px"><div style="font-family:var(--font-serif);font-size:19px;color:var(--ink);line-height:1.2">Your Wellness Month</div><div class="el-body-sm" style="color:var(--text-secondary);margin-top:5px">Four bookable things, all covered.</div><button style="margin-top:12px;height:34px;padding:0 16px;border-radius:999px;border:none;background:var(--cream);color:var(--cream-text);font:600 12px/1 var(--font-sans);cursor:pointer">Open</button></div>
+                </div>
+                <div style="width:214px;height:290px;flex:none;border-radius:18px;overflow:hidden;position:relative">
+                  <div data-img="family2" style="position:absolute;inset:0;background:#22262A;background-size:cover;background-position:center"></div>
+                  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.1) 25%,rgba(11,11,12,.92))"></div>
+                  <div style="position:absolute;left:16px;right:16px;bottom:16px"><div style="font-family:var(--font-serif);font-size:19px;color:var(--ink);line-height:1.2">Benefits for Parents</div><div class="el-body-sm" style="color:var(--text-secondary);margin-top:5px">Childcare, paediatrics, school help.</div><button style="margin-top:12px;height:34px;padding:0 16px;border-radius:999px;border:none;background:var(--cream);color:var(--cream-text);font:600 12px/1 var(--font-sans);cursor:pointer">Open</button></div>
+                </div>
+                <div style="width:214px;height:290px;flex:none;border-radius:18px;overflow:hidden;position:relative">
+                  <div data-img="weekend" style="position:absolute;inset:0;background:#25282C;background-size:cover;background-position:center"></div>
+                  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.1) 25%,rgba(11,11,12,.92))"></div>
+                  <div style="position:absolute;left:16px;right:16px;bottom:16px"><div style="font-family:var(--font-serif);font-size:19px;color:var(--ink);line-height:1.2">Weekend Perks</div><div class="el-body-sm" style="color:var(--text-secondary);margin-top:5px">Things open on Saturday.</div><button style="margin-top:12px;height:34px;padding:0 16px;border-radius:999px;border:none;background:var(--cream);color:var(--cream-text);font:600 12px/1 var(--font-sans);cursor:pointer">Open</button></div>
+                </div>
+              </div>
+            </div>
+
+            <div data-seq="1" style="display:flex;flex-direction:column;gap:12px;margin-top:32px;min-width:0;max-width:100%">
+              <div style="padding:0 var(--gut)"><div class="el-label-caps" style="font-size:9px;letter-spacing:1.2px">New benefits</div><h2 class="el-display-lg" style="margin:4px 0 0">Recently added</h2></div>
+              <div style="padding:0 var(--gut);display:flex;flex-direction:column;gap:10px">
+                <div style="display:flex;gap:12px;padding:12px;border-radius:16px;background:var(--surface-card);border:1px solid var(--hairline)">
+                  <div data-img="learning" style="width:76px;height:76px;border-radius:12px;flex:none;background:#1F2226;background-size:cover;background-position:center"></div>
+                  <div style="min-width:0;flex:1;display:flex;flex-direction:column;gap:4px">
+                    <span class="el-label-caps-sm" style="align-self:flex-start;background:rgba(34,216,188,.16);color:var(--mint);border-radius:8px;padding:3px 7px">Just added</span>
+                    <div class="el-title" style="font-size:14px">Coursera Plus for staff</div>
+                    <div class="el-label-caps-sm" style="color:var(--text-disabled)">Added 4 August · Learn more →</div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:12px;padding:12px;border-radius:16px;background:var(--surface-card);border:1px solid var(--hairline)">
+                  <div data-img="eye" style="width:76px;height:76px;border-radius:12px;flex:none;background:#22262A;background-size:cover;background-position:center"></div>
+                  <div style="min-width:0;flex:1;display:flex;flex-direction:column;gap:4px">
+                    <span class="el-label-caps-sm" style="align-self:flex-start;background:rgba(34,216,188,.16);color:var(--mint);border-radius:8px;padding:3px 7px">Just added</span>
+                    <div class="el-title" style="font-size:14px">Eye care and lenses</div>
+                    <div class="el-label-caps-sm" style="color:var(--text-disabled)">Added 21 July · Learn more →</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div data-seq="1" style="display:flex;flex-direction:column;gap:12px;margin-top:32px;min-width:0;max-width:100%">
+              <div style="padding:0 var(--gut)"><div class="el-label-caps" style="font-size:9px;letter-spacing:1.2px">Your activity</div><h2 class="el-display-lg" style="margin:4px 0 0">Where you left off</h2></div>
+              <div style="padding:0 var(--gut);display:flex;flex-direction:column">
+                <div style="display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--hairline)"><div data-img="gym4" style="width:44px;height:44px;border-radius:10px;flex:none;background:#1F2226;background-size:cover;background-position:center"></div><span class="el-body" style="flex:1;color:var(--ink)">Cult.fit gym access</span><span class="el-label-caps-sm" style="color:var(--text-label)">Viewed</span></div>
+                <div style="display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--hairline)"><div data-img="doctor3" style="width:44px;height:44px;border-radius:10px;flex:none;background:#22262A;background-size:cover;background-position:center"></div><span class="el-body" style="flex:1;color:var(--ink)">Teleconsultation</span><span class="el-label-caps-sm" style="color:var(--text-label)">Activated</span></div>
+                <div style="display:flex;align-items:center;gap:12px;padding:9px 0"><div data-img="dental" style="width:44px;height:44px;border-radius:10px;flex:none;background:#25282C;background-size:cover;background-position:center"></div><span class="el-body" style="flex:1;color:var(--ink)">Dental cover</span><span class="el-label-caps-sm" style="color:var(--text-label)">In progress</span></div>
+              </div>
+            </div>
+
+            <div data-seq="1" style="display:flex;flex-direction:column;gap:12px;margin-top:32px;min-width:0;max-width:100%">
+              <div style="padding:0 var(--gut)"><div class="el-label-caps" style="font-size:9px;letter-spacing:1.2px">Stories</div><h2 class="el-display-lg" style="margin:4px 0 0">How people used theirs</h2></div>
+              <div style="display:flex;gap:12px;overflow-x:auto;padding:2px var(--gut)">
+                <div style="width:238px;flex:none;border-radius:16px;background:var(--surface-card);border:1px solid var(--hairline);overflow:hidden">
+                  <div data-img="story1" style="height:112px;background:#1F2226;background-size:cover;background-position:center"></div>
+                  <div style="padding:14px"><p class="el-body" style="margin:0;font-size:13.5px;color:var(--ink);text-wrap:pretty">“I booked physio on a Tuesday and never saw a bill for it.”</p><div style="display:flex;align-items:center;gap:8px;margin-top:12px"><span style="width:26px;height:26px;border-radius:50%;background:linear-gradient(150deg,#3A4046,#22262A);flex:none"></span><span class="el-label-caps-sm" style="color:var(--text-label)">Neha S · Delivery</span></div></div>
+                </div>
+                <div style="width:238px;flex:none;border-radius:16px;background:var(--surface-card);border:1px solid var(--hairline);overflow:hidden">
+                  <div data-img="story2" style="height:112px;background:#22262A;background-size:cover;background-position:center"></div>
+                  <div style="padding:14px"><p class="el-body" style="margin:0;font-size:13.5px;color:var(--ink);text-wrap:pretty">“My father's cataract surgery went through the same pass.”</p><div style="display:flex;align-items:center;gap:8px;margin-top:12px"><span style="width:26px;height:26px;border-radius:50%;background:linear-gradient(150deg,#3A4046,#22262A);flex:none"></span><span class="el-label-caps-sm" style="color:var(--text-label)">Rahul M · Platform</span></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div data-seq="1" style="margin:32px var(--gut) 0;padding:16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--hairline);display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="width:40px;height:40px;border-radius:50%;background:linear-gradient(150deg,#3A4046,#22262A);display:flex;align-items:center;justify-content:center;font:500 13px/1 var(--font-sans);color:var(--ink)">{{ initials }}</span>
+                <div style="min-width:0"><div class="el-title" style="font-size:14px">{{ fullName }}</div><div class="el-label-caps-sm" style="color:var(--text-disabled);margin-top:3px">WorkPerks · Pune · Employee ID 84420</div></div>
+              </div>
+              <button onClick="{{ toHow }}" class="el-body" style="display:flex;align-items:center;justify-content:space-between;background:none;border:none;border-top:1px solid var(--hairline);padding:12px 0 0;color:var(--text-secondary);cursor:pointer;text-align:left"><span>How this works</span><span>→</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div data-scr="category" style="position:absolute;inset:0;display:none;flex-direction:column;background:var(--canvas)">
+          <div data-scroll="1" style="flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:120px">
+            <div style="position:relative;height:280px;flex:none">
+              <div data-img="fitness" data-parallax="1" style="position:absolute;inset:0;background:#1F2226;background-size:cover;background-position:center"></div>
+              <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,24,26,.35) 20%,rgba(24,24,26,.98))"></div>
+              <div style="position:absolute;left:var(--gut);right:var(--gut);bottom:20px">
+                <div class="el-label-caps" style="font-size:9px">Category</div>
+                <h1 class="el-display-xl" style="margin:6px 0 0">Fitness</h1>
+                <p class="el-body" style="margin:6px 0 0;color:var(--text-secondary);max-width:290px;text-wrap:pretty">Gyms, studios and physiotherapy arranged through WorkPerks.</p>
+              </div>
+            </div>
+            <div data-seq="1" style="padding:24px var(--gut) 0;min-width:0;max-width:100%">
+              <div class="el-label-caps" style="font-size:9px">What's included</div>
+              <div style="margin-top:10px;display:flex;flex-direction:column">
+                <div class="el-body" style="padding:10px 0;border-bottom:1px solid var(--hairline);color:var(--text-body)">Unlimited access at 300+ partner gyms</div>
+                <div class="el-body" style="padding:10px 0;border-bottom:1px solid var(--hairline);color:var(--text-body)">Group classes, yoga and strength studios</div>
+                <div class="el-body" style="padding:10px 0;border-bottom:1px solid var(--hairline);color:var(--text-body)">Six physiotherapy visits a year</div>
+                <div class="el-body" style="padding:10px 0;color:var(--text-body)">One family member on the same plan</div>
+              </div>
+            </div>
+            <div data-seq="1" style="padding:28px var(--gut) 0;min-width:0;max-width:100%">
+              <div class="el-label-caps" style="font-size:9px;color:var(--mint)">Covered by WorkPerks</div>
+              <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+                <div onClick="{{ toService }}" style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;border:1px solid rgba(34,216,188,.22);background:linear-gradient(120deg,rgba(34,216,188,.13),rgba(34,216,188,.02)),var(--surface-card);cursor:pointer">
+                  <div data-img="gym2" style="width:52px;height:52px;border-radius:12px;flex:none;background:#1F2226;background-size:cover;background-position:center"></div>
+                  <div style="flex:1;min-width:0"><div class="el-title" style="font-size:14px">Cult.fit gym access</div><div class="el-body-sm" style="color:var(--text-secondary);margin-top:2px">300+ centres · nothing to pay</div></div>
+                  <span style="color:var(--text-disabled)">→</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;border:1px solid rgba(34,216,188,.22);background:linear-gradient(120deg,rgba(34,216,188,.13),rgba(34,216,188,.02)),var(--surface-card)">
+                  <div data-img="physio" style="width:52px;height:52px;border-radius:12px;flex:none;background:#22262A;background-size:cover;background-position:center"></div>
+                  <div style="flex:1;min-width:0"><div class="el-title" style="font-size:14px">Physiotherapy</div><div class="el-body-sm" style="color:var(--text-secondary);margin-top:2px">Six visits a year, no cost to you</div></div>
+                  <span style="color:var(--text-disabled)">→</span>
+                </div>
+              </div>
+            </div>
+            <div data-seq="1" style="padding:24px var(--gut) 0;min-width:0;max-width:100%">
+              <div class="el-label-caps" style="font-size:9px">Your corporate rate</div>
+              <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;border:1px solid var(--hairline);background:var(--surface-card)">
+                  <div data-img="yoga" style="width:52px;height:52px;border-radius:12px;flex:none;background:#25282C;background-size:cover;background-position:center"></div>
+                  <div style="flex:1;min-width:0"><div class="el-title" style="font-size:14px">Boutique yoga studios</div><div class="el-body-sm" style="color:var(--text-secondary);margin-top:2px">A rate WorkPerks negotiated for staff</div></div>
+                  <span style="color:var(--text-disabled)">→</span>
+                </div>
+              </div>
+            </div>
+            <div data-seq="1" style="padding:24px var(--gut) 0;min-width:0;max-width:100%">
+              <div class="el-label-caps" style="font-size:9px">Not part of your benefits yet</div>
+              <div style="margin-top:10px;display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;border:1px dashed var(--hairline-strong);opacity:.75">
+                <div data-img="climb" style="width:52px;height:52px;border-radius:12px;flex:none;background:#1F2226;background-size:cover;background-position:center"></div>
+                <div style="flex:1;min-width:0"><div class="el-title" style="font-size:14px">Climbing and adventure</div><div class="el-body-sm" style="color:var(--text-secondary);margin-top:2px">Ask your HR partner to request it</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div data-scr="service" style="position:absolute;inset:0;display:none;flex-direction:column;background:var(--canvas)">
+          <button onClick="{{ back }}" style="position:absolute;top:60px;left:var(--gut);z-index:35;width:36px;height:36px;border-radius:50%;border:none;background:rgba(11,11,12,.55);backdrop-filter:blur(10px);color:var(--ink);font-size:15px;cursor:pointer">←</button>
+          <div data-scroll="1" style="flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:150px">
+            <div style="position:relative;height:262px;flex:none">
+              <div data-img="gym2" style="position:absolute;inset:0;background:#1F2226;background-size:cover;background-position:center"></div>
+              <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,24,26,.3) 25%,rgba(24,24,26,.98))"></div>
+            </div>
+            <div data-seq="1" style="padding:0 var(--gut);margin-top:-40px;position:relative;min-width:0;max-width:100%">
+              <span class="el-label-caps-sm" style="display:inline-block;background:rgba(34,216,188,.16);color:var(--mint);border-radius:999px;padding:6px 11px">Covered by WorkPerks</span>
+              <h1 class="el-display-xl" style="margin:12px 0 0">Cult.fit gym access</h1>
+              <p class="el-body" style="margin:8px 0 0;color:var(--text-secondary);text-wrap:pretty">Unlimited entry at partner gyms and studios across Pune, Mumbai and Bengaluru.</p>
+            </div>
+            <div data-seq="1" style="margin-top:20px;display:flex;gap:10px;overflow-x:auto;padding:0 var(--gut);min-width:0;max-width:100%">
+              <div style="width:56px;height:56px;border-radius:50%;flex:none;background:var(--surface-2);border:1px solid var(--hairline);display:flex;align-items:center;justify-content:center;font:500 12px/1 var(--font-sans);color:var(--body-soft)">CULT</div>
+              <div style="width:56px;height:56px;border-radius:50%;flex:none;background:var(--surface-2);border:1px solid var(--hairline);display:flex;align-items:center;justify-content:center;font:500 12px/1 var(--font-sans);color:var(--body-soft)">GOLD</div>
+              <div style="width:56px;height:56px;border-radius:50%;flex:none;background:var(--surface-2);border:1px solid var(--hairline);display:flex;align-items:center;justify-content:center;font:500 12px/1 var(--font-sans);color:var(--body-soft)">F45</div>
+              <div style="width:56px;height:56px;border-radius:50%;flex:none;background:var(--surface-2);border:1px solid var(--hairline);display:flex;align-items:center;justify-content:center;font:500 12px/1 var(--font-sans);color:var(--body-soft)">+24</div>
+            </div>
+            <div data-seq="1" style="padding:26px var(--gut) 0;min-width:0;max-width:100%">
+              <div class="el-label-caps" style="font-size:9px">What's included</div>
+              <div style="margin-top:10px;display:flex;flex-direction:column;gap:9px">
+                <div class="el-body" style="display:flex;gap:10px;color:var(--text-body)"><span style="color:var(--mint)">✓</span><span>Unlimited gym and studio entry</span></div>
+                <div class="el-body" style="display:flex;gap:10px;color:var(--text-body)"><span style="color:var(--mint)">✓</span><span>Group classes and one PT assessment</span></div>
+                <div class="el-body" style="display:flex;gap:10px;color:var(--text-body)"><span style="color:var(--mint)">✓</span><span>Switch centres any time from the app</span></div>
+              </div>
+            </div>
+            <div data-seq="1" style="padding:22px var(--gut) 0;min-width:0;max-width:100%">
+              <div class="el-label-caps" style="font-size:9px">What's not included</div>
+              <div style="margin-top:10px;display:flex;flex-direction:column;gap:9px">
+                <div class="el-body" style="display:flex;gap:10px;color:var(--text-secondary)"><span style="color:var(--text-disabled)">—</span><span>Personal training beyond the first assessment</span></div>
+                <div class="el-body" style="display:flex;gap:10px;color:var(--text-secondary)"><span style="color:var(--text-disabled)">—</span><span>Swimming pools at premium centres</span></div>
+                <div class="el-body" style="display:flex;gap:10px;color:var(--text-secondary)"><span style="color:var(--text-disabled)">—</span><span>Guest entry for anyone outside your plan</span></div>
+              </div>
+            </div>
+            <div data-seq="1" style="padding:22px var(--gut) 0;min-width:0;max-width:100%">
+              <div style="border-radius:16px;border:1px solid var(--hairline);background:var(--surface-card);overflow:hidden">
+                <div class="el-body" style="display:flex;justify-content:space-between;padding:14px 16px;color:var(--ink);border-bottom:1px solid var(--hairline)"><span>Who can use this</span><span style="color:var(--text-disabled)">+</span></div>
+                <div class="el-body" style="display:flex;justify-content:space-between;padding:14px 16px;color:var(--ink);border-bottom:1px solid var(--hairline)"><span>Cancelling or pausing</span><span style="color:var(--text-disabled)">+</span></div>
+                <div class="el-body" style="display:flex;justify-content:space-between;padding:14px 16px;color:var(--ink)"><span>What WorkPerks can see</span><span style="color:var(--text-disabled)">+</span></div>
+              </div>
+              <p class="el-body-sm" style="margin:12px 2px 0;color:var(--text-secondary);text-wrap:pretty">WorkPerks can see that you used a benefit and how much of an allowance is left. WorkPerks cannot see which doctor, which therapist, or which gym.</p>
+            </div>
+          </div>
+          <div style="position:absolute;left:0;right:0;bottom:0;padding:14px var(--gut) 30px;background:linear-gradient(180deg,rgba(24,24,26,0),rgba(24,24,26,.96) 30%);z-index:32">
+            <button onClick="{{ toSheet }}" style="width:100%;height:52px;border-radius:999px;border:none;background:var(--action-bg);color:var(--action-fg);font:600 15px/1 var(--font-sans);cursor:pointer">Subscribe</button>
+          </div>
+        </div>
+
+        <div data-scr="confirm" style="position:absolute;inset:0;display:none;flex-direction:column;background:var(--canvas)">
+          <div style="padding:60px var(--gut) 0;display:flex;align-items:center;gap:12px">
+            <button onClick="{{ back }}" style="width:36px;height:36px;border-radius:50%;border:none;background:var(--surface-2);color:var(--ink);cursor:pointer">←</button>
+            <span class="el-label-caps" style="font-size:9px">Check and confirm</span>
+          </div>
+          <div data-scroll="1" style="flex:1;overflow-y:auto;padding:18px 0 130px">
+            <div data-seq="1" style="padding:0 var(--gut);min-width:0;max-width:100%">
+              <h1 class="el-display-lg" style="margin:0">Cult.fit gym access</h1>
+              <div class="el-body-sm" style="color:var(--text-secondary);margin-top:6px">Koregaon Park centre · starts tomorrow</div>
+            </div>
+            <div data-seq="1" style="padding:20px var(--gut) 0;min-width:0;max-width:100%">
+              <div style="border-radius:16px;border:1px solid var(--hairline);background:var(--surface-card);padding:16px;display:flex;flex-direction:column;gap:12px">
+                <div class="el-label-caps" style="font-size:9px">What it costs</div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="el-body" style="color:var(--text-secondary)">You pay</span><span class="el-display-md">Nothing</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--hairline);padding-top:12px"><span class="el-body" style="color:var(--text-secondary)">WorkPerks pays</span><span class="el-body" style="color:var(--ink)">₹1,499 a month</span></div>
+              </div>
+            </div>
+            <div data-seq="1" style="padding:14px var(--gut) 0;min-width:0;max-width:100%">
+              <div style="border-radius:16px;border:1px solid rgba(233,196,106,.28);background:rgba(233,196,106,.07);padding:16px">
+                <div class="el-label-caps" style="font-size:9px;color:#E9C46A">This uses up</div>
+                <p class="el-body" style="margin:8px 0 0;color:var(--ink);text-wrap:pretty">Your one fitness membership for 2026. You can switch centres freely, but you cannot hold a second membership until January.</p>
+              </div>
+            </div>
+            <div data-seq="1" style="padding:14px var(--gut) 0;min-width:0;max-width:100%">
+              <div class="el-label-caps" style="font-size:9px">Still not included</div>
+              <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+                <div class="el-body" style="display:flex;gap:10px;color:var(--text-secondary)"><span style="color:var(--text-disabled)">—</span><span>Personal training beyond the first assessment</span></div>
+                <div class="el-body" style="display:flex;gap:10px;color:var(--text-secondary)"><span style="color:var(--text-disabled)">—</span><span>Guest entry for anyone outside your plan</span></div>
+              </div>
+            </div>
+          </div>
+          <div style="position:absolute;left:0;right:0;bottom:0;padding:14px var(--gut) 30px;background:linear-gradient(180deg,rgba(24,24,26,0),rgba(24,24,26,.96) 30%)">
+            <button onClick="{{ commit }}" style="width:100%;height:52px;border-radius:999px;border:none;background:var(--action-bg);color:var(--action-fg);font:600 15px/1 var(--font-sans);cursor:pointer;display:flex;align-items:center;justify-content:center">Confirm</button>
+          </div>
+        </div>
+
+        <div data-scr="confirmed" style="position:absolute;inset:0;display:none;flex-direction:column;background:var(--canvas-pure)">
+          <div data-seq="1" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 var(--gut);gap:16px">
+            <div style="position:relative;width:120px;height:120px;display:flex;align-items:center;justify-content:center">
+              <div style="position:absolute;width:120px;height:120px;border-radius:50%;border:1px solid rgba(34,216,188,.5);animation:wpPulse 2.6s ease-out infinite"></div>
+              <svg viewBox="0 0 80 80" style="width:96px;height:96px;transform:rotate(-90deg)">
+                <circle data-conf-ring="1" cx="40" cy="40" r="35" fill="none" stroke="var(--mint)" stroke-width="2" stroke-dasharray="220" stroke-dashoffset="220"/>
+                <path data-conf-tick="1" d="M26 41l10 10 19-20" fill="none" stroke="var(--mint)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40" transform="rotate(90 40 40)"/>
+              </svg>
+            </div>
+            <h1 class="el-display-lg" style="margin:0;text-align:center">You're set up</h1>
+            <p class="el-body" style="margin:0;color:var(--text-secondary);text-align:center;max-width:280px;text-wrap:pretty">Cult.fit access starts tomorrow at the Koregaon Park centre.</p>
+            <div style="width:100%;border-radius:16px;border:1px solid var(--hairline);background:var(--surface-card);padding:16px;margin-top:8px;display:flex;flex-direction:column;gap:12px">
+              <div class="el-label-caps" style="font-size:9px">What happens next</div>
+              <div style="display:flex;gap:12px"><span style="width:8px;height:8px;border-radius:50%;background:var(--mint);margin-top:6px;flex:none"></span><div class="el-body" style="color:var(--ink)">Your pass is in the app from tonight</div></div>
+              <div style="display:flex;gap:12px"><span style="width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);margin-top:6px;flex:none"></span><div class="el-body" style="color:var(--text-secondary)">Show it at the desk on your first visit</div></div>
+            </div>
+            <label style="display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--hairline);background:var(--surface-2);cursor:pointer">
+              <span style="width:18px;height:18px;border-radius:6px;border:1px solid var(--hairline-strong);flex:none"></span>
+              <span class="el-body-sm" style="color:var(--text-secondary)">Remind me if I haven't visited in two weeks</span>
+            </label>
+          </div>
+          <div style="padding:0 var(--gut) 40px;display:flex;gap:10px">
+            <button onClick="{{ toHome }}" style="flex:1;height:52px;border-radius:999px;border:1px solid var(--hairline-strong);background:transparent;color:var(--text-secondary);font:600 15px/1 var(--font-sans);cursor:pointer">Done</button>
+            <button onClick="{{ toPass }}" style="flex:1;height:52px;border-radius:999px;border:none;background:var(--action-bg);color:var(--action-fg);font:600 15px/1 var(--font-sans);cursor:pointer">See pass</button>
+          </div>
+        </div>
+
+        <div data-scr="pass" style="position:absolute;inset:0;display:none;flex-direction:column;background:#F4F2EE">
+          <div style="padding:60px var(--gut) 0;display:flex;align-items:center;justify-content:space-between">
+            <button onClick="{{ back }}" style="width:36px;height:36px;border-radius:50%;border:none;background:rgba(20,20,22,.06);color:#141416;cursor:pointer">←</button>
+            <span class="el-label-caps" style="font-size:9px;color:#6C6C74">Your pass</span>
+            <span style="width:36px"></span>
+          </div>
+          <div data-seq="1" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:0 var(--gut)">
+            <div style="width:100%;background:#FFFFFF;border-radius:20px;padding:24px;box-shadow:0 18px 40px rgba(20,20,22,.12);display:flex;flex-direction:column;align-items:center;gap:18px">
+              <div style="width:100%;display:flex;align-items:center;justify-content:space-between">
+                <div><div style="font:600 11px/1.3 var(--font-sans);letter-spacing:1.4px;text-transform:uppercase;color:#8A8A92">WorkPerks</div><div style="font-family:var(--font-serif);font-size:19px;color:#141416;margin-top:4px">Aarav Menon</div></div>
+                <div style="width:38px;height:38px;border-radius:12px;background:linear-gradient(155deg,#26DFC4,#2B9C86)"></div>
+              </div>
+              <div style="width:190px;height:190px;background:#141416;border-radius:12px;padding:14px;box-sizing:border-box">
+                <svg viewBox="0 0 21 21" style="width:100%;height:100%;shape-rendering:crispEdges">
+                  <rect width="21" height="21" fill="#141416"/>
+                  <g fill="#FFFFFF"><rect x="1" y="1" width="5" height="5"/><rect x="15" y="1" width="5" height="5"/><rect x="1" y="15" width="5" height="5"/><rect x="8" y="1" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="12" y="1" width="1" height="2"/><rect x="8" y="4" width="2" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="3" y="8" width="2" height="1"/><rect x="6" y="9" width="1" height="2"/><rect x="8" y="8" width="2" height="2"/><rect x="11" y="8" width="1" height="1"/><rect x="13" y="9" width="2" height="1"/><rect x="16" y="8" width="1" height="2"/><rect x="18" y="9" width="2" height="1"/><rect x="2" y="11" width="1" height="2"/><rect x="5" y="12" width="2" height="1"/><rect x="9" y="12" width="1" height="2"/><rect x="12" y="11" width="2" height="2"/><rect x="15" y="12" width="1" height="1"/><rect x="17" y="11" width="1" height="2"/><rect x="8" y="15" width="2" height="1"/><rect x="11" y="16" width="1" height="2"/><rect x="13" y="15" width="2" height="2"/><rect x="16" y="17" width="2" height="1"/><rect x="8" y="18" width="1" height="2"/><rect x="12" y="19" width="2" height="1"/><rect x="15" y="19" width="1" height="1"/><rect x="18" y="15" width="2" height="2"/></g>
+                  <g fill="#FFFFFF"><rect x="2" y="2" width="3" height="3" fill="#141416"/><rect x="16" y="2" width="3" height="3" fill="#141416"/><rect x="2" y="16" width="3" height="3" fill="#141416"/></g>
+                  <g fill="#FFFFFF"><rect x="3" y="3" width="1" height="1"/><rect x="17" y="3" width="1" height="1"/><rect x="3" y="17" width="1" height="1"/></g>
+                </svg>
+              </div>
+              <div style="text-align:center"><div style="font-family:var(--font-serif);font-size:19px;color:#141416">Cult.fit gym access</div><div style="font:400 12px/1.4 var(--font-sans);color:#6C6C74;margin-top:4px">Valid at 300+ centres · no cost to you</div></div>
+            </div>
+            <p style="font:400 12px/1.4 var(--font-sans);color:#6C6C74;text-align:center;max-width:250px;text-wrap:pretty;margin:0">Screen brightness is raised while this is open so it scans first time.</p>
+          </div>
+          <div style="padding:0 var(--gut) 40px"><button onClick="{{ toHome }}" style="width:100%;height:52px;border-radius:999px;border:none;background:#141416;color:#FCFCFC;font:600 15px/1 var(--font-sans);cursor:pointer">Done</button></div>
+        </div>
+
+        <div data-mark="end"></div>
+      </div>
+
+      <div data-sheet="1" style="position:absolute;inset:0;display:none;flex-direction:column;justify-content:flex-end;background:rgba(6,7,8,.55);backdrop-filter:blur(3px);z-index:50">
+        <div data-sheet-panel="1" style="background:var(--canvas);border-radius:24px 24px 0 0;border-top:1px solid var(--hairline);padding:10px var(--gut) 30px;display:flex;flex-direction:column;gap:14px">
+          <div style="width:38px;height:4px;border-radius:2px;background:rgba(255,255,255,.22);align-self:center"></div>
+          <div><div class="el-label-caps" style="font-size:9px">Choose a centre</div><h2 class="el-display-lg" style="margin:6px 0 0">Where will you go?</h2></div>
+          <div data-prov="1" style="display:flex;flex-direction:column"></div>
+          <button data-prov-cta="1" onClick="{{ toConfirm }}" disabled="{{ true }}" style="width:100%;height:52px;border-radius:999px;border:none;background:var(--action-bg);color:var(--action-fg);font:600 15px/1 var(--font-sans);cursor:default;opacity:.4">Continue</button>
+        </div>
+      </div>
+
+      <div data-chrome="tabs" style="position:absolute;left:var(--gut);right:var(--gut);bottom:26px;display:none;align-items:center;gap:10px;z-index:36">
+        <div style="flex:1;height:56px;border-radius:999px;background:rgba(31,31,33,.66);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);box-shadow:0 0 0 1px rgba(255,255,255,.07) inset,0 12px 30px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:space-around;padding:0 6px">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;transform:translateY(-1px) scale(1.08)"><svg viewBox="0 0 24 24" style="width:19px;height:19px"><path d="M4 11l8-6 8 6v8a1 1 0 01-1 1h-4v-6h-6v6H5a1 1 0 01-1-1z" fill="#F4F4F6"/></svg><span style="font:500 10px/1 var(--font-sans);letter-spacing:.2px;color:var(--ink)">Today</span></div>
+          <div onClick="{{ toCategory }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer"><svg viewBox="0 0 24 24" style="width:19px;height:19px"><rect x="4" y="4" width="7" height="7" rx="2" fill="#6C6C74"/><rect x="13" y="4" width="7" height="7" rx="2" fill="#6C6C74"/><rect x="4" y="13" width="7" height="7" rx="2" fill="#6C6C74"/><rect x="13" y="13" width="7" height="7" rx="2" fill="#6C6C74"/></svg><span style="font:500 10px/1 var(--font-sans);letter-spacing:.2px;color:var(--muted)">Benefits</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px"><svg viewBox="0 0 24 24" style="width:19px;height:19px"><circle cx="12" cy="8" r="4" fill="#6C6C74"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#6C6C74"/></svg><span style="font:500 10px/1 var(--font-sans);letter-spacing:.2px;color:var(--muted)">Me</span></div>
+        </div>
+        <button onClick="{{ toPass }}" style="width:56px;height:56px;flex:none;border-radius:50%;border:none;background:linear-gradient(155deg,var(--mint-bright),var(--mint-deep));cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 26px rgba(0,0,0,.4)">
+          <svg viewBox="0 0 24 24" style="width:22px;height:22px"><rect x="3" y="6" width="18" height="12" rx="3" fill="#08110F"/><rect x="3" y="9" width="18" height="2" fill="#22D8BC"/><rect x="6" y="13" width="6" height="2" rx="1" fill="#22D8BC"/></svg>
+        </button>
+      </div>
+
+      <div data-chrome="home" style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:rgba(255,255,255,.35);z-index:60"></div>
+      <div style="position:absolute;inset:0;pointer-events:none;border-radius:45px;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset;background:linear-gradient(120deg,rgba(255,255,255,.05),rgba(255,255,255,0) 34%);z-index:70"></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1200,&quot;height&quot;:900},&quot;reveal&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;One by one&quot;,&quot;In blocks&quot;,&quot;All at once&quot;],&quot;default&quot;:&quot;One by one&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;pace&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Cinematic&quot;,&quot;Brisk&quot;,&quot;Reduced&quot;],&quot;default&quot;:&quot;Cinematic&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Semantic only&quot;,&quot;Confident&quot;,&quot;Monochrome&quot;],&quot;default&quot;:&quot;Semantic only&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Feel&quot;},&quot;photos&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Feel&quot;}}">
+const SCREENS = {
+  splash:'Splash', onb1:'Onboarding · What this is', onb2:"Onboarding · How it's paid for",
+  onb3:'Onboarding · How it works', home:'Home', category:'Category · Fitness',
+  service:'Service detail', sheet:'Provider picker', confirm:'Check and confirm',
+  confirmed:'Confirmed', pass:'Your pass'
+};
+const FLOWS = {
+  new:['splash','onb1','onb2','onb3','home','category','service','sheet','confirm','confirmed','pass'],
+  ret:['splash','home','category','service','sheet','confirm','confirmed','pass']
+};
+const CHIPS = ['All','Health','Fitness','Finance','Travel','Food','Learning','Family','Wellness','Lifestyle'];
+const QUERIES = ['Try “gym near Baner”','Try “benefits for parents”','Try “what can I use this weekend?”','Try “therapy sessions”'];
+const KW = {gym:'gym',gym2:'gym',gym3:'fitness',gym4:'gym',yoga:'yoga',clinic:'clinic',clinic2:'hospital',
+  doctor:'doctor',doctor2:'doctor',doctor3:'stethoscope',meditation:'meditation',meditation2:'meditation',
+  family:'family',family2:'family',wellness:'wellness',wellness2:'spa',weekend:'weekend',fitness:'fitness',
+  health:'healthcare',mind:'calm',learning:'library',eye:'eyeglasses',dental:'dentist',story1:'portrait',
+  story2:'portrait',physio:'physiotherapy',climb:'climbing'};
+const UNSPLASH = {
+  gym:'1534438327276-14e5300c3a48', gym2:'1517836357463-d25dfeac3438', gym3:'1571019613454-1cb2f99b2d8b',
+  gym4:'1534438327276-14e5300c3a48', yoga:'1544367567-0f2fcb009e0b', clinic:'1519494026892-80bbd2d6fd0d',
+  clinic2:'1519494026892-80bbd2d6fd0d', doctor:'1576091160399-112ba8d25d1d', doctor2:'1576091160399-112ba8d25d1d',
+  doctor3:'1588776814546-1ffcf47267a5', meditation:'1506126613408-eca07ce68773', meditation2:'1518241353330-0f7941c2d9b5',
+  family:'1511895426328-dc8714191300', family2:'1511895426328-dc8714191300', wellness:'1540555700478-4be289fbecef',
+  wellness2:'1540555700478-4be289fbecef', weekend:'1476514525535-07fb3b4ae5f1', fitness:'1517836357463-d25dfeac3438',
+  health:'1576091160399-112ba8d25d1d', mind:'1518241353330-0f7941c2d9b5', learning:'1481627834876-b7833e8f5570',
+  eye:'1574258495973-f010dfbb5371', dental:'1588776814546-1ffcf47267a5', story1:'1494790108377-be9c29b29330',
+  story2:'1500648767791-00dcc994a43e', physio:'1571019613454-1cb2f99b2d8b', climb:'1522163182402-834f871fd851'
+};
+const PROVIDERS = [
+  {n:'Cult.fit Koregaon Park', m:'1.2 km · open till 10pm'},
+  {n:'Cult.fit Baner', m:'4.8 km · open till 11pm'},
+  {n:'Gold\u2019s Gym Aundh', m:'6.1 km · open till 9pm'}
+];
+const PALS = [['#2A3138','#4A555E','#161A1E'],['#33302B','#5A5348','#191714'],['#2B3036','#575F66','#14171A'],['#302B31','#57505A','#17141A']];
+
+class Component extends DCLogic {
+  state = { journey:'new', step:0, playing:false, chip:'All' };
+  hist = [];
+
+  get flow(){ return FLOWS[this.state.journey]; }
+  get key(){ return this.flow[this.state.step]; }
+
+  componentDidMount(){
+    this.onKey = (e)=>{
+      if(e.key==='ArrowRight'){ e.preventDefault(); this.goStep(this.state.step+1,1); }
+      if(e.key==='ArrowLeft'){ e.preventDefault(); this.goStep(this.state.step-1,-1); }
+    };
+    window.addEventListener('keydown', this.onKey);
+    this.root = document.querySelector('[data-screens]');
+    this.buildChips();
+    this.paintImages();
+    this.show(this.key, 0, true);
+    this.qi = 0;
+    this.qTimer = setInterval(()=>{
+      const el = document.querySelector('[data-rotator]');
+      if(!el) return;
+      this.qi = (this.qi+1) % QUERIES.length;
+      el.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'}).finished.then(()=>{
+        el.textContent = QUERIES[this.qi];
+        el.animate([{opacity:0},{opacity:1}],{duration:260,fill:'forwards'});
+      });
+    }, 3400);
+    this.cIdx = 0;
+    this.startCarousel();
+    this.applyTheme();
+  }
+  startCarousel(){
+    clearInterval(this.cTimer);
+    const every = Math.max(1600, 4200 * Math.max(this.pf, 0.55));
+    this.cTimer = setInterval(()=>{ if(this.key==='home' || this.key==='category') this.advanceCarousel(); }, every);
+  }
+  componentWillUnmount(){
+    window.removeEventListener('keydown', this.onKey);
+    clearInterval(this.qTimer); clearInterval(this.cTimer); clearInterval(this.play); clearTimeout(this.splashT);
+  }
+  componentDidUpdate(){
+    try{
+      this.applyTheme();
+      this.paintImages();
+      const sig = [this.props.reveal, this.props.pace].join('|');
+      if(this.lastSig !== sig){
+        this.lastSig = sig;
+        this.startCarousel();
+        const cur = document.querySelector('[data-scr][style*="flex"]');
+        if(cur && this.prevKey === this.key) this.sequence(cur);
+      }
+      if(this.prevKey !== this.key){
+        this.show(this.key, this.dir === undefined ? 1 : this.dir, false, this.prevKey);
+      } else if(this.lastChip !== this.state.chip){
+        this.lastChip = this.state.chip;
+        this.buildChips();
+      }
+    }catch(err){ console.error('nav', err); }
+  }
+
+  buildProviders(){
+    const host = document.querySelector('[data-prov]');
+    const cta = document.querySelector('[data-prov-cta]');
+    if(!host) return;
+    host.innerHTML = '';
+    let picked = -1;
+    const rows = PROVIDERS.map((p,i)=>{
+      const row = document.createElement('button');
+      row.style.cssText = 'display:flex;align-items:center;gap:12px;padding:14px 2px;background:none;border:none;border-bottom:1px solid var(--hairline);cursor:pointer;text-align:left;width:100%';
+      row.innerHTML = '<span data-dotr="1" style="width:20px;height:20px;border-radius:50%;border:1px solid var(--hairline-strong);flex:none;display:flex;align-items:center;justify-content:center"></span>'
+        + '<span style="flex:1;min-width:0"><span style="display:block;font:600 14px/1.3 var(--font-sans);color:var(--ink)">'+p.n+'</span>'
+        + '<span style="display:block;font:400 12px/1.4 var(--font-sans);color:var(--body-soft);margin-top:2px">'+p.m+'</span></span>';
+      row.onclick = ()=>{
+        picked = i;
+        rows.forEach((r,j)=>{
+          const d = r.querySelector('[data-dotr]');
+          d.style.borderColor = j===i ? 'var(--ink)' : 'var(--hairline-strong)';
+          d.innerHTML = j===i ? '<span style="width:10px;height:10px;border-radius:50%;background:var(--ink);display:block"></span>' : '';
+        });
+        if(cta){ cta.disabled = false; cta.style.opacity = 1; cta.style.cursor = 'pointer'; }
+      };
+      host.appendChild(row);
+      return row;
+    });
+    if(cta){ cta.disabled = true; cta.style.opacity = .4; cta.style.cursor = 'default'; }
+  }
+
+  advanceCarousel(){
+    const slides = [...document.querySelectorAll('[data-slide]')];
+    const dots = [...document.querySelectorAll('[data-dot]')];
+    if(!slides.length) return;
+    this.cIdx = (this.cIdx+1) % slides.length;
+    slides.forEach((s,i)=>{ s.style.opacity = i===this.cIdx ? 1 : 0; });
+    dots.forEach((d,i)=>{ d.style.width = i===this.cIdx ? '16px':'5px'; d.style.background = i===this.cIdx?'rgba(255,255,255,.85)':'rgba(255,255,255,.35)'; });
+  }
+
+  buildChips(){
+    const host = document.querySelector('[data-chips]');
+    if(!host) return;
+    host.innerHTML = '';
+    CHIPS.forEach(c=>{
+      const b = document.createElement('button');
+      const on = this.state.chip === c;
+      b.textContent = c;
+      b.style.cssText = 'flex:none;border:none;cursor:pointer;border-radius:999px;padding:7px 13px;font:400 12px/1.4 var(--font-sans);transition:background-color .18s,color .18s;background:'+(on?'var(--mint)':'var(--surface-2)')+';color:'+(on?'var(--on-mint)':'var(--text-secondary)');
+      b.onclick = ()=> this.setState({chip:c});
+      host.appendChild(b);
+    });
+  }
+
+  hash(s){ let h=0; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return h; }
+  artwork(key){
+    const h = this.hash(key), p = PALS[h % PALS.length];
+    const x1 = 20+(h%50), y1 = 15+((h>>3)%40), x2 = 40+((h>>6)%50), y2 = 45+((h>>9)%45);
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 130" preserveAspectRatio="none">'
+      +'<defs><filter id="b"><feGaussianBlur stdDeviation="14"/></filter>'
+      +'<filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3"/><feColorMatrix type="saturate" values="0.15"/></filter></defs>'
+      +'<rect width="100" height="130" fill="'+p[2]+'"/>'
+      +'<g filter="url(#b)"><ellipse cx="'+x1+'" cy="'+y1+'" rx="46" ry="40" fill="'+p[1]+'" opacity="0.85"/>'
+      +'<ellipse cx="'+x2+'" cy="'+y2+'" rx="40" ry="36" fill="'+p[0]+'" opacity="0.75"/>'
+      +'<ellipse cx="50" cy="128" rx="70" ry="34" fill="'+p[2]+'"/></g>'
+      +'<rect width="100" height="130" filter="url(#n)" opacity="0.15"/></svg>';
+    return 'url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'")';
+  }
+  paintImages(){
+    document.querySelectorAll('[data-img]').forEach(el=>{
+      if(el.dataset.painted === 'v2') return;
+      el.dataset.painted = 'v2';
+      const key = el.dataset.img;
+      el.style.backgroundImage = this.artwork(key);
+      if(this.props.photos === false) return;
+      const id = UNSPLASH[key];
+      const tries = [];
+      if(id) tries.push('https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w=680&q=70');
+      tries.push('https://picsum.photos/seed/wp-'+key+'/680/900');
+      const attempt = (i)=>{
+        if(i>=tries.length) return;
+        const im = new Image();
+        im.referrerPolicy = 'no-referrer';
+        im.onload = ()=>{
+          const layer = document.createElement('div');
+          layer.style.cssText = 'position:absolute;inset:0;background-image:url('+im.src+');background-size:cover;background-position:center;opacity:0;transform:scale(1.06);filter:saturate(.55) contrast(.95) brightness(.82);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);border-radius:inherit';
+          if(getComputedStyle(el).position === 'static') el.style.position = 'relative';
+          el.insertBefore(layer, el.firstChild);
+          requestAnimationFrame(()=>{ layer.style.opacity = 1; layer.style.transform = 'scale(1)'; });
+        };
+        im.onerror = ()=> attempt(i+1);
+        im.src = tries[i];
+      };
+      attempt(0);
+    });
+  }
+
+  show(key, dir, instant, prevKey){
+    const scrs = [...document.querySelectorAll('[data-scr]')];
+    const inc = scrs.find(s=>s.dataset.scr === (key==='sheet' ? 'service' : key));
+    const sheet = document.querySelector('[data-sheet]');
+    const chromeS = document.querySelector('[data-chrome="status"]');
+    const chromeH = document.querySelector('[data-chrome="home"]');
+    const hideChrome = key==='splash';
+    if(chromeS) chromeS.style.opacity = hideChrome ? 0 : 1;
+    if(chromeH) chromeH.style.opacity = hideChrome ? 0 : 1;
+    const light = key==='pass';
+    document.querySelectorAll('[data-chrome-ink]').forEach(el=>{
+      const v = light ? '#141416' : 'var(--ink)';
+      const k = el.dataset.chromeInk;
+      if(k==='text') el.style.color = v;
+      if(k==='border') el.style.borderColor = v;
+      if(k==='fill') el.style.background = v;
+    });
+    if(chromeH) chromeH.style.background = light ? 'rgba(20,20,22,.32)' : 'rgba(255,255,255,.35)';
+    const tabs = document.querySelector('[data-chrome="tabs"]');
+    if(tabs) tabs.style.display = (key==='home' || key==='category') ? 'flex' : 'none';
+    if(sheet) sheet.style.display = key==='sheet' ? 'flex' : 'none';
+    if(key==='sheet' && sheet){
+      this.buildProviders();
+      const panel = sheet.querySelector('[data-sheet-panel]');
+      if(panel) panel.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],{duration:620,easing:'cubic-bezier(.3,1.35,.5,1)',fill:'both'});
+      sheet.animate([{opacity:0},{opacity:1}],{duration:260,fill:'both'});
+    }
+    const prevEl = prevKey ? scrs.find(s=>s.dataset.scr === (prevKey==='sheet'?'service':prevKey)) : null;
+    scrs.forEach(s=>{ if(s !== inc && s !== prevEl) s.style.display='none'; });
+    if(!inc) return;
+    const f = this.pf;
+    if(prevEl && prevEl !== inc && !instant){
+      prevEl.animate([{transform:'none',filter:'blur(0px)',opacity:1},{transform:'translateX('+(-28*dir)+'px) scale(.962)',filter:'blur(5px)',opacity:0}],
+        {duration:460*f,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'}).finished.then(()=>{ prevEl.style.display='none'; });
+    }
+    inc.style.display = 'flex';
+    const sc = inc.querySelector('[data-scroll]');
+    if(sc && prevEl !== inc) sc.scrollTop = 0;
+    if(!instant && prevEl !== inc){
+      inc.animate([{transform:'translateX('+(34*dir)+'px) scale(.972)',filter:'blur(7px)',opacity:0},{transform:'none',filter:'blur(0px)',opacity:1}],
+        {duration:640*f,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+    }
+    this.paintImages();
+    this.bindPress();
+    this.sequence(inc);
+    this.autoScrollStrips(inc);
+    this.rings(inc);
+    if(key==='splash') this.runSplash(inc);
+    if(key==='confirmed') this.runConfirm(inc);
+    this.prevKey = key;
+  }
+
+  get pf(){ const p = this.props.pace || 'Cinematic'; return p==='Brisk' ? 0.6 : p==='Reduced' ? 0.18 : 1; }
+  get reveal(){ return this.props.reveal || 'One by one'; }
+
+  applyTheme(){
+    const ph = document.querySelector('[data-phone]');
+    if(!ph) return;
+    const a = this.props.accent || 'Semantic only';
+    if(a==='Monochrome'){
+      ph.style.setProperty('--mint','#E4E6E8'); ph.style.setProperty('--mint-bright','#F4F4F6');
+      ph.style.setProperty('--mint-deep','#8A8A92'); ph.style.setProperty('--on-mint','#141416');
+    } else {
+      ph.style.setProperty('--mint','#22D8BC'); ph.style.setProperty('--mint-bright','#26DFC4');
+      ph.style.setProperty('--mint-deep','#2B9C86'); ph.style.setProperty('--on-mint','#08110F');
+    }
+    if(a==='Confident'){
+      ph.style.setProperty('--action-bg','var(--mint)'); ph.style.setProperty('--action-fg','var(--on-mint)');
+      ph.style.setProperty('--action-bg-pressed','var(--mint-deep)');
+    } else {
+      ph.style.setProperty('--action-bg','#FCFCFC'); ph.style.setProperty('--action-fg','#141416');
+      ph.style.setProperty('--action-bg-pressed','#E4E4E6');
+    }
+  }
+
+  items(block){
+    const out = [];
+    [...block.children].forEach(c=>{
+      const cs = getComputedStyle(c);
+      if(c.children.length > 1 && (cs.overflowX === 'auto' || cs.display === 'flex')) out.push(...c.children);
+      else out.push(c);
+    });
+    return out;
+  }
+
+  sequence(root){
+    const blocks = [...root.querySelectorAll('[data-seq]')].slice(0,9);
+    if(this.reveal === 'All at once'){
+      blocks.forEach(b=>{ b.style.opacity = 1; [...b.querySelectorAll('*')].forEach(e=>{ if(e.style.opacity==='0') e.style.opacity=''; }); });
+      return;
+    }
+    const f = this.pf;
+    if(this.reveal === 'In blocks'){
+      blocks.forEach((b,i)=>{
+        b.animate([{transform:'translateY(22px)',opacity:0},{transform:'none',opacity:1}],
+          {duration:520*f, delay:Math.min(i*66,620)*f, easing:'cubic-bezier(.22,1,.36,1)', fill:'both'});
+      });
+      return;
+    }
+    if(this.io){ this.io.disconnect(); this.io = null; }
+    const gap = 820 * f;
+    const sc = root.querySelector('[data-scroll]') || root;
+    const port = sc.getBoundingClientRect();
+    const rise = (el, delay)=> el.animate(
+      [{transform:'translateY(20px) scale(.985)',opacity:0},{transform:'none',opacity:1}],
+      {duration:560*f, delay, easing:'cubic-bezier(.22,1,.36,1)', fill:'both'});
+    this.io = new IntersectionObserver((entries)=>{
+      let k = 0;
+      entries.forEach(en=>{
+        if(!en.isIntersecting) return;
+        const el = en.target;
+        this.io.unobserve(el);
+        el.style.opacity = '';
+        rise(el, (k++) * 160 * f);
+      });
+    }, {root: sc === root ? null : sc, rootMargin:'0px 0px -6% 0px', threshold:0.01});
+    let n = 0;
+    blocks.forEach(b=>{
+      b.style.opacity = '';
+      this.items(b).forEach(el=>{
+        const r = el.getBoundingClientRect();
+        if(r.top < port.bottom - 24 && r.bottom > port.top){ rise(el, (n++) * gap); }
+        else { el.style.opacity = '0'; this.io.observe(el); }
+      });
+    });
+  }
+
+  autoScrollStrips(root){
+    clearInterval(this.stripT);
+    const strips = [...root.querySelectorAll('[data-autoscroll]')];
+    if(!strips.length || this.pf < 0.3) return;
+    this.stripT = setInterval(()=>{
+      strips.forEach(s=>{
+        const max = s.scrollWidth - s.clientWidth;
+        if(max <= 4) return;
+        s._dir = s.scrollLeft >= max - 4 ? -1 : (s.scrollLeft <= 0 ? 1 : (s._dir || 1));
+        s.scrollTo({left: s.scrollLeft + s._dir * 162, behavior:'smooth'});
+      });
+    }, Math.max(1400, 2600 * this.pf));
+  }
+
+  bindPress(){
+    const ph = document.querySelector('[data-phone]');
+    if(!ph || ph._pressBound) return;
+    ph._pressBound = true;
+    ph.addEventListener('pointerdown', (e)=>{
+      const t = e.target.closest('button, [data-press], [style*="cursor:pointer"]');
+      if(!t) return;
+      t.animate([{transform:'scale(1)'},{transform:'scale(.96)'},{transform:'scale(1)'}],
+        {duration:420, easing:'cubic-bezier(.3,1.35,.5,1)'});
+      const r = t.getBoundingClientRect();
+      const rip = document.createElement('span');
+      const size = Math.max(r.width, r.height) * 2;
+      rip.style.cssText = 'position:absolute;left:'+(e.clientX-r.left-size/2)+'px;top:'+(e.clientY-r.top-size/2)+'px;width:'+size+'px;height:'+size+'px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%);pointer-events:none;transform:scale(.2);opacity:.9';
+      if(getComputedStyle(t).position === 'static') t.style.position = 'relative';
+      const prevOv = t.style.overflow; t.style.overflow = 'hidden';
+      t.appendChild(rip);
+      rip.animate([{transform:'scale(.2)',opacity:.9},{transform:'scale(1)',opacity:0}],{duration:620,easing:'cubic-bezier(.22,1,.36,1)'})
+        .finished.then(()=>{ rip.remove(); t.style.overflow = prevOv; });
+    });
+  }
+  rings(root){
+    root.querySelectorAll('[data-ring]').forEach(c=>{
+      const len = 176, pct = parseFloat(c.dataset.ring);
+      c.animate([{strokeDashoffset:len},{strokeDashoffset:len*(1-pct)}],{duration:900,delay:180,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+    });
+    root.querySelectorAll('[data-bar]').forEach(b=>{
+      b.animate([{width:'0%'},{width:b.dataset.bar+'%'}],{duration:800,delay:200,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+    });
+  }
+  runSplash(root){
+    const mark = root.querySelector('[data-splash-mark]'), glyph = root.querySelector('[data-splash-glyph]');
+    const word = root.querySelector('[data-splash-word]'), sub = root.querySelector('[data-splash-sub]'), bar = root.querySelector('[data-splash-bar]');
+    if(mark) mark.animate([{transform:'scale(.5)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:760,easing:'cubic-bezier(.3,1.35,.5,1)',fill:'both'});
+    if(glyph) glyph.animate([{opacity:0},{opacity:1}],{duration:500,delay:500,fill:'both'});
+    if(word) word.animate([{letterSpacing:'0.32em',opacity:.2},{letterSpacing:'0.16em',opacity:1}],{duration:1100,delay:300,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+    if(sub) sub.animate([{opacity:0},{opacity:.85}],{duration:600,delay:1000,fill:'both'});
+    if(bar) bar.animate([{width:'0%'},{width:'100%'}],{duration:1500,delay:400,easing:'linear',fill:'both'});
+    clearTimeout(this.splashT);
+    this.splashT = setTimeout(()=>{ if(this.key==='splash') this.goStep(this.state.step+1,1); }, 2900);
+  }
+  runConfirm(root){
+    const ring = root.querySelector('[data-conf-ring]'), tick = root.querySelector('[data-conf-tick]');
+    if(ring) ring.animate([{strokeDashoffset:220},{strokeDashoffset:0}],{duration:750,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+    if(tick) tick.animate([{strokeDashoffset:40},{strokeDashoffset:0}],{duration:500,delay:750,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+  }
+
+  goStep(i, dir){
+    const flow = this.flow;
+    if(i < 0 || i >= flow.length) return;
+    this.dir = dir === undefined ? (i > this.state.step ? 1 : -1) : dir;
+    this.hist.push(this.state.step);
+    this.setState({step:i});
+  }
+  jumpTo(key){ const i = this.flow.indexOf(key); if(i>=0) this.goStep(i, i>this.state.step?1:-1); }
+  back(){ const p = this.hist.pop(); if(p!==undefined && p!==this.state.step){ this.dir=-1; this.setState({step:p}); } else this.goStep(this.state.step-1,-1); }
+
+  setJourney(j){
+    clearInterval(this.play);
+    this.hist = [];
+    this.dir = 1;
+    this.setState({journey:j, step:0, playing:false});
+  }
+
+  renderVals(){
+    const flow = this.flow, step = this.state.step;
+    const tab = (on)=>({flex:1,height:30,border:'none',borderRadius:999,cursor:'pointer',
+      font:'500 11px/1 var(--font-sans)',letterSpacing:'.04em',
+      background:on?'rgba(255,255,255,.92)':'transparent',color:on?'#141416':'#9DA3A9'});
+    return {
+      firstName:'Aarav', fullName:'Aarav Menon', initials:'AM',
+      rail: flow.map((k,i)=>({
+        num:String(i+1).padStart(2,'0'), label:SCREENS[k], go:()=>this.goStep(i),
+        style:{display:'flex',alignItems:'center',gap:10,textAlign:'left',background:i===step?'rgba(255,255,255,.07)':'transparent',
+          border:'none',borderRadius:8,padding:'8px 10px',cursor:'pointer',
+          font:'400 12px/1.3 var(--font-sans)',color:i===step?'#F2F3F4':'#7C8288',transition:'background-color .2s,color .2s'}
+      })),
+      tabNewStyle: tab(this.state.journey==='new'),
+      tabRetStyle: tab(this.state.journey==='ret'),
+      setNew: ()=>this.setJourney('new'),
+      setRet: ()=>this.setJourney('ret'),
+      playLabel: this.state.playing ? 'Pause' : 'Autoplay',
+      togglePlay: ()=>{
+        if(this.state.playing){ clearInterval(this.play); this.setState({playing:false}); }
+        else {
+          this.play = setInterval(()=>{
+            if(this.state.step >= this.flow.length-1){ clearInterval(this.play); this.setState({playing:false}); }
+            else this.goStep(this.state.step+1,1);
+          }, 2800);
+          this.setState({playing:true});
+        }
+      },
+      next: ()=>this.goStep(this.state.step+1,1),
+      back: ()=>this.back(),
+      skip: ()=>this.jumpTo('home'),
+      toService: ()=>this.jumpTo('service'),
+      toCategory: ()=>this.jumpTo('category'),
+      toSheet: ()=>this.jumpTo('sheet'),
+      toConfirm: ()=>this.jumpTo('confirm'),
+      toPass: ()=>this.jumpTo('pass'),
+      toHome: ()=>this.jumpTo('home'),
+      toHow: ()=>this.jumpTo('home'),
+      commit: (e)=>{
+        const b = e.currentTarget;
+        const label = b.innerHTML;
+        b.innerHTML = '<span style="display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid rgba(20,20,22,.25);border-top-color:#141416;animation:wpSpin .7s linear infinite"></span>';
+        setTimeout(()=>{ b.innerHTML = label; this.jumpTo('confirmed'); }, 1150);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

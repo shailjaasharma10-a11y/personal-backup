@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Pre-Enrolment Portal</title>
+<meta name="description" content="Case study: redesigning the employee insurance enrolment experience for 74+ companies.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");</script>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<style>
+:root {
+  --bg: #F4F4F4; --panel: #FFFFFF; --soft: #F4F4F4; --ink: #0A0A0A; --ink-2: #2A2A2A; --body: #4A4A4A; --muted: #5E5E5E; --line: #E6E6E6;
+  --dark: #3A3A3A; --green: #157A60; --blue: #3A62C9; --irrev: #C8175F; --irrev-bg: #FDE8F1; --yellow: #F6D55C; --ice: #EEF3FD; --err: #B42318;
+  --display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; --sans: var(--display); --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --gutter: 48px; --pad: 64px; --r-panel: 28px; --r: 20px; --wrap: 1344px; --nav-h: 76px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  /* portal (the real product's palette) */
+  --p-teal: #153D3D; --p-teal-2: #2C5656; --p-teal-3: #5C7C7C; --p-green: #3A6B1F; --p-green-d: #2F5819; --p-badge: #BFE3AC; --p-badge-ink: #2C561A;
+  --p-grey: #EEF1F3; --p-line: #E1E5E9; --p-ink: #1E2730; --p-body: #4A5560; --p-muted: #77818B; --p-err: #C0392B; --p-link: #2563EB;
+  color-scheme: light;
+}
+@media (max-width: 900px) { :root { --gutter: 16px; --pad: 22px; --r-panel: 22px; --nav-h: 62px; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: calc(var(--nav-h) + 40px); overflow-x: clip; }
+html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; } .lenis.lenis-stopped { overflow: hidden; }
+body { margin: 0; background: var(--bg); color: var(--body); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: var(--ink-2); text-underline-offset: 3px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink-2); outline-offset: 3px; border-radius: 8px; }
+h1, h2, h3 { font-family: var(--display); color: var(--ink-2); font-weight: 600; letter-spacing: -0.04em; margin: 0; text-wrap: balance; }
+p { margin: 0 0 1em; } p, li { text-wrap: pretty; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -60px; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 100; } .skip:focus { top: 12px; }
+.page { max-width: calc(var(--wrap) + var(--gutter) * 2); margin: 0 auto; padding-inline: var(--gutter); display: grid; gap: 24px; }
+@media (max-width: 900px) { .page { gap: 14px; } }
+
+/* ---------- nav ---------- */
+.nav { position: sticky; top: 14px; z-index: 50; max-width: calc(var(--wrap) + var(--gutter) * 2); margin: 14px auto 24px; padding-inline: var(--gutter); }
+.nav-bar { background: rgba(255,255,255,.86); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-radius: 18px; box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 8px 30px rgba(0,0,0,.05); height: var(--nav-h); display: flex; align-items: center; gap: 16px; padding-inline: 24px; }
+.back-home { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 600 16px/1 var(--display); letter-spacing: -0.03em; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+.back-home .ico { transition: transform .25s var(--ease); } .back-home:hover .ico { transform: translateX(-3px); }
+.links { position: relative; display: flex; gap: 2px; margin-left: auto; list-style: none; padding: 4px; border-radius: 999px; background: var(--soft); }
+.links li { position: relative; z-index: 1; }
+.links a { display: block; font: 500 14px/1 var(--sans); color: var(--muted); text-decoration: none; padding: 10px 14px; border-radius: 999px; transition: color .2s; }
+.links a:hover { color: var(--ink-2); }
+.links a[aria-current="true"] { color: var(--ink-2); }
+.nav-ind { position: absolute; top: 4px; left: 0; height: calc(100% - 8px); width: 0; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.05); opacity: 0; }
+.burger { width: 44px; height: 44px; border: 0; background: var(--soft); cursor: pointer; display: none; place-items: center; border-radius: 12px; margin-left: auto; }
+.burger span { display: block; width: 18px; height: 2px; background: var(--ink-2); border-radius: 2px; box-shadow: 0 6px 0 var(--ink-2); transform: translateY(-3px); }
+.progress { position: absolute; left: 24px; right: 24px; bottom: 0; height: 2px; border-radius: 2px; overflow: hidden; }
+.progress span { display: block; height: 100%; background: var(--ink-2); transform-origin: 0 50%; transform: scaleX(0); }
+.nav-bar { position: relative; }
+@media (max-width: 1000px) { .links { display: none; } .burger { display: grid; } }
+@media (max-width: 900px) { .nav { margin: 8px auto 14px; top: 8px; } .nav-bar { padding-inline: 14px; border-radius: 16px; } }
+.menu { position: fixed; inset: 0; z-index: 80; background: var(--bg); padding: 16px var(--gutter) 32px; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .25s var(--ease), visibility 0s linear .25s; }
+.menu.open { opacity: 1; visibility: visible; transition: opacity .25s var(--ease); }
+.menu-in { max-width: var(--wrap); margin: 0 auto; background: var(--panel); border-radius: var(--r-panel); padding: 20px var(--pad) var(--pad); }
+.menu-top { display: flex; align-items: center; justify-content: space-between; height: 56px; margin-bottom: 16px; }
+.menu-top .close { width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--soft); cursor: pointer; display: grid; place-items: center; }
+.menu-list { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 32px; }
+.menu-list a { display: flex; gap: 14px; align-items: baseline; padding: 9px 0; font: 600 clamp(22px, 2.6vw, 30px)/1.2 var(--display); letter-spacing: -0.04em; color: var(--ink-2); text-decoration: none; }
+.menu-list a small { font: 400 12px/1 var(--mono); color: var(--muted); min-width: 22px; }
+@media (max-width: 760px) { .menu-list { columns: 1; } }
+
+/* ---------- panels ---------- */
+.panel { background: var(--panel); border-radius: var(--r-panel); padding: var(--pad); min-width: 0; }
+.panel.chapter { display: flex; flex-direction: column; gap: 32px; }
+.panel.chapter > * { margin: 0; }
+.p-head { max-width: 760px; }
+.p-head .p-ico { width: 30px; height: 30px; color: var(--ink-2); margin-bottom: 14px; display: block; }
+.p-head .sub { margin: 0 0 10px; font: 500 13px/1 var(--mono); color: var(--muted); }
+.rule-mark { display: block; width: 48px; height: 3px; border-radius: 3px; background: var(--ink-2); margin-bottom: 18px; transform-origin: 0 50%; }
+.p-head h2 { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.08; max-width: 20ch; }
+.p-head .p-intro { margin: 14px 0 0; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; color: var(--ink-2); max-width: 58ch; }
+.panel.chapter > p:not([class]) { font-size: 18px; color: var(--body); max-width: 64ch; }
+.panel.chapter > h3 { font-size: clamp(20px, 2vw, 24px); line-height: 1.25; margin-top: 12px; margin-bottom: -12px; }
+.note { font: italic 400 14px/1.5 var(--sans); color: var(--muted); }
+.panel.chapter > .note { margin-top: -16px; }
+.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+@media (max-width: 900px) { .panel.chapter { gap: 22px; } .panel.chapter > h3 { margin-top: 6px; margin-bottom: -6px; } }
+
+/* ---------- hero ---------- */
+.hero { padding: clamp(28px, 6vw, 88px) var(--pad) var(--pad); }
+.hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding-bottom: 20px; border-bottom: 1px solid var(--line); font: 500 14px/1.3 var(--sans); color: var(--muted); }
+.hero-top b { color: var(--ink-2); font-weight: 600; }
+.hero-copy { padding-top: clamp(32px, 6vw, 72px); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px 56px; align-items: end; }
+.hero h1 { font-size: clamp(44px, 7vw, 104px); line-height: .96; letter-spacing: -0.055em; }
+.hero h1 span { display: block; }
+.hero .lede { margin: 0 0 14px; font: 500 clamp(19px, 1.7vw, 23px)/1.35 var(--display); letter-spacing: -0.02em; color: var(--ink-2); }
+.hero .intro { margin: 0; font-size: 16.5px; line-height: 1.6; color: var(--body); max-width: 52ch; }
+@media (max-width: 900px) { .hero-copy { grid-template-columns: 1fr; } }
+
+/* summary strip */
+.skim { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; overflow: hidden; }
+.skim > div { padding: 28px; } .skim > div + div { border-left: 1px solid var(--line); }
+.skim h3 { font: 600 14px/1.2 var(--sans); letter-spacing: 0; color: var(--muted); margin: 0 0 10px; }
+.skim p, .skim li { font-size: 16px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.skim ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.skim li:first-child { font: 600 22px/1.2 var(--display); letter-spacing: -0.03em; }
+@media (max-width: 1100px) { .skim { grid-template-columns: 1fr 1fr; } .skim > div:nth-child(3) { border-left: 0; } .skim > div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+@media (max-width: 600px) { .skim { grid-template-columns: 1fr; } .skim > div + div { border-left: 0; border-top: 1px solid var(--line); } .skim > div { padding: 20px; } }
+
+/* ---------- blocks ---------- */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); }
+.steps li { position: relative; display: grid; justify-items: center; text-align: center; gap: 8px; padding: 0 8px; }
+.steps li::before { content: ""; position: absolute; top: 29px; left: calc(-50% + 36px); right: calc(50% + 36px); height: 2px; background: repeating-linear-gradient(90deg, var(--ink-2) 0 6px, transparent 6px 12px); opacity: .45; }
+.steps li:first-child::before { display: none; }
+.steps .dot { width: 58px; height: 58px; border-radius: 18px; background: var(--soft); display: grid; place-items: center; color: var(--ink-2); }
+.steps b { font: 600 16px/1.25 var(--display); letter-spacing: -0.02em; color: var(--ink-2); }
+.steps span { font-size: 14px; line-height: 1.4; color: var(--muted); max-width: 18ch; }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr; gap: 14px; } .steps li { grid-template-columns: 58px 1fr; justify-items: start; text-align: left; column-gap: 14px; row-gap: 0; align-items: center; } .steps li .dot { grid-row: span 2; } .steps li::before { left: 28px; right: auto; top: -14px; width: 2px; height: 14px; background: var(--ink-2); } .steps span { max-width: none; } }
+.tiles { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 16px; }
+.tile { background: var(--soft); border-radius: var(--r); padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.tile b { font: 600 clamp(18px, 1.7vw, 22px)/1.2 var(--display); letter-spacing: -0.03em; color: var(--ink-2); }
+.tile p { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--muted); }
+.tile .ic { order: 3; margin-top: auto; padding-top: 14px; color: var(--ink-2); } .tile .ic .ico { width: 30px; height: 30px; stroke-width: 1.5; }
+.tile.irrev { background: var(--irrev-bg); } .tile.irrev b { color: #6E0C33; } .tile.irrev p { color: #5A2138; } .tile.irrev .ic { color: var(--irrev); }
+.tile.price { background: var(--ice); } .tile.price .ic { color: var(--blue); }
+@media (max-width: 760px) { .tiles { grid-template-columns: 1fr; } }
+.hmw { background: var(--ink); border-radius: var(--r); padding: clamp(26px, 4vw, 40px); }
+.hmw span { display: block; font: 600 14px/1 var(--sans); color: var(--yellow); margin-bottom: 14px; }
+.hmw p { font: 600 clamp(22px, 2.6vw, 34px)/1.25 var(--display); letter-spacing: -0.03em; margin: 0; color: #fff; }
+.chain-wrap { display: grid; gap: 12px; }
+.chain { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 0; }
+.chain li { display: flex; align-items: center; }
+.chain li span { font: 600 15px/1 var(--sans); color: var(--ink-2); background: var(--panel); border: 1.5px solid var(--ink-2); border-radius: 999px; padding: 11px 18px; }
+.chain li:last-child span { background: var(--ink-2); color: #fff; }
+.chain li i { display: block; width: 30px; height: 2px; margin: 0 4px; background: var(--ink-2); opacity: .5; transform-origin: 0 50%; }
+.chain-note { margin: 0; font-size: 15px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.chips li { background: var(--soft); border-radius: 999px; padding: 10px 16px; font: 500 15px/1.3 var(--sans); color: var(--ink-2); }
+.findings { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.fd { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); gap: 20px; align-items: center; background: var(--soft); border-radius: var(--r); padding: 20px 24px; }
+.fd p { margin: 0; font-size: 16.5px; line-height: 1.5; color: var(--ink-2); } .fd-b p { font-weight: 600; }
+.fd-k { display: block; font: 500 12px/1.3 var(--mono); color: var(--muted); margin-bottom: 6px; }
+.fd-arrow { width: 40px; height: 40px; border-radius: 50%; background: var(--panel); display: grid; place-items: center; color: var(--ink-2); }
+.fd.irrev { background: var(--irrev-bg); } .fd.irrev .fd-b p { color: #6E0C33; } .fd.irrev .fd-arrow { color: var(--irrev); }
+@media (max-width: 760px) { .fd { grid-template-columns: 1fr; gap: 10px; padding: 18px; } .fd-arrow { transform: rotate(90deg); width: 32px; height: 32px; } }
+.figure { margin: 0; }
+.figure .frame { border-radius: 18px; overflow: hidden; background: #FAFBFC; box-shadow: 0 0 0 1px var(--line); }
+.figure .frame svg { display: block; width: 100%; height: auto; }
+.figure figcaption { margin-top: 10px; font: italic 400 13.5px/1.45 var(--sans); color: var(--muted); }
+
+/* rule -> problem -> response */
+.rflow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.rf-row { position: relative; display: grid; gap: 0; align-content: start; background: var(--soft); border-radius: var(--r); padding: 18px 18px 20px 40px; }
+.rf-row::before { content: ""; position: absolute; left: 22px; top: 26px; bottom: 30px; width: 2px; background: var(--ink-2); transform-origin: 50% 0; }
+.rf-row.irrev::before { background: var(--irrev); }
+.rf-step { position: relative; padding: 0 0 14px; }
+.rf-step:last-child { padding-bottom: 0; }
+.rf-step::before { content: ""; position: absolute; left: -23px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--panel); border: 2px solid var(--ink-2); }
+.rf-row.irrev .rf-step::before { border-color: var(--irrev); }
+.rf-step.resp::before { background: var(--ink-2); } .rf-row.irrev .rf-step.resp::before { background: var(--irrev); }
+.rf-k { display: block; font: 500 11px/1.3 var(--mono); color: var(--muted); margin-bottom: 3px; }
+.rf-step p { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.rf-step.resp p { font-weight: 600; } .rf-row.irrev .rf-step.resp p { color: #6E0C33; }
+@media (max-width: 1100px) { .rflow { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .rflow { grid-template-columns: 1fr; } }
+
+/* decisions */
+.decision { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 20px 56px; padding-top: 36px; border-top: 1px solid var(--line); align-items: start; }
+.decision .hd { display: flex; align-items: center; gap: 12px; }
+.d-num { font: 500 13px/1 var(--mono); color: #fff; background: var(--ink-2); border-radius: 999px; padding: 7px 11px; }
+.decision.price .d-num { background: var(--blue); } .decision.irrev .d-num { background: var(--irrev); }
+.decision h3 { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.1; margin-top: 14px; }
+.decision.irrev h3 { color: #6E0C33; }
+.decision dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.decision dt { font: 500 12px/1.3 var(--mono); color: var(--muted); margin-bottom: 4px; }
+.decision dd { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+@media (max-width: 1000px) { .decision { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .decision dl { grid-template-columns: 1fr; gap: 12px; } }
+
+/* versus */
+.versus { display: grid; gap: 12px; }
+.vs-row { display: grid; grid-template-columns: 1fr 1fr; background: var(--soft); border-radius: var(--r); overflow: hidden; }
+.vs-row > div { padding: 18px 22px; } .vs-row .w { grid-column: 1 / -1; padding-bottom: 0; font: 600 19px/1.2 var(--display); letter-spacing: -0.03em; color: var(--ink-2); }
+.vs-row .lbl { display: inline-block; font: 500 12px/1 var(--sans); padding: 6px 10px; border-radius: 999px; margin-bottom: 10px; }
+.vs-row .b .lbl { background: var(--line); color: var(--body); } .vs-row .a .lbl { background: var(--green); color: #fff; }
+.vs-row .b p { margin: 0; font: 400 14.5px/1.5 var(--mono); color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(0,0,0,.3); }
+.vs-row .a p { margin: 0; font-size: 16.5px; line-height: 1.5; color: var(--ink-2); font-weight: 500; }
+@media (max-width: 640px) { .vs-row { grid-template-columns: 1fr; } }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sp { background: var(--soft); border-radius: var(--r); padding: 24px; }
+.sp-k { font: 600 20px/1.2 var(--display); letter-spacing: -0.03em; color: var(--ink-2); margin: 0 0 14px; }
+.sp ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.sp li { background: var(--panel); border-radius: 999px; padding: 8px 14px; font: 500 14.5px/1.3 var(--sans); color: var(--ink-2); }
+.sp.dark { background: var(--dark); } .sp.dark .sp-k { color: #fff; } .sp.dark li { background: rgba(255,255,255,.12); color: #fff; }
+@media (max-width: 700px) { .split { grid-template-columns: 1fr; } }
+
+/* metrics */
+.metrics-k { display: inline-flex; align-items: center; gap: 8px; font: 500 13px/1 var(--mono); color: var(--ink-2); background: var(--soft); padding: 8px 12px; border-radius: 999px; }
+.metrics-k::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2F6B1E; }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.metric { background: var(--dark); color: #fff; border-radius: var(--r); padding: 26px 24px; display: grid; gap: 6px; align-content: start; }
+.metric .v { font: 600 clamp(40px, 4.4vw, 60px)/1 var(--display); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.metric .l { font: 600 17px/1.25 var(--display); letter-spacing: -0.02em; margin-top: 8px; }
+.metric .c { font-size: 14px; color: #CDD1D6; }
+@media (max-width: 1100px) { .metrics { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .metrics { grid-template-columns: 1fr; } }
+.hbars { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hbars li { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr) 56px; gap: 16px; align-items: center; }
+.hb-l { font-size: 15px; color: var(--ink-2); }
+.hb-bar { height: 12px; border-radius: 6px; background: var(--soft); overflow: hidden; }
+.hb-bar i { display: block; height: 100%; width: 100%; background: var(--blue); border-radius: 6px; transform-origin: 0 50%; }
+.hb-v { font: 600 16px/1 var(--display); color: var(--ink-2); text-align: right; font-variant-numeric: tabular-nums; }
+.hb-of { margin: -18px 0 0; font-size: 14px; color: var(--muted); }
+@media (max-width: 700px) { .hbars li { grid-template-columns: minmax(0, 1fr) 50px; gap: 6px 12px; } .hb-l { grid-column: 1 / -1; } }
+
+/* ---------- horizontal drag tracks (explorations, gallery) ---------- */
+.track-wrap { position: relative; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); overflow: hidden; }
+.track { display: flex; gap: 20px; width: max-content; touch-action: pan-y; cursor: grab; user-select: none; }
+.track.dragging { cursor: grabbing; }
+.track > figure { margin: 0; flex: none; width: min(560px, 74vw); }
+.track .shot { position: relative; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -18px rgba(10,10,10,.18); aspect-ratio: 16 / 11; }
+.track .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; pointer-events: none; -webkit-user-drag: none; }
+.track .shot.contain img { object-fit: contain; object-position: center; padding: 10px; }
+.track figcaption { margin-top: 12px; display: grid; gap: 2px; }
+.track figcaption .k { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+.track figcaption b { font: 600 17px/1.25 var(--display); letter-spacing: -0.02em; color: var(--ink-2); }
+.track figcaption span { font-size: 14.5px; color: var(--body); }
+.track-ui { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.track-dots { display: flex; gap: 6px; }
+.track-dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--line); transition: width .3s var(--ease), background-color .3s; }
+.track-dots i.on { width: 22px; background: var(--ink-2); }
+.track-btns { display: flex; gap: 8px; }
+.track-btns button { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; display: grid; place-items: center; transition: background-color .2s, transform .15s; }
+.track-btns button:hover:not(:disabled) { background: var(--soft); } .track-btns button:active:not(:disabled) { transform: scale(.94); } .track-btns button:disabled { opacity: .35; cursor: default; }
+.flip { transform: scaleX(-1); }
+@media (max-width: 700px) {
+  .track-wrap { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .track-wrap::-webkit-scrollbar { display: none; }
+  .track { cursor: auto; } .track > figure { scroll-snap-align: start; width: 84vw; }
+  .track-btns { display: none; }
+}
+
+/* ---------- before / after ---------- */
+.compare { position: relative; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 24px 50px -24px rgba(10,10,10,.22); touch-action: pan-y; user-select: none; --pos: 50%; }
+.compare img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+.compare .after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--pos)); }
+.compare .divider { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.12); cursor: ew-resize; }
+.compare .knob { position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: #fff; display: grid; place-items: center; color: var(--ink-2); box-shadow: 0 6px 20px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.06); }
+.compare .knob .ico { width: 20px; height: 20px; }
+.compare .tag { position: absolute; bottom: 12px; font: 500 12.5px/1 var(--sans); padding: 7px 11px; border-radius: 999px; pointer-events: none; }
+.compare .tag.b { left: 12px; background: rgba(42,42,42,.9); color: #fff; } .compare .tag.a { right: 12px; background: #2F6B1E; color: #fff; }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; pointer-events: none; }
+.compare { cursor: ew-resize; }
+.compare:has(input:focus-visible) .knob { outline: 3px solid var(--ink-2); outline-offset: 3px; }
+.cmp-cap { margin: -18px 0 0; font: italic 400 14px/1.45 var(--sans); color: var(--muted); }
+
+/* ================= PORTAL PROTOTYPE ================= */
+.stage { padding: 0; overflow: hidden; background: linear-gradient(180deg, #F6F7F8, #EEF0F2); }
+.stage-in { padding: clamp(18px, 4vw, 56px) clamp(12px, 4vw, 56px) clamp(16px, 3vw, 32px); }
+.stage-hint { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; font-size: 13.5px; color: var(--muted); padding-inline: 4px; }
+.stage-hint b { color: var(--ink-2); font-weight: 600; }
+.app { position: relative; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 30px 60px -30px rgba(10,30,30,.35), 0 12px 24px -12px rgba(10,30,30,.12); font-family: "Inter", system-ui, sans-serif; color: var(--p-ink); }
+.chrome { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; background: #F2F3F5; border-bottom: 1px solid #E5E7EA; }
+.chrome i { width: 10px; height: 10px; border-radius: 50%; background: #D4D7DB; }
+.chrome span { margin: 0 auto; font: 500 11.5px/22px var(--sans); color: #8A9199; background: #fff; border-radius: 6px; padding: 0 18px; }
+.p-head-band { position: relative; background: var(--p-teal); color: #fff; padding: 18px clamp(16px, 3vw, 36px) 0; height: 168px; }
+.p-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.p-logo { height: 24px; width: auto; }
+.p-user { text-align: right; font-size: 12px; line-height: 1.35; } .p-user b { display: block; font-size: 13px; font-weight: 600; } .p-user em { font-style: normal; color: #F2A65A; }
+.p-cards { position: absolute; left: clamp(16px, 3vw, 36px); right: clamp(16px, 3vw, 36px); bottom: -46px; height: 96px; }
+.p-card { position: absolute; top: 0; height: 88px; width: 44%; border-radius: 10px; background: var(--p-teal-2); color: rgba(255,255,255,.75); padding: 14px 18px; font: 600 clamp(15px, 1.6vw, 20px)/1.15 var(--display); letter-spacing: -0.02em; box-shadow: 0 6px 16px rgba(0,0,0,.12); cursor: pointer; border: 0; text-align: left; will-change: transform; }
+.p-card small { display: block; margin-top: 6px; font: 500 11.5px/1.3 var(--sans); letter-spacing: 0; opacity: .8; }
+.p-card.on { background: #fff; color: var(--p-ink); box-shadow: 0 10px 24px rgba(0,0,0,.14); z-index: 3; }
+.p-card.done::after { content: "✓"; position: absolute; top: 12px; right: 14px; width: 20px; height: 20px; border-radius: 50%; background: var(--p-badge); color: var(--p-badge-ink); font: 700 11px/20px var(--sans); text-align: center; }
+.p-body { position: relative; padding: 70px clamp(16px, 3vw, 36px) 24px; overflow: hidden; }
+.p-view { will-change: transform, opacity; }
+.p-section { border: 1px solid var(--p-line); border-radius: 10px; background: #fff; margin-bottom: 14px; overflow: hidden; }
+.p-sec-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 18px; }
+.p-sec-h h4 { margin: 0; font: 600 19px/1.2 var(--display); letter-spacing: -0.02em; color: var(--p-ink); }
+.p-sec-h a { display: block; margin-top: 3px; font-size: 11.5px; color: var(--p-link); text-decoration: underline; cursor: default; }
+.p-badge { display: inline-block; font: 600 10.5px/1 var(--sans); letter-spacing: .03em; background: var(--p-badge); color: var(--p-badge-ink); padding: 6px 8px; border-radius: 4px; white-space: nowrap; }
+.p-rel { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 0 18px 14px; font-size: 12.5px; color: var(--p-body); }
+.p-rel b { flex-basis: 100%; font-weight: 600; font-size: 12px; color: var(--p-ink); }
+.p-rel span::before { content: "• "; color: var(--p-ink); }
+.p-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 18px; border-top: 1px solid var(--p-line); background: var(--p-grey); font-size: 13.5px; color: var(--p-ink); }
+.p-row label { font-weight: 500; }
+.p-select { appearance: none; -webkit-appearance: none; font: 500 13px/1 var(--sans); color: var(--p-ink); background: #fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2377818B' stroke-width='2.5'><path d='m6 9 6 6 6-6'/></svg>") no-repeat right 10px center; border: 1px solid var(--p-line); border-radius: 6px; padding: 9px 30px 9px 10px; min-width: 150px; cursor: pointer; transition: border-color .2s, box-shadow .2s; }
+.p-select:hover { border-color: #C5CCD3; } .p-select:focus-visible { outline: none; border-color: var(--p-teal); box-shadow: 0 0 0 3px rgba(21,61,61,.15); }
+.p-toggle { position: relative; width: 44px; height: 24px; flex: none; }
+.p-toggle input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+.p-toggle .tr { position: absolute; inset: 0; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1.5px #5D666F; transition: background-color .2s, box-shadow .2s; }
+.p-toggle .th { position: absolute; top: 4px; left: 4px; width: 16px; height: 16px; border-radius: 50%; background: #5D666F; transition: transform .32s cubic-bezier(.34,1.4,.64,1), background-color .2s; }
+.p-toggle input:checked ~ .tr { background: var(--p-green); box-shadow: none; }
+.p-toggle input:checked ~ .th { transform: translateX(20px); background: #fff; }
+.p-toggle input:disabled { cursor: not-allowed; } .p-toggle input:disabled ~ .tr { opacity: .45; } .p-toggle input:disabled ~ .th { opacity: .45; }
+.p-toggle input:focus-visible ~ .tr { box-shadow: 0 0 0 3px rgba(58,107,31,.3); }
+.p-collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .38s var(--ease); }
+.p-collapse.open { grid-template-rows: 1fr; }
+.p-collapse > div { overflow: hidden; min-height: 0; }
+.p-topup { margin: 0 12px 12px; border-radius: 8px; background: #fff; border: 1px solid var(--p-line); display: grid; grid-template-columns: 1.1fr 1fr; }
+.p-topup > div { padding: 14px 16px; } .p-topup > div + div { border-left: 1px solid var(--p-line); }
+.p-topup h5 { margin: 0 0 12px; font: 600 12.5px/1.2 var(--sans); color: var(--p-ink); }
+.p-kv { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--p-body); padding: 5px 0; }
+.p-kv b { color: var(--p-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.p-range { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; background: transparent; cursor: pointer; }
+.p-range::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--p-teal) var(--fill, 0%), #E3E7EA var(--fill, 0%)); }
+.p-range::-moz-range-track { height: 6px; border-radius: 6px; background: #E3E7EA; } .p-range::-moz-range-progress { height: 6px; border-radius: 6px; background: var(--p-teal); }
+.p-range::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: var(--p-teal); box-shadow: 0 0 0 4px #9FD4D1; transition: transform .15s; }
+.p-range:active::-webkit-slider-thumb { transform: scale(1.15); }
+.p-range::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--p-teal); box-shadow: 0 0 0 4px #9FD4D1; }
+.p-ticks { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--p-muted); margin-top: 2px; }
+.p-ticks span.on { color: var(--p-ink); font-weight: 600; }
+.p-strip { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 8px; border: 1px solid var(--p-line); border-radius: 10px; padding: 14px 18px; margin-bottom: 14px; }
+.p-strip > div { text-align: center; } .p-strip > div:first-child { text-align: left; } .p-strip > div:last-child { text-align: right; }
+.p-strip small { display: block; font: 600 12px/1.2 var(--sans); color: var(--p-teal); }
+.p-strip b { display: block; font: 600 16px/1.35 var(--display); color: var(--p-ink); font-variant-numeric: tabular-nums; }
+.p-strip em { font-style: normal; font-size: 11px; color: var(--p-muted); }
+.p-strip .op { font: 300 22px/1 var(--sans); color: var(--p-body); }
+.p-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 4px 18px 18px; }
+.p-field { display: grid; gap: 5px; font-size: 11.5px; color: var(--p-body); }
+.p-field span { font: 500 12.5px/1 var(--sans); color: var(--p-ink); background: var(--p-grey); border: 1px solid #C9D0D6; border-radius: 6px; padding: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p-field.edit span { background: #fff; border-color: var(--p-line); color: var(--p-muted); }
+.p-note { padding: 14px 18px; font-size: 12px; line-height: 1.6; color: var(--p-body); }
+.p-note b { display: block; font-size: 13px; color: var(--p-ink); margin-bottom: 4px; }
+.p-check { display: flex; align-items: center; gap: 10px; padding: 4px 2px 6px; font-size: 13px; color: var(--p-ink); cursor: pointer; }
+.p-check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.p-box { position: relative; width: 18px; height: 18px; flex: none; border-radius: 4px; border: 1.5px solid #5D666F; background: #fff; transition: background-color .18s, border-color .18s; }
+.p-box svg { position: absolute; inset: 1px; width: 13px; height: 13px; stroke: #fff; stroke-width: 3; fill: none; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset .25s var(--ease) .05s; }
+.p-check input:checked + .p-box { background: var(--p-green); border-color: var(--p-green); }
+.p-check input:checked + .p-box svg { stroke-dashoffset: 0; }
+.p-check input:focus-visible + .p-box { box-shadow: 0 0 0 3px rgba(58,107,31,.3); }
+.p-members-h { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px 8px; }
+.p-members-h h4 { margin: 0; font: 600 16px/1.2 var(--display); color: var(--p-ink); }
+.p-count { font: 500 12px/1 var(--sans); color: var(--p-muted); } .p-count b { color: var(--p-ink); font-variant-numeric: tabular-nums; display: inline-block; }
+.p-mlist { list-style: none; margin: 0; padding: 0 12px; }
+.p-m { margin-bottom: 8px; }
+.p-m > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid var(--p-line); border-radius: 8px; padding: 11px 14px; font-size: 13px; color: var(--p-ink); }
+.p-m.self > div { background: #E8F4F4; border-color: #D5E9E9; font-weight: 600; }
+.p-m .rel { font-weight: 600; } .p-m .nm { color: var(--p-muted); margin-left: 8px; font-weight: 400; }
+.p-del { border: 0; background: none; color: var(--p-err); font: 500 12.5px/1 var(--sans); padding: 6px 8px; border-radius: 6px; cursor: pointer; transition: background-color .15s; }
+.p-del:hover { background: #FBECEA; }
+.p-add { padding: 4px 12px 14px; display: grid; gap: 10px; }
+.p-menu { display: flex; flex-wrap: wrap; gap: 6px; }
+.p-menu button { border: 1px solid var(--p-line); background: #fff; border-radius: 6px; padding: 8px 12px; font: 500 12.5px/1 var(--sans); color: var(--p-ink); cursor: pointer; transition: background-color .15s, border-color .15s, transform .15s; }
+.p-menu button:hover { background: #F2F7F2; border-color: #C9DDBF; transform: translateY(-1px); }
+.p-limit { font-size: 12px; color: var(--p-body); min-height: 1.2em; }
+.p-btn { border: 0; background: var(--p-green); color: #fff; font: 600 13px/1 var(--sans); padding: 11px 16px; border-radius: 6px; cursor: pointer; justify-self: start; transition: background-color .2s, transform .15s, box-shadow .2s, opacity .2s; }
+.p-btn:hover:not(:disabled) { background: var(--p-green-d); transform: translateY(-1px); box-shadow: 0 4px 10px rgba(47,88,25,.25); }
+.p-btn:active:not(:disabled) { transform: translateY(0) scale(.97); box-shadow: none; }
+.p-btn:disabled { opacity: .45; cursor: not-allowed; }
+.p-btn.ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+.p-btn.ghost:hover:not(:disabled) { background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.5); }
+.p-pol-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; }
+.p-pol-h h4 { margin: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font: 600 17px/1.2 var(--display); letter-spacing: -0.02em; color: var(--p-ink); }
+.p-pol-h .pr { margin-left: auto; margin-right: 6px; font: 600 12.5px/1 var(--sans); color: var(--p-body); white-space: nowrap; }
+.p-flex { padding: 4px 18px 10px; }
+.p-flex-note { margin: 0 0 6px; font-size: 12px; color: var(--p-body); }
+.p-flex-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--p-line); font-size: 13px; color: var(--p-ink); transition: opacity .25s; }
+.p-flex-row em { font-style: italic; font-weight: 600; }
+.p-flex.locked .p-flex-row { opacity: .5; }
+.p-warn { margin: 0 12px 12px; border-radius: 8px; background: #FFF7E8; border: 1px solid #F3DDB2; padding: 12px 14px; display: grid; gap: 6px; font-size: 12.5px; line-height: 1.5; color: #5A4313; }
+.p-warn b { font-size: 13px; color: #3F2F0C; }
+.p-warn .p-check { padding: 2px 0 0; font-size: 12.5px; color: #3F2F0C; }
+.p-review { display: grid; gap: 8px; }
+.p-rv { display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid var(--p-line); border-radius: 8px; padding: 12px 14px; font-size: 13px; }
+.p-rv b { display: block; font-size: 14px; color: var(--p-ink); } .p-rv span { color: var(--p-muted); font-size: 12px; } .p-rv i { font-style: normal; font-weight: 600; color: var(--p-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.p-done { text-align: center; padding: 28px 12px; display: grid; justify-items: center; gap: 8px; }
+.p-done .tick { width: 56px; height: 56px; border-radius: 50%; background: #E3F2DA; display: grid; place-items: center; }
+.p-done .tick svg { width: 26px; height: 26px; stroke: var(--p-green); stroke-width: 3; fill: none; stroke-dasharray: 30; stroke-dashoffset: 30; }
+.p-done b { font: 600 18px/1.2 var(--display); color: var(--p-ink); } .p-done p { margin: 0; font-size: 13px; color: var(--p-body); max-width: 40ch; }
+.p-foot { position: relative; z-index: 4; display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; background: var(--p-teal); padding: 12px clamp(16px, 3vw, 36px); }
+.p-foot .p-back { margin-right: auto; }
+.p-total { display: inline-flex; align-items: baseline; gap: 6px; background: #fff; color: var(--p-ink); border-radius: 6px; padding: 9px 14px; font-size: 13px; font-weight: 500; }
+.p-total b { font: 700 19px/1 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; display: inline-block; }
+.p-total small { font-size: 11px; color: var(--p-body); }
+.p-shared { will-change: transform; }
+.p-tag { font: 500 10.5px/1 var(--mono); color: #6A4A00; background: #FFF0C2; padding: 4px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+@media (max-width: 760px) {
+  .p-head-band { height: 128px; padding-top: 14px; } .p-logo { height: 18px; } .p-user { font-size: 11px; } .p-user b { font-size: 12px; }
+  .p-cards { bottom: -36px; height: 70px; } .p-card { height: 64px; padding: 10px 12px; font-size: 13.5px; width: 52%; } .p-card small { display: none; }
+  .p-body { padding-top: 52px; } .p-fields { grid-template-columns: 1fr 1fr; } .p-topup { grid-template-columns: 1fr; } .p-topup > div + div { border-left: 0; border-top: 1px solid var(--p-line); }
+  .p-strip { grid-template-columns: 1fr; text-align: left; } .p-strip > div, .p-strip > div:last-child { text-align: left; } .p-strip .op { display: none; }
+  .p-foot { justify-content: space-between; } .p-total b { font-size: 16px; }
+}
+
+/* demo frames reuse the portal, without the browser chrome */
+.demo-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.demo-cap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.demo-cap b { color: var(--ink-2); font-weight: 600; }
+.mini { border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 24px 50px -28px rgba(10,30,30,.3); font-family: "Inter", system-ui, sans-serif; color: var(--p-ink); }
+.mini .p-body { padding: 18px; }
+.mini .p-section:last-child { margin-bottom: 0; }
+.mini-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--p-teal); color: #fff; padding: 11px 16px; font-size: 12.5px; }
+
+/* scroll story */
+.story { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 48px; }
+.story-steps { list-style: none; margin: 0; padding: 0; }
+.story-steps li { min-height: 60vh; display: flex; flex-direction: column; justify-content: center; padding: 0 0 0 22px; border-left: 2px solid var(--line); transition: border-color .3s; }
+.story-steps li:first-child { min-height: 40vh; } .story-steps li:last-child { min-height: 50vh; }
+.story-steps li .k { font: 500 12px/1 var(--mono); color: var(--muted); margin-bottom: 8px; transition: color .3s; }
+.story-steps li b { font: 600 clamp(20px, 2vw, 26px)/1.2 var(--display); letter-spacing: -0.03em; color: #B7BBC0; transition: color .35s; }
+.story-steps li p { margin: 8px 0 0; font-size: 16px; color: #A3A8AE; max-width: 34ch; transition: color .35s; }
+.story-steps li.on { border-left-color: var(--ink-2); } .story-steps li.on b { color: var(--ink-2); } .story-steps li.on p { color: var(--body); } .story-steps li.on .k { color: var(--ink-2); }
+.story-stage { position: sticky; top: calc(var(--nav-h) + 40px); align-self: start; }
+.story [data-st] { transition: opacity .45s var(--ease), transform .55s var(--ease), filter .45s var(--ease); }
+.story.js-on [data-st]:not(.in) { opacity: .12; transform: translateY(10px); filter: saturate(0); }
+.story .p-btn.ready { box-shadow: 0 0 0 4px rgba(58,107,31,.2); }
+@media (max-width: 1000px) { .story { grid-template-columns: 1fr; gap: 20px; } .story-stage { position: relative; top: 0; } .story-steps li, .story-steps li:first-child, .story-steps li:last-child { min-height: 0; padding: 10px 0 10px 18px; } .story-steps li b { color: var(--ink-2); } .story-steps li p { color: var(--body); } .story.js-on [data-st]:not(.in) { opacity: 1; transform: none; filter: none; } }
+
+/* rule -> design sequence (decision 04) */
+.seq { display: grid; grid-template-columns: repeat(3, minmax(0, .8fr)) minmax(0, 1.6fr); gap: 0; align-items: stretch; }
+.seq-n { position: relative; padding: 18px 26px 18px 0; }
+.seq-n .k { display: block; font: 500 11.5px/1.3 var(--mono); color: var(--muted); margin-bottom: 6px; }
+.seq-n p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.seq-n:nth-child(3) p { font-weight: 600; color: #6E0C33; }
+.seq-n .ln { position: absolute; left: 0; right: 14px; top: 0; height: 2px; background: var(--irrev); transform-origin: 0 50%; border-radius: 2px; }
+.seq-n .ln::after { content: ""; position: absolute; right: -4px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--irrev); }
+.seq-ui { padding-top: 6px; }
+@media (max-width: 1000px) { .seq { grid-template-columns: 1fr 1fr 1fr; } .seq-ui { grid-column: 1 / -1; padding-top: 14px; } }
+@media (max-width: 640px) { .seq { grid-template-columns: 1fr; } .seq-n { padding: 14px 0 14px 18px; } .seq-n .ln { left: 0; right: auto; top: 0; bottom: 0; width: 2px; height: auto; transform-origin: 50% 0; } .seq-n .ln::after { right: -4px; top: auto; bottom: -4px; } }
+
+/* floater */
+.floater { padding: 20px; display: grid; gap: 16px; }
+.pool-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.pool-top b { font: 700 28px/1 var(--display); letter-spacing: -0.03em; color: var(--p-teal); font-variant-numeric: tabular-nums; }
+.pool-top span { font-size: 13px; color: var(--p-body); }
+.pool-bar { position: relative; height: 14px; border-radius: 7px; background: #DCE8E8; overflow: hidden; }
+.pool-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: var(--p-teal); border-radius: 7px; transform-origin: 0 50%; }
+.fam { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.fam li { border: 1px solid var(--p-line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 2px; background: #fff; transition: border-color .25s, background-color .25s; }
+.fam li span { font: 600 13px/1.2 var(--sans); color: var(--p-ink); } .fam li b { font: 500 12px/1.2 var(--sans); color: var(--p-muted); font-variant-numeric: tabular-nums; }
+.fam li.hit { border-color: var(--p-teal); background: #F1F7F7; } .fam li.hit b { color: var(--p-teal); }
+.fl-foot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--p-ink); }
+.fl-foot p { margin: 0; }
+@media (max-width: 560px) { .fam { grid-template-columns: 1fr 1fr; } }
+
+/* configurable portal */
+.cfg { display: grid; gap: 14px; }
+.cfg-tabs { position: relative; display: inline-flex; gap: 2px; background: var(--soft); padding: 4px; border-radius: 999px; justify-self: start; }
+.cfg-tabs button { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; padding: 10px 16px; border-radius: 999px; font: 500 14px/1 var(--sans); color: var(--muted); cursor: pointer; transition: color .2s; }
+.cfg-tabs button i { width: 9px; height: 9px; border-radius: 50%; }
+.cfg-tabs button[aria-selected="true"] { color: var(--ink-2); }
+.cfg-ind { position: absolute; top: 4px; left: 0; height: calc(100% - 8px); border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.cfg .mini { max-width: 860px; }
+.cfg-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; color: #fff; background: var(--brand, var(--p-teal)); transition: background-color .45s var(--ease); }
+.cfg-logo { width: 28px; height: 28px; border-radius: 7px; background: #fff; color: var(--brand); display: grid; place-items: center; font: 700 13px/1 var(--display); transition: color .45s var(--ease); }
+.cfg-name { font: 600 15px/1 var(--sans); } .cfg-login { margin-left: auto; font: 500 11.5px/1 var(--sans); background: rgba(255,255,255,.16); padding: 7px 10px; border-radius: 999px; white-space: nowrap; }
+.cfg-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 18px 16px; min-height: 30px; }
+.cfg-chips span { font: 500 12.5px/1 var(--sans); color: var(--p-ink); background: var(--p-grey); padding: 8px 11px; border-radius: 999px; }
+.cfg-pols { padding: 0 12px 6px; }
+.cfg-pols > div { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid var(--p-line); border-radius: 8px; padding: 11px 14px; margin-bottom: 8px; font: 600 13.5px/1.2 var(--sans); color: var(--p-ink); background: #fff; }
+.cfg-pols i { width: 36px; height: 20px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px #5D666F; position: relative; } .cfg-pols i::after { content: ""; position: absolute; top: 4px; left: 4px; width: 12px; height: 12px; border-radius: 50%; background: #5D666F; }
+.cfg-k { padding: 14px 18px 8px; font: 500 11.5px/1 var(--mono); color: var(--p-muted); }
+.cfg-cta { display: flex; justify-content: flex-end; padding: 6px 16px 16px; } .cfg-cta span { background: var(--brand); color: #fff; font: 600 12.5px/1 var(--sans); padding: 10px 14px; border-radius: 6px; transition: background-color .45s var(--ease); }
+.cfg-cap { margin: 0; font: italic 400 13px/1.4 var(--sans); color: var(--muted); }
+
+/* footer */
+.foot { max-width: calc(var(--wrap) + var(--gutter) * 2); margin: 24px auto 0; padding: 0 var(--gutter) 32px; }
+.foot-in { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 22px var(--pad); font-size: 14px; color: var(--muted); }
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 90; transform: translate(-50%, 12px); background: var(--ink-2); color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .3s var(--ease); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* entrance states: only while motion is on and before an element enters */
+html.anim [data-a]:not(.a-in) { opacity: 0; }
+html.anim [data-a="clip"]:not(.a-in) { opacity: 1; clip-path: inset(0 100% 0 0 round 18px); }
+html.anim [data-a="clip-up"]:not(.a-in) { opacity: 1; clip-path: inset(100% 0 0 0 round 18px); }
+@media (prefers-reduced-motion: reduce) { html.anim [data-a]:not(.a-in) { opacity: 1; clip-path: none; } }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="nav"><div class="nav-bar">
+  <a class="back-home" id="backHome" href="#"></a>
+  <ul class="links" id="links"></ul>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open contents"><span></span></button>
+  <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+</div></header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Contents" hidden><div class="menu-in">
+  <div class="menu-top"><b>Contents</b><button class="close" id="menuClose" type="button" aria-label="Close contents"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <ol class="menu-list" id="menuList"></ol></div></div>
+<main class="page" id="page" tabindex="-1"><noscript><p style="padding:24px">This case study needs JavaScript for its interactive parts.</p></noscript></main>
+<footer class="foot"><div class="panel foot-in" id="foot"></div></footer>
+<script>
+const CONTENT = {
+  meta: {
+    title: "Pre-Enrolment Portal",
+    back: { label: "Back to work", href: "#" },
+    role: "Product Designer",
+    team: "2 PMs + engineering",
+    clients: "74+ companies",
+    domain: "Group health insurance",
+    subtitle: "Redesigning the employee insurance enrolment experience.",
+    intro: "Pre-enrolment is where employees choose their health insurance, add family members and pick any extra cover. The flow has to handle a lot of insurance rules, and those rules can be different for every company. I worked on simplifying the journey and showing each rule at the point where employees actually need it.",
+    summary: [
+      { h: "What is it?", text: "An annual portal where employees choose health insurance for themselves and their families." },
+      { h: "What was wrong?", text: "People made several coverage decisions while rules, eligibility and price were hard to follow." },
+      { h: "What did I change?", text: "Simpler steps, rules and price shown at the choice they affect, and one setup for every company." },
+      { h: "Scale", list: ["74+ companies", "6,247 employees in the Zepto example", "82.9% Zepto enrolment completion"] }
+    ]
+  },
+
+  /* top navigation: one pill slides between these */
+  nav: [
+    { label: "Overview", chapters: ["overview", "how-it-works"] },
+    { label: "Problem",  chapters: ["problem"] },
+    { label: "Approach", chapters: ["rules"] },
+    { label: "Design",   chapters: ["decisions", "copy", "final"] },
+    { label: "System",   chapters: ["companies"] },
+    { label: "Results",  chapters: ["results", "learned"] }
+  ],
+
+  chapters: [
+    {
+      id: "how-it-works", nav: "How it works", icon: "calendar", title: "How pre-enrolment works",
+      blocks: [
+        "Once a year, employees get a short window to set up their company health cover for the year.",
+        { steps: [
+          { icon: "login",  title: "Log in",            text: "The method the company chose" },
+          { icon: "doc",    title: "Check details",     text: "Pre-filled from HR" },
+          { icon: "shield", title: "Choose base cover", text: "Sum insured, shared or separate" },
+          { icon: "family", title: "Add dependents",    text: "Within the company's limits" },
+          { icon: "layers", title: "Additional cover",  text: "Top-up, parents, siblings, flex" },
+          { icon: "send",   title: "Review and submit", text: "Confirmation by email" }
+        ] },
+        "Some choices change the premium, some change who's eligible, and some can't be undone later."
+      ]
+    },
+    {
+      id: "problem", major: true, nav: "Problem", icon: "alert", title: "What was making enrolment difficult?",
+      blocks: [
+        { chain: ["Policy", "Dependents", "Eligibility", "Top-up", "Premium", "Review"], note: "Every step depended on the one before it." },
+        { tiles: [
+          { icon: "layers", title: "There was a lot to understand", text: "Several insurance and family decisions in one sitting." },
+          { icon: "help",   title: "Important rules were easy to miss", text: "Eligibility, dependents and top-up rules changed what people could choose." },
+          { icon: "rupee",  title: "Price changed as choices changed", text: "Top-ups and extra policies changed the premium." },
+          { icon: "door",   tone: "irrev", title: "Some choices had consequences later", text: "Some couldn't be changed until the next enrolment." }
+        ] },
+        { hmw: "The problem wasn't too much information. It was that people needed it at the exact moment they were making a choice.", label: "The real problem" }
+      ]
+    },
+    {
+      id: "rules", major: true, nav: "Approach", icon: "search", title: "First, I understood the rules",
+      blocks: [
+        "I mapped every rule in the PRD to the step where it applies, then looked at where each one affected the employee.",
+        { rulemap: true, caption: "The rule map, redrawn for this case study." },
+        { findings: [
+          { found: "Most rules only showed up after a choice was made, like hitting the member limit after filling in a form.", meant: "Show eligible relations and the member count before anyone gets added." },
+          { found: "Company notes came in a pop-up at login, with the parents' lock-in as bullet three of six.", meant: "Move the notes onto the welcome page and give the lock-in its own confirmation.", tone: "irrev" },
+          { found: "The premium changed with every option, but the old flow showed the cost at the end.", meant: "Keep the total premium on screen, and the price next to every option." }
+        ], note: "Insights from mapping the PRD and going through the old flow, not quotes." },
+        { h3: "Constraints" },
+        { chips: ["Rules set by each company", "Policy wording stays as is", "Employee data comes pre-filled", "Whitelabelled per company", "Works on phones", "Screen reader and keyboard friendly"] }
+      ]
+    },
+    {
+      id: "decisions", major: true, nav: "Design decisions", icon: "bulb", title: "Five design decisions",
+      blocks: [
+        "Each one maps a PRD rule to a design response. The interactive pieces below are rebuilt from the final design with example data.",
+        { ruleflow: [
+          { rule: "Eligible relations differ by company and policy", risk: "People see options they can't pick", response: "List eligible relations on each policy; the dropdown only offers who's left" },
+          { rule: "Each policy has a member limit", risk: "People hit the limit after filling in a form", response: "Show 'Members: 2 of 3 added' while adding" },
+          { rule: "Premium changes with every option", risk: "The cost is hard to predict", response: "Price beside every option, and a sticky total premium" },
+          { rule: "Integrated flex depends on the top-up", risk: "People try to pick flex without one", response: "Keep flex locked: 'Add top up to unlock flex'" },
+          { rule: "Companies add their own declarations", risk: "A lasting rule gets lost in a pop-up", response: "Notes on the welcome page; the lock-in gets its own checkbox", tone: "irrev" }
+        ] },
+        { h3: "From the old flow to the final design" },
+        { explore: [
+          { label: "Before", title: "The old pop-up", caption: "Every rule in one red pop-up at login.", src: "img/compare-before.png", ratio: "1339/478", alt: "The old enrolment pop-up with six rules in red." },
+          { label: "Iteration", title: "Teal policy panel", caption: "An earlier version filled the selected panel in solid teal.", src: "img/early-base.png", ratio: "1440/1100", alt: "An earlier version of the base policy step with a solid teal panel." },
+          { label: "Final", title: "Light panel, price beside cover", caption: "The same panel in light grey, with the price next to the cover.", src: "img/real-base.png", ratio: "1440/1100", alt: "The final base policy step with a light grey panel." }
+        ] },
+        { decision: { num: "01", title: "Rules before choices",
+          problem: "People met eligibility and limits only after making a choice.",
+          changed: "The base policy step shows who's eligible, then the cover, then its price, and only then the choice.",
+          why: "Each decision arrives with what you need to make it." } },
+        { story: true },
+        { decision: { num: "02", tone: "price", title: "The price changes with the choice",
+          problem: "When the cost only showed up at the end, people were choosing without it.",
+          changed: "The top-up shows coverage and premium together, the Base + Top Up = Total strip updates with it, and a sticky bar keeps the total premium on screen.",
+          why: "You shouldn't have to go somewhere else to find out what a choice costs." } },
+        { calc: true },
+        { decision: { num: "03", title: "Members, with the limit in view",
+          problem: "People found the member limit by hitting it.",
+          changed: "While adding people you see 'Members: 2 of 3 added', the relation list only offers who's left, and Add switches off at the limit.",
+          why: "It's easier to avoid a mistake than to fix one." } },
+        { deps: true },
+        { decision: { num: "04", tone: "irrev", title: "Get the lock-in out of the pop-up",
+          problem: "Drop parents' cover once and some companies won't let you add it back. In the old flow, that was bullet three in a pop-up full of red rules.",
+          changed: "The notes moved onto the welcome page, cut from six bullets to two, and the lock-in got its own checkbox before any policy choice.",
+          why: "People should confirm the one rule that can't be undone before they start choosing." } },
+        { compare: { before: { src: "img/compare-before.png", alt: "The old enrolment pop-up listing six rules in red, with the parents' cover rule as the third bullet." },
+                     after: { src: "img/compare-after.png", alt: "The new welcome page with a two-point disclaimer and the lock-in checkbox." },
+                     ratio: "1339/478", caption: "Drag the divider to compare the old pop-up with the welcome page." } },
+        { lockseq: true },
+        { decision: { num: "05", title: "Extras stay closed until you want them",
+          problem: "Parental, in-law and sibling policies and flex options were all shown at once.",
+          changed: "Each optional policy is one card with a switch, and its details only open when you switch it on. Integrated flex stays locked until you add a top-up.",
+          why: "The page is only as long as your family needs." } },
+        { optional: true }
+      ]
+    },
+    {
+      id: "copy", nav: "Plain language", icon: "chat", title: "Making policy language easier to understand",
+      blocks: [
+        { versus: [
+          { where: "Who can be covered", before: "Max Dependents Allowed (2 or 4). Covered Relations (e.g., Mother, Father, MIL, FIL).", after: "Eligible Relations (Self + 2 Dependants) · Father · Mother" },
+          { where: "Integrated flex", before: "Integrated flex is linked to the top-up policy.", after: "📌 Add top up to unlock flex" },
+          { where: "Floater or individual", before: "Floater Policy: single sum insured shared across multiple members.", after: "A 'Floater Policy' badge on every policy, and a Floater / Individual choice where both are allowed" }
+        ], labels: ["Policy rule", "What the employee sees"] },
+        { floater: true }
+      ]
+    },
+    {
+      id: "final", nav: "Final experience", icon: "image", title: "The final experience",
+      blocks: [
+        "The real screens from the final design. Drag to move through them; personal details and client logos are blurred.",
+        { gallery: [
+          { label: "Log in", caption: "The login method the company chose.", src: "img/real-login.png", ratio: "1440/1024", alt: "Login screen titled Corporate Enrolment Module." },
+          { label: "Employee details", caption: "Details from HR, and the lock-in confirmed before any choice.", src: "img/real-welcome.png", ratio: "1440/1400", alt: "Welcome page with personal details, a short disclaimer and the lock-in checkbox." },
+          { label: "Base policy", caption: "Eligible relations, sum insured and the optional top-up.", src: "img/real-base.png", ratio: "1440/1100", alt: "Base policy step with eligible relations, sum insured, top-up slider and coverage strip." },
+          { label: "Optional policies", caption: "One card per policy, each with a switch.", src: "img/real-optional.png", ratio: "1320/850", alt: "Optional policies step with three policy cards and switches." },
+          { label: "Individual sum insured", caption: "Floater or individual, with a sum insured per member.", src: "img/real-individual.png", ratio: "1320/990", alt: "Parental policy set to Individual with a sum insured per member." },
+          { label: "Flex benefits", caption: "Flex options with switches, and the total premium always visible.", src: "img/real-flex.png", ratio: "1320/790", alt: "Flex benefits step with critical illness cover switched on." }
+        ] }
+      ]
+    },
+    {
+      id: "companies", major: true, nav: "System", icon: "layers", title: "One portal, different company rules",
+      blocks: [
+        "Each company brings its own branding, login methods, fields, relations, eligibility and policies. Instead of a portal per company, those differences are settings.",
+        { config: true },
+        { split: [
+          { title: "What can change", items: ["Branding", "Login methods", "Employee fields", "Relations", "Eligibility", "Policies", "Declarations"] },
+          { title: "What stays the same", items: ["Page structure", "Components", "Interactions", "Order of steps"], tone: "dark" }
+        ] }
+      ]
+    },
+    {
+      id: "results", major: true, nav: "Results", icon: "check", title: "A look at one client",
+      blocks: [
+        { metrics: { label: "Zepto — 2026 enrolment data", items: [
+          { value: 6247,  fmt: "int", label: "employees", line: "in Zepto's enrolment data" },
+          { value: 82.9,  fmt: "pct", label: "completed enrolment", line: "5,179 of 6,247 submitted" },
+          { value: 14294, fmt: "int", label: "members declared", line: "12,751 of them in completed enrolments" },
+          { value: 2.46,  fmt: "dec2", label: "members per completed enrolment", line: "12,751 across 5,179 enrolments" }
+        ] } },
+        { h3: "What people added on top" },
+        { hbars: { of: "of 5,179 completed enrolments", rows: [
+          ["Group Personal Accident (Spouse)", 583],
+          ["Non-Payables Fully Covered", 355],
+          ["OPD Add-on", 290],
+          ["Enhanced Parent Cover", 105],
+          ["Serious Illness Plan", 87]
+        ] } },
+        { note: "Zepto only, from its enrolment report (30 September 2026). Not an average across all 74+ companies, and there's no before-and-after baseline, so this shows how the flow performed, not how much the redesign changed things." }
+      ]
+    },
+    {
+      id: "learned", nav: "What I learned", icon: "smile", title: "What I learned",
+      blocks: [
+        { tiles: [
+          { icon: "book", title: "Understand the rules before designing the interface", text: "I couldn't simplify anything until I understood how the insurance rules actually worked." },
+          { icon: "door", tone: "irrev", title: "Don't bury the rule that can't be undone", text: "If something can't be changed later, people need to confirm it before they choose, not find it in a pop-up." },
+          { icon: "rupee", tone: "price", title: "Show price with the thing it changes", text: "Comparing an extra policy is much easier when cover and cost sit side by side." }
+        ], cols: 3 }
+      ]
+    }
+  ]
+};
+
+</script>
+<script>
+(function () {
+  const C = CONTENT, M = C.meta;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const MO = () => (!reduce && window.Motion) ? window.Motion : null;
+  const small = () => window.matchMedia("(max-width: 700px)").matches;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const t = esc, attr = esc;
+  const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+  const lac = n => n ? `${n / 100000} Lac` : "Nil";
+  /* motion presets: soft springs, no bounce on text */
+  const SOFT = { type: "spring", stiffness: 170, damping: 26 };
+  const SNAPPY = { type: "spring", stiffness: 420, damping: 38 };
+  const TEXT = { duration: .7, ease: [.22, 1, .36, 1] };
+
+  const ICON = {
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', alert: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>', bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/>', image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+    layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>', check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+    smile: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.2 2.1 1.8 3.5 1.8s2.6-.6 3.5-1.8M9 9.5h.01M15 9.5h.01"/>',
+    login: '<path d="M10 17l5-5-5-5M15 12H3"/><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5"/>', doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+    shield: '<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/>', send: '<path d="M4 12 20 4l-6 16-3-7z"/>',
+    family: '<circle cx="8" cy="7" r="3"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M2.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M13.5 20c0-2.6 1.4-4.2 3-4.2s3.5 1.6 3.5 4.2"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.9-.9 1.6M12 17h.01"/>', rupee: '<path d="M7 5h10M7 9h10M8 5c5 0 5 8 0 8h-1l7 7"/>',
+    door: '<path d="M6 21V4h10v17M3 21h18"/><circle cx="13" cy="13" r=".9" fill="currentColor"/>', book: '<path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/>',
+    arrowL: '<path d="M19 12H5M11 6l-6 6 6 6"/>', arrowsH: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>'
+  };
+  const icon = (n, cls = "") => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n] || ""}</svg>`;
+  const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>';
+
+  /* number transitions: old value -> new value, then a tiny settle */
+  function setNum(el, to, fmt, settle = false) {
+    if (!el) return;
+    const from = el._v ?? to; el._v = to;
+    const m = MO();
+    if (!m || from === to) { el.textContent = fmt(to); return; }
+    el._anim?.stop?.();
+    el._anim = m.animate(from, to, { duration: .5, ease: [.22, 1, .36, 1], onUpdate: v => { el.textContent = fmt(v); } });
+    clearTimeout(el._fin); el._fin = setTimeout(() => { if (el._v === to) el.textContent = fmt(to); }, 600);
+    if (settle) m.animate(el, { y: [-4, 0] }, SNAPPY);
+  }
+  /* height-animated show/hide for a block (rows entering and leaving) */
+  function grow(el, show, done) {
+    const m = MO();
+    if (!m) { el.style.display = show ? "" : "none"; done && done(); return; }
+    if (show) { el.style.display = ""; const h = el.scrollHeight; el.style.overflow = "hidden";
+      m.animate(el, { height: [0, h], opacity: [0, 1], y: [8, 0] }, { duration: .34, ease: [.22, 1, .36, 1] }).then(() => { el.style.height = ""; el.style.overflow = ""; done && done(); }); }
+    else { const h = el.offsetHeight; el.style.overflow = "hidden";
+      m.animate(el, { height: [h, 0], opacity: [1, 0], marginBottom: [getComputedStyle(el).marginBottom, "0px"] }, { duration: .28, ease: [.4, 0, .2, 1] }).then(() => { done && done(); }); }
+  }
+  const toggleHTML = (id, label, checked = false, disabled = false) => `<span class="p-toggle"><input type="checkbox" role="switch" id="${id}" aria-label="${attr(label)}"${checked ? " checked" : ""}${disabled ? " disabled" : ""}><span class="tr"></span><span class="th"></span></span>`;
+  const fill = r => r.style.setProperty("--fill", ((r.value - r.min) / (r.max - r.min) * 100) + "%");
+
+  /* ---------------- shared product data (example values) ---------------- */
+  const TOP = [0, 200000, 300000, 400000, 500000], TOP_P = [0, 3200, 4500, 5600, 6600]; /* 3 Lac = ₹4,500 as in the real screen */
+  const SI = [300000, 500000, 700000], PAR_P = 9800, SIB_P = 4200;
+  const FLEX = [{ k: "room", name: "Double the Room Rent Limit", p: 2613 }, { k: "hospi", name: "Hospi-Cash: daily allowance beyond 3 days in hospital", p: 2613 }, { k: "child", name: "Additional Child Cover: 3rd and 4th child", p: 6104 }];
+  const ELIG = ["Spouse", "Child 1", "Child 2", "Father", "Mother"], LIMIT = 3;
+  const NAMES = { Spouse: "Rohan Mehta", "Child 1": "Myra Mehta", "Child 2": "Kabir Mehta", Father: "Suresh Rao", Mother: "Lata Rao" };
+
+  /* ================= THE PORTAL PROTOTYPE ================= */
+  const VIEWS = [
+    { k: "details", card: "Your details", sub: "Pre-filled from HR" },
+    { k: "base", card: "1. Base Policy", sub: "Cover and top-up" },
+    { k: "family", card: "Family", sub: "Members on the policy" },
+    { k: "extra", card: "2. Optional Policies", sub: "Parents, siblings, flex" },
+    { k: "review", card: "Review", sub: "Check, then submit" }
+  ];
+  function portalShell(id) {
+    return `<div class="app" id="${id}" role="region" aria-label="Interactive prototype of the enrolment portal">
+      <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>enrolment portal</span></div>
+      <div class="p-head-band"><div class="p-top"><img class="p-logo" src="img/vidal-logo.png" alt="Vidal Health"><div class="p-user"><b>Ananya Mehta</b>Window closes in: <em>2 days</em></div></div>
+        <div class="p-cards">${VIEWS.map((v, i) => `<button type="button" class="p-card" data-i="${i}" tabindex="-1">${esc(v.card)}<small>${esc(v.sub)}</small></button>`).join("")}</div></div>
+      <div class="p-body"><div class="p-view"></div></div>
+      <div class="p-foot"><button type="button" class="p-btn ghost p-back">Back</button><button type="button" class="p-btn p-next">Save and proceed</button>
+        <span class="p-total">Total Premium <b class="p-prem">₹0</b> <small>yearly</small></span></div>
+      <p class="vh" aria-live="polite"></p>
+    </div>`;
+  }
+  function mountPortal(root) {
+    const S = { step: 0, confirmed: false, si: 500000, topOn: true, top: 2, inst: "3 months", members: ["Spouse", "Child 1"], parental: false, sibling: false, flex: {}, submitted: false };
+    const body = $(".p-body", root), cards = $$(".p-card", root), next = $(".p-next", root), back = $(".p-back", root), live = $(".vh", root), prem = $(".p-prem", root);
+    const top = () => S.topOn ? TOP[S.top] : 0, topP = () => S.topOn ? TOP_P[S.top] : 0;
+    const premium = () => topP() + (S.parental ? PAR_P : 0) + (S.sibling ? SIB_P : 0) + FLEX.reduce((a, f) => a + (S.flex[f.k] && S.topOn ? f.p : 0), 0);
+    const cover = () => S.si + top();
+    const syncTotal = () => setNum(prem, premium(), inr, true);
+
+    const views = {
+      details: () => `<div class="p-section"><div class="p-sec-h"><div><h4>Hey, Ananya</h4><a>Welcome to your health benefits portal</a></div><span class="p-badge">POLICY 01/07/2026 – 30/06/2027</span></div>
+          <div class="p-fields">${[["Employee ID", "EMP-20417"], ["Date of birth", "14/03/1991"], ["Gender", "Female"], ["Age", "35"], ["E-mail", "ananya.mehta@company.com"], ["Mobile number", "+91 98XXX XXX12", 1], ["Emergency contact", "+91 98XXX XXX40", 1], ["Date of joining", "10/04/2021"]].map(f => `<label class="p-field${f[2] ? " edit" : ""}">${esc(f[0])}<span>${esc(f[1])}</span></label>`).join("")}</div></div>
+        <div class="p-section"><div class="p-note"><b>Disclaimer</b>1. Existing parents and top-up plans, integrated flex and standalone flex continue if enrolment isn't completed.<br>2. For changes in name or date of birth, or mistakes in dependent details, contact your TPA.</div></div>
+        <label class="p-check"><input type="checkbox" class="p-confirm"${S.confirmed ? " checked" : ""}><span class="p-box">${CHECK}</span>Yes, I confirm that I have read and understood the parents lock-in period condition.</label>`,
+      base: () => `<div class="p-section"><div class="p-sec-h"><div><h4>Base Policy</h4><a>View description</a></div><div style="text-align:right"><span class="p-badge">FLOATER POLICY</span><div style="font-size:12px;margin-top:8px;color:var(--p-body)"><b style="color:var(--p-ink)">Eligible dependants:</b> Self + ${LIMIT}</div></div></div>
+          <div class="p-rel"><b>Eligible relations</b><span>Spouse</span><span>Children</span><span>Father</span><span>Mother</span></div>
+          <div class="p-row"><label for="pSi">Sum insured</label><select class="p-select" id="pSi">${SI.map(v => `<option value="${v}"${v === S.si ? " selected" : ""}>${inr(v)} (Premium: ₹0)</option>`).join("")}</select></div>
+          <div class="p-row"><label for="pTopOn">Do you want to opt top up?</label>${toggleHTML("pTopOn", "Opt for top up", S.topOn)}</div>
+          <div class="p-collapse${S.topOn ? " open" : ""}" style="background:var(--p-grey)"><div><div class="p-topup"><div><h5>Increase your cover</h5><input type="range" class="p-range" id="pTop" min="1" max="4" step="1" value="${Math.max(1, S.top)}" aria-label="Top up amount"><div class="p-ticks">${TOP.slice(1).map((v, i) => `<span data-i="${i + 1}">${lac(v)}</span>`).join("")}</div></div>
+            <div><div class="p-kv">Coverage <b class="pCovTop">${inr(top())}</b></div><div class="p-kv">Premium <b class="pTopP">${inr(topP())}</b></div><div class="p-kv">Installments <select class="p-select" style="min-width:110px;padding:6px 26px 6px 8px">${["3 months", "6 months", "12 months"].map(o => `<option${o === S.inst ? " selected" : ""}>${o}</option>`).join("")}</select></div></div></div></div></div></div>
+        <div class="p-strip"><div><small>Base Coverage</small><b class="sBase">${inr(S.si)}</b><em>Premium: ₹0</em></div><span class="op">+</span><div><small>Top Up Coverage</small><b class="sTop">${inr(top())}</b><em class="sTopP">Premium: ${inr(topP())}</em></div><span class="op">=</span><div><small>Total Coverage</small><b class="sTot p-shared" data-share="cover">${inr(cover())}</b><em>Shared by the family</em></div></div>`,
+      family: () => `<div class="p-section"><div class="p-members-h"><h4>Add dependants</h4><span class="p-count">Members: <b class="pCount">${S.members.length} of ${LIMIT}</b> added</span></div>
+          <div style="padding:0 18px 12px;font-size:12.5px;color:var(--p-body)">Total coverage <b class="p-shared" data-share="cover" style="display:inline-block;color:var(--p-ink)">${inr(cover())}</b> · floater, shared by everyone below</div>
+          <ul class="p-mlist"><li class="p-m self"><div>Ananya Mehta | 35 years | Self</div></li>${S.members.map(memberRow).join("")}</ul>
+          <div class="p-add"><button type="button" class="p-btn p-addbtn"${S.members.length >= LIMIT ? " disabled" : ""}>+ Add another member</button><div class="p-menu" hidden></div><p class="p-limit">${S.members.length >= LIMIT ? "Limit reached for this policy." : ""}</p></div></div>`,
+      extra: () => `${policyCard("par", "Parental Policy", "Self + 2 dependants", ["Father", "Mother"], PAR_P, S.parental)}${policyCard("sib", "Sibling Policy", "Self + 2 dependants", ["Brother", "Sister"], SIB_P, S.sibling)}
+        <div class="p-section"><div class="p-pol-h"><h4>Integrated Flex Options</h4></div><div class="p-flex${S.topOn ? "" : " locked"}"><p class="p-flex-note">${S.topOn ? "Each option adds to your premium." : "📌 Add top up to unlock flex"}</p>
+          ${FLEX.map(f => `<div class="p-flex-row"><span>I wish to opt ${esc(f.name)} <em>@ ${inr(f.p)}</em></span>${toggleHTML("pf-" + f.k, f.name, !!S.flex[f.k] && S.topOn, !S.topOn)}</div>`).join("")}</div></div>`,
+      review: () => `<div class="p-review">
+          <div class="p-rv"><div><b>Base policy</b><span>You + ${S.members.length} · floater</span></div><i class="p-shared" data-share="cover">${inr(cover())}</i></div>
+          <div class="p-rv"><div><b>Top up</b><span>${S.topOn ? lac(top()) + " extra cover" : "Not opted"}</span></div><i>${inr(topP())}</i></div>
+          <div class="p-rv"><div><b>Parental policy</b><span>${S.parental ? "Father, Mother" : "Not opted"}</span></div><i>${inr(S.parental ? PAR_P : 0)}</i></div>
+          <div class="p-rv"><div><b>Sibling policy</b><span>${S.sibling ? "Added" : "Not opted"}</span></div><i>${inr(S.sibling ? SIB_P : 0)}</i></div>
+          <div class="p-rv"><div><b>Flex options</b><span>${FLEX.filter(f => S.flex[f.k] && S.topOn).map(f => f.name.split(":")[0]).join(", ") || "None"}</span></div><i>${inr(FLEX.reduce((a, f) => a + (S.flex[f.k] && S.topOn ? f.p : 0), 0))}</i></div>
+          <p style="margin:6px 2px 0;font-size:12.5px;color:var(--p-body)">You can change anything until the window closes. Premium is deducted every ${esc(S.inst)}.</p></div>`,
+      done: () => `<div class="p-done"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></svg></span><b>Your choices are recorded</b><p>A summary is on its way to your email. You can still make changes until the window closes.</p><button type="button" class="p-btn p-restart" style="justify-self:center;margin-top:6px">Start again</button></div>`
+    };
+    function memberRow(rel) { return `<li class="p-m" data-rel="${attr(rel)}"><div><span><span class="rel">${esc(rel)}</span><span class="nm">${esc(NAMES[rel])}</span></span><button type="button" class="p-del" aria-label="Delete ${attr(rel)}">Delete</button></div></li>`; }
+    function policyCard(k, name, elig, rels, price, on) {
+      return `<div class="p-section"><div class="p-pol-h"><h4>${esc(name)} <span class="p-badge">FLOATER POLICY</span></h4><span class="pr">@ ${inr(price)} / yr</span>${toggleHTML("pp-" + k, name, on)}</div>
+        <div class="p-rel"><b>Eligible relations (${esc(elig)})</b>${rels.map(r => `<span>${esc(r)}</span>`).join("")}</div>
+        <div class="p-collapse${on ? " open" : ""}"><div><div class="p-row"><label>Sum insured</label><select class="p-select"><option>₹3,00,000</option><option>₹5,00,000</option></select></div>
+          <ul class="p-mlist" style="padding:10px 12px 4px;background:var(--p-grey)">${rels.map(r => `<li class="p-m"><div><span><span class="rel">${esc(r)}</span><span class="nm">${esc(NAMES[r] || "")}</span></span></div></li>`).join("")}</ul></div></div></div>`;
+    }
+
+    /* cards: previous / current / next, sliding as one header */
+    function layoutCards(animate) {
+      const m = animate ? MO() : null, i0 = S.submitted ? VIEWS.length - 1 : S.step;
+      const W = cards[0].parentElement.clientWidth, cw = cards[0].offsetWidth, slots = { "-1": 0, "0": (W - cw) / 2, "1": W - cw };
+      cards.forEach((c, i) => {
+        const k = i - i0, vis = Math.abs(k) <= 1;
+        const px = vis ? slots[k] : k < 0 ? -cw * .4 : W - cw * .6, pos = { x: px, y: k === 0 ? 0 : 10, scale: k === 0 ? 1 : .96, opacity: vis ? 1 : 0 };
+        c.classList.toggle("on", k === 0); c.classList.toggle("done", i < i0 || S.submitted); c.style.zIndex = k === 0 ? 3 : vis ? 2 : 1; c.style.pointerEvents = vis ? "" : "none";
+        if (m) m.animate(c, pos, SOFT); else { c.style.transform = `translate(${pos.x}px, ${pos.y}px) scale(${pos.scale})`; c.style.opacity = pos.opacity; }
+      });
+    }
+    function render(dir) {
+      const key = S.submitted ? "done" : VIEWS[S.step].k, m = dir !== undefined ? MO() : null;
+      const vs = $$(".p-view", body); vs.slice(0, -1).forEach(v => v.remove());
+      const old = vs[vs.length - 1], oldShare = old && $("[data-share]", old), from = oldShare ? oldShare.getBoundingClientRect() : null;
+      const h0 = body.offsetHeight, nv = document.createElement("div"); nv.className = "p-view"; nv.innerHTML = views[key]();
+      if (m && old) {
+        old.style.position = "absolute"; old.style.left = getComputedStyle(body).paddingLeft; old.style.right = getComputedStyle(body).paddingRight; old.style.top = getComputedStyle(body).paddingTop;
+        body.appendChild(nv); const h1 = body.offsetHeight;
+        if (oldShare) oldShare.style.visibility = "hidden";
+        const ns = $("[data-share]", nv), to = ns ? ns.getBoundingClientRect() : null;
+        m.animate(old, { x: [0, -40 * dir], opacity: [1, 0] }, { duration: .22, ease: [.4, 0, .2, 1] }).then(() => old.remove());
+        m.animate(nv, { x: [44 * dir, 0], opacity: [0, 1] }, SOFT);
+        m.animate(body, { height: [h0 + "px", h1 + "px"] }, SOFT).then(() => { body.style.height = ""; });
+        if (from && to) m.animate(ns, { x: [from.left - to.left - 44 * dir, 0], y: [from.top - to.top, 0], scale: [from.height / Math.max(1, to.height), 1] }, { type: "spring", stiffness: 210, damping: 28 });
+        if (key === "done") m.animate($(".tick svg", nv), { strokeDashoffset: [30, 0] }, { duration: .5, delay: .2, ease: [.22, 1, .36, 1] });
+      } else { body.innerHTML = ""; body.appendChild(nv); const tk = $(".tick svg", nv); if (tk) tk.style.strokeDashoffset = 0; }
+      wire(nv); layoutCards(dir !== undefined); syncFoot();
+      live.textContent = S.submitted ? "Choices submitted." : `Step: ${VIEWS[S.step].card}.`;
+    }
+    function syncFoot() {
+      back.style.visibility = S.step > 0 && !S.submitted ? "visible" : "hidden";
+      next.style.display = S.submitted ? "none" : "";
+      next.textContent = S.step === VIEWS.length - 1 ? "Submit" : "Save and proceed";
+      next.disabled = S.step === 0 && !S.confirmed;
+      syncTotal();
+    }
+    function go(to) { if (to < 0 || to > VIEWS.length - 1 || to === S.step) return; const dir = to > S.step ? 1 : -1; S.step = to; render(dir); }
+    function wire(v) {
+      const conf = $(".p-confirm", v); if (conf) conf.addEventListener("change", () => { S.confirmed = conf.checked; syncFoot(); });
+      const si = $("#pSi", v); if (si) si.addEventListener("change", () => { S.si = +si.value; upd(); });
+      const tOn = $("#pTopOn", v); if (tOn) tOn.addEventListener("change", () => { S.topOn = tOn.checked; if (S.topOn && !S.top) S.top = 2; $(".p-collapse", v).classList.toggle("open", S.topOn); upd(); });
+      const rg = $("#pTop", v); if (rg) { fill(rg); rg.addEventListener("input", () => { S.top = +rg.value; fill(rg); upd(); }); }
+      const inst = $(".p-topup .p-select", v); if (inst) inst.addEventListener("change", () => { S.inst = inst.value; });
+      function upd() {
+        setNum($(".sBase", v), S.si, inr); setNum($(".sTop", v), top(), inr); setNum($(".sTot", v), cover(), inr, true);
+        $(".sTopP", v).textContent = `Premium: ${inr(topP())}`; setNum($(".pCovTop", v), top(), inr); setNum($(".pTopP", v), topP(), inr);
+        $$(".p-ticks span", v).forEach(s => s.classList.toggle("on", S.topOn && +s.dataset.i === S.top)); syncTotal();
+      }
+      if (rg) $$(".p-ticks span", v).forEach(s => s.classList.toggle("on", S.topOn && +s.dataset.i === S.top));
+      /* family */
+      const list = $(".p-mlist", v), add = $(".p-addbtn", v), menu = $(".p-menu", v);
+      if (add) {
+        const refresh = () => { setNum($(".pCount", v), S.members.length, n => `${Math.round(n)} of ${LIMIT}`, true); const full = S.members.length >= LIMIT; add.disabled = full; $(".p-limit", v).textContent = full ? "Limit reached for this policy." : "";
+          menu.innerHTML = ELIG.filter(r => !S.members.includes(r)).map(r => `<button type="button" data-rel="${attr(r)}">${esc(r)}</button>`).join(""); if (full) menu.hidden = true; };
+        add.addEventListener("click", () => { menu.hidden = !menu.hidden; if (!menu.hidden) { const m = MO(); if (m) m.animate($$("button", menu), { opacity: [0, 1], y: [-6, 0] }, { delay: m.stagger(.03), duration: .2 }); } });
+        menu.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.members.push(b.dataset.rel); menu.hidden = true;
+          const tmp = document.createElement("ul"); tmp.innerHTML = memberRow(b.dataset.rel); const li = tmp.firstElementChild; li.style.display = "none"; list.appendChild(li); grow(li, true); refresh(); });
+        list.addEventListener("click", e => { const b = e.target.closest(".p-del"); if (!b) return; const li = b.closest(".p-m"); S.members = S.members.filter(r => r !== li.dataset.rel); grow(li, false, () => li.remove()); refresh(); });
+        refresh();
+      }
+      /* optional policies */
+      [["pp-par", "parental"], ["pp-sib", "sibling"]].forEach(([id, key]) => { const tg = $("#" + id, v); if (!tg) return; tg.addEventListener("change", () => { S[key] = tg.checked; tg.closest(".p-section").querySelector(".p-collapse").classList.toggle("open", tg.checked); syncTotal(); }); });
+      FLEX.forEach(f => { const tg = $("#pf-" + f.k, v); if (tg) tg.addEventListener("change", () => { S.flex[f.k] = tg.checked; syncTotal(); }); });
+      const rs = $(".p-restart", v); if (rs) rs.addEventListener("click", () => { S.submitted = false; S.step = 0; render(-1); });
+    }
+    next.addEventListener("click", () => { if (S.step === VIEWS.length - 1) { S.submitted = true; render(1); toast("Submitted. In the real product, a confirmation email follows."); } else go(S.step + 1); });
+    back.addEventListener("click", () => go(S.step - 1));
+    cards.forEach(c => c.addEventListener("click", () => { const i = +c.dataset.i; if (i <= S.step || (i === S.step + 1 && !next.disabled)) { S.submitted = false; go(i); } }));
+    render(); addEventListener("resize", () => layoutCards(false));
+    /* barely-there depth: the app follows the pointer by a few pixels */
+    const stage = root.closest(".stage"), m = MO();
+    if (stage && m && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      stage.addEventListener("pointermove", e => { const r = stage.getBoundingClientRect(); const dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
+        m.animate(root, { x: dx * 6, y: dy * 4 }, { type: "spring", stiffness: 120, damping: 20 }); });
+      stage.addEventListener("pointerleave", () => m.animate(root, { x: 0, y: 0 }, { type: "spring", stiffness: 120, damping: 20 }));
+    }
+  }
+
+  /* ================= SMALL PRODUCT DEMOS ================= */
+  const miniBar = right => `<div class="mini-bar"><span>${right[0]}</span><span class="p-total" style="padding:6px 10px">Total Premium <b class="dTot">₹0</b> <small>yearly</small></span></div>`;
+  /* 01 rules before choices: scroll-linked */
+  const storyHTML = () => `<div class="story">
+      <ol class="story-steps">${[["01", "Who's eligible", "The policy type and eligible relations come first, before any choice."], ["02", "The cover", "Then the sum insured, so people know what they're working with."], ["03", "Its price", "The premium sits beside the cover, with the total underneath."], ["04", "Then the choice", "Only now does Save and proceed become the obvious next step."]].map((s, i) => `<li data-i="${i}"><span class="k">Step ${s[0]}</span><b>${esc(s[1])}</b><p>${esc(s[2])}</p></li>`).join("")}</ol>
+      <div class="story-stage"><div class="mini"><div class="p-body">
+        <div class="p-section"><div class="p-sec-h" data-st="0"><div><h4>Base Policy</h4><a>View description</a></div><span class="p-badge">FLOATER POLICY</span></div>
+          <div class="p-rel" data-st="0"><b>Eligible relations (Self + 3)</b><span>Spouse</span><span>Children</span><span>Father</span><span>Mother</span></div>
+          <div class="p-row" data-st="1"><label>Sum insured</label><span class="p-select" style="display:inline-block">₹5,00,000</span></div>
+          <div class="p-row" data-st="2"><label>Top up · 3 Lac</label><span style="font-weight:600">Premium ₹4,500</span></div></div>
+        <div class="p-strip" data-st="2"><div><small>Base Coverage</small><b>₹5,00,000</b><em>Premium: ₹0</em></div><span class="op">+</span><div><small>Top Up Coverage</small><b>₹3,00,000</b><em>Premium: ₹4,500</em></div><span class="op">=</span><div><small>Total Coverage</small><b>₹8,00,000</b><em>Shared by the family</em></div></div>
+      </div><div class="p-foot" data-st="3"><button type="button" class="p-btn" tabindex="-1">Save and proceed</button><span class="p-total">Total Premium <b>₹4,500</b> <small>yearly</small></span></div></div></div>
+    </div>`;
+  function bindStory() {
+    $$(".story").forEach(st => {
+      const items = $$(".story-steps li", st), parts = $$("[data-st]", st), btn = $(".p-foot .p-btn", st);
+      const set = n => { items.forEach((li, i) => li.classList.toggle("on", i === n)); parts.forEach(p => p.classList.toggle("in", +p.dataset.st <= n)); btn.classList.toggle("ready", n >= 3); };
+      if (reduce || window.matchMedia("(max-width: 1000px)").matches) { set(3); items.forEach(li => li.classList.add("on")); return; }
+      st.classList.add("js-on"); set(0);
+      const m = window.Motion;
+      if (m && m.scroll) m.scroll(p => set(Math.min(3, Math.max(0, Math.floor(p * 4.2)))), { target: $(".story-steps", st), offset: ["start 60%", "end 70%"] });
+      else items.forEach((li, i) => new IntersectionObserver(es => es.forEach(e => e.isIntersecting && set(i)), { rootMargin: "-45% 0px -45% 0px" }).observe(li));
+    });
+  }
+  /* 02 premium calculator */
+  const calcHTML = () => `<div class="demo-wrap"><div class="demo-cap"><span><b>Try it.</b> Change the top-up or switch on parents' cover.</span><span>Example prices</span></div>
+    <div class="mini" id="calc"><div class="p-body">
+      <div class="p-section">
+        <div class="p-row"><label>Base cover</label><span style="font-weight:600">₹5,00,000 · paid by employer</span></div>
+        <div class="p-row"><label for="cTopOn">Do you want to opt top up?</label>${toggleHTML("cTopOn", "Opt for top up", true)}</div>
+        <div class="p-collapse open" style="background:var(--p-grey)"><div><div class="p-topup"><div><h5>Increase your cover</h5><input type="range" class="p-range" id="cTop" min="1" max="4" step="1" value="2" aria-label="Top up amount"><div class="p-ticks">${TOP.slice(1).map((v, i) => `<span data-i="${i + 1}">${lac(v)}</span>`).join("")}</div></div>
+          <div><div class="p-kv">Coverage <b class="cCov">₹3,00,000</b></div><div class="p-kv">Premium <b class="cP">₹4,500</b></div><div class="p-kv">Per month <b class="cM">₹375</b></div></div></div></div></div>
+        <div class="p-row"><label for="cPar">Parental policy · Father, Mother <span style="color:var(--p-muted);font-weight:400">@ ${inr(PAR_P)} / yr</span></label>${toggleHTML("cPar", "Parental policy")}</div></div>
+      <div class="p-strip" style="margin:0"><div><small>Base Coverage</small><b>₹5,00,000</b><em>Premium: ₹0</em></div><span class="op">+</span><div><small>Top Up Coverage</small><b class="cST">₹3,00,000</b><em class="cSTP">Premium: ₹4,500</em></div><span class="op">=</span><div><small>Total Coverage</small><b class="cTot">₹8,00,000</b><em>Shared by the family</em></div></div>
+    </div><div class="p-foot"><span style="margin-right:auto;color:#CFE3E3;font-size:12.5px" class="cMonthly">≈ ₹375 a month</span><span class="p-total">Total Premium <b class="cPay">₹4,500</b> <small>yearly</small></span></div></div></div>`;
+  function bindCalc() {
+    const c = $("#calc"); if (!c) return; const on = $("#cTopOn", c), r = $("#cTop", c), par = $("#cPar", c); let idx = 2;
+    const draw = () => { const t0 = on.checked ? TOP[idx] : 0, p0 = on.checked ? TOP_P[idx] : 0, pay = p0 + (par.checked ? PAR_P : 0);
+      fill(r); $$(".p-ticks span", c).forEach(s => s.classList.toggle("on", on.checked && +s.dataset.i === idx));
+      setNum($(".cCov", c), t0, inr); setNum($(".cP", c), p0, inr); setNum($(".cM", c), p0 / 12, inr);
+      setNum($(".cST", c), t0, inr); $(".cSTP", c).textContent = `Premium: ${inr(p0)}`; setNum($(".cTot", c), 500000 + t0, inr, true);
+      setNum($(".cPay", c), pay, inr, true); setNum($(".cMonthly", c), pay / 12, v => `≈ ${inr(v)} a month`); };
+    on.addEventListener("change", () => { $(".p-collapse", c).classList.toggle("open", on.checked); draw(); });
+    r.addEventListener("input", () => { idx = +r.value; draw(); }); par.addEventListener("change", draw); draw();
+  }
+  /* 03 members */
+  const depsHTML = () => `<div class="demo-wrap"><div class="demo-cap"><span><b>Try it.</b> Add and delete members; the list only offers who's left.</span><span>Example family</span></div>
+    <div class="mini" id="deps"><div class="p-body"><div class="p-section" style="margin:0"><div class="p-members-h"><h4>Add dependants</h4><span class="p-count">Members: <b class="dCount">2 of ${LIMIT}</b> added</span></div>
+      <ul class="p-mlist"><li class="p-m self"><div>Ananya Mehta | 35 years | Self</div></li></ul>
+      <div class="p-add"><button type="button" class="p-btn dAdd">+ Add another member</button><div class="p-menu" hidden></div><p class="p-limit"></p></div></div></div></div></div>`;
+  function bindDeps() {
+    const d = $("#deps"); if (!d) return; let members = ["Spouse", "Child 1"]; const list = $(".p-mlist", d), add = $(".dAdd", d), menu = $(".p-menu", d);
+    const row = rel => { const tmp = document.createElement("ul"); tmp.innerHTML = `<li class="p-m" data-rel="${attr(rel)}"><div><span><span class="rel">${esc(rel)}</span><span class="nm">${esc(NAMES[rel])}</span></span><button type="button" class="p-del" aria-label="Delete ${attr(rel)}">Delete</button></div></li>`; return tmp.firstElementChild; };
+    const refresh = () => { setNum($(".dCount", d), members.length, n => `${Math.round(n)} of ${LIMIT}`, true); const full = members.length >= LIMIT; add.disabled = full;
+      $(".p-limit", d).textContent = full ? "Limit reached for this policy. Delete someone to add a different relation." : "";
+      menu.innerHTML = ELIG.filter(r => !members.includes(r)).map(r => `<button type="button" data-rel="${attr(r)}">${esc(r)}</button>`).join(""); if (full) menu.hidden = true; };
+    members.forEach(m => list.appendChild(row(m)));
+    add.addEventListener("click", () => { menu.hidden = !menu.hidden; const m = MO(); if (!menu.hidden && m) m.animate($$("button", menu), { opacity: [0, 1], y: [-6, 0] }, { delay: m.stagger(.03), duration: .2 }); });
+    menu.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; members.push(b.dataset.rel); menu.hidden = true; const li = row(b.dataset.rel); li.style.display = "none"; list.appendChild(li); grow(li, true); refresh(); });
+    list.addEventListener("click", e => { const b = e.target.closest(".p-del"); if (!b) return; const li = b.closest(".p-m"); members = members.filter(x => x !== li.dataset.rel); grow(li, false, () => li.remove()); refresh(); });
+    refresh();
+  }
+  /* 04 rule -> design sequence with a proposed inline warning */
+  const lockHTML = () => `<div class="seq" id="seq">
+      <div class="seq-n"><span class="ln"></span><span class="k">Product rule</span><p>Some companies won't let you add parents back once you drop their cover.</p></div>
+      <div class="seq-n"><span class="ln"></span><span class="k">What could go wrong</span><p>Someone removes parents to save money, without seeing the consequence.</p></div>
+      <div class="seq-n"><span class="ln"></span><span class="k">What I'd change next</span><p>A calm, inline warning at the moment of removal, with an acknowledgement.</p></div>
+      <div class="seq-ui"><div class="demo-cap" style="margin-bottom:10px"><span><b>Try it.</b> Switch parents' cover off. <span class="p-tag">Proposed</span></span><span>The shipped design confirms this on the welcome page.</span></div>
+        <div class="mini" id="lock"><div class="p-body"><div class="p-section" style="margin:0"><div class="p-pol-h"><h4>Parental Policy <span class="p-badge">RENEWAL</span></h4><span class="pr">@ ${inr(PAR_P)} / yr</span>${toggleHTML("lkT", "Parental policy", true)}</div>
+          <div class="p-rel"><b>Covered last year</b><span>Father</span><span>Mother</span></div>
+          <div class="p-warn" hidden><b class="w1">Parents' cover will be removed</b><span class="w2">You won't be able to add them back during the next enrolment period.</span>
+            <label class="p-check w3"><input type="checkbox" class="lkAck"><span class="p-box">${CHECK}</span>I understand</label></div>
+          <p class="p-limit lkDone" style="padding:0 18px 14px;margin:0"></p></div></div></div></div>
+    </div>`;
+  function bindLock() {
+    const L0 = $("#lock"); if (!L0) return; const tg = $("#lkT", L0), w = $(".p-warn", L0), ack = $(".lkAck", L0), done = $(".lkDone", L0);
+    tg.addEventListener("change", () => {
+      const m = MO(); done.textContent = ""; ack.checked = false;
+      if (!tg.checked) { w.hidden = false; grow(w, true); if (m) m.animate($$(".w1,.w2,.w3", w), { opacity: [0, 1], y: [6, 0] }, { delay: m.stagger(.22, { startDelay: .1 }), duration: .3 }); }
+      else grow(w, false, () => { w.hidden = true; w.style.display = ""; });
+    });
+    ack.addEventListener("change", () => { if (ack.checked) { done.textContent = "Parents' cover removed. You can still switch it back on before you submit."; const m = MO(); if (m) m.animate(done, { opacity: [0, 1], y: [4, 0] }, { duration: .25 }); } else done.textContent = ""; });
+  }
+  /* 05 extras stay closed */
+  const optHTML = () => `<div class="demo-wrap"><div class="demo-cap"><span><b>Try it.</b> Switch a policy on. Then add a top-up to unlock flex.</span><span>Example prices</span></div>
+    <div class="mini" id="opt"><div class="p-body">
+      ${[["par", "Parental Policy", ["Father", "Mother"], PAR_P], ["sib", "Sibling Policy", ["Brother", "Sister"], SIB_P]].map(([k, n, rels, p]) => `<div class="p-section"><div class="p-pol-h"><h4>${n} <span class="p-badge">FLOATER POLICY</span></h4><span class="pr">@ ${inr(p)} / yr</span>${toggleHTML("o-" + k, n)}</div>
+        <div class="p-rel"><b>Eligible relations (Self + 2)</b>${rels.map(r => `<span>${r}</span>`).join("")}</div>
+        <div class="p-collapse"><div><div class="p-row"><label>Sum insured</label><span class="p-select" style="display:inline-block">₹3,00,000</span></div></div></div></div>`).join("")}
+      <div class="p-section" style="margin:0"><div class="p-pol-h"><h4>Integrated Flex Options</h4><span class="pr">Top up</span>${toggleHTML("o-top", "Add a top up")}</div>
+        <div class="p-flex locked"><p class="p-flex-note">📌 Add top up to unlock flex</p>${FLEX.slice(0, 2).map(f => `<div class="p-flex-row"><span>I wish to opt ${esc(f.name)} <em>@ ${inr(f.p)}</em></span>${toggleHTML("o-f" + f.k, f.name, false, true)}</div>`).join("")}</div></div>
+    </div><div class="p-foot"><span class="p-total">Total Premium <b class="oPay">₹0</b> <small>yearly</small></span></div></div></div>`;
+  function bindOpt() {
+    const o = $("#opt"); if (!o) return; const tot = () => ["par", "sib"].reduce((a, k) => a + ($("#o-" + k, o).checked ? (k === "par" ? PAR_P : SIB_P) : 0), 0) + ($("#o-top", o).checked ? 4500 : 0) + FLEX.slice(0, 2).reduce((a, f) => a + ($("#o-f" + f.k, o).checked ? f.p : 0), 0);
+    ["par", "sib"].forEach(k => $("#o-" + k, o).addEventListener("change", e => { e.target.closest(".p-section").querySelector(".p-collapse").classList.toggle("open", e.target.checked); setNum($(".oPay", o), tot(), inr, true); }));
+    $("#o-top", o).addEventListener("change", e => { const on = e.target.checked, fx = $(".p-flex", o); fx.classList.toggle("locked", !on); $(".p-flex-note", fx).textContent = on ? "Top up added (3 Lac · ₹4,500). Flex is now available." : "📌 Add top up to unlock flex";
+      FLEX.slice(0, 2).forEach(f => { const x = $("#o-f" + f.k, o); x.disabled = !on; if (!on) x.checked = false; }); setNum($(".oPay", o), tot(), inr, true); });
+    FLEX.slice(0, 2).forEach(f => $("#o-f" + f.k, o).addEventListener("change", () => setNum($(".oPay", o), tot(), inr, true)));
+  }
+  /* floater */
+  const POOL = 500000, CLAIMS = [[1, 200000], [2, 100000]], FAM = ["Ananya", "Rohan", "Myra", "Kabir"];
+  const floaterHTML = () => `<div class="demo-wrap"><div class="demo-cap"><span><b>Floater, explained.</b> One ₹5,00,000 pool for the whole family.</span><span>Explainer</span></div>
+    <div class="mini"><div class="floater" id="floater"><div class="pool-top"><span><b class="flLeft">₹5,00,000</b> left for everyone</span><span class="flSay">No claims yet</span></div>
+      <div class="pool-bar"><i></i></div><ul class="fam">${FAM.map((f, i) => `<li data-i="${i}"><span>${f}</span><b>₹0 used</b></li>`).join("")}</ul>
+      <div class="fl-foot"><button type="button" class="p-btn flBtn">Simulate a claim</button></div></div></div></div>`;
+  function bindFloater() {
+    const f = $("#floater"); if (!f) return; let step = 0, used = 0; const btn = $(".flBtn", f), bar = $(".pool-bar i", f), lis = $$(".fam li", f);
+    const paint = () => { const m = MO(), k = (POOL - used) / POOL; if (m) m.animate(bar, { scaleX: k }, SOFT); else bar.style.transform = `scaleX(${k})`; setNum($(".flLeft", f), POOL - used, inr, true); };
+    btn.addEventListener("click", () => {
+      if (step >= CLAIMS.length) { step = 0; used = 0; lis.forEach(l => { l.classList.remove("hit"); $("b", l).textContent = "₹0 used"; }); $(".flSay", f).textContent = "No claims yet"; btn.textContent = "Simulate a claim"; paint(); return; }
+      const [who, amt] = CLAIMS[step++]; used += amt; const li = lis[who]; li.classList.add("hit"); $("b", li).textContent = `${lac(amt)} used`;
+      const m = MO(); if (m) m.animate(li, { y: [-4, 0] }, SNAPPY);
+      $(".flSay", f).textContent = `${FAM[who]} claims ₹${amt / 100000}L, from the same pool`; btn.textContent = step >= CLAIMS.length ? "Reset" : "Simulate another claim"; paint();
+    });
+  }
+  /* configuration: same structure, different settings (FLIP between them) */
+  const CO = [
+    { n: "Company A", c: "#0E5A8A", login: "Email + OTP", rel: ["Spouse", "Children", "Father", "Mother"], pol: ["Parental policy", "Sibling policy", "Integrated flex"] },
+    { n: "Company B", c: "#7A2E8E", login: "Username + password", rel: ["Partner", "Children", "Father-in-law", "Mother-in-law"], pol: ["Parent-in-law policy", "Standalone flex"] },
+    { n: "Company C", c: "#1D7A55", login: "Single sign-on", rel: ["Spouse", "Children"], pol: ["Top-up only"] }
+  ];
+  const configHTML = () => `<div class="cfg" id="cfg"><div class="cfg-tabs" role="tablist" aria-label="Company settings"><span class="cfg-ind" aria-hidden="true"></span>${CO.map((c, i) => `<button type="button" role="tab" aria-selected="${!i}" data-i="${i}"><i style="background:${c.c}"></i>${c.n}</button>`).join("")}</div>
+      <div class="mini" style="--brand:${CO[0].c}"><div class="cfg-head"><span class="cfg-logo">A</span><b class="cfg-name">${CO[0].n}</b><span class="cfg-login">${CO[0].login}</span></div>
+        <div class="cfg-k">STEP 1 OF 3 · BASE POLICY · ELIGIBLE RELATIONS</div><div class="cfg-chips"></div><div class="cfg-k">OPTIONAL POLICIES</div><div class="cfg-pols"></div><div class="cfg-cta"><span>Save and proceed</span></div></div>
+      <p class="cfg-cap">Illustration: the layout and components stay; only the settings change.</p></div>`;
+  function bindConfig() {
+    const c = $("#cfg"); if (!c) return; const box = $(".mini", c), chips = $(".cfg-chips", c), pols = $(".cfg-pols", c), tabs = $$("[role=tab]", c), ind = $(".cfg-ind", c);
+    const place = (i, anim) => { const b = tabs[i], m = anim ? MO() : null; const to = { x: b.offsetLeft, width: b.offsetWidth }; if (m) m.animate(ind, { x: to.x, width: to.width + "px" }, SNAPPY); else { ind.style.transform = `translateX(${to.x}px)`; ind.style.width = to.width + "px"; } };
+    function diff(container, items, cls) {
+      const m = MO(), first = new Map($$(":scope > [data-k]", container).map(el => [el.dataset.k, el.getBoundingClientRect()]));
+      const keep = new Set(items);
+      $$(":scope > [data-k]", container).forEach(el => { if (!keep.has(el.dataset.k)) el.remove(); });
+      items.forEach((k, i) => { let el = $(`:scope > [data-k="${CSS.escape(k)}"]`, container); if (!el) { el = document.createElement(cls === "chip" ? "span" : "div"); el.dataset.k = k; el.innerHTML = cls === "chip" ? esc(k) : `<span>${esc(k)}</span><i></i>`; el._new = true; } container.appendChild(el); });
+      if (!m) return;
+      $$(":scope > [data-k]", container).forEach(el => { const r = el.getBoundingClientRect(), f = first.get(el.dataset.k);
+        if (el._new) { el._new = false; m.animate(el, { opacity: [0, 1], scale: [.92, 1] }, { ...SOFT, delay: .05 }); }
+        else if (f) m.animate(el, { x: [f.left - r.left, 0], y: [f.top - r.top, 0] }, SOFT); });
+    }
+    const set = (i, anim) => { const d = CO[i]; box.style.setProperty("--brand", d.c); $(".cfg-name", c).textContent = d.n; $(".cfg-logo", c).textContent = d.n.slice(-1); $(".cfg-login", c).textContent = d.login;
+      const m = anim ? MO() : null; if (m) m.animate($$(".cfg-name,.cfg-login,.cfg-logo", c), { opacity: [0, 1], y: [4, 0] }, { duration: .25 });
+      diff(chips, d.rel, "chip"); diff(pols, d.pol, "pol"); tabs.forEach((b, j) => b.setAttribute("aria-selected", String(j === i))); place(i, anim); };
+    tabs.forEach(b => b.addEventListener("click", () => set(+b.dataset.i, true)));
+    set(0, false); window.addEventListener("resize", () => place(tabs.findIndex(b => b.getAttribute("aria-selected") === "true"), false));
+  }
+
+  /* draggable horizontal track with spring snapping (native swipe on phones) */
+  function bindTrack(wrap) {
+    const tr = $(".track", wrap), items = $$(":scope > figure", tr), dots = $$(".track-dots i", wrap), [prev, nxt] = $$(".track-btns button", wrap);
+    let x = 0, idx = 0;
+    const max = () => Math.max(0, tr.scrollWidth - wrap.clientWidth + parseFloat(getComputedStyle(wrap).paddingLeft) * 2);
+    const offsets = () => items.map(it => Math.min(it.offsetLeft - items[0].offsetLeft, max()));
+    const setDots = () => { dots.forEach((d, i) => d.classList.toggle("on", i === idx)); if (prev) { prev.disabled = idx === 0; nxt.disabled = idx >= items.length - 1 || x >= max() - 2; } };
+    const goTo = (i, v = 0) => { idx = Math.max(0, Math.min(items.length - 1, i)); const to = -offsets()[idx]; const m = MO();
+      if (m) m.animate(tr, { x: to }, { type: "spring", stiffness: 260, damping: 32, velocity: v }); else tr.style.transform = `translateX(${to}px)`; x = -to; setDots(); };
+    prev && prev.addEventListener("click", () => goTo(idx - 1)); nxt && nxt.addEventListener("click", () => goTo(idx + 1));
+    if (small()) { wrap.addEventListener("scroll", () => { const w = items[0].offsetWidth + 20; idx = Math.round(wrap.scrollLeft / w); setDots(); }, { passive: true }); setDots(); return; }
+    let down = false, sx = 0, sx0 = 0, lastX = 0, lastT = 0, vel = 0, moved = false;
+    tr.addEventListener("pointerdown", e => { down = true; moved = false; sx = e.clientX; sx0 = x; lastX = e.clientX; lastT = performance.now(); vel = 0; tr.classList.add("dragging"); tr.setPointerCapture(e.pointerId); });
+    tr.addEventListener("pointermove", e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 3) moved = true; let nx = sx0 - dx; const mx = max();
+      if (nx < 0) nx = nx / 3; if (nx > mx) nx = mx + (nx - mx) / 3; x = nx; tr.style.transform = `translateX(${-x}px)`;
+      const now = performance.now(); vel = (e.clientX - lastX) / Math.max(1, now - lastT) * 1000; lastX = e.clientX; lastT = now; });
+    const up = () => { if (!down) return; down = false; tr.classList.remove("dragging"); const proj = x - vel * .18, offs = offsets();
+      let best = 0; offs.forEach((o, i) => { if (Math.abs(o - proj) < Math.abs(offs[best] - proj)) best = i; }); goTo(best, vel); };
+    tr.addEventListener("pointerup", up); tr.addEventListener("pointercancel", up);
+    tr.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+    wrap.addEventListener("keydown", e => { if (e.key === "ArrowRight") goTo(idx + 1); if (e.key === "ArrowLeft") goTo(idx - 1); });
+    window.addEventListener("resize", () => goTo(idx)); setDots();
+  }
+  /* before / after: one frame, a divider you can drag */
+  function bindCompare(cmp) {
+    const input = $("input", cmp), knob = $(".knob", cmp); let pos = 50;
+    const apply = p => { pos = Math.max(0, Math.min(100, p)); cmp.style.setProperty("--pos", pos + "%"); input.value = pos; input.setAttribute("aria-valuetext", `${Math.round(100 - pos)}% after, ${Math.round(pos)}% before`); };
+    const fromEvent = e => { const r = cmp.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+    let drag = false, jump = null;
+    cmp.addEventListener("pointerdown", e => { drag = true; cmp.setPointerCapture(e.pointerId); const m = MO(), target = fromEvent(e);
+      if (m) { jump = m.animate(pos, target, { type: "spring", stiffness: 500, damping: 40, onUpdate: v => apply(v) }); m.animate(knob, { scale: 1.12 }, SNAPPY); } else apply(target); });
+    cmp.addEventListener("pointermove", e => { if (!drag) return; if (jump) { jump.stop(); jump = null; } apply(fromEvent(e)); });
+    const end = () => { if (!drag) return; drag = false; const m = MO(); if (m) m.animate(knob, { scale: 1 }, SNAPPY); };
+    cmp.addEventListener("pointerup", end); cmp.addEventListener("pointercancel", end);
+    input.addEventListener("input", () => apply(+input.value));
+    cmp.addEventListener("pointerenter", () => { const m = MO(); if (m && !drag) m.animate(knob, { scale: 1.06 }, SNAPPY); });
+    cmp.addEventListener("pointerleave", () => { const m = MO(); if (m && !drag) m.animate(knob, { scale: 1 }, SNAPPY); });
+    apply(50);
+  }
+
+  /* ================= PAGE ================= */
+  function iaSVG() {
+    const C0 = { card: "#FFFFFF", line: "#E4E6EA", ink: "#1F2328", body: "#4B5563", muted: "#6B7280", pink: "#C8175F", pinkBg: "#FDE8F1" }, F = 'font-family="Inter, system-ui, sans-serif"';
+    const r = (x, y, w, h, rx, fill, st) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}"${st ? ` stroke="${st}" stroke-width="1.5"` : ""}/>`;
+    const tx = (x, y, s, size, w, fill) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${w}" fill="${fill}" ${F}>${s}</text>`;
+    const node = (x, y, wd, title, items, irr) => `<g class="ia-n">${r(x, y, wd, 64 + items.length * 30, 16, irr ? C0.pinkBg : C0.card, irr ? C0.pink : C0.line)}${tx(x + 20, y + 36, title, 17, 700, irr ? "#6E0C33" : C0.ink)}${items.map((it, i) => tx(x + 20, y + 68 + i * 30, "· " + it, 14, 400, C0.body)).join("")}</g>`;
+    return `<svg viewBox="0 0 1600 800" role="img" aria-label="Rule map: each coverage rule placed at the step where it applies">${r(0, 0, 1600, 800, 0, "#FAFBFC")}
+      ${tx(70, 80, "Who can be covered, and when", 30, 700, C0.ink)}${tx(70, 114, "Every rule from the PRD, placed at the step where it applies.", 16, 400, C0.body)}
+      ${node(70, 160, 330, "Base policy", ["Pre-selected for everyone", "You + 3, 5 or 7 family", "Shared or one each", "Claim in progress: locked"])}
+      ${node(440, 160, 330, "Top-up", ["Only if offered", "Same people as base", "Shown as base + top-up"])}
+      ${node(810, 160, 330, "Parents' cover", ["Parents, or in-laws if allowed", "No mix at some companies", "Leave once: can't rejoin"], 1)}
+      ${node(1180, 160, 350, "Flex benefits", ["Switch on, then pick", "Integrated flex needs top-up", "Price with or without tax"])}
+      <line x1="70" y1="440" x2="1530" y2="440" stroke="${C0.line}" stroke-width="2"/>
+      ${node(70, 470, 520, "Before the window", ["HR uploads records", "Company settings: limits, labels, login"])}
+      ${node(630, 470, 420, "During the window", ["Save a draft and come back", "Renewals pre-filled", "Reminders to non-submitters"])}
+      ${node(1090, 470, 440, "After the window", ["Choices locked", "New baby or spouse: 30/60/90 days", "Everything else view-only"])}
+      ${tx(70, 750, "Rules belong to each company's settings; the screens only decide when people see them.", 16, 500, C0.muted)}</svg>`;
+  }
+  function block(b) {
+    if (typeof b === "string") return `<p data-a="text">${t(b)}</p>`;
+    if (b.h3) return `<h3 data-a="text">${t(b.h3)}</h3>`;
+    if (b.steps) return `<ol class="steps" data-a="seq" style="--n:${b.steps.length}">${b.steps.map(s => `<li><span class="dot">${icon(s.icon)}</span><b>${t(s.title)}</b><span>${t(s.text)}</span></li>`).join("")}</ol>`;
+    if (b.chain) return `<div class="chain-wrap" data-a="chain"><ol class="chain">${b.chain.map((c, i) => `<li>${i ? '<i aria-hidden="true"></i>' : ""}<span>${esc(c)}</span></li>`).join("")}</ol><p class="chain-note">${t(b.note)}</p></div>`;
+    if (b.tiles) return `<div class="tiles" data-a="seq" style="--cols:${b.cols || 2}">${b.tiles.map(x => `<div class="tile ${x.tone || ""}"><span class="ic">${icon(x.icon)}</span><b>${t(x.title)}</b><p>${t(x.text)}</p></div>`).join("")}</div>`;
+    if (b.hmw) return `<div class="hmw" data-a="ui"><span>${esc(b.label)}</span><p>${t(b.hmw)}</p></div>`;
+    if (b.rulemap) return `<figure class="figure" data-a="clip"><div class="frame">${iaSVG()}</div><figcaption>${t(b.caption)}</figcaption></figure>`;
+    if (b.findings) return `<ol class="findings" data-a="seq">${b.findings.map((f, i) => `<li class="fd ${f.tone || ""}"><div><span class="fd-k">Insight ${i + 1}</span><p>${t(f.found)}</p></div><span class="fd-arrow" aria-hidden="true">${icon("arrowL", "flip")}</span><div class="fd-b"><span class="fd-k">What it meant for the design</span><p>${t(f.meant)}</p></div></li>`).join("")}</ol>${b.note ? `<p class="note" data-a="text">${t(b.note)}</p>` : ""}`;
+    if (b.chips) return `<ul class="chips" data-a="seq">${b.chips.map(c => `<li>${t(c)}</li>`).join("")}</ul>`;
+    if (b.ruleflow) return `<ol class="rflow" data-a="flow">${b.ruleflow.map(r => `<li class="rf-row ${r.tone || ""}"><div class="rf-step"><span class="rf-k">Product rule</span><p>${t(r.rule)}</p></div><div class="rf-step"><span class="rf-k">What could go wrong</span><p>${t(r.risk)}</p></div><div class="rf-step resp"><span class="rf-k">Design response</span><p>${t(r.response)}</p></div></li>`).join("")}</ol>`;
+    if (b.explore) return trackHTML(b.explore, "Before, iteration and final", true);
+    if (b.gallery) return trackHTML(b.gallery, "Final screens");
+    if (b.decision) { const d = b.decision; return `<article class="decision ${d.tone || ""}" data-a="text"><div><div class="hd"><span class="d-num">${esc(d.num)}</span></div><h3>${t(d.title)}</h3></div><dl><div><dt>The problem</dt><dd>${t(d.problem)}</dd></div><div><dt>What I changed</dt><dd>${t(d.changed)}</dd></div><div><dt>Why</dt><dd>${t(d.why)}</dd></div></dl></article>`; }
+    if (b.story) return `<div data-a="ui">${storyHTML()}</div>`;
+    if (b.calc) return `<div data-a="ui">${calcHTML()}</div>`;
+    if (b.deps) return `<div data-a="ui">${depsHTML()}</div>`;
+    if (b.lockseq) return `<div data-a="seqline">${lockHTML()}</div>`;
+    if (b.optional) return `<div data-a="ui">${optHTML()}</div>`;
+    if (b.floater) return `<div data-a="ui">${floaterHTML()}</div>`;
+    if (b.config) return `<div data-a="ui">${configHTML()}</div>`;
+    if (b.compare) { const c = b.compare; return `<div class="compare" data-a="clip" style="aspect-ratio:${c.ratio}"><img src="${attr(c.before.src)}" alt="${attr(c.before.alt)}" loading="lazy"><div class="after"><img src="${attr(c.after.src)}" alt="${attr(c.after.alt)}" loading="lazy"></div>
+      <span class="tag b">Before</span><span class="tag a">After</span><div class="divider"><span class="knob">${icon("arrowsH")}</span></div>
+      <input type="range" min="0" max="100" step=".5" value="50" aria-label="Compare before and after"></div><p class="cmp-cap" data-a="text">${t(c.caption)}</p>`; }
+    if (b.versus) return `<div class="versus" data-a="seq">${b.versus.map(v => `<div class="vs-row"><div class="w">${t(v.where)}</div><div class="b"><span class="lbl">${esc(b.labels[0])}</span><p>${t(v.before)}</p></div><div class="a"><span class="lbl">${esc(b.labels[1])}</span><p>${t(v.after)}</p></div></div>`).join("")}</div>`;
+    if (b.split) return `<div class="split" data-a="seq">${b.split.map(c => `<div class="sp ${c.tone || ""}"><p class="sp-k">${esc(c.title)}</p><ul>${c.items.map(i => `<li>${t(i)}</li>`).join("")}</ul></div>`).join("")}</div>`;
+    if (b.note && Object.keys(b).length === 1) return `<p class="note" data-a="text">${t(b.note)}</p>`;
+    if (b.metrics) return `<div data-a="text"><span class="metrics-k">${esc(b.metrics.label)}</span><div class="metrics">${b.metrics.items.map(x => `<div class="metric"><span class="v" data-count="${x.value}" data-fmt="${x.fmt}">${fmtMetric(x.value, x.fmt)}</span><span class="l">${esc(x.label)}</span><span class="c">${t(x.line)}</span></div>`).join("")}</div></div>`;
+    if (b.hbars) { const H = b.hbars, mx = Math.max(...H.rows.map(r => r[1])); return `<ul class="hbars" data-a="bars">${H.rows.map(([l, n]) => `<li><span class="hb-l">${esc(l)}</span><span class="hb-bar" aria-hidden="true"><i style="width:${(n / mx * 100).toFixed(1)}%"></i></span><span class="hb-v">${n.toLocaleString("en-IN")}</span></li>`).join("")}</ul><p class="hb-of">${esc(H.of)}</p>`; }
+    return "";
+  }
+  const fmtMetric = (v, f) => f === "pct" ? v.toFixed(1) + "%" : f === "dec2" ? v.toFixed(2) : Math.round(v).toLocaleString("en-US");
+  function trackHTML(items, label, labelled) {
+    return `<div class="track-wrap" data-a="track" tabindex="0" role="region" aria-label="${attr(label)}, drag or use arrow keys"><div class="track">${items.map(s => `<figure><div class="shot${(s.ratio || "").startsWith("1339") ? " contain" : ""}"><img src="${attr(s.src)}" alt="${attr(s.alt)}" loading="lazy" draggable="false"></div>
+      <figcaption>${labelled ? `<span class="k">${esc(s.label)}</span><b>${esc(s.title)}</b>` : `<b>${esc(s.label)}</b>`}<span>${t(s.caption)}</span></figcaption></figure>`).join("")}</div>
+      <div class="track-ui"><div class="track-dots" aria-hidden="true">${items.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div><div class="track-btns"><button type="button" aria-label="Previous">${icon("arrowL")}</button><button type="button" aria-label="Next">${icon("arrowL", "flip")}</button></div></div></div>`;
+  }
+
+  const hero = `<section class="panel hero" id="overview" aria-labelledby="heroTitle">
+      <div class="hero-top" data-h="meta"><span><b>${esc(M.role)}</b> · ${esc(M.team)}</span><span><b>${esc(M.clients)}</b> · ${esc(M.domain)}</span></div>
+      <div class="hero-copy"><h1 id="heroTitle"><span data-h="t1">Pre-Enrolment</span><span data-h="t2">Portal</span></h1>
+        <div><p class="lede" data-h="sub">${t(M.subtitle)}</p><p class="intro" data-h="intro">${t(M.intro)}</p></div></div>
+    </section>
+    <section class="panel stage" aria-label="Interactive prototype"><div class="stage-in" data-h="stage">${portalShell("portal")}
+      <div class="stage-hint"><span><b>Click through it.</b> Confirm the checkbox, change the cover, add family, then submit.</span><span>Rebuilt from the final design · example data · review step follows the PRD</span></div></div></section>
+    <section class="panel skim" aria-label="In 20 seconds" data-a="seq">${M.summary.map(x => `<div><h3>${esc(x.h)}</h3>${x.list ? `<ul>${x.list.map(i => `<li>${t(i)}</li>`).join("")}</ul>` : `<p>${t(x.text)}</p>`}</div>`).join("")}</section>`;
+  const pad = n => String(n).padStart(2, "0");
+  const chapters = C.chapters.map((ch, ci) => {
+    const first = ch.blocks[0], intro = typeof first === "string" ? first : "", rest = intro ? ch.blocks.slice(1) : ch.blocks;
+    return `<section class="panel chapter${ch.major ? " major" : ""}" id="${ch.id}" aria-labelledby="${ch.id}-h">
+      <div class="p-head" data-a="head">${ch.major ? '<span class="rule-mark" aria-hidden="true"></span>' : ""}${icon(ch.icon, "p-ico")}<p class="sub">${pad(ci + 2)} — ${esc(ch.nav)}</p><h2 id="${ch.id}-h">${t(ch.title)}</h2>${intro ? `<p class="p-intro">${t(intro)}</p>` : ""}</div>
+      ${rest.map(block).join("")}</section>`; }).join("");
+  $("#page").innerHTML = hero + chapters;
+  $("#foot").innerHTML = `<span>${esc(M.title)} · case study</span><a href="#overview">Back to top</a>`;
+  $("#backHome").innerHTML = `${icon("arrowL")}${esc(M.back.label)}`; $("#backHome").href = M.back.href;
+  $("#links").innerHTML = `<span class="nav-ind" id="navInd" aria-hidden="true"></span>` + C.nav.map(g => `<li><a href="#${g.chapters[0]}">${esc(g.label)}</a></li>`).join("");
+  $("#menuList").innerHTML = [{ id: "overview", nav: "Overview" }, ...C.chapters].map((c, i) => `<li><a href="#${c.id}"><small>${pad(i + 1)}</small>${esc(c.nav)}</a></li>`).join("");
+  document.title = M.title;
+
+  /* toast */
+  let tt; function toast(msg) { let el = $("#toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); } el.textContent = msg; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 3200); }
+
+  /* interactive pieces */
+  mountPortal($("#portal")); bindStory(); bindCalc(); bindDeps(); bindLock(); bindOpt(); bindFloater(); bindConfig();
+  $$(".track-wrap").forEach(bindTrack); $$(".compare").forEach(bindCompare);
+
+  /* menu */
+  const menu = $("#menu"), burger = $("#burger");
+  burger.onclick = () => { menu.hidden = false; requestAnimationFrame(() => menu.classList.add("open")); burger.setAttribute("aria-expanded", "true"); };
+  const closeMenu = () => { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); setTimeout(() => { menu.hidden = true; }, 260); };
+  $("#menuClose").onclick = closeMenu; menu.onclick = e => { if (e.target.closest("a")) closeMenu(); };
+
+  /* nav: active section + spring indicator + progress */
+  const secs = $$("#page > section[id]"), links = $$("#links a"), ind = $("#navInd"), bar = $("#bar");
+  let lastGi = -2;
+  function onScroll() {
+    const h = document.documentElement, max = h.scrollHeight - h.clientHeight; bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    const y = scrollY + innerHeight * .35; let id = "overview"; secs.forEach(s => { if (s.offsetTop <= y) id = s.id; });
+    const gi = C.nav.findIndex(g => g.chapters.includes(id)); if (gi === lastGi) return; lastGi = gi;
+    links.forEach((a, i) => { if (i === gi) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    const a = links[gi]; if (!a) { ind.style.opacity = 0; return; }
+    const to = { x: a.parentElement.offsetLeft, width: a.offsetWidth }, m = MO();
+    if (m && ind.style.opacity === "1") m.animate(ind, { x: to.x, width: to.width + "px" }, { type: "spring", stiffness: 380, damping: 34 });
+    else { ind.style.transform = `translateX(${to.x}px)`; ind.style.width = to.width + "px"; }
+    ind.style.opacity = 1;
+  }
+  addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true }); addEventListener("resize", () => { lastGi = -2; onScroll(); }); onScroll();
+
+  /* ================= MOTION CHOREOGRAPHY ================= */
+  const m = MO();
+  if (!m) { document.documentElement.classList.remove("anim"); return finish(); }
+  const H = k => $(`[data-h="${k}"]`);
+  /* hero: copy first, soft and sharp; then the product settles into place */
+  m.animate([H("t1"), H("t2")], { opacity: [0, 1], y: [24, 0], filter: ["blur(8px)", "blur(0px)"] }, { ...TEXT, delay: m.stagger(.08) });
+  m.animate(H("sub"), { opacity: [0, 1], y: [16, 0], filter: ["blur(6px)", "blur(0px)"] }, { ...TEXT, delay: .16 });
+  m.animate(H("intro"), { opacity: [0, 1], y: [16, 0] }, { ...TEXT, delay: .24 });
+  m.animate(H("meta"), { opacity: [0, 1] }, { duration: .5, delay: .32 });
+  m.animate(H("stage"), { opacity: [0, 1], y: [48, 0], scale: [.96, 1], filter: ["blur(6px)", "blur(0px)"] }, { type: "spring", stiffness: 90, damping: 20, delay: .42 });
+  const mob = small(), Y = mob ? 12 : 24;
+  /* each kind of content enters its own way, once */
+  const enter = {
+    text: el => m.animate(el, { opacity: [0, 1], y: [Y * .7, 0] }, TEXT),
+    head: el => { const parts = $$(":scope > :not(.rule-mark)", el); m.animate(parts, { opacity: [0, 1], y: [Y * .7, 0] }, { ...TEXT, delay: m.stagger(.06) }); const rm = $(".rule-mark", el); if (rm) m.animate(rm, { scaleX: [0, 1] }, { duration: .8, ease: [.22, 1, .36, 1], delay: .1 }); el.style.opacity = 1; },
+    ui: el => m.animate(el, { opacity: [0, 1], y: [Y * 1.5, 0], scale: [mob ? .98 : .96, 1] }, { type: "spring", stiffness: 110, damping: 22 }),
+    clip: el => m.animate(el, { clipPath: ["inset(0 100% 0 0 round 18px)", "inset(0 0% 0 0 round 18px)"] }, { duration: .9, ease: [.65, 0, .35, 1] }),
+    seq: el => { el.style.opacity = 1; m.animate([...el.children], { opacity: [0, 1], y: [Y * .6, 0] }, { duration: .55, ease: [.22, 1, .36, 1], delay: m.stagger(mob ? .04 : .07) }); },
+    chain: el => { el.style.opacity = 1; const nodes = $$(".chain li", el); m.animate($$(".chain li span", el), { opacity: [0, 1], scale: [.9, 1] }, { ...SOFT, delay: m.stagger(.11) }); m.animate($$(".chain li i", el), { scaleX: [0, 1] }, { duration: .3, delay: m.stagger(.11, { startDelay: .05 }) }); m.animate($(".chain-note", el), { opacity: [0, 1] }, { duration: .4, delay: nodes.length * .11 }); },
+    flow: el => { el.style.opacity = 1; const rows = [...el.children]; rows.forEach((row, i) => { const d = i * .12; m.animate(row, { opacity: [0, 1], y: [Y * .6, 0] }, { duration: .5, delay: d, ease: [.22, 1, .36, 1] });
+      const lineEl = row; m.animate($$(".rf-step", row), { opacity: [0, 1], x: [-8, 0] }, { duration: .4, delay: m.stagger(.18, { startDelay: d + .15 }) }); lineEl.style.setProperty("--l", 1); }); },
+    seqline: el => { el.style.opacity = 1; const ns = $$(".seq-n", el); ns.forEach((n, i) => { m.animate($(".ln", n), { scaleX: [0, 1] }, { duration: .5, delay: i * .35, ease: [.65, 0, .35, 1] }); m.animate([$(".k", n), $("p", n)], { opacity: [0, 1], y: [8, 0] }, { duration: .45, delay: i * .35 + .2 }); });
+      m.animate($(".seq-ui", el), { opacity: [0, 1], y: [16, 0], scale: [.97, 1] }, { type: "spring", stiffness: 110, damping: 22, delay: ns.length * .35 + .1 }); },
+    bars: el => { el.style.opacity = 1; m.animate($$(".hb-bar i", el), { scaleX: [0, 1] }, { duration: .9, ease: [.22, 1, .36, 1], delay: m.stagger(.08) }); m.animate([...el.children], { opacity: [0, 1] }, { duration: .4, delay: m.stagger(.08) }); },
+    track: el => { el.style.opacity = 1; m.animate($$(".track > figure", el), { opacity: [0, 1], x: [mob ? 30 : 80, 0] }, { type: "spring", stiffness: 120, damping: 22, delay: m.stagger(.08) }); }
+  };
+  $$("#page [data-a]").forEach(el => {
+    m.inView(el, () => { el.classList.add("a-in"); (enter[el.dataset.a] || enter.text)(el); }, { amount: .12 });
+  });
+  /* metrics count once, from zero to the validated figure */
+  $$("[data-count]").forEach(el => m.inView(el, () => { const v = +el.dataset.count, f = el.dataset.fmt; m.animate(0, v, { duration: 1.1, ease: [.22, 1, .36, 1], onUpdate: x => { el.textContent = fmtMetric(x, f); } }); setTimeout(() => { el.textContent = fmtMetric(v, f); }, 1200); }, { amount: .6 }));
+  finish();
+
+  function finish() {
+    /* smooth wheel scrolling on desktop */
+    const start = () => { if (reduce || !window.Lenis || !matchMedia("(pointer: fine)").matches || window.__lenis) return; const l = window.__lenis = new window.Lenis({ lerp: .1 });
+      const raf = time => { l.raf(time); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
+      document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute("href"); if (id.length < 2) return; const tg = document.querySelector(id); if (!tg) return; e.preventDefault(); l.scrollTo(tg, { offset: -(innerWidth < 900 ? 70 : 100), duration: 1.1 }); history.replaceState(null, "", id); }); };
+    if (window.Lenis) start(); else addEventListener("load", start);
+  }
+})();
+
+</script>
+</body>
+</html>

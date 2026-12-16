@@ -1,0 +1,4 @@
+body{margin:0;background:var(--bg-page);color:var(--text-body);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+a{color:var(--mint);text-decoration:none}
+a:hover{color:var(--mint-bright)}
+*{box-sizing:border-box}

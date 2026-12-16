@@ -1,0 +1,27 @@
+:root{
+--font-serif:'Newsreader','Tiempos Headline',Georgia,serif;
+--font-sans:-apple-system,'SF Pro Text',BlinkMacSystemFont,system-ui,sans-serif;
+--font-mono:'SF Mono',ui-monospace,'JetBrains Mono',monospace;
+
+--display-xl-size:30px;--display-xl-lh:1.12;--display-xl-ls:-0.3px;
+--display-lg-size:24px;--display-lg-lh:1.18;--display-lg-ls:-0.2px;
+--display-md-size:19px;--display-md-lh:1.25;--display-md-ls:-0.1px;
+--title-size:16px;--title-lh:1.3;--title-ls:-0.1px;--title-weight:600;
+--body-md-size:14px;--body-md-lh:1.45;
+--body-sm-size:12px;--body-sm-lh:1.4;
+--label-caps-size:11px;--label-caps-ls:1.4px;--label-caps-weight:600;
+--label-caps-sm-size:9px;--label-caps-sm-ls:1.2px;
+--price-size:14px;--price-weight:700;--price-strike-size:12px;
+--stat-size:20px;--stat-weight:500;--stat-lh:1.1;
+--button-size:15px;--button-weight:600;
+--tab-size:10px;--tab-weight:500;--tab-ls:0.2px;
+}
+.el-display-xl{font-family:var(--font-serif);font-weight:400;font-size:var(--display-xl-size);line-height:var(--display-xl-lh);letter-spacing:var(--display-xl-ls);color:var(--text-heading)}
+.el-display-lg{font-family:var(--font-serif);font-weight:400;font-size:var(--display-lg-size);line-height:var(--display-lg-lh);letter-spacing:var(--display-lg-ls);color:var(--text-heading)}
+.el-display-md{font-family:var(--font-serif);font-weight:400;font-size:var(--display-md-size);line-height:var(--display-md-lh);letter-spacing:var(--display-md-ls);color:var(--text-heading)}
+.el-title{font-family:var(--font-sans);font-weight:var(--title-weight);font-size:var(--title-size);line-height:var(--title-lh);letter-spacing:var(--title-ls);color:var(--text-heading)}
+.el-body{font-family:var(--font-sans);font-weight:400;font-size:var(--body-md-size);line-height:var(--body-md-lh);color:var(--text-body)}
+.el-body-sm{font-family:var(--font-sans);font-weight:400;font-size:var(--body-sm-size);line-height:var(--body-sm-lh);color:var(--text-body)}
+.el-label-caps{font-family:var(--font-sans);font-weight:var(--label-caps-weight);font-size:var(--label-caps-size);letter-spacing:var(--label-caps-ls);line-height:1.3;text-transform:uppercase;color:var(--text-label)}
+.el-label-caps-sm{font-family:var(--font-sans);font-weight:var(--label-caps-weight);font-size:var(--label-caps-sm-size);letter-spacing:var(--label-caps-sm-ls);line-height:1.3;text-transform:uppercase}
+.el-stat{font-family:var(--font-mono);font-weight:var(--stat-weight);font-size:var(--stat-size);line-height:var(--stat-lh);color:var(--text-heading)}

@@ -1,0 +1,4 @@
+const W=document.documentElement.clientWidth;const bad=[];document.querySelectorAll('main *').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.right>W+1&&!e.closest('.ed-tabs-l,.x-pf-steps,.x-fl-ch,[style*=overflow],.x-rn-ix,.p-mark,.gx-stack,.x-cmp')){const s=getComputedStyle(e);bad.push((e.className.toString()||e.tagName).slice(0,40)+' '+Math.round(r.right))}});
+const imgs=[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src.slice(-30));
+const m=document.querySelector('.p-mark');
+return 'docW '+document.scrollingElement.scrollWidth+'/'+W+' | overflow: '+(bad.slice(0,6).join(', ')||'none')+' | broken imgs: '+(imgs.join(',')||'none')+' | mark '+(m?m.scrollWidth+'/'+m.clientWidth:'-')+' | label tt: '+getComputedStyle(document.querySelector('.x-bl')).textTransform+' | font: '+getComputedStyle(document.querySelector('.x-h2')).fontFamily.split(',')[0]+' loaded='+document.fonts.check('450 40px "Google Sans Flex"');

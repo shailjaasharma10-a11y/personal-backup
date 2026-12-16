@@ -1,0 +1,12 @@
+const [port,url,out]=process.argv.slice(2);
+fetch(`http://127.0.0.1:${port}/json`).then(r=>r.json()).then(l=>{const t=l.find(x=>x.type==='page');const ws=new WebSocket(t.webSocketDebuggerUrl);let id=0;
+const send=(m,p)=>new Promise(res=>{const i=++id;const hh=e=>{const d=JSON.parse(e.data);if(d.id===i){ws.removeEventListener('message',hh);res(d.result)}};ws.addEventListener('message',hh);ws.send(JSON.stringify({id:i,method:m,params:p}))});
+const ev=e=>send('Runtime.evaluate',{expression:'(async()=>{'+e+'})()',awaitPromise:true,returnByValue:true});const sl=ms=>new Promise(r=>setTimeout(r,ms));const fs=require('fs');
+ws.onopen=async()=>{await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});await send('Page.navigate',{url});await sl(4000);
+await ev('const p=document.getElementById("pfocus");scrollTo(0,p.getBoundingClientRect().top+scrollY-140)');await sl(1500);
+let s=await send('Page.captureScreenshot',{format:'jpeg',quality:70});fs.writeFileSync(out+'0.jpg',Buffer.from(s.data,'base64'));
+await ev('document.querySelectorAll(".pf-ob")[1].click()');await sl(1500);
+s=await send('Page.captureScreenshot',{format:'jpeg',quality:70});fs.writeFileSync(out+'1.jpg',Buffer.from(s.data,'base64'));
+await ev('document.querySelector(".pf-all").click()');await sl(1500);
+s=await send('Page.captureScreenshot',{format:'jpeg',quality:70});fs.writeFileSync(out+'2.jpg',Buffer.from(s.data,'base64'));
+ws.close();process.exit(0)};});

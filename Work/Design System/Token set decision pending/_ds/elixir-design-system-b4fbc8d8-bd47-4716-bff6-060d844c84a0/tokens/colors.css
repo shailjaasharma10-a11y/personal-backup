@@ -1,0 +1,32 @@
+:root{
+/* Brand & accent */
+--mint:#22D8BC;--mint-bright:#26DFC4;--mint-deep:#2B9C86;
+--coin-gold-light:#FFE9A8;--coin-gold:#E8B24B;--coin-gold-deep:#A9772A;
+/* Action */
+--cream:#FCFCFC;--cream-text:#141416;--cream-pressed:#E4E4E6;
+--system-blue:#0092FD;
+/* Retail */
+--sale:#D26C3D;--sale-alt:#CB6166;--product-tile:#EEE9E3;
+/* Surfaces */
+--canvas:#18181A;--canvas-pure:#0B0B0C;--surface-card:#252527;--surface-elevated:#1F1F21;--surface-input:#232326;
+--rewards-header-a:#0E3B33;--rewards-header-b:#123F38;
+/* Hairlines */
+--hairline:#FFFFFF12;--hairline-strong:#FFFFFF24;
+/* Text */
+--ink:#F4F4F6;--body:#C9C9D0;--body-soft:#9A9AA2;--muted:#6C6C74;--label-caps-color:#8A8A92;
+--on-mint:#08110F;--on-sale:#FFFFFF;
+/* Semantic */
+--success:#22D8BC;--error:#E5674F;
+
+/* Semantic aliases */
+--bg-page:var(--canvas);--bg-immersive:var(--canvas-pure);
+--surface-1:var(--surface-card);--surface-2:var(--surface-elevated);--surface-field:var(--surface-input);
+--text-heading:var(--ink);--text-body:var(--body);--text-secondary:var(--body-soft);--text-disabled:var(--muted);
+--text-label:var(--label-caps-color);
+--accent:var(--mint);--accent-fg:var(--on-mint);
+--currency:var(--coin-gold);
+--action-bg:var(--cream);--action-fg:var(--cream-text);--action-bg-pressed:var(--cream-pressed);
+--border-subtle:var(--hairline);--border-strong:var(--hairline-strong);
+--rewards-gradient:linear-gradient(160deg,var(--rewards-header-a),var(--rewards-header-b));
+--coin-gradient:radial-gradient(circle at 32% 28%,var(--coin-gold-light) 0%,var(--coin-gold) 46%,var(--coin-gold-deep) 100%);
+}

@@ -1,0 +1,367 @@
+{
+  "meta": {
+    "system": "Bajaj Design System",
+    "version": "2.0",
+    "font": "Rubik",
+    "platform": "mobile-first (App / MWeb)"
+  },
+
+  "color": {
+    "brand": {
+      "primary": "#005DAC",
+      "secondary": "#FF5500",
+      "tertiary": "#FDA416"
+    },
+    "blue": {
+      "100": "#F0F9FF",
+      "200": "#C9E2F8",
+      "300": "#9AC2E4",
+      "400": "#005DAC",
+      "500": "#00437A",
+      "600": "#002747"
+    },
+    "orange": {
+      "100": "#FFEEE5",
+      "200": "#FFB899",
+      "300": "#FF7733",
+      "400": "#FF5500",
+      "500": "#CC4400",
+      "600": "#993300"
+    },
+    "yellowOrange": {
+      "100": "#FFF3E0",
+      "200": "#FEEDAE",
+      "300": "#FDB848",
+      "400": "#FDA416",
+      "500": "#CF8612",
+      "600": "#9F680E"
+    },
+    "green": {
+      "100": "#E8FCCF",
+      "200": "#87B069",
+      "300": "#95C950",
+      "400": "#64A70B",
+      "500": "#568F0A",
+      "600": "#3C6407"
+    },
+    "red": {
+      "100": "#FCEDEE",
+      "200": "#F08F94",
+      "300": "#E96269",
+      "400": "#DA1E28",
+      "500": "#B31921",
+      "600": "#861319"
+    },
+    "gray": {
+      "100": "#F2F2F2",
+      "200": "#DADADA",
+      "300": "#B3B3B3",
+      "400": "#575756",
+      "500": "#2B2B2B",
+      "600": "#1A1A1A"
+    },
+    "blushGray": {
+      "100": "#EFF2F4",
+      "200": "#D2DAE0",
+      "300": "#B3C2CB",
+      "500": "#9AA8B6",
+      "600": "#495D6A"
+    },
+    "white": "#FFFFFF",
+    "black": "#000000",
+    "overlay": "rgba(0,0,0,0.4)"
+  },
+
+  "semantic": {
+    "bg": {
+      "page": "#FFFFFF",
+      "card": "#FFFFFF",
+      "surface": "#EFF2F4",
+      "extralightPrimary": "#F0F9FF",
+      "extralightSuccess": "#E8FCCF",
+      "extralightError": "#FCEDEE",
+      "extralightSecondary": "#FFB899",
+      "extralightTertiary": "#FFF3E0",
+      "extralightGray": "#F2F2F2",
+      "lightGray": "#DADADA",
+      "ashGray": "#B3B3B3",
+      "darkGray": "#575756",
+      "overlay": "rgba(0,0,0,0.4)"
+    },
+    "text": {
+      "primary": "#005DAC",
+      "dark": "#2B2B2B",
+      "default": "#575756",
+      "muted": "#B3B3B3",
+      "white": "#FFFFFF",
+      "error": "#B31921",
+      "success": "#3C6407",
+      "warning": "#CF8612"
+    },
+    "border": {
+      "card": "#EFF2F4",
+      "divider": "#F2F2F2",
+      "input": "#D2DAE0",
+      "inputFocus": "#005DAC",
+      "inputError": "#DA1E28"
+    },
+    "icon": {
+      "primary": "#005DAC",
+      "lightBlue": "#C9E2F8",
+      "blue": "#9AC2E4",
+      "secondaryOrange": "#FF5500",
+      "white": "#FFFFFF",
+      "ashGray": "#B3B3B3",
+      "gray": "#575756",
+      "jetGray": "#2B2B2B",
+      "warning": "#FDA416",
+      "success": "#568F0A",
+      "error": "#B31921"
+    }
+  },
+
+  "typography": {
+    "fontFamily": "Rubik, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    "scale": {
+      "display-lg":    { "size": "56px", "weight": 500, "lineHeight": "64px", "letterSpacing": "-0.02em" },
+      "display-md":    { "size": "44px", "weight": 700, "lineHeight": "53px", "letterSpacing": "-0.02em" },
+      "header-lg":     { "size": "32px", "weight": 700, "lineHeight": "40px", "letterSpacing": "-0.01em" },
+      "header-md":     { "size": "24px", "weight": 700, "lineHeight": "31px", "letterSpacing": "-0.01em" },
+      "header-sm":     { "size": "20px", "weight": 600, "lineHeight": "28px", "letterSpacing": "0" },
+      "header-xs":     { "size": "18px", "weight": 600, "lineHeight": "25px", "letterSpacing": "0" },
+      "subheading-lg": { "size": "16px", "weight": 600, "lineHeight": "24px", "letterSpacing": "0" },
+      "subheading-md": { "size": "14px", "weight": 600, "lineHeight": "21px", "letterSpacing": "0" },
+      "subheading-sm": { "size": "12px", "weight": 600, "lineHeight": "18px", "letterSpacing": "0.01em" },
+      "body-lg":       { "size": "16px", "weight": 400, "lineHeight": "24px", "letterSpacing": "0" },
+      "body-md":       { "size": "14px", "weight": 400, "lineHeight": "21px", "letterSpacing": "0" },
+      "body-sm":       { "size": "12px", "weight": 400, "lineHeight": "18px", "letterSpacing": "0.01em" },
+      "body-xs":       { "size": "10px", "weight": 400, "lineHeight": "14px", "letterSpacing": "0.02em" },
+      "label-lg":      { "size": "14px", "weight": 500, "lineHeight": "20px", "letterSpacing": "0.01em" },
+      "label-md":      { "size": "12px", "weight": 500, "lineHeight": "17px", "letterSpacing": "0.02em" },
+      "label-sm":      { "size": "10px", "weight": 500, "lineHeight": "14px", "letterSpacing": "0.03em" },
+      "label-xs":      { "size": "8px",  "weight": 500, "lineHeight": "11px", "letterSpacing": "0.04em" }
+    }
+  },
+
+  "spacing": {
+    "xs":  "4px",
+    "sm":  "8px",
+    "md":  "12px",
+    "lg":  "16px",
+    "xl":  "24px",
+    "2xl": "32px",
+    "3xl": "48px",
+    "4xl": "64px",
+    "screenMargin": "16px",
+    "cardGap": "12px",
+    "sectionGap": "24px",
+    "inputHeight": "44px",
+    "touchTarget": "44px"
+  },
+
+  "radius": {
+    "xs":   "4px",
+    "sm":   "8px",
+    "md":   "12px",
+    "lg":   "16px",
+    "full": "9999px"
+  },
+
+  "elevation": {
+    "0": "none",
+    "1": "0 1px 3px rgba(0,0,0,0.08)",
+    "2": "0 4px 12px rgba(0,0,0,0.12)",
+    "3": "0 8px 24px rgba(0,0,0,0.16)",
+    "4": "0 12px 32px rgba(0,0,0,0.20)"
+  },
+
+  "border": {
+    "widthDefault": "1px",
+    "widthThick": "2px",
+    "style": "solid"
+  },
+
+  "iconography": {
+    "style": "outlined",
+    "defaultSize": "24px",
+    "smallSize": "20px",
+    "largeSize": "32px",
+    "strokeWidth": "1.5px",
+    "defaultColor": "#575756",
+    "activeColor": "#005DAC"
+  },
+
+  "components": {
+    "button": {
+      "sizes": {
+        "S": { "height": "24px", "radius": "4px", "font": "body-sm", "paddingH": "8px" },
+        "M": { "height": "40px", "radius": "8px", "font": "header-xs", "paddingH": "12px" },
+        "L": { "height": "48px", "radius": "8px", "font": "header-xs", "paddingH": "12px" }
+      },
+      "variants": {
+        "filled":    { "bg": "#005DAC", "text": "#FFFFFF", "border": "none" },
+        "filledHover": { "bg": "#00437A", "text": "#FFFFFF" },
+        "outline":   { "bg": "transparent", "text": "#005DAC", "border": "1px solid #005DAC" },
+        "ghost":     { "bg": "transparent", "text": "#005DAC", "border": "none" },
+        "textLink":  { "bg": "transparent", "text": "#005DAC", "textDecoration": "underline" }
+      },
+      "rules": {
+        "neverPillShaped": true,
+        "neverFilledInListingCard": true,
+        "listingCardCTA": "outline only"
+      }
+    },
+    "chip": {
+      "height": "32px",
+      "radius": "4px",
+      "font": "label-md",
+      "padding": "8px",
+      "gap": "4px",
+      "default": { "bg": "#FFFFFF", "border": "1px solid #EFF2F4", "text": "#575756" },
+      "active":  { "bg": "#F0F9FF", "border": "1px solid #005DAC", "text": "#005DAC" }
+    },
+    "tag": {
+      "height": "20px",
+      "radius": "4px",
+      "font": "label-sm",
+      "padding": "4px 8px",
+      "gap": "2px",
+      "textCase": "UPPERCASE",
+      "variants": {
+        "blue":   { "bg": "#F0F9FF", "text": "#005DAC" },
+        "green":  { "bg": "#E8FCCF", "text": "#64A70B" },
+        "orange": { "bg": "#FFEEE5", "text": "#FF5500" },
+        "yellow": { "bg": "#FFF3E0", "text": "#CF8612" },
+        "red":    { "bg": "#FCEDEE", "text": "#DA1E28" },
+        "gray":   { "bg": "#F2F2F2", "text": "#575756" }
+      }
+    },
+    "input": {
+      "height": "44px",
+      "radius": "8px",
+      "paddingH": "12px",
+      "font": "body-md",
+      "labelFont": "label-md",
+      "helperFont": "body-sm",
+      "labelGap": "4px",
+      "helperGap": "4px",
+      "stackGap": "16px",
+      "states": {
+        "default":  { "border": "1px solid #D2DAE0", "label": "#575756" },
+        "focus":    { "border": "1px solid #005DAC", "label": "#005DAC" },
+        "error":    { "border": "1px solid #DA1E28", "label": "#DA1E28" },
+        "disabled": { "border": "1px solid #DADADA", "label": "#B3B3B3" }
+      }
+    },
+    "searchBar": {
+      "height": "44px",
+      "radius": "8px",
+      "padding": "12px",
+      "gap": "4px",
+      "font": "body-md",
+      "placeholder": "#B3B3B3",
+      "onWhite": { "bg": "#EFF2F4" },
+      "onGray":  { "bg": "#FFFFFF" }
+    },
+    "card": {
+      "fullWidth": {
+        "radius": "12px",
+        "bg": "#FFFFFF",
+        "border": "1px solid #EFF2F4",
+        "shadow": "none",
+        "padding": "12px 0",
+        "sectionGap": "12px",
+        "cta": "outline only"
+      },
+      "carouselMedium": {
+        "radius": "12px",
+        "width": "~260px",
+        "padding": "12px 0",
+        "gap": "16px",
+        "cta": "outline only"
+      },
+      "carouselSmall": {
+        "radius": "8px",
+        "width": "~160px",
+        "padding": "12px 0",
+        "gap": "8px",
+        "cta": "none — display only"
+      }
+    },
+    "tabs": {
+      "height": "44px",
+      "font": "label-lg",
+      "containerBorder": "1px solid #F2F2F2",
+      "active": { "text": "#005DAC", "underline": "2px solid #005DAC" },
+      "inactive": { "text": "#575756" },
+      "paddingH": "16px"
+    },
+    "bottomSheet": {
+      "topRadius": "12px",
+      "bg": "#FFFFFF",
+      "overlay": "rgba(0,0,0,0.4)",
+      "handle": { "width": "32px", "height": "4px", "color": "#DADADA", "marginTop": "8px" },
+      "padding": "16px",
+      "maxHeight": "70vh"
+    },
+    "modal": {
+      "bg": "#FFFFFF",
+      "radius": "8px",
+      "shadow": "elevation-3",
+      "padding": "24px",
+      "maxWidthMobile": "320px",
+      "overlay": "rgba(0,0,0,0.4)",
+      "titleFont": "header-sm",
+      "bodyFont": "body-md"
+    },
+    "snackbar": {
+      "bg": "#1A1A1A",
+      "text": "#FFFFFF",
+      "radius": "8px",
+      "shadow": "elevation-2",
+      "minHeight": "48px"
+    },
+    "appBar": {
+      "height": "56px",
+      "bg": "#FFFFFF",
+      "borderBottom": "1px solid #F2F2F2",
+      "paddingH": "16px",
+      "titleFont": "header-xs",
+      "titleColor": "#2B2B2B",
+      "iconSize": "24px",
+      "branded": { "bg": "#005DAC", "text": "#FFFFFF", "border": "none" }
+    },
+    "avatar": {
+      "sizes": {
+        "xs": "32px", "sm": "40px", "md": "48px", "lg": "56px", "xl": "64px"
+      },
+      "border": "2px solid #EFF2F4",
+      "radius": "9999px",
+      "fallback": { "bg": "#F0F9FF", "text": "#005DAC" }
+    }
+  },
+
+  "layout": {
+    "screenTemplate": {
+      "appBarHeight": "56px",
+      "screenMargin": "16px",
+      "sectionGap": "24px",
+      "bottomCTABarHeight": "72px",
+      "bottomCTABarBg": "#FFFFFF",
+      "bottomCTABarBorder": "1px solid #F2F2F2"
+    }
+  },
+
+  "rules": {
+    "font": "Rubik only — never Inter, Manrope, or system fonts",
+    "buttonRadius": "4px (S) or 8px (M/L) — never pill-shaped",
+    "cardShadow": "none — cards use border only, never shadows",
+    "searchBarPlacement": "never inside a colored container",
+    "chipDefault": "white fill + border stroke — not solid fill",
+    "listingCardCTA": "outline button only — never filled/primary",
+    "smallCarouselCards": "display only — no CTAs or actions",
+    "tagText": "UPPERCASE always",
+    "minFontSize": "10px (body-xs)",
+    "touchTarget": "44px minimum"
+  }
+}

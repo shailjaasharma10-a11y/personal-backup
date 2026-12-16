@@ -1,0 +1,11 @@
+const [port,url,w,h,out]=process.argv.slice(2);
+fetch(`http://127.0.0.1:${port}/json`).then(r=>r.json()).then(l=>{const t=l.find(x=>x.type==='page');const ws=new WebSocket(t.webSocketDebuggerUrl);let id=0;
+const send=(m,p)=>new Promise(res=>{const i=++id;const hh=e=>{const d=JSON.parse(e.data);if(d.id===i){ws.removeEventListener('message',hh);res(d.result)}};ws.addEventListener('message',hh);ws.send(JSON.stringify({id:i,method:m,params:p}))});
+const ev=async e=>{const r=await send('Runtime.evaluate',{expression:'(async()=>{'+e+'})()',returnByValue:true,awaitPromise:true});return r.result&&r.result.value};
+const sl=ms=>new Promise(r=>setTimeout(r,ms)); let n=0;
+const snap=async()=>{const r=await send('Page.captureScreenshot',{format:'jpeg',quality:60});require('fs').writeFileSync(out+String(n++).padStart(2,'0')+'.jpg',Buffer.from(r.data,'base64'))};
+ws.onopen=async()=>{await send('Emulation.setDeviceMetricsOverride',{width:+w,height:+h,deviceScaleFactor:1,mobile:false});await send('Page.navigate',{url});
+await sl(250);await snap();await sl(200);await snap();await sl(500);await snap();
+await ev('document.querySelector("#why .x-head").scrollIntoView({block:"start"});scrollBy(0,-150)');await sl(180);await snap();await sl(300);await snap();
+await ev('document.querySelector("#decs").scrollIntoView({block:"center"})');await sl(1500);await ev('document.querySelector("#decs-t1").click()');await sl(140);await snap();await sl(260);await snap();await sl(600);await snap();
+ws.close();process.exit(0)};});

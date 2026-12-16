@@ -1,0 +1,47 @@
+/* ===================================================================================================
+   Case-study foundations (Layer A) · shared by every case study in the portfolio.
+   Each case study's own layers read these tokens; they never hard-code a colour, size or timing.
+   A project overrides only `--cs-accent*` (and `--cs-deep` if its product has a dark brand colour).
+   =================================================================================================== */
+:root {
+  /* colour: a warm light room, near-black text, one product accent */
+  --cs-bg: #FAF9F6;            /* page */
+  --cs-surface: #FFFFFF;       /* interactive modules: steppers, tab panels */
+  --cs-stage: #F2F1EC;         /* flat ground under screenshots and diagrams */
+  --cs-ink: #151514;           /* headings, primary text */
+  --cs-fg: #2C2B29;            /* long text */
+  --cs-mute: #64625D;          /* secondary text (5.6:1 on --cs-bg) */
+  --cs-faint: #9A978F;         /* continuations, inactive rail items (decorative or large text only) */
+  --cs-line: rgba(21, 21, 20, .09);
+  --cs-line-strong: rgba(21, 21, 20, .16);
+  --cs-ghost: #E7E5DF;         /* outlined numerals, sign-off wordmark */
+  /* product accent: Pre-Enrolment Portal's primary button green and its header teal (from the design file) */
+  --cs-accent: #457628;
+  --cs-accent-ink: #35601C;    /* accent text on light grounds */
+  --cs-accent-tint: #EEF3E8;
+  --cs-deep: #153D3D;
+
+  /* type: one family; size steps, not new weights, carry hierarchy */
+  --cs-font: "Google Sans Flex", "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  --cs-w-text: 400; --cs-w-head: 450; --cs-w-strong: 500;
+  --cs-t-display: clamp(52px, 6.2vw, 92px);
+  --cs-t-h2: clamp(34px, 3.5vw, 52px);
+  --cs-t-statement: clamp(28px, 2.95vw, 42px);
+  --cs-t-numeral: clamp(44px, 4.4vw, 64px);
+  --cs-t-title: clamp(20px, 1.7vw, 24px);
+  --cs-t-lead: 20px; --cs-t-body: 17px; --cs-t-small: 15px; --cs-t-caption: 13px; --cs-t-label: 13px;
+  --cs-measure: 64ch;
+
+  /* space and shape */
+  --cs-s1: 4px; --cs-s2: 8px; --cs-s3: 12px; --cs-s4: 16px; --cs-s5: 24px; --cs-s6: 32px; --cs-s7: 48px; --cs-s8: 64px; --cs-s9: 96px;
+  --cs-chapter-pad: clamp(96px, 10vw, 152px);
+  --cs-part-gap: clamp(56px, 6vw, 88px);
+  --cs-r-sm: 8px; --cs-r-md: 16px; --cs-r-pill: 999px;
+  --cs-rail-w: 240px;
+  --cs-anchor-offset: 96px;
+
+  /* motion: one ease, three durations; reduced motion turns staging off (html.anim is never set) */
+  --cs-ease: cubic-bezier(.22, 1, .36, 1);
+  --cs-d1: .2s; --cs-d2: .45s; --cs-d3: .7s;
+  --cs-rise: 12px;
+}

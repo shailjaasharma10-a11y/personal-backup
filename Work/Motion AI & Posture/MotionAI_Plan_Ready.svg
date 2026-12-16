@@ -1,0 +1,103 @@
+<svg width="360" height="800" viewBox="0 0 360 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+      * { font-family: 'Inter', sans-serif; }
+    </style>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF" />
+      <stop offset="100%" stop-color="#E0E7FF" />
+    </linearGradient>
+    <filter id="dropShadow">
+      <feDropShadow dx="0" dy="8" stdDeviation="15" flood-color="#000" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <rect width="360" height="800" fill="#F8FAFC" />
+
+  <!-- Header BG -->
+  <rect width="360" height="260" fill="url(#bgGrad)" />
+  <circle cx="-30" cy="-50" r="150" fill="#BFDBFE" opacity="0.5" filter="blur(30px)"/>
+  <circle cx="390" cy="230" r="120" fill="#D1FAE5" opacity="0.5" filter="blur(30px)"/>
+
+  <!-- Top App Bar Mock -->
+  <rect width="360" height="56" fill="#FFFFFF" fill-opacity="0.5" />
+  <text x="180" y="34" font-weight="600" font-size="14" fill="#374151" text-anchor="middle">MotionAI</text>
+  <text x="180" y="48" font-weight="500" font-size="10" fill="#6B7280" text-anchor="middle" letter-spacing="0.04em">ASSESSMENT COMPLETE</text>
+
+  <!-- Icon/Badge -->
+  <g transform="translate(148, 80)">
+    <rect width="64" height="64" rx="20" fill="#FFFFFF" transform="rotate(-6 32 32)" filter="url(#dropShadow)" />
+    <rect width="44" height="44" x="10" y="10" rx="14" fill="#3B82F6" transform="rotate(6 32 32)" />
+    <path d="M22 32 L28 38 L42 24" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Sparks -->
+    <circle cx="60" cy="4" r="4" fill="#FBBF24" />
+    <circle cx="4" cy="60" r="3" fill="#34D399" />
+  </g>
+
+  <!-- Title -->
+  <rect x="125" y="170" width="110" height="24" rx="12" fill="#FFFFFF" opacity="0.8" />
+  <text x="180" y="186" font-size="10" font-weight="bold" fill="#2563EB" text-anchor="middle" letter-spacing="0.1em">SYSTEM READY</text>
+  <text x="180" y="215" font-size="30" font-weight="bold" fill="#1F2937" text-anchor="middle" letter-spacing="-0.03em">Your Plan is Ready</text>
+  <text x="180" y="240" font-size="14" font-weight="500" fill="#6B7280" text-anchor="middle">Optimized for your <tspan fill="#3B82F6" font-weight="bold">intermediate</tspan> level</text>
+
+  <!-- Plan Card -->
+  <g transform="translate(20, 260)" filter="url(#dropShadow)">
+    <rect width="320" height="250" rx="24" fill="#FFFFFF" />
+    
+    <!-- Header -->
+    <text x="20" y="30" font-size="18" font-weight="bold" fill="#1F2937" letter-spacing="-0.02em">30-Day AI Plan</text>
+    <text x="40" y="50" font-size="11" font-weight="bold" fill="#3B82F6" letter-spacing="0.06em">AI-GENERATED</text>
+    <circle cx="25" cy="46" r="6" fill="#3B82F6" />
+    
+    <!-- Stats Grid -->
+    <rect x="20" y="70" width="135" height="60" rx="16" fill="#F8FAFC" />
+    <text x="35" y="90" font-size="10" font-weight="bold" fill="#9CA3AF" letter-spacing="0.06em">DURATION</text>
+    <text x="35" y="115" font-size="16" font-weight="bold" fill="#374151">30 Days</text>
+    
+    <rect x="165" y="70" width="135" height="60" rx="16" fill="#F8FAFC" />
+    <text x="180" y="90" font-size="10" font-weight="bold" fill="#9CA3AF" letter-spacing="0.06em">FOCUS</text>
+    <text x="180" y="115" font-size="16" font-weight="bold" fill="#374151">Strength</text>
+
+    <!-- Muscle Groups -->
+    <text x="20" y="160" font-size="12" font-weight="bold" fill="#9CA3AF" letter-spacing="0.06em">TARGET MUSCLES</text>
+    <rect x="225" y="145" width="75" height="20" rx="10" fill="#EFF6FF" />
+    <text x="262" y="159" font-size="10" font-weight="bold" fill="#2563EB" text-anchor="middle" letter-spacing="0.04em">FULL BODY</text>
+    
+    <g transform="translate(20, 175)">
+      <!-- Chest -->
+      <rect x="0" y="0" width="80" height="36" rx="14" fill="#FFFFFF" stroke="#E5E7EB" />
+      <circle cx="15" cy="18" r="4" fill="#60A5FA" />
+      <text x="28" y="23" font-size="13" font-weight="bold" fill="#4B5563">Chest</text>
+      <!-- Back -->
+      <rect x="90" y="0" width="80" height="36" rx="14" fill="#FFFFFF" stroke="#E5E7EB" />
+      <circle cx="105" cy="18" r="4" fill="#34D399" />
+      <text x="118" y="23" font-size="13" font-weight="bold" fill="#4B5563">Back</text>
+      <!-- Legs -->
+      <rect x="180" y="0" width="80" height="36" rx="14" fill="#FFFFFF" stroke="#E5E7EB" />
+      <circle cx="195" cy="18" r="4" fill="#60A5FA" />
+      <text x="208" y="23" font-size="13" font-weight="bold" fill="#4B5563">Legs</text>
+    </g>
+  </g>
+
+  <!-- Adaptive Intensity Banner -->
+  <g transform="translate(20, 530)">
+    <rect width="320" height="70" rx="20" fill="#EFF6FF" stroke="#DBEAFE" />
+    <circle cx="35" cy="35" r="16" fill="#FFFFFF" />
+    <text x="35" y="40" font-size="16" text-anchor="middle">⚡</text>
+    <text x="65" y="30" font-size="13" font-weight="bold" fill="#1F2937">Adaptive Intensity:</text>
+    <text x="65" y="48" font-size="13" font-weight="500" fill="#4B5563">Each day adjusts based on your</text>
+    <text x="65" y="66" font-size="13" font-weight="500" fill="#4B5563">feedback across 4 weeks.</text>
+  </g>
+
+  <!-- Bottom CTA -->
+  <g transform="translate(0, 728)">
+    <rect width="360" height="72" fill="#FFFFFF" />
+    <line x1="0" y1="0" x2="360" y2="0" stroke="#F2F2F2" stroke-width="1" />
+    <g transform="translate(16, 12)">
+      <rect width="328" height="48" rx="8" fill="#3B82F6" />
+      <text x="164" y="30" font-weight="600" font-size="16" fill="#FFFFFF" text-anchor="middle">START 30-DAY JOURNEY</text>
+    </g>
+  </g>
+
+</svg>

@@ -1,0 +1,18 @@
+const [port,url,w,h,out]=process.argv.slice(2);
+fetch(`http://127.0.0.1:${port}/json`).then(r=>r.json()).then(l=>{const t=l.find(x=>x.type==='page');const ws=new WebSocket(t.webSocketDebuggerUrl);let id=0;
+const send=(m,p)=>new Promise(res=>{const i=++id;const hh=e=>{const d=JSON.parse(e.data);if(d.id===i){ws.removeEventListener('message',hh);res(d.result)}};ws.addEventListener('message',hh);ws.send(JSON.stringify({id:i,method:m,params:p}))});
+ws.addEventListener('message',e=>{const d=JSON.parse(e.data);if(d.method==='Runtime.exceptionThrown')console.log('EXC',d.params.exceptionDetails.exception?.description?.slice(0,200));if(d.method==='Runtime.consoleAPICalled'&&d.params.type==='error')console.log('CONSOLE',JSON.stringify(d.params.args).slice(0,200));if(d.method==='Network.loadingFailed')console.log('NETFAIL',d.params.errorText)});
+const ev=async e=>{const r=await send('Runtime.evaluate',{expression:'{'+e+'}',returnByValue:true,awaitPromise:true});return r.exceptionDetails?'THROW '+r.exceptionDetails.exception?.description?.slice(0,150):r.result.value};
+const sl=ms=>new Promise(r=>setTimeout(r,ms));
+const snap=async n=>{const r=await send('Page.captureScreenshot',{format:'png'});require('fs').writeFileSync(out+n+'.png',Buffer.from(r.data,'base64'))};
+ws.onopen=async()=>{await send('Runtime.enable');await send('Network.enable');await send('Emulation.setDeviceMetricsOverride',{width:+w,height:+h,deviceScaleFactor:1,mobile:+w<600});await send('Page.navigate',{url});await sl(5000);
+await ev("document.getElementById('experience-b2').scrollIntoView({block:'start'}); window.scrollBy(0,-70)"); await sl(1500); await snap('a');
+console.log('hscroll:',await ev("document.documentElement.scrollWidth>innerWidth"));
+await ev("document.querySelector('#scr .x-gal-th').scrollIntoView({block:'end'})"); await sl(600); await snap('t');
+console.log('click 4th:',await ev("const p=document.querySelector('#scr [role=tabpanel]:not([hidden])');p.querySelectorAll('.x-gal-th button')[3].click();new Promise(r=>setTimeout(()=>r(p.querySelector('.x-gal-fr img').getAttribute('src')+' | '+p.querySelector('.x-gal-t').textContent+' | '+p.querySelector('.x-gal-c').textContent),700))"));
+console.log('arrow:',await ev("const p=document.querySelector('#scr [role=tabpanel]:not([hidden])');const b=p.querySelectorAll('.x-gal-th button')[3];b.focus();b.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));p.querySelector('.x-gal-c').textContent+' focus:'+document.activeElement.dataset.s"));
+await ev("document.getElementById('experience-b2').scrollIntoView({block:'start'}); window.scrollBy(0,-70)"); await sl(800); await snap('b');
+console.log('tab 4:',await ev("document.querySelectorAll('#scr [role=tab]')[3].click();new Promise(r=>setTimeout(()=>{const p=document.querySelector('#scr [role=tabpanel]:not([hidden])');r(p.id+' '+p.querySelector('.x-gal-fr img').getAttribute('src')+' imgsOK:'+[...document.querySelectorAll('#scr img')].every(i=>!i.complete||i.naturalWidth>0))},800))"));
+await ev("document.querySelector('#scr .x-gal-fr:not([hidden])');[...document.querySelectorAll('#scr .x-gal-fr')].forEach(f=>f.scrollTop=600)"); await sl(900); await snap('c');
+console.log('tab 2 single:',await ev("document.querySelectorAll('#scr [role=tab]')[1].click();new Promise(r=>setTimeout(()=>{const p=document.querySelector('#scr [role=tabpanel]:not([hidden])');r(!!p.querySelector('.x-gal-th')+' '+p.querySelector('.x-gal-fr img').naturalWidth)},900))"));
+process.exit()}});

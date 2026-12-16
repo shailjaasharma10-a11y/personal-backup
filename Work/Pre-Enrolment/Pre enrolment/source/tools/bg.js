@@ -1,0 +1,4 @@
+const ok=new Set(['rgba(0, 0, 0, 0)','rgb(250, 249, 246)','rgb(255, 255, 255)','rgb(242, 241, 236)','rgb(21, 21, 20)','rgb(69, 118, 40)','rgb(21, 61, 61)']);const m={};
+document.querySelectorAll('main *').forEach(e=>{if(e.closest('.gx-stack,iframe'))return;const s=getComputedStyle(e);const r=e.getBoundingClientRect();if(r.width<80||r.height<30)return;const b=s.backgroundColor;const bi=s.backgroundImage!=='none'&&!s.backgroundImage.startsWith('url')?' +grad':'';if(ok.has(b)&&!bi)return;const k=(e.className.toString()||e.tagName).split(' ').slice(0,2).join('.')+' '+b+bi;m[k]=(m[k]||0)+1});
+const st={};document.querySelectorAll('main *').forEach(e=>{const s=getComputedStyle(e);if(s.position==='sticky'){const k=e.className.toString().slice(0,40)+' top='+s.top;st[k]=1}});
+return Object.entries(m).map(([k,v])=>k+' x'+v).join('\n')+'\nSTICKY: '+Object.keys(st).join(' | ');

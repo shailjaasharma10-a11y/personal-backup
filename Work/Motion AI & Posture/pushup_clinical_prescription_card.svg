@@ -1,0 +1,145 @@
+
+<svg width="600" height="850" viewBox="0 0 600 850" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Backdrop styling with borders and branding grid -->
+  <rect width="600" height="850" fill="#F8FAFC" rx="16" />
+  <rect x="20" y="20" width="560" height="810" rx="12" fill="#FFFFFF" stroke="#005DAC" stroke-width="1.5" stroke-opacity="0.15" />
+  
+  <!-- Subtle clinical decorative lines -->
+  <line x1="20" y1="120" x2="580" y2="120" stroke="#005DAC" stroke-width="1" stroke-opacity="0.1" />
+  <line x1="20" y1="500" x2="580" y2="500" stroke="#005DAC" stroke-width="1" stroke-opacity="0.1" />
+  
+  <!-- Grid backdrop elements for clinical aesthetic -->
+  <line x1="120" y1="20" x2="120" y2="120" stroke="#005DAC" stroke-dasharray="3 3" stroke-width="1" stroke-opacity="0.08" />
+  <line x1="480" y1="20" x2="480" y2="120" stroke="#005DAC" stroke-dasharray="3 3" stroke-width="1" stroke-opacity="0.08" />
+
+  <!-- HEADER -->
+  <text x="40" y="55" fill="#005DAC" font-family="'Inter', sans-serif" font-size="9" font-weight="600" letter-spacing="1.5" opacity="0.85">CLINICAL EXERCISE PRESCRIPTION</text>
+  <text x="40" y="85" fill="#0F172A" font-family="'Inter', sans-serif" font-size="24" font-weight="700" letter-spacing="-0.5">Push-Up Biomechanics</text>
+  
+  <!-- TAGS -->
+  <g transform="translate(40, 102)">
+    <rect x="0" y="-12" width="48" height="18" rx="4" fill="#E8FCCF" />
+    <text x="24" y="0" fill="#3C6407" font-family="'Inter', sans-serif" font-size="8" font-weight="600" text-anchor="middle">CHEST</text>
+    
+    <rect x="54" y="-12" width="76" height="18" rx="4" fill="#E0F2FE" />
+    <text x="92" y="0" fill="#0369A1" font-family="'Inter', sans-serif" font-size="8" font-weight="600" text-anchor="middle">BODYWEIGHT</text>
+    
+    <rect x="136" y="-12" width="62" height="18" rx="4" fill="#F1F5F9" />
+    <text x="167" y="0" fill="#475569" font-family="'Inter', sans-serif" font-size="8" font-weight="600" text-anchor="middle">STRENGTH</text>
+  </g>
+
+  <!-- CLINICAL STATS GRID (4 boxes) -->
+  <!-- Box 1 -->
+  <rect x="40" y="145" width="120" height="60" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+  <text x="52" y="162" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="0.5">TARGET MUSCLE</text>
+  <text x="52" y="188" fill="#15803D" font-family="'Inter', sans-serif" font-size="14" font-weight="700">Pectorals (Chest)</text>
+
+  <!-- Box 2 -->
+  <rect x="175" y="145" width="120" height="60" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+  <text x="187" y="162" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="0.5">DIFFICULTY</text>
+  <text x="187" y="188" fill="#0369A1" font-family="'Inter', sans-serif" font-size="14" font-weight="700">Beginner</text>
+
+  <!-- Box 3 -->
+  <rect x="310" y="145" width="110" height="60" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+  <text x="322" y="162" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="0.5">IDEAL SETS</text>
+  <text x="322" y="188" fill="#475569" font-family="'Inter', sans-serif" font-size="14" font-weight="700">3 Sets</text>
+
+  <!-- Box 4 -->
+  <rect x="435" y="145" width="125" height="60" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+  <text x="447" y="162" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="0.5">IDEAL REPS</text>
+  <text x="447" y="188" fill="#475569" font-family="'Inter', sans-serif" font-size="14" font-weight="700">15 Reps</text>
+
+  <!-- BIOMECHANICAL VECTOR BLUEPRINT ILLUSTRATION -->
+  <g transform="translate(40, 230)">
+    <!-- Outline container box -->
+    <rect width="520" height="240" rx="12" fill="#005DAC" fill-opacity="0.02" stroke="#005DAC" stroke-width="1" stroke-opacity="0.1" />
+    <text x="15" y="25" fill="#005DAC" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="1">KINESIOLOGICAL SUPPORT SCHEMA</text>
+    <text x="15" y="42" fill="#64748B" font-family="'Inter', sans-serif" font-size="11">Perfect 180° spinal alignment and shoulder stabilization geometry</text>
+
+    <!-- Vector Elements -->
+    <line x1="30" y1="200" x2="490" y2="200" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3" />
+    <rect x="30" y="200" width="460" height="2" fill="#CBD5E1" />
+    <text x="35" y="215" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="7" letter-spacing="0.5">THERAPEUTIC FLOOR PLANE</text>
+
+    <!-- Spinal Rigid Line -->
+    <path d="M 80 180 L 220 135 L 360 90 L 430 68" fill="none" stroke="url(#blueprint-grad-poster)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <!-- Joint nodes -->
+    <circle cx="80" cy="180" r="6" fill="#FFFFFF" stroke="#005DAC" stroke-width="3" />
+    <circle cx="220" cy="135" r="6" fill="#FFFFFF" stroke="#005DAC" stroke-width="3" />
+    <circle cx="360" cy="90" r="7.5" fill="#005DAC" stroke="#FFFFFF" stroke-width="2.5" />
+    <circle cx="430" cy="68" r="10" fill="#64A70B" stroke="#FFFFFF" stroke-width="2.5" />
+
+    <!-- Arm Support Vector (Shoulder 360,90 -> Elbow 320,145 -> Hand 360,200) -->
+    <path d="M 360 90 L 315 148 L 360 200" fill="none" stroke="#005DAC" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="315" cy="148" r="5.5" fill="#FF5500" stroke="#FFFFFF" stroke-width="1.5" />
+    <circle cx="360" cy="200" r="6" fill="#005DAC" stroke="#FFFFFF" stroke-width="1.5" />
+
+    <!-- Forces -->
+    <!-- Gravity Load -->
+    <path d="M 220 135 L 220 170" fill="none" stroke="#FF5500" stroke-width="1.5" stroke-dasharray="2 1" />
+    <polygon points="220,174 216,168 224,168" fill="#FF5500" />
+    <text x="228" y="160" fill="#FF5500" font-family="'Inter', sans-serif" font-size="8" font-weight="500">Gravity Load</text>
+
+    <!-- Reaction Force -->
+    <path d="M 360 200 L 360 165" fill="none" stroke="#64A70B" stroke-width="1.5" />
+    <polygon points="360,161 356,167 364,167" fill="#64A70B" />
+    <text x="368" y="180" fill="#64A70B" font-family="'Inter', sans-serif" font-size="8" font-weight="500">Ground Reaction</text>
+
+    <!-- Angles overlays -->
+    <rect x="235" y="112" width="46" height="14" rx="3" fill="#F0FDF4" stroke="#16A34A" stroke-width="0.5" />
+    <text x="258" y="122" fill="#15803D" font-family="'Inter', sans-serif" font-size="7.5" font-weight="600" text-anchor="middle">CORE: 180°</text>
+
+    <rect x="252" y="148" width="50" height="14" rx="3" fill="#FFF5F5" stroke="#FF5500" stroke-width="0.5" />
+    <text x="277" y="158" fill="#E53E3E" font-family="'Inter', sans-serif" font-size="7.5" font-weight="600" text-anchor="middle">ELBOW: 45°</text>
+
+    <defs>
+      <linearGradient id="blueprint-grad-poster" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#005DAC" />
+        <stop offset="100%" stop-color="#64A70B" />
+      </linearGradient>
+    </defs>
+  </g>
+
+  <!-- FORM TIPS & CLINICAL SAFETY CHECKS -->
+  <text x="40" y="530" fill="#0F172A" font-family="'Inter', sans-serif" font-size="14" font-weight="700">Form Tips &amp; Safety Checks</text>
+  <text x="40" y="548" fill="#64748B" font-family="'Inter', sans-serif" font-size="11" font-weight="400">Review these foundational biomechanical guidelines to optimize safety and rehab efficacy:</text>
+
+  <!-- Tip 1 -->
+  <g transform="translate(40, 575)">
+    <rect width="25" height="25" rx="6" fill="#005DAC" fill-opacity="0.1" />
+    <text x="12.5" y="16.5" fill="#005DAC" font-family="'Inter', sans-serif" font-size="11" font-weight="700" text-anchor="middle">1</text>
+    <text x="36" y="11" fill="#0F172A" font-family="'Inter', sans-serif" font-size="11" font-weight="600">Active Core Stabilization</text>
+    <text x="36" y="26" fill="#64748B" font-family="'Inter', sans-serif" font-size="9" font-weight="400">Lockout ankle, knee, and hip joints. Maintain a straight, rigid 180° spine to protect your lower back.</text>
+  </g>
+
+  <!-- Tip 2 -->
+  <g transform="translate(40, 630)">
+    <rect width="25" height="25" rx="6" fill="#005DAC" fill-opacity="0.1" />
+    <text x="12.5" y="16.5" fill="#005DAC" font-family="'Inter', sans-serif" font-size="11" font-weight="700" text-anchor="middle">2</text>
+    <text x="36" y="11" fill="#0F172A" font-family="'Inter', sans-serif" font-size="11" font-weight="600">45-Degree Glenohumeral Pathway</text>
+    <text x="36" y="26" fill="#64748B" font-family="'Inter', sans-serif" font-size="9" font-weight="400">Tuck elbows back to protect glenohumeral stabilizers. 90-degree flaring strains rotator cuffs.</text>
+  </g>
+
+  <!-- Tip 3 -->
+  <g transform="translate(40, 685)">
+    <rect width="25" height="25" rx="6" fill="#005DAC" fill-opacity="0.1" />
+    <text x="12.5" y="16.5" fill="#005DAC" font-family="'Inter', sans-serif" font-size="11" font-weight="700" text-anchor="middle">3</text>
+    <text x="36" y="11" fill="#0F172A" font-family="'Inter', sans-serif" font-size="11" font-weight="600">Optimized Range &amp; Joint Loading</text>
+    <text x="36" y="26" fill="#64748B" font-family="'Inter', sans-serif" font-size="9" font-weight="400">Lower under control until your chest is 2 inches off the floor. Do not relax on the floor plane.</text>
+  </g>
+
+  <!-- Tip 4 -->
+  <g transform="translate(40, 740)">
+    <rect width="25" height="25" rx="6" fill="#005DAC" fill-opacity="0.1" />
+    <text x="12.5" y="16.5" fill="#005DAC" font-family="'Inter', sans-serif" font-size="11" font-weight="700" text-anchor="middle">4</text>
+    <text x="36" y="11" fill="#0F172A" font-family="'Inter', sans-serif" font-size="11" font-weight="600">Cervical Spine Alignment</text>
+    <text x="36" y="26" fill="#64748B" font-family="'Inter', sans-serif" font-size="9" font-weight="400">Keep gaze at the floor roughly 12 inches ahead of your hands. Tilting your chin strains cervical joints.</text>
+  </g>
+
+  <!-- FOOTER -->
+  <line x1="40" y1="800" x2="560" y2="800" stroke="#CBD5E1" stroke-width="1" />
+  <text x="40" y="820" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="8" font-weight="500">PHYSIOCORE ORTHOPEDIC LABS • PATIENT PRESET GUIDE</text>
+  <text x="560" y="820" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="8" font-weight="500" text-anchor="end">GENERATED: 21/7/2026</text>
+</svg>
+    

@@ -1,0 +1,8 @@
+:root{
+--space-xxs:4px;--space-xs:8px;--space-sm:12px;--space-base:16px;--space-md:20px;--space-lg:24px;--space-xl:32px;--space-xxl:40px;
+--screen-gutter:16px;
+--radius-none:0px;--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:20px;
+--radius-card:16px;--radius-sheet:24px;--radius-pill:9999px;
+--h-cta:52px;--h-tabbar:60px;--h-topbar:52px;--h-statusbar:54px;--h-chat-input:44px;
+--tile-w:132px;
+}

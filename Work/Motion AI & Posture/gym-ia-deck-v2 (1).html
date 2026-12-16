@@ -1,0 +1,466 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier Portal — Gyms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;900&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F0F0F;--ink2:#3F3F46;--ink3:#8A8A8A;
+  --mint:#E3EDE6;--mint-ink:#0F6E56;
+  --sand:#F6EDE2;--sand-ink:#8A5218;
+  --lilac:#EBE9F5;--lilac-ink:#3C3489;
+  --zred:#E23744;
+  --rule:#E5E5E5;--paper:#FFFFFF;--wash:#F4F4F3;
+  --disp:'Inter Tight',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#D8D8D6;font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased}
+#viewport{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+#stage{width:1280px;height:720px;transform-origin:center center;background:var(--paper);position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;padding:54px 72px 44px;display:none;flex-direction:column}
+.slide.on{display:flex}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:16px}
+h1{font-family:var(--disp);font-weight:700;font-size:54px;line-height:1.03;letter-spacing:-.035em}
+h1.sm{font-size:40px}
+.sub{font-family:var(--disp);font-weight:400;font-size:22px;line-height:1.32;letter-spacing:-.02em;color:var(--ink2);margin-top:12px;max-width:950px}
+.fill{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.foot{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--ink3);border-top:1px solid var(--rule);padding-top:11px;margin-top:16px}
+.zbadge{display:inline-flex;align-items:center;gap:10px;background:#FFF0F1;border:1px solid #F9C5C9;border-radius:10px;padding:8px 16px}
+.zbadge .zword{font-family:var(--disp);font-weight:900;font-size:22px;letter-spacing:-.03em;color:var(--zred)}
+.zbadge .ztag{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--zred);opacity:.7}
+.drill{display:flex;flex-direction:column;gap:10px}
+.drow{display:flex;align-items:center;gap:14px}
+.dnode{font-family:var(--disp);font-weight:700;letter-spacing:-.015em;border-radius:12px;padding:13px 20px;display:flex;align-items:baseline;gap:10px}
+.dnode .lvl{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3)}
+.dnode.l1{background:var(--wash);font-size:18px}
+.dnode.l2{background:var(--sand);color:var(--sand-ink);font-size:19px}
+.dnode.l3{background:var(--mint);color:var(--mint-ink);font-size:21px}
+.dnote{font-size:12.5px;color:var(--ink3)}
+.ind1{width:44px;flex:0 0 44px}
+.ind2{width:88px;flex:0 0 88px}
+.tick{color:#D0D0CE;font-size:14px}
+.sibs{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.sib{background:#fff;border:1px solid var(--rule);border-radius:999px;padding:6px 13px;font-size:12px;color:var(--ink3)}
+.sib.on{background:var(--mint);border-color:var(--mint-ink);color:var(--mint-ink);font-weight:600}
+.cmp{display:grid;grid-template-columns:1fr 44px 1fr;gap:0;align-items:start}
+.cmp-col{display:flex;flex-direction:column;gap:5px}
+.cmp-head{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);padding:0 0 9px;display:flex;align-items:center;gap:8px}
+.cmp-mid{display:flex;flex-direction:column;gap:5px;align-items:center;padding-top:32px}
+.crow{border-radius:9px;padding:10px 13px;font-size:12.5px;line-height:1.3}
+.crow b{font-weight:600;display:block;font-size:13px}
+.crow.same{background:var(--wash)}
+.crow.same b{color:var(--ink)}
+.crow.diff-z{background:#FFF0F1;color:#7A1A1F}
+.crow.diff-z b{color:var(--zred)}
+.crow.diff-us{background:var(--mint);color:#064730}
+.crow.diff-us b{color:var(--mint-ink)}
+.sec-label{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);padding:8px 0 3px}
+.zflow{display:flex;gap:5px;align-items:stretch}
+.zstep{flex:1;border-radius:12px;padding:13px 12px;min-width:0}
+.zstep.shared{background:#FFF0F1}
+.zstep.ours{background:var(--mint)}
+.zstep.diff{background:var(--wash)}
+.zstep .sn{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--ink3);display:block;margin-bottom:5px}
+.zstep h5{font-family:var(--disp);font-weight:700;font-size:13.5px;letter-spacing:-.015em;margin-bottom:4px;line-height:1.2}
+.zstep p{font-size:11px;line-height:1.35;color:var(--ink2)}
+.zarw{flex:0 0 14px;display:grid;place-items:center;color:#BEBEBB;font-size:12px}
+.legend{display:flex;gap:14px;margin-top:12px}
+.leg{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+.leg .dot{width:9px;height:9px;border-radius:2px}
+.leg .dot.shared{background:#FFF0F1;border:1px solid #F9C5C9}
+.leg .dot.ours{background:var(--mint);border:1px solid var(--mint-ink)}
+.leg .dot.diff{background:var(--wash);border:1px solid var(--rule)}
+.ia{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.iacol{background:var(--wash);border-radius:15px;padding:17px 19px}
+.iacol.mint{background:var(--mint)}
+.iacol.lilac{background:var(--lilac)}
+.iacol h4{font-family:var(--disp);font-weight:700;font-size:16px;letter-spacing:-.02em;margin-bottom:2px}
+.iacol .cap{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;display:block}
+.ian{background:rgba(255,255,255,.75);border-radius:7px;padding:7px 11px;margin-bottom:4px}
+.ian b{font-size:12.5px;font-weight:600;display:block}
+.ian span{font-size:11px;color:var(--ink3);line-height:1.3;display:block;margin-top:1px}
+.ian.sub{margin-left:12px;background:rgba(255,255,255,.5)}
+.stiles{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.stile{border-radius:15px;padding:20px 21px}
+.stile .cap{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);margin-bottom:7px}
+.stile h4{font-family:var(--disp);font-weight:700;font-size:17px;letter-spacing:-.02em;margin-bottom:7px}
+.stile p{font-size:12.5px;line-height:1.45;color:var(--ink2)}
+
+.roles{display:grid;grid-template-columns:1fr 1.6fr;gap:14px}
+.rolegroup{border-radius:15px;padding:17px 19px}
+.rolegroup.sup{background:var(--mint)}
+.rolegroup.adm{background:var(--lilac)}
+.rolegroup h4{font-family:var(--disp);font-weight:700;font-size:16px;letter-spacing:-.02em;margin-bottom:2px}
+.rolegroup .cap{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px;display:block}
+.rolecard{background:rgba(255,255,255,.8);border-radius:10px;padding:10px 12px;margin-bottom:7px;display:flex;gap:11px;align-items:flex-start}
+.rolecard .rin{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:12.5px}
+.rolegroup.sup .rin{background:var(--mint-ink);color:#fff}
+.rolegroup.adm .rin{background:var(--lilac-ink);color:#fff}
+.rolecard .rtx{flex:1;min-width:0}
+.rolecard .rtx b{font-size:13px;font-weight:600;display:block;line-height:1.3}
+.rolecard .rtx span{font-size:11.5px;color:var(--ink3);line-height:1.35;display:block;margin-top:1px}
+.rolecard .rfreq{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.9);border-radius:999px;padding:4px 9px;color:var(--ink3);white-space:nowrap;align-self:center}
+
+.mx{width:100%;border-collapse:collapse}
+.mx th{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:400;padding:0 6px 9px;text-align:center;vertical-align:bottom;line-height:1.3}
+.mx th:first-child{text-align:left;padding-left:0;width:47%}
+.mx td{padding:7px 6px;border-top:1px solid var(--rule);text-align:center;font-size:14px;line-height:1}
+.mx td:first-child{text-align:left;padding-left:0;font-size:12.5px;color:var(--ink2)}
+.mx .yes{color:var(--mint-ink)}
+.mx .yes.a{color:var(--lilac-ink)}
+.mx .no{color:#D5D5D2}
+.mxwrap{border-radius:15px;padding:16px 19px}
+.mxwrap.sup{background:var(--mint)}
+.mxwrap.adm{background:var(--lilac)}
+.mxwrap h4{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:-.02em;margin-bottom:11px}
+.mxnote{background:rgba(255,255,255,.75);border-radius:9px;padding:9px 12px;margin-top:11px;font-size:11.5px;line-height:1.4;color:var(--ink2)}
+.mxnote b{color:var(--ink);font-weight:600}
+.mxlegend{display:flex;gap:14px;margin-top:12px}
+.mxlegend span{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);display:flex;align-items:center;gap:5px}
+#hud{position:fixed;bottom:18px;right:20px;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:#5A5A57}
+#hud button{border:1px solid #BDBDBA;background:rgba(255,255,255,.75);border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:14px;color:#3F3F46;line-height:1}
+</style>
+
+<div id="viewport"><div id="stage" tabindex="0">
+
+<section class="slide on">
+  <div class="eyebrow">Bajaj Finserv Health · supply platform</div>
+  <div class="fill">
+    <h1>Supplier portal<br>for gyms.</h1>
+    <p class="sub">Category selected · model referenced · IA defined.</p>
+  </div>
+  <div class="foot">For review — not visual design</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">01 · Category selection</div>
+  <h1 class="sm">How we narrowed to one supplier type.</h1>
+  <div class="fill" style="justify-content:flex-start;padding-top:22px">
+    <div class="drill">
+      <div class="drow">
+        <div class="dnode l1"><span class="lvl">Cohort</span>Wellness</div>
+        <span class="dnote">Chosen over Lifestyle and Marketplace — highest launch priority</span>
+      </div>
+      <div class="drow"><span class="ind1"></span><span class="tick">└</span>
+        <div class="dnode l2"><span class="lvl">Category</span>Fitness &amp; Movement</div>
+        <span class="dnote">One of 8 categories inside Wellness</span>
+      </div>
+      <div class="drow"><span class="ind2"></span><span class="tick">└</span>
+        <div class="dnode l3"><span class="lvl">Supplier type · building now</span>Gym / Studio</div>
+        <span class="dnote">One of 5 types — the clearest shape, lowest ambiguity</span>
+      </div>
+    </div>
+    <div class="sibs">
+      <span class="sib on">Gym / Studio</span>
+      <span class="sib">Personal Trainer</span>
+      <span class="sib">Marathon / Event</span>
+      <span class="sib">Fitness App — already exists</span>
+      <span class="sib">Equipment Seller — already exists</span>
+    </div>
+  </div>
+  <div class="foot">Trainer and Event follow the same build process, one at a time, after Gym</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">02 · Reference model</div>
+  <h1 class="sm">Why we referenced this.</h1>
+  <div class="fill" style="justify-content:flex-start;padding-top:20px">
+    <div style="display:flex;align-items:flex-start;gap:32px">
+      <div style="flex:1">
+        <p style="font-size:16px;line-height:1.65;color:var(--ink2);margin-bottom:16px">A gym and a restaurant share the same onboarding problem — a physical venue with an address, a stack of statutory licences, and a human verification step before going live. Zomato has solved this at scale for thousands of Indian venues.</p>
+        <p style="font-size:16px;line-height:1.65;color:var(--ink2)">We borrow the structure. We substitute the content. Three steps are identical, one is adapted, two reuse the pattern with gym-specific terms.</p>
+        <div class="legend">
+          <div class="leg"><div class="dot shared"></div>Identical to Zomato</div>
+          <div class="leg"><div class="dot ours"></div>Adapted for gym</div>
+          <div class="leg"><div class="dot diff"></div>Different unit entirely</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end;flex:0 0 auto">
+        <div class="zbadge"><span class="zword">zomato</span><span class="ztag">Reference</span></div>
+        <div style="text-align:right;font-size:12px;color:var(--ink3);line-height:1.6">Venue onboarding<br>proven at Indian scale</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Onboarding: borrow directly · Listing: same structure, different unit</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">02 · Reference model</div>
+  <h1 class="sm">Their 6-step flow, mapped to ours.</h1>
+  <div class="fill" style="justify-content:flex-start;padding-top:18px">
+    <div class="zflow">
+      <div class="zstep shared"><span class="sn">01</span><h5>Phone + OTP</h5><p>Verify before anything else is asked</p></div>
+      <div class="zarw">›</div>
+      <div class="zstep shared"><span class="sn">02</span><h5>Outlet details</h5><p>Name, address, map pin, hours</p></div>
+      <div class="zarw">›</div>
+      <div class="zstep shared"><span class="sn">03</span><h5>Documents + bank</h5><p>Licences, PAN, GST, account</p></div>
+      <div class="zarw">›</div>
+      <div class="zstep diff"><span class="sn">04</span><h5>Menu → Schedule</h5><p>Dishes with prices<br>→ Sessions with capacity</p></div>
+      <div class="zarw">›</div>
+      <div class="zstep ours"><span class="sn">05</span><h5>Verification</h5><p>Docs reviewed, physical visit if needed</p></div>
+      <div class="zarw">›</div>
+      <div class="zstep ours"><span class="sn">06</span><h5>Agreement + live</h5><p>Rate agreed, e-sign, goes live</p></div>
+    </div>
+    <div class="legend">
+      <div class="leg"><div class="dot shared"></div>Steps 1–3 identical</div>
+      <div class="leg"><div class="dot diff"></div>Step 4 — not a menu, a timed capacity slot</div>
+      <div class="leg"><div class="dot ours"></div>Steps 5–6 same pattern, gym terms</div>
+    </div>
+    <p style="font-size:13.5px;color:var(--ink2);margin-top:14px;line-height:1.5">The key difference in step 4: a menu item is static and unlimited. A session slot is time-bound and seat-capped — the 7am yoga class does not exist at 9am, and once 24 people are booked, it's full. That changes what the listing form collects.</p>
+  </div>
+  <div class="foot">3 copied · 1 adapted · 2 reused</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">02 · Reference model</div>
+  <h1 class="sm">Field by field — what carries over, what changes.</h1>
+  <div class="fill" style="justify-content:flex-start;padding-top:16px">
+    <div class="cmp">
+      <div class="cmp-col">
+        <div class="cmp-head"><span class="zbadge" style="padding:4px 10px"><span class="zword" style="font-size:15px">zomato</span></span></div>
+        <div class="sec-label">Entity — same</div>
+        <div class="crow same"><b>Name, address, map pin, hours</b></div>
+        <div class="crow same"><b>PAN · GST · bank account</b></div>
+        <div class="crow same"><b>Shop &amp; Establishment licence</b></div>
+        <div class="sec-label">Listing — different</div>
+        <div class="crow diff-z"><b>FSSAI food licence</b>food safety</div>
+        <div class="crow diff-z"><b>Menu items with prices</b>static, unlimited</div>
+        <div class="crow diff-z"><b>Cuisine type</b>North Indian, Chinese…</div>
+        <div class="crow diff-z"><b>Dish photos</b></div>
+      </div>
+      <div class="cmp-mid">
+        <div style="width:1px;flex:1;background:var(--rule)"></div>
+        <span style="color:var(--ink3);font-size:13px">↔</span>
+        <div style="width:1px;flex:1;background:var(--rule)"></div>
+      </div>
+      <div class="cmp-col">
+        <div class="cmp-head">We ask a gym</div>
+        <div class="sec-label">Entity — same</div>
+        <div class="crow same"><b>Name, address, map pin, hours</b></div>
+        <div class="crow same"><b>PAN · GST · bank account</b></div>
+        <div class="crow same"><b>Shop &amp; Establishment licence</b></div>
+        <div class="sec-label">Listing — adapted</div>
+        <div class="crow diff-us"><b>Fire NOC · public liability insurance</b>venue safety</div>
+        <div class="crow diff-us"><b>Sessions: time, capacity, rate</b>time-bound, seat-capped</div>
+        <div class="crow diff-us"><b>Activity type</b>Yoga, HIIT, strength…</div>
+        <div class="crow diff-us"><b>Floor &amp; equipment photos</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Top half: copy directly · Bottom half: same column layout, gym-specific rows</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">03 · Information architecture · Supplier side</div>
+  <h1 class="sm">What the gym owner sees.</h1>
+  <div class="fill" style="justify-content:flex-start;padding-top:18px">
+    <div class="ia">
+      <div class="iacol mint">
+        <h4>Before approval</h4>
+        <span class="cap">Linear wizard · no nav bar</span>
+        <div class="ian"><b>1 · Sign up</b><span>Mobile number, OTP</span></div>
+        <div class="ian"><b>2 · Business details</b><span>Legal name, PAN, GSTIN, bank</span></div>
+        <div class="ian"><b>3 · Facility profile</b><span>Address, floor, hours, capacity, photos</span></div>
+        <div class="ian"><b>4 · Compliance docs</b><span>Fire NOC, trade licence, insurance</span></div>
+        <div class="ian"><b>5 · First session listing</b><span>One session — time, capacity, rate</span></div>
+        <div class="ian"><b>6 · Review &amp; sign</b><span>Summary, agreement, e-sign</span></div>
+      </div>
+      <div class="iacol lilac">
+        <h4>After approval</h4>
+        <span class="cap">Dashboard · persistent navigation</span>
+        <div class="ian"><b>Home</b><span>Today's bookings, earnings, pending actions</span></div>
+        <div class="ian"><b>Schedule</b><span>Session calendar, capacity per slot, add or pause</span></div>
+        <div class="ian"><b>Bookings</b><span>Upcoming, attended, no-shows</span></div>
+        <div class="ian"><b>Payments</b><span>Settlements, rate card, invoices</span></div>
+        <div class="ian"><b>Compliance</b><span>Document status, expiry reminders</span></div>
+        <div class="ian"><b>Profile</b><span>Facility details, photos, bank, contact</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Nav bar is hidden before approval — empty sections make a poor first impression</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">03 · Information architecture · Admin side</div>
+  <h1 class="sm">What Bajaj's ops team sees.</h1>
+  <div class="fill" style="justify-content:flex-start;padding-top:18px">
+    <div class="ia">
+      <div class="iacol">
+        <h4>Review &amp; verification</h4>
+        <span class="cap">Gate 1 automated · Gate 2 human</span>
+        <div class="ian"><b>Review queue</b><span>All pending gyms, sorted by SLA</span></div>
+        <div class="ian sub"><b>Gym record</b><span>Every submitted field in one view</span></div>
+        <div class="ian sub"><b>Document checks</b><span>Per-file: verified / reviewing / missing</span></div>
+        <div class="ian sub"><b>Visit notes</b><span>Outcome of in-person verification</span></div>
+        <div class="ian sub"><b>Decision</b><span>Approve · reject · request more info</span></div>
+      </div>
+      <div class="iacol">
+        <h4>Commercial &amp; ongoing</h4>
+        <span class="cap">After verification clears</span>
+        <div class="ian"><b>Commercial terms</b><span>Rate per session, volume tiers, settlement cycle</span></div>
+        <div class="ian"><b>Agreement</b><span>Generated from agreed terms, sent for e-sign</span></div>
+        <div class="ian"><b>Supplier directory</b><span>All live gyms, filterable by city + status</span></div>
+        <div class="ian"><b>Compliance dashboard</b><span>Expiring documents across all suppliers</span></div>
+        <div class="ian"><b>Activity log</b><span>Every action on a record, who + when</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Verification and commercial approval are two separate decisions</div>
+</section>
+
+
+<section class="slide">
+  <div class="eyebrow">04 &middot; Roles</div>
+  <h1 class="sm">Who touches this system.</h1>
+  <div class="fill" style="justify-content:flex-start;padding-top:18px">
+    <div class="roles">
+      <div class="rolegroup sup">
+        <h4>Supplier side</h4>
+        <span class="cap">Inside the gym</span>
+        <div class="rolecard">
+          <div class="rin">O</div>
+          <div class="rtx"><b>Owner</b><span>Signs the agreement, owns the bank account</span></div>
+          <span class="rfreq">Rarely</span>
+        </div>
+        <div class="rolecard">
+          <div class="rin">M</div>
+          <div class="rtx"><b>Manager</b><span>Runs the timetable and bookings</span></div>
+          <span class="rfreq">Daily</span>
+        </div>
+      </div>
+      <div class="rolegroup adm">
+        <h4>WorkPerks side</h4>
+        <span class="cap">Internal ops</span>
+        <div class="rolecard">
+          <div class="rin">V</div>
+          <div class="rtx"><b>Verification associate</b><span>Checks documents, logs site visits, chases paperwork</span></div>
+          <span class="rfreq">Daily</span>
+        </div>
+        <div class="rolecard">
+          <div class="rin">C</div>
+          <div class="rtx"><b>Category manager</b><span>Approves suppliers, negotiates and sets the rate</span></div>
+          <span class="rfreq">Daily</span>
+        </div>
+        <div class="rolecard">
+          <div class="rin">H</div>
+          <div class="rtx"><b>Category head</b><span>Signs off when a rate falls below threshold</span></div>
+          <span class="rfreq">Escalation</span>
+        </div>
+        <div class="rolecard">
+          <div class="rin">F</div>
+          <div class="rtx"><b>Finance</b><span>Settlements, TDS and payouts &mdash; read-only on records</span></div>
+          <span class="rfreq">Monthly</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">At launch scale one person may hold two of these &mdash; the system still separates them</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">04 &middot; Roles</div>
+  <h1 class="sm">What each role can do.</h1>
+  <div class="fill" style="justify-content:flex-start;padding-top:16px">
+    <div style="display:grid;grid-template-columns:1fr 1.35fr;gap:14px">
+      <div class="mxwrap sup">
+        <h4>Supplier</h4>
+        <table class="mx">
+          <tr><th>Action</th><th>Owner</th><th>Manager</th></tr>
+          <tr><td>Complete onboarding</td><td class="yes">&#9679;</td><td class="yes">&#9679;</td></tr>
+          <tr><td>Sign the agreement</td><td class="yes">&#9679;</td><td class="no">&#9675;</td></tr>
+          <tr><td>Change bank account or GSTIN</td><td class="yes">&#9679;</td><td class="no">&#9675;</td></tr>
+          <tr><td>Add and edit sessions</td><td class="yes">&#9679;</td><td class="yes">&#9679;</td></tr>
+          <tr><td>Manage weekly schedule</td><td class="yes">&#9679;</td><td class="yes">&#9679;</td></tr>
+          <tr><td>View bookings and attendance</td><td class="yes">&#9679;</td><td class="yes">&#9679;</td></tr>
+          <tr><td>Upload compliance documents</td><td class="yes">&#9679;</td><td class="yes">&#9679;</td></tr>
+          <tr><td>View earnings and settlements</td><td class="yes">&#9679;</td><td class="no">&#9675;</td></tr>
+        </table>
+        <div class="mxnote"><b>Sensitive fields lock to the Owner.</b> Bank account, GSTIN and signatory can only be changed by the Owner, and any change re-triggers verification automatically.</div>
+      </div>
+      <div class="mxwrap adm">
+        <h4>Admin</h4>
+        <table class="mx">
+          <tr><th>Action</th><th>Verification</th><th>Category<br>manager</th><th>Category<br>head</th><th>Finance</th></tr>
+          <tr><td>View review queue</td><td class="yes a">&#9679;</td><td class="yes a">&#9679;</td><td class="yes a">&#9679;</td><td class="no">&#9675;</td></tr>
+          <tr><td>Verify documents</td><td class="yes a">&#9679;</td><td class="yes a">&#9679;</td><td class="no">&#9675;</td><td class="no">&#9675;</td></tr>
+          <tr><td>Log a site visit</td><td class="yes a">&#9679;</td><td class="yes a">&#9679;</td><td class="no">&#9675;</td><td class="no">&#9675;</td></tr>
+          <tr><td>Request more information</td><td class="yes a">&#9679;</td><td class="yes a">&#9679;</td><td class="no">&#9675;</td><td class="no">&#9675;</td></tr>
+          <tr><td>Approve documents</td><td class="no">&#9675;</td><td class="yes a">&#9679;</td><td class="yes a">&#9679;</td><td class="no">&#9675;</td></tr>
+          <tr><td>Set commercial rate</td><td class="no">&#9675;</td><td class="yes a">&#9679;</td><td class="yes a">&#9679;</td><td class="no">&#9675;</td></tr>
+          <tr><td>Approve below-threshold rate</td><td class="no">&#9675;</td><td class="no">&#9675;</td><td class="yes a">&#9679;</td><td class="no">&#9675;</td></tr>
+          <tr><td>Pause or suspend a supplier</td><td class="no">&#9675;</td><td class="yes a">&#9679;</td><td class="yes a">&#9679;</td><td class="no">&#9675;</td></tr>
+          <tr><td>View settlements</td><td class="no">&#9675;</td><td class="yes a">&#9679;</td><td class="yes a">&#9679;</td><td class="yes a">&#9679;</td></tr>
+        </table>
+        <div class="mxnote"><b>Separation of duties.</b> Whoever verifies the documents does not set the rate &mdash; standard procurement practice, and it keeps one person from approving a supplier and then giving them favourable terms.</div>
+      </div>
+    </div>
+    <div class="mxlegend">
+      <span><span style="color:var(--mint-ink);font-size:13px">&#9679;</span> Can do</span>
+      <span><span style="color:#D5D5D2;font-size:13px">&#9675;</span> Cannot</span>
+    </div>
+  </div>
+  <div class="foot">Both notes are about money and liability, not convenience</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Summary</div>
+  <h1 class="sm">Where this leaves us.</h1>
+  <div class="fill" style="justify-content:flex-start;padding-top:22px">
+    <div class="stiles">
+      <div class="stile" style="background:var(--mint)">
+        <div class="cap">Scoped</div>
+        <h4>One supplier type</h4>
+        <p>Wellness → Fitness &amp; Movement → Gym / Studio. Trainer and Event follow the same process separately after this.</p>
+      </div>
+      <div class="stile" style="background:#FFF0F1">
+        <div class="cap">Referenced</div>
+        <h4 style="display:flex;align-items:center;gap:7px;font-family:var(--disp);font-weight:900;color:var(--zred);font-size:22px">zomato</h4>
+        <p>6-step flow mapped field by field. 3 steps identical, 1 adapted (schedule ≠ menu), 2 reused.</p>
+      </div>
+      <div class="stile" style="background:var(--lilac)">
+        <div class="cap">Defined</div>
+        <h4>Two-sided IA</h4>
+        <p>Supplier: 6-step wizard → dashboard. Admin: review queue → commercial terms. Two approval gates.</p>
+      </div>
+    </div>
+    <p style="font-size:15.5px;color:var(--ink2);margin-top:22px;line-height:1.5"><b style="color:var(--ink)">Next:</b> wireframe the 6-step onboarding wizard and the session schedule manager, then the admin review queue and gym record.</p>
+  </div>
+  <div class="foot">Screens follow from this architecture — not the other way round</div>
+</section>
+
+</div></div>
+
+<div id="hud">
+  <button id="prev">‹</button>
+  <span id="count">1 / 10</span>
+  <button id="next">›</button>
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var stage=document.getElementById('stage');
+  var count=document.getElementById('count');
+  var i=0;
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i);});
+    count.textContent=(i+1)+' / '+slides.length;
+  }
+  function fit(){
+    var s=Math.min(window.innerWidth/1280,(window.innerHeight-70)/720);
+    stage.style.transform='scale('+s+')';
+  }
+  document.getElementById('prev').onclick=function(){show(i-1);stage.focus();};
+  document.getElementById('next').onclick=function(){show(i+1);stage.focus();};
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(i+1);}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1);}
+  });
+  window.addEventListener('resize',fit);
+  fit();show(0);stage.focus();
+})();
+</script>

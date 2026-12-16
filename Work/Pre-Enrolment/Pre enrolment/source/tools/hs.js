@@ -1,0 +1,24 @@
+const fs=require('fs');const [port,url,width,pre,mob,rm]=process.argv.slice(2);
+fetch(`http://127.0.0.1:${port}/json`).then(r=>r.json()).then(l=>{const t=l.find(x=>x.type==='page');const ws=new WebSocket(t.webSocketDebuggerUrl);let id=0;
+const send=(m,p)=>new Promise(res=>{const i=++id;const h=e=>{const d=JSON.parse(e.data);if(d.id===i){ws.removeEventListener('message',h);res(d.result)}};ws.addEventListener('message',h);ws.send(JSON.stringify({id:i,method:m,params:p}))});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ws.onopen=async()=>{const ev=async e=>(await send('Runtime.evaluate',{expression:e,returnByValue:true})).result?.value;
+ await send('Emulation.setDeviceMetricsOverride',{width:+width,height:mob==='1'?844:900,deviceScaleFactor:1,mobile:mob==='1'});
+ if(rm==='1') await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+ await send('Page.navigate',{url});await sleep(+(process.env.W||7000));
+ const go=sel=>ev(`(()=>{const el=document.querySelector(${JSON.stringify(sel)});const y=el.getBoundingClientRect().top+scrollY-80;window.__lenis?window.__lenis.scrollTo(y,{immediate:true,force:true}):scrollTo(0,y)})()`);
+ const vals=()=>ev(`[...document.querySelectorAll('.x-hs-v')].map(e=>e.textContent).join(' | ')+' :: lead='+[...document.querySelectorAll('.x-hs-c')].map(c=>c.classList.contains('lead')?1:0).join('')+' mxp='+getComputedStyle(document.querySelector('.x-hs-split')).getPropertyValue('--hsp')+' anim='+document.documentElement.classList.contains('anim')+' op='+getComputedStyle(document.querySelector('.x-hs-r')).opacity`);
+ console.log('before', await vals());
+ await go('.x-hs'); await sleep(350); console.log('72 @350ms', await vals());
+ await sleep(2000); console.log('72 @2.3s', await vals());
+ let s=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(`${pre}a.png`,Buffer.from(s.data,'base64'));
+ await go('.x-hs-split'); await sleep(450); console.log('clients @450ms', await vals());
+ s=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(`${pre}b.png`,Buffer.from(s.data,'base64'));
+ await sleep(2500); console.log('clients @3s', await vals());
+ s=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(`${pre}c.png`,Buffer.from(s.data,'base64'));
+ if(mob==='1'){ await go('[data-hs-c="1"]'); await sleep(2500); console.log('mob everest', await vals()); s=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(`${pre}d.png`,Buffer.from(s.data,'base64')); }
+ await go('#overview'); await sleep(800); await go('.x-hs-split'); await sleep(300); console.log('scroll back+return', await vals());
+ await ev(`document.querySelector('.x-hs-meth summary').click()`); await sleep(700); await go('.x-hs-meth'); await sleep(400);
+ console.log('details open', await ev(`document.querySelector('.x-hs-meth').open+' h='+document.querySelector('.x-hs-meth').offsetHeight`));
+ s=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(`${pre}e.png`,Buffer.from(s.data,'base64'));
+ console.log('errors', await ev('window.__errs||"none"'));process.exit()}});
